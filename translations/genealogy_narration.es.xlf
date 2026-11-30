@@ -14,6 +14,10 @@
                 <source>narration.genealogy_gedcom</source>
                 <target>Aquí envía el archivo GEDCOM de su programa de genealogía, que se convierte en el árbol del sitio.</target>
             </trans-unit>
+            <trans-unit id="9N35EG.">
+                <source>narration.genealogy_news</source>
+                <target>Aquí anuncia lo que se añadió a la genealogía.</target>
+            </trans-unit>
             <trans-unit id="We4DwVs">
                 <source>narration.guided_step_genealogy_account_open</source>
                 <target>Abra Cuentas y fichas, en la sección Genealogía, y añada un vínculo.</target>
@@ -65,6 +69,22 @@
             <trans-unit id="_A49.Pp">
                 <source>narration.guided_step_genealogy_gedcom_open</source>
                 <target>Abra la pantalla Árbol, en la sección Genealogía de la columna izquierda.</target>
+            </trans-unit>
+            <trans-unit id="0eA7Mgy">
+                <source>narration.guided_step_genealogy_news_content</source>
+                <target>Diga lo que se añadió.</target>
+            </trans-unit>
+            <trans-unit id="tsHQqpm">
+                <source>narration.guided_step_genealogy_news_open</source>
+                <target>Abra Novedades, en la sección Genealogía, y añada una novedad.</target>
+            </trans-unit>
+            <trans-unit id="g5YiupT">
+                <source>narration.guided_step_genealogy_news_save</source>
+                <target>Guarde: la novedad está en línea.</target>
+            </trans-unit>
+            <trans-unit id="OzI8FCX">
+                <source>narration.guided_step_genealogy_news_url</source>
+                <target>Añada el enlace si quiere.</target>
             </trans-unit>
         </body>
     </file>

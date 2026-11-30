@@ -20,6 +20,7 @@ use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
@@ -55,7 +56,7 @@ class GedcomStoreTest extends TestCase
 
             return true;
         });
-        $this->store = new GedcomStore(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService), $this->lockFactory, new TreeCacheInvalidator($cache), $this->folder);
+        $this->store = new GedcomStore(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator()), $this->lockFactory, new TreeCacheInvalidator($cache), $this->folder);
     }
 
     protected function tearDown(): void

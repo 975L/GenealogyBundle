@@ -38,7 +38,7 @@
         <table>
             <tr><th>{{ 'book.event'|trans }}</th><th>{{ 'book.date_label'|trans }}</th><th>{{ 'book.place'|trans }}</th><th>{{ 'book.detail'|trans }}</th></tr>
             {% for event in person.events %}
-                <tr><td>{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }}</td><td>{{ event|genealogy_date }}</td><td>{{ event.place ? event.place.name }}</td><td>{{ event.value }}</td></tr>
+                <tr><td>{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }}</td><td>{{ event|genealogy_date }}</td><td>{{ [event.place ? event.place.name, event.address]|filter(part => part)|join(', ') }}</td><td>{{ event.value }}</td></tr>
             {% endfor %}
         </table>
     {% endif %}
@@ -51,7 +51,7 @@
     {% for union in unions %}
         <h3>{{ union.spouse ? 'book.union_with'|trans({name: union.spouse}) : 'book.union'|trans }}</h3>
         {% for event in union.family.events %}
-            <p>{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }} · {{ event|genealogy_date }}{% if event.place %} · {{ event.place.name }}{% endif %}</p>
+            <p>{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }} · {{ event|genealogy_date }}{% if event.place %} · {{ event.place.name }}{% endif %}{% if event.address %} · {{ event.address }}{% endif %}</p>
         {% endfor %}
         {% if union.children is not empty %}
             <ol class="book-children">

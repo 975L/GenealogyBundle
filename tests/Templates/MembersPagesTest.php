@@ -48,6 +48,7 @@ class MembersPagesTest extends TestCase
         $person = $this->person('I8');
         $person->replaceMedia([new Media('O1')->setPath('Photos/item-1.jpg')->setTitle('Item 1'), new Media('O2')->setPath('')->setTitle('Item 2')]);
         $fact = new Fact()->setDate(new \DateTimeImmutable('2026-01-31'))->setPerson('Henri MARTIN')->setXref('I8')->setContent('Built the family table');
+        $person->getEvents()->first()?->setAddress('1 Main street, 00001');
         $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager, new MockClock())->of($person), 'facts' => [$fact]]);
 
         $this->assertStringContainsString('1921 – 1999', $html);
@@ -63,6 +64,10 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Item 2', $html);
         $this->assertStringNotContainsString('href="/genealogy_media_file/"', $html);
         $this->assertStringContainsString('Built the family table', $html);
+        $this->assertStringContainsString('action="/genealogy_claim/"', $html);
+        $this->assertStringContainsString('value="token-genealogy_claim"', $html);
+        $this->assertStringContainsString('Me rattacher à cette fiche', $html);
+        $this->assertStringContainsString('1 Main street, 00001', $html);
     }
 
     public function testMyFamily(): void

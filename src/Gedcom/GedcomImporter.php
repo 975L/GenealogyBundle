@@ -14,9 +14,11 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Media;
+use c975L\GenealogyBundle\Entity\NewsItem;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Place;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 // Brings a GEDCOM into the database, which is only ever a read-only copy of it: each record is updated under its id rather than the tables emptied, so that whatever points to a person by that id survives, and a record the file no longer holds is removed
 class GedcomImporter
@@ -26,15 +28,16 @@ class GedcomImporter
         private readonly RecordMapper $recordMapper,
         private readonly EntityManagerInterface $entityManager,
         private readonly ConfigServiceInterface $configService,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
     // Imports the file, unless the last import already read this very content and $force is not set; a file that is no GEDCOM or holds nobody throws InvalidGedcomException before anything is touched
     public function import(string $path, bool $force = false): ImportReport
     {
-        // The media folder counts as part of the content: the same file read with another one gives other paths
+        // The media folder and the mapper's version count as part of the content: the same file read with another folder or by a mapper reading more gives another tree
         $mediaRoot = (string) $this->configService->get('genealogy-media-root');
-        $checksum = hash('sha256', hash_file('sha256', $path) . "\0" . $mediaRoot);
+        $checksum = hash('sha256', hash_file('sha256', $path) . "\0" . $mediaRoot . "\0" . RecordMapper::VERSION);
         $last = $this->entityManager->getRepository(ImportLog::class)->findOneBy([], ['id' => \SortDirection::Descending]);
         if (!$force && $last instanceof ImportLog && $checksum === $last->getChecksum()) {
             return new ImportReport($last->getCounts(), 0, true);
@@ -47,9 +50,10 @@ class GedcomImporter
 
         return $this->entityManager->wrapInTransaction(function () use ($records, $checksum, $mediaRoot): ImportReport {
             $removed = 0;
-            $media = $this->sync(Media::class, $records['OBJE'] ?? [], $removed);
-            $people = $this->sync(Person::class, $records['INDI'], $removed);
-            $families = $this->sync(Family::class, $records['FAM'] ?? [], $removed);
+            $added = [];
+            $media = $this->sync(Media::class, $records['OBJE'] ?? [], $removed, $added);
+            $people = $this->sync(Person::class, $records['INDI'], $removed, $added);
+            $families = $this->sync(Family::class, $records['FAM'] ?? [], $removed, $added);
 
             $this->recordMapper->start($records['NOTE'] ?? [], $mediaRoot, $this->entityManager->getRepository(Place::class)->findAll());
             foreach ($records['OBJE'] ?? [] as $xref => $node) {
@@ -74,22 +78,40 @@ class GedcomImporter
 
             $counts = ['people' => \count($people), 'families' => \count($families), 'media' => \count($media), 'places' => \count($places)];
             $this->entityManager->persist(new ImportLog($checksum, $counts));
+            $this->announce($added);
             $this->entityManager->flush();
 
             return new ImportReport($counts, $removed, false);
         });
     }
 
-    // The entities of one record type keyed by id: those already stored are kept, the missing created, the ones the file no longer holds removed and counted
+    // A news telling the people and documents the import brought, none when it brought neither
+    /** @param array<class-string, int> $added */
+    private function announce(array $added): void
+    {
+        $lines = [];
+        foreach ([Person::class => 'label.genealogy_news_import_people', Media::class => 'label.genealogy_news_import_media'] as $class => $key) {
+            if (0 < ($added[$class] ?? 0)) {
+                $lines[] = $this->translator->trans($key, ['%count%' => $added[$class]], 'genealogy');
+            }
+        }
+
+        if ([] !== $lines) {
+            $this->entityManager->persist(new NewsItem()->setDate(new \DateTimeImmutable('today'))->setContent(implode(' ; ', $lines)));
+        }
+    }
+
+    // The entities of one record type keyed by id: those already stored are kept, the missing created and counted, the ones the file no longer holds removed and counted
     /**
      * @template T of Person|Family|Media
      *
      * @param class-string<T>           $class
      * @param array<string, GedcomNode> $nodes
+     * @param array<class-string, int>  $added
      *
      * @return array<string, T>
      */
-    private function sync(string $class, array $nodes, int &$removed): array
+    private function sync(string $class, array $nodes, int &$removed, array &$added): array
     {
         $entities = [];
         foreach ($this->entityManager->getRepository($class)->findAll() as $entity) {
@@ -107,6 +129,7 @@ class GedcomImporter
             if (!isset($entities[$xref])) {
                 $entities[$xref] = new $class((string) $xref);
                 $this->entityManager->persist($entities[$xref]);
+                $added[$class] = ($added[$class] ?? 0) + 1;
             }
         }
 

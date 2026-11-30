@@ -7,3 +7,19 @@ services:
     c975L\GenealogyBundle\:
         resource: '../src/'
         exclude: '../src/{Entity,Enum,Gedcom/GedcomNode.php,Gedcom/GedcomDate.php,Gedcom/ImportReport.php,Chart/AncestorTree.php,Chart/WheelLayout.php,Chart/WheelCell.php,Chart/WheelText.php,Chart/WheelBorder.php,Chart/PdfCanvas.php,Chart/PdfDocument.php,Book/FamilyTree.php}'
+
+    # The people search as a block a page places, sent to the search page. Not cached: drawn for members only
+    genealogy.block.search:
+        class: stdClass
+        tags:
+            - name: ui.block
+              kind: genealogy_search
+              label: 'label.genealogy_block_search'
+              description: 'label.genealogy_block_search_description'
+              translation_domain: 'genealogy'
+              category: 'label.genealogy'
+              form: 'c975L\GenealogyBundle\Form\Block\SearchBlockType'
+              translatable: 'title, placeholder'
+              template: '@c975LGenealogy/blocks/search.html.twig'
+              pickable: true
+              cacheable: false

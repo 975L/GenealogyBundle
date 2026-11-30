@@ -17,7 +17,9 @@ use c975L\ConfigBundle\Mcp\McpToolProviderInterface;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Account;
 use c975L\GenealogyBundle\Entity\Event;
+use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\ImportLog;
+use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\PersonSearch;
 use c975L\GenealogyBundle\Service\PlaceDirectory;
@@ -29,6 +31,9 @@ use Mcp\Server\Exception\ToolCallException;
 // The tree on the site's MCP endpoint, read as a member reads it, and the ties between accounts and sheets written as an administrator does on the back office; the tree itself is only ever written by an import of the genealogy software's GEDCOM
 class GenealogyMcpProvider implements McpToolProviderInterface
 {
+    // Media a list gives at most, one page of them
+    public const int MEDIA_LIMIT = 50;
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly PersonSearch $personSearch,
@@ -46,15 +51,16 @@ class GenealogyMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'The tree is a read-only copy of the GEDCOM the genealogy software exports: an agent reads its people by their id in that software ("I0001"), a correction going into the software then a new import from the back office. An account of the site is tied to the person it is in the tree by an administrator, which an agent may also do, the member then finding their own family on the site.';
+        return 'The tree is a read-only copy of the GEDCOM the genealogy software exports: an agent reads its people by their id in that software ("I0001"), a correction going into the software then a new import from the back office. An account of the site is tied to the person it is in the tree by the member on « Who are you? » or by an administrator, which an agent may also do, the member then finding their own family on the site. The media (scans, photos) are listed with their transcription, the note written on them in the genealogy software, and the people they are attached to.';
     }
 
     public function getMcpTools(): iterable
     {
         yield new McpTool('genealogy_person_search', 'Find people', 'The people whose names or id hold every word given, whatever the accents or case, 100 at most: id, name and life span of each.', $this->search(...));
-        yield new McpTool('genealogy_person_get', 'Person', 'A person by their id: name, sex, life span, events with their dates and places, parents, unions with their children, notes, and media with their transcription.', $this->get(...));
+        yield new McpTool('genealogy_person_get', 'Person', 'A person by their id: name, sex, life span, events with their dates, places and addresses, parents, unions with their children, notes, and media with their transcription.', $this->get(...));
         yield new McpTool('genealogy_surname_list', 'Surnames', 'Every surname of the tree with how many people bear it, in alphabetical order.', $this->surnames(...));
         yield new McpTool('genealogy_place_list', 'Places', 'Every place of the tree with its coordinates when known and how many events happened there.', $this->places(...));
+        yield new McpTool('genealogy_media_list', 'Media', 'The media of the tree (scans, photos), 50 a page in the order of their path: id in the tree, path, title, transcription and the people each is attached to, those of a family being its couple; only the media with no transcription yet when asked.', $this->media(...));
         yield new McpTool('genealogy_import_status', 'Last import', 'When the tree was last imported and what it holds: people, families, media and places.', $this->importStatus(...));
         yield new McpTool('genealogy_account_list', 'Accounts and sheets', 'The accounts tied to a person of the tree: account id, its identifier, the person\'s id and name.', $this->accounts(...));
         yield new McpTool('genealogy_account_set', 'Tie an account', 'Ties an account, given by its identifier, to the person of the tree given by their id, replacing the person it was tied to.', $this->setAccount(...), true);
@@ -112,6 +118,41 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         ], $this->placeDirectory->all());
     }
 
+    // The media of the tree, one page of them, with the people each is attached to
+    /**
+     * @param int  $page          page of 50 media, from 1
+     * @param bool $untranscribed only the media whose transcription is still to write in the genealogy software
+     *
+     * @return array{page: int, pages: int, total: int, items: list<array<string, mixed>>}
+     */
+    public function media(int $page = 1, bool $untranscribed = false): array
+    {
+        $this->guard->role('site-role-editor', 'This account may not read the tree.');
+        $page = max(1, $page);
+        $query = $this->entityManager->createQueryBuilder()->select('m')->from(Media::class, 'm');
+        if ($untranscribed) {
+            $query->andWhere("m.note IS NULL OR m.note = ''");
+        }
+        $total = (int) (clone $query)->select('COUNT(m.id)')->getQuery()->getSingleScalarResult();
+
+        /** @var list<Media> $media */
+        $media = $query->orderBy('m.path')->addOrderBy('m.id')->setFirstResult(($page - 1) * self::MEDIA_LIMIT)->setMaxResults(self::MEDIA_LIMIT)->getQuery()->getResult();
+        $people = $this->peopleOf($media);
+
+        return [
+            'page' => $page,
+            'pages' => (int) ceil($total / self::MEDIA_LIMIT),
+            'total' => $total,
+            'items' => array_map(fn (Media $item): array => [
+                'xref' => $item->getXref(),
+                'path' => $item->getPath(),
+                'title' => $item->getTitle(),
+                'transcription' => $item->getNote(),
+                'people' => array_map($this->summary(...), $people[(int) $item->getId()] ?? []),
+            ], $media),
+        ];
+    }
+
     /** @return array{importedAt: ?string, counts: array<string, int>} */
     public function importStatus(): array
     {
@@ -162,19 +203,45 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         return ['account' => (int) $user->getId(), 'identifier' => $identifier, 'xref' => $xref, 'name' => $person->getFullName()];
     }
 
+    // The people each media is attached to, by the media's id, read in two queries for the whole page: those it is attached to, then the couples of the families it is attached to
+    /**
+     * @param list<Media> $media
+     *
+     * @return array<int, list<Person>>
+     */
+    private function peopleOf(array $media): array
+    {
+        if ([] === $media) {
+            return [];
+        }
+
+        $people = [];
+        foreach ($this->entityManager->createQuery('SELECT p, m.id AS media FROM ' . Person::class . ' p JOIN p.media m WHERE m IN (:media) ORDER BY p.xref')->setParameter('media', $media)->getResult() as $row) {
+            $people[(int) $row['media']][] = $row[0];
+        }
+        foreach ($this->entityManager->createQuery('SELECT f, h, w, m.id AS media FROM ' . Family::class . ' f JOIN f.media m LEFT JOIN f.husband h LEFT JOIN f.wife w WHERE m IN (:media) ORDER BY f.xref')->setParameter('media', $media)->getResult() as $row) {
+            foreach (array_filter([$row[0]->getHusband(), $row[0]->getWife()]) as $spouse) {
+                $people[(int) $row['media']][] = $spouse;
+            }
+        }
+
+        return $people;
+    }
+
     /** @return array{xref: string, name: string, years: string} */
     private function summary(Person $person): array
     {
         return ['xref' => $person->getXref(), 'name' => $person->getFullName(), 'years' => $this->genealogyExtension->years($person)];
     }
 
-    /** @return array{kind: string, date: ?string, place: ?string, value: ?string} */
+    /** @return array{kind: string, date: ?string, place: ?string, address: ?string, value: ?string} */
     private function event(Event $event): array
     {
         return [
             'kind' => $event->getKind(),
             'date' => null !== $event->getDateRaw() ? $this->genealogyExtension->date($event, 'en') : null,
             'place' => $event->getPlace()?->getName(),
+            'address' => $event->getAddress(),
             'value' => $event->getValue(),
         ];
     }

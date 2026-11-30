@@ -39,6 +39,11 @@ class Event
     #[Assert\Length(max: 255)]
     private ?string $value = null;
 
+    // Where it happened beside its place: the street of a residence, as the genealogy software writes it
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
+    private ?string $address = null;
+
     #[ORM\Column(length: 100, nullable: true)]
     #[Assert\Length(max: 100)]
     private ?string $dateRaw = null;
@@ -117,6 +122,18 @@ class Event
     public function setValue(?string $value): static
     {
         $this->value = null !== $value ? mb_substr($value, 0, 255) : null;
+
+        return $this;
+    }
+
+    public function getAddress(): ?string
+    {
+        return $this->address;
+    }
+
+    public function setAddress(?string $address): static
+    {
+        $this->address = null !== $address ? mb_substr($address, 0, 255) : null;
 
         return $this;
     }

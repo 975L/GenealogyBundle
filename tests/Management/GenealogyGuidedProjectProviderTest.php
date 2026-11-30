@@ -37,23 +37,24 @@ class GenealogyGuidedProjectProviderTest extends TestCase
         });
         $adminUrlGenerator->method('setAction')->willReturnSelf();
         $adminUrlGenerator->method('generateUrl')->willReturnCallback(static function () use (&$controller): string {
-            return '/management/' . (str_contains($controller, 'Fact') ? 'fact' : 'account') . '/new';
+            return '/management/' . strtolower((string) preg_replace('/^.*Genealogy(\w+)CrudController$/', '$1', $controller)) . '/new';
         });
 
         $projects = new GenealogyGuidedProjectProvider($configService, $urlGenerator, $adminUrlGenerator)->getGuidedProjects();
-        $this->assertSame(['/' . GedcomController::ROUTE, '/management/account/new', '/management/fact/new'], array_map(static fn (array $project): string => $project['steps'][0]['url'], $projects));
+        $this->assertSame(['/' . GedcomController::ROUTE, '/management/account/new', '/management/fact/new', '/management/news/new'], array_map(static fn (array $project): string => $project['steps'][0]['url'], $projects));
 
         // Slugs, order and highlights fixed: a project renamed, moved or pointing elsewhere is a decision, not a drift
-        $this->assertSame(['genealogy-gedcom' => 13010, 'genealogy-account' => 13020, 'genealogy-fact' => 13030], array_column($projects, 'order', 'slug'));
+        $this->assertSame(['genealogy-gedcom' => 13010, 'genealogy-account' => 13020, 'genealogy-fact' => 13030, 'genealogy-news' => 13040], array_column($projects, 'order', 'slug'));
         $this->assertSame([
             'genealogy-gedcom' => ['#gedcom_import_file', 'form[name="gedcom_import"] button[type="submit"]'],
             'genealogy-account' => ['#Account_userId + .ts-wrapper', '#Account_xref + .ts-wrapper', 'button.action-saveAndReturn'],
             'genealogy-fact' => ['#Fact_person', '#Fact_xref + .ts-wrapper', '#Fact_content', 'button.action-saveAndReturn'],
+            'genealogy-news' => ['#NewsItem_content', '#NewsItem_url', 'button.action-saveAndReturn'],
         ], array_combine(array_column($projects, 'slug'), array_map(static fn (array $project): array => array_values(array_filter(array_column($project['steps'], 'highlight'))), $projects)));
         foreach ($projects as $project) {
             $this->assertGreaterThanOrEqual(13000, $project['order']);
             $this->assertLessThan(14000, $project['order']);
-            $this->assertSame('genealogy-fact' === $project['slug'] ? 'ROLE_EDITOR' : 'ROLE_ADMIN', $project['role']);
+            $this->assertSame(\in_array($project['slug'], ['genealogy-fact', 'genealogy-news'], true) ? 'ROLE_EDITOR' : 'ROLE_ADMIN', $project['role']);
             foreach (\array_slice($project['steps'], 1) as $step) {
                 $this->assertArrayNotHasKey('url', $step);
             }

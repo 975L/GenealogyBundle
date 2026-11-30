@@ -14,6 +14,10 @@
                 <source>narration.genealogy_gedcom</source>
                 <target>Here you send the GEDCOM file of your genealogy software, which becomes the tree of the site.</target>
             </trans-unit>
+            <trans-unit id="9N35EG.">
+                <source>narration.genealogy_news</source>
+                <target>Here, you announce what was added to the genealogy.</target>
+            </trans-unit>
             <trans-unit id="We4DwVs">
                 <source>narration.guided_step_genealogy_account_open</source>
                 <target>Open Accounts and sheets, in the Genealogy section, then add a tie.</target>
@@ -65,6 +69,22 @@
             <trans-unit id="_A49.Pp">
                 <source>narration.guided_step_genealogy_gedcom_open</source>
                 <target>Open the Tree screen, in the Genealogy section of the left column.</target>
+            </trans-unit>
+            <trans-unit id="0eA7Mgy">
+                <source>narration.guided_step_genealogy_news_content</source>
+                <target>Say what was added.</target>
+            </trans-unit>
+            <trans-unit id="tsHQqpm">
+                <source>narration.guided_step_genealogy_news_open</source>
+                <target>Open News, in the Genealogy section, then add a news.</target>
+            </trans-unit>
+            <trans-unit id="g5YiupT">
+                <source>narration.guided_step_genealogy_news_save</source>
+                <target>Save: the news is online.</target>
+            </trans-unit>
+            <trans-unit id="OzI8FCX">
+                <source>narration.guided_step_genealogy_news_url</source>
+                <target>Add the link if you wish.</target>
             </trans-unit>
         </body>
     </file>

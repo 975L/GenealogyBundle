@@ -58,13 +58,13 @@ class TranslationKeysTest extends TestCase
         }
     }
 
-    // The keys named in the sources and templates, plus those the menu and the guided projects build
+    // The keys named in the sources, templates and service definitions, plus those the menu and the guided projects build
     /** @return list<string> */
     private function usedKeys(): array
     {
         $keys = [];
         $root = \dirname(__DIR__, 2);
-        foreach ([...glob($root . '/src/*/*.php') ?: [], ...glob($root . '/src/*/*/*.php') ?: [], ...glob($root . '/templates/*/*.twig') ?: []] as $file) {
+        foreach ([...glob($root . '/src/*/*.php') ?: [], ...glob($root . '/src/*/*/*.php') ?: [], ...glob($root . '/templates/*/*.twig') ?: [], ...glob($root . '/config/*.yaml') ?: []] as $file) {
             preg_match_all("/['\"]((?:label|flash|description|narration)\\.[a-z0-9_]*genealogy[a-z0-9_]*|chart\\.[a-z0-9_]+|book\\.[a-z_]+)['\"]/", (string) file_get_contents($file), $matches);
             $keys = [...$keys, ...$matches[1]];
         }

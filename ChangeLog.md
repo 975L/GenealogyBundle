@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.0.0
+
+News of the genealogy, members tied to any sheet, events' addresses
+
+- News of what was added to the genealogy: `NewsItem`, back-office screen, collection source `genealogy.news`, MCP tools `news_*` and guided project (30/11/2026)
+- An import bringing new people or documents writes its news (30/11/2026)
+- Block « Search in the tree » (`genealogy_search`) (30/11/2026)
+- Members' pages offered as targets of menus and cards (30/11/2026)
+- « Who are you? » on « My family » for a member not tied yet, and their photos and documents there (30/11/2026)
+- MCP tool `genealogy_media_list`: the media with their transcription and people, or only those not transcribed yet (30/11/2026)
+- Back-office screens renamed `GenealogyFactCrudController` and `GenealogyAccountCrudController`, clear of a site's own (30/11/2026)
+- « Tie my account to this sheet » on every person sheet (30/11/2026)
+- Address of the events read from `ADDR`, its city and country as the place when no `PLAC` names one (30/11/2026)
+- `RecordMapper::VERSION` in the import checksum, the same file read again by a mapper reading more (30/11/2026)
+- Requires `c975l/core-bundle` ^1.108 (30/11/2026)
+
 ## v0.1.0
 
 Imports the GEDCOM of a genealogy software as a copy of the tree

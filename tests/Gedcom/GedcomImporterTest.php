@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Entity\Account;
 use c975L\GenealogyBundle\Entity\Fact;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Media;
+use c975L\GenealogyBundle\Entity\NewsItem;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Place;
 use c975L\GenealogyBundle\Enum\Sex;
@@ -23,6 +24,7 @@ use c975L\GenealogyBundle\Gedcom\GedcomParser;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
@@ -39,7 +41,7 @@ class GedcomImporterTest extends TestCase
         $this->entityManager = TestEntityManager::create();
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('Medias');
-        $this->importer = new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService);
+        $this->importer = new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator());
     }
 
     private function fixture(): string
@@ -88,9 +90,10 @@ class GedcomImporterTest extends TestCase
         $this->assertSame(['BIRT', 'OCCU', 'RESI', 'EVEN'], array_map(static fn ($event): string => $event->getKind(), $john?->getEvents()->toArray() ?? []));
         $this->assertSame('Engineer', $john->getEvent('OCCU')?->getValue());
         $this->assertSame('Award', $john->getEvent('EVEN')?->getValue());
-        // A caption the software writes in TYPE is no value, and a residence keeps its place, never its address
+        // A caption the software writes in TYPE is no value, and a residence keeps its place and its address, read from ADDR
         $this->assertNull($john->getEvent('BIRT')?->getValue());
         $this->assertNull($john->getEvent('RESI')?->getValue());
+        $this->assertSame('2 private street', $john->getEvent('RESI')?->getAddress());
         $birth = $john->getEvent('BIRT');
         $this->assertSame('Town-A', $birth?->getPlace()?->getShortName());
         $this->assertSame(48.5, $birth->getPlace()->getLatitude());
@@ -140,6 +143,19 @@ class GedcomImporterTest extends TestCase
         $this->assertCount(2, $this->entityManager->getRepository(Place::class)->findAll());
     }
 
+    // An import bringing people or documents announces them in a news of the day, one bringing nothing new adds none
+    public function testAnImportAnnouncesWhatItBrought(): void
+    {
+        $this->importer->import($this->fixture());
+        $news = $this->entityManager->getRepository(NewsItem::class)->findAll();
+        $this->assertCount(1, $news);
+        $this->assertSame('4 personnes ajoutées à l\'arbre ; Une photo ou un document ajouté', $news[0]->getContent());
+        $this->assertSame(new \DateTimeImmutable('today')->format('Y-m-d'), $news[0]->getDate()?->format('Y-m-d'));
+
+        $this->importer->import($this->fixture(), true);
+        $this->assertCount(1, $this->entityManager->getRepository(NewsItem::class)->findAll());
+    }
+
     // A file holding nobody is refused before anything is touched, rather than removing the whole tree
     public function testAFileHoldingNobodyRemovesNothing(): void
     {
@@ -175,6 +191,22 @@ class GedcomImporterTest extends TestCase
         $this->assertSame(['Évian'], array_map(static fn (Place $place): string => $place->getName(), $this->entityManager->getRepository(Place::class)->findAll()));
     }
 
+    // An address whose city is told apart gives its street and postcode, and its city and country as the place when no PLAC names one; one written as lines only is kept on one line
+    public function testAnAddressGivesItsStreetAndItsCity(): void
+    {
+        $path = $this->temporary("0 HEAD\n0 @I1@ INDI\n1 RESI\n2 ADDR 1 Main street\n3 CONT Town-C\n3 ADR1 1 Main street\n3 CITY Town-C\n3 POST 00001\n3 CTRY Country\n1 EVEN\n2 ADDR 2 Side street\n3 CONT Town-D\n");
+        $this->importer->import($path);
+        unlink($path);
+        $this->entityManager->clear();
+
+        $residence = $this->person('I1')?->getEvent('RESI');
+        $this->assertSame('1 Main street, 00001', $residence?->getAddress());
+        $this->assertSame('Town-C, Country', $residence->getPlace()?->getName());
+        $event = $this->person('I1')?->getEvent('EVEN');
+        $this->assertSame('2 Side street, Town-D', $event?->getAddress());
+        $this->assertNull($event->getPlace());
+    }
+
     // Ids differing only by case are two people, as in the file
     public function testIdsTellCaseApart(): void
     {
@@ -199,7 +231,7 @@ class GedcomImporterTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('Other');
 
-        $this->assertFalse(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService)->import($this->fixture())->unchanged);
+        $this->assertFalse(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator())->import($this->fixture())->unchanged);
     }
 
     // A surname written only between slashes is kept when GIVN alone is given, and the other way round

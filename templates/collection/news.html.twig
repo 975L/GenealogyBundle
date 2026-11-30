@@ -1,0 +1,5 @@
+{# Item template of the "genealogy.news" source (see NewsCollectionSource): a news is one dated line, not the card the generic collection_item draws #}
+<p>
+    <strong>{{ date|date('d/m/Y') }}</strong> -
+    {% if url %}<a href="{{ url }}">{{ content }}</a>{% else %}{{ content }}{% endif %}
+</p>

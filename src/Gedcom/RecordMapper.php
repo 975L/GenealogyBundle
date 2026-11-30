@@ -18,9 +18,12 @@ use c975L\GenealogyBundle\Entity\Place;
 use c975L\GenealogyBundle\Enum\Sex;
 use Symfony\Component\String\UnicodeString;
 
-// Writes one GEDCOM record onto its entity: names, events, places, notes and the media it points to. Only the tags below are read, an address (ADDR) never: it is a living person's home
+// Writes one GEDCOM record onto its entity: names, events with their place and address, notes and the media it points to. Only the tags below are read
 class RecordMapper
 {
+    // Raised when the mapper reads more of a file, so that the last file imported again is read anew rather than taken as unchanged
+    public const int VERSION = 2;
+
     // The events of a life the import keeps
     public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT'];
 
@@ -151,7 +154,8 @@ class RecordMapper
             $events[] = new Event($child->tag)
                 ->setValue($this->eventValue($child))
                 ->setDate(GedcomDate::parse($child->valueOf('DATE')))
-                ->setPlace($this->place($child->first('PLAC')));
+                ->setPlace($this->place($child->first('PLAC')) ?? $this->cityPlace($child->first('ADDR')))
+                ->setAddress(self::address($child->first('ADDR')));
         }
 
         return $events;
@@ -193,23 +197,54 @@ class RecordMapper
     // The place of a PLAC line, met once whatever the number of events held there, its coordinates taken from the first MAP this import meets
     private function place(?GedcomNode $node): ?Place
     {
-        $name = trim($node->value ?? '');
+        $place = $this->named($node->value ?? '');
+        $map = $node?->first('MAP');
+        if (null !== $place && null !== $map && !isset($this->mapped[$key = self::placeKey($place->getName())])) {
+            $place->setCoordinates(self::coordinate($map->valueOf('LATI')), self::coordinate($map->valueOf('LONG')));
+            $this->mapped[$key] = true;
+        }
+
+        return $place;
+    }
+
+    // The place of an event that names none, read from the city and country of its address
+    private function cityPlace(?GedcomNode $address): ?Place
+    {
+        $city = trim((string) $address?->valueOf('CITY'));
+
+        return '' !== $city ? $this->named(implode(', ', array_filter([$city, trim((string) $address?->valueOf('CTRY'))]))) : null;
+    }
+
+    // The place of this name, met once whatever the number of events held there
+    private function named(string $name): ?Place
+    {
+        $name = mb_substr(trim($name), 0, 255);
         if ('' === $name) {
             return null;
         }
 
-        $name = mb_substr($name, 0, 255);
         $key = self::placeKey($name);
         $this->places[$key] ??= new Place($name);
         $this->used[$key] = true;
 
-        $map = $node->first('MAP');
-        if (null !== $map && !isset($this->mapped[$key])) {
-            $this->places[$key]->setCoordinates(self::coordinate($map->valueOf('LATI')), self::coordinate($map->valueOf('LONG')));
-            $this->mapped[$key] = true;
+        return $this->places[$key];
+    }
+
+    // The street and postcode of an address whose city is told apart, the place then naming the city, else its lines on one
+    private static function address(?GedcomNode $address): ?string
+    {
+        if (null === $address) {
+            return null;
         }
 
-        return $this->places[$key];
+        $lines = preg_split('/\R/', $address->value) ?: [];
+        if (null !== $address->valueOf('CITY')) {
+            $street = array_map(static fn (string $tag): string => (string) $address->valueOf($tag), ['ADR1', 'ADR2', 'ADR3']);
+            $lines = [...('' !== implode('', $street) ? $street : [$lines[0] ?? '']), (string) $address->valueOf('POST')];
+        }
+        $text = implode(', ', array_filter(array_map(trim(...), $lines), static fn (string $line): bool => '' !== $line));
+
+        return '' !== $text ? $text : null;
     }
 
     // A text cut to the length of its column, the import writing rows the validator never sees

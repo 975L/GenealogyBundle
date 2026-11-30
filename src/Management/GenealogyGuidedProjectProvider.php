@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Controller\Management\GedcomController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyAccountCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyFactCrudController;
+use c975L\GenealogyBundle\Controller\Management\GenealogyNewsCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -35,6 +36,7 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
             $this->gedcomProject(),
             $this->accountProject(),
             $this->factProject(),
+            $this->newsProject(),
         ];
     }
 
@@ -72,6 +74,19 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
             ['key' => 'person', 'highlight' => '#Fact_person'],
             ['key' => 'xref', 'highlight' => '#Fact_xref + .ts-wrapper'],
             ['key' => 'content', 'highlight' => '#Fact_content'],
+            ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
+        ]);
+    }
+
+    // Announcing what was added to the genealogy, which the pages listing the news then show
+    private function newsProject(): array
+    {
+        $url = $this->adminUrlGenerator->unsetAll()->setController(GenealogyNewsCrudController::class)->setAction(Action::NEW)->generateUrl();
+
+        return self::project('genealogy_news', 13040, (string) $this->configService->get('site-role-editor'), [
+            ['key' => 'open', 'url' => $url],
+            ['key' => 'content', 'highlight' => '#NewsItem_content'],
+            ['key' => 'url', 'highlight' => '#NewsItem_url'],
             ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
         ]);
     }

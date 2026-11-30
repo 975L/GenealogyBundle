@@ -3,6 +3,36 @@
         "date": "2026-11-30",
         "description": [
             {
+                "en": "Genealogy: the news of the genealogy are written on the back office, and each import bringing new people or documents announces them by itself.",
+                "fr": "Généalogie : les nouveautés de la généalogie s'écrivent au back-office, et chaque import qui apporte de nouvelles personnes ou de nouveaux documents les annonce de lui-même.",
+                "es": "Genealogía: las novedades de la genealogía se escriben en el back-office, y cada importación que trae personas o documentos nuevos las anuncia por sí misma."
+            },
+            {
+                "en": "Genealogy: a page can show a search field for the people of the tree, and its cards and menus can point to My family, the surnames, the places and the search.",
+                "fr": "Généalogie : une page peut afficher un champ de recherche des personnes de l'arbre, et ses cartes et menus peuvent pointer vers Ma famille, les noms, les lieux et la recherche.",
+                "es": "Genealogía: una página puede mostrar un campo de búsqueda de las personas del árbol, y sus tarjetas y menús pueden apuntar a Mi familia, los apellidos, los lugares y la búsqueda."
+            },
+            {
+                "en": "Genealogy: a member whose account is not tied to the tree yet finds themselves on My family and says who they are, then sees their photos and documents there.",
+                "fr": "Généalogie : un membre dont le compte n'est pas encore relié à l'arbre s'y retrouve depuis Ma famille et indique qui il est, puis y voit ses photos et documents.",
+                "es": "Genealogía: un miembro cuya cuenta aún no está vinculada al árbol se encuentra desde Mi familia e indica quién es, y luego ve allí sus fotos y documentos."
+            },
+            {
+                "en": "Genealogy: an AI agent connected to the site lists the media of the tree with their transcription and their people, or those still to transcribe.",
+                "fr": "Généalogie : un agent IA relié au site liste les médias de l'arbre avec leur transcription et leurs personnes, ou ceux qui restent à transcrire.",
+                "es": "Genealogía: un agente de IA conectado al sitio lista los medios del árbol con su transcripción y sus personas, o los que quedan por transcribir."
+            },
+            {
+                "en": "Genealogy: every sheet has a button to tie your account to it, to move to the right sheet after a mistake, and the residences show their address and city after a new import.",
+                "fr": "Généalogie : chaque fiche porte un bouton pour y rattacher son compte, afin de passer à la bonne fiche après une erreur, et les résidences affichent leur adresse et leur ville après un nouvel import.",
+                "es": "Genealogía: cada ficha tiene un botón para vincular a ella su cuenta, para pasar a la ficha correcta tras un error, y las residencias muestran su dirección y su ciudad tras una nueva importación."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
                 "en": "Genealogy: the surnames of the tree are listed by their first letter, and its places show on a map, each with who was born, married or died there.",
                 "fr": "Généalogie : les noms de famille de l'arbre se parcourent par leur initiale, et ses lieux s'affichent sur une carte, chacun avec qui y est né, s'y est marié ou y est mort.",
                 "es": "Genealogía: los apellidos del árbol se recorren por su inicial, y sus lugares se muestran en un mapa, cada uno con quién nació, se casó o murió allí."

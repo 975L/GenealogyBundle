@@ -22,6 +22,8 @@ use Mcp\Server\Exception\ToolCallException;
 // The facts on the site's MCP endpoint, for an account that writes them on the back office: listed, read, added and written, deleting left to a human
 class FactMcpProvider implements McpToolProviderInterface
 {
+    use McpInputTrait;
+
     // Facts a list gives at most, one page of them
     public const int LIMIT = 50;
 
@@ -143,38 +145,6 @@ class FactMcpProvider implements McpToolProviderInterface
         return $this->entityManager->find(Fact::class, $id) ?? throw new ToolCallException(sprintf('No fact %d.', $id));
     }
 
-    // Checked by the constraints of the entity as the screen's form runs them, then written, a refused change taken back off a fact already stored
-    private function save(Fact $fact, bool $managed): void
-    {
-        try {
-            $this->guard->valid($fact);
-        } catch (ToolCallException $exception) {
-            if ($managed) {
-                $this->entityManager->refresh($fact);
-            }
-
-            throw $exception;
-        }
-        $this->entityManager->persist($fact);
-        $this->entityManager->flush();
-    }
-
-    // A "Y-m-d" day, null for an empty one, refused when it is no real day
-    private static function date(?string $date): ?\DateTimeImmutable
-    {
-        $date = trim((string) $date);
-        if ('' === $date) {
-            return null;
-        }
-
-        $day = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);
-        if (false === $day || $day->format('Y-m-d') !== $date) {
-            throw new ToolCallException(sprintf('The date "%s" is no day written as "2026-01-31".', $date));
-        }
-
-        return $day;
-    }
-
     // An id of the tree, refused when nobody has it, unless it is the one the fact already holds: a person gone from the last import keeps their facts
     private function xref(?string $xref, ?string $current): ?string
     {
@@ -184,13 +154,6 @@ class FactMcpProvider implements McpToolProviderInterface
         }
 
         throw new ToolCallException(sprintf('Nobody has the id "%s": find it with genealogy_person_search.', $xref));
-    }
-
-    private static function text(?string $text): ?string
-    {
-        $text = trim((string) $text);
-
-        return '' === $text ? null : $text;
     }
 
     /** @return array<string, int|string|null> */

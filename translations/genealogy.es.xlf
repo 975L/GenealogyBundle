@@ -122,6 +122,10 @@
                 <source>description.guided_project_genealogy_gedcom</source>
                 <target>Envíe el GEDCOM exportado por su programa de genealogía para actualizar el árbol del sitio.</target>
             </trans-unit>
+            <trans-unit id=".Zi.2EJ">
+                <source>description.guided_project_genealogy_news</source>
+                <target>Diga lo que se añadió a la genealogía: la línea aparece enseguida donde se listan las novedades.</target>
+            </trans-unit>
             <trans-unit id="JFwwccI">
                 <source>description.guided_step_genealogy_account_open</source>
                 <target>Primero apruebe la cuenta del miembro en la lista de usuarios.</target>
@@ -173,6 +177,22 @@
             <trans-unit id="PeRwSKW">
                 <source>description.guided_step_genealogy_gedcom_open</source>
                 <target>Primero exporte el árbol en formato GEDCOM desde su programa de genealogía.</target>
+            </trans-unit>
+            <trans-unit id="B1E1E99">
+                <source>description.guided_step_genealogy_news_content</source>
+                <target>Diga en una frase lo que se añadió.</target>
+            </trans-unit>
+            <trans-unit id="z6L3AkT">
+                <source>description.guided_step_genealogy_news_open</source>
+                <target>La pantalla de novedades se abre con una línea fechada hoy.</target>
+            </trans-unit>
+            <trans-unit id="J2_tAwu">
+                <source>description.guided_step_genealogy_news_save</source>
+                <target>La novedad aparece enseguida en el sitio.</target>
+            </trans-unit>
+            <trans-unit id=".DwveMg">
+                <source>description.guided_step_genealogy_news_url</source>
+                <target>Opcional: la página donde se ve la adición.</target>
             </trans-unit>
             <trans-unit id="oHHZjEG">
                 <source>event.ADOP</source>
@@ -354,6 +374,22 @@
                 <source>label.genealogy_birthdays</source>
                 <target>Próximos cumpleaños</target>
             </trans-unit>
+            <trans-unit id="blQlFbZ">
+                <source>label.genealogy_block_search</source>
+                <target>Búsqueda en el árbol</target>
+            </trans-unit>
+            <trans-unit id="lC9QQvG">
+                <source>label.genealogy_block_search_description</source>
+                <target>Un campo para buscar a una persona del árbol, mostrado solo a los miembros.</target>
+            </trans-unit>
+            <trans-unit id="NOvqG2m">
+                <source>label.genealogy_block_search_placeholder</source>
+                <target>Texto de ejemplo en el campo</target>
+            </trans-unit>
+            <trans-unit id="_UQ1Qo7">
+                <source>label.genealogy_block_search_title</source>
+                <target>Título</target>
+            </trans-unit>
             <trans-unit id="25CQ4D0">
                 <source>label.genealogy_calendar</source>
                 <target>Genealogía</target>
@@ -361,6 +397,10 @@
             <trans-unit id="7HhXKYA">
                 <source>label.genealogy_children</source>
                 <target>Hijos</target>
+            </trans-unit>
+            <trans-unit id="rQkW2iU">
+                <source>label.genealogy_claim_this</source>
+                <target>Vincular mi cuenta a esta ficha</target>
             </trans-unit>
             <trans-unit id="l4IYvCa">
                 <source>label.genealogy_documents</source>
@@ -486,6 +526,38 @@
                 <source>label.genealogy_my_sheet</source>
                 <target>Mi ficha</target>
             </trans-unit>
+            <trans-unit id="nJS0EvM">
+                <source>label.genealogy_news</source>
+                <target>Novedades</target>
+            </trans-unit>
+            <trans-unit id="C11Za62">
+                <source>label.genealogy_news_content</source>
+                <target>Novedad</target>
+            </trans-unit>
+            <trans-unit id="KhLSEx0">
+                <source>label.genealogy_news_date</source>
+                <target>Fecha</target>
+            </trans-unit>
+            <trans-unit id="imxuEq4">
+                <source>label.genealogy_news_import_media</source>
+                <target>{1}Una foto o documento añadido|]1,Inf[%count% fotos y documentos añadidos</target>
+            </trans-unit>
+            <trans-unit id="EzeVEvD">
+                <source>label.genealogy_news_import_people</source>
+                <target>{1}Una persona añadida al árbol|]1,Inf[%count% personas añadidas al árbol</target>
+            </trans-unit>
+            <trans-unit id="HUp61YQ">
+                <source>label.genealogy_news_item</source>
+                <target>Novedad</target>
+            </trans-unit>
+            <trans-unit id="jzAX1QY">
+                <source>label.genealogy_news_url</source>
+                <target>Enlace</target>
+            </trans-unit>
+            <trans-unit id="yjIOTiI">
+                <source>label.genealogy_news_url_help</source>
+                <target>Dónde se ve la adición: una página del sitio (/noms) o una dirección http(s), vacío si no.</target>
+            </trans-unit>
             <trans-unit id="GqETOW1">
                 <source>label.genealogy_notes</source>
                 <target>Notas</target>
@@ -594,6 +666,10 @@
                 <source>label.guided_project_genealogy_gedcom</source>
                 <target>Importar el árbol</target>
             </trans-unit>
+            <trans-unit id="XgZ.Py3">
+                <source>label.guided_project_genealogy_news</source>
+                <target>Anunciar una novedad</target>
+            </trans-unit>
             <trans-unit id="NGA_E5X">
                 <source>label.guided_step_genealogy_account_open</source>
                 <target>Un nuevo vínculo</target>
@@ -646,6 +722,22 @@
                 <source>label.guided_step_genealogy_gedcom_open</source>
                 <target>La pantalla del árbol</target>
             </trans-unit>
+            <trans-unit id="QGArRlL">
+                <source>label.guided_step_genealogy_news_content</source>
+                <target>La novedad</target>
+            </trans-unit>
+            <trans-unit id="n92yOpZ">
+                <source>label.guided_step_genealogy_news_open</source>
+                <target>Una nueva novedad</target>
+            </trans-unit>
+            <trans-unit id="Pl4Ob3.">
+                <source>label.guided_step_genealogy_news_save</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="qb2Oeil">
+                <source>label.guided_step_genealogy_news_url</source>
+                <target>El enlace</target>
+            </trans-unit>
             <trans-unit id="Du_M_yq">
                 <source>label.info_genealogy_accounts</source>
                 <target>Vincule la cuenta de un miembro aprobado a su ficha en el árbol: su página Mi familia se abre entonces sobre su propia familia. El vínculo se mantiene de una importación a otra y desaparece con la cuenta.</target>
@@ -657,6 +749,10 @@
             <trans-unit id="vV9ypzW">
                 <source>label.info_genealogy_gedcom</source>
                 <target>Envíe el archivo GEDCOM exportado por su programa de genealogía: se convierte en el árbol del sitio, y se retiran las personas que el archivo ya no contiene. El árbol se modifica en el programa, nunca aquí.</target>
+            </trans-unit>
+            <trans-unit id="VkWnSUZ">
+                <source>label.info_genealogy_news</source>
+                <target>Lo que se añadió a la genealogía, una línea fechada por adición: una importación que trae personas o documentos nuevos añade la suya.</target>
             </trans-unit>
         </body>
     </file>
