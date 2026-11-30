@@ -1,0 +1,35 @@
+[
+    {
+        "label": "label.genealogy_media_root",
+        "slug": "genealogy-media-root",
+        "sensitive": false,
+        "restricted": false,
+        "value": "Medias",
+        "kind": "text",
+        "group": "genealogy",
+        "severity": null,
+        "description": "description.genealogy_media_root"
+    },
+    {
+        "label": "label.genealogy_media_folder",
+        "slug": "genealogy-media-folder",
+        "sensitive": false,
+        "restricted": false,
+        "value": "var/genealogy/media",
+        "kind": "text",
+        "group": "genealogy",
+        "severity": null,
+        "description": "description.genealogy_media_folder"
+    },
+    {
+        "label": "label.genealogy_calendar_token",
+        "slug": "genealogy-calendar-token",
+        "sensitive": true,
+        "restricted": true,
+        "value": null,
+        "kind": "text",
+        "group": "genealogy",
+        "severity": null,
+        "description": "description.genealogy_calendar_token"
+    }
+]

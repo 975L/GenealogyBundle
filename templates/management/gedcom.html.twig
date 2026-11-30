@@ -1,0 +1,45 @@
+{% extends '@EasyAdmin/layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{# Not a CRUD form, so EasyAdmin's form theme has to be requested explicitly #}
+{% form_theme form with ['@EasyAdmin/crud/form_theme.html.twig'] %}
+
+{% block content_title %}{{ 'label.genealogy_gedcom'|trans }}{% endblock %}
+
+{% block main %}
+    <p>{{ 'label.info_genealogy_gedcom'|trans }}</p>
+
+    {{ form_start(form) }}
+        {{ form_row(form.file) }}
+        {{ form_row(form.force) }}
+        <twig:ea:Button color="primary" type="submit">{{ 'label.genealogy_gedcom_import'|trans }}</twig:ea:Button>
+    {{ form_end(form) }}
+
+    <h2 class="mt-5">{{ 'label.genealogy_imports'|trans }}</h2>
+    {% if logs is empty %}
+        <p>{{ 'label.genealogy_imports_none'|trans }}</p>
+    {% else %}
+        <table class="table datagrid">
+            <thead>
+                <tr>
+                    <th>{{ 'label.genealogy_imported_at'|trans }}</th>
+                    <th>{{ 'label.genealogy_people'|trans }}</th>
+                    <th>{{ 'label.genealogy_families'|trans }}</th>
+                    <th>{{ 'label.genealogy_media'|trans }}</th>
+                    <th>{{ 'label.genealogy_places'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                    <tr>
+                        <td>{{ log.importedAt|format_datetime('medium', 'short') }}</td>
+                        <td>{{ log.counts.people ?? 0 }}</td>
+                        <td>{{ log.counts.families ?? 0 }}</td>
+                        <td>{{ log.counts.media ?? 0 }}</td>
+                        <td>{{ log.counts.places ?? 0 }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock main %}

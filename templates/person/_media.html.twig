@@ -1,0 +1,25 @@
+{# The photos and documents of a person as a grid of thumbnails, each opening its file, nothing at all for none; out of any fragment cached until the next import, the thumbnails being signed for the hours to come #}
+{% trans_default_domain 'genealogy' %}
+{% if media is not empty %}
+    <section class="block-section genealogy-media" id="documents">
+        <div class="section-wrap">
+            {{ include('@c975LUi/components/Section/_head.html.twig', {title: title, eyebrow: ''}) }}
+            <div class="portfolio-grid portfolio-grid--plain">
+                <div class="portfolio-grid__grid">
+                    {% for item in media %}
+                        {# A media the file names without its file is listed, with nothing to open #}
+                        {% set thumbnail = item.path ? genealogy_thumbnail_url(item.path) : null %}
+                        {% set tag = item.path ? 'a' : 'div' %}
+                        <{{ tag }} class="portfolio-grid__project"{% if item.path %} href="{{ path('genealogy_media_file', {path: item.path}) }}"{% endif %}>
+                            {% if thumbnail %}<div class="portfolio-grid__project-img"><img src="{{ thumbnail }}" alt="" loading="lazy"></div>{% endif %}
+                            <div class="portfolio-grid__project-body">
+                                <h3 class="portfolio-grid__project-title">{{ item }}</h3>
+                                {% if item.note %}<p class="portfolio-grid__project-text">{{ 'label.genealogy_transcribed'|trans }}</p>{% endif %}
+                            </div>
+                        </{{ tag }}>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endif %}

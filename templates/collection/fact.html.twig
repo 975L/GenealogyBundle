@@ -1,0 +1,8 @@
+{# Item of the "genealogy.facts" source: the date, the person linked to their sheet, what the fact says and how they relate to the tree #}
+{% trans_default_domain 'genealogy' %}
+<p class="genealogy-fact">
+    <strong>{{ date|format_date('short') }}</strong> -
+    {% if url %}<a href="{{ url }}">{{ title }}</a>{% else %}{{ title }}{% endif %}
+    {{ content }}
+    {% if relationship %}<br><em>{{ 'label.genealogy_fact_relationship'|trans({'%relationship%': relationship}) }}</em>{% endif %}
+</p>

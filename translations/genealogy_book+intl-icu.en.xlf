@@ -1,0 +1,139 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="genealogy_book+intl-icu.en.xlf">
+        <body>
+            <trans-unit id="CkoLqTK">
+                <source>book.all_ancestors</source>
+                <target>All the ancestors</target>
+            </trans-unit>
+            <trans-unit id="rDegPFp">
+                <source>book.ancestors</source>
+                <target>Ancestors of {name}</target>
+            </trans-unit>
+            <trans-unit id="CkdJKOc">
+                <source>book.and</source>
+                <target>{first} and {second}</target>
+            </trans-unit>
+            <trans-unit id="klEec7J">
+                <source>book.at</source>
+                <target>in {place}</target>
+            </trans-unit>
+            <trans-unit id="PeZiezt">
+                <source>book.birthplace</source>
+                <target>Birthplace</target>
+            </trans-unit>
+            <trans-unit id="k5pZT8I">
+                <source>book.born</source>
+                <target>{sex, select, F {She was born} other {He was born}}{when}{where}.</target>
+            </trans-unit>
+            <trans-unit id="Azy6KvE">
+                <source>book.buried</source>
+                <target>{sex, select, F {She was buried} other {He was buried}}{when}{where}.</target>
+            </trans-unit>
+            <trans-unit id="OmZzoku">
+                <source>book.child_of</source>
+                <target>{sex, select, F {She is the daughter} other {He is the son}} of {parents}.</target>
+            </trans-unit>
+            <trans-unit id="sdIUJhk">
+                <source>book.date</source>
+                <target>{date}</target>
+            </trans-unit>
+            <trans-unit id="0tQnEeF">
+                <source>book.date_label</source>
+                <target>Date</target>
+            </trans-unit>
+            <trans-unit id="eR8Gpd4">
+                <source>book.descendants</source>
+                <target>Descendants of {name}</target>
+            </trans-unit>
+            <trans-unit id="LrHkS9_">
+                <source>book.detail</source>
+                <target>Detail</target>
+            </trans-unit>
+            <trans-unit id="_leNKnR">
+                <source>book.died</source>
+                <target>{sex, select, F {She died} other {He died}}{when}{where}.</target>
+            </trans-unit>
+            <trans-unit id="tlA3BBa">
+                <source>book.divorced</source>
+                <target>Divorced{when}{where}.</target>
+            </trans-unit>
+            <trans-unit id="vOiA4pR">
+                <source>book.event</source>
+                <target>Event</target>
+            </trans-unit>
+            <trans-unit id="zBJxVS3">
+                <source>book.generation</source>
+                <target>Generation {number}</target>
+            </trans-unit>
+            <trans-unit id="5nFxqpT">
+                <source>book.in</source>
+                <target>in {date}</target>
+            </trans-unit>
+            <trans-unit id="kmtij4Q">
+                <source>book.life</source>
+                <target>Life</target>
+            </trans-unit>
+            <trans-unit id="11ukSFw">
+                <source>book.married</source>
+                <target>{sex, select, F {She married} other {He married}} {spouse}{when}{where}.</target>
+            </trans-unit>
+            <trans-unit id="dSboKrj">
+                <source>book.media</source>
+                <target>Photos and documents</target>
+            </trans-unit>
+            <trans-unit id="s9B9DQr">
+                <source>book.name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="nbCrR5j">
+                <source>book.notes</source>
+                <target>Notes</target>
+            </trans-unit>
+            <trans-unit id="1BXsFgE">
+                <source>book.occupation</source>
+                <target>{sex, select, F {She was} other {He was}} {occupation}.</target>
+            </trans-unit>
+            <trans-unit id="b6Dksaq">
+                <source>book.on</source>
+                <target>on {date}</target>
+            </trans-unit>
+            <trans-unit id="0tV6Cvz">
+                <source>book.parents</source>
+                <target>Parents</target>
+            </trans-unit>
+            <trans-unit id="SQxM7h6">
+                <source>book.partner</source>
+                <target>{sex, select, F {She had} other {He had}} a relationship with {spouse}.</target>
+            </trans-unit>
+            <trans-unit id="DuL4ElI">
+                <source>book.place</source>
+                <target>Place</target>
+            </trans-unit>
+            <trans-unit id="2zD6c.z">
+                <source>book.sheet</source>
+                <target>Individual sheet</target>
+            </trans-unit>
+            <trans-unit id="lp91O0h">
+                <source>book.sosa</source>
+                <target>No.</target>
+            </trans-unit>
+            <trans-unit id="MT9_DT5">
+                <source>book.title</source>
+                <target>My genealogy</target>
+            </trans-unit>
+            <trans-unit id="Z6kDD2J">
+                <source>book.tree_of</source>
+                <target>Tree as of {date}</target>
+            </trans-unit>
+            <trans-unit id="j7RTd.U">
+                <source>book.union</source>
+                <target>Union</target>
+            </trans-unit>
+            <trans-unit id="01_Xq_1">
+                <source>book.union_with</source>
+                <target>Union with {name}</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

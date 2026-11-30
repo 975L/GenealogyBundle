@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="es" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Token secreto de la dirección /agenda/{token}.ics a la que una aplicación de agenda se suscribe para recibir los nacimientos, matrimonios y defunciones del árbol. Vacío: sin agenda.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Carpeta del servidor que contiene las fotos y documentos del árbol, relativa al proyecto (o ruta absoluta). Las rutas del GEDCOM se buscan en ella.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Nombre de la carpeta, en las rutas de los medios del GEDCOM, a partir de la cual se conserva una ruta (por ejemplo Medias: /home/yo/Medias/Photos/a.jpg pasa a ser Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Token de la agenda</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Carpeta de medios</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Carpeta de los medios</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

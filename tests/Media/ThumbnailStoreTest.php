@@ -1,0 +1,94 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Tests\Media;
+
+use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Media\ThumbnailStore;
+use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Filesystem\Filesystem;
+
+// A thumbnail is drawn once, kept while its source stays the same, drawn again under another name once it changes, and pruned when no media leads to it
+#[RequiresPhpExtension('imagick')]
+class ThumbnailStoreTest extends TestCase
+{
+    private string $project;
+
+    private ThumbnailStore $thumbnailStore;
+
+    protected function setUp(): void
+    {
+        $this->project = sys_get_temp_dir() . '/genealogy-thumbnails-' . bin2hex(random_bytes(4));
+        new Filesystem()->mkdir($this->project . '/media/Photos');
+        $this->picture('item-1.png', 1200);
+        $this->thumbnailStore = new ThumbnailStore(new MediaFiles(new TestConfig(['genealogy-media-folder' => 'media']), $this->project), $this->project . '/thumbnails');
+    }
+
+    protected function tearDown(): void
+    {
+        new Filesystem()->remove($this->project);
+    }
+
+    public function testAThumbnailIsDrawnNarrowedAndKept(): void
+    {
+        $thumbnail = (string) $this->thumbnailStore->get('Photos/item-1.png');
+
+        $this->assertFileExists($thumbnail);
+        $this->assertStringEndsWith('.jpg', $thumbnail);
+        $this->assertSame(400, getimagesize($thumbnail)[0] ?? null);
+
+        // Drawn once: the file met again is the same, untouched
+        $drawnAt = filemtime($thumbnail);
+        touch($thumbnail, (int) $drawnAt - 100);
+        $this->assertSame($thumbnail, $this->thumbnailStore->get('Photos/item-1.png'));
+        $this->assertSame((int) $drawnAt - 100, filemtime($thumbnail));
+    }
+
+    public function testAChangedSourceGetsANewThumbnailAndTheOldOneIsPruned(): void
+    {
+        $first = (string) $this->thumbnailStore->get('Photos/item-1.png');
+        $this->picture('item-1.png', 800);
+        touch($this->project . '/media/Photos/item-1.png', time() + 10);
+        clearstatcache();
+        $second = (string) $this->thumbnailStore->get('Photos/item-1.png');
+
+        $this->assertNotSame($first, $second);
+        $this->assertSame(1, $this->thumbnailStore->prune(['Photos/item-1.png']));
+        $this->assertFileDoesNotExist($first);
+        $this->assertFileExists($second);
+    }
+
+    public function testNothingIsDrawnForAMissingFileOrAnotherKind(): void
+    {
+        new Filesystem()->dumpFile($this->project . '/media/Photos/item-2.txt', 'text');
+
+        $this->assertNull($this->thumbnailStore->get('Photos/missing.png'));
+        $this->assertNull($this->thumbnailStore->get('Photos/item-2.txt'));
+        $this->assertFalse(ThumbnailStore::canDraw('Photos/item-2.txt'));
+    }
+
+    public function testAnUnreadableFileGivesNoThumbnailAndLeavesNothingBehind(): void
+    {
+        new Filesystem()->dumpFile($this->project . '/media/Photos/item-3.jpg', 'not a picture');
+
+        $this->assertNull($this->thumbnailStore->get('Photos/item-3.jpg'));
+        $this->assertSame([], glob($this->project . '/thumbnails/*') ?: []);
+    }
+
+    private function picture(string $name, int $width): void
+    {
+        $image = new \Imagick();
+        $image->newImage($width, intdiv($width, 2), 'steelblue');
+        $image->setImageFormat('png');
+        $image->writeImage($this->project . '/media/Photos/' . $name);
+    }
+}

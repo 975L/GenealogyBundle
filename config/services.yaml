@@ -1,0 +1,9 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: true
+
+    c975L\GenealogyBundle\:
+        resource: '../src/'
+        exclude: '../src/{Entity,Enum,Gedcom/GedcomNode.php,Gedcom/GedcomDate.php,Gedcom/ImportReport.php,Chart/AncestorTree.php,Chart/WheelLayout.php,Chart/WheelCell.php,Chart/WheelText.php,Chart/WheelBorder.php,Chart/PdfCanvas.php,Chart/PdfDocument.php,Book/FamilyTree.php}'

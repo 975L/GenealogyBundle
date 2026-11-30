@@ -1,0 +1,198 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Chart;
+
+// The drawing operations of a PDF content stream, in millimetres with y going down like a screen, text in the standard Helvetica so that nothing has to be embedded
+class PdfCanvas
+{
+    // Helvetica's advance widths (thousandths of an em) for the printable ASCII range, from its Adobe font metrics
+    private const array WIDTHS = [
+        278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
+        556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
+        1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778,
+        667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
+        333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556,
+        556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584,
+    ];
+
+    // Width of the characters past ASCII (accented letters, dash), close to a lower case letter's
+    private const int DEFAULT_WIDTH = 580;
+
+    private string $content = '';
+
+    // The width of a text at a font size, in the unit of that size
+    public static function textWidth(string $text, float $size, bool $bold = false): float
+    {
+        $total = 0;
+        foreach (mb_str_split($text) as $char) {
+            $code = mb_ord($char);
+            $total += $code >= 32 && $code <= 126 ? self::WIDTHS[$code - 32] : self::DEFAULT_WIDTH;
+        }
+
+        return $total / 1000 * $size * ($bold ? 1.06 : 1.0);
+    }
+
+    // What was drawn, ready to be a page or a form
+    public function getContent(): string
+    {
+        return $this->content;
+    }
+
+    // Saves the graphic state, so that a clip or a transformation ends with restore()
+    public function save(): static
+    {
+        return $this->raw('q');
+    }
+
+    // Restores the graphic state the last save() kept
+    public function restore(): static
+    {
+        return $this->raw('Q');
+    }
+
+    // Moves, rotates or scales what is drawn next, as the six numbers of a PDF matrix
+    public function transform(float $a, float $b, float $c, float $d, float $e, float $f): static
+    {
+        return $this->raw(\sprintf('%s %s %s %s %s %s cm', ...array_map(self::number(...), [$a, $b, $c, $d, $e, $f])));
+    }
+
+    // Limits what is drawn next to a rectangle
+    public function clip(float $x, float $y, float $width, float $height): static
+    {
+        return $this->raw(\sprintf('%s %s %s %s re W n', self::number($x), self::number($y), self::number($width), self::number($height)));
+    }
+
+    // Colors as red, green and blue between 0 and 1, an opacity going through a graphic state the document declares
+    public function fillColor(array $rgb, bool $translucent = false): static
+    {
+        return $this->raw(\sprintf('%s %s %s rg%s', ...[...array_map(self::number(...), $rgb), $translucent ? ' /GS1 gs' : '']));
+    }
+
+    // The color and width of the lines drawn next, their ends rounded
+    public function strokeColor(array $rgb, float $width): static
+    {
+        return $this->raw(\sprintf('%s %s %s RG %s w 1 J', ...[...array_map(self::number(...), $rgb), self::number($width)]));
+    }
+
+    // A rectangle, filled by default, or stroked or both as the PDF painting operator given says
+    public function rectangle(float $x, float $y, float $width, float $height, string $paint = 'f'): static
+    {
+        return $this->raw(\sprintf('%s %s %s %s re %s', self::number($x), self::number($y), self::number($width), self::number($height), $paint));
+    }
+
+    // A straight stroked line between two points
+    public function line(float $x0, float $y0, float $x1, float $y1): static
+    {
+        return $this->raw(\sprintf('%s %s m %s %s l S', self::number($x0), self::number($y0), self::number($x1), self::number($y1)));
+    }
+
+    // A ring sector around (cx, cy), filled then outlined, or only stroked along its arc when $arcOnly
+    public function sector(float $cx, float $cy, float $r0, float $r1, float $a0, float $a1, bool $arcOnly = false): static
+    {
+        if ($arcOnly) {
+            $this->moveTo($cx, $cy, $r0, $a0)->arc($cx, $cy, $r0, $a0, $a1);
+
+            return $this->raw('S');
+        }
+        $this->moveTo($cx, $cy, $r0, $a0)->lineTo($cx, $cy, $r1, $a0)->arc($cx, $cy, $r1, $a0, $a1)->lineTo($cx, $cy, $r0, $a1)->arc($cx, $cy, $r0, $a1, $a0);
+
+        return $this->raw('h B');
+    }
+
+    // A text centred on a point, turned by an angle in degrees (clockwise, as y goes down)
+    public function text(string $text, float $x, float $y, float $size, float $degrees = 0.0, bool $bold = false, string $anchor = 'middle'): static
+    {
+        $angle = deg2rad($degrees);
+        $cos = cos($angle);
+        $sin = sin($angle);
+        $shift = 'middle' === $anchor ? self::textWidth($text, $size, $bold) / 2 : 0.0;
+        $x -= $shift * $cos;
+        $y -= $shift * $sin;
+
+        return $this->raw(\sprintf(
+            'BT /F%d %s Tf %s %s %s %s %s %s Tm (%s) Tj ET',
+            $bold ? 2 : 1,
+            self::number($size),
+            self::number($cos),
+            self::number($sin),
+            self::number($sin),
+            self::number(-$cos),
+            self::number($x),
+            self::number($y),
+            self::escape($text)
+        ));
+    }
+
+    // Draws a form the document holds, by its name
+    public function form(string $name): static
+    {
+        return $this->raw('/' . $name . ' Do');
+    }
+
+    // Starts a path at a point of a circle around (cx, cy)
+    private function moveTo(float $cx, float $cy, float $radius, float $angle): static
+    {
+        return $this->raw(\sprintf('%s %s m', self::number($cx + $radius * cos($angle)), self::number($cy + $radius * sin($angle))));
+    }
+
+    // Extends the path straight to a point of a circle around (cx, cy)
+    private function lineTo(float $cx, float $cy, float $radius, float $angle): static
+    {
+        return $this->raw(\sprintf('%s %s l', self::number($cx + $radius * cos($angle)), self::number($cy + $radius * sin($angle))));
+    }
+
+    // An arc as Bézier curves of at most a quarter turn each, the usual approximation of a circle
+    private function arc(float $cx, float $cy, float $radius, float $from, float $to): static
+    {
+        $steps = max(1, (int) ceil(abs($to - $from) / (M_PI / 2)));
+        $step = ($to - $from) / $steps;
+        $handle = 4 / 3 * tan($step / 4) * $radius;
+        for ($i = 0; $i < $steps; ++$i) {
+            $a0 = $from + $i * $step;
+            $a1 = $a0 + $step;
+            $this->raw(\sprintf(
+                '%s %s %s %s %s %s c',
+                self::number($cx + $radius * cos($a0) - $handle * sin($a0)),
+                self::number($cy + $radius * sin($a0) + $handle * cos($a0)),
+                self::number($cx + $radius * cos($a1) + $handle * sin($a1)),
+                self::number($cy + $radius * sin($a1) - $handle * cos($a1)),
+                self::number($cx + $radius * cos($a1)),
+                self::number($cy + $radius * sin($a1))
+            ));
+        }
+
+        return $this;
+    }
+
+    // Appends a PDF operation to the content
+    private function raw(string $operation): static
+    {
+        $this->content .= $operation . "\n";
+
+        return $this;
+    }
+
+    // A number as PDF writes it: no exponent, three decimals at most
+    private static function number(float $value): string
+    {
+        $text = rtrim(rtrim(number_format($value, 3, '.', ''), '0'), '.');
+
+        return '-0' === $text ? '0' : $text;
+    }
+
+    // A text in the WinAnsi encoding of the standard fonts, its brackets and backslashes escaped
+    private static function escape(string $text): string
+    {
+        $encoded = (string) mb_convert_encoding($text, 'Windows-1252', 'UTF-8');
+
+        return strtr($encoded, ['\\' => '\\\\', '(' => '\(', ')' => '\)']);
+    }
+}

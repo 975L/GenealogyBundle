@@ -1,0 +1,115 @@
+{# The printable book of a person: cover, full sheet, descendants, ancestors and the list of every ancestor #}
+{% trans_default_domain 'genealogy_book' %}
+<!doctype html>
+<html lang="{{ app.request.locale ?? 'fr' }}">
+<head>
+    <meta charset="utf-8">
+    <title>{{ name }}</title>
+    <style>
+        @page { size: A4; margin: 15mm; @bottom-center { content: counter(page); font-size: 8pt; } }
+        body { font-family: "DejaVu Serif", serif; font-size: 10pt; line-height: 1.4; color: #111; }
+        h1 { font-size: 20pt; margin: 0 0 8pt; }
+        h2 { font-size: 15pt; color: #0a2d6b; border-bottom: 1px solid #0a2d6b; break-before: page; }
+        h3 { font-size: 12pt; color: #0a2d6b; margin: 14pt 0 4pt; }
+        p { margin: 0 0 6pt; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid #ccd; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+        .book-cover { padding-top: 80mm; text-align: center; }
+        .book-cover__name { font-size: 18pt; }
+        .book-note { font-style: italic; margin-left: 18pt; }
+        .book-children { margin: 0 0 6pt 30pt; padding: 0; list-style: lower-roman; }
+        .book-media { font-size: 0; }
+        .book-media figure { display: inline-block; vertical-align: top; width: 40mm; margin: 0 4pt 6pt 0; font-size: 8pt; }
+        .book-media img { width: 40mm; height: 32mm; object-fit: cover; }
+        .book-list td { font-size: 9pt; }
+    </style>
+</head>
+<body>
+    <section class="book-cover">
+        <p>{{ 'book.title'|trans }}</p>
+        <h1 class="book-cover__name">{{ name }}</h1>
+        <p>{{ person|genealogy_years }}</p>
+        {% if importedAt %}<p>{{ 'book.tree_of'|trans({date: importedAt|format_date('long')}) }}</p>{% endif %}
+    </section>
+
+    <h2>{{ 'book.sheet'|trans }}</h2>
+    <h1>{{ name }}</h1>
+    {% if person.events is not empty %}
+        <table>
+            <tr><th>{{ 'book.event'|trans }}</th><th>{{ 'book.date_label'|trans }}</th><th>{{ 'book.place'|trans }}</th><th>{{ 'book.detail'|trans }}</th></tr>
+            {% for event in person.events %}
+                <tr><td>{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }}</td><td>{{ event|genealogy_date }}</td><td>{{ event.place ? event.place.name }}</td><td>{{ event.value }}</td></tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+    {% if person.father or person.mother %}
+        <h3>{{ 'book.parents'|trans }}</h3>
+        {% for parent in [person.father, person.mother]|filter(p => p) %}
+            <p>{{ parent.surname|upper }} {{ parent.givenNames }} ({{ parent|genealogy_years }})</p>
+        {% endfor %}
+    {% endif %}
+    {% for union in unions %}
+        <h3>{{ union.spouse ? 'book.union_with'|trans({name: union.spouse}) : 'book.union'|trans }}</h3>
+        {% for event in union.family.events %}
+            <p>{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }} · {{ event|genealogy_date }}{% if event.place %} · {{ event.place.name }}{% endif %}</p>
+        {% endfor %}
+        {% if union.children is not empty %}
+            <ol class="book-children">
+                {% for child in union.children %}<li>{{ child.name }} ({{ child.person|genealogy_years }})</li>{% endfor %}
+            </ol>
+        {% endif %}
+    {% endfor %}
+    {% if person.notes is not empty %}
+        <h3>{{ 'book.notes'|trans }}</h3>
+        {% for note in person.notes %}<p class="book-note">{{ note|nl2br }}</p>{% endfor %}
+    {% endif %}
+    {% if media is not empty %}
+        <h3>{{ 'book.media'|trans }}</h3>
+        <div class="book-media">
+            {% for item in media %}
+                <figure>{% if item.thumbnail %}<img src="{{ item.thumbnail }}" alt="">{% endif %}<figcaption>{{ item.title }}</figcaption></figure>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if descendants|length > 1 or descendants[0][0].children is not empty %}
+        <h2>{{ 'book.descendants'|trans({name: name}) }}</h2>
+        {% for generation in descendants %}
+            <h3>{{ 'book.generation'|trans({number: loop.index}) }}</h3>
+            {% for entry in generation %}
+                {{ _self.entry(entry) }}
+            {% endfor %}
+        {% endfor %}
+    {% endif %}
+
+    {% if ancestors|length > 1 %}
+        <h2>{{ 'book.ancestors'|trans({name: name}) }}</h2>
+        {% for level, generation in ancestors %}
+            <h3>{{ 'book.generation'|trans({number: level}) }}</h3>
+            {% for entry in generation %}
+                {{ _self.entry(entry) }}
+            {% endfor %}
+        {% endfor %}
+
+        <h2>{{ 'book.all_ancestors'|trans }}</h2>
+        <table class="book-list">
+            <tr><th>{{ 'book.sosa'|trans }}</th><th>{{ 'book.name'|trans }}</th><th>{{ 'book.life'|trans }}</th><th>{{ 'book.birthplace'|trans }}</th></tr>
+            {% for number, ancestor in allAncestors %}
+                {% set birth = ancestor.person.event('BIRT') %}
+                <tr><td>{{ number }}</td><td>{{ ancestor.name }}</td><td>{{ ancestor.person|genealogy_years }}</td><td>{{ birth and birth.place ? birth.place.name }}</td></tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
+
+{# A person of an account: number, name, life, notes, then children #}
+{% macro entry(entry) %}
+    <p><strong>{{ entry.number }}. {{ entry.name }}.</strong> {{ entry.life }}</p>
+    {% for note in entry.person.notes %}<p class="book-note">{{ note|nl2br }}</p>{% endfor %}
+    {% if entry.children is not empty %}
+        <ol class="book-children">
+            {% for child in entry.children %}<li>{% if child.number is defined %}{{ child.number }}. {% endif %}{{ child.name }} ({{ child.person|genealogy_years }})</li>{% endfor %}
+        </ol>
+    {% endif %}
+{% endmacro %}

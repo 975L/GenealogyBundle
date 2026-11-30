@@ -1,0 +1,3 @@
+{# Item of the "genealogy.facts_latest" source: the date alone, all a public page ever shows of a fact #}
+{% trans_default_domain 'genealogy' %}
+<p class="genealogy-fact">{{ 'label.genealogy_fact_latest'|trans({'%date%': date|format_date('long')}) }}</p>

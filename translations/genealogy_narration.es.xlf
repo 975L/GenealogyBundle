@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="es" datatype="plaintext" original="genealogy_narration.en.xlf">
+        <body>
+            <trans-unit id="V2EmoSm">
+                <source>narration.genealogy_accounts</source>
+                <target>Aquí vincula la cuenta de un miembro a su ficha en el árbol.</target>
+            </trans-unit>
+            <trans-unit id="DX6_DjX">
+                <source>narration.genealogy_facts</source>
+                <target>Aquí, cuenta los hechos e historias de las personas del árbol.</target>
+            </trans-unit>
+            <trans-unit id="2jUxUPA">
+                <source>narration.genealogy_gedcom</source>
+                <target>Aquí envía el archivo GEDCOM de su programa de genealogía, que se convierte en el árbol del sitio.</target>
+            </trans-unit>
+            <trans-unit id="We4DwVs">
+                <source>narration.guided_step_genealogy_account_open</source>
+                <target>Abra Cuentas y fichas, en la sección Genealogía, y añada un vínculo.</target>
+            </trans-unit>
+            <trans-unit id="CBChu6Y">
+                <source>narration.guided_step_genealogy_account_person</source>
+                <target>Escriba su nombre y elija su ficha en el árbol.</target>
+            </trans-unit>
+            <trans-unit id="FkLNYK6">
+                <source>narration.guided_step_genealogy_account_save</source>
+                <target>Guarde.</target>
+            </trans-unit>
+            <trans-unit id="vgNNl1D">
+                <source>narration.guided_step_genealogy_account_user</source>
+                <target>Elija la cuenta del miembro.</target>
+            </trans-unit>
+            <trans-unit id="QljHexw">
+                <source>narration.guided_step_genealogy_fact_content</source>
+                <target>Cuente el hecho.</target>
+            </trans-unit>
+            <trans-unit id="yxZD7lz">
+                <source>narration.guided_step_genealogy_fact_open</source>
+                <target>Abra Hechos notables, en la sección Genealogía, y añada un hecho.</target>
+            </trans-unit>
+            <trans-unit id="6qjxJFY">
+                <source>narration.guided_step_genealogy_fact_person</source>
+                <target>Escriba el nombre de la persona.</target>
+            </trans-unit>
+            <trans-unit id="QKEOcpM">
+                <source>narration.guided_step_genealogy_fact_save</source>
+                <target>Guarde: los miembros lo ven enseguida.</target>
+            </trans-unit>
+            <trans-unit id="9jaqGoz">
+                <source>narration.guided_step_genealogy_fact_xref</source>
+                <target>Elija su ficha en el árbol.</target>
+            </trans-unit>
+            <trans-unit id="UEwPeUG">
+                <source>narration.guided_step_genealogy_gedcom_done</source>
+                <target>La tabla de abajo muestra lo que aportó el archivo.</target>
+            </trans-unit>
+            <trans-unit id="iLmQRYd">
+                <source>narration.guided_step_genealogy_gedcom_file</source>
+                <target>Elija el archivo punto g e d exportado por su programa.</target>
+            </trans-unit>
+            <trans-unit id="tG6CjhW">
+                <source>narration.guided_step_genealogy_gedcom_import</source>
+                <target>Haga clic en Importar.</target>
+            </trans-unit>
+            <trans-unit id="_A49.Pp">
+                <source>narration.guided_step_genealogy_gedcom_open</source>
+                <target>Abra la pantalla Árbol, en la sección Genealogía de la columna izquierda.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

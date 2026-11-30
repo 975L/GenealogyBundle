@@ -1,0 +1,243 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Tests\Gedcom;
+
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\GenealogyBundle\Entity\Account;
+use c975L\GenealogyBundle\Entity\Fact;
+use c975L\GenealogyBundle\Entity\Family;
+use c975L\GenealogyBundle\Entity\Media;
+use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Entity\Place;
+use c975L\GenealogyBundle\Enum\Sex;
+use c975L\GenealogyBundle\Gedcom\GedcomImporter;
+use c975L\GenealogyBundle\Gedcom\GedcomParser;
+use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
+use c975L\GenealogyBundle\Gedcom\RecordMapper;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use Doctrine\ORM\EntityManager;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\TestCase;
+
+#[RequiresPhpExtension('pdo_sqlite')]
+class GedcomImporterTest extends TestCase
+{
+    private EntityManager $entityManager;
+
+    private GedcomImporter $importer;
+
+    protected function setUp(): void
+    {
+        $this->entityManager = TestEntityManager::create();
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturn('Medias');
+        $this->importer = new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService);
+    }
+
+    private function fixture(): string
+    {
+        return \dirname(__DIR__) . '/Fixtures/tree.ged';
+    }
+
+    private function person(string $xref): ?Person
+    {
+        return $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]);
+    }
+
+    public function testPeopleAreImportedWithTheirFamilies(): void
+    {
+        $report = $this->importer->import($this->fixture());
+        $this->entityManager->clear();
+
+        $this->assertSame(['people' => 4, 'families' => 2, 'media' => 1, 'places' => 2], $report->counts);
+        $john = $this->person('I0001');
+        $this->assertSame('John Paul', $john?->getGivenNames());
+        $this->assertSame('SAMPLE', $john->getSurname());
+        $this->assertSame(Sex::Male, $john->getSex());
+        $this->assertSame(1970, $john->getBirthYear());
+        $this->assertFalse($john->isDeceased());
+        $this->assertSame('Peter Sample', $john->getFather()?->getFullName());
+        $this->assertNull($john->getMother());
+        $this->assertSame(["Went abroad in 1994, writing home every week.\nSecond line, mail: john@example.com"], $john->getNotes());
+
+        // A death known without its date still makes a person deceased
+        $this->assertTrue($this->person('I0004')?->isDeceased());
+        $this->assertNull($this->person('I0004')->getDeathYear());
+
+        $family = $this->entityManager->getRepository(Family::class)->findOneBy(['xref' => 'F0001']);
+        $this->assertSame('Mary Example', $family?->getSpouseOf($john)?->getFullName());
+        $this->assertSame(['Lucy Sample'], array_map(static fn (Person $child): string => $child->getFullName(), $family->getChildren()->toArray()));
+        $this->assertSame('2005-10-22', $family->getEvent('DIV')?->getDateSort());
+    }
+
+    // Events keep their kind, date, place and value, in the order of the file
+    public function testEventsAndPlaces(): void
+    {
+        $this->importer->import($this->fixture());
+        $this->entityManager->clear();
+
+        $john = $this->person('I0001');
+        $this->assertSame(['BIRT', 'OCCU', 'RESI', 'EVEN'], array_map(static fn ($event): string => $event->getKind(), $john?->getEvents()->toArray() ?? []));
+        $this->assertSame('Engineer', $john->getEvent('OCCU')?->getValue());
+        $this->assertSame('Award', $john->getEvent('EVEN')?->getValue());
+        // A caption the software writes in TYPE is no value, and a residence keeps its place, never its address
+        $this->assertNull($john->getEvent('BIRT')?->getValue());
+        $this->assertNull($john->getEvent('RESI')?->getValue());
+        $birth = $john->getEvent('BIRT');
+        $this->assertSame('Town-A', $birth?->getPlace()?->getShortName());
+        $this->assertSame(48.5, $birth->getPlace()->getLatitude());
+        $this->assertSame(-1.25, $birth->getPlace()->getLongitude());
+        $this->assertSame($birth->getPlace()->getId(), $john->getEvent('RESI')?->getPlace()?->getId());
+        $this->assertSame('about', $this->person('I0002')?->getEvent('BIRT')?->getQualifier());
+    }
+
+    // A media path is kept from the media folder on, its note being the transcription
+    public function testMedia(): void
+    {
+        $this->importer->import($this->fixture());
+        $this->entityManager->clear();
+
+        $media = $this->person('I0001')?->getMedia()->first();
+        $this->assertInstanceOf(Media::class, $media);
+        $this->assertSame('Records/Sample-Birth.jpg', $media->getPath());
+        $this->assertSame('jpg', $media->getExtension());
+        $this->assertSame('Birth record', $media->getTitle());
+        $this->assertSame('The year nineteen seventy, the thirty-first of January...', $media->getNote());
+    }
+
+    // The same file twice changes nothing, unless forced
+    public function testAnIdenticalFileIsSkipped(): void
+    {
+        $this->importer->import($this->fixture());
+
+        $this->assertTrue($this->importer->import($this->fixture())->unchanged);
+        $this->assertFalse($this->importer->import($this->fixture(), true)->unchanged);
+    }
+
+    // A record the file no longer holds is removed, the others keeping their row and so whatever points to them
+    public function testARemovedPersonIsDeletedAndTheOthersKeepTheirRow(): void
+    {
+        $this->importer->import($this->fixture());
+        $id = $this->person('I0001')?->getId();
+        $path = tempnam(sys_get_temp_dir(), 'ged');
+        file_put_contents($path, (string) preg_replace('/0 @I0003@ INDI.*?(?=0 @I0004@)/s', '', (string) file_get_contents($this->fixture())));
+
+        $report = $this->importer->import($path);
+        unlink($path);
+        $this->entityManager->clear();
+
+        $this->assertSame(1, $report->removed);
+        $this->assertNull($this->person('I0003'));
+        $this->assertSame($id, $this->person('I0001')?->getId());
+        $this->assertCount(2, $this->entityManager->getRepository(Place::class)->findAll());
+    }
+
+    // A file holding nobody is refused before anything is touched, rather than removing the whole tree
+    public function testAFileHoldingNobodyRemovesNothing(): void
+    {
+        $this->importer->import($this->fixture());
+        $path = $this->temporary("0 HEAD\n0 TRLR\n");
+
+        try {
+            $this->importer->import($path);
+            $this->fail('An empty tree was imported.');
+        } catch (InvalidGedcomException) {
+        } finally {
+            unlink($path);
+        }
+
+        $this->entityManager->clear();
+        $this->assertCount(4, $this->entityManager->getRepository(Person::class)->findAll());
+    }
+
+    // Places differing only by case or accents are one, as the database compares them, and a place nobody uses any more is removed
+    public function testPlacesAreKeyedWithoutCaseNorAccentsAndUnusedOnesRemoved(): void
+    {
+        $path = $this->temporary("0 HEAD\n0 @I1@ INDI\n1 BIRT\n2 PLAC Évian\n1 DEAT\n2 PLAC EVIAN\n0 @I2@ INDI\n1 BIRT\n2 PLAC Thonon\n");
+        $report = $this->importer->import($path);
+        $this->assertSame(2, $report->counts['places']);
+
+        file_put_contents($path, "0 HEAD\n0 @I1@ INDI\n1 BIRT\n2 PLAC evian\n0 @I2@ INDI\n");
+        $report = $this->importer->import($path);
+        unlink($path);
+        $this->entityManager->clear();
+
+        $this->assertSame(1, $report->counts['places']);
+        $this->assertSame(1, $report->removed);
+        $this->assertSame(['Évian'], array_map(static fn (Place $place): string => $place->getName(), $this->entityManager->getRepository(Place::class)->findAll()));
+    }
+
+    // Ids differing only by case are two people, as in the file
+    public function testIdsTellCaseApart(): void
+    {
+        $path = $this->temporary("0 HEAD\n0 @I1@ INDI\n1 NAME Item /One/\n0 @i1@ INDI\n1 NAME Item /Two/\n");
+        $this->importer->import($path);
+        unlink($path);
+        $this->entityManager->clear();
+
+        $this->assertSame('One', $this->person('I1')?->getSurname());
+        $this->assertSame('Two', $this->person('i1')?->getSurname());
+
+        // MariaDB compares as the file does on every column holding an id of the tree
+        foreach ([Person::class, Family::class, Media::class, Account::class, Fact::class] as $class) {
+            $this->assertSame(Person::XREF_COLLATION, $this->entityManager->getClassMetadata($class)->getFieldMapping('xref')->options['collation'] ?? null, $class);
+        }
+    }
+
+    // The same file read with another media folder is imported again, its paths changing
+    public function testAnotherMediaRootImportsAgain(): void
+    {
+        $this->importer->import($this->fixture());
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturn('Other');
+
+        $this->assertFalse(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService)->import($this->fixture())->unchanged);
+    }
+
+    // A surname written only between slashes is kept when GIVN alone is given, and the other way round
+    public function testEachPartOfTheNameHasItsOwnSource(): void
+    {
+        $path = $this->temporary("0 HEAD\n0 @I1@ INDI\n1 NAME Item /One/\n2 GIVN Item-1\n0 @I2@ INDI\n1 NAME Item /Two/\n2 SURN Item-2\n");
+        $this->importer->import($path);
+        unlink($path);
+        $this->entityManager->clear();
+
+        $this->assertSame(['Item-1', 'One'], [$this->person('I1')?->getGivenNames(), $this->person('I1')?->getSurname()]);
+        $this->assertSame(['Item', 'Item-2'], [$this->person('I2')?->getGivenNames(), $this->person('I2')?->getSurname()]);
+    }
+
+    // The coordinates of a place follow the file: a MAP corrected is taken, one removed clears them
+    public function testCoordinatesFollowTheFile(): void
+    {
+        $path = $this->temporary("0 HEAD\n0 @I1@ INDI\n1 BIRT\n2 PLAC Town-A\n3 MAP\n4 LATI N1.5\n4 LONG E2.5\n");
+        $this->importer->import($path);
+        file_put_contents($path, "0 HEAD\n0 @I1@ INDI\n1 BIRT\n2 PLAC Town-A\n3 MAP\n4 LATI S3.5\n4 LONG W4.5\n1 DEAT\n2 PLAC Town-A\n3 MAP\n4 LATI N9\n4 LONG E9\n");
+        $this->importer->import($path);
+        $this->entityManager->clear();
+        $place = $this->entityManager->getRepository(Place::class)->findOneBy(['name' => 'Town-A']);
+        $this->assertSame([-3.5, -4.5], [$place?->getLatitude(), $place?->getLongitude()]);
+
+        file_put_contents($path, "0 HEAD\n0 @I1@ INDI\n1 BIRT\n2 PLAC Town-A\n");
+        $this->importer->import($path);
+        unlink($path);
+        $this->entityManager->clear();
+        $place = $this->entityManager->getRepository(Place::class)->findOneBy(['name' => 'Town-A']);
+        $this->assertSame([null, null], [$place?->getLatitude(), $place?->getLongitude()]);
+    }
+
+    private function temporary(string $content): string
+    {
+        $path = (string) tempnam(sys_get_temp_dir(), 'ged');
+        file_put_contents($path, $content);
+
+        return $path;
+    }
+}

@@ -1,0 +1,75 @@
+0 HEAD
+1 SOUR Generic
+1 SUBM @SUBM@
+1 CHAR UTF-8
+0 @SUBM@ SUBM
+1 NAME Tree Keeper
+1 ADDR 1 private street
+1 PHON +00000000
+1 EMAIL keeper@@example.com
+0 @I0001@ INDI
+1 NAME John Paul /Sample/
+2 GIVN John Paul
+2 SURN SAMPLE
+1 SEX M
+1 BIRT
+2 TYPE Birth of John Paul Sample
+2 DATE 31 JAN 1970
+2 PLAC Town-A, County-A, Country
+3 MAP
+4 LATI N48.5
+4 LONG W1.25
+1 OCCU Engineer
+2 DATE 1994
+2 PLAC Town-B, County-B, Country
+1 RESI
+2 TYPE 2 private street
+2 ADDR 2 private street
+2 PLAC Town-A, County-A, Country
+1 EVEN
+2 TYPE Award
+1 FAMC @F0002@
+1 FAMS @F0001@
+1 OBJE @O0001@
+1 NOTE @N0001@
+0 @I0002@ INDI
+1 NAME Mary /Example/
+1 SEX F
+1 BIRT
+2 DATE ABT 1972
+1 FAMS @F0001@
+0 @I0003@ INDI
+1 NAME Lucy /Sample/
+1 SEX F
+1 BIRT
+2 DATE BET 1999 AND 2000
+1 FAMC @F0001@
+0 @I0004@ INDI
+1 NAME Peter /Sample/
+1 SEX M
+1 BIRT
+2 DATE 2 OCT 1944
+1 DEAT Y
+1 FAMS @F0002@
+0 @F0001@ FAM
+1 HUSB @I0001@
+1 WIFE @I0002@
+1 MARR
+2 DATE 1 JUL 2000
+2 PLAC Town-B, County-B, Country
+1 DIV
+2 DATE 22 OCT 2005
+1 CHIL @I0003@
+0 @F0002@ FAM
+1 HUSB @I0004@
+1 CHIL @I0001@
+0 @O0001@ OBJE
+1 FILE /home/someone/tree/Medias/Records/Sample-Birth.jpg
+2 FORM jpg
+2 TITL Birth record
+1 NOTE @N0002@
+0 @N0001@ NOTE Went abroad in 1994, wri
+1 CONC ting home every week.
+1 CONT Second line, mail: john@@example.com
+0 @N0002@ NOTE The year nineteen seventy, the thirty-first of January...
+0 TRLR

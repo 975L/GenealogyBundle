@@ -1,0 +1,72 @@
+[
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Genealogy: the surnames of the tree are listed by their first letter, and its places show on a map, each with who was born, married or died there.",
+                "fr": "Généalogie : les noms de famille de l'arbre se parcourent par leur initiale, et ses lieux s'affichent sur une carte, chacun avec qui y est né, s'y est marié ou y est mort.",
+                "es": "Genealogía: los apellidos del árbol se recorren por su inicial, y sus lugares se muestran en un mapa, cada uno con quién nació, se casó o murió allí."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Genealogy: the people are searched by their names, the tree opens in the Topola viewer, and an agenda application subscribes to the births, marriages and deaths.",
+                "fr": "Généalogie : les personnes se recherchent par leur nom, l'arbre s'ouvre dans la visionneuse Topola, et une application d'agenda s'abonne aux naissances, mariages et décès.",
+                "es": "Genealogía: las personas se buscan por su nombre, el árbol se abre en el visor Topola, y una aplicación de agenda se suscribe a los nacimientos, matrimonios y defunciones."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Genealogy: notable facts and stories are written about the people of the tree, and show on their sheet and in the My family of their descendants.",
+                "fr": "Généalogie : les faits notables et histoires s'écrivent sur les personnes de l'arbre, et s'affichent sur leur fiche et dans Ma famille de leurs descendants.",
+                "es": "Genealogía: los hechos notables e historias se escriben sobre las personas del árbol, y se muestran en su ficha y en Mi familia de sus descendientes."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Genealogy: each person has a printable book, their sheet with photos, their descendants and ancestors told over seven generations, and the photos and documents show with their thumbnail.",
+                "fr": "Généalogie : chaque personne a son livre à imprimer, sa fiche avec ses photos, ses descendants et ses ascendants racontés sur sept générations, et les photos et documents s'affichent avec leur miniature.",
+                "es": "Genealogía: cada persona tiene su libro para imprimir, su ficha con sus fotos, sus descendientes y ascendientes contados en siete generaciones, y las fotos y documentos se muestran con su miniatura."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Genealogy: each person has a sheet, and a member whose account is tied to who they are in the tree finds their close family and the coming birthdays on My family.",
+                "fr": "Généalogie : chaque personne a sa fiche, et un membre dont le compte est relié à sa fiche retrouve sa famille proche et les prochains anniversaires sur Ma famille.",
+                "es": "Genealogía: cada persona tiene su ficha, y un miembro cuya cuenta está vinculada a su ficha encuentra su familia cercana y los próximos cumpleaños en Mi familia."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Genealogy: the ancestor wheel of any person is printed as a PDF, on one poster or on A4 sheets to assemble with their plan.",
+                "fr": "Généalogie : la roue d'ascendance de n'importe quelle personne s'imprime en PDF, en une affiche ou en feuilles A4 à assembler avec leur plan.",
+                "es": "Genealogía: la rueda de ascendencia de cualquier persona se imprime en PDF, en un póster o en hojas A4 para montar con su plano."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Genealogy: the GEDCOM exported by the genealogy software is sent from the back office and becomes the tree of the site, an identical file changing nothing.",
+                "fr": "Généalogie : le GEDCOM exporté par le logiciel de généalogie s'envoie depuis le back-office et devient l'arbre du site, un fichier identique ne changeant rien.",
+                "es": "Genealogía: el GEDCOM exportado por el programa de genealogía se envía desde el back-office y se convierte en el árbol del sitio, sin que un archivo idéntico cambie nada."
+            }
+        ]
+    }
+]

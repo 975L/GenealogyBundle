@@ -1,0 +1,62 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Tests\Twig;
+
+use c975L\GenealogyBundle\Entity\Event;
+use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Gedcom\GedcomDate;
+use c975L\GenealogyBundle\Twig\GenealogyExtension;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Translation\Loader\XliffFileLoader;
+use Symfony\Component\Translation\Translator;
+
+class GenealogyExtensionTest extends TestCase
+{
+    private static function extension(): GenealogyExtension
+    {
+        $translator = new Translator('fr');
+        $translator->addLoader('xlf', new XliffFileLoader());
+        $translator->addResource('xlf', \dirname(__DIR__, 2) . '/translations/genealogy.fr.xlf', 'fr', 'genealogy');
+
+        return new GenealogyExtension($translator);
+    }
+
+    /** @return iterable<string, array{string, string}> */
+    public static function dates(): iterable
+    {
+        yield 'full' => ['26 DEC 1922', '26 décembre 1922'];
+        yield 'month' => ['JUN 1955', 'juin 1955'];
+        yield 'about' => ['ABT 1850', 'vers 1850'];
+        yield 'range' => ['BET 1895 AND 1900', 'entre 1895 et 1900'];
+        yield 'open range' => ['FROM 1949', 'à partir de 1949'];
+        yield 'period' => ['FROM 1949 TO 1951', 'de 1949 à 1951'];
+        yield 'before the Gregorian reform' => ['1 JAN 1500', '1 janvier 1500'];
+        yield 'within the ten days skipped' => ['10 OCT 1582', '10 octobre 1582'];
+        yield 'french calendar' => ['@#DFRENCH R@ 3 BRUM 12', '@#DFRENCH R@ 3 BRUM 12'];
+    }
+
+    #[DataProvider('dates')]
+    public function testDatesAreWrittenInTheReadersLanguage(string $raw, string $expected): void
+    {
+        $this->assertSame($expected, self::extension()->date(new Event('BIRT')->setDate(GedcomDate::parse($raw)), 'fr'));
+    }
+
+    public function testLifeSpans(): void
+    {
+        $extension = self::extension();
+
+        $this->assertSame('1922 – 2006', $extension->years(new Person('I1')->setLifeSpan(1922, 2006, true)));
+        $this->assertSame('1970', $extension->years(new Person('I2')->setLifeSpan(1970, null, false)));
+        $this->assertSame('† 1850', $extension->years(new Person('I3')->setLifeSpan(null, 1850, true)));
+        $this->assertSame('', $extension->years(new Person('I4')));
+    }
+}

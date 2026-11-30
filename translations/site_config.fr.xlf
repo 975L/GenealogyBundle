@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="fr" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Jeton secret de l'adresse /agenda/{jeton}.ics, à laquelle une application d'agenda s'abonne pour recevoir les naissances, mariages et décès de l'arbre. Vide : pas d'agenda.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Dossier du serveur qui contient les photos et documents de l'arbre, relatif au projet (ou chemin absolu). Les chemins du GEDCOM y sont cherchés.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Nom du dossier, dans les chemins des médias du GEDCOM, à partir duquel un chemin est gardé (par exemple Medias : /home/moi/Medias/Photos/a.jpg devient Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Jeton de l'agenda</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Dossier des médias</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Dossier des médias</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

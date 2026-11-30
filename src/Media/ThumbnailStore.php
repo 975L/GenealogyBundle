@@ -1,0 +1,120 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Media;
+
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Filesystem\Filesystem;
+
+// The thumbnails of the media, each named after the fingerprint of its source: made the first time it is asked for, served as it is afterwards, made again only once the file changes
+class ThumbnailStore
+{
+    // Raised whenever the way a thumbnail is drawn changes, so that every one is drawn again
+    private const int VERSION = 1;
+
+    private const int WIDTH = 400;
+
+    public const array EXTENSIONS = ['gif', 'jpeg', 'jpg', 'pdf', 'png', 'webp'];
+
+    public function __construct(
+        private readonly MediaFiles $mediaFiles,
+        #[Autowire('%kernel.project_dir%/var/genealogy/thumbnails')]
+        private readonly string $folder,
+    ) {
+    }
+
+    // The thumbnail of a media file, drawn when it is missing, null when the file is missing or cannot be drawn
+    public function get(string $path): ?string
+    {
+        $source = $this->mediaFiles->resolve($path);
+        if (null === $source || !self::canDraw($source)) {
+            return null;
+        }
+
+        $thumbnail = $this->folder . '/' . $this->fingerprint($path, $source) . '.jpg';
+        if (!is_file($thumbnail) && !$this->draw($source, $thumbnail)) {
+            return null;
+        }
+
+        return $thumbnail;
+    }
+
+    // Removes the thumbnails no media of the list leads to any more, and returns how many went
+    /** @param iterable<string> $paths */
+    public function prune(iterable $paths): int
+    {
+        $kept = [];
+        foreach ($paths as $path) {
+            $source = $this->mediaFiles->resolve($path);
+            if (null !== $source) {
+                $kept[$this->fingerprint($path, $source) . '.jpg'] = true;
+            }
+        }
+
+        $removed = 0;
+        foreach (glob($this->folder . '/*.jpg') ?: [] as $file) {
+            if (!isset($kept[basename($file)])) {
+                unlink($file);
+                ++$removed;
+            }
+        }
+
+        return $removed;
+    }
+
+    // Whether a thumbnail can be drawn at all: a picture or a PDF, and Imagick on the server
+    public static function canDraw(string $file): bool
+    {
+        return \extension_loaded('imagick') && \in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), self::EXTENSIONS, true);
+    }
+
+    // The media path, the size and date of its file and the drawing version: any of them changing names another thumbnail
+    private function fingerprint(string $path, string $source): string
+    {
+        return substr(hash('sha256', implode('|', [$path, (string) filesize($source), (string) filemtime($source), (string) self::VERSION])), 0, 32);
+    }
+
+    // The first page or the picture, turned upright, flattened on white and narrowed, written aside then moved in place so that a reader never meets half a file
+    private function draw(string $source, string $thumbnail): bool
+    {
+        $filesystem = new Filesystem();
+        $temporary = null;
+        try {
+            $image = new \Imagick();
+            if ('pdf' === strtolower(pathinfo($source, PATHINFO_EXTENSION))) {
+                $image->setResolution(100, 100);
+                $image->readImage($source . '[0]');
+            } else {
+                $image->readImage($source);
+                $image->autoOrient();
+            }
+            $image->setImageBackgroundColor('white');
+            $image = $image->mergeImageLayers(\Imagick::LAYERMETHOD_FLATTEN);
+            if ($image->getImageWidth() > self::WIDTH) {
+                $image->thumbnailImage(self::WIDTH, 0);
+            }
+            $image->setImageFormat('jpeg');
+            $image->setImageCompressionQuality(80);
+
+            $filesystem->mkdir($this->folder);
+            $temporary = $filesystem->tempnam($this->folder, 'thumbnail-', '.tmp');
+            $image->writeImage($temporary);
+            $filesystem->rename($temporary, $thumbnail, true);
+        } catch (\ImagickException) {
+            if (null !== $temporary) {
+                $filesystem->remove($temporary);
+            }
+
+            return false;
+        }
+
+        return true;
+    }
+}

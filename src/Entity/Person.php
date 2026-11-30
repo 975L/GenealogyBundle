@@ -1,0 +1,224 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Entity;
+
+use c975L\GenealogyBundle\Enum\Sex;
+use c975L\GenealogyBundle\Repository\PersonRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
+// A person of the tree as the last GEDCOM imported describes them, kept under the id of the genealogy software ("I0001") so that whatever points to them (a fact, an account) survives the next import
+#[ORM\Entity(repositoryClass: PersonRepository::class)]
+#[ORM\Table(name: 'genealogy_person')]
+#[ORM\Index(name: 'genealogy_person_surname', fields: ['surname'])]
+class Person implements \Stringable
+{
+    use TreeRecordTrait;
+
+    // What a route accepts as an id, any the import keeps but a slash or an at sign
+    public const string XREF_REQUIREMENT = '[^/@]{1,20}';
+
+    // The ids of the genealogy software tell case apart ("I1" and "i1" are two people), so do their columns
+    public const string XREF_COLLATION = 'utf8mb4_bin';
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    #[Assert\Length(max: 255)]
+    private string $givenNames = '';
+
+    #[ORM\Column(length: 120)]
+    #[Assert\Length(max: 120)]
+    private string $surname = '';
+
+    #[ORM\Column(enumType: Sex::class)]
+    private Sex $sex = Sex::Unknown;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $birthYear = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $deathYear = null;
+
+    // Whether the GEDCOM records a death, dated or not
+    #[ORM\Column]
+    private bool $deceased = false;
+
+    // The family this person is a child of, the first one the GEDCOM names
+    #[ORM\ManyToOne(inversedBy: 'children')]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    private ?Family $parentFamily = null;
+
+    /** @var list<string> */
+    #[ORM\Column]
+    private array $notes = [];
+
+    /** @var Collection<int, Event> */
+    #[ORM\OneToMany(targetEntity: Event::class, mappedBy: 'person', cascade: ['persist'], orphanRemoval: true)]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending])]
+    private Collection $events;
+
+    /** @var Collection<int, Media> */
+    #[ORM\ManyToMany(targetEntity: Media::class)]
+    #[ORM\JoinTable(name: 'genealogy_person_media')]
+    private Collection $media;
+
+    public function __construct(
+        #[ORM\Column(length: 20, unique: true, options: ['collation' => self::XREF_COLLATION])]
+        #[Assert\Length(max: 20)]
+        private string $xref,
+    ) {
+        $this->events = new ArrayCollection();
+        $this->media = new ArrayCollection();
+    }
+
+    public function __toString(): string
+    {
+        return $this->getFullName();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getXref(): string
+    {
+        return $this->xref;
+    }
+
+    public function getGivenNames(): string
+    {
+        return $this->givenNames;
+    }
+
+    // The first given name, the one the family uses
+    public function getFirstName(): string
+    {
+        return explode(' ', trim($this->givenNames))[0];
+    }
+
+    public function getSurname(): string
+    {
+        return $this->surname;
+    }
+
+    public function setName(string $givenNames, string $surname): static
+    {
+        $this->givenNames = mb_substr(trim($givenNames), 0, 255);
+        $this->surname = mb_substr(trim($surname), 0, 120);
+
+        return $this;
+    }
+
+    // Given names then surname, "?" when the GEDCOM names neither
+    public function getFullName(): string
+    {
+        $name = trim($this->givenNames . ' ' . $this->surname);
+
+        return '' !== $name ? $name : '?';
+    }
+
+    public function getSex(): Sex
+    {
+        return $this->sex;
+    }
+
+    public function setSex(Sex $sex): static
+    {
+        $this->sex = $sex;
+
+        return $this;
+    }
+
+    public function getBirthYear(): ?int
+    {
+        return $this->birthYear;
+    }
+
+    public function getDeathYear(): ?int
+    {
+        return $this->deathYear;
+    }
+
+    public function isDeceased(): bool
+    {
+        return $this->deceased;
+    }
+
+    public function setLifeSpan(?int $birthYear, ?int $deathYear, bool $deceased): static
+    {
+        $this->birthYear = $birthYear;
+        $this->deathYear = $deathYear;
+        $this->deceased = $deceased || null !== $deathYear;
+
+        return $this;
+    }
+
+    public function getParentFamily(): ?Family
+    {
+        return $this->parentFamily;
+    }
+
+    public function setParentFamily(?Family $parentFamily): static
+    {
+        $this->parentFamily = $parentFamily;
+
+        return $this;
+    }
+
+    public function getFather(): ?self
+    {
+        return $this->parentFamily?->getHusband();
+    }
+
+    public function getMother(): ?self
+    {
+        return $this->parentFamily?->getWife();
+    }
+
+    /** @return list<string> */
+    public function getNotes(): array
+    {
+        return $this->notes;
+    }
+
+    /** @param list<string> $notes */
+    public function setNotes(array $notes): static
+    {
+        $this->notes = $notes;
+
+        return $this;
+    }
+
+    /** @return Collection<int, Event> */
+    public function getEvents(): Collection
+    {
+        return $this->events;
+    }
+
+    // The events replaced as a whole, those of the previous import removed with their rows
+    /** @param list<Event> $events */
+    public function replaceEvents(array $events): static
+    {
+        $this->events->clear();
+        foreach ($events as $event) {
+            $this->events->add($event->setPerson($this)->setPosition($this->events->count()));
+        }
+
+        return $this;
+    }
+}

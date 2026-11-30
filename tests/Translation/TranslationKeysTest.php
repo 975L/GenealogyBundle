@@ -1,0 +1,113 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Tests\Translation;
+
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\GenealogyBundle\Gedcom\GedcomDate;
+use c975L\GenealogyBundle\Gedcom\RecordMapper;
+use c975L\GenealogyBundle\Management\GenealogyGuidedProjectProvider;
+use c975L\GenealogyBundle\Management\MenuProvider;
+use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+
+// Every key the code names is shipped in the three languages, and every key shipped is still named: read off the sources for the literal keys, off the providers for the keys they build
+class TranslationKeysTest extends TestCase
+{
+    /** @return iterable<string, array{string}> */
+    public static function locales(): iterable
+    {
+        foreach (['fr', 'en', 'es'] as $locale) {
+            yield $locale => [$locale];
+        }
+    }
+
+    #[DataProvider('locales')]
+    public function testEveryKeyIsShipped(string $locale): void
+    {
+        $catalogue = self::catalogue('genealogy', $locale);
+        $narration = self::catalogue('genealogy_narration', $locale);
+        $book = self::catalogue('genealogy_book+intl-icu', $locale);
+
+        foreach ($this->usedKeys() as $key) {
+            $domain = match (true) {
+                str_starts_with($key, 'narration.') => $narration,
+                str_starts_with($key, 'book.') => $book,
+                default => $catalogue,
+            };
+            $this->assertArrayHasKey($key, $domain, sprintf('"%s" is not shipped in %s.', $key, $locale));
+        }
+    }
+
+    public function testEveryKeyShippedIsUsed(): void
+    {
+        $used = array_flip($this->usedKeys());
+        foreach (['genealogy', 'genealogy_narration', 'genealogy_book+intl-icu'] as $domain) {
+            foreach (array_keys(self::catalogue($domain, 'en')) as $key) {
+                $this->assertArrayHasKey($key, $used, sprintf('"%s" ships "%s", which nothing names any more.', $domain, $key));
+            }
+        }
+    }
+
+    // The keys named in the sources and templates, plus those the menu and the guided projects build
+    /** @return list<string> */
+    private function usedKeys(): array
+    {
+        $keys = [];
+        $root = \dirname(__DIR__, 2);
+        foreach ([...glob($root . '/src/*/*.php') ?: [], ...glob($root . '/src/*/*/*.php') ?: [], ...glob($root . '/templates/*/*.twig') ?: []] as $file) {
+            preg_match_all("/['\"]((?:label|flash|description|narration)\\.[a-z0-9_]*genealogy[a-z0-9_]*|chart\\.[a-z0-9_]+|book\\.[a-z_]+)['\"]/", (string) file_get_contents($file), $matches);
+            $keys = [...$keys, ...$matches[1]];
+        }
+
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturn('ROLE_ADMIN');
+        $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
+        $urlGenerator->method('generate')->willReturn('/');
+        $adminUrlGenerator = $this->createStub(AdminUrlGeneratorInterface::class);
+        $adminUrlGenerator->method('unsetAll')->willReturnSelf();
+        $adminUrlGenerator->method('setController')->willReturnSelf();
+        $adminUrlGenerator->method('setAction')->willReturnSelf();
+        $adminUrlGenerator->method('generateUrl')->willReturn('/');
+        // The events and qualifiers the pages name by their GEDCOM tag (see GenealogyExtension::date())
+        foreach ([...RecordMapper::PERSON_EVENTS, ...RecordMapper::FAMILY_EVENTS] as $kind) {
+            $keys[] = 'event.' . $kind;
+        }
+        foreach ([...GedcomDate::QUALIFIERS, 'between_open', 'from_open'] as $qualifier) {
+            $keys[] = 'date.' . $qualifier;
+        }
+        foreach (new GenealogyGuidedProjectProvider($configService, $urlGenerator, $adminUrlGenerator)->getGuidedProjects() as $project) {
+            $keys[] = $project['label'];
+            $keys[] = $project['description'];
+            foreach ($project['steps'] as $step) {
+                array_push($keys, $step['label'], $step['description'], $step['narration']);
+            }
+        }
+        foreach (new MenuProvider($configService)->getMenus() as $menu) {
+            $keys[] = $menu['narration'] ?? '';
+        }
+
+        return array_values(array_unique(array_filter($keys)));
+    }
+
+    /** @return array<string, string> */
+    private static function catalogue(string $domain, string $locale): array
+    {
+        $xml = simplexml_load_file(\dirname(__DIR__, 2) . '/translations/' . $domain . '.' . $locale . '.xlf');
+        $catalogue = [];
+        foreach ($xml->file->body->{'trans-unit'} ?? [] as $unit) {
+            $catalogue[(string) $unit->source] = (string) $unit->target;
+        }
+
+        return $catalogue;
+    }
+}

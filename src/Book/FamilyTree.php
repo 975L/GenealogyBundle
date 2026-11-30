@@ -1,0 +1,95 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Book;
+
+use c975L\GenealogyBundle\Chart\AncestorTree;
+use c975L\GenealogyBundle\Entity\Family;
+use c975L\GenealogyBundle\Entity\Person;
+use Doctrine\ORM\EntityManagerInterface;
+
+// The whole tree in memory, read in two queries, so that walking a person's ancestors and descendants asks the database nothing more
+final class FamilyTree
+{
+    /** @var array<string, Person> */
+    private array $people = [];
+
+    /** @var array<int, list<array{spouse: ?Person, family: Family}>> */
+    private array $unions = [];
+
+    public static function load(EntityManagerInterface $entityManager): self
+    {
+        $tree = new self();
+        /** @var list<Person> $people */
+        $people = $entityManager->createQueryBuilder()
+            ->select('p', 'f')
+            ->from(Person::class, 'p')
+            ->leftJoin('p.parentFamily', 'f')
+            ->getQuery()
+            ->getResult();
+        foreach ($people as $person) {
+            $tree->people[$person->getXref()] = $person;
+        }
+
+        /** @var list<Family> $families */
+        $families = $entityManager->createQueryBuilder()
+            ->select('f')
+            ->from(Family::class, 'f')
+            ->orderBy('f.id', \SortDirection::Ascending)
+            ->getQuery()
+            ->getResult();
+        foreach ($families as $family) {
+            foreach ([$family->getHusband(), $family->getWife()] as $spouse) {
+                if (null !== $spouse) {
+                    $tree->unions[spl_object_id($spouse)][] = ['spouse' => $family->getSpouseOf($spouse), 'family' => $family];
+                }
+            }
+        }
+
+        return $tree;
+    }
+
+    public function get(string $xref): ?Person
+    {
+        return $this->people[$xref] ?? null;
+    }
+
+    // The unions a person founded, as husband or wife, each with the other spouse, in the order of the file
+    /** @return list<array{spouse: ?Person, family: Family}> */
+    public function unions(Person $person): array
+    {
+        return $this->unions[spl_object_id($person)] ?? [];
+    }
+
+    // The children of every union of a person
+    /** @return list<Person> */
+    public function children(Person $person): array
+    {
+        return self::childrenOf($this->unions($person));
+    }
+
+    // The children of these unions, union after union
+    /**
+     * @param list<array{spouse: ?Person, family: Family}> $unions
+     *
+     * @return list<Person>
+     */
+    public static function childrenOf(array $unions): array
+    {
+        return array_merge([], ...array_map(static fn (array $union): array => array_values($union['family']->getChildren()->toArray()), $unions));
+    }
+
+    // The ancestors by Sosa number, the person being 1, their father 2 and their mother 3, generation after generation
+    /** @return array<int, Person> */
+    public function ancestors(Person $person): array
+    {
+        return AncestorTree::of($person)->people;
+    }
+}

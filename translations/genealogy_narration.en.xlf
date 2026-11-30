@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="genealogy_narration.en.xlf">
+        <body>
+            <trans-unit id="V2EmoSm">
+                <source>narration.genealogy_accounts</source>
+                <target>Here you tie a member's account to their sheet in the tree.</target>
+            </trans-unit>
+            <trans-unit id="DX6_DjX">
+                <source>narration.genealogy_facts</source>
+                <target>Here, you tell the facts and stories of the people of the tree.</target>
+            </trans-unit>
+            <trans-unit id="2jUxUPA">
+                <source>narration.genealogy_gedcom</source>
+                <target>Here you send the GEDCOM file of your genealogy software, which becomes the tree of the site.</target>
+            </trans-unit>
+            <trans-unit id="We4DwVs">
+                <source>narration.guided_step_genealogy_account_open</source>
+                <target>Open Accounts and sheets, in the Genealogy section, then add a tie.</target>
+            </trans-unit>
+            <trans-unit id="CBChu6Y">
+                <source>narration.guided_step_genealogy_account_person</source>
+                <target>Type their name and pick their sheet in the tree.</target>
+            </trans-unit>
+            <trans-unit id="FkLNYK6">
+                <source>narration.guided_step_genealogy_account_save</source>
+                <target>Save.</target>
+            </trans-unit>
+            <trans-unit id="vgNNl1D">
+                <source>narration.guided_step_genealogy_account_user</source>
+                <target>Pick the member's account.</target>
+            </trans-unit>
+            <trans-unit id="QljHexw">
+                <source>narration.guided_step_genealogy_fact_content</source>
+                <target>Tell the fact.</target>
+            </trans-unit>
+            <trans-unit id="yxZD7lz">
+                <source>narration.guided_step_genealogy_fact_open</source>
+                <target>Open Notable facts, in the Genealogy section, then add a fact.</target>
+            </trans-unit>
+            <trans-unit id="6qjxJFY">
+                <source>narration.guided_step_genealogy_fact_person</source>
+                <target>Write the person's name.</target>
+            </trans-unit>
+            <trans-unit id="QKEOcpM">
+                <source>narration.guided_step_genealogy_fact_save</source>
+                <target>Save: the members see it at once.</target>
+            </trans-unit>
+            <trans-unit id="9jaqGoz">
+                <source>narration.guided_step_genealogy_fact_xref</source>
+                <target>Pick their sheet in the tree.</target>
+            </trans-unit>
+            <trans-unit id="UEwPeUG">
+                <source>narration.guided_step_genealogy_gedcom_done</source>
+                <target>The table below shows what the file brought.</target>
+            </trans-unit>
+            <trans-unit id="iLmQRYd">
+                <source>narration.guided_step_genealogy_gedcom_file</source>
+                <target>Pick the dot g e d file exported by your software.</target>
+            </trans-unit>
+            <trans-unit id="tG6CjhW">
+                <source>narration.guided_step_genealogy_gedcom_import</source>
+                <target>Click Import.</target>
+            </trans-unit>
+            <trans-unit id="_A49.Pp">
+                <source>narration.guided_step_genealogy_gedcom_open</source>
+                <target>Open the Tree screen, in the Genealogy section of the left column.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

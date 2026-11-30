@@ -1,0 +1,74 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Management;
+
+use c975L\ConfigBundle\Management\MenuProviderInterface;
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\GenealogyBundle\Controller\Management\GedcomController;
+use c975L\GenealogyBundle\Controller\Management\GenealogyAccountCrudController;
+use c975L\GenealogyBundle\Controller\Management\GenealogyFactCrudController;
+
+// The screen taking the GEDCOM, the facts written about the people, and the screen tying members' accounts to who they are in the tree: the tree itself is edited in the genealogy software, never here
+class MenuProvider implements MenuProviderInterface
+{
+    public function __construct(
+        private readonly ConfigServiceInterface $configService,
+    ) {
+    }
+
+    public function getMenuSection(): array
+    {
+        return [
+            'label' => 'label.genealogy',
+            'translation_domain' => 'genealogy',
+            'icon' => 'fas fa-sitemap',
+        ];
+    }
+
+    public function getMenus(): array
+    {
+        return [
+            'genealogy_gedcom' => [
+                'controller' => GedcomController::class,
+                'label' => 'label.genealogy_gedcom',
+                'narration' => 'narration.genealogy_gedcom',
+                'translation_domain' => 'genealogy',
+                'icon' => 'fas fa-file-import',
+                'description' => 'label.info_genealogy_gedcom',
+                'role' => (string) $this->configService->get('site-role-admin'),
+                'first' => true,
+            ],
+            'genealogy_fact' => [
+                'controller' => GenealogyFactCrudController::class,
+                'label' => 'label.genealogy_facts',
+                'narration' => 'narration.genealogy_facts',
+                'translation_domain' => 'genealogy',
+                'icon' => 'fas fa-feather',
+                'description' => 'label.info_genealogy_facts',
+                'role' => (string) $this->configService->get('site-role-editor'),
+            ],
+            'genealogy_account' => [
+                'controller' => GenealogyAccountCrudController::class,
+                'label' => 'label.genealogy_accounts',
+                'narration' => 'narration.genealogy_accounts',
+                'translation_domain' => 'genealogy',
+                'icon' => 'fas fa-user-tag',
+                'description' => 'label.info_genealogy_accounts',
+                'role' => (string) $this->configService->get('site-role-admin'),
+            ],
+        ];
+    }
+
+    public function getLinks(): array
+    {
+        return [];
+    }
+}
