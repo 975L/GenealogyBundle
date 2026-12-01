@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0
+
+Wheels kept as PDF, thumbnails and previews as WebP
+
+- Ancestor wheels kept as PDF beside the books (`WheelStore`), drawn ahead with them, until the next import (01/12/2026)
+- Thumbnails and previews drawn as WebP (`ThumbnailStore::webp()`), the JPEG ones pruned (01/12/2026)
+
 ## v1.1.1
 
 Folders under the documents search, pages without a repeated title

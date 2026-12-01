@@ -60,6 +60,6 @@ class ThumbnailsCommandTest extends TestCase
         $this->assertSame(Command::SUCCESS, $tester->execute([]));
         $this->assertStringContainsString('2 thumbnails ready, 1 unused removed.', $tester->getDisplay());
         $this->assertFileDoesNotExist($this->project . '/thumbnails/unused.jpg');
-        $this->assertCount(2, glob($this->project . '/thumbnails/*.jpg') ?: []);
+        $this->assertCount(2, glob($this->project . '/thumbnails/*.webp') ?: []);
     }
 }

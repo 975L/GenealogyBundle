@@ -3,6 +3,11 @@
         "date": "2026-12-01",
         "description": [
             {
+                "en": "Genealogy: every person's book and ancestor wheels are drawn ahead, so they open at once, and pictures are lighter.",
+                "fr": "Généalogie : le livre et les roues d'ascendants de chaque personne sont préparés d'avance et s'ouvrent aussitôt, et les images sont plus légères.",
+                "es": "Genealogía: el libro y las ruedas de antepasados de cada persona se preparan de antemano y se abren al instante, y las imágenes son más ligeras."
+            },
+            {
                 "en": "Genealogy: the « Documents » block lists the folders under its search, and the pages no longer repeat their title.",
                 "fr": "Généalogie : le block « Documents » liste les dossiers sous sa recherche, et les pages ne répètent plus leur titre.",
                 "es": "Genealogía: el bloque « Documentos » lista las carpetas bajo su búsqueda, y las páginas ya no repiten su título."

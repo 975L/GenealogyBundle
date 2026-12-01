@@ -43,7 +43,8 @@ class ThumbnailStoreTest extends TestCase
         $thumbnail = (string) $this->thumbnailStore->get('Photos/item-1.png');
 
         $this->assertFileExists($thumbnail);
-        $this->assertStringEndsWith('.jpg', $thumbnail);
+        $this->assertStringEndsWith('.webp', $thumbnail);
+        $this->assertSame('image/webp', mime_content_type($thumbnail));
         $this->assertSame(400, getimagesize($thumbnail)[0] ?? null);
 
         // Drawn once: the file met again is the same, untouched
@@ -65,6 +66,17 @@ class ThumbnailStoreTest extends TestCase
         $this->assertSame(1, $this->thumbnailStore->prune(['Photos/item-1.png']));
         $this->assertFileDoesNotExist($first);
         $this->assertFileExists($second);
+    }
+
+    // A JPEG thumbnail left from before the WebP ones goes at the next prune
+    public function testAJpegThumbnailLeftFromBeforeIsPruned(): void
+    {
+        $kept = (string) $this->thumbnailStore->get('Photos/item-1.png');
+        new Filesystem()->dumpFile($this->project . '/thumbnails/item-1.jpg', 'legacy');
+
+        $this->assertSame(1, $this->thumbnailStore->prune(['Photos/item-1.png']));
+        $this->assertFileExists($kept);
+        $this->assertFileDoesNotExist($this->project . '/thumbnails/item-1.jpg');
     }
 
     public function testNothingIsDrawnForAMissingFileOrAnotherKind(): void

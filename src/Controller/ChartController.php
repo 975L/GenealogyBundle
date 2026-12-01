@@ -11,14 +11,12 @@
 namespace c975L\GenealogyBundle\Controller;
 
 use c975L\GenealogyBundle\Chart\PreviewStore;
-use c975L\GenealogyBundle\Chart\WheelPdf;
+use c975L\GenealogyBundle\Chart\WheelStore;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\UiBundle\Service\PrivateFileResponseFactoryInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -32,7 +30,7 @@ class ChartController extends AbstractController
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
-        private readonly WheelPdf $wheelPdf,
+        private readonly WheelStore $wheelStore,
         private readonly PreviewStore $previewStore,
         private readonly PrivateFileResponseFactoryInterface $privateFileResponseFactory,
     ) {
@@ -47,7 +45,7 @@ class ChartController extends AbstractController
     )]
     public function wheel(string $xref): Response
     {
-        return $this->pdf($this->wheelPdf->poster($this->person($xref)), 'roue-' . $xref . '.pdf');
+        return $this->storedWheel(WheelStore::WHEEL, $xref, 'roue-' . $xref . '.pdf');
     }
 
     // SHEETS - an assembly plan, then the A4 sheets that overlap
@@ -59,7 +57,7 @@ class ChartController extends AbstractController
     )]
     public function wheelSheets(string $xref): Response
     {
-        return $this->pdf($this->wheelPdf->sheets($this->person($xref)), 'roue-' . $xref . '-a4.pdf');
+        return $this->storedWheel(WheelStore::WHEEL_SHEETS, $xref, 'roue-' . $xref . '-a4.pdf');
     }
 
     // RELIABILITY - the ancestors generation after generation, each marked by how well the sources prove them, and the dates to check
@@ -98,30 +96,11 @@ class ChartController extends AbstractController
         return $response;
     }
 
-    // The person asked for, every person and family loaded in one query beforehand so that climbing the ancestors asks the database nothing more
-    private function person(string $xref): Person
+    // A wheel kept as PDF, drawn the first time it is asked for after an import, opened in the browser under its file name
+    private function storedWheel(string $kind, string $xref, string $fileName): Response
     {
-        $people = $this->entityManager->createQueryBuilder()
-            ->select('p', 'f')
-            ->from(Person::class, 'p')
-            ->leftJoin('p.parentFamily', 'f')
-            ->getQuery()
-            ->getResult();
-        foreach ($people as $person) {
-            if ($person instanceof Person && $xref === $person->getXref()) {
-                return $person;
-            }
-        }
+        $wheel = $this->wheelStore->get($kind, $xref) ?? throw $this->createNotFoundException();
 
-        throw $this->createNotFoundException();
-    }
-
-    // A PDF opened in the browser under its file name
-    private function pdf(string $content, string $fileName): Response
-    {
-        return new Response($content, Response::HTTP_OK, [
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => HeaderUtils::makeDisposition(ResponseHeaderBag::DISPOSITION_INLINE, $fileName),
-        ]);
+        return $this->privateFileResponseFactory->createInlineResponse($wheel, $fileName) ?? throw $this->createNotFoundException();
     }
 }

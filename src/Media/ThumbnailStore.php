@@ -17,7 +17,7 @@ use Symfony\Component\Filesystem\Filesystem;
 class ThumbnailStore
 {
     // Raised whenever the way a thumbnail is drawn changes, so that every one is drawn again
-    private const int VERSION = 1;
+    private const int VERSION = 2;
 
     private const int WIDTH = 400;
 
@@ -38,7 +38,7 @@ class ThumbnailStore
             return null;
         }
 
-        $thumbnail = $this->folder . '/' . $this->fingerprint($path, $source) . '.jpg';
+        $thumbnail = $this->folder . '/' . $this->fingerprint($path, $source) . '.webp';
         if (!is_file($thumbnail) && !$this->draw($source, $thumbnail)) {
             return null;
         }
@@ -54,12 +54,13 @@ class ThumbnailStore
         foreach ($paths as $path) {
             $source = $this->mediaFiles->resolve($path);
             if (null !== $source) {
-                $kept[$this->fingerprint($path, $source) . '.jpg'] = true;
+                $kept[$this->fingerprint($path, $source) . '.webp'] = true;
             }
         }
 
         $removed = 0;
-        foreach (glob($this->folder . '/*.jpg') ?: [] as $file) {
+        // The JPEG thumbnails drawn before the WebP ones go with the rest
+        foreach (glob($this->folder . '/*.{jpg,webp}', \GLOB_BRACE) ?: [] as $file) {
             if (!isset($kept[basename($file)])) {
                 unlink($file);
                 ++$removed;
@@ -104,13 +105,23 @@ class ThumbnailStore
         return $image;
     }
 
-    // The thumbnail drawn by jpeg(), written aside then moved in place so that a reader never meets half a file
+    // The picture drawn by jpeg() as a WebP, lighter for the same look, for the pages and the books
+    /** @throws \ImagickException */
+    public static function webp(string $source, int $width, int $resolution = 100): \Imagick
+    {
+        $image = self::jpeg($source, $width, $resolution);
+        $image->setImageFormat('webp');
+
+        return $image;
+    }
+
+    // The thumbnail drawn by webp(), written aside then moved in place so that a reader never meets half a file
     private function draw(string $source, string $thumbnail): bool
     {
         $filesystem = new Filesystem();
         $temporary = null;
         try {
-            $image = self::jpeg($source, self::WIDTH);
+            $image = self::webp($source, self::WIDTH);
 
             $filesystem->mkdir($this->folder);
             $temporary = $filesystem->tempnam($this->folder, 'thumbnail-', '.tmp');

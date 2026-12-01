@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Tests\Controller;
 use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Chart\WheelPdf;
+use c975L\GenealogyBundle\Chart\WheelStore;
 use c975L\GenealogyBundle\Controller\ChartController;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -65,8 +66,9 @@ class ChartControllerTest extends BookTestCase
     {
         $response = $this->controller()->preview('roue', 'I1');
         $this->assertInstanceOf(BinaryFileResponse::class, $response);
-        $this->assertSame('image/jpeg', mime_content_type($response->getFile()->getPathname()));
-        $this->assertCount(1, glob($this->folder . '/apercus/roue-I1-*.jpg') ?: []);
+        $this->assertSame('image/webp', mime_content_type($response->getFile()->getPathname()));
+        $this->assertCount(1, glob($this->folder . '/apercus/roue-I1-*.webp') ?: []);
+        $this->assertCount(1, glob($this->folder . '/livres/roue-I1-*.pdf') ?: []);
 
         $book = $this->controller()->preview('livre', 'I1');
         $this->assertSame('image/gif', $book->headers->get('Content-Type'));
@@ -74,12 +76,30 @@ class ChartControllerTest extends BookTestCase
         $this->assertSame('image/gif', $this->controller()->preview('roue', 'I999')->headers->get('Content-Type'));
     }
 
+    // The wheels kept as PDF beside the books, drawn once, and none for someone the tree does not hold
+    public function testTheWheelsAreKept(): void
+    {
+        $poster = $this->controller()->wheel('I1');
+        $sheets = $this->controller()->wheelSheets('I1');
+
+        $this->assertInstanceOf(BinaryFileResponse::class, $poster);
+        $this->assertSame('application/pdf', mime_content_type($poster->getFile()->getPathname()));
+        $this->assertStringContainsString('roue-I1.pdf', (string) $poster->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('roue-I1-a4.pdf', (string) $sheets->headers->get('Content-Disposition'));
+        $this->assertCount(1, glob($this->folder . '/livres/roue-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/livres/roue-a4-I1-*.pdf') ?: []);
+
+        $this->expectException(NotFoundHttpException::class);
+        $this->controller()->wheel('I999');
+    }
+
     private function controller(): ChartController
     {
         $wheelPdf = new WheelPdf(TestTwig::translator());
         $pdfGenerator = $this->createStub(PdfGeneratorInterface::class);
         $bookStore = new BookStore($this->entityManager, $this->builder(), $pdfGenerator, new LockFactory(new InMemoryStore()), TestTwig::translator(), $this->cover(''), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/livres', $this->folder);
-        $controller = new ChartController($this->entityManager, $wheelPdf, new PreviewStore($this->entityManager, $wheelPdf, $bookStore, $this->folder . '/apercus'), new PrivateFileResponseFactory());
+        $wheelStore = new WheelStore($this->entityManager, $wheelPdf, $this->folder . '/livres');
+        $controller = new ChartController($this->entityManager, $wheelStore, new PreviewStore($wheelStore, $bookStore, $this->folder . '/apercus'), new PrivateFileResponseFactory());
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $this->entityManager));
         $controller->setContainer($container);

@@ -1,0 +1,66 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Tests\Chart;
+
+use c975L\GenealogyBundle\Chart\WheelPdf;
+use c975L\GenealogyBundle\Chart\WheelStore;
+use c975L\GenealogyBundle\Entity\ImportLog;
+use c975L\GenealogyBundle\Tests\Book\BookTestCase;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use Symfony\Component\Filesystem\Filesystem;
+
+// A wheel is drawn once and kept, drawn again under another name after an import, the previous one removed, and none for someone the tree does not hold
+#[RequiresPhpExtension('pdo_sqlite')]
+class WheelStoreTest extends BookTestCase
+{
+    private string $folder;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->folder = sys_get_temp_dir() . '/genealogy-wheels-' . bin2hex(random_bytes(4));
+    }
+
+    protected function tearDown(): void
+    {
+        new Filesystem()->remove($this->folder);
+    }
+
+    public function testAWheelIsKeptUntilTheNextImport(): void
+    {
+        $store = new WheelStore($this->entityManager, new WheelPdf(TestTwig::translator()), $this->folder);
+
+        $first = (string) $store->get(WheelStore::WHEEL, 'I1');
+        $this->assertStringStartsWith('%PDF', (string) file_get_contents($first));
+        touch($first, 1000);
+        $this->assertSame($first, $store->get(WheelStore::WHEEL, 'I1'));
+        clearstatcache();
+        $this->assertSame(1000, filemtime($first));
+
+        $this->entityManager->persist(new ImportLog('item-1', []));
+        $this->entityManager->flush();
+        $second = (string) $store->get(WheelStore::WHEEL, 'I1');
+
+        $this->assertNotSame($first, $second);
+        $this->assertFileDoesNotExist($first);
+        $this->assertCount(1, glob($this->folder . '/roue-I1-*.pdf') ?: []);
+    }
+
+    public function testNoWheelForSomeoneUnknownOrAnotherKind(): void
+    {
+        $store = new WheelStore($this->entityManager, new WheelPdf(TestTwig::translator()), $this->folder);
+
+        $this->assertNull($store->get(WheelStore::WHEEL, 'I999'));
+        $this->assertNull($store->get('livre', 'I1'));
+        $this->assertDirectoryDoesNotExist($this->folder);
+    }
+}
