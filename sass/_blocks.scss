@@ -56,3 +56,17 @@
 :is(.genealogy-featured, .genealogy-media) .portfolio-grid {
     padding-top: 0;
 }
+
+// The folders of documents as a row of buttons under the search, side by side and wrapping on a phone; read inside its section to outweigh the layout the theme gives a <nav>
+.genealogy-documents .genealogy-document-folders {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75em;
+    margin-top: 1.5em;
+}
+
+// Each button its own width, the theme centring a lone button by its margins
+.genealogy-documents .genealogy-document-folders .btn {
+    margin: 0;
+}

@@ -8,7 +8,7 @@
     {# The tree around the person drawn on the server as an SVG at its own size, scrolled sideways when wider than the page and first centred on the person: a click on someone opens the tree around them, an arrow telling where it goes on #}
     <section class="block-section genealogy-chart">
         <div class="section-wrap">
-            {{ include('@c975LUi/components/Section/_head.html.twig', {title: person.fullName, eyebrow: 'label.genealogy_tree_chart'|trans}) }}
+            {{ include('@c975LUi/components/Section/_head.html.twig', {title: person.fullName, eyebrow: ''}) }}
             <p>{{ 'label.genealogy_tree_chart_help'|trans }} <a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'label.genealogy_tree_open_sheet'|trans }}</a></p>
             <div class="genealogy-chart__scroll">
                 <svg class="genealogy-chart__drawing" viewBox="0 0 {{ chart.width }} {{ chart.height }}" width="{{ chart.width }}" height="{{ chart.height }}" role="img" aria-label="{{ 'label.genealogy_tree_chart'|trans }} - {{ person.fullName }}">

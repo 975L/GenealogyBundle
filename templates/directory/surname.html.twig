@@ -8,7 +8,6 @@
     <div class="blocks blocks--tight">
         <section class="block-section genealogy-surname">
             <div class="section-wrap">
-                {{ include('@c975LUi/components/Section/_head.html.twig', {title: surname, eyebrow: 'label.genealogy_surnames'|trans}) }}
                 {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_search_found'|trans({'%count%': people|length}), people: people}) }}
                 <p><a href="{{ path('genealogy_surnames') }}">{{ 'label.genealogy_surnames_all'|trans }}</a></p>
             </div>

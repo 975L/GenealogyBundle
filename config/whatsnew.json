@@ -3,6 +3,11 @@
         "date": "2026-12-01",
         "description": [
             {
+                "en": "Genealogy: the « Documents » block lists the folders under its search, and the pages no longer repeat their title.",
+                "fr": "Généalogie : le block « Documents » liste les dossiers sous sa recherche, et les pages ne répètent plus leur titre.",
+                "es": "Genealogía: el bloque « Documentos » lista las carpetas bajo su búsqueda, y las páginas ya no repiten su título."
+            },
+            {
                 "en": "Genealogy: a guided project shows how to compose the cover of the family books, and a book opens faster once drawn.",
                 "fr": "Généalogie : un projet guidé montre comment composer la couverture des livres de la famille, et un livre déjà dessiné s'ouvre plus vite.",
                 "es": "Genealogía: un proyecto guiado muestra cómo componer la portada de los libros de la familia, y un libro ya dibujado se abre más rápido."

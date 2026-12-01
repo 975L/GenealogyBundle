@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Twig;
 
+use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Attribute\AsTwigFilter;
@@ -24,7 +25,16 @@ class DocumentExtension
     public function __construct(
         private readonly MediaFiles $mediaFiles,
         private readonly TranslatorInterface $translator,
+        private readonly DocumentLibrary $documentLibrary,
     ) {
+    }
+
+    // The folders of documents, for the block « Documents » to open each of them
+    /** @return list<string> */
+    #[AsTwigFunction('genealogy_document_folders')]
+    public function folders(): array
+    {
+        return $this->documentLibrary->folders();
     }
 
     /** @return list<\SplFileInfo> */

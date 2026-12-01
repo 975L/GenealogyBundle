@@ -10,7 +10,6 @@
     <div class="blocks blocks--tight">
         <section class="block-section genealogy-book-waiting">
             <div class="section-wrap">
-                {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_book_waiting'|trans, eyebrow: ''}) }}
                 {% if step == 'failed' %}
                     <p>{{ 'label.genealogy_book_failed'|trans }}</p>
                     <form method="post" action="{{ path('genealogy_book_retry', {xref: person.xref}) }}">

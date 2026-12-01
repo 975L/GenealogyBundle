@@ -8,7 +8,6 @@
     <div class="blocks blocks--tight">
         <section class="block-section genealogy-surnames">
             <div class="section-wrap">
-                {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_surnames'|trans, eyebrow: ''}) }}
                 {{ include('@c975LGenealogy/directory/_letters.html.twig', {letters: letters|keys}) }}
                 {% for letter, surnames in letters %}
                     <h3 id="lettre-{{ letter }}">{{ letter }}</h3>

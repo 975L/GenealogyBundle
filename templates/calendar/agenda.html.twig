@@ -10,7 +10,6 @@
         {% set signs = {BIRT: '°', MARR: '⚭', DEAT: '†'} %}
         <section class="block-section genealogy-agenda">
             <div class="section-wrap">
-                {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_agenda'|trans, eyebrow: ''}) }}
                 {# The way back and forth from month to month #}
                 <nav class="genealogy-agenda__move">
                     <a href="{{ path('genealogy_agenda', {date: agenda.previous|date('Y-m-d')}) }}" rel="nofollow" aria-label="{{ 'label.genealogy_agenda_previous'|trans }}">&larr;</a>

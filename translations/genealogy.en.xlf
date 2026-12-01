@@ -42,10 +42,6 @@
                 <source>chart.reliability_generation_title</source>
                 <target>Generation %generation%</target>
             </trans-unit>
-            <trans-unit id="nIIl6rm">
-                <source>chart.reliability_heading</source>
-                <target>Reliability of the ancestors</target>
-            </trans-unit>
             <trans-unit id="bcWnqk8">
                 <source>chart.reliability_intro</source>
                 <target>Each ancestor is marked by the sources the GEDCOM cites on their sheet, their events and their unions.</target>
@@ -528,7 +524,7 @@
             </trans-unit>
             <trans-unit id="rz9q_bZ">
                 <source>label.genealogy_block_documents_description</source>
-                <target>The search of the documents by name, shown to members only.</target>
+                <target>The search of the documents by name, then their folders, shown to members only.</target>
             </trans-unit>
             <trans-unit id="Eia6N1E">
                 <source>label.genealogy_block_exports</source>

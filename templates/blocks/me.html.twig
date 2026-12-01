@@ -7,7 +7,8 @@
     {% set anchor = anchor_id|default('') ?: 'ma-fiche' %}
     <section class="block-section genealogy-me" id="{{ anchor }}">
         <div class="section-wrap">
-            {{ include('@c975LGenealogy/blocks/_head.html.twig', {title: title|default('') ?: 'label.genealogy_my_sheet'|trans}) }}
+            {# Headless on its own page, whose title already names it #}
+            {% if not headless|default(false) %}{{ include('@c975LGenealogy/blocks/_head.html.twig', {title: title|default('') ?: 'label.genealogy_my_sheet'|trans}) }}{% endif %}
             {% if me and not changing %}
                 <p class="genealogy-me__tie">{{ 'label.genealogy_tied_to'|trans({'%name%': me.fullName}) }} <a href="?changer=1#{{ anchor }}" rel="nofollow">{{ 'label.genealogy_change_tie'|trans }}</a></p>
                 <p>

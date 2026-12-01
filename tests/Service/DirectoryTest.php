@@ -63,7 +63,6 @@ class DirectoryTest extends BookTestCase
         $html = TestTwig::create()->render('@c975LGenealogy/directory/place.html.twig', ['place' => new Place('Nowhere'), 'events' => []]);
 
         $this->assertStringNotContainsString('ui-map', $html);
-        $this->assertStringContainsString('Nowhere', $html);
     }
 
     /**

@@ -9,7 +9,6 @@
     <div class="blocks blocks--tight">
         <section class="block-section genealogy-document">
             <div class="section-wrap">
-                {{ include('@c975LUi/components/Section/_head.html.twig', {title: title, eyebrow: folder}) }}
                 <nav class="genealogy-document__nav">
                     {% if neighbours.previous %}<a class="btn btn-secondary" rel="prev" href="{{ path('genealogy_document', {folder: folder|lower, name: neighbours.previous}) }}" aria-label="{{ 'label.genealogy_document_previous'|trans }}">&lsaquo;</a>{% endif %}
                     <a class="btn btn-primary" href="{{ path('genealogy_document_folder', {folder: folder|lower}) }}">{{ folder }}</a>

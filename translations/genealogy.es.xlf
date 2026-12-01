@@ -42,10 +42,6 @@
                 <source>chart.reliability_generation_title</source>
                 <target>Generación %generation%</target>
             </trans-unit>
-            <trans-unit id="nIIl6rm">
-                <source>chart.reliability_heading</source>
-                <target>Fiabilidad de los ascendientes</target>
-            </trans-unit>
             <trans-unit id="bcWnqk8">
                 <source>chart.reliability_intro</source>
                 <target>Cada ascendiente se marca según las fuentes que el GEDCOM cita en su ficha, sus eventos y sus uniones.</target>
@@ -528,7 +524,7 @@
             </trans-unit>
             <trans-unit id="rz9q_bZ">
                 <source>label.genealogy_block_documents_description</source>
-                <target>La búsqueda de los documentos por nombre, mostrada solo a los miembros.</target>
+                <target>La búsqueda de los documentos por nombre, y luego sus carpetas, mostrada solo a los miembros.</target>
             </trans-unit>
             <trans-unit id="Eia6N1E">
                 <source>label.genealogy_block_exports</source>

@@ -292,7 +292,7 @@ All are `ROLE_USER` and never kept by the browser, the saves privately for an ho
 
 `genealogy-exports-folder` (relative to the project, or absolute, `private/medias/genealogy/sauvegardes` by default) names the folder the genealogy software's saves and exports are sent to, by FTP like the media, and the bundle offers whatever it finds there: only its files with the extension of a save (`ged`, `gramps`, `gpkg`, `csv`, `pdf`, `vcs`, `ics`, `zip`) are offered, never a database copy left beside them.
 
-Three blocks place them on a page, each drawn for members only and never cached: « Documents » (`genealogy_documents`) the search showing the documents found as the member types (the folders being listed on the bundle's page `/documents`), « Featured documents » (`genealogy_featured_documents`) documents given by their path with a caption, « Saves and exports » (`genealogy_exports`) the saves as large download buttons with their use, size and day, nothing at all without any.
+Three blocks place them on a page, each drawn for members only and never cached: « Documents » (`genealogy_documents`) the search showing the documents found as the member types, then the folders each opening its listing, « Featured documents » (`genealogy_featured_documents`) documents given by their path with a caption, « Saves and exports » (`genealogy_exports`) the saves as large download buttons with their use, size and day, nothing at all without any.
 
 ## Book
 

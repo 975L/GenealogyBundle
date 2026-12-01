@@ -6,5 +6,5 @@
 
 {% block content %}
     {# The member finds themselves in the tree and says so, the block « My sheet » drawn on its own page #}
-    {{ include('@c975LGenealogy/blocks/me.html.twig') }}
+    {{ include('@c975LGenealogy/blocks/me.html.twig', {headless: true}) }}
 {% endblock %}

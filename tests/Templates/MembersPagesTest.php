@@ -112,13 +112,13 @@ class MembersPagesTest extends TestCase
     // The block « My sheet »: the sheet and the tree of a tied member with the way to change it, the search and the choice otherwise, nothing for a visitor
     public function testTheMySheetBlock(): void
     {
-        $render = function (?string $xref, array $query, bool $member = true): string {
+        $render = function (?string $xref, array $query, bool $member = true, bool $headless = false): string {
             $twig = TestTwig::create(null, $this->entityManager);
             $twig->addGlobal('app', ['request' => new Request($query)]);
             $twig->addFunction(new TwigFunction('is_granted', static fn (): bool => $member));
             $twig->addGlobal('test_me', null !== $xref ? $this->person($xref) : null);
 
-            return $twig->render('@c975LGenealogy/blocks/me.html.twig', ['block' => null]);
+            return $twig->render('@c975LGenealogy/blocks/me.html.twig', ['block' => null, 'headless' => $headless]);
         };
 
         $tied = $render('I1', []);
@@ -126,6 +126,9 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_person/I1"', $tied);
         $this->assertStringContainsString('href="/genealogy_tree/I1"', $tied);
         $this->assertStringContainsString('href="?changer=1#ma-fiche"', $tied);
+        $this->assertStringContainsString('section-head', $tied);
+        // Headless on its own page, whose title already names it
+        $this->assertStringNotContainsString('section-head', $render('I1', [], true, true));
 
         $unlinked = $render(null, ['qui' => 'martin']);
         $this->assertStringContainsString('data-model="debounce(300)|query"', $unlinked);
@@ -148,7 +151,6 @@ class MembersPagesTest extends TestCase
     {
         $html = TestTwig::create(null, $this->entityManager)->render('@c975LGenealogy/reliability/reliability.html.twig', ['person' => $this->person('I1')]);
 
-        $this->assertStringContainsString('Fiabilité des ascendants', $html);
         $this->assertStringContainsString('id="generation-2"', $html);
         $this->assertStringContainsString('/genealogy_person/I6', $html);
         $this->assertStringContainsString('Dates à vérifier', $html);
@@ -174,6 +176,8 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('#lettre-M">M</a>', $html);
         $this->assertStringContainsString('/genealogy_places/#lettre-G">G</a>', $html);
         $this->assertStringNotContainsString('genealogy_document_folder', $html);
+        // The letters of the places above their map, seen without scrolling past it
+        $this->assertLessThan(strpos($html, 'ui-map'), strpos($html, '/genealogy_places/#lettre-G'));
 
         $empty = $this->twig->render('@c975LGenealogy/directory/explore.html.twig', ['letters' => [], 'places' => [], 'placeLetters' => []]);
         $this->assertStringNotContainsString('genealogy-surnames', $empty);
@@ -232,7 +236,8 @@ class MembersPagesTest extends TestCase
             $this->assertStringContainsString('data-model="debounce(300)|query"', $documents);
             $this->assertStringContainsString('<div class="genealogy-block__intro"><div>Find a document', $documents);
             $this->assertStringNotContainsString('<script>', $documents);
-            $this->assertStringNotContainsString('/genealogy_document_folder/', $documents);
+            $this->assertStringContainsString('href="/genealogy_document_folder/records"', $documents);
+            $this->assertStringNotContainsString('genealogy-document-folders', $twig->render('@c975LGenealogy/document/_folders.html.twig', ['folders' => []]));
             $featured = $twig->render('@c975LGenealogy/blocks/featured_documents.html.twig', ['block' => null, 'items' => [['path' => 'Records/item-1.jpg', 'label' => 'A record'], ['path' => 'Records/item-2.jpg', 'label' => null]]]);
             $this->assertStringContainsString('A record', $featured);
             $this->assertStringContainsString('item-2.jpg', $featured);

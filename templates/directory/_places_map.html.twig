@@ -1,4 +1,4 @@
-{# The map of every located place, picked by its first letters, each point opening its place #}
+{# The map of every located place, picked by its first letters, each point opening its place; titled unless the page heads it already (mapTitle empty) #}
 {% trans_default_domain 'genealogy' %}
 {% set points = places|filter(item => item.place.latitude is not null and item.place.longitude is not null)|map(item => {label: item.place.name, latitude: item.place.latitude, longitude: item.place.longitude, text: 'label.genealogy_place_events'|trans({'%count%': item.events}), url: path('genealogy_place', {id: item.place.id})}) %}
-{{ include('@c975LUi/components/Map/Map.html.twig', {points: points, title: 'label.genealogy_places'|trans, height: 'large', list: 'select', zoom: 6}) }}
+{{ include('@c975LUi/components/Map/Map.html.twig', {points: points, title: mapTitle is defined ? mapTitle : 'label.genealogy_places'|trans, height: 'large', list: 'select', zoom: 6}) }}

@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Tests\Twig;
 
+use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use c975L\GenealogyBundle\Twig\DocumentExtension;
@@ -48,8 +49,16 @@ class DocumentExtensionTest extends TestCase
         $this->assertNull($this->extension()->exportUse(new \SplFileInfo('/tmp/item-1.zip')));
     }
 
-    private function extension(): DocumentExtension
+    public function testTheFoldersAreThoseOfTheLibrary(): void
     {
-        return new DocumentExtension($this->createStub(MediaFiles::class), TestTwig::translator());
+        $library = $this->createStub(DocumentLibrary::class);
+        $library->method('folders')->willReturn(['Records', 'catalog']);
+
+        $this->assertSame(['Records', 'catalog'], $this->extension($library)->folders());
+    }
+
+    private function extension(?DocumentLibrary $library = null): DocumentExtension
+    {
+        return new DocumentExtension($this->createStub(MediaFiles::class), TestTwig::translator(), $library ?? $this->createStub(DocumentLibrary::class));
     }
 }

@@ -1,6 +1,8 @@
-{# The folders of documents as buttons, each opening its own listing #}
-<nav class="genealogy-document-folders">
-    {% for name in folders %}
-        <a class="btn btn-primary" href="{{ path('genealogy_document_folder', {folder: name|lower}) }}">{{ name }}</a>
-    {% endfor %}
-</nav>
+{# The folders of documents as buttons, each opening its own listing, nothing without any #}
+{% if folders is not empty %}
+    <nav class="genealogy-document-folders">
+        {% for name in folders %}
+            <a class="btn btn-primary" href="{{ path('genealogy_document_folder', {folder: name|lower}) }}">{{ name }}</a>
+        {% endfor %}
+    </nav>
+{% endif %}

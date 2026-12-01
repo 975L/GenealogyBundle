@@ -8,7 +8,6 @@
     <div class="blocks blocks--tight">
         <section class="block-section genealogy-documents">
             <div class="section-wrap">
-                {{ include('@c975LUi/components/Section/_head.html.twig', {title: title, eyebrow: ''}) }}
                 <p><a href="{{ path('genealogy_documents') }}">{{ 'label.genealogy_documents_back'|trans }}</a></p>
                 {{ component('c975LGenealogy:DocumentSearch', {action: path('genealogy_document_folder', {folder: folder|lower}), folder: folder, query: query}) }}
                 {% if query is empty %}

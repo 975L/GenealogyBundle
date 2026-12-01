@@ -12,7 +12,6 @@
             {% set marks = {proven: '🟢', sourced: '🟡', unsourced: '🔴'} %}
             <section class="block-section genealogy-reliability">
                 <div class="section-wrap">
-                    {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'chart.reliability_heading'|trans, eyebrow: person.fullName}) }}
                     <p>{{ 'chart.reliability_intro'|trans }}</p>
                     <ul class="genealogy-reliability__legend">
                         {% for level, mark in marks %}

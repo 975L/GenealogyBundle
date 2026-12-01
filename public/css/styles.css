@@ -309,4 +309,16 @@
   padding-top: 0;
 }
 
+.genealogy-documents .genealogy-document-folders {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75em;
+  margin-top: 1.5em;
+}
+
+.genealogy-documents .genealogy-document-folders .btn {
+  margin: 0;
+}
+
 /*# sourceMappingURL=styles.css.map */

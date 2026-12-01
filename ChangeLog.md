@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.1
+
+Folders under the documents search, pages without a repeated title
+
+- Folders of documents under the search of the block « Documents », Twig function `genealogy_document_folders` back (01/12/2026)
+- « Explore »: the letters of the places above their map (01/12/2026)
+- Pages of the bundle no longer repeating their title in their first section (01/12/2026)
+
 ## v1.1.0
 
 Tree, documents, sources, agenda and book cover

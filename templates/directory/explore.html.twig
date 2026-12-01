@@ -8,7 +8,7 @@
     <div class="blocks blocks--tight">
         <section class="block-section genealogy-search">
             <div class="section-wrap">
-                {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_search'|trans, eyebrow: 'label.genealogy_explore'|trans}) }}
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_search'|trans, eyebrow: ''}) }}
                 {{ component('c975LGenealogy:PersonSearch') }}
             </div>
         </section>
@@ -23,14 +23,16 @@
             </section>
         {% endif %}
         {% if places is not empty %}
-            {{ include('@c975LGenealogy/directory/_places_map.html.twig') }}
+            {# The letters first, seen without scrolling past the map #}
             <section class="block-section genealogy-places">
                 <div class="section-wrap">
+                    {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_places'|trans, eyebrow: ''}) }}
                     {# Each letter opens the list of the places at that letter #}
                     {{ include('@c975LGenealogy/directory/_letters.html.twig', {letters: placeLetters, href: path('genealogy_places')}) }}
                     <p><a class="btn btn-secondary" href="{{ path('genealogy_places') }}">{{ 'label.genealogy_places_all'|trans }}</a></p>
                 </div>
             </section>
+            {{ include('@c975LGenealogy/directory/_places_map.html.twig', {mapTitle: ''}) }}
         {% endif %}
     </div>
 {% endblock %}
