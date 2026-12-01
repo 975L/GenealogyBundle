@@ -1,0 +1,17 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'label.genealogy_library'|trans %}
+
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        <section class="block-section genealogy-documents">
+            <div class="section-wrap">
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: title, eyebrow: ''}) }}
+                {{ include('@c975LGenealogy/document/_folders.html.twig') }}
+                {{ component('c975LGenealogy:DocumentSearch', {action: path('genealogy_documents'), query: query}) }}
+            </div>
+        </section>
+    </div>
+{% endblock %}

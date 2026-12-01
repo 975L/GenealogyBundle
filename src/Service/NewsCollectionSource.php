@@ -27,7 +27,7 @@ class NewsCollectionSource implements CollectionSourceProviderInterface
     {
         return [
             'genealogy.news' => [
-                'label' => 'Nouveautés de la généalogie',
+                'label' => 'label.genealogy_news_collection_source',
                 'count' => $this->newsFinder->count(...),
                 'items' => $this->items(...),
                 'cacheTags' => [NewsCacheListener::CACHE_TAG],

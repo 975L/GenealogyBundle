@@ -14,17 +14,12 @@ use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
-use Psr\Clock\ClockInterface;
 
-// A person's close family read off the tree: parents and grandparents, brothers and sisters, unions and their children, grandchildren, and the coming birthdays among the living ones
+// A person's close family read off the tree: parents and grandparents, brothers and sisters, unions and their children, grandchildren
 class FamilyCircle
 {
-    // Birthdays shown, the nearest first
-    public const int BIRTHDAYS = 6;
-
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
-        private readonly ClockInterface $clock,
     ) {
     }
 
@@ -44,55 +39,6 @@ class FamilyCircle
             'children' => $children,
             'grandchildren' => array_merge([], ...array_map($this->childrenOf(...), $children)),
         ];
-    }
-
-    // The coming birthdays of the living people of the circle, the person's own included, with the age they turn
-    /** @return list<array{person: Person, group: string, date: \DateTimeImmutable, age: int}> */
-    public function birthdays(Person $person): array
-    {
-        $today = \DateTimeImmutable::createFromInterface($this->clock->now())->setTime(0, 0);
-        $birthdays = [];
-        foreach (['self' => [$person], ...$this->members($person)] as $group => $people) {
-            foreach ($people as $member) {
-                $birthday = self::nextBirthday($member, $today);
-                if (null !== $birthday) {
-                    $birthdays[] = ['person' => $member, 'group' => $group, ...$birthday];
-                }
-            }
-        }
-
-        usort($birthdays, static fn (array $a, array $b): int => $a['date'] <=> $b['date']);
-
-        return \array_slice($birthdays, 0, self::BIRTHDAYS);
-    }
-
-    // The circle as lists of people, the spouses taken out of their unions
-    /** @return array<string, list<Person>> */
-    private function members(Person $person): array
-    {
-        $circle = $this->of($person);
-        $circle['spouses'] = array_values(array_filter(array_map(static fn (array $union): ?Person => $union['spouse'], $circle['unions'])));
-        unset($circle['unions']);
-
-        return $circle;
-    }
-
-    // The next day a living person with a known birth day turns a year older, and the age then reached
-    /** @return array{date: \DateTimeImmutable, age: int}|null */
-    private static function nextBirthday(Person $person, \DateTimeImmutable $today): ?array
-    {
-        $birth = $person->getEvent('BIRT');
-        if ($person->isDeceased() || null === $birth || null === $birth->getMonth() || null === $birth->getDay() || null === $birth->getYear()) {
-            return null;
-        }
-
-        // A birthday on 29 February falls on 1 March the years without one, as PHP rolls it over, and the next year is set afresh so that a leap one gets its 29th back
-        $date = $today->setDate((int) $today->format('Y'), $birth->getMonth(), $birth->getDay());
-        if ($date < $today) {
-            $date = $today->setDate((int) $today->format('Y') + 1, $birth->getMonth(), $birth->getDay());
-        }
-
-        return ['date' => $date, 'age' => (int) $date->format('Y') - $birth->getYear()];
     }
 
     /** @return list<Person> */

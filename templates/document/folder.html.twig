@@ -1,0 +1,35 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = folder ~ ' (' ~ documents.getTotalItemCount ~ ')' %}
+
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        <section class="block-section genealogy-documents">
+            <div class="section-wrap">
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: title, eyebrow: ''}) }}
+                <p><a href="{{ path('genealogy_documents') }}">{{ 'label.genealogy_documents_back'|trans }}</a></p>
+                {{ component('c975LGenealogy:DocumentSearch', {action: path('genealogy_document_folder', {folder: folder|lower}), folder: folder, query: query}) }}
+                {% if query is empty %}
+                    {# The listing grows as the member scrolls: UiBundle's infiniteScroll fetches the page the link below points to and appends its documents; without javascript, it is an ordinary link #}
+                    <div id="documents" data-controller="infiniteScroll">
+                        <div class="portfolio-grid portfolio-grid--thumbnail">
+                            <div class="portfolio-grid__grid" data-infiniteScroll-target="list">
+                                {% for file in documents %}
+                                    {{ include('@c975LGenealogy/document/_document.html.twig') }}
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% if documents.getTotalItemCount > documents.getItemNumberPerPage %}
+                            <p aria-live="polite">{{ 'label.genealogy_library'|trans }} <span data-infiniteScroll-target="count">{{ (documents.getCurrentPageNumber - 1) * documents.getItemNumberPerPage + documents|length }}</span> / {{ documents.getTotalItemCount }}</p>
+                        {% endif %}
+                        {% if documents.getCurrentPageNumber < documents.getPageCount %}
+                            <a class="btn btn-secondary" href="{{ path(documents.route, documents.query({p: documents.getCurrentPageNumber + 1})) }}#documents" rel="next" data-infiniteScroll-target="next" data-action="click->infiniteScroll#load">{{ 'label.genealogy_documents_more'|trans }}</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+{% endblock %}

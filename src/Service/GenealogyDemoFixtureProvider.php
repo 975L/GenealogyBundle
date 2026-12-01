@@ -56,7 +56,7 @@ class GenealogyDemoFixtureProvider implements DemoFixtureProviderInterface
         yield from array_values($people);
         yield from array_values($families);
 
-        // A fact written on the site about the founder of the line, shown on his sheet and in his descendants' "My family"
+        // A fact written on the site about the founder of the line, shown on his sheet
         yield new Fact()->setDate(new \DateTimeImmutable('2026-01-15'))->setPerson('Émile MARTIN')->setXref('I12')->setContent('Ran the village forge for forty years and taught the trade to his son.');
     }
 }

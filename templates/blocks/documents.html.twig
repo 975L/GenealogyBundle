@@ -1,0 +1,10 @@
+{# The search across the documents as a block, drawn for members only since the documents are theirs; their folders are listed on the bundle's own page « Documents » (genealogy_documents) #}
+{% trans_default_domain 'genealogy' %}
+{% if is_granted('IS_AUTHENTICATED') %}
+    <section class="block-section genealogy-documents"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
+        <div class="section-wrap">
+            {{ include('@c975LGenealogy/blocks/_head.html.twig') }}
+            {{ component('c975LGenealogy:DocumentSearch', {action: path('genealogy_documents')}) }}
+        </div>
+    </section>
+{% endif %}

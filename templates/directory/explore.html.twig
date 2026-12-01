@@ -1,0 +1,36 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'label.genealogy_explore'|trans %}
+
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        <section class="block-section genealogy-search">
+            <div class="section-wrap">
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_search'|trans, eyebrow: 'label.genealogy_explore'|trans}) }}
+                {{ component('c975LGenealogy:PersonSearch') }}
+            </div>
+        </section>
+        {% if letters is not empty %}
+            <section class="block-section genealogy-surnames">
+                <div class="section-wrap">
+                    {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_surnames'|trans, eyebrow: ''}) }}
+                    {# Each letter opens the list of the surnames at that letter #}
+                    {{ include('@c975LGenealogy/directory/_letters.html.twig', {letters: letters, href: path('genealogy_surnames')}) }}
+                    <p><a class="btn btn-secondary" href="{{ path('genealogy_surnames') }}">{{ 'label.genealogy_surnames_all'|trans }}</a></p>
+                </div>
+            </section>
+        {% endif %}
+        {% if places is not empty %}
+            {{ include('@c975LGenealogy/directory/_places_map.html.twig') }}
+            <section class="block-section genealogy-places">
+                <div class="section-wrap">
+                    {# Each letter opens the list of the places at that letter #}
+                    {{ include('@c975LGenealogy/directory/_letters.html.twig', {letters: placeLetters, href: path('genealogy_places')}) }}
+                    <p><a class="btn btn-secondary" href="{{ path('genealogy_places') }}">{{ 'label.genealogy_places_all'|trans }}</a></p>
+                </div>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

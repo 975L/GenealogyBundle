@@ -21,6 +21,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Table(name: 'genealogy_family')]
 class Family
 {
+    use CitedTrait;
     use TreeRecordTrait;
 
     #[ORM\Id]

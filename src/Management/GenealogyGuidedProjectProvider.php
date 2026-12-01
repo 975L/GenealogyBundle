@@ -16,6 +16,7 @@ use c975L\GenealogyBundle\Controller\Management\GedcomController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyAccountCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyFactCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyNewsCrudController;
+use c975L\UiBundle\Controller\Management\SharedBlockCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -37,6 +38,7 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
             $this->accountProject(),
             $this->factProject(),
             $this->newsProject(),
+            $this->bookCoverProject(),
         ];
     }
 
@@ -51,7 +53,7 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
         ]);
     }
 
-    // Tying an approved member's account to who they are in the tree, which opens "My family" on their own
+    // Tying an approved member's account to who they are in the tree, which leads the block "My sheet" to their own sheet
     private function accountProject(): array
     {
         $url = $this->adminUrlGenerator->unsetAll()->setController(GenealogyAccountCrudController::class)->setAction(Action::NEW)->generateUrl();
@@ -64,7 +66,7 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
         ]);
     }
 
-    // Writing a fact about a person of the tree, which their sheet and their descendants' "My family" then show
+    // Writing a fact about a person of the tree, which their sheet then shows
     private function factProject(): array
     {
         $url = $this->adminUrlGenerator->unsetAll()->setController(GenealogyFactCrudController::class)->setAction(Action::NEW)->generateUrl();
@@ -88,6 +90,21 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
             ['key' => 'content', 'highlight' => '#NewsItem_content'],
             ['key' => 'url', 'highlight' => '#NewsItem_url'],
             ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
+        ]);
+    }
+
+    // Composing the cover of the books as the shared block they read, whose name sets its slug once and for all
+    private function bookCoverProject(): array
+    {
+        $url = $this->adminUrlGenerator->unsetAll()->setController(SharedBlockCrudController::class)->setAction(Action::NEW)->generateUrl();
+
+        return self::project('genealogy_book_cover', 13050, (string) $this->configService->get('site-role-editor'), [
+            ['key' => 'open', 'url' => $url],
+            ['key' => 'name', 'highlight' => '#SharedBlock_name'],
+            // The shared block's own collection, as UiBundle's shared block project points it
+            ['key' => 'blocks', 'highlight' => '[data-ui-sort-group="block"]:not([data-ui-move-target])'],
+            ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
+            ['key' => 'done'],
         ]);
     }
 

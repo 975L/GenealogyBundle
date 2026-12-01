@@ -1,0 +1,22 @@
+{# The documents put forward, each its thumbnail and caption opening its file, drawn for members only; an entry whose file is gone keeps its caption with nothing to draw #}
+{% trans_default_domain 'genealogy' %}
+{% if is_granted('IS_AUTHENTICATED') and items|default([]) is not empty %}
+    <section class="block-section genealogy-featured"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
+        <div class="section-wrap">
+            {{ include('@c975LGenealogy/blocks/_head.html.twig') }}
+            <div class="portfolio-grid portfolio-grid--thumbnail">
+                <div class="portfolio-grid__grid">
+                    {% for item in items|filter(item => item.path|default('')) %}
+                        {% set thumbnail = genealogy_thumbnail_url(item.path) %}
+                        <a class="portfolio-grid__project" href="{{ path('genealogy_media_file', {path: item.path}) }}">
+                            {% if thumbnail %}<div class="portfolio-grid__project-img"><img src="{{ thumbnail }}" alt="" loading="lazy"></div>{% endif %}
+                            <div class="portfolio-grid__project-body">
+                                <h3 class="portfolio-grid__project-title">{{ item.label|default('') ?: item.path|split('/')|last }}</h3>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endif %}

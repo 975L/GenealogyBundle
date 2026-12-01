@@ -1,0 +1,4 @@
+{# The row of first letters, each leading to its own list on the page "href" (this page when empty) #}
+<p class="genealogy-surnames__letters">
+    {% for letter in letters %}<a href="{{ href|default('') }}#lettre-{{ letter }}">{{ letter }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+</p>

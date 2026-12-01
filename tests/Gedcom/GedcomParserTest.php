@@ -28,7 +28,7 @@ class GedcomParserTest extends TestCase
     {
         $records = $this->records();
 
-        $this->assertSame(['INDI', 'FAM', 'OBJE', 'NOTE'], array_keys($records));
+        $this->assertSame(['INDI', 'FAM', 'OBJE', 'SOUR', 'NOTE'], array_keys($records));
         $this->assertSame(['I0001', 'I0002', 'I0003', 'I0004'], array_keys($records['INDI']));
     }
 

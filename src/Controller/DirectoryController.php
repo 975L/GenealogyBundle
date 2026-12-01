@@ -20,7 +20,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// The ways into the tree other than a person: its surnames, and its places on a map
+// The ways into the tree other than a person: its surnames, its places on a map, and the page gathering them with the search and the documents
 #[IsGranted('ROLE_USER')]
 class DirectoryController extends AbstractController
 {
@@ -28,6 +28,23 @@ class DirectoryController extends AbstractController
         private readonly SurnameIndex $surnameIndex,
         private readonly PlaceDirectory $placeDirectory,
     ) {
+    }
+
+    // EXPLORE - the search of a person, the letters of the surnames, the map and the letters of the places on one page
+    #[Route(
+        path: '/explorer',
+        name: 'genealogy_explore',
+        methods: ['GET']
+    )]
+    public function explore(): Response
+    {
+        $places = $this->placeDirectory->all();
+
+        return $this->render('@c975LGenealogy/directory/explore.html.twig', [
+            'letters' => array_keys($this->surnameIndex->letters()),
+            'places' => $places,
+            'placeLetters' => array_keys(PlaceDirectory::letters($places)),
+        ]);
     }
 
     // SURNAMES - every surname of the tree, by its first letter
@@ -63,7 +80,7 @@ class DirectoryController extends AbstractController
         ]);
     }
 
-    // PLACES - the map of the places of the tree, then their list
+    // PLACES - the map of the places of the tree, then their list by first letter
     #[Route(
         path: '/lieux',
         name: 'genealogy_places',
@@ -71,8 +88,11 @@ class DirectoryController extends AbstractController
     )]
     public function places(): Response
     {
+        $places = $this->placeDirectory->all();
+
         return $this->render('@c975LGenealogy/directory/places.html.twig', [
-            'places' => $this->placeDirectory->all(),
+            'places' => $places,
+            'letters' => PlaceDirectory::letters($places),
         ]);
     }
 

@@ -19,6 +19,9 @@
 3 MAP
 4 LATI N48.5
 4 LONG W1.25
+2 SOUR @S0001@
+3 PAGE Birth record no. 1
+3 OBJE @O0002@
 1 OCCU Engineer
 2 DATE 1994
 2 PLAC Town-B, County-B, Country
@@ -28,6 +31,16 @@
 2 PLAC Town-A, County-A, Country
 1 EVEN
 2 TYPE Award
+1 _MILT
+2 TYPE Navy, sailor
+2 DATE 1990
+1 SOUR @S0002@
+2 PAGE p. 12
+2 NOTE Read in the register
+1 WWW https://example.com/john
+1 WWW javascript:alert(1)
+1 ASSO @I0004@
+2 RELA Godfather
 1 FAMC @F0002@
 1 FAMS @F0001@
 1 OBJE @O0001@
@@ -60,6 +73,8 @@
 1 DIV
 2 DATE 22 OCT 2005
 1 CHIL @I0003@
+1 SOUR @S0001@
+2 PAGE Marriage register
 0 @F0002@ FAM
 1 HUSB @I0004@
 1 CHIL @I0001@
@@ -68,6 +83,15 @@
 2 FORM jpg
 2 TITL Birth record
 1 NOTE @N0002@
+0 @O0002@ OBJE
+1 FILE /home/someone/tree/Medias/Records/Sample-Birth-Copy.jpg
+2 FORM jpg
+0 @S0001@ SOUR
+1 TITL https://example.com/regis
+2 CONC ter/1
+0 @S0002@ SOUR
+1 TITL Parish register
+1 PUBL Town-A archives
 0 @N0001@ NOTE Went abroad in 1994, wri
 1 CONC ting home every week.
 1 CONT Second line, mail: john@@example.com

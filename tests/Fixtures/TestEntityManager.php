@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Tests\Fixtures;
 
 use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\GenealogyBundle\Entity\Account;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Gedcom\GedcomParser;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
@@ -70,6 +71,16 @@ final class TestEntityManager
         }
         $entityManager->flush();
         $entityManager->clear();
+
+        return $entityManager;
+    }
+
+    // The demo tree with the account of user 1 tied to its person "I1"
+    public static function withTiedMember(): EntityManager
+    {
+        $entityManager = self::withDemoTree();
+        $entityManager->persist(new Account()->setUserId(1)->setXref('I1'));
+        $entityManager->flush();
 
         return $entityManager;
     }

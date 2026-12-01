@@ -4,73 +4,98 @@
 {% set title = person.fullName %}
 
 {% block content %}
-    {# Out of the cached sheet: the button tying the member's account to this sheet carries their CSRF token #}
-    <section class="block-section genealogy-person">
-        <div class="section-wrap">
-            <p class="section-eyebrow">{{ person|genealogy_years }}</p>
-            {% set occupations = person.events|filter(event => 'OCCU' == event.kind and event.value)|map(event => event.value) %}
-            {% if occupations is not empty %}<p class="genealogy-person__occupations">{{ occupations|join(', ') }}</p>{% endif %}
-            <p class="genealogy-person__links">
-                <a class="btn btn-primary" href="{{ path('genealogy_chart_wheel', {xref: person.xref}) }}">{{ 'chart.wheel'|trans }}</a>
-                <a class="btn btn-secondary" href="{{ path('genealogy_chart_wheel_sheets', {xref: person.xref}) }}">{{ 'chart.wheel_sheets'|trans }}</a>
-                <a class="btn btn-secondary" href="{{ path('genealogy_book', {xref: person.xref}) }}">{{ 'chart.book'|trans }}</a>
-            </p>
-            <form class="genealogy-person__claim" method="post" action="{{ path('genealogy_claim') }}">
-                <input type="hidden" name="_token" value="{{ csrf_token('genealogy_claim') }}">
-                <input type="hidden" name="xref" value="{{ person.xref }}">
-                <button class="btn btn-outline-secondary btn-sm" type="submit">{{ 'label.genealogy_claim_this'|trans }}</button>
-            </form>
-        </div>
-    </section>
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        {# Out of the cached sheet: the previews of the documents drawn for the person are asked for on their own address #}
+        <section class="block-section genealogy-person">
+            <div class="section-wrap">
+                <p class="section-eyebrow">{{ person|genealogy_years }}</p>
+                {# On the member's own sheet, the way to say they are someone else #}
+                {% if genealogy_me()?.xref == person.xref %}<p class="genealogy-me__tie">{{ 'label.genealogy_tied_to'|trans({'%name%': person.fullName}) }} <a href="{{ path('genealogy_my_sheet', {changer: 1}) }}" rel="nofollow">{{ 'label.genealogy_change_tie'|trans }}</a></p>{% endif %}
+                {% set occupations = person.events|filter(event => 'OCCU' == event.kind and event.value)|map(event => event.value) %}
+                {% if occupations is not empty %}<p class="genealogy-person__occupations">{{ occupations|join(', ') }}</p>{% endif %}
+                {{ include('@c975LGenealogy/person/_documents.html.twig') }}
+            </div>
+        </section>
 
-    {# The rest of the sheet depends on the tree alone, never on who reads it: cached per person and language, dropped by the next import (see TreeCacheInvalidator) #}
-    {% cache 'genealogy_person_' ~ person.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+        {# The rest of the sheet depends on the tree alone, never on who reads it: cached per person and language, dropped by the next import (see TreeCacheInvalidator) #}
+        {% cache 'genealogy_person_' ~ person.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
 
-        {% if person.events is not empty %}
-            <section class="block-section genealogy-life" id="vie">
-                <div class="section-wrap">
-                    {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_life'|trans, eyebrow: ''}) }}
-                    <ul class="genealogy-life__events">
-                        {% for event in person.events %}
-                            <li>
-                                <strong>{{ ('event.' ~ event.kind)|trans }}</strong>
-                                {% if event.year or event.dateRaw %} · {{ event|genealogy_date }}{% endif %}
-                                {% if event.place %} · <a href="{{ path('genealogy_place', {id: event.place.id}) }}">{{ event.place.name }}</a>{% endif %}
-                                {% if event.address %} · {{ event.address }}{% endif %}
-                                {% if event.value %} · {{ event.value }}{% endif %}
-                            </li>
+            {% if person.events is not empty %}
+                <section class="block-section genealogy-life" id="vie">
+                    <div class="section-wrap">
+                        {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_life'|trans, eyebrow: ''}) }}
+                        <ul class="genealogy-life__events">
+                            {% for event in person.events %}
+                                <li class="genealogy-event genealogy-event--{{ event.kind|lower|trim('_') }}">
+                                    <strong>{{ ('event.' ~ event.kind)|trans }}</strong>
+                                    {% if event.year or event.dateRaw %} · {{ event|genealogy_date }}{% endif %}
+                                    {% if event.place %} · <a href="{{ path('genealogy_place', {id: event.place.id}) }}">{{ event.place.name }}</a>{% endif %}
+                                    {% if event.address %} · {{ event.address }}{% endif %}
+                                    {% if event.value %} · {{ event.value }}{% endif %}
+                                    {{ include('@c975LGenealogy/person/_citations.html.twig', {citations: event.citations}) }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </section>
+            {% endif %}
+
+            {% if person.notes is not empty %}
+                <section class="block-section genealogy-notes" id="notes">
+                    <div class="section-wrap">
+                        {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_notes'|trans, eyebrow: ''}) }}
+                        {% for note in person.notes %}
+                            <p>{{ note|nl2br }}</p>
                         {% endfor %}
-                    </ul>
-                </div>
-            </section>
-        {% endif %}
+                    </div>
+                </section>
+            {% endif %}
 
-        {% if person.notes is not empty %}
-            <section class="block-section genealogy-notes" id="notes">
+            {% if person.citations is not empty %}
+                <section class="block-section genealogy-sources" id="sources">
+                    <div class="section-wrap">
+                        {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_sources'|trans, eyebrow: ''}) }}
+                        {{ include('@c975LGenealogy/person/_citations.html.twig', {citations: person.citations}) }}
+                    </div>
+                </section>
+            {% endif %}
+
+            {% if person.associations is not empty or person.links is not empty %}
+                <section class="block-section genealogy-ties" id="liens">
+                    <div class="section-wrap">
+                        {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_ties'|trans, eyebrow: ''}) }}
+                        <ul class="genealogy-ties__list">
+                            {% for association in person.associations %}
+                                {% set associate = associates[association.xref] ?? null %}
+                                {% if associate %}
+                                    <li>{% if association.relation %}{{ association.relation }} : {% endif %}<a href="{{ path('genealogy_person', {xref: associate.xref}) }}">{{ associate.fullName }}</a></li>
+                                {% endif %}
+                            {% endfor %}
+                            {% for link in person.links %}
+                                <li><a href="{{ link }}" rel="noreferrer noopener" target="_blank">{{ link|split('/')[2]|default(link) }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </section>
+            {% endif %}
+
+            {{ include('@c975LGenealogy/person/_family.html.twig') }}
+        {% endcache %}
+
+        {# Out of the cached sheet too: a fact is written on the site, between two imports #}
+        {% if facts is not empty %}
+            <section class="block-section genealogy-facts" id="histoires">
                 <div class="section-wrap">
-                    {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_notes'|trans, eyebrow: ''}) }}
-                    {% for note in person.notes %}
-                        <p>{{ note|nl2br }}</p>
+                    {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_stories'|trans, eyebrow: ''}) }}
+                    {% for fact in facts %}
+                        <p class="genealogy-fact"><strong>{{ fact.date|format_date('long') }}</strong> - {{ fact.content }}</p>
                     {% endfor %}
                 </div>
             </section>
         {% endif %}
 
-        {{ include('@c975LGenealogy/person/_family.html.twig') }}
-    {% endcache %}
-
-    {# Out of the cached sheet too: a fact is written on the site, between two imports #}
-    {% if facts is not empty %}
-        <section class="block-section genealogy-facts" id="histoires">
-            <div class="section-wrap">
-                {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_stories'|trans, eyebrow: ''}) }}
-                {% for fact in facts %}
-                    <p class="genealogy-fact"><strong>{{ fact.date|format_date('long') }}</strong> - {{ fact.content }}</p>
-                {% endfor %}
-            </div>
-        </section>
-    {% endif %}
-
-    {# Out of the cached sheet: the thumbnails are signed for the hours to come, and a fragment kept until the next import would hand out signatures long expired #}
-    {{ include('@c975LGenealogy/person/_media.html.twig', {media: person.media, title: 'label.genealogy_documents'|trans}) }}
+        {# Out of the cached sheet: the thumbnails are signed for the hours to come, and a fragment kept until the next import would hand out signatures long expired #}
+        {{ include('@c975LGenealogy/person/_media.html.twig', {media: person.media, title: 'label.genealogy_documents'|trans}) }}
+    </div>
 {% endblock %}

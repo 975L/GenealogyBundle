@@ -25,7 +25,7 @@ class ThumbnailStore
 
     public function __construct(
         private readonly MediaFiles $mediaFiles,
-        #[Autowire('%kernel.project_dir%/var/genealogy/thumbnails')]
+        #[Autowire('%kernel.project_dir%/private/medias/genealogy/vignettes')]
         private readonly string $folder,
     ) {
     }
@@ -81,27 +81,36 @@ class ThumbnailStore
         return substr(hash('sha256', implode('|', [$path, (string) filesize($source), (string) filemtime($source), (string) self::VERSION])), 0, 32);
     }
 
-    // The first page or the picture, turned upright, flattened on white and narrowed, written aside then moved in place so that a reader never meets half a file
+    // The first page or the picture as a JPEG, turned upright, flattened on white and narrowed to $width at most; a PDF read at the resolution given, 100 dpi by default
+    /** @throws \ImagickException */
+    public static function jpeg(string $source, int $width, int $resolution = 100): \Imagick
+    {
+        $image = new \Imagick();
+        if ('pdf' === strtolower(pathinfo($source, PATHINFO_EXTENSION))) {
+            $image->setResolution($resolution, $resolution);
+            $image->readImage($source . '[0]');
+        } else {
+            $image->readImage($source);
+            $image->autoOrient();
+        }
+        $image->setImageBackgroundColor('white');
+        $image = $image->mergeImageLayers(\Imagick::LAYERMETHOD_FLATTEN);
+        if ($image->getImageWidth() > $width) {
+            $image->thumbnailImage($width, 0);
+        }
+        $image->setImageFormat('jpeg');
+        $image->setImageCompressionQuality(80);
+
+        return $image;
+    }
+
+    // The thumbnail drawn by jpeg(), written aside then moved in place so that a reader never meets half a file
     private function draw(string $source, string $thumbnail): bool
     {
         $filesystem = new Filesystem();
         $temporary = null;
         try {
-            $image = new \Imagick();
-            if ('pdf' === strtolower(pathinfo($source, PATHINFO_EXTENSION))) {
-                $image->setResolution(100, 100);
-                $image->readImage($source . '[0]');
-            } else {
-                $image->readImage($source);
-                $image->autoOrient();
-            }
-            $image->setImageBackgroundColor('white');
-            $image = $image->mergeImageLayers(\Imagick::LAYERMETHOD_FLATTEN);
-            if ($image->getImageWidth() > self::WIDTH) {
-                $image->thumbnailImage(self::WIDTH, 0);
-            }
-            $image->setImageFormat('jpeg');
-            $image->setImageCompressionQuality(80);
+            $image = self::jpeg($source, self::WIDTH);
 
             $filesystem->mkdir($this->folder);
             $temporary = $filesystem->tempnam($this->folder, 'thumbnail-', '.tmp');

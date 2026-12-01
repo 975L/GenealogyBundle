@@ -6,6 +6,14 @@
                 <source>description.genealogy_calendar_token</source>
                 <target>Secret token of the address /agenda/{token}.ics an agenda application subscribes to for the births, marriages and deaths of the tree. Empty: no calendar.</target>
             </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Address of the site's contact page (for instance /pages/contact), offered to a member who does not find themselves in the tree. Empty: no link.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Server folder the genealogy software sends its saves and exports to (GEDCOM, database, spreadsheet, PDF reports), downloaded by the members as they are there, relative to the project (or an absolute path). Empty: private/medias/genealogy/sauvegardes.</target>
+            </trans-unit>
             <trans-unit id="ev7WMM6">
                 <source>description.genealogy_media_folder</source>
                 <target>Folder of the server holding the photos and documents of the tree, relative to the project (or an absolute path). The paths of the GEDCOM are looked up in it.</target>
@@ -17,6 +25,14 @@
             <trans-unit id="wxxJFBY">
                 <source>label.genealogy_calendar_token</source>
                 <target>Calendar token</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Contact page</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Exports folder</target>
             </trans-unit>
             <trans-unit id="kdlSzm6">
                 <source>label.genealogy_media_folder</source>

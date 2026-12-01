@@ -52,7 +52,7 @@ class DirectoryTest extends BookTestCase
         $this->assertSame($this->sorted($years), $years);
 
         $twig = TestTwig::create();
-        $this->assertStringContainsString('Grenoble, France', $twig->render('@c975LGenealogy/directory/places.html.twig', ['places' => $places]));
+        $this->assertStringContainsString('Grenoble, France', $twig->render('@c975LGenealogy/directory/places.html.twig', ['places' => $places, 'letters' => PlaceDirectory::letters($places)]));
         $html = $twig->render('@c975LGenealogy/directory/place.html.twig', ['place' => $grenoble['place'], 'events' => $events]);
         $this->assertStringContainsString('href="/genealogy_person/', $html);
         $this->assertStringContainsString('ui-map', $html);

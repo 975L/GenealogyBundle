@@ -1,0 +1,3 @@
+{# The head of a block of the bundle: its title and the text introducing it, in the block's own section so that the two read as one, parted from what follows by the text's own margin rather than by a step of the page #}
+{% if title|default('') %}{{ include('@c975LUi/components/Section/_head.html.twig', {title: title, eyebrow: ''}) }}{% endif %}
+{% if content|default('') %}<div class="genealogy-block__intro">{{ content|sanitize_html('c975l.rich') }}</div>{% endif %}

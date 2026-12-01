@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Service;
 
 use c975L\GenealogyBundle\Entity\Event;
+use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -34,7 +35,7 @@ class TreeCalendar
     public function ics(): string
     {
         $lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//c975L//GenealogyBundle//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' . self::escape($this->translator->trans('label.genealogy_calendar', [], 'genealogy'))];
-        foreach ($this->events() as $event) {
+        foreach ($this->of() as $event) {
             array_push($lines, ...$this->event($event));
         }
         $lines[] = 'END:VCALENDAR';
@@ -42,12 +43,11 @@ class TreeCalendar
         return implode("\r\n", array_map(self::fold(...), $lines)) . "\r\n";
     }
 
-    // The events of a full date, of a person or of a couple, in date order
+    // The events of a full date, of a person or of a couple, in date order: all of them, those of a month, or those of one day of the year
     /** @return list<Event> */
-    private function events(): array
+    public function of(?int $month = null, ?int $day = null): array
     {
-        /* @var list<Event> */
-        return $this->entityManager->createQueryBuilder()
+        $query = $this->entityManager->createQueryBuilder()
             ->select('e', 'p', 'f', 'h', 'w', 'l')
             ->from(Event::class, 'e')
             ->leftJoin('e.person', 'p')
@@ -63,15 +63,30 @@ class TreeCalendar
             ->setParameter('kinds', self::KINDS)
             ->orderBy('e.month', \SortDirection::Ascending)
             ->addOrderBy('e.day', \SortDirection::Ascending)
-            ->getQuery()
-            ->getResult();
+            ->addOrderBy('e.year', \SortDirection::Ascending);
+        if (null !== $month) {
+            $query->andWhere('e.month = :month')->setParameter('month', $month);
+        }
+        if (null !== $day) {
+            $query->andWhere('e.day = :day')->setParameter('day', $day);
+        }
+
+        /* @var list<Event> */
+        return $query->getQuery()->getResult();
+    }
+
+    // The people an event concerns: the person, or the two of the couple
+    /** @return list<Person> */
+    public static function people(Event $event): array
+    {
+        return null !== $event->getPerson() ? [$event->getPerson()] : array_values(array_filter([$event->getFamily()?->getHusband(), $event->getFamily()?->getWife()]));
     }
 
     // One whole day coming back every year from the year it happened, "Birth MARTIN Louis (1950)", with its place and the sheets it concerns
     /** @return list<string> */
     private function event(Event $event): array
     {
-        $people = null !== $event->getPerson() ? [$event->getPerson()] : array_values(array_filter([$event->getFamily()?->getHusband(), $event->getFamily()?->getWife()]));
+        $people = self::people($event);
         if ([] === $people) {
             return [];
         }

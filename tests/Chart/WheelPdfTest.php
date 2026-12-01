@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Tests\Chart;
 
+use c975L\GenealogyBundle\Chart\PdfCanvas;
 use c975L\GenealogyBundle\Chart\WheelPdf;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -61,5 +62,17 @@ class WheelPdfTest extends TestCase
         $this->assertCount((int) $count[1], $boxes[0]);
         $this->assertSame(1, substr_count($pdf, '(chart.sheet_cut_none'));
         $this->assertStringContainsString('(chart.plan_title) Tj', $pdf);
+    }
+
+    // A small wheel is widened to hold its whole title, never cut by the page
+    public function testTheTitleHoldsOnASmallWheel(): void
+    {
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('trans')->willReturnCallback(static fn (string $key, array $parameters = []): string => 'chart.title' === $key ? 'Ascendance de ' . $parameters['%name%'] : $key);
+        $person = ChartFixture::person('a')->setName(str_repeat('Given ', 8), 'Surname');
+        $pdf = new WheelPdf($translator)->poster($person);
+
+        preg_match('/\/BBox \[([-\d.]+) [-\d.]+ ([-\d.]+) /', $pdf, $box);
+        $this->assertGreaterThan(PdfCanvas::textWidth('Ascendance de ' . $person->getFullName(), 12, true), (float) $box[2] - (float) $box[1]);
     }
 }

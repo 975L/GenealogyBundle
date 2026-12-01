@@ -10,8 +10,21 @@
 
 namespace c975L\GenealogyBundle\Tests\Fixtures;
 
+use c975L\GenealogyBundle\Chart\WheelPdf;
+use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Media\DocumentLibrary;
+use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Service\AncestorReliability;
+use c975L\GenealogyBundle\Service\PersonSearch;
+use c975L\GenealogyBundle\Service\TreeCalendar;
+use c975L\GenealogyBundle\Twig\ChartExtension;
+use c975L\GenealogyBundle\Twig\Components\DocumentSearchComponent;
+use c975L\GenealogyBundle\Twig\Components\PersonSearchComponent;
+use c975L\GenealogyBundle\Twig\DocumentExtension;
 use c975L\GenealogyBundle\Twig\GenealogyExtension;
 use c975L\GenealogyBundle\Twig\MediaExtension;
+use c975L\GenealogyBundle\Twig\ReliabilityExtension;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Extension\RoutingExtension;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -19,8 +32,11 @@ use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\UriSigner;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Core\Authorization\AccessDecision;
+use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Component\Translation\Translator;
+use Symfony\UX\TwigComponent\ComponentAttributes;
 use Twig\Environment;
 use Twig\Extension\AttributeExtension;
 use Twig\Extra\Cache\CacheExtension;
@@ -29,7 +45,9 @@ use Twig\Extra\Intl\IntlExtension;
 use Twig\Loader\ArrayLoader;
 use Twig\Loader\ChainLoader;
 use Twig\Loader\FilesystemLoader;
+use Twig\Runtime\EscaperRuntime;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
+use Twig\TwigFilter;
 use Twig\TwigFunction;
 
 // The bundle's templates rendered for real, in French, with the site's layout reduced to its content block and every route written "/route/arguments"
@@ -65,8 +83,10 @@ final class TestTwig
         };
     }
 
-    public static function create(): Environment
+    // The documents and saves read from the media files given, from an empty project otherwise, and the reliability of the ancestors from the tree given
+    public static function create(?MediaFiles $mediaFiles = null, ?EntityManagerInterface $entityManager = null): Environment
     {
+        $mediaFiles ??= new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
         $root = \dirname(__DIR__, 2);
         $files = new FilesystemLoader();
         $files->addPath($root . '/templates', 'c975LGenealogy');
@@ -81,16 +101,56 @@ final class TestTwig
         $twig->addExtension(new CacheExtension());
         $twig->addExtension(new AttributeExtension(GenealogyExtension::class));
         $twig->addExtension(new AttributeExtension(MediaExtension::class));
+        $twig->addExtension(new AttributeExtension(DocumentExtension::class));
+        $twig->addExtension(new AttributeExtension(ReliabilityExtension::class));
+        $twig->addExtension(new AttributeExtension(ChartExtension::class));
         $twig->addRuntimeLoader(new FactoryRuntimeLoader([
             CacheRuntime::class => static fn (): CacheRuntime => new CacheRuntime(new TagAwareAdapter(new ArrayAdapter())),
             GenealogyExtension::class => static fn (): GenealogyExtension => new GenealogyExtension($translator),
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
+            DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator),
+            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new WheelPdf($translator), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())),
+            ReliabilityExtension::class => static fn (): ReliabilityExtension => new ReliabilityExtension(new AncestorReliability($entityManager ?? throw new \LogicException('No tree given to read the reliability from.'))),
         ]));
         // UiBundle's map reduced to its list of places: which provider draws it is the site's, not what these pages are tested for
         $twig->addFunction(new TwigFunction('ui_map_settings', static fn (): array => ['usable' => false, 'provider' => '', 'settings' => [], 'needsConsent' => false]));
         $twig->addFunction(new TwigFunction('ui_map_points', static fn (array $points): array => array_values(array_filter($points, static fn (array $point): bool => isset($point['latitude'], $point['longitude'])))));
         $twig->addFunction(new TwigFunction('ui_map_place_url', static fn (array $point): string => (string) ($point['url'] ?? '')));
         $twig->addFunction(new TwigFunction('ui_map_diagnostic', static fn (): bool => false));
+        $twig->addFunction(new TwigFunction('genealogy_event_people', TreeCalendar::people(...)));
+        // The asset() of the site, a path read as it is given
+        $twig->addFunction(new TwigFunction('asset', static fn (string $path): string => '/' . $path));
+        // The people search component drawn from its own template, as the Live component's first render does, for a member
+        $twig->addFunction(new TwigFunction('component', static function (string $name, array $props = []) use (&$twig, $entityManager, $mediaFiles): string {
+            $granted = new class implements AuthorizationCheckerInterface {
+                public function isGranted(mixed $attribute, mixed $subject = null, ?AccessDecision $accessDecision = null): bool
+                {
+                    return true;
+                }
+            };
+            $attributes = new ComponentAttributes([], $twig->getRuntime(EscaperRuntime::class));
+            if ('c975LGenealogy:DocumentSearch' === $name) {
+                $component = new DocumentSearchComponent(new DocumentLibrary($mediaFiles), $granted);
+                foreach ($props as $prop => $value) {
+                    $component->{$prop} = $value;
+                }
+
+                return $twig->render('@c975LGenealogy/components/DocumentSearch.html.twig', ['this' => $component, 'query' => $component->query, 'action' => $component->action, 'attributes' => $attributes]);
+            }
+
+            $component = new PersonSearchComponent(new PersonSearch($entityManager ?? throw new \LogicException('No tree given to search.')), $granted);
+            $component->mount();
+            foreach ($props as $prop => $value) {
+                $component->{$prop} = $value;
+            }
+
+            return $twig->render('@c975LGenealogy/components/PersonSearch.html.twig', ['this' => $component, 'query' => $component->query, 'placeholder' => $component->placeholder, 'fieldId' => $component->fieldId, 'claim' => $component->claim, 'attributes' => $attributes]);
+        }, ['is_safe' => ['html']]));
+        $twig->addFunction(new TwigFunction('genealogy_contact_url', static fn (): string => '/contact'));
+        // The member reading the page, the person set as the global test_me, nobody otherwise
+        $twig->addFunction(new TwigFunction('genealogy_me', static fn (): ?Person => $twig->getGlobals()['test_me'] ?? null));
+        // The rich text of a block, sanitized by the site's HtmlSanitizer, stood for by the tags it keeps
+        $twig->addFilter(new TwigFilter('sanitize_html', static fn (?string $html): string => strip_tags((string) $html, '<div><p><ul><li><strong><em><a><br>'), ['is_safe' => ['html']]));
         $twig->addFunction(new TwigFunction('csrf_token', static fn (string $id): string => 'token-' . $id));
         $twig->addGlobal('app', ['request' => new Request()]);
 

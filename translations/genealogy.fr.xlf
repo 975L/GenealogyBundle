@@ -30,6 +30,78 @@
                 <source>chart.plan_title</source>
                 <target>Plan d'assemblage : %columns% × %rows% feuilles A4</target>
             </trans-unit>
+            <trans-unit id="Mh3A_.N">
+                <source>chart.reliability_generation</source>
+                <target>Génération</target>
+            </trans-unit>
+            <trans-unit id="f.0mpP2">
+                <source>chart.reliability_generation_count</source>
+                <target>%known% connus sur %possible%</target>
+            </trans-unit>
+            <trans-unit id="XdK594L">
+                <source>chart.reliability_generation_title</source>
+                <target>Génération %generation%</target>
+            </trans-unit>
+            <trans-unit id="nIIl6rm">
+                <source>chart.reliability_heading</source>
+                <target>Fiabilité des ascendants</target>
+            </trans-unit>
+            <trans-unit id="bcWnqk8">
+                <source>chart.reliability_intro</source>
+                <target>Chaque ascendant est marqué selon les sources citées dans le GEDCOM, sur sa fiche, ses événements et ses unions.</target>
+            </trans-unit>
+            <trans-unit id="ogMttuM">
+                <source>chart.reliability_issue_born_after_death</source>
+                <target>enfant né après son décès en %year%</target>
+            </trans-unit>
+            <trans-unit id="2sLqLdZ">
+                <source>chart.reliability_issue_death_before_birth</source>
+                <target>décès avant la naissance</target>
+            </trans-unit>
+            <trans-unit id="gj8OF1M">
+                <source>chart.reliability_issue_mother_too_old</source>
+                <target>mère à %age% ans</target>
+            </trans-unit>
+            <trans-unit id="3Epjo1y">
+                <source>chart.reliability_issue_parent_too_young</source>
+                <target>parent à %age% ans</target>
+            </trans-unit>
+            <trans-unit id="8JVHEJ2">
+                <source>chart.reliability_issue_too_old</source>
+                <target>mort à %age% ans</target>
+            </trans-unit>
+            <trans-unit id="RWgxGs9">
+                <source>chart.reliability_issues</source>
+                <target>Dates à vérifier</target>
+            </trans-unit>
+            <trans-unit id="ELDFyt3">
+                <source>chart.reliability_known</source>
+                <target>Connus</target>
+            </trans-unit>
+            <trans-unit id="LUgSDt9">
+                <source>chart.reliability_level_proven</source>
+                <target>Prouvé : une source avec son scan ou de certitude maximale</target>
+            </trans-unit>
+            <trans-unit id="TSBUGNZ">
+                <source>chart.reliability_level_sourced</source>
+                <target>Sourcé : des sources, sans scan</target>
+            </trans-unit>
+            <trans-unit id="3pRMNwJ">
+                <source>chart.reliability_level_unsourced</source>
+                <target>Sans source</target>
+            </trans-unit>
+            <trans-unit id="N1TNhog">
+                <source>chart.reliability_no_issue</source>
+                <target>Aucune date incohérente.</target>
+            </trans-unit>
+            <trans-unit id="H1yudGp">
+                <source>chart.reliability_proven</source>
+                <target>Prouvés</target>
+            </trans-unit>
+            <trans-unit id="6yoiNpr">
+                <source>chart.reliability_title</source>
+                <target>Fiabilité des ascendants de %name%</target>
+            </trans-unit>
             <trans-unit id="nFRpnKx">
                 <source>chart.sheet_cut_both</source>
                 <target>couper le haut et la gauche sur le trait</target>
@@ -114,9 +186,13 @@
                 <source>description.guided_project_genealogy_account</source>
                 <target>Reliez le compte approuvé d'un membre à la personne qu'il est dans l'arbre.</target>
             </trans-unit>
+            <trans-unit id="PYeDLqQ">
+                <source>description.guided_project_genealogy_book_cover</source>
+                <target>Écrivez la page de garde des livres de la famille : son texte et ses images ouvrent chaque livre imprimé.</target>
+            </trans-unit>
             <trans-unit id="XgW2Lfj">
                 <source>description.guided_project_genealogy_fact</source>
-                <target>Racontez un fait ou une histoire d'une personne de l'arbre : il s'affiche sur sa fiche et dans Ma famille de ses descendants.</target>
+                <target>Racontez un fait ou une histoire d'une personne de l'arbre : il s'affiche sur sa fiche.</target>
             </trans-unit>
             <trans-unit id="TtA10qz">
                 <source>description.guided_project_genealogy_gedcom</source>
@@ -136,11 +212,31 @@
             </trans-unit>
             <trans-unit id="ceDw2MJ">
                 <source>description.guided_step_genealogy_account_save</source>
-                <target>Enregistrez : sa page Ma famille s'ouvre désormais sur sa propre famille.</target>
+                <target>Enregistrez : le bloc Ma fiche le mène désormais à sa propre fiche.</target>
             </trans-unit>
             <trans-unit id="o2RJ.0d">
                 <source>description.guided_step_genealogy_account_user</source>
                 <target>Choisissez le compte du membre.</target>
+            </trans-unit>
+            <trans-unit id="7.1.zgt">
+                <source>description.guided_step_genealogy_book_cover_blocks</source>
+                <target>Ajoutez le titre, le texte et les images de la couverture : ils s'impriment en tête de chaque livre.</target>
+            </trans-unit>
+            <trans-unit id="NYE9yL2">
+                <source>description.guided_step_genealogy_book_cover_done</source>
+                <target>Ouvrez le livre d'une personne pour voir sa couverture.</target>
+            </trans-unit>
+            <trans-unit id="kU3__5Q">
+                <source>description.guided_step_genealogy_book_cover_name</source>
+                <target>Nommez-le « genealogy book cover » : son identifiant devient genealogy-book-cover, le seul que les livres lisent, et ne change plus ensuite.</target>
+            </trans-unit>
+            <trans-unit id="yUGEVgT">
+                <source>description.guided_step_genealogy_book_cover_open</source>
+                <target>La couverture des livres est un bloc partagé, créé une seule fois.</target>
+            </trans-unit>
+            <trans-unit id="Xb4FygJ">
+                <source>description.guided_step_genealogy_book_cover_save</source>
+                <target>Enregistrez : chaque livre est redessiné avec sa nouvelle couverture à sa prochaine ouverture.</target>
             </trans-unit>
             <trans-unit id="n7rrGZW">
                 <source>description.guided_step_genealogy_fact_content</source>
@@ -168,7 +264,7 @@
             </trans-unit>
             <trans-unit id="EeJKBTn">
                 <source>description.guided_step_genealogy_gedcom_file</source>
-                <target>Choisissez le fichier .ged exporté.</target>
+                <target>Choisissez le fichier .ged exporté, ou le .zip GEDZIP qui contient aussi ses médias.</target>
             </trans-unit>
             <trans-unit id="S9UJGT8">
                 <source>description.guided_step_genealogy_gedcom_import</source>
@@ -306,6 +402,10 @@
                 <source>event.PROB</source>
                 <target>Succession</target>
             </trans-unit>
+            <trans-unit id="kbSNIZ2">
+                <source>event.PROP</source>
+                <target>Propriété</target>
+            </trans-unit>
             <trans-unit id="FenOFS4">
                 <source>event.RESI</source>
                 <target>Résidence</target>
@@ -317,6 +417,14 @@
             <trans-unit id="n9gZ1a2">
                 <source>event.WILL</source>
                 <target>Testament</target>
+            </trans-unit>
+            <trans-unit id="uJFi_FN">
+                <source>event._MDCL</source>
+                <target>Santé</target>
+            </trans-unit>
+            <trans-unit id="aUAHjt_">
+                <source>event._MILT</source>
+                <target>Service militaire</target>
             </trans-unit>
             <trans-unit id="WKEbx79">
                 <source>flash.genealogy_gedcom_ansel</source>
@@ -366,13 +474,101 @@
                 <source>label.genealogy_accounts</source>
                 <target>Comptes et fiches</target>
             </trans-unit>
-            <trans-unit id="tTShRTX">
-                <source>label.genealogy_ancestor_stories</source>
-                <target>Histoires de vos ancêtres</target>
+            <trans-unit id="BJJidqP">
+                <source>label.genealogy_agenda</source>
+                <target>Agenda de la famille</target>
             </trans-unit>
-            <trans-unit id="OihAsLj">
-                <source>label.genealogy_birthdays</source>
-                <target>Prochains anniversaires</target>
+            <trans-unit id="NjrZk9t">
+                <source>label.genealogy_agenda_apple</source>
+                <target>iPhone, iPad : Réglages → Calendrier → Comptes → Ajouter un compte → Autre → Ajouter un calendrier avec abonnement ; Mac : Fichier → Nouvel abonnement à un calendrier.</target>
+            </trans-unit>
+            <trans-unit id="oGsVebD">
+                <source>label.genealogy_agenda_google</source>
+                <target>Google Agenda, sur le web (calendar.google.com) : Autres agendas → + → À partir de l'URL ; il apparaît ensuite sur le téléphone.</target>
+            </trans-unit>
+            <trans-unit id="dkVBG9g">
+                <source>label.genealogy_agenda_more</source>
+                <target>+ %count% autres</target>
+            </trans-unit>
+            <trans-unit id="MpFCn64">
+                <source>label.genealogy_agenda_next</source>
+                <target>Suivant</target>
+            </trans-unit>
+            <trans-unit id="DahiJWx">
+                <source>label.genealogy_agenda_outlook</source>
+                <target>Outlook : Ajouter un calendrier → S'abonner à partir du web.</target>
+            </trans-unit>
+            <trans-unit id="hZcG4Zs">
+                <source>label.genealogy_agenda_previous</source>
+                <target>Précédent</target>
+            </trans-unit>
+            <trans-unit id="vot8GCJ">
+                <source>label.genealogy_agenda_subscribe</source>
+                <target>S'abonner à l'agenda</target>
+            </trans-unit>
+            <trans-unit id="I6CoV6Y">
+                <source>label.genealogy_agenda_subscribe_help</source>
+                <target>Ajoutez cette adresse à votre agenda comme abonnement (calendrier par URL), pas comme import : les naissances, mariages et décès y reviennent chaque année, en lecture seule. Elle sert de mot de passe : ne la transmettez pas.</target>
+            </trans-unit>
+            <trans-unit id="KZY9ug_">
+                <source>label.genealogy_agenda_thunderbird</source>
+                <target>Thunderbird : Nouvel agenda → Sur le réseau.</target>
+            </trans-unit>
+            <trans-unit id="ScY3eVH">
+                <source>label.genealogy_agenda_today</source>
+                <target>Aujourd'hui</target>
+            </trans-unit>
+            <trans-unit id="IpDoLTz">
+                <source>label.genealogy_block_content</source>
+                <target>Texte d'introduction</target>
+            </trans-unit>
+            <trans-unit id="6a139vq">
+                <source>label.genealogy_block_documents</source>
+                <target>Documents</target>
+            </trans-unit>
+            <trans-unit id="rz9q_bZ">
+                <source>label.genealogy_block_documents_description</source>
+                <target>La recherche des documents par nom, montrée aux seuls membres.</target>
+            </trans-unit>
+            <trans-unit id="Eia6N1E">
+                <source>label.genealogy_block_exports</source>
+                <target>Sauvegardes et exports</target>
+            </trans-unit>
+            <trans-unit id="tIwjbVK">
+                <source>label.genealogy_block_exports_description</source>
+                <target>Les fichiers du dossier des sauvegardes (GEDCOM, base du logiciel, tableur, rapports) à télécharger, montrés aux seuls membres.</target>
+            </trans-unit>
+            <trans-unit id="bbLkva9">
+                <source>label.genealogy_block_featured</source>
+                <target>Documents à la une</target>
+            </trans-unit>
+            <trans-unit id="P5kp8IC">
+                <source>label.genealogy_block_featured_description</source>
+                <target>Des documents du dossier des médias mis en avant avec leur vignette et une légende, montrés aux seuls membres.</target>
+            </trans-unit>
+            <trans-unit id="XXKyPcZ">
+                <source>label.genealogy_block_featured_items</source>
+                <target>Documents</target>
+            </trans-unit>
+            <trans-unit id="gkN3P0j">
+                <source>label.genealogy_block_featured_label</source>
+                <target>Légende</target>
+            </trans-unit>
+            <trans-unit id="7.ct0bi">
+                <source>label.genealogy_block_featured_path</source>
+                <target>Chemin du fichier</target>
+            </trans-unit>
+            <trans-unit id="Sa4sFg9">
+                <source>label.genealogy_block_featured_path_help</source>
+                <target>Dans le dossier des médias, comme la page du document le montre : Dossier/fichier.pdf</target>
+            </trans-unit>
+            <trans-unit id="m9zwlAo">
+                <source>label.genealogy_block_me</source>
+                <target>Ma fiche</target>
+            </trans-unit>
+            <trans-unit id="zxE2LeY">
+                <source>label.genealogy_block_me_description</source>
+                <target>Le lien vers la fiche du membre une fois son compte rattaché, sinon la recherche où il se retrouve dans l'arbre ; montré aux seuls membres.</target>
             </trans-unit>
             <trans-unit id="blQlFbZ">
                 <source>label.genealogy_block_search</source>
@@ -390,21 +586,121 @@
                 <source>label.genealogy_block_search_title</source>
                 <target>Titre</target>
             </trans-unit>
+            <trans-unit id="fIVoeN9">
+                <source>label.genealogy_block_title</source>
+                <target>Titre</target>
+            </trans-unit>
+            <trans-unit id="82Io940">
+                <source>label.genealogy_block_today</source>
+                <target>Aujourd'hui dans la famille</target>
+            </trans-unit>
+            <trans-unit id="LCQWoL9">
+                <source>label.genealogy_block_today_description</source>
+                <target>Les naissances, mariages et décès survenus à la date du jour, montrés aux seuls membres.</target>
+            </trans-unit>
+            <trans-unit id="Pkk6UkM">
+                <source>label.genealogy_book_failed</source>
+                <target>Le livre n'a pas pu être préparé.</target>
+            </trans-unit>
+            <trans-unit id="pkqTji9">
+                <source>label.genealogy_book_retry</source>
+                <target>Réessayer</target>
+            </trans-unit>
+            <trans-unit id="iCnEYwB">
+                <source>label.genealogy_book_step_pdf</source>
+                <target>Mise en page du PDF</target>
+            </trans-unit>
+            <trans-unit id="rVc5vaB">
+                <source>label.genealogy_book_step_text</source>
+                <target>Rédaction des textes</target>
+            </trans-unit>
+            <trans-unit id="pmfaz9y">
+                <source>label.genealogy_book_step_tree</source>
+                <target>Lecture de l'arbre</target>
+            </trans-unit>
+            <trans-unit id="4w7YgaQ">
+                <source>label.genealogy_book_waiting</source>
+                <target>Préparation du livre</target>
+            </trans-unit>
+            <trans-unit id="06PClR0">
+                <source>label.genealogy_book_waiting_help</source>
+                <target>Le livre de %name% se prépare : il s'ouvrira tout seul dans quelques secondes.</target>
+            </trans-unit>
             <trans-unit id="25CQ4D0">
                 <source>label.genealogy_calendar</source>
                 <target>Généalogie</target>
+            </trans-unit>
+            <trans-unit id="xBUw.rq">
+                <source>label.genealogy_change_tie</source>
+                <target>Ce n'est pas vous ? Changer</target>
             </trans-unit>
             <trans-unit id="7HhXKYA">
                 <source>label.genealogy_children</source>
                 <target>Enfants</target>
             </trans-unit>
-            <trans-unit id="rQkW2iU">
-                <source>label.genealogy_claim_this</source>
-                <target>Me rattacher à cette fiche</target>
+            <trans-unit id="EfwKH4V">
+                <source>label.genealogy_document_next</source>
+                <target>Document suivant</target>
+            </trans-unit>
+            <trans-unit id="qcFz0KG">
+                <source>label.genealogy_document_open</source>
+                <target>Voir le fichier</target>
+            </trans-unit>
+            <trans-unit id="5SOJigx">
+                <source>label.genealogy_document_people</source>
+                <target>Personnes de l'arbre</target>
+            </trans-unit>
+            <trans-unit id="H.Xw95y">
+                <source>label.genealogy_document_previous</source>
+                <target>Document précédent</target>
             </trans-unit>
             <trans-unit id="l4IYvCa">
                 <source>label.genealogy_documents</source>
                 <target>Documents et photos</target>
+            </trans-unit>
+            <trans-unit id="cYljkqw">
+                <source>label.genealogy_documents_back</source>
+                <target>Tous les documents</target>
+            </trans-unit>
+            <trans-unit id="OtyxfMQ">
+                <source>label.genealogy_documents_cut</source>
+                <target>Les %count% premiers documents sur %total% : précisez la recherche pour voir les autres.</target>
+            </trans-unit>
+            <trans-unit id="nqxtk8L">
+                <source>label.genealogy_documents_more</source>
+                <target>Charger plus</target>
+            </trans-unit>
+            <trans-unit id="ar1qFMp">
+                <source>label.genealogy_documents_none</source>
+                <target>Aucun document ne porte ce nom.</target>
+            </trans-unit>
+            <trans-unit id="jUatqcX">
+                <source>label.genealogy_documents_search_help</source>
+                <target>Une partie du nom du document</target>
+            </trans-unit>
+            <trans-unit id="uXyY.Ex">
+                <source>label.genealogy_explore</source>
+                <target>Explorer</target>
+            </trans-unit>
+            <trans-unit id="R0.QpAp">
+                <source>label.genealogy_export_csv</source>
+                <target>Un tableau, pour un tableur ou une importation</target>
+            </trans-unit>
+            <trans-unit id="kaP_.7F">
+                <source>label.genealogy_export_ged</source>
+                <target>Le format GEDCOM, que lisent tous les sites et logiciels de généalogie</target>
+            </trans-unit>
+            <trans-unit id="hVYLVXS">
+                <source>label.genealogy_export_gpkg</source>
+                <target>La base Gramps avec ses photos et documents</target>
+            </trans-unit>
+            <trans-unit id="ny7Iozo">
+                <source>label.genealogy_export_gramps</source>
+                <target>La base du logiciel libre Gramps</target>
+            </trans-unit>
+            <trans-unit id="y0U7SfM">
+                <source>label.genealogy_export_vcs</source>
+                <target>Les dates de la famille, pour un agenda</target>
             </trans-unit>
             <trans-unit id="3gCOFX3">
                 <source>label.genealogy_fact</source>
@@ -444,7 +740,7 @@
             </trans-unit>
             <trans-unit id="VcQV7dE">
                 <source>label.genealogy_fact_xref_help</source>
-                <target>La personne de l'arbre dont parle ce fait : il s'affiche sur sa fiche et dans Ma famille de ses descendants.</target>
+                <target>La personne de l'arbre dont parle ce fait : il s'affiche sur sa fiche.</target>
             </trans-unit>
             <trans-unit id="gugqLt3">
                 <source>label.genealogy_facts</source>
@@ -458,6 +754,10 @@
                 <source>label.genealogy_family</source>
                 <target>Famille</target>
             </trans-unit>
+            <trans-unit id="YwnFOXY">
+                <source>label.genealogy_file_size_units</source>
+                <target>o|Ko|Mo|Go|To</target>
+            </trans-unit>
             <trans-unit id="ovzkv9I">
                 <source>label.genealogy_gedcom</source>
                 <target>Arbre (GEDCOM)</target>
@@ -468,7 +768,7 @@
             </trans-unit>
             <trans-unit id="hhEuIuy">
                 <source>label.genealogy_gedcom_file_help</source>
-                <target>Un fichier .ged, 50 Mo au plus. L'en-tête du fichier (votre adresse, votre téléphone) n'est jamais lu.</target>
+                <target>Un fichier .ged, ou un .zip GEDZIP qui contient le GEDCOM et ses médias (écrits dans le dossier des médias), 512 Mo au plus. L'en-tête du fichier (votre adresse, votre téléphone) n'est jamais lu.</target>
             </trans-unit>
             <trans-unit id="QeMWzDL">
                 <source>label.genealogy_gedcom_force</source>
@@ -490,10 +790,6 @@
                 <source>label.genealogy_grandparents</source>
                 <target>Grands-parents</target>
             </trans-unit>
-            <trans-unit id="vxdzI0b">
-                <source>label.genealogy_hello</source>
-                <target>Bonjour</target>
-            </trans-unit>
             <trans-unit id="xnBIqKN">
                 <source>label.genealogy_imported_at</source>
                 <target>Importé le</target>
@@ -506,6 +802,14 @@
                 <source>label.genealogy_imports_none</source>
                 <target>Aucun arbre importé pour l'instant.</target>
             </trans-unit>
+            <trans-unit id="6A12eUu">
+                <source>label.genealogy_keep_tie</source>
+                <target>Garder ce rattachement</target>
+            </trans-unit>
+            <trans-unit id="OWgBTM7">
+                <source>label.genealogy_library</source>
+                <target>Documents</target>
+            </trans-unit>
             <trans-unit id="zMDnq_z">
                 <source>label.genealogy_life</source>
                 <target>Sa vie</target>
@@ -513,14 +817,6 @@
             <trans-unit id=".wC808M">
                 <source>label.genealogy_media</source>
                 <target>Médias</target>
-            </trans-unit>
-            <trans-unit id="mhvbWOk">
-                <source>label.genealogy_my_documents</source>
-                <target>Mes photos et documents</target>
-            </trans-unit>
-            <trans-unit id="LGb5jZb">
-                <source>label.genealogy_my_family</source>
-                <target>Ma famille</target>
             </trans-unit>
             <trans-unit id="Wxaijzy">
                 <source>label.genealogy_my_sheet</source>
@@ -586,6 +882,10 @@
                 <source>label.genealogy_search</source>
                 <target>Rechercher</target>
             </trans-unit>
+            <trans-unit id="tFFQ.Aj">
+                <source>label.genealogy_search_all</source>
+                <target>Voir tous les résultats</target>
+            </trans-unit>
             <trans-unit id="6_3yPN2">
                 <source>label.genealogy_search_found</source>
                 <target>Personnes trouvées (%count%)</target>
@@ -602,21 +902,21 @@
                 <source>label.genealogy_search_none</source>
                 <target>Personne ne correspond à cette recherche.</target>
             </trans-unit>
+            <trans-unit id="DvEQj05">
+                <source>label.genealogy_sheet_pdf</source>
+                <target>Fiche en PDF</target>
+            </trans-unit>
             <trans-unit id="4X90AV4">
                 <source>label.genealogy_siblings</source>
                 <target>Frères et sœurs</target>
             </trans-unit>
+            <trans-unit id="1_vy0rb">
+                <source>label.genealogy_sources</source>
+                <target>Sources</target>
+            </trans-unit>
             <trans-unit id="T153KbE">
                 <source>label.genealogy_stories</source>
                 <target>Histoires</target>
-            </trans-unit>
-            <trans-unit id="Vvq8n3g">
-                <source>label.genealogy_story_generation</source>
-                <target>votre ancêtre, %generation%e génération</target>
-            </trans-unit>
-            <trans-unit id="_XKTTv1">
-                <source>label.genealogy_story_yourself</source>
-                <target>vous</target>
             </trans-unit>
             <trans-unit id="uPg5Bsk">
                 <source>label.genealogy_surnames</source>
@@ -628,15 +928,43 @@
             </trans-unit>
             <trans-unit id="8H_3NQ1">
                 <source>label.genealogy_this_is_me</source>
-                <target>C'est moi</target>
+                <target>Rattacher à cette personne</target>
+            </trans-unit>
+            <trans-unit id="eVf14WB">
+                <source>label.genealogy_tied_to</source>
+                <target>Votre compte est rattaché à la fiche de %name%.</target>
+            </trans-unit>
+            <trans-unit id="kmwVssA">
+                <source>label.genealogy_ties</source>
+                <target>Autres liens</target>
+            </trans-unit>
+            <trans-unit id="gJoxh.l">
+                <source>label.genealogy_today</source>
+                <target>Aujourd'hui dans la famille</target>
             </trans-unit>
             <trans-unit id="z0un4OA">
                 <source>label.genealogy_transcribed</source>
                 <target>transcrit</target>
             </trans-unit>
-            <trans-unit id="bqsgurd">
-                <source>label.genealogy_turns</source>
-                <target>%age% ans</target>
+            <trans-unit id="zfZ9gWs">
+                <source>label.genealogy_transcription</source>
+                <target>Transcription</target>
+            </trans-unit>
+            <trans-unit id="1HLynuT">
+                <source>label.genealogy_tree_chart</source>
+                <target>L'arbre autour de vous</target>
+            </trans-unit>
+            <trans-unit id="Olv6xQ2">
+                <source>label.genealogy_tree_chart_help</source>
+                <target>Cliquez sur une personne pour centrer l'arbre sur elle.</target>
+            </trans-unit>
+            <trans-unit id="SgOAfYd">
+                <source>label.genealogy_tree_open</source>
+                <target>Voir l'arbre</target>
+            </trans-unit>
+            <trans-unit id="wgtnzxi">
+                <source>label.genealogy_tree_open_sheet</source>
+                <target>Voir sa fiche</target>
             </trans-unit>
             <trans-unit id="zW_j3nY">
                 <source>label.genealogy_union</source>
@@ -646,17 +974,25 @@
                 <source>label.genealogy_unlinked</source>
                 <target>Vous ne vous trouvez pas ? Écrivez à l'administrateur du site, qui vous ajoutera à l'arbre.</target>
             </trans-unit>
-            <trans-unit id="BMD6VC1">
-                <source>label.genealogy_who_am_i</source>
-                <target>Qui êtes-vous ?</target>
+            <trans-unit id="EztJFQV">
+                <source>label.genealogy_unlinked_contact</source>
+                <target>Écrire à l'administrateur</target>
             </trans-unit>
             <trans-unit id="3zhBWif">
                 <source>label.genealogy_who_am_i_help</source>
-                <target>Retrouvez-vous dans l'arbre : votre famille, vos anniversaires et vos documents s'afficheront ensuite ici.</target>
+                <target>Retrouvez-vous dans l'arbre : votre famille, vos documents et votre arbre s'afficheront ensuite ici.</target>
+            </trans-unit>
+            <trans-unit id=".EDlFTX">
+                <source>label.genealogy_years_ago</source>
+                <target>{1}il y a un an|]1,Inf[il y a %count% ans</target>
             </trans-unit>
             <trans-unit id="Ci91vKe">
                 <source>label.guided_project_genealogy_account</source>
                 <target>Relier un compte à sa fiche</target>
+            </trans-unit>
+            <trans-unit id="joxmkMn">
+                <source>label.guided_project_genealogy_book_cover</source>
+                <target>Composer la couverture des livres</target>
             </trans-unit>
             <trans-unit id="iZAJfIF">
                 <source>label.guided_project_genealogy_fact</source>
@@ -685,6 +1021,26 @@
             <trans-unit id="BEHzSdB">
                 <source>label.guided_step_genealogy_account_user</source>
                 <target>Le compte</target>
+            </trans-unit>
+            <trans-unit id="bmUpnep">
+                <source>label.guided_step_genealogy_book_cover_blocks</source>
+                <target>Le texte et les images</target>
+            </trans-unit>
+            <trans-unit id="HKHeHGV">
+                <source>label.guided_step_genealogy_book_cover_done</source>
+                <target>C'est fait</target>
+            </trans-unit>
+            <trans-unit id="Afw9KcJ">
+                <source>label.guided_step_genealogy_book_cover_name</source>
+                <target>Son nom</target>
+            </trans-unit>
+            <trans-unit id="B1GfYr8">
+                <source>label.guided_step_genealogy_book_cover_open</source>
+                <target>Un bloc partagé</target>
+            </trans-unit>
+            <trans-unit id="nABItm5">
+                <source>label.guided_step_genealogy_book_cover_save</source>
+                <target>Enregistrer</target>
             </trans-unit>
             <trans-unit id="reSacdz">
                 <source>label.guided_step_genealogy_fact_content</source>
@@ -740,15 +1096,15 @@
             </trans-unit>
             <trans-unit id="Du_M_yq">
                 <source>label.info_genealogy_accounts</source>
-                <target>Reliez le compte d'un membre approuvé à sa fiche dans l'arbre : sa page Ma famille s'ouvre alors sur sa propre famille. Le lien reste d'un import à l'autre et disparaît avec le compte.</target>
+                <target>Reliez le compte d'un membre approuvé à sa fiche dans l'arbre : le bloc Ma fiche le mène alors à sa propre fiche. Le lien reste d'un import à l'autre et disparaît avec le compte.</target>
             </trans-unit>
             <trans-unit id="fKerM00">
                 <source>label.info_genealogy_facts</source>
-                <target>Les faits et histoires des personnes de l'arbre, écrits ici plutôt que dans le logiciel de généalogie : ils s'affichent sur leur fiche et dans Ma famille de leurs descendants.</target>
+                <target>Les faits et histoires des personnes de l'arbre, écrits ici plutôt que dans le logiciel de généalogie : ils s'affichent sur leur fiche.</target>
             </trans-unit>
             <trans-unit id="vV9ypzW">
                 <source>label.info_genealogy_gedcom</source>
-                <target>Envoyez le fichier GEDCOM exporté par votre logiciel de généalogie : il devient l'arbre du site, les personnes que le fichier ne contient plus étant retirées. L'arbre se modifie dans le logiciel, jamais ici.</target>
+                <target>Envoyez le fichier GEDCOM exporté par votre logiciel de généalogie : il devient l'arbre du site, les personnes que le fichier ne contient plus étant retirées. L'arbre se modifie dans le logiciel, jamais ici. Un .zip GEDZIP apporte aussi ses médias ; un fichier déposé par FTP dans private/medias/genealogy/inbox est importé tout seul dans le quart d'heure.</target>
             </trans-unit>
             <trans-unit id="VkWnSUZ">
                 <source>label.info_genealogy_news</source>

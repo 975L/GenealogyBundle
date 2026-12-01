@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Media\ThumbnailStore;
 use Doctrine\ORM\EntityManagerInterface;
 use Twig\Environment;
+use Twig\Markup;
 
 // The printable book of a person, as HTML: their full sheet, their descendants and ancestors told generation after generation, then every ancestor listed
 class BookBuilder
@@ -22,11 +23,15 @@ class BookBuilder
     // How many generations the two accounts go down and up, as genealogy reports usually stop
     public const int GENERATIONS = 7;
 
+    // Stands for the day the book is drawn, put in by BookStore once the fingerprint is taken: the same tree drawn another day is the same book
+    public const string CREATED_ON = '{{genealogy-book-created-on}}';
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly BookNarrator $narrator,
         private readonly ThumbnailStore $thumbnailStore,
         private readonly Environment $twig,
+        private readonly BookCover $bookCover,
     ) {
     }
 
@@ -41,14 +46,53 @@ class BookBuilder
         $ancestors = $tree->ancestors($person);
 
         return $this->twig->render('@c975LGenealogy/book/book.html.twig', [
-            'person' => $person,
-            'name' => $this->narrator->name($person),
-            'importedAt' => $this->entityManager->getRepository(ImportLog::class)->findOneBy([], ['importedAt' => \SortDirection::Descending])?->getImportedAt(),
+            ...$this->coverContext($person),
             'unions' => $this->unions($person, $tree),
             'media' => $this->media($person),
             'descendants' => $this->descendants($person, $tree),
             'ancestors' => $this->ancestors($ancestors, $tree),
             'allAncestors' => array_map(fn (Person $ancestor): array => ['person' => $ancestor, 'name' => $this->narrator->name($ancestor)], $ancestors),
+        ]);
+    }
+
+    // The HTML of the cover of the book alone, its first page, null when nobody has this xref
+    public function cover(string $xref, FamilyTree $tree): ?string
+    {
+        $person = $tree->get($xref);
+        if (null === $person) {
+            return null;
+        }
+
+        return $this->twig->render('@c975LGenealogy/book/book.html.twig', ['coverOnly' => true, ...$this->coverContext($person)]);
+    }
+
+    // What the cover of the book shows: the person, the shared block, the day it is made and the date of the tree
+    /** @return array<string, mixed> */
+    private function coverContext(Person $person): array
+    {
+        return [
+            'person' => $person,
+            'name' => $this->narrator->name($person),
+            'cover' => new Markup($this->bookCover->html(), 'UTF-8'),
+            'createdOn' => self::CREATED_ON,
+            'importedAt' => $this->importedAt(),
+        ];
+    }
+
+    // The HTML of the person's sheet alone, as the book prints it, null when nobody has this xref
+    public function sheet(string $xref, FamilyTree $tree): ?string
+    {
+        $person = $tree->get($xref);
+        if (null === $person) {
+            return null;
+        }
+
+        return $this->twig->render('@c975LGenealogy/book/book.html.twig', [
+            'sheetOnly' => true,
+            'person' => $person,
+            'name' => $this->narrator->name($person),
+            'unions' => $this->unions($person, $tree),
+            'media' => $this->media($person),
         ]);
     }
 
@@ -132,5 +176,11 @@ class BookBuilder
     private function named(array $people): array
     {
         return array_map(fn (Person $person): array => ['person' => $person, 'name' => $this->narrator->name($person)], $people);
+    }
+
+    // When the tree was last imported, null before any import
+    private function importedAt(): ?\DateTimeImmutable
+    {
+        return $this->entityManager->getRepository(ImportLog::class)->findOneBy([], ['importedAt' => \SortDirection::Descending])?->getImportedAt();
     }
 }

@@ -15,11 +15,22 @@
         "slug": "genealogy-media-folder",
         "sensitive": false,
         "restricted": false,
-        "value": "var/genealogy/media",
+        "value": "private/medias/genealogy/medias",
         "kind": "text",
         "group": "genealogy",
         "severity": null,
         "description": "description.genealogy_media_folder"
+    },
+    {
+        "label": "label.genealogy_exports_folder",
+        "slug": "genealogy-exports-folder",
+        "sensitive": false,
+        "restricted": false,
+        "value": "private/medias/genealogy/sauvegardes",
+        "kind": "text",
+        "group": "genealogy",
+        "severity": null,
+        "description": "description.genealogy_exports_folder"
     },
     {
         "label": "label.genealogy_calendar_token",
@@ -31,5 +42,16 @@
         "group": "genealogy",
         "severity": null,
         "description": "description.genealogy_calendar_token"
+    },
+    {
+        "label": "label.genealogy_contact_url",
+        "slug": "genealogy-contact-url",
+        "sensitive": false,
+        "restricted": false,
+        "value": "",
+        "kind": "text",
+        "group": "genealogy",
+        "severity": null,
+        "description": "description.genealogy_contact_url"
     }
 ]

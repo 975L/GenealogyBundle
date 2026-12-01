@@ -1,0 +1,51 @@
+// The documents drawn for a person as buttons showing their first page, on the listing gabarit of UiBundle the shop's products and the catalog's covers read at: a 150px track on a phone, 215px wider, square pictures
+.genealogy-generated {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: 12px;
+    margin: 0 0 1em;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 621px) {
+    .genealogy-generated {
+        grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+        gap: 20px;
+    }
+}
+
+.genealogy-generated__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    height: 100%;
+    text-decoration: none;
+}
+
+// The buttons of a row as high as one another, their label wrapping inside
+.genealogy-generated__item .btn {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    white-space: normal;
+}
+
+// Every picture of a document in a square box filled from its top, as the shop fills its products, so that pages, photos and previews line up whatever their own shape
+.genealogy-generated__preview,
+:is(.genealogy-featured, .genealogy-media) .portfolio-grid__project-img img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: top;
+    background-color: var(--surface-alt);
+}
+
+// The tree shown whole, being wider than high, where a page is shown from its top
+.genealogy-generated__preview--whole {
+    object-fit: contain;
+    object-position: center;
+}

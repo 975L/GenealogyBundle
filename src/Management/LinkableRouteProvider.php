@@ -12,13 +12,13 @@ namespace c975L\GenealogyBundle\Management;
 
 use c975L\ConfigBundle\Management\LinkableRouteProviderInterface;
 
-// The members' pages a menu link or a card of a page can point at: their own family, the surnames, the places and the search
+// The members' pages a menu link or a card of a page can point at: the member's own sheet, the page to explore the tree, the surnames, the places, the search, the agenda and the documents
 class LinkableRouteProvider implements LinkableRouteProviderInterface
 {
     public function getLinkableRoutes(): array
     {
         $routes = [];
-        foreach (['genealogy_my_family', 'genealogy_surnames', 'genealogy_places', 'genealogy_search'] as $route) {
+        foreach (['genealogy_my_sheet', 'genealogy_explore', 'genealogy_surnames', 'genealogy_places', 'genealogy_search', 'genealogy_agenda', 'genealogy_documents'] as $route) {
             $routes[$route] = [
                 'label' => 'label.' . $route,
                 'translation_domain' => 'genealogy',

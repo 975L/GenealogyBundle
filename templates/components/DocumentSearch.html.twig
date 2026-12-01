@@ -1,0 +1,4 @@
+{# The documents search, the documents found drawn under the field as the member types; one root element, which the Live component's attributes go on #}
+<div {{ attributes.defaults({class: 'genealogy-document-search'}) }}>
+    {{ include('@c975LGenealogy/document/_search.html.twig', {action: action, query: query, found: this.found, limit: constant('c975L\\GenealogyBundle\\Twig\\Components\\DocumentSearchComponent::LIMIT'), live: true}) }}
+</div>

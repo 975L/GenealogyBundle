@@ -42,6 +42,8 @@
         "symfony/string": "^8.0",
         "symfony/translation": "^8.0",
         "symfony/twig-bridge": "^8.0",
+        "symfony/ux-live-component": "^3.8",
+        "symfony/ux-twig-component": "^3.8",
         "symfony/validator": "^8.0",
         "twig/intl-extra": "^3.26"
     },
@@ -108,6 +110,7 @@
     },
     "homepage": "https://github.com/975L/GenealogyBundle",
     "suggest": {
+        "ext-zip": "Reads the GEDZIP carrying a GEDCOM with its media",
         "ext-imagick": "Draws the thumbnails of the photos and documents (with Ghostscript for PDF files)"
     }
 }

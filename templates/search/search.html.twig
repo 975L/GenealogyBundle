@@ -4,22 +4,21 @@
 {% set title = 'label.genealogy_search'|trans %}
 
 {% block content %}
-    <section class="block-section genealogy-search">
-        <div class="section-wrap">
-            {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_search'|trans, eyebrow: ''}) }}
-            <form method="get" action="{{ path('genealogy_search') }}" role="search">
-                <label class="form-label" for="genealogy-search-q">{{ 'label.genealogy_search_help'|trans }}</label>
-                <input class="form-control" type="search" id="genealogy-search-q" name="q" value="{{ query }}" autofocus>
-                <button class="btn btn-primary" type="submit">{{ 'label.genealogy_search'|trans }}</button>
-            </form>
-            {% if query is not empty %}
-                {% if people is empty %}
-                    <p>{{ 'label.genealogy_search_none'|trans }}</p>
-                {% else %}
-                    {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_search_found'|trans({'%count%': people|length}), people: people}) }}
-                    {% if people|length >= limit %}<p>{{ 'label.genealogy_search_more'|trans({'%count%': limit}) }}</p>{% endif %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        <section class="block-section genealogy-search">
+            <div class="section-wrap">
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_search'|trans, eyebrow: ''}) }}
+                {{ component('c975LGenealogy:PersonSearch', {query: query}) }}
+                {% if query is not empty %}
+                    {% if people is empty %}
+                        <p>{{ 'label.genealogy_search_none'|trans }}</p>
+                    {% else %}
+                        {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_search_found'|trans({'%count%': people|length}), people: people}) }}
+                        {% if people|length >= limit %}<p>{{ 'label.genealogy_search_more'|trans({'%count%': limit}) }}</p>{% endif %}
+                    {% endif %}
                 {% endif %}
-            {% endif %}
-        </div>
-    </section>
+            </div>
+        </section>
+    </div>
 {% endblock %}

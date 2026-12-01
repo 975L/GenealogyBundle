@@ -18,11 +18,14 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File;
 use Symfony\Component\Validator\Constraints\NotNull;
 
-// The GEDCOM sent from the back office, exported by the genealogy software
+// The GEDCOM sent from the back office, exported by the genealogy software, or the GEDZIP carrying it with its media
 class GedcomImportType extends AbstractType
 {
-    // Largest GEDCOM accepted, a family tree of tens of thousands of people staying far below
-    public const string MAX_SIZE = '50M';
+    // Largest file accepted, a GEDZIP carrying the media of a family archive; the server's own upload limit may stop it before
+    public const string MAX_SIZE = '512M';
+
+    // The types a GEDZIP is guessed as
+    public const array ZIP_TYPES = ['application/zip', 'application/x-zip-compressed', 'application/octet-stream'];
 
     // The types a .ged is guessed as, libmagic naming GEDCOM only a file that starts with its header: the parser judges the content
     public const array TYPES = ['text/plain', 'application/octet-stream', 'text/vnd.familysearch.gedcom', 'text/gedcom', 'application/x-gedcom'];
@@ -33,10 +36,10 @@ class GedcomImportType extends AbstractType
             ->add('file', FileType::class, [
                 'label' => 'label.genealogy_gedcom_file',
                 'help' => 'label.genealogy_gedcom_file_help',
-                'attr' => ['accept' => '.ged'],
+                'attr' => ['accept' => '.ged,.zip'],
                 'constraints' => [
                     new NotNull(),
-                    new File(maxSize: self::MAX_SIZE, extensions: ['ged' => self::TYPES]),
+                    new File(maxSize: self::MAX_SIZE, extensions: ['ged' => self::TYPES, 'zip' => self::ZIP_TYPES]),
                 ],
             ])
             ->add('force', CheckboxType::class, [

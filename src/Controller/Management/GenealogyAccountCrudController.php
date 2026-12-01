@@ -22,7 +22,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// Which account is which person of the tree: set by an administrator once a member's account is approved, so that "My family" opens on their own
+// Which account is which person of the tree: set by an administrator once a member's account is approved, so that the block "My sheet" leads to their own
 /** @extends AbstractCrudController<Account> */
 class GenealogyAccountCrudController extends AbstractCrudController
 {

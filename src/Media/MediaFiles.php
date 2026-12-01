@@ -13,9 +13,12 @@ namespace c975L\GenealogyBundle\Media;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-// The media files on disk: a path read in the GEDCOM is resolved under the media folder, and nowhere else
+// The media files on disk: a path read in the GEDCOM is resolved under the media folder, a save under the exports folder, and nowhere else
 class MediaFiles
 {
+    // What the exports folder hands out: the saves and exports of a genealogy software and their reports, never another file left there (a database copy, a script)
+    public const array EXPORT_EXTENSIONS = ['csv', 'ged', 'gpkg', 'gramps', 'ics', 'pdf', 'vcs', 'zip'];
+
     public function __construct(
         private readonly ConfigServiceInterface $configService,
         #[Autowire(param: 'kernel.project_dir')]
@@ -26,24 +29,51 @@ class MediaFiles
     // The folder holding the media, relative to the project unless written as an absolute path
     public function getFolder(): string
     {
-        $folder = trim((string) $this->configService->get('genealogy-media-folder'));
-        if ('' === $folder) {
-            $folder = 'var/genealogy/media';
-        }
-
-        return str_starts_with($folder, '/') ? rtrim($folder, '/') : $this->projectDir . '/' . trim($folder, '/');
+        return $this->absolute(trim((string) $this->configService->get('genealogy-media-folder')) ?: 'private/medias/genealogy/medias');
     }
 
-    // The absolute path of a media file, null when it is missing or would leave the media folder
+    // The folder holding the saves and exports of the genealogy software offered to the members, whatever it put there
+    public function getExportsFolder(): string
+    {
+        return $this->absolute(trim((string) $this->configService->get('genealogy-exports-folder')) ?: 'private/medias/genealogy/sauvegardes');
+    }
+
+    // The absolute path of a media file, null when it is missing or would leave the media folder; a path in sub-folders falls back on its file name, for a media folder kept flat
     public function resolve(string $path): ?string
+    {
+        $folder = $this->getFolder();
+
+        return self::resolveIn($folder, $path) ?? (str_contains($path, '/') ? self::resolveIn($folder, basename($path)) : null);
+    }
+
+    // The saves and exports offered to the members, in name order
+    /** @return list<\SplFileInfo> */
+    public function exports(): array
+    {
+        return self::filesOf($this->getExportsFolder(), self::EXPORT_EXTENSIONS);
+    }
+
+    // The absolute path of a save given by its name, null when it is not one the exports folder offers
+    public function resolveExport(string $name): ?string
+    {
+        $folder = $this->getExportsFolder();
+        if (str_contains($name, '/') || !\in_array(strtolower(pathinfo($name, PATHINFO_EXTENSION)), self::EXPORT_EXTENSIONS, true)) {
+            return null;
+        }
+
+        return self::resolveIn($folder, $name);
+    }
+
+    // The absolute path of a file under the given folder, null when it is missing or would leave that folder
+    public static function resolveIn(string $folder, string $path): ?string
     {
         // realpath() throws on a null byte, which would answer a 500
         if (str_contains($path, "\0")) {
             return null;
         }
 
-        $root = realpath($this->getFolder());
-        $file = realpath($this->getFolder() . '/' . $path);
+        $root = realpath($folder);
+        $file = realpath($folder . '/' . $path);
 
         // realpath() resolves the "../" a request may carry before the prefix is compared
         if (false === $root || false === $file || !is_file($file) || !str_starts_with($file, $root . '/')) {
@@ -51,5 +81,52 @@ class MediaFiles
         }
 
         return $file;
+    }
+
+    // The files right in a folder with one of the extensions given, in name order, none when the folder is missing
+    /**
+     * @param list<string> $extensions
+     *
+     * @return list<\SplFileInfo>
+     */
+    public static function filesOf(string $folder, array $extensions): array
+    {
+        $files = [];
+        foreach (self::entries($folder) as $entry) {
+            if ($entry->isFile() && \in_array(strtolower($entry->getExtension()), $extensions, true)) {
+                $files[] = $entry;
+            }
+        }
+        usort($files, static fn (\SplFileInfo $a, \SplFileInfo $b): int => strcmp($a->getFilename(), $b->getFilename()));
+
+        return $files;
+    }
+
+    // The versions of a drawing in a folder, each named "<prefix>-<fingerprint of 16 hex>.<extension>": compared as text, a "*" or a "[" of the prefix never taken for a pattern
+    /** @return list<string> */
+    public static function versions(string $folder, string $prefix, string $extension): array
+    {
+        $pattern = '/^' . preg_quote($prefix, '/') . '-[0-9a-f]{16}\\.' . preg_quote($extension, '/') . '$/';
+        $versions = [];
+        foreach (self::entries($folder) as $entry) {
+            if ($entry->isFile() && 1 === preg_match($pattern, $entry->getFilename())) {
+                $versions[] = $entry->getPathname();
+            }
+        }
+
+        return $versions;
+    }
+
+    // What a folder holds, nothing when it is missing; read without glob(), which takes a "[" of a name for a pattern
+    /** @return list<\SplFileInfo> */
+    public static function entries(string $folder): array
+    {
+        return is_dir($folder) ? iterator_to_array(new \FilesystemIterator($folder, \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::CURRENT_AS_FILEINFO), false) : [];
+    }
+
+    // A configured folder made absolute, relative to the project unless written from the root
+    private function absolute(string $folder): string
+    {
+        return str_starts_with($folder, '/') ? rtrim($folder, '/') : $this->projectDir . '/' . trim($folder, '/');
     }
 }

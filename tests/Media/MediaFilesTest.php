@@ -48,9 +48,9 @@ class MediaFilesTest extends TestCase
         $this->assertNotNull($mediaFiles->resolve('Photos/item-1.jpg'));
     }
 
-    public function testTheDefaultFolderIsUnderVar(): void
+    public function testTheDefaultFolderIsUnderPrivate(): void
     {
-        $this->assertSame('/project/var/genealogy/media', new MediaFiles(new TestConfig(), '/project')->getFolder());
+        $this->assertSame('/project/private/medias/genealogy/medias', new MediaFiles(new TestConfig(), '/project')->getFolder());
     }
 
     public function testNothingOutsideTheFolderNorMissingIsResolved(): void
@@ -61,5 +61,54 @@ class MediaFilesTest extends TestCase
         $this->assertNull($mediaFiles->resolve('Photos/missing.jpg'));
         $this->assertNull($mediaFiles->resolve('Photos'));
         $this->assertNull($mediaFiles->resolve("Photos/item-1.jpg\0"));
+    }
+
+    // Only the saves of the exports folder are offered, by their name and with an extension of a save
+    public function testTheExportsOfTheFolder(): void
+    {
+        $filesystem = new Filesystem();
+        foreach (['item.ged', 'item.pdf', 'copy.db'] as $file) {
+            $filesystem->dumpFile($this->project . '/files/exports/' . $file, 'save');
+        }
+        $mediaFiles = new MediaFiles(new TestConfig(['genealogy-media-folder' => 'files/media', 'genealogy-exports-folder' => 'files/exports']), $this->project);
+
+        $this->assertSame(['item.ged', 'item.pdf'], array_map(static fn (\SplFileInfo $file): string => $file->getFilename(), $mediaFiles->exports()));
+        $this->assertSame(realpath($this->project . '/files/exports/item.ged'), $mediaFiles->resolveExport('item.ged'));
+        $this->assertNull($mediaFiles->resolveExport('copy.db'));
+        $this->assertNull($mediaFiles->resolveExport('../media/Photos/item-1.jpg'));
+        $this->assertNull($mediaFiles->resolveExport('missing.ged'));
+    }
+
+    // The saves are looked for in their default folder, nothing offered while it is missing
+    public function testTheDefaultExportsFolderIsUnderPrivate(): void
+    {
+        $mediaFiles = new MediaFiles(new TestConfig(), $this->project);
+
+        $this->assertSame($this->project . '/private/medias/genealogy/sauvegardes', $mediaFiles->getExportsFolder());
+        $this->assertSame([], $mediaFiles->exports());
+        $this->assertNull($mediaFiles->resolveExport('item.ged'));
+    }
+
+    // A path in sub-folders falls back on its file name when the media folder is kept flat, the whole path first
+    public function testAPathFallsBackOnItsFileName(): void
+    {
+        new Filesystem()->dumpFile($this->project . '/files/media/item-2.jpg', 'flat');
+        $mediaFiles = new MediaFiles(new TestConfig(['genealogy-media-folder' => 'files/media']), $this->project);
+
+        $this->assertSame(realpath($this->project . '/files/media/item-2.jpg'), $mediaFiles->resolve('Photos/item-2.jpg'));
+        $this->assertSame(realpath($this->project . '/files/media/Photos/item-1.jpg'), $mediaFiles->resolve('Photos/item-1.jpg'));
+        $this->assertNull($mediaFiles->resolve('../files/secret.txt'));
+    }
+
+    // The versions of a drawing are matched as text, a "*" of the prefix never taken for a pattern
+    public function testTheVersionsOfADrawing(): void
+    {
+        $filesystem = new Filesystem();
+        foreach (['I*-0123456789abcdef.jpg', 'I1-0123456789abcdef.jpg', 'I*-0123456789abcdef.pdf', 'I*-other.jpg'] as $file) {
+            $filesystem->dumpFile($this->project . '/drawings/' . $file, 'item-1');
+        }
+
+        $this->assertSame([$this->project . '/drawings/I*-0123456789abcdef.jpg'], MediaFiles::versions($this->project . '/drawings', 'I*', 'jpg'));
+        $this->assertSame([], MediaFiles::versions($this->project . '/missing', 'I1', 'jpg'));
     }
 }

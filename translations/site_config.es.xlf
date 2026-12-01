@@ -6,6 +6,14 @@
                 <source>description.genealogy_calendar_token</source>
                 <target>Token secreto de la dirección /agenda/{token}.ics a la que una aplicación de agenda se suscribe para recibir los nacimientos, matrimonios y defunciones del árbol. Vacío: sin agenda.</target>
             </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Dirección de la página de contacto del sitio (por ejemplo /pages/contact), propuesta al miembro que no se encuentra en el árbol. Vacío: sin enlace.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Carpeta del servidor a la que el programa de genealogía envía sus copias y exportaciones (GEDCOM, base, hoja de cálculo, informes PDF), que los miembros descargan tal como están, relativa al proyecto (o ruta absoluta). Vacía: private/medias/genealogy/sauvegardes.</target>
+            </trans-unit>
             <trans-unit id="ev7WMM6">
                 <source>description.genealogy_media_folder</source>
                 <target>Carpeta del servidor que contiene las fotos y documentos del árbol, relativa al proyecto (o ruta absoluta). Las rutas del GEDCOM se buscan en ella.</target>
@@ -17,6 +25,14 @@
             <trans-unit id="wxxJFBY">
                 <source>label.genealogy_calendar_token</source>
                 <target>Token de la agenda</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Página de contacto</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Carpeta de copias</target>
             </trans-unit>
             <trans-unit id="kdlSzm6">
                 <source>label.genealogy_media_folder</source>

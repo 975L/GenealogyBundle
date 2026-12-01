@@ -16,6 +16,8 @@
                     {% if marriage and marriage.year %}<span class="genealogy-people__years">{{ marriage.year }}{% if divorce and divorce.year %} – {{ divorce.year }}{% endif %}</span>{% endif %}
                 </h3>
                 {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_children'|trans, people: union.family.children}) }}
+                {# The sources of the union on a person's sheet only, the other lists staying an overview #}
+                {% if sources is defined %}{{ include('@c975LGenealogy/person/_citations.html.twig', {citations: union.family.citations|merge(marriage ? marriage.citations : [])}) }}{% endif %}
             </div>
         {% endfor %}
         {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_grandchildren'|trans, people: circle.grandchildren}) }}

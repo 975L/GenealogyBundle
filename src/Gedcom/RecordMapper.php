@@ -15,23 +15,24 @@ use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Place;
+use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Enum\Sex;
 use Symfony\Component\String\UnicodeString;
 
-// Writes one GEDCOM record onto its entity: names, events with their place and address, notes and the media it points to. Only the tags below are read
+// Writes one GEDCOM record onto its entity: names, events with their place and address, notes, the sources it cites, its links and associations, and the media it points to. Only the tags below are read
 class RecordMapper
 {
     // Raised when the mapper reads more of a file, so that the last file imported again is read anew rather than taken as unchanged
-    public const int VERSION = 2;
+    public const int VERSION = 4;
 
     // The events of a life the import keeps
-    public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT'];
+    public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT', 'PROP', '_MILT', '_MDCL'];
 
     // The events of a family the import keeps
     public const array FAMILY_EVENTS = ['ENGA', 'MARB', 'MARC', 'MARL', 'MARS', 'MARR', 'EVEN', 'CENS', 'DIVF', 'DIV', 'ANUL'];
 
-    // The events whose TYPE names what they are, the software writing a mere caption there for the others ("Birth of ...")
-    private const array TYPED_EVENTS = ['EVEN', 'FACT'];
+    // The events whose TYPE names what they are, the software writing a mere caption there for the others ("Birth of ..."); Gramps writes its military service and medical events that way
+    private const array TYPED_EVENTS = ['EVEN', 'FACT', '_MILT', '_MDCL'];
 
     /** @var array<string, GedcomNode> */
     private array $notes = [];
@@ -94,7 +95,15 @@ class RecordMapper
             ->setNote($this->noteText($node));
     }
 
-    // A person: name, sex, life span, events, notes and media
+    // A source: its title, often the address it is read at, its publication and its notes
+    public function mapSource(Source $source, GedcomNode $node): void
+    {
+        $source->setTitle(trim((string) $node->valueOf('TITL')))
+            ->setPublication(self::blank($node->valueOf('PUBL')))
+            ->setNote($this->noteText($node));
+    }
+
+    // A person: name, sex, life span, events, notes, sources, links, associations and media
     /**
      * @param array<string, Family> $families
      * @param array<string, Media>  $media
@@ -108,6 +117,9 @@ class RecordMapper
             ->replaceEvents($events)
             ->setLifeSpan($this->year($events, ['BIRT', 'CHR', 'BAPM']), $this->year($events, ['DEAT', 'BURI', 'CREM']), null !== ($node->first('DEAT') ?? $node->first('BURI') ?? $node->first('CREM')))
             ->setNotes($this->notes($node))
+            ->setCitations($this->citations($node))
+            ->setLinks(array_values(array_filter(array_map(static fn (GedcomNode $link): string => trim($link->value), $node->all('WWW')), static fn (string $url): bool => 1 === preg_match('#^https?://\S+$#i', $url))))
+            ->setAssociations(array_values(array_filter(array_map(static fn (GedcomNode $association): ?array => null !== $association->pointer() ? ['xref' => $association->pointer(), 'relation' => self::blank($association->valueOf('RELA'))] : null, $node->all('ASSO')))))
             ->replaceMedia($this->pointed($node, 'OBJE', $media))
             ->setParentFamily($this->pointed($node, 'FAMC', $families)[0] ?? null);
     }
@@ -121,6 +133,7 @@ class RecordMapper
     {
         $family->setSpouses($this->pointed($node, 'HUSB', $people)[0] ?? null, $this->pointed($node, 'WIFE', $people)[0] ?? null)
             ->replaceEvents($this->events($node, self::FAMILY_EVENTS))
+            ->setCitations($this->citations($node))
             ->replaceMedia($this->pointed($node, 'OBJE', $media));
     }
 
@@ -155,7 +168,8 @@ class RecordMapper
                 ->setValue($this->eventValue($child))
                 ->setDate(GedcomDate::parse($child->valueOf('DATE')))
                 ->setPlace($this->place($child->first('PLAC')) ?? $this->cityPlace($child->first('ADDR')))
-                ->setAddress(self::address($child->first('ADDR')));
+                ->setAddress(self::address($child->first('ADDR')))
+                ->setCitations($this->citations($child));
         }
 
         return $events;
@@ -287,6 +301,37 @@ class RecordMapper
         return $notes;
     }
 
+    // The sources a record or an event cites by pointer, each with its page and note; a source written inline, with no record of its own, is left out
+    /** @return list<array{source: string, page: ?string, note: ?string, quality: ?int, scan: bool}> */
+    private function citations(GedcomNode $node): array
+    {
+        $citations = [];
+        foreach ($node->all('SOUR') as $citation) {
+            $pointer = $citation->pointer();
+            if (null !== $pointer) {
+                $citations[] = ['source' => $pointer, 'page' => self::blank($citation->valueOf('PAGE')), 'note' => $this->noteText($citation), 'quality' => self::quality($citation->valueOf('QUAY')), 'scan' => [] !== $citation->all('OBJE')];
+            }
+        }
+
+        return $citations;
+    }
+
+    // The certainty the software gives a citation, from 0 (unreliable) to 3 (direct and primary evidence), null when it gives none or another value
+    private static function quality(?string $value): ?int
+    {
+        $value = trim((string) $value);
+
+        return \in_array($value, ['0', '1', '2', '3'], true) ? (int) $value : null;
+    }
+
+    // A value trimmed, null when nothing is left
+    private static function blank(?string $value): ?string
+    {
+        $value = trim((string) $value);
+
+        return '' !== $value ? $value : null;
+    }
+
     // The notes of a media joined, null when it has none
     private function noteText(GedcomNode $node): ?string
     {
@@ -295,7 +340,7 @@ class RecordMapper
         return [] !== $notes ? implode("\n\n", $notes) : null;
     }
 
-    // The entities this record points to through a tag, at its first level or under one of its events, each once
+    // The entities this record points to through a tag, at its first level, under one of its events or under a citation of either (the scan of the record cited), each once
     /**
      * @template T of object
      *
@@ -306,7 +351,11 @@ class RecordMapper
     private function pointed(GedcomNode $node, string $tag, array $entities): array
     {
         $found = [];
+        $parents = [];
         foreach ([$node, ...$node->children] as $parent) {
+            $parents = [...$parents, $parent, ...$parent->all('SOUR')];
+        }
+        foreach ($parents as $parent) {
             foreach ($parent->all($tag) as $child) {
                 $pointer = $child->pointer();
                 if (null !== $pointer && isset($entities[$pointer])) {
@@ -318,13 +367,25 @@ class RecordMapper
         return array_values($found);
     }
 
-    // A media path from the media folder on, whatever the computer it was written on: "/home/me/tree/Medias/Photos/a.jpg" gives "Photos/a.jpg" with "Medias", the file name alone when the folder is not in the path; ".." never kept
+    // A media path from the media folder on, whatever the computer it was written on
     private function relativePath(string $path): string
     {
+        return self::mediaPath($path, $this->mediaRoot);
+    }
+
+    // A media path as it is kept: "/home/me/tree/Medias/Photos/a.jpg" gives "Photos/a.jpg" with "Medias"; a relative path without that folder (a GEDZIP's "Photos/a.jpg") is kept whole, an absolute one reduced to its file name; ".." never kept. Shared with the GEDZIP reader, which writes each file where its media will look for it
+    public static function mediaPath(string $path, string $mediaRoot): string
+    {
         $path = str_replace('\\', '/', trim($path));
-        $marker = '' !== $this->mediaRoot ? '/' . $this->mediaRoot . '/' : null;
+        $mediaRoot = trim($mediaRoot, '/');
+        $marker = '' !== $mediaRoot ? '/' . $mediaRoot . '/' : null;
         $position = null !== $marker ? strrpos('/' . $path, $marker) : false;
-        $relative = false !== $position ? substr('/' . $path, $position + \strlen((string) $marker)) : basename($path);
+        $absolute = str_starts_with($path, '/') || 1 === preg_match('#^[a-z]:/#i', $path);
+        $relative = match (true) {
+            false !== $position => substr('/' . $path, $position + \strlen((string) $marker)),
+            $absolute => basename($path),
+            default => $path,
+        };
         $parts = array_filter(explode('/', $relative), static fn (string $part): bool => '' !== $part && '.' !== $part && '..' !== $part);
 
         return mb_substr(implode('/', $parts), 0, 500);

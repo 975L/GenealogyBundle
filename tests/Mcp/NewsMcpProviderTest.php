@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\GenealogyBundle\Mcp\NewsMcpProvider;
 use c975L\GenealogyBundle\Service\NewsFinder;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
+use c975L\GenealogyBundle\Tests\Fixtures\RefusingGuardTrait;
 use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
@@ -21,6 +22,8 @@ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 #[RequiresPhpExtension('pdo_sqlite')]
 class NewsMcpProviderTest extends BookTestCase
 {
+    use RefusingGuardTrait;
+
     public function testTheToolsKeepTheirNames(): void
     {
         $this->assertSame(['news_list', 'news_get', 'news_create', 'news_edit'], array_map(static fn ($tool): string => $tool->name, iterator_to_array($this->provider()->getMcpTools(), false)));
@@ -55,11 +58,7 @@ class NewsMcpProviderTest extends BookTestCase
     // Without the role of the screen, nothing is read nor written
     public function testTheRoleOfTheScreenIsAsked(): void
     {
-        $guard = $this->createStub(McpGuard::class);
-        $guard->method('role')->willThrowException(new ToolCallException('refused'));
-
-        $this->expectException(ToolCallException::class);
-        $this->provider($guard)->list();
+        $this->provider($this->refusingGuard())->list();
     }
 
     private function provider(?McpGuard $guard = null): NewsMcpProvider

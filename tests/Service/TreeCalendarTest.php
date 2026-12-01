@@ -36,4 +36,23 @@ class TreeCalendarTest extends BookTestCase
             $this->assertLessThanOrEqual(75, \strlen($line));
         }
     }
+
+    // A month or a day of the year picked out, the years in order, and the couple of a marriage both named
+    public function testAMonthAndADay(): void
+    {
+        $calendar = new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator());
+
+        $april = $calendar->of(4);
+        $this->assertNotEmpty($april);
+        foreach ($april as $event) {
+            $this->assertSame(4, $event->getMonth());
+        }
+        $this->assertSame(['I8'], array_map(static fn ($person): string => $person->getXref(), TreeCalendar::people($calendar->of(4, 3)[0])));
+        $this->assertSame([], $calendar->of(2, 30));
+        foreach ($calendar->of() as $event) {
+            if ('MARR' === $event->getKind()) {
+                $this->assertCount(2, TreeCalendar::people($event));
+            }
+        }
+    }
 }

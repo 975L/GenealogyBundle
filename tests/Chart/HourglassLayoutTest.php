@@ -1,0 +1,82 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Tests\Chart;
+
+use c975L\GenealogyBundle\Book\FamilyTree;
+use c975L\GenealogyBundle\Chart\HourglassLayout;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\TestCase;
+
+// The hourglass around a person: ancestors in the rows above, spouses beside, descendants below, the person in the middle of their parents, no two boxes of a row overlapping
+#[RequiresPhpExtension('pdo_sqlite')]
+class HourglassLayoutTest extends TestCase
+{
+    public function testTheTreeAroundAPerson(): void
+    {
+        $tree = FamilyTree::load(TestEntityManager::withDemoTree());
+        $chart = HourglassLayout::of($tree->get('I1') ?? throw new \LogicException(), $tree);
+        $boxes = [];
+        foreach ($chart['boxes'] as $box) {
+            $boxes[$box['person']->getXref()] = $box;
+        }
+
+        $root = $boxes['I1'];
+        $this->assertSame('root', $root['role']);
+        $father = $boxes[$tree->get('I1')?->getFather()?->getXref() ?? ''];
+        $mother = $boxes[$tree->get('I1')?->getMother()?->getXref() ?? ''];
+        $this->assertLessThan($root['y'], $father['y']);
+        $this->assertSame($root['x'], intdiv($father['x'] + $mother['x'], 2));
+        $this->assertContains('spouse', array_column($chart['boxes'], 'role'));
+        $this->assertGreaterThan($root['y'], max(array_column(array_filter($chart['boxes'], static fn (array $box): bool => 'descendant' === $box['role']), 'y')));
+        $this->assertSame(['Louis', 'MARTIN'], [$root['given'], $root['surname']]);
+
+        // Every box inside the drawing, none overlapping another of its row
+        foreach ($chart['boxes'] as $box) {
+            $this->assertGreaterThanOrEqual(0, $box['x']);
+            $this->assertLessThanOrEqual($chart['width'], $box['x'] + $chart['boxWidth']);
+            foreach ($chart['boxes'] as $other) {
+                if ($other !== $box && $other['y'] === $box['y']) {
+                    $this->assertGreaterThanOrEqual($chart['boxWidth'], abs($other['x'] - $box['x']), $box['person']->getFullName() . ' / ' . $other['person']->getFullName());
+                }
+            }
+        }
+        $this->assertNotEmpty($chart['links']);
+
+        // An arrow wherever the tree goes on: above the farthest ancestors with parents of their own, below the grandchildren with children
+        foreach ($chart['boxes'] as $box) {
+            $this->assertFalse($box['up'] && 'descendant' === $box['role']);
+            $this->assertFalse($box['down'] && 'descendant' !== $box['role']);
+            if ($box['up'] && 'ancestor' === $box['role']) {
+                $this->assertSame(min(array_column($chart['boxes'], 'y')), $box['y']);
+            }
+        }
+        $top = array_filter($chart['boxes'], static fn (array $box): bool => $box['y'] === min(array_column($chart['boxes'], 'y')));
+        $this->assertSame(array_values(array_map(static fn (array $box): bool => null !== $box['person']->getFather() || null !== $box['person']->getMother(), $top)), array_column($top, 'up'));
+    }
+
+    // The boxes as wide as the longest given names or surname, within bounds, given names too long even for the widest one cut
+    public function testTheNamesOnTwoLines(): void
+    {
+        $tree = FamilyTree::load(TestEntityManager::withDemoTree());
+        $person = $tree->get('I1') ?? throw new \LogicException();
+        $person->setName('Jean Marie', 'Martin');
+        $wider = HourglassLayout::of($person, $tree);
+        $this->assertContains('Jean Marie', array_column($wider['boxes'], 'given'));
+
+        $person->setName(str_repeat('Jean-Baptiste ', 6), 'Martin');
+        $chart = HourglassLayout::of($person, $tree);
+        $root = array_values(array_filter($chart['boxes'], static fn (array $box): bool => 'root' === $box['role']))[0];
+        $this->assertSame(200, $chart['boxWidth']);
+        $this->assertStringEndsWith('…', $root['given']);
+        $this->assertSame('MARTIN', $root['surname']);
+    }
+}

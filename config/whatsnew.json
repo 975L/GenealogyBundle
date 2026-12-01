@@ -1,21 +1,71 @@
 [
     {
+        "date": "2026-12-01",
+        "description": [
+            {
+                "en": "Genealogy: a guided project shows how to compose the cover of the family books, and a book opens faster once drawn.",
+                "fr": "Généalogie : un projet guidé montre comment composer la couverture des livres de la famille, et un livre déjà dessiné s'ouvre plus vite.",
+                "es": "Genealogía: un proyecto guiado muestra cómo componer la portada de los libros de la familia, y un libro ya dibujado se abre más rápido."
+            },
+            {
+                "en": "Genealogy: a « My sheet » link can be put in the menu, leading each member straight to their sheet, and a member changes who they are from their own sheet.",
+                "fr": "Généalogie : un lien « Ma fiche » peut se mettre dans le menu et mène chaque membre directement à sa fiche ; un membre change de rattachement depuis sa propre fiche.",
+                "es": "Genealogía: un enlace « Mi ficha » puede ponerse en el menú y lleva a cada miembro directamente a su ficha; un miembro cambia su vínculo desde su propia ficha."
+            },
+            {
+                "en": "Genealogy: the tree reads at its own size and opens centred on the person, the searches ignore accents and capitals, and the saves show as large buttons telling what each file is for.",
+                "fr": "Généalogie : l'arbre se lit à sa taille et s'ouvre centré sur la personne, les recherches ignorent accents et majuscules, et les sauvegardes s'affichent en grands boutons qui disent à quoi sert chaque fichier.",
+                "es": "Genealogía: el árbol se lee a su tamaño y se abre centrado en la persona, las búsquedas ignoran acentos y mayúsculas, y las copias se muestran como grandes botones que dicen para qué sirve cada archivo."
+            }
+        ]
+    },
+    {
         "date": "2026-11-30",
         "description": [
+            {
+                "en": "Genealogy: after each import the thumbnails and the members' books are prepared by themselves, so pages and books open at once.",
+                "fr": "Généalogie : après chaque import, les vignettes et les livres des membres se préparent tout seuls, pages et livres s'ouvrent aussitôt.",
+                "es": "Genealogía: tras cada importación, las miniaturas y los libros de los miembros se preparan solos, páginas y libros se abren de inmediato."
+            },
+            {
+                "en": "Genealogy: the GEDCOM of any genealogy software can also be dropped by FTP in the inbox folder, imported within a quarter of an hour, or sent by an AI agent; a GEDZIP brings the photos and documents with it.",
+                "fr": "Généalogie : le GEDCOM de n'importe quel logiciel de généalogie peut aussi être déposé par FTP dans le dossier de dépôt, importé dans le quart d'heure, ou envoyé par un agent IA ; un GEDZIP apporte avec lui photos et documents.",
+                "es": "Genealogía: el GEDCOM de cualquier programa de genealogía también puede depositarse por FTP en la carpeta de entrada, importado en un cuarto de hora, o enviarlo un agente de IA; un GEDZIP trae consigo fotos y documentos."
+            },
+            {
+                "en": "Genealogy: each sheet shows the sources it is read in, under each event and for the person, the scans attached to them, the person's links and godparents; military, medical and property events are read too.",
+                "fr": "Généalogie : chaque fiche montre les sources où elle se lit, sous chaque événement et pour la personne, les scans qui y sont joints, les liens et les parrains et marraines de la personne ; les événements militaires, médicaux et de propriété sont lus aussi.",
+                "es": "Genealogía: cada ficha muestra las fuentes donde se lee, bajo cada evento y para la persona, los escaneos adjuntos, los enlaces y los padrinos de la persona; también se leen los eventos militares, médicos y de propiedad."
+            },
+            {
+                "en": "Genealogy: members browse the documents folder by folder, search them by name and open each with its transcription and the people it concerns; the saves of the genealogy software can be downloaded, and three blocks place documents, featured documents and saves on any page.",
+                "fr": "Généalogie : les membres parcourent les documents dossier par dossier, les cherchent par leur nom et ouvrent chacun avec sa transcription et les personnes qu'il concerne ; les sauvegardes du logiciel de généalogie se téléchargent, et trois blocs placent documents, documents à la une et sauvegardes sur n'importe quelle page.",
+                "es": "Genealogía: los miembros recorren los documentos carpeta por carpeta, los buscan por su nombre y abren cada uno con su transcripción y las personas a las que concierne; las copias del programa de genealogía se descargan, y tres bloques colocan documentos, documentos destacados y copias en cualquier página."
+            },
+            {
+                "en": "Genealogy: the family calendar has its page, month by month, with how to subscribe to it, and the home page can show today's births, marriages and deaths.",
+                "fr": "Généalogie : l'agenda de la famille a sa page, mois par mois, avec la façon de s'y abonner, et l'accueil peut montrer les naissances, mariages et décès du jour.",
+                "es": "Genealogía: la agenda de la familia tiene su página, mes a mes, con cómo suscribirse, y la portada puede mostrar los nacimientos, matrimonios y defunciones del día."
+            },
+            {
+                "en": "Genealogy: a book not ready yet shows its progress and opens by itself, its cover is written on the back office as the shared block genealogy-book-cover, and the books of the members can be prepared ahead after an import.",
+                "fr": "Généalogie : un livre pas encore prêt montre son avancement et s'ouvre tout seul, sa page de garde s'écrit au back-office dans le bloc partagé genealogy-book-cover, et les livres des membres peuvent être préparés d'avance après un import.",
+                "es": "Genealogía: un libro aún no listo muestra su avance y se abre solo, su portada se escribe en el back-office en el bloque compartido genealogy-book-cover, y los libros de los miembros pueden prepararse por adelantado tras una importación."
+            },
             {
                 "en": "Genealogy: the news of the genealogy are written on the back office, and each import bringing new people or documents announces them by itself.",
                 "fr": "Généalogie : les nouveautés de la généalogie s'écrivent au back-office, et chaque import qui apporte de nouvelles personnes ou de nouveaux documents les annonce de lui-même.",
                 "es": "Genealogía: las novedades de la genealogía se escriben en el back-office, y cada importación que trae personas o documentos nuevos las anuncia por sí misma."
             },
             {
-                "en": "Genealogy: a page can show a search field for the people of the tree, and its cards and menus can point to My family, the surnames, the places and the search.",
-                "fr": "Généalogie : une page peut afficher un champ de recherche des personnes de l'arbre, et ses cartes et menus peuvent pointer vers Ma famille, les noms, les lieux et la recherche.",
-                "es": "Genealogía: una página puede mostrar un campo de búsqueda de las personas del árbol, y sus tarjetas y menús pueden apuntar a Mi familia, los apellidos, los lugares y la búsqueda."
+                "en": "Genealogy: a page can show a search field for the people of the tree, and its cards and menus can point to the surnames, the places and the search.",
+                "fr": "Généalogie : une page peut afficher un champ de recherche des personnes de l'arbre, et ses cartes et menus peuvent pointer vers les noms, les lieux et la recherche.",
+                "es": "Genealogía: una página puede mostrar un campo de búsqueda de las personas del árbol, y sus tarjetas y menús pueden apuntar a los apellidos, los lugares y la búsqueda."
             },
             {
-                "en": "Genealogy: a member whose account is not tied to the tree yet finds themselves on My family and says who they are, then sees their photos and documents there.",
-                "fr": "Généalogie : un membre dont le compte n'est pas encore relié à l'arbre s'y retrouve depuis Ma famille et indique qui il est, puis y voit ses photos et documents.",
-                "es": "Genealogía: un miembro cuya cuenta aún no está vinculada al árbol se encuentra desde Mi familia e indica quién es, y luego ve allí sus fotos y documentos."
+                "en": "Genealogy: a member whose account is not tied to the tree yet finds themselves from the block My sheet and says who they are, then reaches their sheet.",
+                "fr": "Généalogie : un membre dont le compte n'est pas encore relié à l'arbre s'y retrouve depuis le bloc Ma fiche et indique qui il est, puis arrive sur sa fiche.",
+                "es": "Genealogía: un miembro cuya cuenta aún no está vinculada al árbol se encuentra desde el bloque Mi ficha e indica quién es, y luego llega a su ficha."
             },
             {
                 "en": "Genealogy: an AI agent connected to the site lists the media of the tree with their transcription and their people, or those still to transcribe.",
@@ -26,6 +76,26 @@
                 "en": "Genealogy: every sheet has a button to tie your account to it, to move to the right sheet after a mistake, and the residences show their address and city after a new import.",
                 "fr": "Généalogie : chaque fiche porte un bouton pour y rattacher son compte, afin de passer à la bonne fiche après une erreur, et les résidences affichent leur adresse et leur ville après un nouvel import.",
                 "es": "Genealogía: cada ficha tiene un botón para vincular a ella su cuenta, para pasar a la ficha correcta tras un error, y las residencias muestran su dirección y su ciudad tras una nueva importación."
+            },
+            {
+                "en": "Genealogy: a « Reliability » page for each person shows their ancestors generation after generation, each marked proven, sourced or without a source, with the share proven per generation and the dates to check.",
+                "fr": "Généalogie : une page « Fiabilité » pour chaque personne montre ses ascendants génération par génération, chacun marqué prouvé, sourcé ou sans source, avec la part prouvée par génération et les dates à vérifier.",
+                "es": "Genealogía: una página « Fiabilidad » para cada persona muestra sus ascendientes generación tras generación, cada uno marcado probado, con fuentes o sin fuente, con la parte probada por generación y las fechas por verificar."
+            },
+            {
+                "en": "Genealogy: the agenda is a real month calendar, and the search proposes the people as soon as three letters are typed.",
+                "fr": "Généalogie : l'agenda devient un vrai calendrier du mois, et la recherche propose les personnes dès trois lettres tapées.",
+                "es": "Genealogía: la agenda se convierte en un verdadero calendario del mes, y la búsqueda propone a las personas en cuanto se escriben tres letras."
+            },
+            {
+                "en": "Genealogy: an Explore page gathers the search, the surnames, the places and the documents, births, marriages and deaths are coloured.",
+                "fr": "Généalogie : une page Explorer regroupe la recherche, les noms, les lieux et les documents, naissances, mariages et décès ont chacun leur couleur.",
+                "es": "Genealogía: una página Explorar reúne la búsqueda, los apellidos, los lugares y los documentos, nacimientos, matrimonios y defunciones tienen su color."
+            },
+            {
+                "en": "Genealogy: the family tree opens on a page of its own from each sheet, a click on someone centring it on them, and each sheet prints as a PDF.",
+                "fr": "Généalogie : l'arbre de la famille s'ouvre sur sa propre page depuis chaque fiche, un clic sur quelqu'un le centrant sur lui, et chaque fiche s'imprime en PDF.",
+                "es": "Genealogía: el árbol de la familia se abre en su propia página desde cada ficha, un clic en alguien lo centra en él, y cada ficha se imprime en PDF."
             }
         ]
     },
@@ -43,9 +113,9 @@
         "date": "2026-11-30",
         "description": [
             {
-                "en": "Genealogy: the people are searched by their names, the tree opens in the Topola viewer, and an agenda application subscribes to the births, marriages and deaths.",
-                "fr": "Généalogie : les personnes se recherchent par leur nom, l'arbre s'ouvre dans la visionneuse Topola, et une application d'agenda s'abonne aux naissances, mariages et décès.",
-                "es": "Genealogía: las personas se buscan por su nombre, el árbol se abre en el visor Topola, y una aplicación de agenda se suscribe a los nacimientos, matrimonios y defunciones."
+                "en": "Genealogy: the people are searched by their names, each person's tree opens on the site, and an agenda application subscribes to the births, marriages and deaths.",
+                "fr": "Généalogie : les personnes se recherchent par leur nom, l'arbre de chaque personne s'ouvre sur le site, et une application d'agenda s'abonne aux naissances, mariages et décès.",
+                "es": "Genealogía: las personas se buscan por su nombre, el árbol de cada persona se abre en el sitio, y una aplicación de agenda se suscribe a los nacimientos, matrimonios y defunciones."
             }
         ]
     },
@@ -53,9 +123,9 @@
         "date": "2026-11-30",
         "description": [
             {
-                "en": "Genealogy: notable facts and stories are written about the people of the tree, and show on their sheet and in the My family of their descendants.",
-                "fr": "Généalogie : les faits notables et histoires s'écrivent sur les personnes de l'arbre, et s'affichent sur leur fiche et dans Ma famille de leurs descendants.",
-                "es": "Genealogía: los hechos notables e historias se escriben sobre las personas del árbol, y se muestran en su ficha y en Mi familia de sus descendientes."
+                "en": "Genealogy: notable facts and stories are written about the people of the tree, and show on their sheet.",
+                "fr": "Généalogie : les faits notables et histoires s'écrivent sur les personnes de l'arbre, et s'affichent sur leur fiche.",
+                "es": "Genealogía: los hechos notables e historias se escriben sobre las personas del árbol, y se muestran en su ficha."
             }
         ]
     },
@@ -73,9 +143,9 @@
         "date": "2026-11-30",
         "description": [
             {
-                "en": "Genealogy: each person has a sheet, and a member whose account is tied to who they are in the tree finds their close family and the coming birthdays on My family.",
-                "fr": "Généalogie : chaque personne a sa fiche, et un membre dont le compte est relié à sa fiche retrouve sa famille proche et les prochains anniversaires sur Ma famille.",
-                "es": "Genealogía: cada persona tiene su ficha, y un miembro cuya cuenta está vinculada a su ficha encuentra su familia cercana y los próximos cumpleaños en Mi familia."
+                "en": "Genealogy: each person has a sheet, and a member whose account is tied to who they are in the tree finds their sheet from the block My sheet.",
+                "fr": "Généalogie : chaque personne a sa fiche, et un membre dont le compte est relié à sa fiche retrouve sa fiche depuis le bloc Ma fiche.",
+                "es": "Genealogía: cada persona tiene su ficha, y un miembro cuya cuenta está vinculada a su ficha encuentra su ficha desde el bloque Mi ficha."
             }
         ]
     },

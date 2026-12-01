@@ -23,7 +23,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// The notable facts and stories of the people of the tree, written by the site's editors and shown on the sheets and on "My family"
+// The notable facts and stories of the people of the tree, written by the site's editors and shown on the sheets
 /** @extends AbstractCrudController<Fact> */
 class GenealogyFactCrudController extends AbstractCrudController
 {

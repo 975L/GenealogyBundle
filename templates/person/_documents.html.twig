@@ -1,0 +1,19 @@
+{# The documents drawn for a person, each a button showing its first page: the wheel, its A4 sheets when it needs them, the cover of the book, the sheet printed alone, and the tree around the person #}
+{% trans_default_domain 'genealogy' %}
+<ul class="genealogy-generated">
+    {# The A4 sheets only for a wheel too large for one page, which then holds the whole wheel #}
+    {% for item in [
+        {kind: 'roue', route: 'genealogy_chart_wheel', label: 'chart.wheel'},
+        {kind: 'roue-a4', route: 'genealogy_chart_wheel_sheets', label: 'chart.wheel_sheets'},
+        {kind: 'livre', route: 'genealogy_book', label: 'chart.book'},
+        {kind: 'fiche', route: 'genealogy_person_pdf', label: 'label.genealogy_sheet_pdf'},
+        {kind: 'arbre', route: 'genealogy_tree', label: 'label.genealogy_tree_open'},
+    ]|filter(item => item.kind != 'roue-a4' or genealogy_wheel_needs_sheets(person)) %}
+        <li>
+            <a class="genealogy-generated__item" href="{{ path(item.route, {xref: person.xref}) }}">
+                <img class="genealogy-generated__preview{% if 'arbre' == item.kind %} genealogy-generated__preview--whole{% endif %}" src="{{ 'arbre' == item.kind ? path('genealogy_tree_preview', {xref: person.xref}) : path('genealogy_chart_preview', {kind: item.kind, xref: person.xref}) }}" alt="" loading="lazy">
+                <span class="btn btn-secondary">{{ item.label|trans }}</span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>

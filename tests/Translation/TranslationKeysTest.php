@@ -11,10 +11,13 @@
 namespace c975L\GenealogyBundle\Tests\Translation;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Gedcom\GedcomDate;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Management\GenealogyGuidedProjectProvider;
 use c975L\GenealogyBundle\Management\MenuProvider;
+use c975L\GenealogyBundle\Service\AncestorReliability;
+use c975L\GenealogyBundle\Twig\DocumentExtension;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -37,11 +40,13 @@ class TranslationKeysTest extends TestCase
         $catalogue = self::catalogue('genealogy', $locale);
         $narration = self::catalogue('genealogy_narration', $locale);
         $book = self::catalogue('genealogy_book+intl-icu', $locale);
+        $ui = self::catalogue('ui', $locale);
 
         foreach ($this->usedKeys() as $key) {
             $domain = match (true) {
                 str_starts_with($key, 'narration.') => $narration,
                 str_starts_with($key, 'book.') => $book,
+                str_ends_with($key, '_collection_source') => $ui,
                 default => $catalogue,
             };
             $this->assertArrayHasKey($key, $domain, sprintf('"%s" is not shipped in %s.', $key, $locale));
@@ -51,7 +56,7 @@ class TranslationKeysTest extends TestCase
     public function testEveryKeyShippedIsUsed(): void
     {
         $used = array_flip($this->usedKeys());
-        foreach (['genealogy', 'genealogy_narration', 'genealogy_book+intl-icu'] as $domain) {
+        foreach (['genealogy', 'genealogy_narration', 'genealogy_book+intl-icu', 'ui'] as $domain) {
             foreach (array_keys(self::catalogue($domain, 'en')) as $key) {
                 $this->assertArrayHasKey($key, $used, sprintf('"%s" ships "%s", which nothing names any more.', $domain, $key));
             }
@@ -85,6 +90,21 @@ class TranslationKeysTest extends TestCase
         foreach ([...GedcomDate::QUALIFIERS, 'between_open', 'from_open'] as $qualifier) {
             $keys[] = 'date.' . $qualifier;
         }
+        // The levels and dates to check the reliability page names (see AncestorReliability)
+        foreach (AncestorReliability::LEVELS as $level) {
+            $keys[] = 'chart.reliability_level_' . $level;
+        }
+        foreach (AncestorReliability::ISSUES as $issue) {
+            $keys[] = 'chart.reliability_issue_' . $issue;
+        }
+        // The formats of the saves whose use the block tells (see DocumentExtension)
+        foreach (DocumentExtension::FORMATS as $format) {
+            $keys[] = 'label.genealogy_export_' . $format;
+        }
+        // The steps the book's waiting page names (see BookStore)
+        foreach (BookStore::STEPS as $step) {
+            $keys[] = 'label.genealogy_book_step_' . $step;
+        }
         foreach (new GenealogyGuidedProjectProvider($configService, $urlGenerator, $adminUrlGenerator)->getGuidedProjects() as $project) {
             $keys[] = $project['label'];
             $keys[] = $project['description'];
@@ -96,7 +116,8 @@ class TranslationKeysTest extends TestCase
             $keys[] = $menu['narration'] ?? '';
         }
 
-        return array_values(array_unique(array_filter($keys)));
+        // A key the sources only start, completed at run time, is no key of its own
+        return array_values(array_unique(array_filter($keys, static fn (string $key): bool => '' !== $key && !str_ends_with($key, '_'))));
     }
 
     /** @return array<string, string> */

@@ -6,6 +6,14 @@
                 <source>description.genealogy_calendar_token</source>
                 <target>Jeton secret de l'adresse /agenda/{jeton}.ics, à laquelle une application d'agenda s'abonne pour recevoir les naissances, mariages et décès de l'arbre. Vide : pas d'agenda.</target>
             </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Adresse de la page de contact du site (par exemple /pages/contact), proposée au membre qui ne se trouve pas dans l'arbre. Vide : pas de lien.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Dossier du serveur où le logiciel de généalogie envoie ses sauvegardes et exports (GEDCOM, base, tableur, rapports PDF), que les membres téléchargent tels qu'ils y sont, relatif au projet (ou chemin absolu). Vide : private/medias/genealogy/sauvegardes.</target>
+            </trans-unit>
             <trans-unit id="ev7WMM6">
                 <source>description.genealogy_media_folder</source>
                 <target>Dossier du serveur qui contient les photos et documents de l'arbre, relatif au projet (ou chemin absolu). Les chemins du GEDCOM y sont cherchés.</target>
@@ -17,6 +25,14 @@
             <trans-unit id="wxxJFBY">
                 <source>label.genealogy_calendar_token</source>
                 <target>Jeton de l'agenda</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Page de contact</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Dossier des sauvegardes</target>
             </trans-unit>
             <trans-unit id="kdlSzm6">
                 <source>label.genealogy_media_folder</source>

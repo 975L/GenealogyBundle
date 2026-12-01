@@ -13,15 +13,23 @@ namespace c975L\GenealogyBundle\Tests\Templates;
 use c975L\GenealogyBundle\Entity\Fact;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Entity\Source;
+use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Service\AgendaView;
 use c975L\GenealogyBundle\Service\FamilyCircle;
 use c975L\GenealogyBundle\Service\PersonSearch;
+use c975L\GenealogyBundle\Service\PlaceDirectory;
+use c975L\GenealogyBundle\Service\TreeCalendar;
+use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Clock\MockClock;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpFoundation\Request;
 use Twig\Environment;
+use Twig\TwigFunction;
 
 // The members' pages rendered for real on the demo tree, with the site's layout reduced to its content block: a template naming a missing variable, route argument or translation fails here rather than on a member's screen
 #[RequiresPhpExtension('pdo_sqlite')]
@@ -35,7 +43,7 @@ class MembersPagesTest extends TestCase
     {
         $this->entityManager = TestEntityManager::withDemoTree();
 
-        $this->twig = TestTwig::create();
+        $this->twig = TestTwig::create(null, $this->entityManager);
     }
 
     private function person(string $xref): Person
@@ -49,9 +57,13 @@ class MembersPagesTest extends TestCase
         $person->replaceMedia([new Media('O1')->setPath('Photos/item-1.jpg')->setTitle('Item 1'), new Media('O2')->setPath('')->setTitle('Item 2')]);
         $fact = new Fact()->setDate(new \DateTimeImmutable('2026-01-31'))->setPerson('Henri MARTIN')->setXref('I8')->setContent('Built the family table');
         $person->getEvents()->first()?->setAddress('1 Main street, 00001');
-        $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager, new MockClock())->of($person), 'facts' => [$fact]]);
+        $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => [$fact]]);
 
         $this->assertStringContainsString('1921 – 1999', $html);
+        $this->assertStringContainsString('href="/genealogy_person_pdf/I8"', $html);
+        $this->assertStringContainsString('src="/genealogy_chart_preview/fiche/I8"', $html);
+        $this->assertStringContainsString('href="/genealogy_tree/I8"', $html);
+        $this->assertStringContainsString('src="/genealogy_tree_preview/I8"', $html);
         $this->assertStringContainsString('3 avril 1921', $html);
         $this->assertStringContainsString('Grenoble, France', $html);
         $this->assertStringContainsString('Opened his own workshop after the war', $html);
@@ -64,41 +76,176 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Item 2', $html);
         $this->assertStringNotContainsString('href="/genealogy_media_file/"', $html);
         $this->assertStringContainsString('Built the family table', $html);
-        $this->assertStringContainsString('action="/genealogy_claim/"', $html);
-        $this->assertStringContainsString('value="token-genealogy_claim"', $html);
-        $this->assertStringContainsString('Me rattacher à cette fiche', $html);
+        // The tie of an account to a sheet is changed on « My sheet », offered only on the member's own sheet
+        $this->assertStringNotContainsString('genealogy_claim', $html);
+        $this->assertStringNotContainsString('genealogy_my_sheet', $html);
+        $this->assertStringNotContainsString('genealogy_reliability', $html);
         $this->assertStringContainsString('1 Main street, 00001', $html);
+
+        $twig = TestTwig::create(null, $this->entityManager);
+        $twig->addGlobal('test_me', $person);
+        $own = $twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
+        $this->assertStringContainsString('href="/genealogy_my_sheet/1"', $own);
     }
 
-    public function testMyFamily(): void
+    // The sources cited, a website's one linked by its site without the referrer, the links and the associations, a source unknown to the tree keeping its page
+    public function testTheSourcesLinksAndAssociationsOfASheet(): void
     {
-        $person = $this->person('I1');
-        $familyCircle = new FamilyCircle($this->entityManager, new MockClock('2026-11-30'));
-        $html = $this->twig->render('@c975LGenealogy/family/my_family.html.twig', ['person' => $person, 'circle' => $familyCircle->of($person), 'birthdays' => $familyCircle->birthdays($person), 'stories' => [['fact' => new Fact()->setContent('Built the family table'), 'ancestor' => $this->person('I8'), 'number' => 4, 'generation' => 3]]]);
+        $person = $this->person('I8');
+        $person->setCitations([['source' => 'S1', 'page' => 'Page 12', 'note' => 'Read in the register'], ['source' => 'S9', 'page' => 'Page 3', 'note' => null]])
+            ->setLinks(['https://example.com/item-1'])
+            ->setAssociations([['xref' => 'I12', 'relation' => 'Godfather'], ['xref' => 'I999', 'relation' => 'Witness']]);
+        $person->getEvents()->first()?->setCitations([['source' => 'S2', 'page' => 'Act 7', 'note' => null]]);
+        $sources = ['S1' => new Source('S1')->setTitle('Parish register')->setPublication('Town archives'), 'S2' => new Source('S2')->setTitle('https://records.example.org/act/7')];
+        $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => [], 'sources' => $sources, 'associates' => ['I12' => $this->person('I12')]]);
 
-        $this->assertStringContainsString('Louis MARTIN', $html);
-        $this->assertStringContainsString('30 novembre', $html);
-        $this->assertStringContainsString('42 ans', $html);
-        $this->assertStringContainsString('Union avec', $html);
-        $this->assertStringContainsString('href="/genealogy_book/I1"', $html);
-        $this->assertStringContainsString('votre ancêtre, 3e génération', $html);
-        $this->assertStringContainsString('Built the family table', $html);
+        $this->assertStringContainsString('Parish register, Town archives', $html);
+        $this->assertStringContainsString('Read in the register', $html);
+        $this->assertStringContainsString('Page 3', $html);
+        $this->assertStringContainsString('<a href="https://records.example.org/act/7" rel="noreferrer noopener" target="_blank">records.example.org</a>', $html);
+        $this->assertStringContainsString('Act 7', $html);
+        $this->assertStringContainsString('Godfather : <a href="/genealogy_person/I12"', $html);
+        $this->assertStringNotContainsString('Witness', $html);
+        $this->assertStringContainsString('>example.com</a>', $html);
+    }
 
-        $unlinked = $this->twig->render('@c975LGenealogy/family/unlinked.html.twig', ['query' => 'martin', 'people' => [$this->person('I8')]]);
-        $this->assertStringContainsString('Qui êtes-vous ?', $unlinked);
+    // The block « My sheet »: the sheet and the tree of a tied member with the way to change it, the search and the choice otherwise, nothing for a visitor
+    public function testTheMySheetBlock(): void
+    {
+        $render = function (?string $xref, array $query, bool $member = true): string {
+            $twig = TestTwig::create(null, $this->entityManager);
+            $twig->addGlobal('app', ['request' => new Request($query)]);
+            $twig->addFunction(new TwigFunction('is_granted', static fn (): bool => $member));
+            $twig->addGlobal('test_me', null !== $xref ? $this->person($xref) : null);
+
+            return $twig->render('@c975LGenealogy/blocks/me.html.twig', ['block' => null]);
+        };
+
+        $tied = $render('I1', []);
+        $this->assertStringContainsString('rattaché à la fiche de Louis MARTIN', $tied);
+        $this->assertStringContainsString('href="/genealogy_person/I1"', $tied);
+        $this->assertStringContainsString('href="/genealogy_tree/I1"', $tied);
+        $this->assertStringContainsString('href="?changer=1#ma-fiche"', $tied);
+
+        $unlinked = $render(null, ['qui' => 'martin']);
+        $this->assertStringContainsString('data-model="debounce(300)|query"', $unlinked);
+        $this->assertStringContainsString('name="qui"', $unlinked);
         $this->assertStringContainsString('action="/genealogy_claim/"', $unlinked);
         $this->assertStringContainsString('value="I8"', $unlinked);
         $this->assertStringContainsString('value="token-genealogy_claim"', $unlinked);
         $this->assertStringContainsString('administrateur', $unlinked);
+        $this->assertStringContainsString('<a href="/contact">', $unlinked);
+
+        $changing = $render('I1', ['changer' => '1']);
+        $this->assertStringContainsString('name="changer" value="1"', $changing);
+        $this->assertStringContainsString('Garder ce rattachement', $changing);
+
+        $this->assertSame('', trim($render('I1', [], false)));
+    }
+
+    // The reliability page: the summary by generation, each ancestor linked to their sheet, the dates to check
+    public function testTheReliabilityOfTheAncestors(): void
+    {
+        $html = TestTwig::create(null, $this->entityManager)->render('@c975LGenealogy/reliability/reliability.html.twig', ['person' => $this->person('I1')]);
+
+        $this->assertStringContainsString('Fiabilité des ascendants', $html);
+        $this->assertStringContainsString('id="generation-2"', $html);
+        $this->assertStringContainsString('/genealogy_person/I6', $html);
+        $this->assertStringContainsString('Dates à vérifier', $html);
     }
 
     public function testTheSearch(): void
     {
         $html = $this->twig->render('@c975LGenealogy/search/search.html.twig', ['query' => 'martin', 'people' => new PersonSearch($this->entityManager)->search('martin', 2), 'limit' => 2]);
+        $this->assertStringContainsString('data-model="debounce(300)|query"', $html);
 
         $this->assertStringContainsString('Personnes trouvées (2)', $html);
         $this->assertStringContainsString('href="/genealogy_person/', $html);
         $this->assertStringContainsString('précisez la recherche', $html);
         $this->assertStringContainsString('Personne ne correspond', $this->twig->render('@c975LGenealogy/search/search.html.twig', ['query' => 'nobody', 'people' => [], 'limit' => 2]));
+    }
+
+    // The page to explore the tree: the search, the letters of the surnames, the places and the folders, a part left out when it holds nothing
+    public function testTheExplorePage(): void
+    {
+        $places = new PlaceDirectory($this->entityManager)->all();
+        $html = $this->twig->render('@c975LGenealogy/directory/explore.html.twig', ['letters' => ['M', 'P'], 'places' => $places, 'placeLetters' => array_keys(PlaceDirectory::letters($places))]);
+        $this->assertStringContainsString('data-model="debounce(300)|query"', $html);
+        $this->assertStringContainsString('#lettre-M">M</a>', $html);
+        $this->assertStringContainsString('/genealogy_places/#lettre-G">G</a>', $html);
+        $this->assertStringNotContainsString('genealogy_document_folder', $html);
+
+        $empty = $this->twig->render('@c975LGenealogy/directory/explore.html.twig', ['letters' => [], 'places' => [], 'placeLetters' => []]);
+        $this->assertStringNotContainsString('genealogy-surnames', $empty);
+        $this->assertStringNotContainsString('genealogy-places', $empty);
+    }
+
+    // The agenda as a month calendar, the events beyond three folded, and the address to subscribe to
+    public function testTheAgenda(): void
+    {
+        $agendaView = new AgendaView(new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator()));
+        $today = new \DateTimeImmutable('2026-04-03');
+        $render = fn (?string $subscription = 'https://example.test/agenda/token-1.ics'): string => $this->twig->render('@c975LGenealogy/calendar/agenda.html.twig', ['agenda' => $agendaView->of($today, $today), 'today' => $today, 'subscription' => $subscription]);
+
+        $month = $render();
+        $this->assertStringContainsString('avril 2026', $month);
+        $this->assertStringContainsString('genealogy-agenda__day--today', $month);
+        $this->assertStringContainsString('<a href="/genealogy_person/I8">', $month);
+        $this->assertStringContainsString('value="https://example.test/agenda/token-1.ics"', $month);
+        $this->assertStringNotContainsString('vue=', $month);
+        $this->assertStringContainsString('genealogy-agenda__legend', $month);
+        $this->assertStringContainsString('genealogy-event genealogy-event--birt', $month);
+        $this->assertStringNotContainsString('S\'abonner', $render(null));
+    }
+
+    // Today's block is drawn for members only, and not at all on a day without any event
+    public function testTheTodayBlock(): void
+    {
+        $calendar = new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator());
+        $this->twig->addFunction(new TwigFunction('genealogy_today', static fn (): array => $calendar->of(4, 3)));
+        $member = true;
+        $this->twig->addFunction(new TwigFunction('is_granted', static function () use (&$member): bool {
+            return $member;
+        }));
+
+        $this->assertStringContainsString('Aujourd&#039;hui dans la famille', $this->twig->render('@c975LGenealogy/blocks/today.html.twig', ['block' => null]));
+        $member = false;
+        $this->assertSame('', trim($this->twig->render('@c975LGenealogy/blocks/today.html.twig', ['block' => null])));
+    }
+
+    // The documents, featured documents and saves blocks are drawn for members only, the saves not at all without any
+    public function testTheDocumentBlocks(): void
+    {
+        $project = sys_get_temp_dir() . '/genealogy-blocks-' . bin2hex(random_bytes(4));
+        $filesystem = new Filesystem();
+        $filesystem->dumpFile($project . '/media/Records/item-1.jpg', 'record');
+        $filesystem->dumpFile($project . '/exports/item.ged', str_repeat('s', 2048));
+        $twig = TestTwig::create(new MediaFiles(new TestConfig(['genealogy-media-folder' => 'media', 'genealogy-exports-folder' => 'exports']), $project));
+        $member = true;
+        $twig->addFunction(new TwigFunction('is_granted', static function () use (&$member): bool {
+            return $member;
+        }));
+
+        try {
+            $documents = $twig->render('@c975LGenealogy/blocks/documents.html.twig', ['block' => null, 'title' => 'Browse', 'content' => '<div>Find a document<script>x</script></div>']);
+            $this->assertStringContainsString('/genealogy_documents', $documents);
+            $this->assertStringContainsString('data-model="debounce(300)|query"', $documents);
+            $this->assertStringContainsString('<div class="genealogy-block__intro"><div>Find a document', $documents);
+            $this->assertStringNotContainsString('<script>', $documents);
+            $this->assertStringNotContainsString('/genealogy_document_folder/', $documents);
+            $featured = $twig->render('@c975LGenealogy/blocks/featured_documents.html.twig', ['block' => null, 'items' => [['path' => 'Records/item-1.jpg', 'label' => 'A record'], ['path' => 'Records/item-2.jpg', 'label' => null]]]);
+            $this->assertStringContainsString('A record', $featured);
+            $this->assertStringContainsString('item-2.jpg', $featured);
+            $exports = $twig->render('@c975LGenealogy/blocks/exports.html.twig', ['block' => null]);
+            $this->assertStringContainsString('/genealogy_export/item.ged', $exports);
+            $this->assertStringContainsString('2 Ko', $exports);
+            $this->assertStringContainsString('genealogy-export__format">GED<', $exports);
+            $this->assertStringContainsString('Le format GEDCOM', $exports);
+            $member = false;
+            $this->assertSame('', trim($twig->render('@c975LGenealogy/blocks/exports.html.twig', ['block' => null])));
+            $this->assertSame('', trim($twig->render('@c975LGenealogy/blocks/documents.html.twig', ['block' => null])));
+        } finally {
+            $filesystem->remove($project);
+        }
     }
 }

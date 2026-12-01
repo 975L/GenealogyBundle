@@ -1,0 +1,36 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'label.genealogy_tree_chart'|trans %}
+{% set robots = 'noindex, nofollow' %}
+
+{% block content %}
+    {# The tree around the person drawn on the server as an SVG at its own size, scrolled sideways when wider than the page and first centred on the person: a click on someone opens the tree around them, an arrow telling where it goes on #}
+    <section class="block-section genealogy-chart">
+        <div class="section-wrap">
+            {{ include('@c975LUi/components/Section/_head.html.twig', {title: person.fullName, eyebrow: 'label.genealogy_tree_chart'|trans}) }}
+            <p>{{ 'label.genealogy_tree_chart_help'|trans }} <a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'label.genealogy_tree_open_sheet'|trans }}</a></p>
+            <div class="genealogy-chart__scroll">
+                <svg class="genealogy-chart__drawing" viewBox="0 0 {{ chart.width }} {{ chart.height }}" width="{{ chart.width }}" height="{{ chart.height }}" role="img" aria-label="{{ 'label.genealogy_tree_chart'|trans }} - {{ person.fullName }}">
+                    {% for link in chart.links %}
+                        <path class="genealogy-chart__link{% if link.spouse %} genealogy-chart__link--spouse{% endif %}" d="{{ link.path }}"/>
+                    {% endfor %}
+                    {% for box in chart.boxes %}
+                        {% set middle = box.x + chart.boxWidth / 2 %}
+                        <a href="{{ path('genealogy_tree', {xref: box.person.xref}) }}" class="genealogy-chart__person genealogy-chart__person--{{ box.role }} genealogy-chart__person--{{ box.person.sex.value|lower }}">
+                            <title>{{ box.person.fullName }}{% set years = box.person|genealogy_years %}{% if years %} ({{ years }}){% endif %}</title>
+                            <rect x="{{ box.x }}" y="{{ box.y }}" width="{{ chart.boxWidth }}" height="{{ chart.boxHeight }}" rx="6"/>
+                            <text x="{{ middle }}" y="{{ box.y + 18 }}" class="genealogy-chart__given">{{ box.given }}</text>
+                            <text x="{{ middle }}" y="{{ box.y + 34 }}" class="genealogy-chart__name">{{ box.surname }}</text>
+                            <text x="{{ middle }}" y="{{ box.y + 49 }}" class="genealogy-chart__years">{{ years }}</text>
+                            {# An arrow where the tree goes on beyond the box: their ancestors above, their descendants below #}
+                            {% if box.up %}<path class="genealogy-chart__arrow" d="M{{ middle - 7 }} {{ box.y - 4 }}L{{ middle }} {{ box.y - 14 }}L{{ middle + 7 }} {{ box.y - 4 }}Z"/>{% endif %}
+                            {% if box.down %}<path class="genealogy-chart__arrow" d="M{{ middle - 7 }} {{ box.y + chart.boxHeight + 4 }}L{{ middle }} {{ box.y + chart.boxHeight + 14 }}L{{ middle + 7 }} {{ box.y + chart.boxHeight + 4 }}Z"/>{% endif %}
+                        </a>
+                    {% endfor %}
+                </svg>
+            </div>
+        </div>
+    </section>
+    <script src="{{ asset('bundles/c975lgenealogy/js/tree.js') }}" defer></script>
+{% endblock %}

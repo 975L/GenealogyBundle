@@ -23,6 +23,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'genealogy_person_surname', fields: ['surname'])]
 class Person implements \Stringable
 {
+    use CitedTrait;
     use TreeRecordTrait;
 
     // What a route accepts as an id, any the import keeps but a slash or an at sign
@@ -65,6 +66,16 @@ class Person implements \Stringable
     /** @var list<string> */
     #[ORM\Column]
     private array $notes = [];
+
+    // The addresses the genealogy software gives the person (their websites), http(s) only; nullable so that the column joins a filled table on any database
+    /** @var list<string>|null */
+    #[ORM\Column(nullable: true)]
+    private ?array $links = null;
+
+    // The people tied to this one beside the family, by their id in the genealogy software, with the tie as written (godfather, witness...)
+    /** @var list<array{xref: string, relation: ?string}>|null */
+    #[ORM\Column(nullable: true)]
+    private ?array $associations = null;
 
     /** @var Collection<int, Event> */
     #[ORM\OneToMany(targetEntity: Event::class, mappedBy: 'person', cascade: ['persist'], orphanRemoval: true)]
@@ -200,6 +211,34 @@ class Person implements \Stringable
     public function setNotes(array $notes): static
     {
         $this->notes = $notes;
+
+        return $this;
+    }
+
+    /** @return list<string> */
+    public function getLinks(): array
+    {
+        return $this->links ?? [];
+    }
+
+    /** @param list<string> $links */
+    public function setLinks(array $links): static
+    {
+        $this->links = [] !== $links ? $links : null;
+
+        return $this;
+    }
+
+    /** @return list<array{xref: string, relation: ?string}> */
+    public function getAssociations(): array
+    {
+        return $this->associations ?? [];
+    }
+
+    /** @param list<array{xref: string, relation: ?string}> $associations */
+    public function setAssociations(array $associations): static
+    {
+        $this->associations = [] !== $associations ? $associations : null;
 
         return $this;
     }

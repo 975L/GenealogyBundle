@@ -1,0 +1,10 @@
+{# The tree around the person drawn small for the button leading to it: the boxes coloured by sex and the lines joining them, no names, every colour an attribute since a picture reads no stylesheet #}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{ chart.width }} {{ chart.height }}" width="{{ chart.width }}" height="{{ chart.height }}">
+    {% for link in chart.links %}
+        <path d="{{ link.path }}" fill="none" stroke="#8a8a8a" stroke-width="3"/>
+    {% endfor %}
+    {% for box in chart.boxes %}
+        {% set fill = {m: '#d6e2f1', f: '#f5d7e3'}[box.person.sex.value|lower] ?? '#ececec' %}
+        <rect x="{{ box.x }}" y="{{ box.y }}" width="{{ chart.boxWidth }}" height="{{ chart.boxHeight }}" rx="6" fill="{{ fill }}" stroke="{{ 'root' == box.role ? '#1d3557' : '#a0a0a0' }}" stroke-width="{{ 'root' == box.role ? 6 : 2 }}"/>
+    {% endfor %}
+</svg>

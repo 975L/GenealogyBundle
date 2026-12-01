@@ -4,22 +4,25 @@
 {% set title = place.shortName %}
 
 {% block content %}
-    {% if place.latitude is not null and place.longitude is not null %}
-        {{ include('@c975LUi/components/Map/Map.html.twig', {points: [{label: place.name, latitude: place.latitude, longitude: place.longitude}], height: 'medium', zoom: 11}) }}
-    {% endif %}
-    <section class="block-section genealogy-place">
-        <div class="section-wrap">
-            {{ include('@c975LUi/components/Section/_head.html.twig', {title: place.name, eyebrow: 'label.genealogy_places'|trans}) }}
-            <ul class="genealogy-life__events">
-                {% for event in events %}
-                    {% set people = event.person ? [event.person] : [event.family ? event.family.husband : null, event.family ? event.family.wife : null]|filter(p => p) %}
-                    <li>
-                        <strong>{{ ('event.' ~ event.kind)|trans }}</strong>{% if event.year %} · {{ event|genealogy_date }}{% endif %} ·
-                        {% for member in people %}<a href="{{ path('genealogy_person', {xref: member.xref}) }}">{{ member.fullName }}</a>{% if not loop.last %} & {% endif %}{% endfor %}
-                    </li>
-                {% endfor %}
-            </ul>
-            <p><a href="{{ path('genealogy_places') }}">{{ 'label.genealogy_places_all'|trans }}</a></p>
-        </div>
-    </section>
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        {% if place.latitude is not null and place.longitude is not null %}
+            {{ include('@c975LUi/components/Map/Map.html.twig', {points: [{label: place.name, latitude: place.latitude, longitude: place.longitude}], height: 'medium', zoom: 11}) }}
+        {% endif %}
+        <section class="block-section genealogy-place">
+            <div class="section-wrap">
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: place.name, eyebrow: 'label.genealogy_places'|trans}) }}
+                <ul class="genealogy-life__events">
+                    {% for event in events %}
+                        {% set people = event.person ? [event.person] : [event.family ? event.family.husband : null, event.family ? event.family.wife : null]|filter(p => p) %}
+                        <li class="genealogy-event genealogy-event--{{ event.kind|lower|trim('_') }}">
+                            <strong>{{ ('event.' ~ event.kind)|trans }}</strong>{% if event.year %} · {{ event|genealogy_date }}{% endif %} ·
+                            {% for member in people %}<a href="{{ path('genealogy_person', {xref: member.xref}) }}">{{ member.fullName }}</a>{% if not loop.last %} & {% endif %}{% endfor %}
+                        </li>
+                    {% endfor %}
+                </ul>
+                <p><a href="{{ path('genealogy_places') }}">{{ 'label.genealogy_places_all'|trans }}</a></p>
+            </div>
+        </section>
+    </div>
 {% endblock %}

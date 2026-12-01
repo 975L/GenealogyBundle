@@ -1,0 +1,27 @@
+{# The member's own sheet as a block: the link to it once their account is tied, otherwise, or once they asked to change it, the search proposing the people as they type, where they find themselves and say so; drawn for members only, never cached #}
+{% trans_default_domain 'genealogy' %}
+{% if is_granted('IS_AUTHENTICATED') %}
+    {% set me = genealogy_me() %}
+    {% set changing = app.request.query.getBoolean('changer') %}
+    {% set query = app.request.query.getString('qui')|trim %}
+    {% set anchor = anchor_id|default('') ?: 'ma-fiche' %}
+    <section class="block-section genealogy-me" id="{{ anchor }}">
+        <div class="section-wrap">
+            {{ include('@c975LGenealogy/blocks/_head.html.twig', {title: title|default('') ?: 'label.genealogy_my_sheet'|trans}) }}
+            {% if me and not changing %}
+                <p class="genealogy-me__tie">{{ 'label.genealogy_tied_to'|trans({'%name%': me.fullName}) }} <a href="?changer=1#{{ anchor }}" rel="nofollow">{{ 'label.genealogy_change_tie'|trans }}</a></p>
+                <p>
+                    <a class="btn btn-primary" href="{{ path('genealogy_person', {xref: me.xref}) }}">{{ 'label.genealogy_my_sheet'|trans }}</a>
+                    <a class="btn btn-secondary" href="{{ path('genealogy_tree', {xref: me.xref}) }}">{{ 'label.genealogy_tree_open'|trans }}</a>
+                </p>
+            {% else %}
+                {% if me %}<p>{{ 'label.genealogy_tied_to'|trans({'%name%': me.fullName}) }} <a href="?#{{ anchor }}">{{ 'label.genealogy_keep_tie'|trans }}</a></p>{% endif %}
+                <p>{{ 'label.genealogy_who_am_i_help'|trans }}</p>
+                {# The people proposed as the member types, each with the button tying the account to them #}
+                {{ component('c975LGenealogy:PersonSearch', {claim: true, query: query}) }}
+                {% set contact = genealogy_contact_url() %}
+                <p>{{ 'label.genealogy_unlinked'|trans }}{% if contact %} <a href="{{ contact }}">{{ 'label.genealogy_unlinked_contact'|trans }}</a>{% endif %}</p>
+            {% endif %}
+        </div>
+    </section>
+{% endif %}

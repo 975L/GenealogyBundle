@@ -1,0 +1,21 @@
+{# The search of the documents by the words of their name, sent to the page given, and what it found: capped, the member told when the list was cut; drawn by the DocumentSearch component, which asks again at each word typed #}
+{% trans_default_domain 'genealogy' %}
+<form method="get" action="{{ action }}" role="search">
+    <label class="form-label" for="genealogy-documents-q">{{ 'label.genealogy_documents_search_help'|trans }}</label>
+    <input class="form-control" type="search" id="genealogy-documents-q" name="q" value="{{ query }}" autocomplete="off"{% if live|default(false) %} data-model="debounce(300)|query"{% endif %} required>
+    <button class="btn btn-primary" type="submit">{{ 'label.genealogy_search'|trans }}</button>
+</form>
+{% if query|trim is not empty %}
+    {% if found is empty %}
+        <p>{{ 'label.genealogy_documents_none'|trans }}</p>
+    {% else %}
+        {% if found|length > limit %}<p>{{ 'label.genealogy_documents_cut'|trans({'%count%': limit, '%total%': found|length}) }}</p>{% endif %}
+        <div class="portfolio-grid portfolio-grid--thumbnail">
+            <div class="portfolio-grid__grid">
+                {% for item in found|slice(0, limit) %}
+                    {{ include('@c975LGenealogy/document/_document.html.twig', {folder: item.folder, file: item.file}) }}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+{% endif %}

@@ -37,25 +37,32 @@ class GedcomImportCommand extends Command
     protected function configure(): void
     {
         $this->addArgument('file', InputArgument::OPTIONAL, 'GEDCOM file to import, the one kept by the last import otherwise')
-            ->addOption('force', null, InputOption::VALUE_NONE, 'Imports even a file identical to the last one');
+            ->addOption('force', null, InputOption::VALUE_NONE, 'Imports even a file identical to the last one')
+            ->addOption('inbox', null, InputOption::VALUE_NONE, 'Imports the GEDCOM dropped in the inbox, nothing when there is none');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+        $force = (bool) $input->getOption('force');
         $file = (string) ($input->getArgument('file') ?? $this->gedcomStore->getPath());
-        if (!is_file($file)) {
+        if (!$input->getOption('inbox') && !is_file($file)) {
             $io->error(sprintf('No GEDCOM file at "%s".', $file));
 
             return Command::FAILURE;
         }
 
         try {
-            $report = $this->gedcomStore->replace($file, (bool) $input->getOption('force'));
+            $report = $input->getOption('inbox') ? $this->gedcomStore->importDropped($force) : $this->gedcomStore->replace($file, $force);
         } catch (InvalidGedcomException | ImportBusyException $exception) {
             $io->error($exception->getMessage());
 
             return Command::FAILURE;
+        }
+        if (null === $report) {
+            $io->success(sprintf('No GEDCOM in "%s", nothing done.', $this->gedcomStore->getInbox()));
+
+            return Command::SUCCESS;
         }
         if ($report->unchanged) {
             $io->success('The file has not changed since the last import, nothing done.');
@@ -63,7 +70,7 @@ class GedcomImportCommand extends Command
             return Command::SUCCESS;
         }
 
-        $io->success(sprintf('%d people, %d families, %d media and %d places imported, %d removed.', $report->counts['people'], $report->counts['families'], $report->counts['media'], $report->counts['places'], $report->removed));
+        $io->success(sprintf('%d people, %d families, %d media, %d sources and %d places imported, %d removed.', $report->counts['people'], $report->counts['families'], $report->counts['media'], $report->counts['sources'] ?? 0, $report->counts['places'], $report->removed));
 
         return Command::SUCCESS;
     }

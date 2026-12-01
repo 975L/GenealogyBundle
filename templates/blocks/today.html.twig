@@ -1,0 +1,14 @@
+{# The births, marriages and deaths of today's date over the years, drawn for members only, nothing at all on a day without any #}
+{% trans_default_domain 'genealogy' %}
+{% if is_granted('IS_AUTHENTICATED') %}
+    {% set events = genealogy_today() %}
+    {% if events is not empty %}
+        <section class="block-section genealogy-today"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
+            <div class="section-wrap">
+                {{ include('@c975LGenealogy/blocks/_head.html.twig', {title: title|default('') ?: 'label.genealogy_today'|trans}) }}
+                {{ include('@c975LGenealogy/calendar/_events.html.twig', {events: events, year: 'now'|date('Y')}) }}
+                <p><a class="btn btn-primary" href="{{ path('genealogy_agenda') }}">{{ 'label.genealogy_agenda'|trans }}</a></p>
+            </div>
+        </section>
+    {% endif %}
+{% endif %}

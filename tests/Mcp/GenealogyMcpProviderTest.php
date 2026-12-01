@@ -11,31 +11,59 @@
 namespace c975L\GenealogyBundle\Tests\Mcp;
 
 use c975L\ConfigBundle\Mcp\McpGuard;
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\Account;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Entity\Source;
+use c975L\GenealogyBundle\Gedcom\GedcomImporter;
+use c975L\GenealogyBundle\Gedcom\GedcomParser;
+use c975L\GenealogyBundle\Gedcom\GedzipReader;
+use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Mcp\GenealogyMcpProvider;
+use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Service\AncestorReliability;
+use c975L\GenealogyBundle\Service\GedcomStore;
+use c975L\GenealogyBundle\Service\MediaPeople;
 use c975L\GenealogyBundle\Service\PersonSearch;
 use c975L\GenealogyBundle\Service\PlaceDirectory;
 use c975L\GenealogyBundle\Service\SurnameIndex;
+use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
+use c975L\GenealogyBundle\Service\TreeCalendar;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\Entity\TestUser;
+use c975L\GenealogyBundle\Tests\Fixtures\RefusingGuardTrait;
+use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use c975L\GenealogyBundle\Twig\GenealogyExtension;
 use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Lock\LockFactory;
+use Symfony\Component\Lock\Store\InMemoryStore;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 // The tree read as a member reads it, the ties between accounts and sheets written as on the back office, each behind the role of its screen
 #[RequiresPhpExtension('pdo_sqlite')]
 class GenealogyMcpProviderTest extends BookTestCase
 {
+    use RefusingGuardTrait;
+
+    private string $folder;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->folder = sys_get_temp_dir() . '/genealogy-mcp-' . bin2hex(random_bytes(4));
+    }
+
     public function testTheToolsAreNamedAndOnlyTheTieWrites(): void
     {
         $tools = iterator_to_array($this->provider()->getMcpTools(), false);
 
-        $this->assertSame(['genealogy_person_search', 'genealogy_person_get', 'genealogy_surname_list', 'genealogy_place_list', 'genealogy_media_list', 'genealogy_import_status', 'genealogy_account_list', 'genealogy_account_set'], array_map(static fn ($tool): string => $tool->name, $tools));
-        $this->assertSame(['genealogy_account_set'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->writes))));
+        $this->assertSame(['genealogy_person_search', 'genealogy_person_get', 'genealogy_reliability', 'genealogy_agenda', 'genealogy_surname_list', 'genealogy_place_list', 'genealogy_media_list', 'genealogy_import_status', 'genealogy_account_list', 'genealogy_import', 'genealogy_account_set'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame(['genealogy_import', 'genealogy_account_set'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->writes))));
     }
 
     public function testAPersonIsFoundThenRead(): void
@@ -51,6 +79,51 @@ class GenealogyMcpProviderTest extends BookTestCase
         $this->assertContains('BIRT', array_column($person['events'], 'kind'));
         $this->assertContains(['surname' => 'MARTIN', 'count' => 7], $provider->surnames());
         $this->assertContains('Grenoble, France', array_column($provider->places(), 'name'));
+    }
+
+    // The ancestors of a person by generation, each with its level, and nobody for an unknown id
+    public function testTheReliabilityOfTheAncestors(): void
+    {
+        $reliability = $this->provider()->reliability('I1');
+
+        $this->assertSame(1, $reliability['generations'][0]['generation']);
+        $this->assertSame(['number' => 1, 'xref' => 'I1'], array_intersect_key($reliability['generations'][0]['ancestors'][0], ['number' => 0, 'xref' => 0]));
+        $this->assertSame(['I6', 'I7'], array_column($reliability['generations'][1]['ancestors'], 'xref'));
+        $this->assertContains($reliability['generations'][1]['ancestors'][0]['level'], ['proven', 'sourced', 'unsourced']);
+
+        $this->expectException(ToolCallException::class);
+        $this->provider()->reliability('I999');
+    }
+
+    // The events of a month, each with its people, and a month out of the year refused
+    public function testTheAgendaOfAMonth(): void
+    {
+        $events = $this->provider()->agenda(4);
+
+        $this->assertNotEmpty($events);
+        $this->assertSame([4], array_values(array_unique(array_column($events, 'month'))));
+        $this->assertNotEmpty($events[0]['people'][0]['xref']);
+        $this->assertSame([3], array_values(array_unique(array_column($this->provider()->agenda(4, 3), 'day'))));
+
+        $this->expectException(ToolCallException::class);
+        $this->provider()->agenda(13);
+    }
+
+    // A person's sources come with their title, beside the links and associations
+    public function testThePersonsSourcesLinksAndAssociations(): void
+    {
+        $this->entityManager->persist(new Source('S1')->setTitle('Parish register'));
+        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1']);
+        $person?->setCitations([['source' => 'S1', 'page' => 'p. 4', 'note' => null]])->setLinks(['https://example.com/item-1'])->setAssociations([['xref' => 'I8', 'relation' => 'Godfather']]);
+        $person?->getEvents()->first()?->setCitations([['source' => 'S9', 'page' => null, 'note' => 'Unknown source']]);
+        $this->entityManager->flush();
+        $this->entityManager->clear();
+
+        $read = $this->provider()->get('I1');
+        $this->assertSame([['source' => 'S1', 'title' => 'Parish register', 'page' => 'p. 4', 'note' => null]], $read['sources']);
+        $this->assertSame([['source' => 'S9', 'title' => null, 'page' => null, 'note' => 'Unknown source']], $read['events'][0]['sources']);
+        $this->assertSame(['https://example.com/item-1'], $read['links']);
+        $this->assertSame([['xref' => 'I8', 'relation' => 'Godfather']], $read['associations']);
     }
 
     public function testTheMediaAreListedWithTheirPeople(): void
@@ -103,17 +176,33 @@ class GenealogyMcpProviderTest extends BookTestCase
 
     public function testTheRoleOfTheScreenIsAsked(): void
     {
-        $guard = $this->createStub(McpGuard::class);
-        $guard->method('role')->willThrowException(new ToolCallException('refused'));
-
-        $this->expectException(ToolCallException::class);
-        $this->provider($guard)->search('martin');
+        $this->provider($this->refusingGuard())->search('martin');
     }
 
     private function provider(?McpGuard $guard = null): GenealogyMcpProvider
     {
         $translator = TestTwig::translator();
 
-        return new GenealogyMcpProvider($this->entityManager, new PersonSearch($this->entityManager), new SurnameIndex($this->entityManager), new PlaceDirectory($this->entityManager), new GenealogyExtension($translator), $guard ?? $this->createStub(McpGuard::class));
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturn('Medias');
+        $store = new GedcomStore(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, $translator), new LockFactory(new InMemoryStore()), new TreeCacheInvalidator($this->createStub(TagAwareCacheInterface::class)), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '/inbox');
+
+        return new GenealogyMcpProvider($this->entityManager, new PersonSearch($this->entityManager), new SurnameIndex($this->entityManager), new PlaceDirectory($this->entityManager), new GenealogyExtension($translator), $guard ?? $this->createStub(McpGuard::class), new MediaPeople($this->entityManager), $store, new AncestorReliability($this->entityManager), new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator()));
+    }
+
+    // A GEDCOM sent whole is imported as on the back office, a file holding nobody refused
+    public function testAGedcomIsImported(): void
+    {
+        try {
+            $report = $this->provider()->import((string) file_get_contents(\dirname(__DIR__) . '/Fixtures/tree.ged'));
+            $this->assertFalse($report['unchanged']);
+            $this->assertSame(4, $report['counts']['people']);
+            $this->assertTrue($this->provider()->import((string) file_get_contents(\dirname(__DIR__) . '/Fixtures/tree.ged'))['unchanged']);
+
+            $this->expectException(ToolCallException::class);
+            $this->provider()->import("0 HEAD\n0 TRLR\n");
+        } finally {
+            new Filesystem()->remove($this->folder);
+        }
     }
 }

@@ -24,27 +24,32 @@ final class FamilyTree
     /** @var array<int, list<array{spouse: ?Person, family: Family}>> */
     private array $unions = [];
 
-    public static function load(EntityManagerInterface $entityManager): self
+    // The tree, with the events of every person and family read in the same queries when asked, for a walk reading their citations
+    public static function load(EntityManagerInterface $entityManager, bool $events = false): self
     {
         $tree = new self();
-        /** @var list<Person> $people */
-        $people = $entityManager->createQueryBuilder()
+        $query = $entityManager->createQueryBuilder()
             ->select('p', 'f')
             ->from(Person::class, 'p')
-            ->leftJoin('p.parentFamily', 'f')
-            ->getQuery()
-            ->getResult();
+            ->leftJoin('p.parentFamily', 'f');
+        if ($events) {
+            $query->addSelect('e')->leftJoin('p.events', 'e');
+        }
+        /** @var list<Person> $people */
+        $people = $query->getQuery()->getResult();
         foreach ($people as $person) {
             $tree->people[$person->getXref()] = $person;
         }
 
-        /** @var list<Family> $families */
-        $families = $entityManager->createQueryBuilder()
+        $query = $entityManager->createQueryBuilder()
             ->select('f')
             ->from(Family::class, 'f')
-            ->orderBy('f.id', \SortDirection::Ascending)
-            ->getQuery()
-            ->getResult();
+            ->orderBy('f.id', \SortDirection::Ascending);
+        if ($events) {
+            $query->addSelect('e')->leftJoin('f.events', 'e');
+        }
+        /** @var list<Family> $families */
+        $families = $query->getQuery()->getResult();
         foreach ($families as $family) {
             foreach ([$family->getHusband(), $family->getWife()] as $spouse) {
                 if (null !== $spouse) {

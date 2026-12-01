@@ -42,6 +42,23 @@ class PlaceDirectory
         return $places;
     }
 
+    // The places under the first letter of their name without accent, # for those starting otherwise, in the order given
+    /**
+     * @param list<array{place: Place, events: int}> $places
+     *
+     * @return array<string, list<array{place: Place, events: int}>>
+     */
+    public static function letters(array $places): array
+    {
+        $letters = [];
+        foreach ($places as $item) {
+            $letter = strtoupper(substr(self::sortable($item['place']->getName()), 0, 1));
+            $letters[ctype_alpha($letter) ? $letter : '#'][] = $item;
+        }
+
+        return $letters;
+    }
+
     // What happened in a place, in date order, the undated last, each with its person or couple loaded
     /** @return list<Event> */
     public function events(Place $place): array

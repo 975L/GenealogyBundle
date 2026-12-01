@@ -34,6 +34,26 @@
                 <source>narration.guided_step_genealogy_account_user</source>
                 <target>Elija la cuenta del miembro.</target>
             </trans-unit>
+            <trans-unit id="_rAg2AF">
+                <source>narration.guided_step_genealogy_book_cover_blocks</source>
+                <target>Añada el texto y las imágenes de la portada.</target>
+            </trans-unit>
+            <trans-unit id="rsQQm6D">
+                <source>narration.guided_step_genealogy_book_cover_done</source>
+                <target>Abra el libro de una persona para ver su portada.</target>
+            </trans-unit>
+            <trans-unit id="glh4AME">
+                <source>narration.guided_step_genealogy_book_cover_name</source>
+                <target>Llámelo genealogy book cover, exactamente.</target>
+            </trans-unit>
+            <trans-unit id="K5YAozi">
+                <source>narration.guided_step_genealogy_book_cover_open</source>
+                <target>Se abre la pantalla de creación de un bloque compartido.</target>
+            </trans-unit>
+            <trans-unit id="riiGgOa">
+                <source>narration.guided_step_genealogy_book_cover_save</source>
+                <target>Guarde.</target>
+            </trans-unit>
             <trans-unit id="QljHexw">
                 <source>narration.guided_step_genealogy_fact_content</source>
                 <target>Cuente el hecho.</target>
@@ -60,7 +80,7 @@
             </trans-unit>
             <trans-unit id="iLmQRYd">
                 <source>narration.guided_step_genealogy_gedcom_file</source>
-                <target>Elija el archivo punto g e d exportado por su programa.</target>
+                <target>Elija el archivo punto g e d exportado por su programa, o el archivo punto zip que también contiene sus medios.</target>
             </trans-unit>
             <trans-unit id="tG6CjhW">
                 <source>narration.guided_step_genealogy_gedcom_import</source>

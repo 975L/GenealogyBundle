@@ -10,7 +10,6 @@
 
 namespace c975L\GenealogyBundle\Service;
 
-use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Fact;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
@@ -38,26 +37,5 @@ class FactFinder
     public function of(Person $person): array
     {
         return $this->entityManager->getRepository(Fact::class)->findBy(['xref' => $person->getXref()], ['date' => \SortDirection::Ascending, 'id' => \SortDirection::Ascending]);
-    }
-
-    // The facts of a person's ancestors, the person included, the nearest generation first, each with the Sosa number and generation of whom it is about
-    /** @return list<array{fact: Fact, ancestor: Person, number: int, generation: int}> */
-    public function ofAncestors(Person $person, FamilyTree $tree): array
-    {
-        $numbers = [];
-        foreach ($tree->ancestors($person) as $number => $ancestor) {
-            $numbers[$ancestor->getXref()] ??= ['number' => $number, 'ancestor' => $ancestor];
-        }
-
-        $found = [];
-        foreach ($this->latest() as $fact) {
-            $known = $numbers[(string) $fact->getXref()] ?? null;
-            if (null !== $known) {
-                $found[] = ['fact' => $fact, 'ancestor' => $known['ancestor'], 'number' => $known['number'], 'generation' => (int) floor(log($known['number'], 2)) + 1];
-            }
-        }
-        usort($found, static fn (array $a, array $b): int => $a['number'] <=> $b['number']);
-
-        return $found;
     }
 }

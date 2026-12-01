@@ -34,6 +34,26 @@
                 <source>narration.guided_step_genealogy_account_user</source>
                 <target>Pick the member's account.</target>
             </trans-unit>
+            <trans-unit id="_rAg2AF">
+                <source>narration.guided_step_genealogy_book_cover_blocks</source>
+                <target>Add the text and pictures of the cover.</target>
+            </trans-unit>
+            <trans-unit id="rsQQm6D">
+                <source>narration.guided_step_genealogy_book_cover_done</source>
+                <target>Open the book of a person to see its cover.</target>
+            </trans-unit>
+            <trans-unit id="glh4AME">
+                <source>narration.guided_step_genealogy_book_cover_name</source>
+                <target>Name it genealogy book cover, exactly.</target>
+            </trans-unit>
+            <trans-unit id="K5YAozi">
+                <source>narration.guided_step_genealogy_book_cover_open</source>
+                <target>The screen creating a shared block opens.</target>
+            </trans-unit>
+            <trans-unit id="riiGgOa">
+                <source>narration.guided_step_genealogy_book_cover_save</source>
+                <target>Save.</target>
+            </trans-unit>
             <trans-unit id="QljHexw">
                 <source>narration.guided_step_genealogy_fact_content</source>
                 <target>Tell the fact.</target>
@@ -60,7 +80,7 @@
             </trans-unit>
             <trans-unit id="iLmQRYd">
                 <source>narration.guided_step_genealogy_gedcom_file</source>
-                <target>Pick the dot g e d file exported by your software.</target>
+                <target>Pick the dot g e d file exported by your software, or the dot zip file carrying its media too.</target>
             </trans-unit>
             <trans-unit id="tG6CjhW">
                 <source>narration.guided_step_genealogy_gedcom_import</source>

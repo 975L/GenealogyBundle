@@ -23,3 +23,88 @@ services:
               template: '@c975LGenealogy/blocks/search.html.twig'
               pickable: true
               cacheable: false
+
+    # The births, marriages and deaths of today's date over the years. Not cached: it changes with the day and is drawn for members only
+    genealogy.block.today:
+        class: stdClass
+        tags:
+            - name: ui.block
+              kind: genealogy_today
+              label: 'label.genealogy_block_today'
+              description: 'label.genealogy_block_today_description'
+              translation_domain: 'genealogy'
+              category: 'label.genealogy'
+              form: 'c975L\GenealogyBundle\Form\Block\TitleBlockType'
+              translatable: 'title'
+              template: '@c975LGenealogy/blocks/today.html.twig'
+              pickable: true
+              cacheable: false
+
+    # The member's own sheet: the link to it, or the search where they find themselves while their account is not tied. Not cached: it depends on who reads it
+    genealogy.block.me:
+        class: stdClass
+        tags:
+            - name: ui.block
+              kind: genealogy_me
+              label: 'label.genealogy_block_me'
+              description: 'label.genealogy_block_me_description'
+              translation_domain: 'genealogy'
+              category: 'label.genealogy'
+              form: 'c975L\GenealogyBundle\Form\Block\TitleBlockType'
+              translatable: 'title'
+              template: '@c975LGenealogy/blocks/me.html.twig'
+              pickable: true
+              cacheable: false
+
+    # The folders of documents of the media folder and the search across them. Not cached: drawn for members only
+    genealogy.block.documents:
+        class: stdClass
+        tags:
+            - name: ui.block
+              kind: genealogy_documents
+              label: 'label.genealogy_block_documents'
+              description: 'label.genealogy_block_documents_description'
+              translation_domain: 'genealogy'
+              category: 'label.genealogy'
+              form: 'c975L\GenealogyBundle\Form\Block\TitleBlockType'
+              translatable: 'title'
+              template: '@c975LGenealogy/blocks/documents.html.twig'
+              pickable: true
+              cacheable: false
+
+    # Documents of the media folder put forward with a caption. Not cached: drawn for members only, with thumbnails signed for the hours to come
+    genealogy.block.featured_documents:
+        class: stdClass
+        tags:
+            - name: ui.block
+              kind: genealogy_featured_documents
+              label: 'label.genealogy_block_featured'
+              description: 'label.genealogy_block_featured_description'
+              translation_domain: 'genealogy'
+              category: 'label.genealogy'
+              form: 'c975L\GenealogyBundle\Form\Block\FeaturedDocumentsBlockType'
+              translatable: 'title, items[].label'
+              template: '@c975LGenealogy/blocks/featured_documents.html.twig'
+              pickable: true
+              cacheable: false
+
+    # The saves and exports of the genealogy software to download. Not cached: drawn for members only, from the files of the exports folder
+    genealogy.block.exports:
+        class: stdClass
+        tags:
+            - name: ui.block
+              kind: genealogy_exports
+              label: 'label.genealogy_block_exports'
+              description: 'label.genealogy_block_exports_description'
+              translation_domain: 'genealogy'
+              category: 'label.genealogy'
+              form: 'c975L\GenealogyBundle\Form\Block\TitleBlockType'
+              translatable: 'title'
+              template: '@c975LGenealogy/blocks/exports.html.twig'
+              pickable: true
+              cacheable: false
+
+    # The agenda's calendar grid, joined to the stylesheet the bundles share
+    c975L\GenealogyBundle\Service\StylesheetProvider:
+        tags:
+            - { name: 'ui.stylesheet', priority: 100 }

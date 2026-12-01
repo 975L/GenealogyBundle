@@ -1,0 +1,26 @@
+{# The saves and exports of the genealogy software as large download buttons, each with its format, its use, its size and day, drawn for members only and not at all without any #}
+{% trans_default_domain 'genealogy' %}
+{% if is_granted('IS_AUTHENTICATED') %}
+    {% set exports = genealogy_exports() %}
+    {% if exports is not empty %}
+        <section class="block-section genealogy-exports"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
+            <div class="section-wrap">
+                {{ include('@c975LGenealogy/blocks/_head.html.twig') }}
+                <ul class="genealogy-exports__list">
+                    {% for file in exports %}
+                        {# One large button per file holding all there is to know about it: its format, what it is for when the bundle knows it, its name and day, its size at the foot #}
+                        {% set use = file|genealogy_export_use %}
+                        <li>
+                            <a class="btn btn-primary genealogy-export" href="{{ path('genealogy_export', {name: file.filename}) }}" download>
+                                <strong class="genealogy-export__format">{{ file.extension|upper }}</strong>
+                                {% if use %}<span class="genealogy-export__text">{{ use }}</span>{% endif %}
+                                <span class="genealogy-export__file">{{ file.filename }} · {{ file.mTime|format_date('short') }}</span>
+                                <strong class="genealogy-export__size">{{ file.size|genealogy_file_size }}</strong>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+    {% endif %}
+{% endif %}

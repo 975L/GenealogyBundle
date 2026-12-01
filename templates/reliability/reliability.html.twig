@@ -1,0 +1,74 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'chart.reliability_title'|trans({'%name%': person.fullName}) %}
+
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        {# Depends on the tree alone: cached per person and language, dropped by the next import (see TreeCacheInvalidator) #}
+        {% cache 'genealogy_reliability_' ~ person.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+            {% set reliability = genealogy_reliability(person.xref) %}
+            {% set marks = {proven: '🟢', sourced: '🟡', unsourced: '🔴'} %}
+            <section class="block-section genealogy-reliability">
+                <div class="section-wrap">
+                    {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'chart.reliability_heading'|trans, eyebrow: person.fullName}) }}
+                    <p>{{ 'chart.reliability_intro'|trans }}</p>
+                    <ul class="genealogy-reliability__legend">
+                        {% for level, mark in marks %}
+                            <li><span aria-hidden="true">{{ mark }}</span> {{ ('chart.reliability_level_' ~ level)|trans }}</li>
+                        {% endfor %}
+                    </ul>
+                    <table class="table genealogy-reliability__summary">
+                        <thead>
+                            <tr><th>{{ 'chart.reliability_generation'|trans }}</th><th>{{ 'chart.reliability_known'|trans }}</th><th>{{ 'chart.reliability_proven'|trans }}</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for generation in reliability.generations %}
+                                <tr>
+                                    <td><a href="#generation-{{ generation.generation }}">{{ generation.generation }}</a></td>
+                                    <td>{{ generation.known }} / {{ generation.possible }}</td>
+                                    <td>{{ (100 * generation.proven / generation.known)|round }} %</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            {% for generation in reliability.generations %}
+                <section class="block-section genealogy-reliability__generation" id="generation-{{ generation.generation }}">
+                    <div class="section-wrap">
+                        {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'chart.reliability_generation_title'|trans({'%generation%': generation.generation}), eyebrow: 'chart.reliability_generation_count'|trans({'%known%': generation.known, '%possible%': generation.possible})}) }}
+                        <ul class="genealogy-reliability__ancestors">
+                            {% for ancestor in generation.ancestors %}
+                                <li>
+                                    <span aria-hidden="true" title="{{ ('chart.reliability_level_' ~ ancestor.level)|trans }}">{{ marks[ancestor.level] }}</span>
+                                    <span class="sr-only">{{ ('chart.reliability_level_' ~ ancestor.level)|trans }}</span>
+                                    {{ ancestor.number }} ·
+                                    <a href="{{ path('genealogy_person', {xref: ancestor.person.xref}) }}">{{ ancestor.person.fullName }}</a>
+                                    <span class="genealogy-people__years">{{ ancestor.person|genealogy_years }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </section>
+            {% endfor %}
+
+            <section class="block-section genealogy-reliability__issues" id="incoherences">
+                <div class="section-wrap">
+                    {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'chart.reliability_issues'|trans, eyebrow: ''}) }}
+                    {% if reliability.issues is empty %}
+                        <p>{{ 'chart.reliability_no_issue'|trans }}</p>
+                    {% else %}
+                        <ul>
+                            {% for issue in reliability.issues %}
+                                <li>{{ issue.number }} · <a href="{{ path('genealogy_person', {xref: issue.person.xref}) }}">{{ issue.person.fullName }}</a> : {{ ('chart.reliability_issue_' ~ issue.issue)|trans(issue.parameters) }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </section>
+        {% endcache %}
+    </div>
+{% endblock %}

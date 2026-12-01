@@ -4,17 +4,23 @@
 {% set title = 'label.genealogy_places'|trans %}
 
 {% block content %}
-    {# The map of every located place, picked by its first letters, then the whole list: the list is the content, the map what the browser makes of it #}
-    {% set points = places|filter(item => item.place.latitude is not null and item.place.longitude is not null)|map(item => {label: item.place.name, latitude: item.place.latitude, longitude: item.place.longitude, text: 'label.genealogy_place_events'|trans({'%count%': item.events}), url: path('genealogy_place', {id: item.place.id})}) %}
-    {{ include('@c975LUi/components/Map/Map.html.twig', {points: points, title: 'label.genealogy_places'|trans, height: 'large', list: 'select', zoom: 6}) }}
-    <section class="block-section genealogy-places">
-        <div class="section-wrap">
-            {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_places_all'|trans, eyebrow: ''}) }}
-            <ul class="genealogy-places__list">
-                {% for item in places %}
-                    <li><a href="{{ path('genealogy_place', {id: item.place.id}) }}">{{ item.place.name }}</a> <span class="genealogy-people__years">{{ item.events }}</span></li>
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        {# The map first, then the whole list by first letter: the list is the content, the map what the browser makes of it #}
+        {{ include('@c975LGenealogy/directory/_places_map.html.twig') }}
+        <section class="block-section genealogy-places">
+            <div class="section-wrap">
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_places_all'|trans, eyebrow: ''}) }}
+                {{ include('@c975LGenealogy/directory/_letters.html.twig', {letters: letters|keys}) }}
+                {% for letter, items in letters %}
+                    <h3 id="lettre-{{ letter }}">{{ letter }}</h3>
+                    <ul class="genealogy-places__list">
+                        {% for item in items %}
+                            <li><a href="{{ path('genealogy_place', {id: item.place.id}) }}">{{ item.place.name }}</a> <span class="genealogy-people__years">{{ item.events }}</span></li>
+                        {% endfor %}
+                    </ul>
                 {% endfor %}
-            </ul>
-        </div>
-    </section>
+            </div>
+        </section>
+    </div>
 {% endblock %}

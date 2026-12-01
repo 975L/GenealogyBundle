@@ -26,6 +26,7 @@
                     <th>{{ 'label.genealogy_people'|trans }}</th>
                     <th>{{ 'label.genealogy_families'|trans }}</th>
                     <th>{{ 'label.genealogy_media'|trans }}</th>
+                    <th>{{ 'label.genealogy_sources'|trans }}</th>
                     <th>{{ 'label.genealogy_places'|trans }}</th>
                 </tr>
             </thead>
@@ -36,6 +37,7 @@
                         <td>{{ log.counts.people ?? 0 }}</td>
                         <td>{{ log.counts.families ?? 0 }}</td>
                         <td>{{ log.counts.media ?? 0 }}</td>
+                        <td>{{ log.counts.sources ?? 0 }}</td>
                         <td>{{ log.counts.places ?? 0 }}</td>
                     </tr>
                 {% endfor %}

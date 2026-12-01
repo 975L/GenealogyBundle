@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Tests\Command;
 
 use c975L\GenealogyBundle\Command\ThumbnailsCommand;
 use c975L\GenealogyBundle\Entity\Media;
+use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\ThumbnailStore;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
@@ -22,7 +23,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
-// The command draws the thumbnails of the media stored and removes the others
+// The command draws the thumbnails of the media stored and of the documents of the folder, and removes the others
 #[RequiresPhpExtension('imagick')]
 #[RequiresPhpExtension('pdo_sqlite')]
 class ThumbnailsCommandTest extends TestCase
@@ -32,11 +33,12 @@ class ThumbnailsCommandTest extends TestCase
     protected function setUp(): void
     {
         $this->project = sys_get_temp_dir() . '/genealogy-command-' . bin2hex(random_bytes(4));
-        new Filesystem()->mkdir([$this->project . '/var/genealogy/media/Photos', $this->project . '/thumbnails']);
+        new Filesystem()->mkdir([$this->project . '/private/medias/genealogy/medias/Photos', $this->project . '/thumbnails']);
         $image = new \Imagick();
         $image->newImage(200, 100, 'steelblue');
         $image->setImageFormat('png');
-        $image->writeImage($this->project . '/var/genealogy/media/Photos/item-1.png');
+        $image->writeImage($this->project . '/private/medias/genealogy/medias/Photos/item-1.png');
+        $image->writeImage($this->project . '/private/medias/genealogy/medias/Photos/item-2.png');
         touch($this->project . '/thumbnails/unused.jpg');
     }
 
@@ -51,12 +53,13 @@ class ThumbnailsCommandTest extends TestCase
         $entityManager->persist(new Media('O1')->setPath('Photos/item-1.png'));
         $entityManager->persist(new Media('O2')->setPath('Divers/notes.txt'));
         $entityManager->flush();
-        $thumbnailStore = new ThumbnailStore(new MediaFiles(new TestConfig(), $this->project), $this->project . '/thumbnails');
-        $tester = new CommandTester(new ThumbnailsCommand($entityManager, $thumbnailStore));
+        $mediaFiles = new MediaFiles(new TestConfig(), $this->project);
+        $thumbnailStore = new ThumbnailStore($mediaFiles, $this->project . '/thumbnails');
+        $tester = new CommandTester(new ThumbnailsCommand($entityManager, $thumbnailStore, new DocumentLibrary($mediaFiles)));
 
         $this->assertSame(Command::SUCCESS, $tester->execute([]));
-        $this->assertStringContainsString('1 thumbnails ready, 1 unused removed.', $tester->getDisplay());
+        $this->assertStringContainsString('2 thumbnails ready, 1 unused removed.', $tester->getDisplay());
         $this->assertFileDoesNotExist($this->project . '/thumbnails/unused.jpg');
-        $this->assertCount(1, glob($this->project . '/thumbnails/*.jpg') ?: []);
+        $this->assertCount(2, glob($this->project . '/thumbnails/*.jpg') ?: []);
     }
 }

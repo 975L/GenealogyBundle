@@ -14,11 +14,14 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Gedcom\GedcomImporter;
 use c975L\GenealogyBundle\Gedcom\GedcomParser;
+use c975L\GenealogyBundle\Gedcom\GedzipReader;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
+use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
+use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
@@ -56,12 +59,26 @@ class GedcomStoreTest extends TestCase
 
             return true;
         });
-        $this->store = new GedcomStore(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator()), $this->lockFactory, new TreeCacheInvalidator($cache), $this->folder);
+        $this->store = new GedcomStore(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator()), $this->lockFactory, new TreeCacheInvalidator($cache), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '-inbox');
     }
 
     protected function tearDown(): void
     {
-        new Filesystem()->remove($this->folder);
+        new Filesystem()->remove([$this->folder, $this->folder . '-inbox']);
+    }
+
+    // A GEDZIP dropped in the inbox a while ago, holding the entries given
+    /** @param array<string, string> $entries */
+    private function gedzip(array $entries): void
+    {
+        new Filesystem()->mkdir($this->folder . '-inbox');
+        $zip = new \ZipArchive();
+        $zip->open($this->folder . '-inbox/item-1.zip', \ZipArchive::CREATE);
+        foreach ($entries as $name => $content) {
+            $zip->addFromString($name, $content);
+        }
+        $zip->close();
+        touch($this->folder . '-inbox/item-1.zip', time() - 300);
     }
 
     private function fixture(): string
@@ -69,16 +86,13 @@ class GedcomStoreTest extends TestCase
         return \dirname(__DIR__) . '/Fixtures/tree.ged';
     }
 
-    // The file imported is kept, its copy aside gone, the viewers' copy written beside it
+    // The file imported is kept, its copy aside gone
     public function testTheFileIsKeptOnceImported(): void
     {
-        $this->assertFileDoesNotExist($this->store->getPublicPath());
-
         $this->store->replace($this->fixture());
 
         $this->assertFileEquals($this->fixture(), $this->store->getPath());
-        $this->assertSame(['tree-public.ged', 'tree.ged'], array_values(array_diff(scandir($this->folder) ?: [], ['.', '..'])));
-        $this->assertStringContainsString('0 @I0001@ INDI', (string) file_get_contents($this->store->getPublicPath()));
+        $this->assertSame(['tree.ged'], array_values(array_diff(scandir($this->folder) ?: [], ['.', '..'])));
 
         // The cached pages of the tree are dropped once, the same file again dropping nothing
         $this->store->replace($this->fixture());
@@ -101,7 +115,7 @@ class GedcomStoreTest extends TestCase
         }
 
         $this->assertFileEquals($this->fixture(), $this->store->getPath());
-        $this->assertSame(['tree-public.ged', 'tree.ged'], array_values(array_diff(scandir($this->folder) ?: [], ['.', '..'])));
+        $this->assertSame(['tree.ged'], array_values(array_diff(scandir($this->folder) ?: [], ['.', '..'])));
         $this->assertCount(4, $this->entityManager->getRepository(Person::class)->findAll());
     }
 
@@ -117,5 +131,114 @@ class GedcomStoreTest extends TestCase
         } finally {
             $lock->release();
         }
+    }
+
+    // The latest GEDCOM dropped in the inbox is imported and the inbox emptied of them, an empty inbox doing nothing
+    public function testAGedcomDroppedInTheInboxIsImported(): void
+    {
+        $this->assertNull($this->store->importDropped());
+        $filesystem = new Filesystem();
+        $filesystem->dumpFile($this->folder . '-inbox/old.ged', 'outdated');
+        touch($this->folder . '-inbox/old.ged', time() - 600);
+        $filesystem->copy($this->fixture(), $this->folder . '-inbox/item-1.GED');
+        touch($this->folder . '-inbox/item-1.GED', time() - 300);
+        $filesystem->dumpFile($this->folder . '-inbox/notes.txt', 'kept');
+
+        $this->assertSame($this->folder . '-inbox/item-1.GED', $this->store->getDropped());
+        $report = $this->store->importDropped();
+        $this->assertSame(4, $report?->counts['people']);
+        $this->assertFileExists($this->store->getPath());
+        $this->assertSame(['notes.txt'], array_values(array_diff(scandir($this->folder . '-inbox') ?: [], ['.', '..'])));
+    }
+
+    // A file still arriving is left alone, and one arrived during the import kept for the next run
+    public function testAFileStillArrivingIsLeftAlone(): void
+    {
+        $filesystem = new Filesystem();
+        $filesystem->dumpFile($this->folder . '-inbox/item-2.ged', 'half written');
+        $this->assertNull($this->store->getDropped());
+
+        $filesystem->copy($this->fixture(), $this->folder . '-inbox/item-1.ged');
+        touch($this->folder . '-inbox/item-1.ged', time() - 300);
+        $this->store->importDropped();
+
+        $this->assertSame(['item-2.ged'], array_values(array_diff(scandir($this->folder . '-inbox') ?: [], ['.', '..'])));
+    }
+
+    // A file the import refuses is set aside rather than tried again at every run
+    public function testARefusedGedcomIsSetAside(): void
+    {
+        new Filesystem()->dumpFile($this->folder . '-inbox/item-1.ged', "0 HEAD\n0 TRLR\n");
+        touch($this->folder . '-inbox/item-1.ged', time() - 300);
+
+        try {
+            $this->store->importDropped();
+            $this->fail('The file holding nobody was imported');
+        } catch (InvalidGedcomException) {
+            $this->assertFileExists($this->folder . '-inbox/item-1.ged.refused');
+            $this->assertNull($this->store->getDropped());
+        }
+    }
+
+    // A GEDZIP brings its media into the media folder where the import looks for them, nothing but media written, nothing outside that folder
+    #[RequiresPhpExtension('zip')]
+    public function testAGedzipBringsItsMedia(): void
+    {
+        $this->gedzip(['gedcom.ged' => (string) file_get_contents($this->fixture()), 'Records/Sample-Birth.jpg' => 'picture', '../escaped.jpg' => 'escaped', 'Records/script.php' => '<?php']);
+
+        $report = $this->store->importDropped();
+
+        $this->assertSame(4, $report?->counts['people']);
+        $this->assertSame('picture', file_get_contents($this->folder . '/media/Records/Sample-Birth.jpg'));
+        $this->assertFileExists($this->folder . '/media/escaped.jpg');
+        $this->assertFileDoesNotExist($this->folder . '/media/Records/script.php');
+        $this->assertFileDoesNotExist($this->folder . '/escaped.jpg');
+        $this->assertSame([], array_values(array_diff(scandir($this->folder . '-inbox') ?: [], ['.', '..'])));
+    }
+
+    #[RequiresPhpExtension('zip')]
+    public function testAZipWithoutGedcomIsRefused(): void
+    {
+        $this->gedzip(['Records/item-1.jpg' => 'picture']);
+
+        $this->expectException(InvalidGedcomException::class);
+        $this->store->importDropped();
+    }
+
+    // A GEDZIP the import refuses writes none of its media
+    #[RequiresPhpExtension('zip')]
+    public function testARefusedGedzipWritesNoMedia(): void
+    {
+        $this->gedzip(['gedcom.ged' => "0 HEAD\n0 TRLR\n", 'Records/item-1.jpg' => 'picture']);
+
+        try {
+            $this->store->replace($this->folder . '-inbox/item-1.zip');
+            $this->fail('A tree holding nobody was taken.');
+        } catch (InvalidGedcomException) {
+        }
+
+        $this->assertFileDoesNotExist($this->folder . '/media/Records/item-1.jpg');
+    }
+
+    // A media changed at the same size is written again, one unchanged left as it is
+    #[RequiresPhpExtension('zip')]
+    public function testAMediaChangedAtTheSameSizeIsWrittenAgain(): void
+    {
+        $filesystem = new Filesystem();
+        $filesystem->dumpFile($this->folder . '/media/Records/item-1.jpg', 'picture-a');
+        $filesystem->dumpFile($this->folder . '/media/Records/item-2.jpg', 'picture-c');
+        touch($this->folder . '/media/Records/item-2.jpg', 1000);
+        $this->gedzip(['gedcom.ged' => (string) file_get_contents($this->fixture()), 'Records/item-1.jpg' => 'picture-b', 'Records/item-2.jpg' => 'picture-c']);
+
+        $this->store->replace($this->folder . '-inbox/item-1.zip');
+
+        $this->assertSame('picture-b', file_get_contents($this->folder . '/media/Records/item-1.jpg'));
+
+        // The same tree again with a media changed drops the cached pages, its thumbnails and books showing it
+        $this->invalidated = [];
+        $this->gedzip(['gedcom.ged' => (string) file_get_contents($this->fixture()), 'Records/item-1.jpg' => 'picture-d']);
+        $this->store->replace($this->folder . '-inbox/item-1.zip');
+        $this->assertSame([[TreeCacheInvalidator::CACHE_TAG]], $this->invalidated);
+        $this->assertSame(1000, filemtime($this->folder . '/media/Records/item-2.jpg'));
     }
 }

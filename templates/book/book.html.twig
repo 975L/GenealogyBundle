@@ -14,7 +14,12 @@
         p { margin: 0 0 6pt; }
         table { border-collapse: collapse; width: 100%; }
         th, td { border-bottom: 1px solid #ccd; padding: 3pt 5pt; text-align: left; vertical-align: top; }
-        .book-cover { padding-top: 80mm; text-align: center; }
+        .book-cover { text-align: center; }
+        .book-cover__text { margin-bottom: 8mm; }
+        .book-cover__text img { max-width: 100%; max-height: 75mm; }
+        .book-cover__text h2 { break-before: auto; border: none; margin: 4pt 0; text-align: center; }
+        .book-cover__text div, .book-cover__text ul { text-align: justify; font-size: 9pt; }
+        .book-cover__text ul { margin: 0 0 6pt; }
         .book-cover__name { font-size: 18pt; }
         .book-note { font-style: italic; margin-left: 18pt; }
         .book-children { margin: 0 0 6pt 30pt; padding: 0; list-style: lower-roman; }
@@ -25,13 +30,20 @@
     </style>
 </head>
 <body>
+    {# The cover composed in the back office (shared block "genealogy-book-cover"), drawn by its blocks and handed over as markup, the book's own title standing in while there is none; the sheet printed alone goes without it #}
+    {% set sheetOnly = sheetOnly|default(false) %}
+    {% if not sheetOnly %}
     <section class="book-cover">
-        <p>{{ 'book.title'|trans }}</p>
+        {% if cover %}<div class="book-cover__text">{{ cover }}</div>{% else %}<p>{{ 'book.title'|trans }}</p>{% endif %}
         <h1 class="book-cover__name">{{ name }}</h1>
         <p>{{ person|genealogy_years }}</p>
         {% if importedAt %}<p>{{ 'book.tree_of'|trans({date: importedAt|format_date('long')}) }}</p>{% endif %}
+        <p>{{ 'book.created_on'|trans({date: createdOn}) }}</p>
     </section>
+    {% endif %}
 
+    {# The cover alone draws the preview of the book on the button leading to it (see PreviewStore) #}
+    {% if not coverOnly|default(false) %}
     <h2>{{ 'book.sheet'|trans }}</h2>
     <h1>{{ name }}</h1>
     {% if person.events is not empty %}
@@ -72,6 +84,8 @@
         </div>
     {% endif %}
 
+    {# The sheet printed alone stops here #}
+    {% if not sheetOnly %}
     {% if descendants|length > 1 or descendants[0][0].children is not empty %}
         <h2>{{ 'book.descendants'|trans({name: name}) }}</h2>
         {% for generation in descendants %}
@@ -99,6 +113,8 @@
                 <tr><td>{{ number }}</td><td>{{ ancestor.name }}</td><td>{{ ancestor.person|genealogy_years }}</td><td>{{ birth and birth.place ? birth.place.name }}</td></tr>
             {% endfor %}
         </table>
+    {% endif %}
+    {% endif %}
     {% endif %}
 </body>
 </html>

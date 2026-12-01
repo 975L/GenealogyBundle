@@ -1,0 +1,10 @@
+{# A document as a card of a grid: its thumbnail when one can be drawn, its name, kind and size, opening its page #}
+{% trans_default_domain 'genealogy' %}
+{% set thumbnail = genealogy_thumbnail_url(folder ~ '/' ~ file.filename) %}
+<a class="portfolio-grid__project" href="{{ path('genealogy_document', {folder: folder|lower, name: file.filename}) }}">
+    {% if thumbnail %}<div class="portfolio-grid__project-img"><img src="{{ thumbnail }}" alt="" loading="lazy"></div>{% endif %}
+    <div class="portfolio-grid__project-body">
+        <h3 class="portfolio-grid__project-title">{{ file.filename }}</h3>
+        <p class="portfolio-grid__project-text">{{ file.extension|upper }} · {{ file.size|genealogy_file_size }}</p>
+    </div>
+</a>

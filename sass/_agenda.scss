@@ -1,0 +1,100 @@
+// The agenda as a month calendar: a phone reads the days holding events as a list, a wider screen gets seven columns
+.genealogy-agenda__move {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 1em;
+}
+
+.genealogy-agenda__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    background: color-mix(in srgb, var(--text) 15%, var(--background));
+    border: 1px solid color-mix(in srgb, var(--text) 15%, var(--background));
+}
+
+// The header row is the inline weekday of each day on a phone, which skips the days without events and those of the months around
+.genealogy-agenda__weekday,
+.genealogy-agenda__day--empty,
+.genealogy-agenda__day--other {
+    display: none;
+}
+
+.genealogy-agenda__weekday {
+    padding: 0.25em;
+    background: var(--background);
+    font-weight: bold;
+    text-align: center;
+}
+
+.genealogy-agenda__day {
+    padding: 0.25em;
+    background: var(--background);
+    overflow-wrap: anywhere;
+}
+
+.genealogy-agenda__day--today {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.genealogy-agenda__date {
+    font-weight: bold;
+}
+
+.genealogy-agenda__events {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85em;
+}
+
+.genealogy-agenda__more summary {
+    font-size: 0.8em;
+    cursor: pointer;
+}
+
+.genealogy-agenda__year {
+    opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+    .genealogy-agenda__grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .genealogy-agenda__weekday,
+    .genealogy-agenda__day--empty,
+    .genealogy-agenda__day--other {
+        display: block;
+    }
+
+    .genealogy-agenda__day {
+        min-height: 7em;
+    }
+
+    .genealogy-agenda__day--other {
+        opacity: 0.5;
+    }
+
+    .genealogy-agenda__weekday-inline {
+        display: none;
+    }
+}
+
+// The legend of the colours above the grid
+.genealogy-agenda__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    margin: 0 0 1em;
+    padding: 0;
+    list-style: none;
+}
+
+// An event of the grid keeps its colour without the full margin of a list
+.genealogy-agenda__events .genealogy-event {
+    margin-bottom: 0.15em;
+}

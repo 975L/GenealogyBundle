@@ -13,7 +13,7 @@ namespace c975L\GenealogyBundle\Chart;
 use c975L\GenealogyBundle\Entity\Person;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The ancestor wheel of a person as a PDF to print: either one poster at its real size, or A4 sheets meant to overlap, each trimmed on its top and left edges only and laid over the glue strips of the sheets before it, after an assembly plan
+// The ancestor wheel of a person as a PDF to print: one A4 page when it holds on it, reduced only as much as needed, otherwise either one poster at its real size, or A4 sheets meant to overlap, each trimmed on its top and left edges only and laid over the glue strips of the sheets before it, after an assembly plan
 class WheelPdf
 {
     // Sheet layout (mm): a margin cut off on top and left, the glue strip right and bottom, the printer's own border
@@ -28,27 +28,52 @@ class WheelPdf
 
     private const string LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
+    // The smallest text a wheel reduced to hold on one A4 page may keep (mm, about 4.5 pt once printed), beyond which it is printed at its real size on several
+    public const float MIN_A4_TEXT = 1.6;
+
     public function __construct(
         private readonly TranslatorInterface $translator,
     ) {
     }
 
-    // One page as large as the wheel
+    // One A4 page when the wheel holds on it, reduced only as much as needed, one page as large as the wheel otherwise
     public function poster(Person $person): string
     {
-        [$canvas, $bounds] = $this->wheel($person);
+        [$canvas, $bounds, $smallest] = $this->wheel($person);
         $document = new PdfDocument();
         $form = $document->addForm($canvas, ...$bounds);
-        $page = new PdfCanvas()->transform(1, 0, 0, 1, -$bounds[0], -$bounds[1])->form($form);
-        $document->addPage($page, $bounds[2] - $bounds[0], $bounds[3] - $bounds[1]);
+        $width = $bounds[2] - $bounds[0];
+        $height = $bounds[3] - $bounds[1];
+        $a4 = self::a4($width, $height, $smallest);
+        if (null === $a4) {
+            $document->addPage(new PdfCanvas()->transform(1, 0, 0, 1, -$bounds[0], -$bounds[1])->form($form), $width, $height);
+
+            return $document->output();
+        }
+
+        // Centred on the page at the scale found
+        $left = ($a4['width'] - $width * $a4['scale']) / 2;
+        $top = ($a4['height'] - $height * $a4['scale']) / 2;
+        $document->addPage(new PdfCanvas()->transform($a4['scale'], 0, 0, $a4['scale'], $left - $bounds[0] * $a4['scale'], $top - $bounds[1] * $a4['scale'])->form($form), $a4['width'], $a4['height']);
 
         return $document->output();
     }
 
-    // The assembly plan, then every sheet of the grid, row by row
+    // Whether the wheel needs several A4 sheets, holding on one page otherwise
+    public function needsSheets(Person $person): bool
+    {
+        [, $bounds, $smallest] = $this->wheel($person);
+
+        return null === self::a4($bounds[2] - $bounds[0], $bounds[3] - $bounds[1], $smallest);
+    }
+
+    // The assembly plan, then every sheet of the grid, row by row; the one A4 page of the poster for a wheel holding on it
     public function sheets(Person $person): string
     {
-        [$canvas, $bounds] = $this->wheel($person);
+        [$canvas, $bounds, $smallest] = $this->wheel($person);
+        if (null !== self::a4($bounds[2] - $bounds[0], $bounds[3] - $bounds[1], $smallest)) {
+            return $this->poster($person);
+        }
         $document = new PdfDocument();
         $form = $document->addForm($canvas, ...$bounds);
         $grid = $this->grid($bounds[2] - $bounds[0], $bounds[3] - $bounds[1]);
@@ -62,15 +87,17 @@ class WheelPdf
         return $document->output();
     }
 
-    // The wheel drawn around its centre, its title and legend, and the box holding them all
+    // The wheel drawn around its centre, its title and legend, the box holding them all and the size of its smallest text
     private function wheel(Person $person): array
     {
         $tree = AncestorTree::of($person);
         $layout = WheelLayout::of($tree, fn (int $number): string => $this->trans('chart.sosa', ['%number%' => $number]));
         $canvas = new PdfCanvas();
+        $smallest = PHP_FLOAT_MAX;
         foreach ($layout->cells as $cell) {
             $canvas->fillColor($cell->rgb)->strokeColor([0.4, 0.4, 0.4], 0.15)->sector(0, 0, $cell->innerRadius, $cell->outerRadius, $cell->fromAngle, $cell->toAngle);
             foreach ($cell->texts as $text) {
+                $smallest = min($smallest, $text->size);
                 $canvas->fillColor([0.0, 0.0, 0.0])->text($text->text, $text->x, $text->y, $text->size, $text->degrees, $text->bold);
             }
         }
@@ -82,12 +109,15 @@ class WheelPdf
             }
             $canvas->line($border->fromRadius * cos($border->fromAngle), $border->fromRadius * sin($border->fromAngle), $border->toRadius * cos($border->fromAngle), $border->toRadius * sin($border->fromAngle));
         }
+        // The box widened when the title is wider than the wheel, a small one having only a generation or two
         [$left, $top, $right, $bottom] = $layout->extent;
-        $bounds = [$left - self::PADDING, $top - self::PADDING - self::TITLE, $right + self::PADDING, $bottom + self::PADDING + self::LEGEND];
-        $canvas->fillColor([0.0, 0.0, 0.0])->text($this->trans('chart.title', ['%name%' => $person->getFullName()]), 0, $bounds[1] + 18, 12, 0, true);
+        $title = $this->trans('chart.title', ['%name%' => $person->getFullName()]);
+        $half = PdfCanvas::textWidth($title, 12, true) / 2 + self::PADDING;
+        $bounds = [min($left - self::PADDING, -$half), $top - self::PADDING - self::TITLE, max($right + self::PADDING, $half), $bottom + self::PADDING + self::LEGEND];
+        $canvas->fillColor([0.0, 0.0, 0.0])->text($title, 0, $bounds[1] + 18, 12, 0, true);
         $this->legend($canvas, $tree, $bounds[0] + 12, $bounds[3] - self::LEGEND);
 
-        return [$canvas, $bounds];
+        return [$canvas, $bounds, $smallest];
     }
 
     // One line per grandparent's branch, with its hue
@@ -101,6 +131,21 @@ class WheelPdf
             $canvas->fillColor(WheelLayout::hsl(WheelLayout::HUES[$number], 0.45, 0.76))->strokeColor([0.27, 0.27, 0.27], 0.3)->rectangle($x, $y + $index * 8, 10, 6, 'B');
             $canvas->fillColor([0.0, 0.0, 0.0])->text($this->trans('chart.legend', ['%name%' => $person->getFullName(), '%number%' => $number]), $x + 13, $y + $index * 8 + 4.8, 4.5, 0, false, 'start');
         }
+    }
+
+    // The A4 page, portrait or landscape, a wheel of this size holds on within the printer's border, at its real size or reduced as long as its smallest text keeps MIN_A4_TEXT, the larger scale winning; null when neither holds it
+    /** @return array{width: float, height: float, scale: float}|null */
+    private static function a4(float $width, float $height, float $smallest): ?array
+    {
+        $best = null;
+        foreach ([[210.0, 297.0], [297.0, 210.0]] as [$pageWidth, $pageHeight]) {
+            $scale = min(1.0, ($pageWidth - 2 * self::BORDER) / $width, ($pageHeight - 2 * self::BORDER) / $height);
+            if ($smallest * $scale >= self::MIN_A4_TEXT && (null === $best || $scale > $best['scale'])) {
+                $best = ['width' => $pageWidth, 'height' => $pageHeight, 'scale' => $scale];
+            }
+        }
+
+        return $best;
     }
 
     // A4 portrait or landscape, whichever needs fewer sheets, and how many of them across and down

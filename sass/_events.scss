@@ -1,0 +1,38 @@
+// The colour of an event by what it is, births, unions and deaths, and of a person of the tree by their sex, each overridable by the site through its custom property
+:root {
+    --genealogy-birth: #2e8b57;
+    --genealogy-union: #3a6fb0;
+    --genealogy-death: #7a7a7a;
+    --genealogy-male: #3a6fb0;
+    --genealogy-female: #c2185b;
+}
+
+.genealogy-event {
+    border-inline-start: 4px solid transparent;
+    padding-inline-start: 0.4em;
+}
+
+.genealogy-event--birt,
+.genealogy-event--chr,
+.genealogy-event--bapm,
+.genealogy-event--adop {
+    border-inline-start-color: var(--genealogy-birth);
+}
+
+.genealogy-event--enga,
+.genealogy-event--marb,
+.genealogy-event--marc,
+.genealogy-event--marl,
+.genealogy-event--mars,
+.genealogy-event--marr,
+.genealogy-event--divf,
+.genealogy-event--div,
+.genealogy-event--anul {
+    border-inline-start-color: var(--genealogy-union);
+}
+
+.genealogy-event--deat,
+.genealogy-event--buri,
+.genealogy-event--crem {
+    border-inline-start-color: var(--genealogy-death);
+}

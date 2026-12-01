@@ -38,15 +38,11 @@ class FactFinderTest extends BookTestCase
         $this->assertSame(['item-2'], array_map(static fn (Fact $fact): ?string => $fact->getContent(), $finder->latest(1, 2)));
     }
 
-    public function testThoseOfAPersonAndOfTheirAncestors(): void
+    public function testThoseOfAPerson(): void
     {
         $finder = new FactFinder($this->entityManager);
         $tree = FamilyTree::load($this->entityManager);
 
         $this->assertSame(['item-2'], array_map(static fn (Fact $fact): ?string => $fact->getContent(), $finder->of($this->person($tree, 'I8'))));
-        $stories = array_values(array_filter($finder->ofAncestors($this->person($tree, 'I1'), $tree), static fn (array $story): bool => str_starts_with((string) $story['fact']->getContent(), 'item-')));
-        $this->assertSame(['item-2', 'item-1'], array_map(static fn (array $story): ?string => $story['fact']->getContent(), $stories));
-        $this->assertSame([4, 8], array_column($stories, 'number'));
-        $this->assertSame([3, 4], array_column($stories, 'generation'));
     }
 }

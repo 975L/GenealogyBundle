@@ -21,6 +21,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'genealogy_event_kind_sort', fields: ['kind', 'dateSort'])]
 class Event
 {
+    use CitedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

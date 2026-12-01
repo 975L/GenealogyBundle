@@ -17,6 +17,7 @@ use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\NewsItem;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Place;
+use c975L\GenealogyBundle\Entity\Source;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -52,12 +53,16 @@ class GedcomImporter
             $removed = 0;
             $added = [];
             $media = $this->sync(Media::class, $records['OBJE'] ?? [], $removed, $added);
+            $sources = $this->sync(Source::class, $records['SOUR'] ?? [], $removed, $added);
             $people = $this->sync(Person::class, $records['INDI'], $removed, $added);
             $families = $this->sync(Family::class, $records['FAM'] ?? [], $removed, $added);
 
             $this->recordMapper->start($records['NOTE'] ?? [], $mediaRoot, $this->entityManager->getRepository(Place::class)->findAll());
             foreach ($records['OBJE'] ?? [] as $xref => $node) {
                 $this->recordMapper->mapMedia($media[$xref], $node);
+            }
+            foreach ($records['SOUR'] ?? [] as $xref => $node) {
+                $this->recordMapper->mapSource($sources[$xref], $node);
             }
             foreach ($records['INDI'] as $xref => $node) {
                 $this->recordMapper->mapPerson($people[$xref], $node, $families, $media);
@@ -76,7 +81,7 @@ class GedcomImporter
                 ++$removed;
             }
 
-            $counts = ['people' => \count($people), 'families' => \count($families), 'media' => \count($media), 'places' => \count($places)];
+            $counts = ['people' => \count($people), 'families' => \count($families), 'media' => \count($media), 'sources' => \count($sources), 'places' => \count($places)];
             $this->entityManager->persist(new ImportLog($checksum, $counts));
             $this->announce($added);
             $this->entityManager->flush();
@@ -103,7 +108,7 @@ class GedcomImporter
 
     // The entities of one record type keyed by id: those already stored are kept, the missing created and counted, the ones the file no longer holds removed and counted
     /**
-     * @template T of Person|Family|Media
+     * @template T of Person|Family|Media|Source
      *
      * @param class-string<T>           $class
      * @param array<string, GedcomNode> $nodes

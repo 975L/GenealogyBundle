@@ -1,0 +1,32 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'label.genealogy_book_waiting'|trans %}
+{% set robots = 'noindex, nofollow' %}
+
+{# Reloaded every second by the response's Refresh header until the book is drawn, which the same address then hands over #}
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        <section class="block-section genealogy-book-waiting">
+            <div class="section-wrap">
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_book_waiting'|trans, eyebrow: ''}) }}
+                {% if step == 'failed' %}
+                    <p>{{ 'label.genealogy_book_failed'|trans }}</p>
+                    <form method="post" action="{{ path('genealogy_book_retry', {xref: person.xref}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('genealogy_book') }}">
+                        <button class="btn btn-primary" type="submit">{{ 'label.genealogy_book_retry'|trans }}</button>
+                    </form>
+                {% else %}
+                    <p>{{ 'label.genealogy_book_waiting_help'|trans({'%name%': person}) }}</p>
+                    <progress max="{{ steps|length }}" value="{{ steps|keys|filter(i => steps[i] == step)|first + 1 }}" aria-label="{{ ('label.genealogy_book_step_' ~ step)|trans }}"></progress>
+                    <ol>
+                        {% for each in steps %}
+                            <li>{% if each == step %}<strong>{{ ('label.genealogy_book_step_' ~ each)|trans }}</strong>{% else %}{{ ('label.genealogy_book_step_' ~ each)|trans }}{% endif %}</li>
+                        {% endfor %}
+                    </ol>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+{% endblock %}

@@ -34,6 +34,10 @@
                 <source>book.child_of</source>
                 <target>{sex, select, F {Elle est la fille} other {Il est le fils}} de {parents}.</target>
             </trans-unit>
+            <trans-unit id="j6iIGzl">
+                <source>book.created_on</source>
+                <target>Livre créé le {date}</target>
+            </trans-unit>
             <trans-unit id="sdIUJhk">
                 <source>book.date</source>
                 <target>{date}</target>

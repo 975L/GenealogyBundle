@@ -29,14 +29,14 @@ class FactCollectionSource implements CollectionSourceProviderInterface
     {
         return [
             'genealogy.facts' => [
-                'label' => 'Faits notables',
+                'label' => 'label.genealogy_facts_collection_source',
                 'count' => $this->factFinder->count(...),
                 'items' => $this->items(...),
                 'cacheTags' => [FactCacheListener::CACHE_TAG],
                 'itemTemplate' => '@c975LGenealogy/collection/fact.html.twig',
             ],
             'genealogy.facts_latest' => [
-                'label' => 'Faits notables (date du dernier ajout)',
+                'label' => 'label.genealogy_facts_latest_collection_source',
                 'count' => $this->factFinder->count(...),
                 'items' => $this->items(...),
                 'cacheTags' => [FactCacheListener::CACHE_TAG],

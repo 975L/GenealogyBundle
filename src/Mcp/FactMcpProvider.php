@@ -41,7 +41,7 @@ class FactMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'Facts are notable facts about the people of the tree, private to members and with no draft state, so a fact added or edited by an agent shows at once on the person\'s sheet and their descendants\' "My family", and its date on a public page showing the latest one, deleting one staying a human\'s, on the back office. A fact points to its person by their id in the genealogy software ("I0001"), found with genealogy_person_search.';
+        return 'Facts are notable facts about the people of the tree, private to members and with no draft state, so a fact added or edited by an agent shows at once on the person\'s sheet, and its date on a public page showing the latest one, deleting one staying a human\'s, on the back office. A fact points to its person by their id in the genealogy software ("I0001"), found with genealogy_person_search.';
     }
 
     public function getMcpTools(): iterable

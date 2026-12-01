@@ -1,0 +1,10 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'label.genealogy_my_sheet'|trans %}
+{% set robots = 'noindex, nofollow' %}
+
+{% block content %}
+    {# The member finds themselves in the tree and says so, the block « My sheet » drawn on its own page #}
+    {{ include('@c975LGenealogy/blocks/me.html.twig') }}
+{% endblock %}

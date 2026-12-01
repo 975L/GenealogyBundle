@@ -18,6 +18,7 @@ use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\NewsItem;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Place;
+use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Enum\Sex;
 use c975L\GenealogyBundle\Gedcom\GedcomImporter;
 use c975L\GenealogyBundle\Gedcom\GedcomParser;
@@ -59,7 +60,7 @@ class GedcomImporterTest extends TestCase
         $report = $this->importer->import($this->fixture());
         $this->entityManager->clear();
 
-        $this->assertSame(['people' => 4, 'families' => 2, 'media' => 1, 'places' => 2], $report->counts);
+        $this->assertSame(['people' => 4, 'families' => 2, 'media' => 2, 'sources' => 2, 'places' => 2], $report->counts);
         $john = $this->person('I0001');
         $this->assertSame('John Paul', $john?->getGivenNames());
         $this->assertSame('SAMPLE', $john->getSurname());
@@ -87,9 +88,10 @@ class GedcomImporterTest extends TestCase
         $this->entityManager->clear();
 
         $john = $this->person('I0001');
-        $this->assertSame(['BIRT', 'OCCU', 'RESI', 'EVEN'], array_map(static fn ($event): string => $event->getKind(), $john?->getEvents()->toArray() ?? []));
+        $this->assertSame(['BIRT', 'OCCU', 'RESI', 'EVEN', '_MILT'], array_map(static fn ($event): string => $event->getKind(), $john?->getEvents()->toArray() ?? []));
         $this->assertSame('Engineer', $john->getEvent('OCCU')?->getValue());
         $this->assertSame('Award', $john->getEvent('EVEN')?->getValue());
+        $this->assertSame('Navy, sailor', $john->getEvent('_MILT')?->getValue());
         // A caption the software writes in TYPE is no value, and a residence keeps its place and its address, read from ADDR
         $this->assertNull($john->getEvent('BIRT')?->getValue());
         $this->assertNull($john->getEvent('RESI')?->getValue());
@@ -149,7 +151,7 @@ class GedcomImporterTest extends TestCase
         $this->importer->import($this->fixture());
         $news = $this->entityManager->getRepository(NewsItem::class)->findAll();
         $this->assertCount(1, $news);
-        $this->assertSame('4 personnes ajoutées à l\'arbre ; Une photo ou un document ajouté', $news[0]->getContent());
+        $this->assertSame('4 personnes ajoutées à l\'arbre ; 2 photos et documents ajoutés', $news[0]->getContent());
         $this->assertSame(new \DateTimeImmutable('today')->format('Y-m-d'), $news[0]->getDate()?->format('Y-m-d'));
 
         $this->importer->import($this->fixture(), true);
@@ -271,5 +273,29 @@ class GedcomImporterTest extends TestCase
         file_put_contents($path, $content);
 
         return $path;
+    }
+
+    // The sources and what cites them, the scan of a cited record among the person's media, the links kept to http(s) and the associations by id
+    public function testSourcesCitationsLinksAndAssociations(): void
+    {
+        $this->importer->import($this->fixture());
+        $this->entityManager->clear();
+
+        $register = $this->entityManager->getRepository(Source::class)->findOneBy(['xref' => 'S0001']);
+        $this->assertSame('https://example.com/register/1', $register?->getUrl());
+        $parish = $this->entityManager->getRepository(Source::class)->findOneBy(['xref' => 'S0002']);
+        $this->assertNull($parish?->getUrl());
+        $this->assertSame('Town-A archives', $parish->getPublication());
+
+        $john = $this->person('I0001');
+        $this->assertSame([['source' => 'S0002', 'page' => 'p. 12', 'note' => 'Read in the register', 'quality' => null, 'scan' => false]], $john?->getCitations());
+        $this->assertSame([['source' => 'S0001', 'page' => 'Birth record no. 1', 'note' => null, 'quality' => null, 'scan' => true]], $john->getEvent('BIRT')?->getCitations());
+        $this->assertSame([], $john->getEvent('OCCU')?->getCitations());
+        $this->assertSame(['https://example.com/john'], $john->getLinks());
+        $this->assertSame([['xref' => 'I0004', 'relation' => 'Godfather']], $john->getAssociations());
+        $this->assertSame(['Records/Sample-Birth.jpg', 'Records/Sample-Birth-Copy.jpg'], array_map(static fn ($media): string => $media->getPath(), $john->getMedia()->toArray()));
+        $family = $this->entityManager->getRepository(Family::class)->findOneBy(['xref' => 'F0001']);
+        $this->assertSame('Marriage register', $family?->getCitations()[0]['page'] ?? null);
+        $this->assertSame([], $this->person('I0002')?->getLinks());
     }
 }

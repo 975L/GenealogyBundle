@@ -12,7 +12,6 @@ namespace c975L\GenealogyBundle\Service;
 
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\String\UnicodeString;
 
 // Finds people by their names or id: every word has to be found, in any order and whatever its accents or case, "jeanne duhil" finding "DUHIL Jeanne"
 class PersonSearch
@@ -27,7 +26,7 @@ class PersonSearch
     /** @return list<Person> */
     public function search(string $query, int $limit = self::LIMIT): array
     {
-        $terms = preg_split('/[^a-z0-9]+/', self::normalize($query), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $terms = SearchText::terms($query);
         if ([] === $terms) {
             return [];
         }
@@ -45,8 +44,7 @@ class PersonSearch
 
         $found = [];
         foreach ($people as $person) {
-            $haystack = self::normalize($person->getSurname() . ' ' . $person->getGivenNames() . ' ' . $person->getXref());
-            if (array_all($terms, static fn (string $term): bool => str_contains($haystack, $term))) {
+            if (SearchText::matches($person->getSurname() . ' ' . $person->getGivenNames() . ' ' . $person->getXref(), $terms)) {
                 $found[] = $person;
                 if (\count($found) >= $limit) {
                     break;
@@ -55,10 +53,5 @@ class PersonSearch
         }
 
         return $found;
-    }
-
-    private static function normalize(string $text): string
-    {
-        return new UnicodeString($text)->ascii()->lower()->toString();
     }
 }

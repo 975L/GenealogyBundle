@@ -1,0 +1,58 @@
+// The text introducing a block under its title, parted from what follows by a paragraph's margin rather than by a step of the page
+.genealogy-block__intro {
+    margin-bottom: 1.5em;
+}
+
+.genealogy-block__intro > :last-child {
+    margin-bottom: 0;
+}
+
+// The saves as large buttons, one under the other on a phone, side by side as long as the row holds them
+.genealogy-exports__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 621px) {
+    .genealogy-exports__list {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+// Each button holds its format in large, what it is for, then its file and day, its size at the foot; read inside its list to outweigh the display the theme gives a button
+.genealogy-exports__list .genealogy-export {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3em;
+    height: 100%;
+    padding: 1em 1.25em;
+    text-align: start;
+    white-space: normal;
+}
+
+.genealogy-export__format {
+    font-size: 1.5em;
+    line-height: 1.1;
+}
+
+.genealogy-export__file {
+    font-size: 0.85em;
+    opacity: 0.85;
+}
+
+// The size at the foot of the button, what decides whether to download it
+.genealogy-export__size {
+    margin-top: auto;
+    padding-top: 0.5em;
+    font-size: 1.25em;
+}
+
+// The grid of a block already in its own section: the page's step stays above the section, not between its text and its pictures
+:is(.genealogy-featured, .genealogy-media) .portfolio-grid {
+    padding-top: 0;
+}

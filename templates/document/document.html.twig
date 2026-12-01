@@ -1,0 +1,32 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set file = neighbours.current %}
+{% set title = file.filename %}
+
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        <section class="block-section genealogy-document">
+            <div class="section-wrap">
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: title, eyebrow: folder}) }}
+                <nav class="genealogy-document__nav">
+                    {% if neighbours.previous %}<a class="btn btn-secondary" rel="prev" href="{{ path('genealogy_document', {folder: folder|lower, name: neighbours.previous}) }}" aria-label="{{ 'label.genealogy_document_previous'|trans }}">&lsaquo;</a>{% endif %}
+                    <a class="btn btn-primary" href="{{ path('genealogy_document_folder', {folder: folder|lower}) }}">{{ folder }}</a>
+                    {% if neighbours.next %}<a class="btn btn-secondary" rel="next" href="{{ path('genealogy_document', {folder: folder|lower, name: neighbours.next}) }}" aria-label="{{ 'label.genealogy_document_next'|trans }}">&rsaquo;</a>{% endif %}
+                </nav>
+                {% set thumbnail = genealogy_thumbnail_url(path) %}
+                <a class="genealogy-document__file" href="{{ path('genealogy_media_file', {path: path}) }}">
+                    {% if thumbnail %}<img src="{{ thumbnail }}" alt="">{% endif %}
+                    <span class="btn btn-primary">{{ 'label.genealogy_document_open'|trans }}</span>
+                </a>
+                <p>{{ file.extension|upper }} · {{ file.size|genealogy_file_size }}</p>
+                {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_document_people'|trans, people: people}) }}
+                {% if transcription %}
+                    <h3>{{ 'label.genealogy_transcription'|trans }}</h3>
+                    <p class="genealogy-document__transcription">{{ transcription|nl2br }}</p>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+{% endblock %}

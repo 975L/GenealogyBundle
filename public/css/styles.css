@@ -1,0 +1,312 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+:root {
+  --genealogy-birth: #2e8b57;
+  --genealogy-union: #3a6fb0;
+  --genealogy-death: #7a7a7a;
+  --genealogy-male: #3a6fb0;
+  --genealogy-female: #c2185b;
+}
+
+.genealogy-event {
+  border-inline-start: 4px solid transparent;
+  padding-inline-start: 0.4em;
+}
+
+.genealogy-event--birt,
+.genealogy-event--chr,
+.genealogy-event--bapm,
+.genealogy-event--adop {
+  border-inline-start-color: var(--genealogy-birth);
+}
+
+.genealogy-event--enga,
+.genealogy-event--marb,
+.genealogy-event--marc,
+.genealogy-event--marl,
+.genealogy-event--mars,
+.genealogy-event--marr,
+.genealogy-event--divf,
+.genealogy-event--div,
+.genealogy-event--anul {
+  border-inline-start-color: var(--genealogy-union);
+}
+
+.genealogy-event--deat,
+.genealogy-event--buri,
+.genealogy-event--crem {
+  border-inline-start-color: var(--genealogy-death);
+}
+
+.genealogy-agenda__move {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 1em;
+}
+
+.genealogy-agenda__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: color-mix(in srgb, var(--text) 15%, var(--background));
+  border: 1px solid color-mix(in srgb, var(--text) 15%, var(--background));
+}
+
+.genealogy-agenda__weekday,
+.genealogy-agenda__day--empty,
+.genealogy-agenda__day--other {
+  display: none;
+}
+
+.genealogy-agenda__weekday {
+  padding: 0.25em;
+  background: var(--background);
+  font-weight: bold;
+  text-align: center;
+}
+
+.genealogy-agenda__day {
+  padding: 0.25em;
+  background: var(--background);
+  overflow-wrap: anywhere;
+}
+
+.genealogy-agenda__day--today {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.genealogy-agenda__date {
+  font-weight: bold;
+}
+
+.genealogy-agenda__events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85em;
+}
+
+.genealogy-agenda__more summary {
+  font-size: 0.8em;
+  cursor: pointer;
+}
+
+.genealogy-agenda__year {
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .genealogy-agenda__grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .genealogy-agenda__weekday,
+  .genealogy-agenda__day--empty,
+  .genealogy-agenda__day--other {
+    display: block;
+  }
+  .genealogy-agenda__day {
+    min-height: 7em;
+  }
+  .genealogy-agenda__day--other {
+    opacity: 0.5;
+  }
+  .genealogy-agenda__weekday-inline {
+    display: none;
+  }
+}
+.genealogy-agenda__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+
+.genealogy-agenda__events .genealogy-event {
+  margin-bottom: 0.15em;
+}
+
+.genealogy-people__title {
+  text-align: start;
+}
+
+.genealogy-generated {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 621px) {
+  .genealogy-generated {
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 20px;
+  }
+}
+.genealogy-generated__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  height: 100%;
+  text-decoration: none;
+}
+
+.genealogy-generated__item .btn {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  white-space: normal;
+}
+
+.genealogy-generated__preview,
+:is(.genealogy-featured, .genealogy-media) .portfolio-grid__project-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  object-position: top;
+  background-color: var(--surface-alt);
+}
+
+.genealogy-generated__preview--whole {
+  object-fit: contain;
+  object-position: center;
+}
+
+.genealogy-chart__scroll {
+  overflow-x: auto;
+  margin-top: 1em;
+  cursor: grab;
+}
+
+.genealogy-chart__scroll--dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.genealogy-chart__drawing {
+  display: block;
+  margin: 0 auto;
+}
+
+.genealogy-chart__link {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text) 45%, var(--background));
+  stroke-width: 1.5;
+}
+
+.genealogy-chart__link--spouse {
+  stroke-dasharray: 4 3;
+}
+
+.genealogy-chart__person rect {
+  fill: color-mix(in srgb, var(--text) 6%, var(--background));
+  stroke: color-mix(in srgb, var(--text) 30%, var(--background));
+  stroke-width: 1;
+}
+
+.genealogy-chart__person--m rect {
+  fill: color-mix(in srgb, var(--genealogy-male) 14%, var(--background));
+}
+
+.genealogy-chart__person--f rect {
+  fill: color-mix(in srgb, var(--genealogy-female) 12%, var(--background));
+}
+
+.genealogy-chart__person--root rect {
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+
+.genealogy-chart__person:hover rect,
+.genealogy-chart__person:focus rect {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.genealogy-chart__person text {
+  fill: var(--text);
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.genealogy-chart__name {
+  font-weight: bold;
+}
+
+.genealogy-chart__years {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.genealogy-chart__arrow {
+  fill: var(--primary);
+}
+
+.genealogy-block__intro {
+  margin-bottom: 1.5em;
+}
+
+.genealogy-block__intro > :last-child {
+  margin-bottom: 0;
+}
+
+.genealogy-exports__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 621px) {
+  .genealogy-exports__list {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+.genealogy-exports__list .genealogy-export {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3em;
+  height: 100%;
+  padding: 1em 1.25em;
+  text-align: start;
+  white-space: normal;
+}
+
+.genealogy-export__format {
+  font-size: 1.5em;
+  line-height: 1.1;
+}
+
+.genealogy-export__file {
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
+.genealogy-export__size {
+  margin-top: auto;
+  padding-top: 0.5em;
+  font-size: 1.25em;
+}
+
+:is(.genealogy-featured, .genealogy-media) .portfolio-grid {
+  padding-top: 0;
+}
+
+/*# sourceMappingURL=styles.css.map */
