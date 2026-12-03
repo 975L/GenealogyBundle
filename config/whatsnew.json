@@ -1,5 +1,50 @@
 [
     {
+        "date": "2026-12-03",
+        "description": [
+            {
+                "en": "Genealogy: every person's tree of all their ancestors, of all their descendants, or both as an hourglass, prints as a PDF, on one poster or on A4 sheets to assemble.",
+                "fr": "Généalogie : l'arbre de tous les ascendants, de tous les descendants, ou des deux en sablier, de chaque personne s'imprime en PDF, en une affiche ou en feuilles A4 à assembler.",
+                "es": "Genealogía: el árbol de todos los ascendientes, de todos los descendientes, o de ambos en reloj de arena, de cada persona se imprime en PDF, en un cartel o en hojas A4 para montar."
+            },
+            {
+                "en": "Genealogy: the button leading to the tree around a person is now called « Interactive tree ».",
+                "fr": "Généalogie : le bouton menant à l'arbre autour d'une personne s'appelle désormais « Arbre interactif ».",
+                "es": "Genealogía: el botón que lleva al árbol alrededor de una persona se llama ahora « Árbol interactivo »."
+            },
+            {
+                "en": "Genealogy: the book no longer repeats itself, its sheet and its list of every ancestor being dropped, the book opening with the sheet and the ancestor tree holding them all.",
+                "fr": "Généalogie : le livre ne se répète plus : la fiche en PDF et la liste de tous les ancêtres disparaissent, le livre commençant par la fiche et l'arbre des ascendants les montrant tous.",
+                "es": "Genealogía: el libro ya no se repite: la ficha en PDF y la lista de todos los antepasados desaparecen, el libro empieza por la ficha y el árbol de ascendientes los muestra todos."
+            },
+            {
+                "en": "Genealogy: a dashboard tile, like an AI agent, asks again for the whole preparation of the books, wheels and trees after an update; the agent also gives the addresses of everything drawn for a person.",
+                "fr": "Généalogie : une tuile du tableau de bord, comme un agent IA, redemande toute la préparation des livres, roues et arbres après une mise à jour ; l'agent donne aussi les adresses de tout ce qui est dessiné pour une personne.",
+                "es": "Genealogía: una tesela del panel, como un agente IA, vuelve a pedir toda la preparación de los libros, ruedas y árboles tras una actualización; el agente da también las direcciones de todo lo dibujado para una persona."
+            },
+            {
+                "en": "Genealogy: a person's sheet tells how they are related to you (uncle, first cousin once removed...) and leads to the path through the common ancestors.",
+                "fr": "Généalogie : la fiche d'une personne dit comment elle vous est apparentée (oncle, cousin germain avec une génération d'écart...) et mène au chemin par les ancêtres communs.",
+                "es": "Genealogía: la ficha de una persona dice cómo está emparentada con usted (tío, primo hermano con una generación de diferencia...) y lleva al camino por los antepasados comunes."
+            },
+            {
+                "en": "Genealogy: « Ancestor map » places where a person's ancestors were born, each generation with its own colour and number on the markers and the titles.",
+                "fr": "Généalogie : la « Carte des ancêtres » place les lieux de naissance des ancêtres d'une personne, chaque génération avec sa couleur et son numéro sur les repères et les titres.",
+                "es": "Genealogía: el « Mapa de los antepasados » sitúa dónde nacieron los antepasados de una persona, cada generación con su color y su número en los marcadores y los títulos."
+            },
+            {
+                "en": "Genealogy: « Explore » now shows the statistics of the tree: longevity, age at marriage and children per union century after century, the first names and surnames most borne and the longest lives.",
+                "fr": "Généalogie : « Explorer » affiche maintenant les statistiques de l'arbre : la longévité, l'âge au mariage et les enfants par union siècle après siècle, les prénoms et noms les plus portés et les plus longues vies.",
+                "es": "Genealogía: « Explorar » muestra ahora las estadísticas del árbol: la longevidad, la edad al casarse y los hijos por unión siglo tras siglo, los nombres y apellidos más frecuentes y las vidas más largas."
+            },
+            {
+                "en": "Genealogy: on the interactive and printed trees, a green tick beside a birth, marriage, death or divorce attested by a record leads to its scan; the couples show their marriage and divorce years, and the Sosa numbers are explained.",
+                "fr": "Généalogie : sur l'arbre interactif et les arbres imprimés, une coche verte à côté d'une naissance, d'un mariage, d'un décès ou d'un divorce attesté par un acte mène à son scan ; les couples montrent leurs années de mariage et de divorce, et les numéros Sosa sont expliqués.",
+                "es": "Genealogía: en el árbol interactivo y los árboles impresos, una marca verde junto a un nacimiento, matrimonio, defunción o divorcio atestiguado por un acta lleva a su escaneo; las parejas muestran sus años de matrimonio y divorcio, y se explican los números Sosa."
+            }
+        ]
+    },
+    {
         "date": "2026-12-01",
         "description": [
             {

@@ -1,4 +1,4 @@
-{# The printable book of a person: cover, full sheet, descendants, ancestors and the list of every ancestor #}
+{# The printable book of a person: cover, full sheet, descendants and ancestors, every ancestor being on the tree of the ancestors #}
 {% trans_default_domain 'genealogy_book' %}
 <!doctype html>
 <html lang="{{ app.request.locale ?? 'fr' }}">
@@ -26,13 +26,10 @@
         .book-media { font-size: 0; }
         .book-media figure { display: inline-block; vertical-align: top; width: 40mm; margin: 0 4pt 6pt 0; font-size: 8pt; }
         .book-media img { width: 40mm; height: 32mm; object-fit: cover; }
-        .book-list td { font-size: 9pt; }
     </style>
 </head>
 <body>
-    {# The cover composed in the back office (shared block "genealogy-book-cover"), drawn by its blocks and handed over as markup, the book's own title standing in while there is none; the sheet printed alone goes without it #}
-    {% set sheetOnly = sheetOnly|default(false) %}
-    {% if not sheetOnly %}
+    {# The cover composed in the back office (shared block "genealogy-book-cover"), drawn by its blocks and handed over as markup, the book's own title standing in while there is none #}
     <section class="book-cover">
         {% if cover %}<div class="book-cover__text">{{ cover }}</div>{% else %}<p>{{ 'book.title'|trans }}</p>{% endif %}
         <h1 class="book-cover__name">{{ name }}</h1>
@@ -40,7 +37,6 @@
         {% if importedAt %}<p>{{ 'book.tree_of'|trans({date: importedAt|format_date('long')}) }}</p>{% endif %}
         <p>{{ 'book.created_on'|trans({date: createdOn}) }}</p>
     </section>
-    {% endif %}
 
     {# The cover alone draws the preview of the book on the button leading to it (see PreviewStore) #}
     {% if not coverOnly|default(false) %}
@@ -84,8 +80,6 @@
         </div>
     {% endif %}
 
-    {# The sheet printed alone stops here #}
-    {% if not sheetOnly %}
     {% if descendants|length > 1 or descendants[0][0].children is not empty %}
         <h2>{{ 'book.descendants'|trans({name: name}) }}</h2>
         {% for generation in descendants %}
@@ -104,16 +98,6 @@
                 {{ _self.entry(entry) }}
             {% endfor %}
         {% endfor %}
-
-        <h2>{{ 'book.all_ancestors'|trans }}</h2>
-        <table class="book-list">
-            <tr><th>{{ 'book.sosa'|trans }}</th><th>{{ 'book.name'|trans }}</th><th>{{ 'book.life'|trans }}</th><th>{{ 'book.birthplace'|trans }}</th></tr>
-            {% for number, ancestor in allAncestors %}
-                {% set birth = ancestor.person.event('BIRT') %}
-                <tr><td>{{ number }}</td><td>{{ ancestor.name }}</td><td>{{ ancestor.person|genealogy_years }}</td><td>{{ birth and birth.place ? birth.place.name }}</td></tr>
-            {% endfor %}
-        </table>
-    {% endif %}
     {% endif %}
     {% endif %}
 </body>

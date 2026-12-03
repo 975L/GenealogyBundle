@@ -24,6 +24,9 @@ final class FamilyTree
     /** @var array<int, list<array{spouse: ?Person, family: Family}>> */
     private array $unions = [];
 
+    /** @var list<Family> */
+    private array $families = [];
+
     // The tree, with the events of every person and family read in the same queries when asked, for a walk reading their citations
     public static function load(EntityManagerInterface $entityManager, bool $events = false): self
     {
@@ -50,6 +53,7 @@ final class FamilyTree
         }
         /** @var list<Family> $families */
         $families = $query->getQuery()->getResult();
+        $tree->families = $families;
         foreach ($families as $family) {
             foreach ([$family->getHusband(), $family->getWife()] as $spouse) {
                 if (null !== $spouse) {
@@ -64,6 +68,20 @@ final class FamilyTree
     public function get(string $xref): ?Person
     {
         return $this->people[$xref] ?? null;
+    }
+
+    // Every person of the tree
+    /** @return list<Person> */
+    public function people(): array
+    {
+        return array_values($this->people);
+    }
+
+    // Every family of the tree, in the order of the file
+    /** @return list<Family> */
+    public function families(): array
+    {
+        return $this->families;
     }
 
     // The unions a person founded, as husband or wife, each with the other spouse, in the order of the file

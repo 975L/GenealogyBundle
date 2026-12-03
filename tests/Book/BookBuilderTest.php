@@ -28,20 +28,7 @@ class BookBuilderTest extends BookTestCase
         $this->assertStringContainsString('Ascendants de MARTIN Louis', $html);
         $this->assertStringContainsString('Génération 4', $html);
         $this->assertStringContainsString('13. MOREL Jeanne.', $html);
-        $this->assertStringContainsString('Tous les ancêtres', $html);
-    }
-
-    // The sheet printed alone: the person, their parents and unions, without the cover nor the descendants and ancestors
-    public function testTheSheetAlone(): void
-    {
-        $html = (string) $this->builder()->sheet('I1', FamilyTree::load($this->entityManager));
-
-        $this->assertStringContainsString('Fiche individuelle', $html);
-        $this->assertStringContainsString('Union avec BERNARD Claire', $html);
-        $this->assertStringNotContainsString('Ma généalogie', $html);
-        $this->assertStringNotContainsString('Descendants de MARTIN Louis', $html);
         $this->assertStringNotContainsString('Tous les ancêtres', $html);
-        $this->assertNull($this->builder()->sheet('I999', FamilyTree::load($this->entityManager)));
     }
 
     public function testTheSameTreeGivesTheSameHtml(): void

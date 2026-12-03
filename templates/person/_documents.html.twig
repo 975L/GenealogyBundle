@@ -1,17 +1,25 @@
-{# The documents drawn for a person, each a button showing its first page: the wheel, its A4 sheets when it needs them, the cover of the book, the sheet printed alone, and the tree around the person #}
+{# The documents drawn for a person, each a button showing its first page: the wheel and the three trees with their A4 sheets when they need them, the cover of the book, the interactive tree around the person and the map of the ancestors when they have any, these two drawn whole #}
 {% trans_default_domain 'genealogy' %}
+{# The version of the drawings in the address of their previews, so that the browser asks again for one drawn anew #}
+{% set chart_version = genealogy_chart_version() %}
 <ul class="genealogy-generated">
-    {# The A4 sheets only for a wheel too large for one page, which then holds the whole wheel #}
+    {# A tree only when it holds more than the person, its A4 sheets only when too large for one page, which then holds the whole of it #}
     {% for item in [
         {kind: 'roue', route: 'genealogy_chart_wheel', label: 'chart.wheel'},
-        {kind: 'roue-a4', route: 'genealogy_chart_wheel_sheets', label: 'chart.wheel_sheets'},
+        {kind: 'roue-a4', chart: 'roue', route: 'genealogy_chart_wheel_sheets', label: 'chart.wheel_sheets'},
+        {kind: 'ascendants', route: 'genealogy_chart_tree', params: {kind: 'ascendants'}, label: 'chart.tree_ascendants'},
+        {kind: 'ascendants-a4', chart: 'ascendants', route: 'genealogy_chart_tree_sheets', params: {kind: 'ascendants'}, label: 'chart.tree_ascendants_sheets'},
+        {kind: 'descendants', route: 'genealogy_chart_tree', params: {kind: 'descendants'}, label: 'chart.tree_descendants'},
+        {kind: 'descendants-a4', chart: 'descendants', route: 'genealogy_chart_tree_sheets', params: {kind: 'descendants'}, label: 'chart.tree_descendants_sheets'},
+        {kind: 'sablier', route: 'genealogy_chart_tree', params: {kind: 'sablier'}, label: 'chart.tree_sablier'},
+        {kind: 'sablier-a4', chart: 'sablier', route: 'genealogy_chart_tree_sheets', params: {kind: 'sablier'}, label: 'chart.tree_sablier_sheets'},
         {kind: 'livre', route: 'genealogy_book', label: 'chart.book'},
-        {kind: 'fiche', route: 'genealogy_person_pdf', label: 'label.genealogy_sheet_pdf'},
-        {kind: 'arbre', route: 'genealogy_tree', label: 'label.genealogy_tree_open'},
-    ]|filter(item => item.kind != 'roue-a4' or genealogy_wheel_needs_sheets(person)) %}
+        {kind: 'arbre', route: 'genealogy_tree', label: 'label.genealogy_tree_open', preview: 'genealogy_tree_preview'},
+        {kind: 'carte', route: 'genealogy_ancestor_map', label: 'chart.ancestor_map_open', preview: 'genealogy_ancestor_map_preview', ancestors: true},
+    ]|filter(item => (item.params is not defined or genealogy_chart_shown(person, item.params.kind)) and (item.chart is not defined or genealogy_chart_needs_sheets(person, item.chart)) and (item.ancestors is not defined or person.father or person.mother)) %}
         <li>
-            <a class="genealogy-generated__item" href="{{ path(item.route, {xref: person.xref}) }}">
-                <img class="genealogy-generated__preview{% if 'arbre' == item.kind %} genealogy-generated__preview--whole{% endif %}" src="{{ 'arbre' == item.kind ? path('genealogy_tree_preview', {xref: person.xref}) : path('genealogy_chart_preview', {kind: item.kind, xref: person.xref}) }}" alt="" loading="lazy">
+            <a class="genealogy-generated__item" href="{{ path(item.route, {xref: person.xref}|merge(item.params|default({}))) }}">
+                <img class="genealogy-generated__preview{% if item.preview is defined %} genealogy-generated__preview--whole{% endif %}" src="{{ item.preview is defined ? path(item.preview, {xref: person.xref}) : path('genealogy_chart_preview', {kind: item.kind, xref: person.xref, v: 'livre' == item.kind ? null : chart_version}) }}" alt="" loading="lazy">
                 <span class="btn btn-secondary">{{ item.label|trans }}</span>
             </a>
         </li>

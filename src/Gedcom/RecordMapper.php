@@ -23,7 +23,7 @@ use Symfony\Component\String\UnicodeString;
 class RecordMapper
 {
     // Raised when the mapper reads more of a file, so that the last file imported again is read anew rather than taken as unchanged
-    public const int VERSION = 4;
+    public const int VERSION = 5;
 
     // The events of a life the import keeps
     public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT', 'PROP', '_MILT', '_MDCL'];
@@ -301,19 +301,32 @@ class RecordMapper
         return $notes;
     }
 
-    // The sources a record or an event cites by pointer, each with its page and note; a source written inline, with no record of its own, is left out
-    /** @return list<array{source: string, page: ?string, note: ?string, quality: ?int, scan: bool}> */
+    // The sources a record or an event cites by pointer, each with its page and note, its certainty and the id of the first scan of the record cited; a source written inline, with no record of its own, is left out
+    /** @return list<array{source: string, page: ?string, note: ?string, quality: ?int, scan: bool, media: ?string}> */
     private function citations(GedcomNode $node): array
     {
         $citations = [];
         foreach ($node->all('SOUR') as $citation) {
             $pointer = $citation->pointer();
             if (null !== $pointer) {
-                $citations[] = ['source' => $pointer, 'page' => self::blank($citation->valueOf('PAGE')), 'note' => $this->noteText($citation), 'quality' => self::quality($citation->valueOf('QUAY')), 'scan' => [] !== $citation->all('OBJE')];
+                $citations[] = ['source' => $pointer, 'page' => self::blank($citation->valueOf('PAGE')), 'note' => $this->noteText($citation), 'quality' => self::quality($citation->valueOf('QUAY')), 'scan' => [] !== $citation->all('OBJE'), 'media' => self::firstPointer($citation->all('OBJE'))];
             }
         }
 
         return $citations;
+    }
+
+    // The id the first of these nodes points to, null when none points anywhere
+    /** @param list<GedcomNode> $nodes */
+    private static function firstPointer(array $nodes): ?string
+    {
+        foreach ($nodes as $node) {
+            if (null !== $node->pointer()) {
+                return $node->pointer();
+            }
+        }
+
+        return null;
     }
 
     // The certainty the software gives a citation, from 0 (unreliable) to 3 (direct and primary evidence), null when it gives none or another value

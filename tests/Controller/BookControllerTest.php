@@ -66,18 +66,13 @@ class BookControllerTest extends BookTestCase
         $this->controller()->book('I999');
     }
 
-    // The sheet alone, drawn once and kept beside the books under its own name, and nobody's for an unknown id
-    public function testTheSheetAsAPdf(): void
+    // The address of the sheet printed alone sends to the book for good, which opens with that sheet
+    public function testTheSheetAddressLeadsToTheBook(): void
     {
         $response = $this->controller()->sheet('I1');
 
-        $this->assertSame('%PDF-item-1', file_get_contents($response->getFile()->getPathname()));
-        $this->assertStringContainsString('filename=fiche-I1-', (string) $response->headers->get('Content-Disposition'));
-        $this->assertCount(1, glob($this->folder . '/fiche-I1-*.pdf') ?: []);
-        $this->assertCount(0, glob($this->folder . '/I1-*.pdf') ?: []);
-
-        $this->expectException(NotFoundHttpException::class);
-        $this->controller()->sheet('I999');
+        $this->assertSame(301, $response->getStatusCode());
+        $this->assertSame('/genealogy_book/I1', $response->getTargetUrl());
     }
 
     private function controller(): BookController
@@ -90,6 +85,7 @@ class BookControllerTest extends BookTestCase
         $controller = new BookController($store, new PersonRepository($registry), $this->eventDispatcher, new NullLogger());
         $container = new Container();
         $container->set('twig', TestTwig::create());
+        $container->set('router', TestTwig::urlGenerator());
         $controller->setContainer($container);
 
         return $controller;

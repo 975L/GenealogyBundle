@@ -10,33 +10,41 @@
 
 namespace c975L\GenealogyBundle\Twig;
 
-use c975L\GenealogyBundle\Book\FamilyTree;
-use c975L\GenealogyBundle\Chart\WheelPdf;
+use c975L\GenealogyBundle\Chart\ChartCatalog;
+use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Entity\Person;
-use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
-use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Contracts\Cache\ItemInterface;
-use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Twig\Attribute\AsTwigFunction;
 
-// Whether the wheel of a person needs A4 sheets, its button left out when it holds on one page; kept until the next import, the wheel changing with the tree alone
+// Whether the wheel or a tree of a person is worth drawing and whether it needs A4 sheets, their buttons left out otherwise (see ChartCatalog), and the version of the drawings their previews are asked for under
 class ChartExtension
 {
     public function __construct(
-        private readonly WheelPdf $wheelPdf,
-        private readonly EntityManagerInterface $entityManager,
-        private readonly TagAwareCacheInterface $cache,
+        private readonly ChartCatalog $chartCatalog,
+        private readonly ChartStore $chartStore,
     ) {
+    }
+
+    #[AsTwigFunction('genealogy_chart_version')]
+    public function chartVersion(): string
+    {
+        return $this->chartStore->fingerprint();
+    }
+
+    #[AsTwigFunction('genealogy_chart_shown')]
+    public function chartShown(Person $person, string $chart): bool
+    {
+        return $this->chartCatalog->shown($person, $chart);
+    }
+
+    #[AsTwigFunction('genealogy_chart_needs_sheets')]
+    public function chartNeedsSheets(Person $person, string $chart): bool
+    {
+        return $this->chartCatalog->needsSheets($person, $chart);
     }
 
     #[AsTwigFunction('genealogy_wheel_needs_sheets')]
     public function needsSheets(Person $person): bool
     {
-        return $this->cache->get('c975l_genealogy_wheel_sheets_' . $person->getXref(), function (ItemInterface $item) use ($person): bool {
-            $item->tag(TreeCacheInvalidator::CACHE_TAG);
-            $tree = FamilyTree::load($this->entityManager)->get($person->getXref());
-
-            return null !== $tree && $this->wheelPdf->needsSheets($tree);
-        });
+        return $this->chartCatalog->needsSheets($person, ChartStore::WHEEL);
     }
 }

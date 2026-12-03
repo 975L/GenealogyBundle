@@ -63,7 +63,7 @@ class TreeController extends AbstractController
     /** @return array{person: Person, chart: array<string, mixed>} */
     private function chart(string $xref): array
     {
-        $tree = FamilyTree::load($this->entityManager);
+        $tree = FamilyTree::load($this->entityManager, true);
         $person = $tree->get($xref) ?? throw $this->createNotFoundException();
 
         return ['person' => $person, 'chart' => HourglassLayout::of($person, $tree)];

@@ -39,6 +39,7 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
             $this->factProject(),
             $this->newsProject(),
             $this->bookCoverProject(),
+            $this->prepareProject(),
         ];
     }
 
@@ -104,6 +105,16 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
             // The shared block's own collection, as UiBundle's shared block project points it
             ['key' => 'blocks', 'highlight' => '[data-ui-sort-group="block"]:not([data-ui-move-target])'],
             ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
+            ['key' => 'done'],
+        ]);
+    }
+
+    // Asking the whole preparation again from the dashboard tile, after an update of the bundle changing the drawings
+    private function prepareProject(): array
+    {
+        return self::project('genealogy_prepare', 13060, (string) $this->configService->get('site-role-admin'), [
+            ['key' => 'open', 'url' => $this->urlGenerator->generate('management')],
+            ['key' => 'run', 'highlight' => 'form[action$="/genealogy/prepare"] button'],
             ['key' => 'done'],
         ]);
     }

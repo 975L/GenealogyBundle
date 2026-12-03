@@ -46,17 +46,27 @@ class PdfDocument
         return $name;
     }
 
-    // A page in millimetres, the canvas drawn on it in millimetres with y going down from its top left corner
-    public function addPage(PdfCanvas $canvas, float $width, float $height): void
+    // A page in millimetres, the canvas drawn on it in millimetres with y going down from its top left corner, and the areas of the page leading to an address
+    /** @param list<array{x: float, y: float, width: float, height: float, url: string}> $links */
+    public function addPage(PdfCanvas $canvas, float $width, float $height, array $links = []): void
     {
         $content = \sprintf("%F 0 0 %F 0 %F cm\n", self::POINTS_PER_MM, -self::POINTS_PER_MM, $height * self::POINTS_PER_MM) . $canvas->getContent();
         $contentId = $this->addObject(\sprintf("<< /Length %d >>\nstream\n%s\nendstream", \strlen($content), $content));
+        $annotations = array_map(fn (array $link): string => $this->addObject(\sprintf(
+            '<< /Type /Annot /Subtype /Link /Rect [%F %F %F %F] /Border [0 0 0] /A << /S /URI /URI (%s) >> >>',
+            $link['x'] * self::POINTS_PER_MM,
+            ($height - $link['y'] - $link['height']) * self::POINTS_PER_MM,
+            ($link['x'] + $link['width']) * self::POINTS_PER_MM,
+            ($height - $link['y']) * self::POINTS_PER_MM,
+            strtr($link['url'], ['\\' => '\\\\', '(' => '\(', ')' => '\)'])
+        )) . ' 0 R', $links);
         $this->pages[] = $this->addObject(\sprintf(
-            '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %F %F] /Resources %s /Contents %d 0 R >>',
+            '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %F %F] /Resources %s /Contents %d 0 R%s >>',
             $width * self::POINTS_PER_MM,
             $height * self::POINTS_PER_MM,
             $this->resources(true),
-            $contentId
+            $contentId,
+            [] === $annotations ? '' : ' /Annots [' . implode(' ', $annotations) . ']'
         ));
     }
 

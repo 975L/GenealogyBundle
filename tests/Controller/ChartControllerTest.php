@@ -11,9 +11,8 @@
 namespace c975L\GenealogyBundle\Tests\Controller;
 
 use c975L\GenealogyBundle\Book\BookStore;
+use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Chart\PreviewStore;
-use c975L\GenealogyBundle\Chart\WheelPdf;
-use c975L\GenealogyBundle\Chart\WheelStore;
 use c975L\GenealogyBundle\Controller\ChartController;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -93,13 +92,28 @@ class ChartControllerTest extends BookTestCase
         $this->controller()->wheel('I999');
     }
 
+    // The trees kept as PDF under their own names, and none for someone the tree does not hold
+    public function testTheTreesAreKept(): void
+    {
+        $poster = $this->controller()->tree('sablier', 'I1');
+        $sheets = $this->controller()->treeSheets('descendants', 'I1');
+
+        $this->assertInstanceOf(BinaryFileResponse::class, $poster);
+        $this->assertSame('application/pdf', mime_content_type($poster->getFile()->getPathname()));
+        $this->assertStringContainsString('sablier-I1.pdf', (string) $poster->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('descendants-I1-a4.pdf', (string) $sheets->headers->get('Content-Disposition'));
+        $this->assertCount(1, glob($this->folder . '/livres/descendants-a4-I1-*.pdf') ?: []);
+
+        $this->expectException(NotFoundHttpException::class);
+        $this->controller()->tree('ascendants', 'I999');
+    }
+
     private function controller(): ChartController
     {
-        $wheelPdf = new WheelPdf(TestTwig::translator());
         $pdfGenerator = $this->createStub(PdfGeneratorInterface::class);
         $bookStore = new BookStore($this->entityManager, $this->builder(), $pdfGenerator, new LockFactory(new InMemoryStore()), TestTwig::translator(), $this->cover(''), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/livres', $this->folder);
-        $wheelStore = new WheelStore($this->entityManager, $wheelPdf, $this->folder . '/livres');
-        $controller = new ChartController($this->entityManager, $wheelStore, new PreviewStore($wheelStore, $bookStore, $this->folder . '/apercus'), new PrivateFileResponseFactory());
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), $this->folder . '/livres');
+        $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, $bookStore, $this->folder . '/apercus'), new PrivateFileResponseFactory());
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $this->entityManager));
         $controller->setContainer($container);

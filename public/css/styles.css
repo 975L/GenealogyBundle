@@ -139,6 +139,52 @@
   text-align: start;
 }
 
+.genealogy-kinship__tie {
+  font-size: 1.25rem;
+}
+
+.genealogy-generation--1 {
+  --genealogy-generation: #c0392b;
+}
+
+.genealogy-generation--2 {
+  --genealogy-generation: #d35400;
+}
+
+.genealogy-generation--3 {
+  --genealogy-generation: #b7950b;
+}
+
+.genealogy-generation--4 {
+  --genealogy-generation: #27ae60;
+}
+
+.genealogy-generation--5 {
+  --genealogy-generation: #16a085;
+}
+
+.genealogy-generation--6 {
+  --genealogy-generation: #2e86c1;
+}
+
+.genealogy-generation--7 {
+  --genealogy-generation: #7d3c98;
+}
+
+.genealogy-generation--8 {
+  --genealogy-generation: #c2185b;
+}
+
+.genealogy-ancestor-map__generation .section-title {
+  color: var(--genealogy-generation);
+  border-block-end: 3px solid var(--genealogy-generation);
+  display: inline-block;
+}
+
+.genealogy-ancestor-map__pin {
+  vertical-align: -0.2em;
+}
+
 .genealogy-generated {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
@@ -159,6 +205,11 @@
   flex-direction: column;
   gap: 0.5em;
   height: 100%;
+  text-decoration: none;
+}
+
+.genealogy-generated__item:hover,
+.genealogy-generated__item:focus-visible {
   text-decoration: none;
 }
 
@@ -247,13 +298,29 @@
   font-weight: bold;
 }
 
-.genealogy-chart__years {
+.genealogy-chart__person .genealogy-chart__years {
   font-size: 11px;
-  opacity: 0.75;
+  fill: color-mix(in srgb, var(--text) 75%, var(--background));
 }
 
 .genealogy-chart__arrow {
   fill: var(--primary);
+}
+
+.genealogy-chart__union {
+  fill: color-mix(in srgb, var(--text) 75%, var(--background));
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.genealogy-chart__act {
+  fill: var(--genealogy-birth);
+  font-weight: bold;
+}
+
+.genealogy-chart__act:hover,
+.genealogy-chart__act:focus {
+  text-decoration: underline;
 }
 
 .genealogy-block__intro {

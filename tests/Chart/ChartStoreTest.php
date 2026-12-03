@@ -10,8 +10,7 @@
 
 namespace c975L\GenealogyBundle\Tests\Chart;
 
-use c975L\GenealogyBundle\Chart\WheelPdf;
-use c975L\GenealogyBundle\Chart\WheelStore;
+use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -20,7 +19,7 @@ use Symfony\Component\Filesystem\Filesystem;
 
 // A wheel is drawn once and kept, drawn again under another name after an import, the previous one removed, and none for someone the tree does not hold
 #[RequiresPhpExtension('pdo_sqlite')]
-class WheelStoreTest extends BookTestCase
+class ChartStoreTest extends BookTestCase
 {
     private string $folder;
 
@@ -37,29 +36,40 @@ class WheelStoreTest extends BookTestCase
 
     public function testAWheelIsKeptUntilTheNextImport(): void
     {
-        $store = new WheelStore($this->entityManager, new WheelPdf(TestTwig::translator()), $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), $this->folder);
 
-        $first = (string) $store->get(WheelStore::WHEEL, 'I1');
+        $first = (string) $store->get(ChartStore::WHEEL, 'I1');
         $this->assertStringStartsWith('%PDF', (string) file_get_contents($first));
         touch($first, 1000);
-        $this->assertSame($first, $store->get(WheelStore::WHEEL, 'I1'));
+        $this->assertSame($first, $store->get(ChartStore::WHEEL, 'I1'));
         clearstatcache();
         $this->assertSame(1000, filemtime($first));
 
         $this->entityManager->persist(new ImportLog('item-1', []));
         $this->entityManager->flush();
-        $second = (string) $store->get(WheelStore::WHEEL, 'I1');
+        $second = (string) $store->get(ChartStore::WHEEL, 'I1');
 
         $this->assertNotSame($first, $second);
         $this->assertFileDoesNotExist($first);
         $this->assertCount(1, glob($this->folder . '/roue-I1-*.pdf') ?: []);
     }
 
+    // Each tree kept apart, as one poster and as A4 sheets
+    public function testTheTreesAreKept(): void
+    {
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), $this->folder);
+
+        foreach (['ascendants', 'ascendants-a4', 'descendants', 'sablier-a4'] as $kind) {
+            $this->assertStringStartsWith('%PDF', (string) file_get_contents((string) $store->get($kind, 'I1')));
+            $this->assertCount(1, glob($this->folder . '/' . $kind . '-I1-*.pdf') ?: []);
+        }
+    }
+
     public function testNoWheelForSomeoneUnknownOrAnotherKind(): void
     {
-        $store = new WheelStore($this->entityManager, new WheelPdf(TestTwig::translator()), $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), $this->folder);
 
-        $this->assertNull($store->get(WheelStore::WHEEL, 'I999'));
+        $this->assertNull($store->get(ChartStore::WHEEL, 'I999'));
         $this->assertNull($store->get('livre', 'I1'));
         $this->assertDirectoryDoesNotExist($this->folder);
     }

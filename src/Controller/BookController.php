@@ -89,25 +89,23 @@ class BookController extends AbstractController
         return $this->redirectToRoute('genealogy_book', ['xref' => $xref]);
     }
 
-    // SHEET - the sheet of a person alone as a PDF, the one of their book, kept like the books once drawn
+    // SHEET - the address of the sheet printed alone, given up for the book which opens with that sheet, sent there for good
     #[Route(
         path: '/personne/{xref}/pdf',
         name: 'genealogy_person_pdf',
         requirements: ['xref' => Person::XREF_REQUIREMENT],
         methods: ['GET']
     )]
-    public function sheet(string $xref): BinaryFileResponse
+    public function sheet(string $xref): RedirectResponse
     {
-        $sheet = $this->bookStore->sheet($xref) ?? throw $this->createNotFoundException();
-
-        return $this->pdf($sheet);
+        return $this->redirectToRoute('genealogy_book', ['xref' => $xref], Response::HTTP_MOVED_PERMANENTLY);
     }
 
-    // The book or the sheet opened in the browser under its own file name, kept privately by the member's browser for an hour
+    // The book opened in the browser under its own file name, kept privately by the member's browser for an hour
     private function pdf(string $book): BinaryFileResponse
     {
         $response = new BinaryFileResponse($book);
-        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_INLINE, (str_starts_with(basename($book), BookStore::SHEET) ? '' : 'livre-') . basename($book));
+        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_INLINE, 'livre-' . basename($book));
         $response->setPrivate();
         $response->setMaxAge(3600);
         $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');

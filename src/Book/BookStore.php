@@ -29,9 +29,6 @@ class BookStore
     public const array STEPS = ['tree', 'text', 'pdf'];
     public const string FAILED = 'failed';
 
-    // What the file of a sheet printed alone starts with, beside the books of the same person
-    public const string SHEET = 'fiche-';
-
     // Raised whenever the way the HTML becomes a PDF changes without the HTML changing
     private const int VERSION = 2;
 
@@ -109,7 +106,7 @@ class BookStore
         }
     }
 
-    // The book or the sheet named after its HTML and the drawing version, the day it is drawn left out
+    // The book named after its HTML and the drawing version, the day it is drawn left out
     private function name(string $prefix, string $html): string
     {
         return $this->folder . '/' . $prefix . '-' . substr(hash('sha256', $html . '|' . self::VERSION), 0, 16) . '.pdf';
@@ -152,23 +149,6 @@ class BookStore
         });
 
         return null === $fingerprint ? null : ['fingerprint' => $fingerprint, 'pdf' => fn (): string => $this->pdf((string) $this->bookBuilder->cover($xref, FamilyTree::load($this->entityManager)))];
-    }
-
-    // The path of the sheet of a person printed alone, kept like the books under the fingerprint of its HTML: drawn ahead with them for every person of the tree; null when nobody has this xref
-    public function sheet(string $xref): ?string
-    {
-        $html = null;
-        $sheet = $this->remember('sheet', $xref, true, function () use ($xref, &$html): ?string {
-            $html = $this->bookBuilder->sheet($xref, FamilyTree::load($this->entityManager));
-
-            return null === $html ? null : $this->name(self::SHEET . $xref, $html);
-        });
-        if (null !== $sheet && !is_file($sheet)) {
-            $html ??= (string) $this->bookBuilder->sheet($xref, FamilyTree::load($this->entityManager));
-            $this->draw($html, $sheet, self::SHEET . $xref);
-        }
-
-        return $sheet;
     }
 
     // The HTML drawn as an A4 PDF dated of the day, its pictures read from the thumbnails folder

@@ -10,18 +10,28 @@
 
 namespace c975L\GenealogyBundle\Tests\Fixtures;
 
+use c975L\GenealogyBundle\Chart\ChartCatalog;
+use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\SheetPrinter;
+use c975L\GenealogyBundle\Chart\TreePdf;
 use c975L\GenealogyBundle\Chart\WheelPdf;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Service\AncestorReliability;
+use c975L\GenealogyBundle\Service\EventActs;
+use c975L\GenealogyBundle\Service\Kinship;
 use c975L\GenealogyBundle\Service\PersonSearch;
 use c975L\GenealogyBundle\Service\TreeCalendar;
+use c975L\GenealogyBundle\Service\TreeStatistics;
+use c975L\GenealogyBundle\Twig\ActExtension;
 use c975L\GenealogyBundle\Twig\ChartExtension;
 use c975L\GenealogyBundle\Twig\Components\DocumentSearchComponent;
 use c975L\GenealogyBundle\Twig\Components\PersonSearchComponent;
 use c975L\GenealogyBundle\Twig\DocumentExtension;
 use c975L\GenealogyBundle\Twig\GenealogyExtension;
+use c975L\GenealogyBundle\Twig\LineageExtension;
 use c975L\GenealogyBundle\Twig\MediaExtension;
 use c975L\GenealogyBundle\Twig\ReliabilityExtension;
 use Doctrine\ORM\EntityManagerInterface;
@@ -53,6 +63,18 @@ use Twig\TwigFunction;
 // The bundle's templates rendered for real, in French, with the site's layout reduced to its content block and every route written "/route/arguments"
 final class TestTwig
 {
+    // The wheel drawn in French
+    public static function wheelPdf(): WheelPdf
+    {
+        return new WheelPdf(self::translator(), new SheetPrinter(self::translator()));
+    }
+
+    // The trees drawn in French, the records attesting their dates read in the tree given
+    public static function treePdf(?EntityManagerInterface $entityManager = null): TreePdf
+    {
+        return new TreePdf(self::translator(), new SheetPrinter(self::translator()), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()));
+    }
+
     public static function translator(): Translator
     {
         $root = \dirname(__DIR__, 2);
@@ -104,13 +126,17 @@ final class TestTwig
         $twig->addExtension(new AttributeExtension(DocumentExtension::class));
         $twig->addExtension(new AttributeExtension(ReliabilityExtension::class));
         $twig->addExtension(new AttributeExtension(ChartExtension::class));
+        $twig->addExtension(new AttributeExtension(ActExtension::class));
+        $twig->addExtension(new AttributeExtension(LineageExtension::class));
         $twig->addRuntimeLoader(new FactoryRuntimeLoader([
             CacheRuntime::class => static fn (): CacheRuntime => new CacheRuntime(new TagAwareAdapter(new ArrayAdapter())),
             GenealogyExtension::class => static fn (): GenealogyExtension => new GenealogyExtension($translator),
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
             DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles)),
-            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new WheelPdf($translator), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())),
+            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(new WheelPdf($translator, new SheetPrinter($translator)), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
             ReliabilityExtension::class => static fn (): ReliabilityExtension => new ReliabilityExtension(new AncestorReliability($entityManager ?? throw new \LogicException('No tree given to read the reliability from.'))),
+            ActExtension::class => static fn (): ActExtension => new ActExtension(new EventActs($entityManager ?? throw new \LogicException('No tree given to read the records from.'), $urlGenerator)),
+            LineageExtension::class => static fn (): LineageExtension => new LineageExtension(new Kinship($entityManager ?? throw new \LogicException('No tree given to read the kinship from.')), new AncestorPlaces($entityManager), new TreeStatistics($entityManager), new TagAwareAdapter(new ArrayAdapter())),
         ]));
         // UiBundle's map reduced to its list of places: which provider draws it is the site's, not what these pages are tested for
         $twig->addFunction(new TwigFunction('ui_map_settings', static fn (): array => ['usable' => false, 'provider' => '', 'settings' => [], 'needsConsent' => false]));
@@ -144,7 +170,7 @@ final class TestTwig
                 $component->{$prop} = $value;
             }
 
-            return $twig->render('@c975LGenealogy/components/PersonSearch.html.twig', ['this' => $component, 'query' => $component->query, 'placeholder' => $component->placeholder, 'fieldId' => $component->fieldId, 'claim' => $component->claim, 'attributes' => $attributes]);
+            return $twig->render('@c975LGenealogy/components/PersonSearch.html.twig', ['this' => $component, 'query' => $component->query, 'placeholder' => $component->placeholder, 'fieldId' => $component->fieldId, 'claim' => $component->claim, 'kinshipOf' => $component->kinshipOf, 'attributes' => $attributes]);
         }, ['is_safe' => ['html']]));
         $twig->addFunction(new TwigFunction('genealogy_contact_url', static fn (): string => '/contact'));
         // The member reading the page, the person set as the global test_me, nobody otherwise

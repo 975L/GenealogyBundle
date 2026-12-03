@@ -288,8 +288,8 @@ class GedcomImporterTest extends TestCase
         $this->assertSame('Town-A archives', $parish->getPublication());
 
         $john = $this->person('I0001');
-        $this->assertSame([['source' => 'S0002', 'page' => 'p. 12', 'note' => 'Read in the register', 'quality' => null, 'scan' => false]], $john?->getCitations());
-        $this->assertSame([['source' => 'S0001', 'page' => 'Birth record no. 1', 'note' => null, 'quality' => null, 'scan' => true]], $john->getEvent('BIRT')?->getCitations());
+        $this->assertSame([['source' => 'S0002', 'page' => 'p. 12', 'note' => 'Read in the register', 'quality' => null, 'scan' => false, 'media' => null]], $john?->getCitations());
+        $this->assertSame([['source' => 'S0001', 'page' => 'Birth record no. 1', 'note' => null, 'quality' => null, 'scan' => true, 'media' => 'O0002']], $john->getEvent('BIRT')?->getCitations());
         $this->assertSame([], $john->getEvent('OCCU')?->getCitations());
         $this->assertSame(['https://example.com/john'], $john->getLinks());
         $this->assertSame([['xref' => 'I0004', 'relation' => 'Godfather']], $john->getAssociations());

@@ -1,0 +1,79 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Twig;
+
+use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Entity\Place;
+use c975L\GenealogyBundle\Enum\Sex;
+use c975L\GenealogyBundle\Service\AncestorPlaces;
+use c975L\GenealogyBundle\Service\Kinship;
+use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
+use c975L\GenealogyBundle\Service\TreeStatistics;
+use Symfony\Contracts\Cache\ItemInterface;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
+use Twig\Attribute\AsTwigFunction;
+
+// The kinship of two people, the birthplaces of the ancestors of a person and the figures of the tree read from the templates, inside their cached fragments: the whole tree is read only when a fragment is drawn again
+class LineageExtension
+{
+    public function __construct(
+        private readonly Kinship $kinship,
+        private readonly AncestorPlaces $ancestorPlaces,
+        private readonly TreeStatistics $treeStatistics,
+        private readonly TagAwareCacheInterface $cache,
+    ) {
+    }
+
+    /** @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}|null */
+    #[AsTwigFunction('genealogy_kinship')]
+    public function kinship(string $xref, string $otherXref): ?array
+    {
+        return $this->kinship->of($xref, $otherXref);
+    }
+
+    // The name of the tie of a person to another, the member on a sheet, kept until the next import since it is asked at every sheet they open
+    /** @return array{relation: string, parameters: array<string, int>}|null */
+    #[AsTwigFunction('genealogy_kinship_with')]
+    public function kinshipWith(string $xref, string $otherXref): ?array
+    {
+        return $this->cache->get('c975l_genealogy_kinship_' . hash('xxh128', $xref . '|' . $otherXref), function (ItemInterface $item) use ($xref, $otherXref): ?array {
+            $item->tag(TreeCacheInvalidator::CACHE_TAG);
+            $kinship = $this->kinship->of($xref, $otherXref);
+
+            return null === $kinship ? null : ['relation' => $kinship['relation'], 'parameters' => $kinship['parameters']];
+        });
+    }
+
+    // The translation key naming a tie for the sex of the person it describes
+    #[AsTwigFunction('genealogy_kinship_key')]
+    public static function key(string $relation, Person $person): string
+    {
+        return 'chart.kinship_' . $relation . '_' . match ($person->getSex()) {
+            Sex::Male => 'm',
+            Sex::Female => 'f',
+            Sex::Unknown => 'u',
+        };
+    }
+
+    /** @return array{person: Person, generations: list<array{generation: int, tone: int, ancestors: list<array{number: int, person: Person, place: ?Place, year: ?int}>}>, places: list<array{place: Place, generations: list<int>, ancestors: list<array{number: int, generation: int, person: Person, year: ?int}>}>}|null */
+    #[AsTwigFunction('genealogy_ancestor_places')]
+    public function ancestorPlaces(string $xref): ?array
+    {
+        return $this->ancestorPlaces->of($xref);
+    }
+
+    /** @return array{people: int, unions: int, surnames: int, firstYear: ?int, lastYear: ?int, longevity: list<array{century: int, average: float, count: int}>, marriage: list<array{century: int, men: ?float, women: ?float, count: int}>, children: list<array{century: int, average: float, count: int}>, firstNames: array{men: list<array{name: string, count: int}>, women: list<array{name: string, count: int}>}, surnameRanks: list<array{name: string, count: int}>, longestLives: list<array{person: Person, age: int}>} */
+    #[AsTwigFunction('genealogy_statistics')]
+    public function statistics(): array
+    {
+        return $this->treeStatistics->compute();
+    }
+}

@@ -2,6 +2,30 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="fr" datatype="plaintext" original="genealogy.en.xlf">
         <body>
+            <trans-unit id="hRbC3G6">
+                <source>chart.ancestor_map_intro</source>
+                <target>Les lieux de naissance des ancêtres de %name%, sur la carte puis génération après génération.</target>
+            </trans-unit>
+            <trans-unit id="qRj50e.">
+                <source>chart.ancestor_map_open</source>
+                <target>Carte des ancêtres</target>
+            </trans-unit>
+            <trans-unit id="I7VnkrX">
+                <source>chart.ancestor_map_places</source>
+                <target>Lieux de naissance</target>
+            </trans-unit>
+            <trans-unit id="UBfqi5H">
+                <source>chart.ancestor_map_point</source>
+                <target>%count% ancêtre(s), génération(s) %generations%</target>
+            </trans-unit>
+            <trans-unit id="erzg0gt">
+                <source>chart.ancestor_map_title</source>
+                <target>Les lieux des ancêtres de %name%</target>
+            </trans-unit>
+            <trans-unit id="spkrJPc">
+                <source>chart.ancestor_map_unknown</source>
+                <target>lieu inconnu</target>
+            </trans-unit>
             <trans-unit id="G.I6M9G">
                 <source>chart.book</source>
                 <target>Livre (PDF)</target>
@@ -9,6 +33,326 @@
             <trans-unit id=".S.N4.m">
                 <source>chart.glue_under</source>
                 <target>colle — sous %sheet%</target>
+            </trans-unit>
+            <trans-unit id="vv_DZk7">
+                <source>chart.kinship_ancestor_f</source>
+                <target>l'ancêtre, %generations% générations au-dessus</target>
+            </trans-unit>
+            <trans-unit id="ztEEm_J">
+                <source>chart.kinship_ancestor_m</source>
+                <target>l'ancêtre, %generations% générations au-dessus</target>
+            </trans-unit>
+            <trans-unit id="BFpHXVR">
+                <source>chart.kinship_ancestor_u</source>
+                <target>l'ancêtre, %generations% générations au-dessus</target>
+            </trans-unit>
+            <trans-unit id="PEAHOi5">
+                <source>chart.kinship_ancestors</source>
+                <target>Ancêtres communs</target>
+            </trans-unit>
+            <trans-unit id="fGumqH1">
+                <source>chart.kinship_back</source>
+                <target>Retour à la fiche de %name%</target>
+            </trans-unit>
+            <trans-unit id="ZfBRfR6">
+                <source>chart.kinship_child_f</source>
+                <target>la fille</target>
+            </trans-unit>
+            <trans-unit id="HXMb6DN">
+                <source>chart.kinship_child_m</source>
+                <target>le fils</target>
+            </trans-unit>
+            <trans-unit id="L_..F6s">
+                <source>chart.kinship_child_u</source>
+                <target>l'enfant</target>
+            </trans-unit>
+            <trans-unit id="PPf2zOb">
+                <source>chart.kinship_choose</source>
+                <target>Avec qui chercher le lien de %name% ?</target>
+            </trans-unit>
+            <trans-unit id="EkQNm_W">
+                <source>chart.kinship_choose_other</source>
+                <target>Comparer %name% avec quelqu'un d'autre</target>
+            </trans-unit>
+            <trans-unit id="lQq_e89">
+                <source>chart.kinship_cousin_1_f</source>
+                <target>la cousine germaine</target>
+            </trans-unit>
+            <trans-unit id="KHO7.ue">
+                <source>chart.kinship_cousin_1_m</source>
+                <target>le cousin germain</target>
+            </trans-unit>
+            <trans-unit id="ezgavmy">
+                <source>chart.kinship_cousin_1_u</source>
+                <target>le cousin germain ou la cousine germaine</target>
+            </trans-unit>
+            <trans-unit id="rckCo57">
+                <source>chart.kinship_cousin_2_f</source>
+                <target>la cousine issue de germain</target>
+            </trans-unit>
+            <trans-unit id="q7lM3km">
+                <source>chart.kinship_cousin_2_m</source>
+                <target>le cousin issu de germain</target>
+            </trans-unit>
+            <trans-unit id="fhUijyF">
+                <source>chart.kinship_cousin_2_u</source>
+                <target>le cousin ou la cousine issu(e) de germain</target>
+            </trans-unit>
+            <trans-unit id="1Jjnqsr">
+                <source>chart.kinship_cousin_f</source>
+                <target>la cousine au %degree%e degré</target>
+            </trans-unit>
+            <trans-unit id="sIjcUKD">
+                <source>chart.kinship_cousin_m</source>
+                <target>le cousin au %degree%e degré</target>
+            </trans-unit>
+            <trans-unit id="jKrbw12">
+                <source>chart.kinship_cousin_u</source>
+                <target>le cousin ou la cousine au %degree%e degré</target>
+            </trans-unit>
+            <trans-unit id="j7Hn3hA">
+                <source>chart.kinship_degree</source>
+                <target>Degré de parenté en droit civil : %degree%</target>
+            </trans-unit>
+            <trans-unit id="DAWYL2f">
+                <source>chart.kinship_descendant_f</source>
+                <target>la descendante, %generations% générations plus bas</target>
+            </trans-unit>
+            <trans-unit id="anxs8fa">
+                <source>chart.kinship_descendant_m</source>
+                <target>le descendant, %generations% générations plus bas</target>
+            </trans-unit>
+            <trans-unit id="JQilvQS">
+                <source>chart.kinship_descendant_of_sibling_f</source>
+                <target>la descendante d'un frère ou d'une sœur, %generations% générations plus bas</target>
+            </trans-unit>
+            <trans-unit id="ANOg_.y">
+                <source>chart.kinship_descendant_of_sibling_m</source>
+                <target>le descendant d'un frère ou d'une sœur, %generations% générations plus bas</target>
+            </trans-unit>
+            <trans-unit id="JpO.eLt">
+                <source>chart.kinship_descendant_of_sibling_u</source>
+                <target>le descendant d'un frère ou d'une sœur, %generations% générations plus bas</target>
+            </trans-unit>
+            <trans-unit id="tr_Kz5m">
+                <source>chart.kinship_descendant_u</source>
+                <target>le descendant, %generations% générations plus bas</target>
+            </trans-unit>
+            <trans-unit id="DvuJe9H">
+                <source>chart.kinship_grand_nephew_f</source>
+                <target>la petite-nièce</target>
+            </trans-unit>
+            <trans-unit id="GS0A8Uq">
+                <source>chart.kinship_grand_nephew_m</source>
+                <target>le petit-neveu</target>
+            </trans-unit>
+            <trans-unit id="2z3bG7s">
+                <source>chart.kinship_grand_nephew_u</source>
+                <target>le petit-neveu ou la petite-nièce</target>
+            </trans-unit>
+            <trans-unit id="i6b8rku">
+                <source>chart.kinship_grand_uncle_f</source>
+                <target>la grand-tante</target>
+            </trans-unit>
+            <trans-unit id="gp6xTsU">
+                <source>chart.kinship_grand_uncle_m</source>
+                <target>le grand-oncle</target>
+            </trans-unit>
+            <trans-unit id="Au0ni0y">
+                <source>chart.kinship_grand_uncle_u</source>
+                <target>le grand-oncle ou la grand-tante</target>
+            </trans-unit>
+            <trans-unit id="KjCdryu">
+                <source>chart.kinship_grandchild_f</source>
+                <target>la petite-fille</target>
+            </trans-unit>
+            <trans-unit id="YC_9vul">
+                <source>chart.kinship_grandchild_m</source>
+                <target>le petit-fils</target>
+            </trans-unit>
+            <trans-unit id="lhMzp_R">
+                <source>chart.kinship_grandchild_u</source>
+                <target>le petit-enfant</target>
+            </trans-unit>
+            <trans-unit id="WLxPE.K">
+                <source>chart.kinship_grandparent_f</source>
+                <target>la grand-mère</target>
+            </trans-unit>
+            <trans-unit id="vXNnsdN">
+                <source>chart.kinship_grandparent_m</source>
+                <target>le grand-père</target>
+            </trans-unit>
+            <trans-unit id="AMkm7DW">
+                <source>chart.kinship_grandparent_u</source>
+                <target>le grand-parent</target>
+            </trans-unit>
+            <trans-unit id="iN_kKmI">
+                <source>chart.kinship_great_grand_nephew_f</source>
+                <target>l'arrière-petite-nièce</target>
+            </trans-unit>
+            <trans-unit id="K9jvwWV">
+                <source>chart.kinship_great_grand_nephew_m</source>
+                <target>l'arrière-petit-neveu</target>
+            </trans-unit>
+            <trans-unit id="01ugUVm">
+                <source>chart.kinship_great_grand_nephew_u</source>
+                <target>l'arrière-petit-neveu ou l'arrière-petite-nièce</target>
+            </trans-unit>
+            <trans-unit id="3uUxJPE">
+                <source>chart.kinship_great_grand_uncle_f</source>
+                <target>l'arrière-grand-tante</target>
+            </trans-unit>
+            <trans-unit id="WRKS5wf">
+                <source>chart.kinship_great_grand_uncle_m</source>
+                <target>l'arrière-grand-oncle</target>
+            </trans-unit>
+            <trans-unit id="7Kq1In4">
+                <source>chart.kinship_great_grand_uncle_u</source>
+                <target>l'arrière-grand-oncle ou l'arrière-grand-tante</target>
+            </trans-unit>
+            <trans-unit id="MyUx7oo">
+                <source>chart.kinship_great_grandchild_f</source>
+                <target>l'arrière-petite-fille</target>
+            </trans-unit>
+            <trans-unit id="ZD_BbZu">
+                <source>chart.kinship_great_grandchild_m</source>
+                <target>l'arrière-petit-fils</target>
+            </trans-unit>
+            <trans-unit id="lkOzwe7">
+                <source>chart.kinship_great_grandchild_u</source>
+                <target>l'arrière-petit-enfant</target>
+            </trans-unit>
+            <trans-unit id="ckdabFT">
+                <source>chart.kinship_great_grandparent_f</source>
+                <target>l'arrière-grand-mère</target>
+            </trans-unit>
+            <trans-unit id="7JdZ6dt">
+                <source>chart.kinship_great_grandparent_m</source>
+                <target>l'arrière-grand-père</target>
+            </trans-unit>
+            <trans-unit id="BAfx3T5">
+                <source>chart.kinship_great_grandparent_u</source>
+                <target>l'arrière-grand-parent</target>
+            </trans-unit>
+            <trans-unit id="pc19YLN">
+                <source>chart.kinship_half_sibling_f</source>
+                <target>la demi-sœur</target>
+            </trans-unit>
+            <trans-unit id="ukvcHSt">
+                <source>chart.kinship_half_sibling_m</source>
+                <target>le demi-frère</target>
+            </trans-unit>
+            <trans-unit id="8m0rZgK">
+                <source>chart.kinship_half_sibling_u</source>
+                <target>le demi-frère ou la demi-sœur</target>
+            </trans-unit>
+            <trans-unit id="ySbU3L5">
+                <source>chart.kinship_line</source>
+                <target>La lignée de %name%</target>
+            </trans-unit>
+            <trans-unit id="FGJ8h2n">
+                <source>chart.kinship_nephew_f</source>
+                <target>la nièce</target>
+            </trans-unit>
+            <trans-unit id="chj6_Dn">
+                <source>chart.kinship_nephew_m</source>
+                <target>le neveu</target>
+            </trans-unit>
+            <trans-unit id="H61ts15">
+                <source>chart.kinship_nephew_u</source>
+                <target>le neveu ou la nièce</target>
+            </trans-unit>
+            <trans-unit id="5hphvCd">
+                <source>chart.kinship_none</source>
+                <target>L'arbre ne montre aucun lien de sang entre %person% et %other%.</target>
+            </trans-unit>
+            <trans-unit id="thxskvY">
+                <source>chart.kinship_parent_f</source>
+                <target>la mère</target>
+            </trans-unit>
+            <trans-unit id="dFsAN8W">
+                <source>chart.kinship_parent_m</source>
+                <target>le père</target>
+            </trans-unit>
+            <trans-unit id="SNqF.Zl">
+                <source>chart.kinship_parent_u</source>
+                <target>le parent</target>
+            </trans-unit>
+            <trans-unit id="6ykJIBp">
+                <source>chart.kinship_path</source>
+                <target>Le chemin entre eux</target>
+            </trans-unit>
+            <trans-unit id="vlqmwb1">
+                <source>chart.kinship_removed</source>
+                <target>Avec %generations% génération(s) d'écart.</target>
+            </trans-unit>
+            <trans-unit id="XtpJGm2">
+                <source>chart.kinship_see_path</source>
+                <target>voir le chemin</target>
+            </trans-unit>
+            <trans-unit id="UKAr8QA">
+                <source>chart.kinship_self</source>
+                <target>%person% et %other% sont la même personne.</target>
+            </trans-unit>
+            <trans-unit id="rjbankm">
+                <source>chart.kinship_sentence</source>
+                <target>%person% est %relation% de %other%.</target>
+            </trans-unit>
+            <trans-unit id="NJgA35I">
+                <source>chart.kinship_sibling_f</source>
+                <target>la sœur</target>
+            </trans-unit>
+            <trans-unit id="1e3aUw_">
+                <source>chart.kinship_sibling_m</source>
+                <target>le frère</target>
+            </trans-unit>
+            <trans-unit id="ksIPK1l">
+                <source>chart.kinship_sibling_of_ancestor_f</source>
+                <target>la sœur d'un ancêtre de %generations% générations au-dessus</target>
+            </trans-unit>
+            <trans-unit id="eWzXra9">
+                <source>chart.kinship_sibling_of_ancestor_m</source>
+                <target>le frère d'un ancêtre de %generations% générations au-dessus</target>
+            </trans-unit>
+            <trans-unit id="3nR5Fbr">
+                <source>chart.kinship_sibling_of_ancestor_u</source>
+                <target>le frère ou la sœur d'un ancêtre de %generations% générations au-dessus</target>
+            </trans-unit>
+            <trans-unit id="WG2ybeP">
+                <source>chart.kinship_sibling_u</source>
+                <target>le frère ou la sœur</target>
+            </trans-unit>
+            <trans-unit id="5hIn1Oa">
+                <source>chart.kinship_spouse_f</source>
+                <target>l'épouse</target>
+            </trans-unit>
+            <trans-unit id="YTZMjWL">
+                <source>chart.kinship_spouse_m</source>
+                <target>l'époux</target>
+            </trans-unit>
+            <trans-unit id="JNfS82Z">
+                <source>chart.kinship_spouse_u</source>
+                <target>le conjoint</target>
+            </trans-unit>
+            <trans-unit id="MKfkKva">
+                <source>chart.kinship_title</source>
+                <target>Lien de parenté de %name%</target>
+            </trans-unit>
+            <trans-unit id="xVWTb_Y">
+                <source>chart.kinship_uncle_f</source>
+                <target>la tante</target>
+            </trans-unit>
+            <trans-unit id="cqgMUw6">
+                <source>chart.kinship_uncle_m</source>
+                <target>l'oncle</target>
+            </trans-unit>
+            <trans-unit id="qtzp5H9">
+                <source>chart.kinship_uncle_u</source>
+                <target>l'oncle ou la tante</target>
+            </trans-unit>
+            <trans-unit id="bGOdokl">
+                <source>chart.kinship_yours</source>
+                <target>Votre lien : %relation%</target>
             </trans-unit>
             <trans-unit id="VPjH6h4">
                 <source>chart.legend</source>
@@ -122,9 +466,133 @@
                 <source>chart.sosa</source>
                 <target>Sosa %number%</target>
             </trans-unit>
+            <trans-unit id="wKJXNMn">
+                <source>chart.sosa_legend</source>
+                <target>Numéro Sosa : la personne porte le 1, le père de n le 2n et la mère le 2n + 1 (en savoir plus)</target>
+            </trans-unit>
+            <trans-unit id="UzpONNM">
+                <source>chart.sosa_url</source>
+                <target>https://fr.wikipedia.org/wiki/Num%C3%A9rotation_de_Sosa-Stradonitz</target>
+            </trans-unit>
+            <trans-unit id="xF.hS2b">
+                <source>chart.statistics_age</source>
+                <target>%age% ans</target>
+            </trans-unit>
+            <trans-unit id="62aXYih">
+                <source>chart.statistics_century</source>
+                <target>Siècle</target>
+            </trans-unit>
+            <trans-unit id="XL.5zOd">
+                <source>chart.statistics_children</source>
+                <target>Enfants par union et par siècle</target>
+            </trans-unit>
+            <trans-unit id="EFpHIMe">
+                <source>chart.statistics_children_average</source>
+                <target>Nombre moyen d'enfants</target>
+            </trans-unit>
+            <trans-unit id="Y6b.lGK">
+                <source>chart.statistics_count</source>
+                <target>Effectif</target>
+            </trans-unit>
+            <trans-unit id="WOMt3of">
+                <source>chart.statistics_first_names_men</source>
+                <target>Prénoms masculins les plus portés</target>
+            </trans-unit>
+            <trans-unit id="pm_Nf1D">
+                <source>chart.statistics_first_names_women</source>
+                <target>Prénoms féminins les plus portés</target>
+            </trans-unit>
+            <trans-unit id="DLP3ETn">
+                <source>chart.statistics_longest_lives</source>
+                <target>Les plus longues vies</target>
+            </trans-unit>
+            <trans-unit id="1jRrk1I">
+                <source>chart.statistics_longevity</source>
+                <target>Longévité par siècle de naissance</target>
+            </trans-unit>
+            <trans-unit id="r_WA58X">
+                <source>chart.statistics_longevity_average</source>
+                <target>Âge moyen au décès</target>
+            </trans-unit>
+            <trans-unit id="qhtr9vx">
+                <source>chart.statistics_marriage</source>
+                <target>Âge au mariage par siècle</target>
+            </trans-unit>
+            <trans-unit id="PG09MLG">
+                <source>chart.statistics_marriage_men</source>
+                <target>Hommes</target>
+            </trans-unit>
+            <trans-unit id="_Qi6TOA">
+                <source>chart.statistics_marriage_women</source>
+                <target>Femmes</target>
+            </trans-unit>
+            <trans-unit id="w0fCB0f">
+                <source>chart.statistics_people</source>
+                <target>%count% personne(s)</target>
+            </trans-unit>
+            <trans-unit id="zbnt9mW">
+                <source>chart.statistics_span</source>
+                <target>Naissances de %first% à %last%</target>
+            </trans-unit>
+            <trans-unit id="YyrVyfK">
+                <source>chart.statistics_surname_ranks</source>
+                <target>Noms de famille les plus portés</target>
+            </trans-unit>
+            <trans-unit id="4PWnCJI">
+                <source>chart.statistics_surnames</source>
+                <target>%count% nom(s) de famille</target>
+            </trans-unit>
+            <trans-unit id="4k3mV7O">
+                <source>chart.statistics_unions</source>
+                <target>%count% union(s)</target>
+            </trans-unit>
             <trans-unit id="ZxwUofJ">
                 <source>chart.title</source>
                 <target>Ascendance de %name%</target>
+            </trans-unit>
+            <trans-unit id="aoMAsqh">
+                <source>chart.tree_ascendants</source>
+                <target>Arbre des ascendants (PDF)</target>
+            </trans-unit>
+            <trans-unit id="IVATwyp">
+                <source>chart.tree_ascendants_sheets</source>
+                <target>Arbre des ascendants en feuilles A4 (PDF)</target>
+            </trans-unit>
+            <trans-unit id="1Wwp2rD">
+                <source>chart.tree_descendants</source>
+                <target>Arbre des descendants (PDF)</target>
+            </trans-unit>
+            <trans-unit id="zBBzDPD">
+                <source>chart.tree_descendants_sheets</source>
+                <target>Arbre des descendants en feuilles A4 (PDF)</target>
+            </trans-unit>
+            <trans-unit id="VJMiee2">
+                <source>chart.tree_sablier</source>
+                <target>Arbre en sablier (PDF)</target>
+            </trans-unit>
+            <trans-unit id="ZIwdWRY">
+                <source>chart.tree_sablier_sheets</source>
+                <target>Arbre en sablier en feuilles A4 (PDF)</target>
+            </trans-unit>
+            <trans-unit id="0ftHc2I">
+                <source>chart.tree_same_as</source>
+                <target>voir Sosa %number%</target>
+            </trans-unit>
+            <trans-unit id="fHcPBZH">
+                <source>chart.tree_seen_elsewhere</source>
+                <target>descendance montrée ailleurs dans l'arbre</target>
+            </trans-unit>
+            <trans-unit id="zB0HGnc">
+                <source>chart.tree_title_ascendants</source>
+                <target>Ascendants de %name%</target>
+            </trans-unit>
+            <trans-unit id="bfNoLcN">
+                <source>chart.tree_title_descendants</source>
+                <target>Descendants de %name%</target>
+            </trans-unit>
+            <trans-unit id="aWvETm2">
+                <source>chart.tree_title_sablier</source>
+                <target>Ascendants et descendants de %name%</target>
             </trans-unit>
             <trans-unit id="17WxCeT">
                 <source>chart.wheel</source>
@@ -197,6 +665,10 @@
             <trans-unit id=".Zi.2EJ">
                 <source>description.guided_project_genealogy_news</source>
                 <target>Dites ce qui a été ajouté à la généalogie : la ligne s'affiche aussitôt partout où les nouveautés sont listées.</target>
+            </trans-unit>
+            <trans-unit id=".gcJbDg">
+                <source>description.guided_project_genealogy_prepare</source>
+                <target>Après une mise à jour du bundle qui change les dessins, faites redessiner les livres, roues, arbres et aperçus de chaque personne.</target>
             </trans-unit>
             <trans-unit id="JFwwccI">
                 <source>description.guided_step_genealogy_account_open</source>
@@ -285,6 +757,18 @@
             <trans-unit id=".DwveMg">
                 <source>description.guided_step_genealogy_news_url</source>
                 <target>Facultatif : la page où voir l'ajout.</target>
+            </trans-unit>
+            <trans-unit id="Nz8ftBC">
+                <source>description.guided_step_genealogy_prepare_done</source>
+                <target>Les documents sont redessinés en quelques heures, sans rien à faire de plus.</target>
+            </trans-unit>
+            <trans-unit id="xEuRcJX">
+                <source>description.guided_step_genealogy_prepare_open</source>
+                <target>La tuile se trouve parmi les raccourcis de maintenance du tableau de bord.</target>
+            </trans-unit>
+            <trans-unit id="HuwQxqh">
+                <source>description.guided_step_genealogy_prepare_run</source>
+                <target>Cliquez : la tâche planifiée lance la préparation dans les dix minutes, la tuile restant en alerte jusque-là.</target>
             </trans-unit>
             <trans-unit id="oHHZjEG">
                 <source>event.ADOP</source>
@@ -446,6 +930,10 @@
                 <source>flash.genealogy_gedcom_unreadable</source>
                 <target>Ce fichier n'est pas un GEDCOM lisible, ou il ne contient personne : l'arbre n'a pas été touché.</target>
             </trans-unit>
+            <trans-unit id="AsYxNsv">
+                <source>flash.genealogy_prepare_asked</source>
+                <target>Préparation complète demandée : la tâche planifiée la lance dans les dix minutes et redessine livres, fiches, roues, arbres et aperçus en quelques heures.</target>
+            </trans-unit>
             <trans-unit id="bXRT6SQ">
                 <source>label.genealogy</source>
                 <target>Généalogie</target>
@@ -469,6 +957,10 @@
             <trans-unit id="WBHBrU_">
                 <source>label.genealogy_accounts</source>
                 <target>Comptes et fiches</target>
+            </trans-unit>
+            <trans-unit id="PsXXphk">
+                <source>label.genealogy_act</source>
+                <target>Voir l'acte qui atteste cette date</target>
             </trans-unit>
             <trans-unit id="BJJidqP">
                 <source>label.genealogy_agenda</source>
@@ -874,6 +1366,14 @@
                 <source>label.genealogy_places_all</source>
                 <target>Tous les lieux</target>
             </trans-unit>
+            <trans-unit id="mFpKXv2">
+                <source>label.genealogy_prepare_all</source>
+                <target>Tout préparer à nouveau</target>
+            </trans-unit>
+            <trans-unit id="nfqT4gJ">
+                <source>label.genealogy_prepare_asked</source>
+                <target>Préparation demandée</target>
+            </trans-unit>
             <trans-unit id="t6STRX0">
                 <source>label.genealogy_search</source>
                 <target>Rechercher</target>
@@ -898,10 +1398,6 @@
                 <source>label.genealogy_search_none</source>
                 <target>Personne ne correspond à cette recherche.</target>
             </trans-unit>
-            <trans-unit id="DvEQj05">
-                <source>label.genealogy_sheet_pdf</source>
-                <target>Fiche en PDF</target>
-            </trans-unit>
             <trans-unit id="4X90AV4">
                 <source>label.genealogy_siblings</source>
                 <target>Frères et sœurs</target>
@@ -909,6 +1405,10 @@
             <trans-unit id="1_vy0rb">
                 <source>label.genealogy_sources</source>
                 <target>Sources</target>
+            </trans-unit>
+            <trans-unit id="0FfLRtr">
+                <source>label.genealogy_statistics</source>
+                <target>Statistiques</target>
             </trans-unit>
             <trans-unit id="T153KbE">
                 <source>label.genealogy_stories</source>
@@ -956,7 +1456,7 @@
             </trans-unit>
             <trans-unit id="SgOAfYd">
                 <source>label.genealogy_tree_open</source>
-                <target>Voir l'arbre</target>
+                <target>Arbre interactif</target>
             </trans-unit>
             <trans-unit id="wgtnzxi">
                 <source>label.genealogy_tree_open_sheet</source>
@@ -1001,6 +1501,10 @@
             <trans-unit id="XgZ.Py3">
                 <source>label.guided_project_genealogy_news</source>
                 <target>Annoncer une nouveauté</target>
+            </trans-unit>
+            <trans-unit id="TMNHAmy">
+                <source>label.guided_project_genealogy_prepare</source>
+                <target>Tout préparer à nouveau après une mise à jour</target>
             </trans-unit>
             <trans-unit id="NGA_E5X">
                 <source>label.guided_step_genealogy_account_open</source>
@@ -1089,6 +1593,18 @@
             <trans-unit id="qb2Oeil">
                 <source>label.guided_step_genealogy_news_url</source>
                 <target>Le lien</target>
+            </trans-unit>
+            <trans-unit id="DwXEgaf">
+                <source>label.guided_step_genealogy_prepare_done</source>
+                <target>C'est fait</target>
+            </trans-unit>
+            <trans-unit id="pWUR_a3">
+                <source>label.guided_step_genealogy_prepare_open</source>
+                <target>Le tableau de bord</target>
+            </trans-unit>
+            <trans-unit id="_mKgOsJ">
+                <source>label.guided_step_genealogy_prepare_run</source>
+                <target>Tout préparer à nouveau</target>
             </trans-unit>
             <trans-unit id="Du_M_yq">
                 <source>label.info_genealogy_accounts</source>

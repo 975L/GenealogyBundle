@@ -1,3 +1,11 @@
 # Upgrade
 
-Nothing to do yet: v0.1.0 is the first version.
+## v1.3.0
+
+- `WheelStore` is renamed `ChartStore` (same constants `WHEEL` and `WHEEL_SHEETS`, and the trees' kinds): rename it where it is injected.
+- `WheelPdf` takes a `SheetPrinter` after its translator, autowired; `WheelPdf::MIN_A4_TEXT` is now `SheetPrinter::MIN_A4_TEXT`.
+- The citations now keep the scan of the record they cite (`RecordMapper::VERSION` 5), which the ticks of the trees lead to: import the tree again once deployed (`php bin/console c975l:genealogy:import`, the last file being read anew).
+- The books are drawn again (JPEG thumbnails), the wheels and trees are new (ticks, unions, the Sosa numbers explained): run `php bin/console c975l:genealogy:prepare --all` once deployed and imported, so that no member waits on a book's page.
+- `TreePdf` takes `EventActs` after `SheetPrinter`, autowired; `TreeLayout::of()` takes an optional closure giving the address of the record attesting a date.
+- The sheet printed alone is gone (`BookStore::sheet()`, `BookBuilder::sheet()`, `PreviewStore::SHEET`): its address sends to the book. Its files may be deleted: `rm private/medias/genealogy/livres/fiche-*.pdf private/medias/genealogy/vignettes/apercus/fiche-*.webp`.
+- A template overriding `@c975LGenealogy/person/_documents.html.twig` can call `genealogy_chart_needs_sheets(person, kind)`; `genealogy_wheel_needs_sheets(person)` still works.

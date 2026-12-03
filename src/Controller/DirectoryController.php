@@ -20,7 +20,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// The ways into the tree other than a person: its surnames, its places on a map, and the page gathering them with the search and the documents
+// The ways into the tree other than a person: its surnames, its places on a map, and the page gathering them with the search, the documents and the figures of the tree
 #[IsGranted('ROLE_USER')]
 class DirectoryController extends AbstractController
 {

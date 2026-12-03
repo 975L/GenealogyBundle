@@ -1,11 +1,11 @@
-{# The search field and the people it proposes from three characters on, each leading to their sheet or, in claim mode, tying the member's account to them; one root element, which the Live component's attributes go on #}
+{# The search field and the people it proposes from three characters on, each leading to their sheet, in kinship mode to their kinship with a person or, in claim mode, tying the member's account to them; one root element, which the Live component's attributes go on #}
 {% trans_default_domain 'genealogy' %}
 <div {{ attributes.defaults({class: 'genealogy-person-search'}) }}>
-    {# In claim mode the form comes back to « My sheet », which lists the people found without JavaScript #}
-    <form method="get" action="{{ claim ? path('genealogy_my_sheet') : path('genealogy_search') }}" role="search">
+    {# In claim and kinship modes the form comes back to the page carrying it, which lists the people found without JavaScript #}
+    <form method="get" action="{{ claim ? path('genealogy_my_sheet') : (kinshipOf ? path('genealogy_kinship', {xref: kinshipOf}) : path('genealogy_search')) }}" role="search">
         <label class="form-label" for="{{ fieldId }}">{{ 'label.genealogy_search_help'|trans }}</label>
         {% if claim %}<input type="hidden" name="changer" value="1">{% endif %}
-        <input class="form-control" type="search" id="{{ fieldId }}" name="{{ claim ? 'qui' : 'q' }}" value="{{ query }}" placeholder="{{ placeholder }}" autocomplete="off" data-model="debounce(300)|query" required>
+        <input class="form-control" type="search" id="{{ fieldId }}" name="{{ claim or kinshipOf ? 'qui' : 'q' }}" value="{{ query }}" placeholder="{{ placeholder }}" autocomplete="off" data-model="debounce(300)|query" required>
         <button class="btn btn-primary" type="submit">{{ 'label.genealogy_search'|trans }}</button>
     </form>
     {% set people = this.people %}
@@ -26,13 +26,13 @@
                                     <button class="btn btn-secondary" type="submit">{{ 'label.genealogy_this_is_me'|trans }}</button>
                                 </form>
                             {% else %}
-                                <a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ person.fullName }}</a>
+                                <a href="{{ kinshipOf ? path('genealogy_kinship', {xref: kinshipOf, avec: person.xref}) : path('genealogy_person', {xref: person.xref}) }}">{{ person.fullName }}</a>
                                 {% if years %}<span class="genealogy-people__years">{{ years }}</span>{% endif %}
                             {% endif %}
                         </li>
                     {% endfor %}
                 </ul>
-                {% if not claim and people|length >= constant('c975L\\GenealogyBundle\\Twig\\Components\\PersonSearchComponent::LIMIT') %}
+                {% if not claim and not kinshipOf and people|length >= constant('c975L\\GenealogyBundle\\Twig\\Components\\PersonSearchComponent::LIMIT') %}
                     <p><a href="{{ path('genealogy_search', {q: query}) }}">{{ 'label.genealogy_search_all'|trans }}</a></p>
                 {% endif %}
             {% endif %}

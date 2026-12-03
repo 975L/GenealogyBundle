@@ -225,7 +225,7 @@ final readonly class WheelLayout
     }
 
     // Birth and death years, "?" for an unknown birth when the death is known
-    private static function years(Person $person): string
+    public static function years(Person $person): string
     {
         $birth = $person->getBirthYear();
         $death = $person->getDeathYear();

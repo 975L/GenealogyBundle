@@ -68,7 +68,7 @@ class ThumbnailStoreTest extends TestCase
         $this->assertFileExists($second);
     }
 
-    // A JPEG thumbnail left from before the WebP ones goes at the next prune
+    // A JPEG left from before the WebP thumbnails, named after no media, goes at the next prune
     public function testAJpegThumbnailLeftFromBeforeIsPruned(): void
     {
         $kept = (string) $this->thumbnailStore->get('Photos/item-1.png');
@@ -77,6 +77,18 @@ class ThumbnailStoreTest extends TestCase
         $this->assertSame(1, $this->thumbnailStore->prune(['Photos/item-1.png']));
         $this->assertFileExists($kept);
         $this->assertFileDoesNotExist($this->project . '/thumbnails/item-1.jpg');
+    }
+
+    // A book embeds a JPEG beside the WebP of the pages, both kept while their media leads to them
+    public function testABookGetsAJpegKeptBesideTheWebp(): void
+    {
+        $page = (string) $this->thumbnailStore->get('Photos/item-1.png');
+        $book = (string) $this->thumbnailStore->get('Photos/item-1.png', ThumbnailStore::FOR_BOOK);
+
+        $this->assertSame('image/jpeg', mime_content_type($book));
+        $this->assertSame(basename($page, '.webp'), basename($book, '.jpg'));
+        $this->assertSame(0, $this->thumbnailStore->prune(['Photos/item-1.png']));
+        $this->assertSame(2, $this->thumbnailStore->prune([]));
     }
 
     public function testNothingIsDrawnForAMissingFileOrAnotherKind(): void

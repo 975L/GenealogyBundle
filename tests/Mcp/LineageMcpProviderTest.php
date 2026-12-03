@@ -1,0 +1,81 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Tests\Mcp;
+
+use c975L\ConfigBundle\Mcp\McpGuard;
+use c975L\GenealogyBundle\Mcp\LineageMcpProvider;
+use c975L\GenealogyBundle\Service\AncestorPlaces;
+use c975L\GenealogyBundle\Service\Kinship;
+use c975L\GenealogyBundle\Service\TreeStatistics;
+use c975L\GenealogyBundle\Tests\Fixtures\RefusingGuardTrait;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use Doctrine\ORM\EntityManager;
+use Mcp\Server\Exception\ToolCallException;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\TestCase;
+
+// The kinship of two people, the birthplaces of the ancestors and the figures of the tree read by an agent as members read their pages, people given by their id
+#[RequiresPhpExtension('pdo_sqlite')]
+class LineageMcpProviderTest extends TestCase
+{
+    use RefusingGuardTrait;
+
+    private EntityManager $entityManager;
+
+    protected function setUp(): void
+    {
+        $this->entityManager = TestEntityManager::withDemoTree();
+    }
+
+    private function provider(?McpGuard $guard = null): LineageMcpProvider
+    {
+        return new LineageMcpProvider(new Kinship($this->entityManager), new AncestorPlaces($this->entityManager), new TreeStatistics($this->entityManager), $guard ?? $this->createStub(McpGuard::class));
+    }
+
+    public function testTheKinshipOfTwoPeople(): void
+    {
+        $kinship = $this->provider()->kinshipOf('I5', 'I3');
+
+        $this->assertSame('uncle', $kinship['relation']);
+        $this->assertSame(['xref' => 'I5', 'name' => 'Julie MARTIN'], $kinship['person']);
+        $this->assertSame(3, $kinship['civil_degree']);
+        $this->assertSame(['I6', 'I7'], array_column($kinship['common_ancestors'], 'xref'));
+        $this->assertSame(['I3', 'I1'], array_column($kinship['other_line'], 'xref'));
+        $this->assertSame(['generations' => 4], array_intersect_key($this->provider()->kinshipOf('I12', 'I4'), ['generations' => 0]));
+    }
+
+    public function testSomeoneUnknownHasNoKinship(): void
+    {
+        $this->expectException(ToolCallException::class);
+        $this->provider()->kinshipOf('I1', 'I999');
+    }
+
+    public function testTheBirthplacesOfTheAncestors(): void
+    {
+        $ancestry = $this->provider()->placesOf('I1');
+
+        $this->assertSame(['sosa' => 2, 'xref' => 'I6', 'name' => 'Paul MARTIN', 'year' => 1952, 'place' => ['name' => 'Grenoble, France', 'latitude' => 45.1885, 'longitude' => 5.7245]], $ancestry['generations'][1]['ancestors'][0]);
+        $this->assertSame(['name' => 'Annecy, France', 'latitude' => 45.8992, 'longitude' => 6.1294, 'generations' => [2, 3, 4], 'ancestors' => 3], $ancestry['places'][2]);
+    }
+
+    public function testTheFiguresOfTheTree(): void
+    {
+        $statistics = $this->provider()->statistics();
+
+        $this->assertSame(15, $statistics['people']);
+        $this->assertSame(['xref' => 'I9', 'name' => 'Marie ROUX', 'age' => 85], $statistics['longestLives'][0]);
+    }
+
+    public function testOnlyAnEditorReadsThem(): void
+    {
+        $this->provider($this->refusingGuard())->statistics();
+    }
+}

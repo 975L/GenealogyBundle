@@ -1,0 +1,110 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Mcp;
+
+use c975L\ConfigBundle\Mcp\McpGuard;
+use c975L\ConfigBundle\Mcp\McpTool;
+use c975L\ConfigBundle\Mcp\McpToolProviderInterface;
+use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Entity\Place;
+use c975L\GenealogyBundle\Service\AncestorPlaces;
+use c975L\GenealogyBundle\Service\Kinship;
+use c975L\GenealogyBundle\Service\TreeStatistics;
+use Mcp\Server\Exception\ToolCallException;
+
+// What the tree tells beyond a sheet, read as members read it on the kinship and ancestor map pages and on « Explore »: how two people are related, where the ancestors of a person were born, and the figures of the whole tree
+class LineageMcpProvider implements McpToolProviderInterface
+{
+    public function __construct(
+        private readonly Kinship $kinship,
+        private readonly AncestorPlaces $ancestorPlaces,
+        private readonly TreeStatistics $treeStatistics,
+        private readonly McpGuard $guard,
+    ) {
+    }
+
+    public function getMcpKey(): string
+    {
+        return 'genealogy_lineage';
+    }
+
+    public function getMcpInstructions(): string
+    {
+        return 'The kinship of two people, the birthplaces of the ancestors of a person and the figures of the tree are worked out from the tree as the last import left it, as the site shows them to members.';
+    }
+
+    public function getMcpTools(): iterable
+    {
+        yield new McpTool('genealogy_kinship', 'Kinship of two people', 'How the person of the first id is related by blood to the person of the second, through their closest common ancestors: the relation (' . implode(', ', ['self', 'none', ...Kinship::RELATIONS]) . '), read as "the first is the <relation> of the second", with "generations" for a far ancestor, descendant, sibling of an ancestor or descendant of a sibling and "degree" for a cousin beyond the second; the civil degree of kinship, the generations apart of two cousins (removed), the common ancestors, and the two lines from each person up to the child of those ancestors. Spouses with no blood tie are "spouse".', $this->kinshipOf(...));
+        yield new McpTool('genealogy_ancestor_places', 'Birthplaces of the ancestors', 'Where the ancestors of a person were born, generation after generation (the person being generation 1), each with their Sosa number, birth year and place with its coordinates when known; and the places gathering them with the generations born there, the order of the first ancestor born there.', $this->placesOf(...));
+        yield new McpTool('genealogy_statistics', 'Statistics of the tree', 'The figures of the whole tree: how many people, unions and surnames, the first and last years of birth, the average age at death by century of birth, the average age of husbands and wives at marriage and the average number of children per union by century (each century named by its first year, with how many were counted), the first names of men and women and the surnames most borne, and the longest lives; a figure only counts the people whose years make it plausible.', $this->statistics(...));
+    }
+
+    // The kinship of two people, null figures left out
+    /** @return array<string, mixed> */
+    public function kinshipOf(string $xref, string $other): array
+    {
+        $this->guard->role('site-role-editor', 'This account may not read the tree.');
+        $kinship = $this->kinship->of($xref, $other) ?? throw new ToolCallException(sprintf('Nobody has the id "%s" or "%s".', $xref, $other));
+
+        return [
+            'person' => self::person($kinship['person']),
+            'other' => self::person($kinship['other']),
+            'relation' => $kinship['relation'],
+            ...array_combine(array_map(static fn (string $name): string => trim($name, '%'), array_keys($kinship['parameters'])), $kinship['parameters']),
+            'civil_degree' => $kinship['degree'],
+            'removed' => $kinship['removed'],
+            'common_ancestors' => array_map(self::person(...), $kinship['ancestors']),
+            'person_line' => array_map(self::person(...), $kinship['personLine']),
+            'other_line' => array_map(self::person(...), $kinship['otherLine']),
+        ];
+    }
+
+    // The birthplaces of the ancestors of a person
+    /** @return array<string, mixed> */
+    public function placesOf(string $xref): array
+    {
+        $this->guard->role('site-role-editor', 'This account may not read the tree.');
+        $ancestry = $this->ancestorPlaces->of($xref) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
+
+        return [
+            'person' => self::person($ancestry['person']),
+            'generations' => array_map(static fn (array $generation): array => [
+                'generation' => $generation['generation'],
+                'ancestors' => array_map(static fn (array $ancestor): array => ['sosa' => $ancestor['number'], ...self::person($ancestor['person']), 'year' => $ancestor['year'], 'place' => null === $ancestor['place'] ? null : self::place($ancestor['place'])], $generation['ancestors']),
+            ], $ancestry['generations']),
+            'places' => array_map(static fn (array $item): array => [...self::place($item['place']), 'generations' => $item['generations'], 'ancestors' => \count($item['ancestors'])], $ancestry['places']),
+        ];
+    }
+
+    // The figures of the tree, the people of the longest lives by their id
+    /** @return array<string, mixed> */
+    public function statistics(): array
+    {
+        $this->guard->role('site-role-editor', 'This account may not read the tree.');
+        $statistics = $this->treeStatistics->compute();
+        $statistics['longestLives'] = array_map(static fn (array $life): array => [...self::person($life['person']), 'age' => $life['age']], $statistics['longestLives']);
+
+        return $statistics;
+    }
+
+    /** @return array{xref: string, name: string} */
+    private static function person(Person $person): array
+    {
+        return ['xref' => $person->getXref(), 'name' => $person->getFullName()];
+    }
+
+    /** @return array{name: string, latitude: ?float, longitude: ?float} */
+    private static function place(Place $place): array
+    {
+        return ['name' => $place->getName(), 'latitude' => $place->getLatitude(), 'longitude' => $place->getLongitude()];
+    }
+}

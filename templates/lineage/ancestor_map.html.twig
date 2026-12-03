@@ -1,0 +1,50 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'chart.ancestor_map_title'|trans({'%name%': person.fullName}) %}
+
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        {# Depends on the tree alone: cached per person and language, dropped by the next import (see TreeCacheInvalidator) #}
+        {% cache 'genealogy_ancestor_map_' ~ person.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+            {% set ancestry = genealogy_ancestor_places(person.xref) %}
+            <section class="block-section genealogy-ancestor-map">
+                <div class="section-wrap">
+                    <p>{{ 'chart.ancestor_map_intro'|trans({'%name%': person.fullName}) }}</p>
+                    <p><a class="btn btn-secondary" href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'chart.kinship_back'|trans({'%name%': person.fullName}) }}</a></p>
+                </div>
+            </section>
+            {# One point per birthplace, telling how many ancestors were born there and in which generations, its marker of the colour and number of the closest of them #}
+            {% set points = ancestry.places|map(item => {
+                label: item.place.name,
+                latitude: item.place.latitude,
+                longitude: item.place.longitude,
+                text: 'chart.ancestor_map_point'|trans({'%count%': item.ancestors|length, '%generations%': item.generations|join(', ')}),
+                url: path('genealogy_place', {id: item.place.id}),
+                icon: path('genealogy_ancestor_pin', {generation: item.generations|first}),
+            }) %}
+            {{ include('@c975LUi/components/Map/Map.html.twig', {points: points, title: 'chart.ancestor_map_places'|trans, height: 'large', list: 'select', zoom: 6}) }}
+            {# Each generation in the colour of its markers, by a class since the sites' policy refuses style attributes (see AncestorPlaces::COLORS) #}
+            {% for generation in ancestry.generations|filter(generation => generation.generation > 1) %}
+                <section class="block-section genealogy-ancestor-map__generation genealogy-generation--{{ generation.tone }}" id="generation-{{ generation.generation }}">
+                    <div class="section-wrap">
+                        {# The head UiBundle's sections share, the marker of the generation before its title as the legend of the map #}
+                        <div class="section-head">
+                            <h2 class="section-title"><img class="genealogy-ancestor-map__pin" src="{{ path('genealogy_ancestor_pin', {generation: generation.generation}) }}" alt="" width="24" height="24"> {{ 'chart.reliability_generation_title'|trans({'%generation%': generation.generation}) }}</h2>
+                        </div>
+                        <ul class="genealogy-people__list">
+                            {% for ancestor in generation.ancestors %}
+                                <li>
+                                    <a href="{{ path('genealogy_person', {xref: ancestor.person.xref}) }}">{{ ancestor.person.fullName }}</a>
+                                    {% if ancestor.year %}<span class="genealogy-people__years">{{ ancestor.year }}</span>{% endif %}
+                                    · {% if ancestor.place %}<a href="{{ path('genealogy_place', {id: ancestor.place.id}) }}">{{ ancestor.place.name }}</a>{% else %}{{ 'chart.ancestor_map_unknown'|trans }}{% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </section>
+            {% endfor %}
+        {% endcache %}
+    </div>
+{% endblock %}

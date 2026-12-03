@@ -24,7 +24,7 @@
 - People, families, events, places with their coordinates, media and their transcriptions, the sources each cites, the links and godparents of a person
 - Records kept under the ids of the genealogy software (`I0001`), a person the file no longer holds being removed
 - The header of the file (the submitter's address, phone, email) never read; the address of an event read for the members only, its city becoming its place when no `PLAC` names one
-- Person sheets, a « My sheet » block leading each member to theirs, an ancestor wheel and a printable book per person, its photos and documents with their thumbnails
+- Person sheets, a « My sheet » block leading each member to theirs, an ancestor wheel, trees of all the ancestors, all the descendants or both, and a printable book per person, its photos and documents with their thumbnails
 - A search of the people, a tree around each person drawn on the site, and a yearly calendar of the births, marriages and deaths for an agenda application
 - Facts and stories about the people, written on the site, shown on their sheet
 - News of what was added to the genealogy, one written by each import that brings new people or documents
@@ -50,7 +50,7 @@ Then follow the full [installation](#installation) section below.
 ### Contents
 
 - **Setup** — [requirements](#requirements) · [installation](#installation)
-- **Using it** — [importing the tree](#importing-the-tree) · [what is read](#what-is-read) · [members' pages](#members-pages) · [ancestor wheel](#ancestor-wheel) · [facts](#facts) · [news](#news) · [home page blocks](#home-page-blocks) · [calendar](#calendar) · [MCP tools](#mcp-tools) · [media and thumbnails](#media-and-thumbnails) · [documents](#documents) · [book](#book) · [translations](#translations) · [guided projects](#guided-projects) · [what it does not contribute](#what-this-bundle-deliberately-does-not-contribute) · [AI agent skills](#ai-agent-skills)
+- **Using it** — [importing the tree](#importing-the-tree) · [what is read](#what-is-read) · [members' pages](#members-pages) · [ancestor wheel](#ancestor-wheel) · [printed trees](#printed-trees) · [kinship, ancestor map and statistics](#kinship-ancestor-map-and-statistics) · [facts](#facts) · [news](#news) · [home page blocks](#home-page-blocks) · [calendar](#calendar) · [MCP tools](#mcp-tools) · [media and thumbnails](#media-and-thumbnails) · [documents](#documents) · [book](#book) · [translations](#translations) · [guided projects](#guided-projects) · [what it does not contribute](#what-this-bundle-deliberately-does-not-contribute) · [AI agent skills](#ai-agent-skills)
 
 ---
 
@@ -79,12 +79,16 @@ Add GenealogyBundle on top of the shared [CoreBundle](https://github.com/975L/Co
 - Media (`Media`): a path kept from the media folder on, a title, and the note of the media, which is the transcription of a scanned record
 - Ids kept as the software writes them, case included (`I1` and `i1` are two people, the xref columns in `utf8mb4_bin`), any but a slash or an at sign accepted by the routes (`Person::XREF_REQUIREMENT`)
 - An import that updates each record under its id rather than emptying the tables, and removes what the file no longer holds (`GedcomImporter`), recorded with the file's sha256 (`ImportLog`)
-- A person's sheet (`/personne/{xref}`): life span, occupations, events with their dates in the reader's language, notes, close family and records, cached until the next import
+- A person's sheet (`/personne/{xref}`): how they are related to the member (`genealogy_kinship_with()`), life span, occupations, events with their dates in the reader's language, notes, close family and records, cached until the next import
 - The blocks of the bundle take a title and a text introducing them (`content`, rich text), read as one section.
 - Block « My sheet » (`genealogy_me`): the link to the member's sheet and to the tree centred on them once their account is tied to who they are in the tree (`Account`), by themselves or an administrator, the search where they find themselves otherwise, the tie erased with the account (`UserAnonymizedEvent`)
 - An ancestor wheel as a printable vector PDF, as one poster or as overlapping A4 sheets with an assembly plan (`WheelPdf`), see [ancestor wheel](#ancestor-wheel)
+- Trees of all the ancestors, all the descendants or both (hourglass) as printable vector PDF, drawn sideways, as one poster or as A4 sheets (`TreePdf`), see [printed trees](#printed-trees)
+- The kinship of two people (`/parente/{xref}`, `Kinship`): the tie named through their closest common ancestors (uncle, first cousin once removed...), its civil degree and the two lines up to those ancestors, with the member by default, see [kinship, ancestor map and statistics](#kinship-ancestor-map-and-statistics)
+- The birthplaces of a person's ancestors on UiBundle's map, each generation in its colour and number, then generation after generation (`/carte/{xref}`, `AncestorPlaces`)
+- The statistics of the tree under their title on « Explore » (`TreeStatistics`): longevity, age at marriage and children per union by century, the first names and surnames most borne, the longest lives
 - The reliability of a person's ancestors, generation after generation, from the sources the GEDCOM cites, with the dates to check, see [reliability](#reliability)
-- A printable book per person (`/livre/{xref}`): full sheet with photos, descendants and ancestors told over seven generations, every ancestor listed, drawn once then kept until the tree changes what it shows, see [book](#book)
+- A printable book per person (`/livre/{xref}`): full sheet with photos, descendants and ancestors told over seven generations (every ancestor being on the [printed tree of the ancestors](#printed-trees)), drawn once then kept until the tree changes what it shows, see [book](#book)
 - An index of the surnames (`/noms`) and of the places by first letter under their map (`/lieux`, UiBundle's map), each place with who was born, married or died there
 - A search of the people by their names or id, and of the documents by their name, every word found whatever its accents or case (`/recherche`, `PersonSearch`, `SearchText`)
 - A tree around each person on a page of its own (`/arbre/{xref}`), opened from every sheet and the block « My sheet »: three generations of ancestors above, spouses beside, children and grandchildren below, drawn on the server as an SVG (`HourglassLayout`) scrolled sideways on a phone and fitting the page on a wide screen, the given names, surname and years on three lines, each box opening the tree around its person, an arrow above or below where it goes on, with no script nor library
@@ -97,7 +101,7 @@ Add GenealogyBundle on top of the shared [CoreBundle](https://github.com/975L/Co
 - The documents of the media folder browsed by folder and searched by name, with their transcription and people, and the saves of the genealogy software downloaded, see [documents](#documents)
 - A demo dataset (UiBundle's `DemoFixtureProviderInterface`): a fictional family over four generations, read from `config/demo/tree.ged` the way a real GEDCOM is imported
 - Four back-office screens contributed to the EasyAdmin dashboard (`MenuProviderInterface`): the GEDCOM sent with the last imports beside it, the facts, the news, and the accounts tied to their sheets
-- Guided projects (`GuidedProjectProviderInterface`): importing the tree, tying an account to its sheet, writing a fact, announcing a news
+- Guided projects (`GuidedProjectProviderInterface`): importing the tree, tying an account to its sheet, writing a fact, announcing a news, composing the cover of the books, preparing everything again after an update
 - Its own `genealogy` translation catalogue, in English, French and Spanish
 - **A skill for coding agents**, shipped in the package and read straight from `vendor/` — see [AI agent skills](#ai-agent-skills)
 
@@ -155,7 +159,7 @@ Export the tree as GEDCOM 5.5.1 from any genealogy software, then send it one of
 - by FTP into `private/medias/genealogy/inbox/`: `c975l:genealogy:prepare`, scheduled every ten minutes (`GenealogyMaintenanceTaskProvider`), imports the latest `.ged` or `.zip` dropped there once left untouched for two minutes (a file still arriving is never read half written), then removes it with the older ones, a file arrived meanwhile kept for the next run; a file it refuses is set aside as `.refused`;
 - the MCP tool `genealogy_import` (`site-role-admin`), the file given whole as text.
 
-Once a new tree is imported, whichever way, the same `c975l:genealogy:prepare` (doing nothing until the next drop or import, never twice at once) draws the missing thumbnails then the members' books; `--all` runs the same pass by hand without waiting for an import. Both are kept in `private/medias/genealogy/vignettes` and `livres`, declared to the backups with the GEDCOM, the media and the saves.
+Once a new tree is imported, whichever way, the same `c975l:genealogy:prepare` (doing nothing until the next drop or import, never twice at once) draws the missing thumbnails then the members' books; `--all` runs the same pass by hand without waiting for an import: run it once after any update of the bundle that changes how a book, a sheet, a chart or a preview is drawn (its ChangeLog says so), which leaves them all to be drawn again, a member otherwise waiting on the book's page at their first click (`php bin/console c975l:genealogy:prepare --all`, about four hours for a thousand people). The same pass is asked from the dashboard tile « Prepare everything again » (Maintenance, administrators) or the MCP tool `genealogy_prepare`: both only ask it of the next scheduled run (`PreparationRequest`), within ten minutes, so that a second click changes nothing and nothing is ever drawn beside a running preparation; the tile shows « Preparation asked » until that run takes it. Both are kept in `private/medias/genealogy/vignettes` and `livres`, declared to the backups with the GEDCOM, the media and the saves.
 
 The media files the GEDCOM points to go into the media folder (`private/medias/genealogy/medias` by default), sent by FTP under the paths the GEDCOM gives, or carried with it in a GEDZIP (the zip GEDCOM 7 defines: `gedcom.ged` and its media), accepted wherever a GEDCOM is (back office, inbox, console): `GedzipReader` writes each picture, document, sound, video or transcription where its media will look for it once the GEDCOM is imported (a refused GEDZIP writes nothing), a file of the same size and checksum left alone, nothing else and nothing outside that folder. A relative media path is kept whole, an absolute one from the `genealogy-media-root` folder on; a path in sub-folders missing from the media folder is read by its file name, for a folder kept flat.
 
@@ -183,16 +187,20 @@ The media folder is named by `genealogy-media-root` (`Medias` by default): `/hom
 
 | Route | Path | What |
 | --- | --- | --- |
-| `genealogy_person` | `/personne/{xref}` | a person's sheet: life span and occupations, events, notes, parents, grandparents, brothers and sisters, unions and their children, grandchildren, records, the wheel's links |
+| `genealogy_person` | `/personne/{xref}` | a person's sheet: life span and occupations, events, notes, parents, grandparents, brothers and sisters, unions and their children, grandchildren, records, the links to the wheel, the printed trees and the interactive tree, to the kinship and, when the person has ancestors, to their map |
 | `genealogy_my_sheet` | `/ma-fiche` | the member's own sheet, for a menu link: their sheet once tied, the search of the block « My sheet » otherwise or with `?changer=1` |
 | `genealogy_claim` | `/qui-suis-je` (POST) | the member says who they are from « My sheet », then lands on their sheet |
-| `genealogy_tree` | `/arbre/{xref}` | the tree around the person as an SVG at its own size, centred on the person and moved by dragging its background, each box opening the tree around its own person, linked from every sheet and the block « My sheet » |
+| `genealogy_tree` | `/arbre/{xref}` | the tree around the person as an SVG at its own size, centred on the person and moved by dragging its background, each box opening the tree around its own person, the union years of each couple shown, a tick before a birth or marriage and after a death or divorce a record attests leading to its scan, linked from every sheet and the block « My sheet » |
 | `genealogy_tree_preview` | `/arbre/{xref}/apercu.svg` | the same tree drawn small, without names, shown among the documents of the sheet |
 | `genealogy_surnames`, `genealogy_surname` | `/noms`, `/noms/{surname}` | every surname by its first letter, then the people bearing one |
 | `genealogy_places`, `genealogy_place` | `/lieux`, `/lieu/{id}` | the located places on UiBundle's map then their list, and what happened in one place, linked from the sheets |
 | `genealogy_search` | `/recherche?q=` | the people whose names or id hold every word given, 100 at most, under the search field proposing them as the member types |
-| `genealogy_person_pdf` | `/personne/{xref}/pdf` | the sheet alone as a PDF, the sheet part of the book, kept beside the books (`fiche-{xref}-{fingerprint}.pdf`) and shown with its preview among the documents drawn |
-| `genealogy_explore` | `/explorer` | the search, the letters of the surnames, the map and the letters of the places on one page |
+| `genealogy_person_pdf` | `/personne/{xref}/pdf` | the former address of the sheet printed alone, sent for good (301) to the book, which opens with that sheet |
+| `genealogy_explore` | `/explorer` | the search, the letters of the surnames, the map and the letters of the places, and the statistics of the tree on one page |
+| `genealogy_kinship` | `/parente/{xref}?avec=` | the kinship of the person with another (`avec`), the member by default once tied to someone else, chosen by the search otherwise |
+| `genealogy_ancestor_map` | `/carte/{xref}` | the birthplaces of the person's ancestors on the map, then generation after generation |
+| `genealogy_ancestor_map_preview` | `/carte/{xref}/apercu.svg` | the birthplaces drawn small as coloured dots joined parent to child, the preview of the map's button among the documents of the sheet, kept until the next import |
+| `genealogy_ancestor_pin` | `/carte/repere/{generation}.svg` | the marker of a generation, in its colour and bearing its number, kept a week by the browser |
 
 They all need `ROLE_USER`. A sheet depends on the tree alone and is cached per person and language under the `genealogy_tree` tag, dropped by the next import (`TreeCacheInvalidator`); the block « My sheet » depends on the member and is never cached.
 
@@ -207,13 +215,32 @@ A vector PDF drawn by the bundle from any person, with no dependency (`WheelPdf`
 | Route | Path | What |
 | --- | --- | --- |
 | `genealogy_chart_wheel` | `/roue/{xref}` | one A4 page when the wheel holds there with its smallest text at 1.6 mm (about 4.5 pt) at least, reduced only as much as needed; otherwise one poster page at actual size, cropped to the drawing |
-| `genealogy_chart_wheel_sheets` | `/roue/{xref}/a4` | only for a wheel too large for one A4 page (its button left out otherwise, `genealogy_wheel_needs_sheets()`): overlapping A4 sheets with an assembly plan, portrait or landscape whichever needs fewer sheets, trimmed top and left, grey glue strips |
+| `genealogy_chart_wheel_sheets` | `/roue/{xref}/a4` | only for a wheel too large for one A4 page (its button left out otherwise, `genealogy_chart_needs_sheets(person, 'roue')`, `genealogy_wheel_needs_sheets()` kept as its alias): overlapping A4 sheets with an assembly plan, portrait or landscape whichever needs fewer sheets, trimmed top and left, grey glue strips |
 
-Both need `ROLE_USER` and are kept as PDF beside the books (`WheelStore`, `private/medias/genealogy/livres/roue-{xref}-…` and `roue-a4-{xref}-…`), named after the last import: drawn ahead for every person by `c975l:genealogy:books`, the first time they are asked for otherwise, the previous one removed. The sheet shows them, with the book, as buttons carrying their first page as a WebP (`PreviewStore`, served by `genealogy_chart_preview` on `/apercu/{roue|roue-a4|livre|fiche}/{xref}`), drawn ahead for every person of the tree by `c975l:genealogy:books` (run by the preparation after each import), the first time they are asked for otherwise, and kept in `private/medias/genealogy/vignettes/apercus`; the book's is drawn from its cover alone, whether the book itself is drawn or not. The texts are written in WinAnsi (standard Helvetica): French and Spanish accents, quotes, dashes, « × » and « · » pass, nothing outside Latin-1.
+Both need `ROLE_USER` and are kept as PDF beside the books (`ChartStore`, `private/medias/genealogy/livres/roue-{xref}-…` and `roue-a4-{xref}-…`), named after the last import: drawn ahead for every person by `c975l:genealogy:books`, the first time they are asked for otherwise, the previous one removed. The sheet shows them, with the book, as buttons carrying their first page as a WebP (`PreviewStore`, served by `genealogy_chart_preview` on `/apercu/{kind}/{xref}`, a kind of `ChartStore::KINDS` or `livre`, the version of the drawings (`genealogy_chart_version()`) in the address so that a browser never shows one drawn before), drawn ahead for every person of the tree by `c975l:genealogy:books` (run by the preparation after each import), the first time they are asked for otherwise, and kept in `private/medias/genealogy/vignettes/apercus`; the book's is drawn from its cover alone, whether the book itself is drawn or not. The texts are written in WinAnsi (standard Helvetica): French and Spanish accents, quotes, dashes, « × » and « · » pass, nothing outside Latin-1.
+
+### Printed trees
+
+Vector PDF drawn sideways by the bundle (`TreeLayout`, `TreePdf`), a generation per column: all the ancestors of a person to their right, all their descendants to their right, or both as an hourglass, the ancestors then on the left. Each box holds the given names and surname, the years, the Sosa number of an ancestor, the marriage and divorce years of an ancestor couple on the father's box, and each spouse of a descendant in a box of their own under them, with their years and those of the union, a descendant with several couples drawn once per couple, each couple leading to its own children (the person's own boxes joined by a bar on the ancestors' side of an hourglass); an ancestor coloured as on the wheel, a descendant by sex. A green tick before a birth or a marriage and after a death or a divorce tells that a record attests it, a citation of its event carrying the scan of the record (`EventActs`), and leads to its document page once the PDF is read on screen (a link annotation, on the posters and the A4 sheets alike); a date no record attests has none. Under the title of the wheel and of the trees showing Sosa numbers, a line explains them and leads to the Wikipedia article in the reader's language. Each branch is moved up as close as its generations allow to the branches above it. Someone met again by another branch (implex) is drawn alone the second time, pointing to their first Sosa number or saying their descendants are shown elsewhere in the tree.
+
+| Route | Path | What |
+| --- | --- | --- |
+| `genealogy_chart_tree` | `/arbre-pdf/{ascendants\|descendants\|sablier}/{xref}` | one A4 page when the tree holds there with its smallest text at 1.6 mm at least, one poster page at actual size otherwise |
+| `genealogy_chart_tree_sheets` | `/arbre-pdf/{ascendants\|descendants\|sablier}/{xref}/a4` | only for a tree too large for one A4 page (`genealogy_chart_needs_sheets(person, kind)`): overlapping A4 sheets with their assembly plan, as for the wheel, the columns past Z named AA, AB… |
+
+Both need `ROLE_USER`, are kept by `ChartStore` beside the wheels (`{kind}-{xref}-…`, `{kind}-a4-{xref}-…`) until the next import and drawn ahead with their previews by `c975l:genealogy:books`. The wheel and the trees share `SheetPrinter`, which prints any `ChartDrawing` on one page, one poster or A4 sheets.
 
 ### Reliability
 
 `genealogy_reliability` (`/fiabilite/{xref}`, `ROLE_USER`, reached by its address and the MCP tool) lists the ancestors of a person generation after generation, each marked by the GEDCOM alone (`AncestorReliability`): proven when a citation of their sheet, their events, their unions or the events of these carries a scan or the highest certainty (`QUAY 3`), sourced by any other citation, unsourced otherwise. A table gives per generation how many are known out of those possible and the share proven; the dates to check close the page (death before birth, a life over 110 years, a parent under 14 or a mother over 55 at the birth of the child the line goes through, a child born after the death of their mother, or more than a year after their father's). The page is cached until the next import.
+
+### Kinship, ancestor map and statistics
+
+`genealogy_kinship` names the tie of a person to another through their closest common ancestors (`Kinship`), walking up from both people over the whole tree held in memory (`FamilyTree`): the fewest generations each climbs gives the tie (parent and ancestor, child and descendant, brother or sister, half when they share one parent only, uncle or aunt, nephew or niece, cousins by degree with the generations apart), named for the sex of the person in each language, beyond the first generations by a generic name with its figures. The page also gives the civil degree of kinship (the generations of both lines added), the common couple and each line up to them; spouses with no blood tie are named as such, anybody else unrelated. A person reached twice by an implex counts by their closest tie. The other person is the one given (`?avec=`), else the member when tied to someone else, else picked by the people search, which leads there (`PersonSearch` with `kinshipOf`).
+
+`genealogy_ancestor_map` places the birthplace (birth, else christening or baptism) of every ancestor on UiBundle's map, a point per place telling how many were born there and in which generations, its marker (`genealogy_ancestor_pin`) of the colour and number of the closest of them, then lists the ancestors generation after generation with their place, each generation titled in its colour beside its marker (`AncestorPlaces::COLORS`, taken in turn). The map draws points only: the list is the content.
+
+The section « Statistics » of « Explore » works out the figures of the whole tree in PHP (`TreeStatistics`): people, unions, surnames and the years of birth spanned, the average age at death by century of birth, the average age of husbands and wives at marriage and the number of children per union by century, the first names of men and women and the surnames most borne, and the longest lives. A life counts only with both years and under 110 years, a marriage age only from 14 on (`AncestorReliability`'s thresholds). The pages need `ROLE_USER` and their figures are cached until the next import, per pair, per person or per language.
 
 ---
 
@@ -260,6 +287,9 @@ The events are coloured by what they are, on the sheets, the places, the agenda 
 | `genealogy_import_status` | when the tree was last imported and what it holds | `site-role-editor` |
 | `genealogy_account_list`, `genealogy_account_set` | the accounts tied to their sheets, and a tie set | `site-role-admin` |
 | `genealogy_import` | a GEDCOM given as text imported as on the back office | `site-role-admin` |
+| `genealogy_kinship`, `genealogy_ancestor_places`, `genealogy_statistics` | the kinship of two people with its common ancestors and lines, the birthplaces of a person's ancestors by generation, the figures of the tree (`LineageMcpProvider`) | `site-role-editor` |
+| `genealogy_person_documents` | the addresses of a person's page, book, wheel, trees and their A4 sheets when needed, and interactive tree, as the buttons of the sheet (`PrintMcpProvider`, `ChartCatalog`) | `site-role-editor` |
+| `genealogy_prepare` | the whole preparation asked for the next scheduled run, as `c975l:genealogy:prepare --all` (`PreparationRequest`), with whether one is running | `site-role-admin` |
 | `fact_list`, `fact_get`, `fact_create`, `fact_edit` | the facts, listed, read, added, written; deleting stays a human's | `site-role-editor` |
 | `news_list`, `news_get`, `news_create`, `news_edit` | the news, listed, read, added, written; deleting stays a human's | `site-role-editor` |
 | `genealogy_document_list`, `genealogy_document_get`, `genealogy_export_list` | the folders of documents, their documents or those a name finds, a document with its transcription, the saves | `site-role-editor` |
@@ -275,7 +305,7 @@ The media files stay where the server keeps them, outside the public folder: `ge
 | `genealogy_media_file` | `/document/{path}` | a media file opened by a member (`ROLE_USER`), kept privately by their browser for an hour |
 | `genealogy_media_thumbnail` | `/vignette/{path}` | its thumbnail, behind the signature `genealogy_thumbnail_url()` puts on the page rather than the session, so that a page of many thumbnails does not load the member once for each |
 
-A thumbnail (`ThumbnailStore`) is a WebP 400 pixels wide, the first page of a PDF or the picture turned upright, named after the fingerprint of its file (path, size, date): drawn the first time it is asked for, served as it is afterwards, drawn again under another name once the file changes. `bin/console c975l:genealogy:thumbnails` draws ahead the missing ones, those of the media of the tree and of the [documents](#documents), and removes those neither leads to any more, the JPEG ones drawn before the WebP ones included: run it after an import or after files are added.
+A thumbnail (`ThumbnailStore`) is a WebP 400 pixels wide for the pages, and a JPEG beside it for the books (`ThumbnailStore::FOR_BOOK`, WeasyPrint writing a WebP into a PDF as raw pixels), the first page of a PDF or the picture turned upright, named after the fingerprint of its file (path, size, date): drawn the first time it is asked for, served as it is afterwards, drawn again under another name once the file changes. `bin/console c975l:genealogy:thumbnails` draws ahead the missing ones, those of the media of the tree and of the [documents](#documents), and removes those neither leads to any more, the JPEG ones drawn before the WebP ones included: run it after an import or after files are added.
 
 ## Documents
 
@@ -318,13 +348,14 @@ The bundle speaks English, French and Spanish in its `genealogy` domain, the nar
 | Tie an account to its sheet | add a tie, pick the account, pick the person, save |
 | Write a fact | add a fact, name the person, pick their sheet, tell the fact, save |
 | Announce a news | add a news, say what was added, link where it is seen, save |
+| Compose the cover of the books | add a shared block, name it, add its text and pictures, save |
+| Prepare everything again after an update | open the dashboard, click « Prepare everything again », let the scheduled run draw |
 
 ## What this bundle deliberately does not contribute
 
 | Point | Why not |
 | --- | --- |
 | Editing the tree | the tree is edited in the genealogy software, the database being a copy of its GEDCOM |
-| Maintenance task | an import is the user's, after an export |
 | Sitemap, feeds | a family tree is private |
 | Content translation | names and places are the tree's own |
 

@@ -17,6 +17,7 @@ use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Management\GenealogyGuidedProjectProvider;
 use c975L\GenealogyBundle\Management\MenuProvider;
 use c975L\GenealogyBundle\Service\AncestorReliability;
+use c975L\GenealogyBundle\Service\Kinship;
 use c975L\GenealogyBundle\Twig\DocumentExtension;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -96,6 +97,12 @@ class TranslationKeysTest extends TestCase
         }
         foreach (AncestorReliability::ISSUES as $issue) {
             $keys[] = 'chart.reliability_issue_' . $issue;
+        }
+        // The ties the kinship page names for the sex of the person (see Kinship)
+        foreach (Kinship::RELATIONS as $relation) {
+            foreach (Kinship::SEXES as $sex) {
+                $keys[] = 'chart.kinship_' . $relation . '_' . $sex;
+            }
         }
         // The formats of the saves whose use the block tells (see DocumentExtension)
         foreach (DocumentExtension::FORMATS as $format) {

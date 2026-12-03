@@ -23,6 +23,9 @@ class ThumbnailStore
 
     public const array EXTENSIONS = ['gif', 'jpeg', 'jpg', 'pdf', 'png', 'webp'];
 
+    // The extension asked for the JPEG a book embeds: WeasyPrint writes a WebP into the PDF as raw pixels, a book weighing five times more
+    public const string FOR_BOOK = 'jpg';
+
     public function __construct(
         private readonly MediaFiles $mediaFiles,
         #[Autowire('%kernel.project_dir%/private/medias/genealogy/vignettes')]
@@ -31,14 +34,14 @@ class ThumbnailStore
     }
 
     // The thumbnail of a media file, drawn when it is missing, null when the file is missing or cannot be drawn
-    public function get(string $path): ?string
+    public function get(string $path, string $extension = 'webp'): ?string
     {
         $source = $this->mediaFiles->resolve($path);
         if (null === $source || !self::canDraw($source)) {
             return null;
         }
 
-        $thumbnail = $this->folder . '/' . $this->fingerprint($path, $source) . '.webp';
+        $thumbnail = $this->folder . '/' . $this->fingerprint($path, $source) . '.' . (self::FOR_BOOK === $extension ? self::FOR_BOOK : 'webp');
         if (!is_file($thumbnail) && !$this->draw($source, $thumbnail)) {
             return null;
         }
@@ -54,12 +57,13 @@ class ThumbnailStore
         foreach ($paths as $path) {
             $source = $this->mediaFiles->resolve($path);
             if (null !== $source) {
-                $kept[$this->fingerprint($path, $source) . '.webp'] = true;
+                $fingerprint = $this->fingerprint($path, $source);
+                $kept[$fingerprint . '.webp'] = true;
+                $kept[$fingerprint . '.' . self::FOR_BOOK] = true;
             }
         }
 
         $removed = 0;
-        // The JPEG thumbnails drawn before the WebP ones go with the rest
         foreach (glob($this->folder . '/*.{jpg,webp}', \GLOB_BRACE) ?: [] as $file) {
             if (!isset($kept[basename($file)])) {
                 unlink($file);
@@ -105,7 +109,7 @@ class ThumbnailStore
         return $image;
     }
 
-    // The picture drawn by jpeg() as a WebP, lighter for the same look, for the pages and the books
+    // The picture drawn by jpeg() as a WebP, lighter for the same look, for the pages
     /** @throws \ImagickException */
     public static function webp(string $source, int $width, int $resolution = 100): \Imagick
     {
@@ -115,13 +119,13 @@ class ThumbnailStore
         return $image;
     }
 
-    // The thumbnail drawn by webp(), written aside then moved in place so that a reader never meets half a file
+    // The thumbnail drawn as a WebP, or as a JPEG for a book, written aside then moved in place so that a reader never meets half a file
     private function draw(string $source, string $thumbnail): bool
     {
         $filesystem = new Filesystem();
         $temporary = null;
         try {
-            $image = self::webp($source, self::WIDTH);
+            $image = str_ends_with($thumbnail, '.webp') ? self::webp($source, self::WIDTH) : self::jpeg($source, self::WIDTH);
 
             $filesystem->mkdir($this->folder);
             $temporary = $filesystem->tempnam($this->folder, 'thumbnail-', '.tmp');

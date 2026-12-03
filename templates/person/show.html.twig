@@ -9,9 +9,14 @@
         {# Out of the cached sheet: the previews of the documents drawn for the person are asked for on their own address #}
         <section class="block-section genealogy-person">
             <div class="section-wrap">
-                <p class="section-eyebrow">{{ person|genealogy_years }}</p>
+                {# On the sheet of a relative of the member, how they are related, leading to the path between them #}
+                {% set me = genealogy_me() %}
+                {% set tie = me and me.xref != person.xref ? genealogy_kinship_with(person.xref, me.xref) : null %}
+                {% if tie and tie.relation != 'none' %}
+                    <p class="genealogy-person__kinship">{{ 'chart.kinship_yours'|trans({'%relation%': genealogy_kinship_key(tie.relation, person)|trans(tie.parameters)}) }} · <a href="{{ path('genealogy_kinship', {xref: person.xref}) }}">{{ 'chart.kinship_see_path'|trans }}</a></p>
+                {% endif %}
                 {# On the member's own sheet, the way to say they are someone else #}
-                {% if genealogy_me()?.xref == person.xref %}<p class="genealogy-me__tie">{{ 'label.genealogy_tied_to'|trans({'%name%': person.fullName}) }} <a href="{{ path('genealogy_my_sheet', {changer: 1}) }}" rel="nofollow">{{ 'label.genealogy_change_tie'|trans }}</a></p>{% endif %}
+                {% if me?.xref == person.xref %}<p class="genealogy-me__tie">{{ 'label.genealogy_tied_to'|trans({'%name%': person.fullName}) }} <a href="{{ path('genealogy_my_sheet', {changer: 1}) }}" rel="nofollow">{{ 'label.genealogy_change_tie'|trans }}</a></p>{% endif %}
                 {% set occupations = person.events|filter(event => 'OCCU' == event.kind and event.value)|map(event => event.value) %}
                 {% if occupations is not empty %}<p class="genealogy-person__occupations">{{ occupations|join(', ') }}</p>{% endif %}
                 {{ include('@c975LGenealogy/person/_documents.html.twig') }}

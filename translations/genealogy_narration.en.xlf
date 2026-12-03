@@ -106,6 +106,18 @@
                 <source>narration.guided_step_genealogy_news_url</source>
                 <target>Add the link if you wish.</target>
             </trans-unit>
+            <trans-unit id="2_M_lPv">
+                <source>narration.guided_step_genealogy_prepare_done</source>
+                <target>The documents will be drawn again over a few hours.</target>
+            </trans-unit>
+            <trans-unit id=".4_nhfM">
+                <source>narration.guided_step_genealogy_prepare_open</source>
+                <target>The dashboard opens.</target>
+            </trans-unit>
+            <trans-unit id="cAS72vV">
+                <source>narration.guided_step_genealogy_prepare_run</source>
+                <target>Click Prepare everything again.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -2,10 +2,6 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="en" datatype="plaintext" original="genealogy_book+intl-icu.en.xlf">
         <body>
-            <trans-unit id="CkoLqTK">
-                <source>book.all_ancestors</source>
-                <target>All the ancestors</target>
-            </trans-unit>
             <trans-unit id="rDegPFp">
                 <source>book.ancestors</source>
                 <target>Ancestors of {name}</target>
@@ -17,10 +13,6 @@
             <trans-unit id="klEec7J">
                 <source>book.at</source>
                 <target>in {place}</target>
-            </trans-unit>
-            <trans-unit id="PeZiezt">
-                <source>book.birthplace</source>
-                <target>Birthplace</target>
             </trans-unit>
             <trans-unit id="k5pZT8I">
                 <source>book.born</source>
@@ -74,10 +66,6 @@
                 <source>book.in</source>
                 <target>in {date}</target>
             </trans-unit>
-            <trans-unit id="kmtij4Q">
-                <source>book.life</source>
-                <target>Life</target>
-            </trans-unit>
             <trans-unit id="11ukSFw">
                 <source>book.married</source>
                 <target>{sex, select, F {She married} other {He married}} {spouse}{when}{where}.</target>
@@ -85,10 +73,6 @@
             <trans-unit id="dSboKrj">
                 <source>book.media</source>
                 <target>Photos and documents</target>
-            </trans-unit>
-            <trans-unit id="s9B9DQr">
-                <source>book.name</source>
-                <target>Name</target>
             </trans-unit>
             <trans-unit id="nbCrR5j">
                 <source>book.notes</source>
@@ -117,10 +101,6 @@
             <trans-unit id="2zD6c.z">
                 <source>book.sheet</source>
                 <target>Individual sheet</target>
-            </trans-unit>
-            <trans-unit id="lp91O0h">
-                <source>book.sosa</source>
-                <target>No.</target>
             </trans-unit>
             <trans-unit id="MT9_DT5">
                 <source>book.title</source>

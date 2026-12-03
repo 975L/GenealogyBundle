@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Gedcom\ImportReport;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Service\GedcomStore;
+use c975L\GenealogyBundle\Service\PreparationRequest;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -39,6 +40,8 @@ class PrepareCommandTest extends TestCase
 
     private LockFactory $lockFactory;
 
+    private PreparationRequest $preparationRequest;
+
     private CommandTester $tester;
 
     private ?ImportReport $dropped = null;
@@ -55,7 +58,8 @@ class PrepareCommandTest extends TestCase
         }
         $gedcomStore = $this->createStub(GedcomStore::class);
         $gedcomStore->method('importDropped')->willReturnCallback(fn (): ?ImportReport => $this->refused ? throw new InvalidGedcomException('Not a GEDCOM.') : $this->dropped);
-        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->lockFactory));
+        $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), $this->lockFactory);
+        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest));
         $this->tester = new CommandTester($application->find('c975l:genealogy:prepare'));
     }
 
@@ -99,6 +103,31 @@ class PrepareCommandTest extends TestCase
 
         $this->assertStringContainsString('Not a GEDCOM.', $this->tester->getDisplay());
         $this->assertCount(2, $this->ran);
+    }
+
+    // A whole preparation asked for (genealogy_prepare) runs once at the next run, as --all would; one asked while a preparation runs waits for the next
+    public function testAPreparationAskedForRunsOnce(): void
+    {
+        $this->import();
+        $this->tester->execute([]);
+        $this->preparationRequest->ask();
+        $this->assertTrue($this->preparationRequest->isAsked());
+
+        $this->tester->execute([]);
+        $this->assertCount(4, $this->ran);
+        $this->assertFalse($this->preparationRequest->isAsked());
+        $this->tester->execute([]);
+        $this->assertCount(4, $this->ran);
+
+        $lock = $this->preparationRequest->lock();
+        $lock->acquire();
+        $this->assertTrue($this->preparationRequest->isRunning());
+        $this->preparationRequest->ask();
+        $this->tester->execute([]);
+        $lock->release();
+        $this->assertFalse($this->preparationRequest->isRunning());
+        $this->tester->execute([]);
+        $this->assertCount(6, $this->ran);
     }
 
     public function testNothingRunsBesideAnotherPreparation(): void

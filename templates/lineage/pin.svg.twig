@@ -1,0 +1,5 @@
+{# The marker of a generation on the ancestor map: a pin of its colour bearing its number, every colour an attribute since a picture reads no stylesheet #}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M12 23C12 23 3 14.5 3 10a9 9 0 1 1 18 0c0 4.5-9 13-9 13z" fill="{{ color }}" stroke="#fff" stroke-width="1.5"/>
+    <text x="12" y="13.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="{{ generation > 9 ? 8 : 10 }}" font-weight="bold" fill="#fff">{{ generation }}</text>
+</svg>

@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Service\GedcomStore;
+use c975L\GenealogyBundle\Service\PreparationRequest;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -22,11 +23,10 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\Lock\LockFactory;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 
-// Imports the GEDCOM dropped in the inbox, then prepares what the members would otherwise wait for once a tree is imported, whichever way it came: the thumbnails, then the books; run on a cadence, it does nothing until the next drop or import
+// Imports the GEDCOM dropped in the inbox, then prepares what the members would otherwise wait for once a tree is imported, whichever way it came, or once a whole preparation is asked for (PreparationRequest): the thumbnails, then the books; run on a cadence, it does nothing until the next drop, import or request
 #[AsCommand(
     name: 'c975l:genealogy:prepare',
     description: 'Imports the GEDCOM dropped in the inbox, then draws the thumbnails and the books once a tree is imported'
@@ -40,7 +40,7 @@ class PrepareCommand extends Command
         private readonly GedcomStore $gedcomStore,
         private readonly EntityManagerInterface $entityManager,
         private readonly CacheInterface $cache,
-        private readonly LockFactory $lockFactory,
+        private readonly PreparationRequest $preparationRequest,
     ) {
         parent::__construct();
     }
@@ -56,20 +56,22 @@ class PrepareCommand extends Command
         $dropped = $this->importDropped($io);
         $import = $this->entityManager->getRepository(ImportLog::class)->findOneBy([], ['id' => \SortDirection::Descending])?->getId();
         $prepared = $this->cache->get(self::CACHE_KEY, static fn (ItemInterface $item): int => 0);
-        if (null === $import || (!$dropped && !$input->getOption('all') && $prepared === $import)) {
+        if (null === $import || (!$dropped && !$input->getOption('all') && !$this->preparationRequest->isAsked() && $prepared === $import)) {
             $io->success('Nothing dropped nor imported since the last preparation, nothing done.');
 
             return Command::SUCCESS;
         }
 
         // A first preparation outlasts the cadence it runs on: the next run leaves it to finish rather than draw the same files beside it
-        $lock = $this->lockFactory->createLock('c975l-genealogy-prepare', 7200);
+        $lock = $this->preparationRequest->lock();
         if (!$lock->acquire()) {
             $io->success('A preparation is already running, nothing done.');
 
             return Command::SUCCESS;
         }
 
+        // A whole preparation asked for (genealogy_prepare) is taken now, one asked from here on left to the next run
+        $this->preparationRequest->take();
         try {
             foreach (['c975l:genealogy:thumbnails', 'c975l:genealogy:books'] as $name) {
                 $command = $this->getApplication()?->find($name) ?? throw new \LogicException(\sprintf('No command "%s".', $name));

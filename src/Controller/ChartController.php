@@ -10,8 +10,8 @@
 
 namespace c975L\GenealogyBundle\Controller;
 
+use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Chart\PreviewStore;
-use c975L\GenealogyBundle\Chart\WheelStore;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\UiBundle\Service\PrivateFileResponseFactoryInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -21,7 +21,7 @@ use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// The ancestor wheel of a person as a PDF to print, either as one poster or as A4 sheets to put together, the previews of the documents drawn for a person, and how well these ancestors are proven
+// The ancestor wheel and the trees of a person as PDF to print, either as one poster or as A4 sheets to put together, the previews of the documents drawn for a person, and how well these ancestors are proven
 #[IsGranted('ROLE_USER')]
 class ChartController extends AbstractController
 {
@@ -30,7 +30,7 @@ class ChartController extends AbstractController
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
-        private readonly WheelStore $wheelStore,
+        private readonly ChartStore $chartStore,
         private readonly PreviewStore $previewStore,
         private readonly PrivateFileResponseFactoryInterface $privateFileResponseFactory,
     ) {
@@ -45,7 +45,7 @@ class ChartController extends AbstractController
     )]
     public function wheel(string $xref): Response
     {
-        return $this->storedWheel(WheelStore::WHEEL, $xref, 'roue-' . $xref . '.pdf');
+        return $this->stored(ChartStore::WHEEL, $xref, 'roue-' . $xref . '.pdf');
     }
 
     // SHEETS - an assembly plan, then the A4 sheets that overlap
@@ -57,7 +57,31 @@ class ChartController extends AbstractController
     )]
     public function wheelSheets(string $xref): Response
     {
-        return $this->storedWheel(WheelStore::WHEEL_SHEETS, $xref, 'roue-' . $xref . '-a4.pdf');
+        return $this->stored(ChartStore::WHEEL_SHEETS, $xref, 'roue-' . $xref . '-a4.pdf');
+    }
+
+    // TREE - all the ancestors, all the descendants or both of a person, drawn sideways on one page
+    #[Route(
+        '/arbre-pdf/{kind}/{xref}',
+        name: 'genealogy_chart_tree',
+        requirements: ['kind' => 'ascendants|descendants|sablier', 'xref' => Person::XREF_REQUIREMENT],
+        methods: ['GET']
+    )]
+    public function tree(string $kind, string $xref): Response
+    {
+        return $this->stored($kind, $xref, $kind . '-' . $xref . '.pdf');
+    }
+
+    // TREE SHEETS - an assembly plan, then the A4 sheets that overlap
+    #[Route(
+        '/arbre-pdf/{kind}/{xref}/a4',
+        name: 'genealogy_chart_tree_sheets',
+        requirements: ['kind' => 'ascendants|descendants|sablier', 'xref' => Person::XREF_REQUIREMENT],
+        methods: ['GET']
+    )]
+    public function treeSheets(string $kind, string $xref): Response
+    {
+        return $this->stored($kind . ChartStore::SHEETS, $xref, $kind . '-' . $xref . '-a4.pdf');
     }
 
     // RELIABILITY - the ancestors generation after generation, each marked by how well the sources prove them, and the dates to check
@@ -74,11 +98,11 @@ class ChartController extends AbstractController
         return $this->render('@c975LGenealogy/reliability/reliability.html.twig', ['person' => $person]);
     }
 
-    // PREVIEW - the first page of the wheel, of its A4 plan or of the book, shown on the button leading to it; a book not drawn yet gives an empty picture, never kept, rather than a broken one
+    // PREVIEW - the first page of the wheel, of a tree, of their A4 plans or of the book, shown on the button leading to it; a book not drawn yet gives an empty picture, never kept, rather than a broken one
     #[Route(
         '/apercu/{kind}/{xref}',
         name: 'genealogy_chart_preview',
-        requirements: ['kind' => 'roue|roue-a4|livre|fiche', 'xref' => Person::XREF_REQUIREMENT],
+        requirements: ['kind' => 'roue|roue-a4|ascendants|ascendants-a4|descendants|descendants-a4|sablier|sablier-a4|livre', 'xref' => Person::XREF_REQUIREMENT],
         methods: ['GET']
     )]
     public function preview(string $kind, string $xref): Response
@@ -96,11 +120,11 @@ class ChartController extends AbstractController
         return $response;
     }
 
-    // A wheel kept as PDF, drawn the first time it is asked for after an import, opened in the browser under its file name
-    private function storedWheel(string $kind, string $xref, string $fileName): Response
+    // A chart kept as PDF, drawn the first time it is asked for after an import, opened in the browser under its file name
+    private function stored(string $kind, string $xref, string $fileName): Response
     {
-        $wheel = $this->wheelStore->get($kind, $xref) ?? throw $this->createNotFoundException();
+        $chart = $this->chartStore->get($kind, $xref) ?? throw $this->createNotFoundException();
 
-        return $this->privateFileResponseFactory->createInlineResponse($wheel, $fileName) ?? throw $this->createNotFoundException();
+        return $this->privateFileResponseFactory->createInlineResponse($chart, $fileName) ?? throw $this->createNotFoundException();
     }
 }

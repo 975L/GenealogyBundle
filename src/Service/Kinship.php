@@ -1,0 +1,189 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Service;
+
+use c975L\GenealogyBundle\Book\FamilyTree;
+use c975L\GenealogyBundle\Entity\Person;
+use Doctrine\ORM\EntityManagerInterface;
+
+// How a person is related to another by blood, through their closest common ancestors, read from the whole tree: the generations each climbs to them, the two lines down from them, the name of the tie and its civil degree; spouses are named as such, anybody else as unrelated
+class Kinship
+{
+    // The ties named, each with a translation key per sex of the person ("chart.kinship_<tie>_<m|f|u>"), beside "self" and "none" told by a sentence of their own
+    public const array RELATIONS = [
+        'spouse',
+        'parent', 'grandparent', 'great_grandparent', 'ancestor',
+        'child', 'grandchild', 'great_grandchild', 'descendant',
+        'sibling', 'half_sibling',
+        'uncle', 'grand_uncle', 'great_grand_uncle', 'sibling_of_ancestor',
+        'nephew', 'grand_nephew', 'great_grand_nephew', 'descendant_of_sibling',
+        'cousin_1', 'cousin_2', 'cousin',
+    ];
+
+    // The suffixes of the keys by the sex of the person named
+    public const array SEXES = ['m', 'f', 'u'];
+
+    public function __construct(
+        private readonly EntityManagerInterface $entityManager,
+    ) {
+    }
+
+    // The tie between the people of these ids, null when the tree holds either of them not
+    /** @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}|null */
+    public function of(string $xref, string $otherXref): ?array
+    {
+        $tree = FamilyTree::load($this->entityManager);
+        $person = $tree->get($xref);
+        $other = $tree->get($otherXref);
+
+        return null === $person || null === $other ? null : self::between($person, $other, $tree);
+    }
+
+    // The tie of a person to another: "person is the <relation> of other"
+    /** @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>} */
+    public static function between(Person $person, Person $other, FamilyTree $tree): array
+    {
+        $tie = ['person' => $person, 'other' => $other, 'relation' => 'none', 'parameters' => [], 'degree' => null, 'removed' => 0, 'ancestors' => [], 'personLine' => [], 'otherLine' => []];
+        if ($person === $other) {
+            return ['relation' => 'self'] + $tie;
+        }
+
+        $common = self::closest(self::ascend($person), self::ascend($other));
+        if (null === $common) {
+            $spouses = array_filter($tree->unions($person), static fn (array $union): bool => $union['spouse'] === $other);
+
+            return ['relation' => [] === $spouses ? 'none' : 'spouse'] + $tie;
+        }
+
+        [$up, $down] = [$common['up'], $common['down']];
+        $half = 1 === $up && 1 === $down && 1 === \count($common['ancestors']) && self::hasBothParents($person) && self::hasBothParents($other);
+        [$relation, $parameters] = self::name($up, $down, $half);
+
+        return [
+            'relation' => $relation,
+            'parameters' => $parameters,
+            'degree' => $up + $down,
+            'removed' => $up >= 2 && $down >= 2 ? abs($up - $down) : 0,
+            'ancestors' => $common['ancestors'],
+            'personLine' => $common['personLine'],
+            'otherLine' => $common['otherLine'],
+        ] + $tie;
+    }
+
+    // Every ancestor of a person, the person included, by object id: the fewest generations up to them and the child they were reached through; one met again is kept where first met, a tree where someone is their own ancestor ending there
+    /** @return array<int, array{person: Person, depth: int, via: ?int}> */
+    private static function ascend(Person $person): array
+    {
+        $reached = [spl_object_id($person) => ['person' => $person, 'depth' => 0, 'via' => null]];
+        $queue = [$person];
+        while (null !== $current = array_shift($queue)) {
+            $id = spl_object_id($current);
+            foreach ([$current->getFather(), $current->getMother()] as $parent) {
+                if (null !== $parent && !isset($reached[spl_object_id($parent)])) {
+                    $reached[spl_object_id($parent)] = ['person' => $parent, 'depth' => $reached[$id]['depth'] + 1, 'via' => $id];
+                    $queue[] = $parent;
+                }
+            }
+        }
+
+        return $reached;
+    }
+
+    // The closest common ancestors, the couple whose lines part there, with the generations each person climbs to them and the two lines down to the people; null when they share none
+    /**
+     * @param array<int, array{person: Person, depth: int, via: ?int}> $mine
+     * @param array<int, array{person: Person, depth: int, via: ?int}> $theirs
+     *
+     * @return array{up: int, down: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}|null
+     */
+    private static function closest(array $mine, array $theirs): ?array
+    {
+        $best = null;
+        foreach (array_intersect_key($mine, $theirs) as $id => $ancestor) {
+            $distance = $ancestor['depth'] + $theirs[$id]['depth'];
+            if (null === $best || $distance < $best[0]) {
+                $best = [$distance, $id];
+            }
+        }
+        if (null === $best) {
+            return null;
+        }
+
+        $first = $best[1];
+        $ancestors = [];
+        foreach (array_intersect_key($mine, $theirs) as $id => $ancestor) {
+            if ($ancestor['depth'] === $mine[$first]['depth'] && $theirs[$id]['depth'] === $theirs[$first]['depth'] && $ancestor['via'] === $mine[$first]['via'] && $theirs[$id]['via'] === $theirs[$first]['via']) {
+                $ancestors[] = $ancestor['person'];
+            }
+        }
+
+        return [
+            'up' => $mine[$first]['depth'],
+            'down' => $theirs[$first]['depth'],
+            'ancestors' => $ancestors,
+            'personLine' => self::line($mine, $mine[$first]['via']),
+            'otherLine' => self::line($theirs, $theirs[$first]['via']),
+        ];
+    }
+
+    // The line from a person up to the child of the common ancestors, the person first
+    /**
+     * @param array<int, array{person: Person, depth: int, via: ?int}> $reached
+     *
+     * @return list<Person>
+     */
+    private static function line(array $reached, ?int $id): array
+    {
+        $line = [];
+        for (; null !== $id; $id = $reached[$id]['via']) {
+            $line[] = $reached[$id]['person'];
+        }
+
+        return array_reverse($line);
+    }
+
+    // The name of a tie from the generations the person climbs (up) and the other climbs (down) to their common ancestors, with the figures it reads
+    /** @return array{0: string, 1: array<string, int>} */
+    public static function name(int $up, int $down, bool $half): array
+    {
+        return match (true) {
+            0 === $up => self::step($down, ['parent', 'grandparent', 'great_grandparent'], 'ancestor', $down),
+            0 === $down => self::step($up, ['child', 'grandchild', 'great_grandchild'], 'descendant', $up),
+            1 === $up && 1 === $down => [$half ? 'half_sibling' : 'sibling', []],
+            1 === $up => self::step($down - 1, ['uncle', 'grand_uncle', 'great_grand_uncle'], 'sibling_of_ancestor', $down - 1),
+            1 === $down => self::step($up - 1, ['nephew', 'grand_nephew', 'great_grand_nephew'], 'descendant_of_sibling', $up - 1),
+            default => self::cousin(min($up, $down) - 1),
+        };
+    }
+
+    // A tie named for its first generations, by a generic name beyond
+    /**
+     * @param list<string> $names
+     *
+     * @return array{0: string, 1: array<string, int>}
+     */
+    private static function step(int $generations, array $names, string $beyond, int $count): array
+    {
+        return isset($names[$generations - 1]) ? [$names[$generations - 1], []] : [$beyond, ['%generations%' => $count]];
+    }
+
+    // Cousins named by the generations to their common ancestors: first and second cousins by name, beyond by degree
+    /** @return array{0: string, 1: array<string, int>} */
+    private static function cousin(int $degree): array
+    {
+        return $degree <= 2 ? ['cousin_' . $degree, []] : ['cousin', ['%degree%' => $degree]];
+    }
+
+    private static function hasBothParents(Person $person): bool
+    {
+        return null !== $person->getFather() && null !== $person->getMother();
+    }
+}

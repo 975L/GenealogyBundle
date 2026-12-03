@@ -11,9 +11,10 @@
 namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Book\FamilyTree;
+use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 
-// The tree around a person laid out as an hourglass, in pixels for an SVG: three generations of ancestors above, the person and their spouses in the middle, children and grandchildren below, each box holding the given names, the surname and the years on three lines, as wide as the longest of them, an arrow when the tree goes on beyond it, and the lines joining parents to children
+// The tree around a person laid out as an hourglass, in pixels for an SVG: three generations of ancestors above, the person and their spouses in the middle, children and grandchildren below, each box holding the given names, the surname and the years on three lines, as wide as the longest of them, an arrow when the tree goes on beyond it, the lines joining parents to children, and where the union of each couple shown is told
 class HourglassLayout
 {
     // The narrowest and widest a box gets, its width being that of the longest given names or surname of the drawing, and its height for the three lines
@@ -41,8 +42,8 @@ class HourglassLayout
     // Room around the drawing, for the arrows above the farthest ancestors and below the last descendants
     private const int MARGIN = 20;
 
-    // The boxes and the lines of the tree, and the size of the drawing
-    /** @return array{width: int, height: int, boxWidth: int, boxHeight: int, boxes: list<array{x: int, y: int, person: Person, role: string, up: bool, down: bool, given: string, surname: string}>, links: list<array{path: string, spouse: bool}>} */
+    // The boxes and the lines of the tree, the unions of its couples (the parents of each ancestor on the line joining them, a spouse's under their box), and the size of the drawing
+    /** @return array{width: int, height: int, boxWidth: int, boxHeight: int, boxes: list<array{x: int, y: int, person: Person, role: string, up: bool, down: bool, given: string, surname: string}>, links: list<array{path: string, spouse: bool}>, unions: list<array{x: int, y: int, family: Family}>} */
     public static function of(Person $person, FamilyTree $tree): array
     {
         $ancestors = $tree->ancestors($person);
@@ -60,11 +61,11 @@ class HourglassLayout
                 continue;
             }
             $width = $span / 2 ** $generation;
-            $slots[] = ['slot' => ($number - 2 ** $generation + 0.5) * $width - $span / 2, 'row' => $above - $generation, 'person' => $ancestor, 'role' => 0 === $generation ? 'root' : 'ancestor', 'number' => $number, 'up' => $generation === $above && self::hasParents($ancestor), 'down' => false];
+            $slots[] = ['slot' => ($number - 2 ** $generation + 0.5) * $width - $span / 2, 'row' => $above - $generation, 'person' => $ancestor, 'role' => 0 === $generation ? 'root' : 'ancestor', 'number' => $number, 'up' => $generation === $above && self::hasParents($ancestor), 'down' => false, 'family' => null];
         }
         foreach ($tree->unions($person) as $index => $union) {
             if (null !== $union['spouse']) {
-                $slots[] = ['slot' => $index + 1, 'row' => $above, 'person' => $union['spouse'], 'role' => 'spouse', 'number' => null, 'up' => self::hasParents($union['spouse']), 'down' => false];
+                $slots[] = ['slot' => $index + 1, 'row' => $above, 'person' => $union['spouse'], 'role' => 'spouse', 'number' => null, 'up' => self::hasParents($union['spouse']), 'down' => false, 'family' => $union['family']];
             }
         }
         [$descendants, $links] = self::descendants($person, $tree, $above);
@@ -79,10 +80,14 @@ class HourglassLayout
 
         $boxes = [];
         $centres = [];
+        $unions = [];
         foreach ($slots as $slot) {
             $boxes[] = ['x' => $x($slot['slot']), 'y' => $y($slot['row']), 'person' => $slot['person'], 'role' => $slot['role'], 'up' => $slot['up'], 'down' => $slot['down'], ...self::lines($slot['person'], $boxWidth)];
             if (null !== $slot['number']) {
                 $centres[$slot['number']] = [$x($slot['slot']) + $boxWidth / 2, $y($slot['row'])];
+            }
+            if (null !== $slot['family']) {
+                $unions[] = ['x' => (int) ($x($slot['slot']) + $boxWidth / 2), 'y' => $y($slot['row']) + self::BOX_HEIGHT + 14, 'family' => $slot['family']];
             }
         }
 
@@ -93,11 +98,12 @@ class HourglassLayout
             'boxHeight' => self::BOX_HEIGHT,
             'boxes' => $boxes,
             'links' => [...self::ancestorLinks($centres), ...self::spouseLinks($boxes, $boxWidth), ...array_map(static fn (array $link): array => ['path' => self::path($link[0], $link[1], $x, $y, $boxWidth), 'spouse' => false], $links)],
+            'unions' => [...$unions, ...self::parentUnions($centres, $ancestors)],
         ];
     }
 
     // The children and grandchildren of the person, a child above the middle of their own children, and the links from each parent down to theirs
-    /** @return array{0: list<array{slot: float, row: int, person: Person, role: string, number: null, up: bool, down: bool}>, 1: list<array{0: array{float, int}, 1: list<array{float, int}>}>} */
+    /** @return array{0: list<array{slot: float, row: int, person: Person, role: string, number: null, up: bool, down: bool, family: null}>, 1: list<array{0: array{float, int}, 1: list<array{float, int}>}>} */
     private static function descendants(Person $person, FamilyTree $tree, int $row): array
     {
         $children = $tree->children($person);
@@ -108,11 +114,11 @@ class HourglassLayout
         $childCentres = [];
         foreach ($children as $index => $child) {
             $centre = $start + $widths[$index] / 2;
-            $slots[] = ['slot' => $centre, 'row' => $row + 1, 'person' => $child, 'role' => 'descendant', 'number' => null, 'up' => false, 'down' => false];
+            $slots[] = ['slot' => $centre, 'row' => $row + 1, 'person' => $child, 'role' => 'descendant', 'number' => null, 'up' => false, 'down' => false, 'family' => null];
             $childCentres[] = [$centre, $row + 1];
             $grandCentres = [];
             foreach ($tree->children($child) as $offset => $grandchild) {
-                $slots[] = ['slot' => $start + $offset + 0.5, 'row' => $row + 2, 'person' => $grandchild, 'role' => 'descendant', 'number' => null, 'up' => false, 'down' => [] !== $tree->children($grandchild)];
+                $slots[] = ['slot' => $start + $offset + 0.5, 'row' => $row + 2, 'person' => $grandchild, 'role' => 'descendant', 'number' => null, 'up' => false, 'down' => [] !== $tree->children($grandchild), 'family' => null];
                 $grandCentres[] = [$start + $offset + 0.5, $row + 2];
             }
             if ([] !== $grandCentres) {
@@ -146,6 +152,26 @@ class HourglassLayout
         }
 
         return $path;
+    }
+
+    // The union of the parents of each ancestor shown under them, told on the line joining them
+    /**
+     * @param array<int, array{float|int, int}> $centres
+     * @param array<int, Person>                $ancestors
+     *
+     * @return list<array{x: int, y: int, family: Family}>
+     */
+    private static function parentUnions(array $centres, array $ancestors): array
+    {
+        $unions = [];
+        foreach ($centres as $number => [$centre, $top]) {
+            $family = $ancestors[$number]->getParentFamily();
+            if (null !== $family && (isset($centres[2 * $number]) || isset($centres[2 * $number + 1]))) {
+                $unions[] = ['x' => (int) $centre, 'y' => (int) ($top - self::GAP_Y / 2 - 5), 'family' => $family];
+            }
+        }
+
+        return $unions;
     }
 
     // A line from each ancestor shown up to their father and mother, turning halfway between the rows

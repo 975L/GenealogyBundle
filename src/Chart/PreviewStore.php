@@ -16,27 +16,25 @@ use c975L\GenealogyBundle\Media\ThumbnailStore;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 
-// The first page of the documents the bundle draws for a person, shown on the buttons leading to them: the wheel as one poster, its A4 assembly plan, the cover of the book, drawn alone whether the book is or not. Drawn the first time it is asked for as a WebP, named after the file or the cover it shows, the previous one of the same person removed
+// The first page of the documents the bundle draws for a person, shown on the buttons leading to them: the wheel and the trees as one poster, their A4 assembly plans, the cover of the book, drawn alone whether the book is or not. Drawn the first time it is asked for as a WebP, named after the file or the cover it shows, the previous one of the same person removed
 class PreviewStore
 {
-    public const string WHEEL = WheelStore::WHEEL;
+    public const string WHEEL = ChartStore::WHEEL;
 
-    public const string WHEEL_SHEETS = WheelStore::WHEEL_SHEETS;
+    public const string WHEEL_SHEETS = ChartStore::WHEEL_SHEETS;
 
     public const string BOOK = 'livre';
 
-    public const string SHEET = 'fiche';
-
-    public const array KINDS = [self::WHEEL, self::WHEEL_SHEETS, self::BOOK, self::SHEET];
+    public const array KINDS = [...ChartStore::KINDS, self::BOOK];
 
     // Raised whenever the way a preview is drawn changes
-    private const int VERSION = 3;
+    private const int VERSION = 4;
 
     // Twice the widest a preview is shown at, the width the shop and the catalog list their pictures at
     private const int WIDTH = 430;
 
     public function __construct(
-        private readonly WheelStore $wheelStore,
+        private readonly ChartStore $chartStore,
         private readonly BookStore $bookStore,
         #[Autowire('%kernel.project_dir%/private/medias/genealogy/vignettes/apercus')]
         private readonly string $folder,
@@ -52,8 +50,7 @@ class PreviewStore
 
         $source = match ($kind) {
             self::BOOK => $this->bookStore->cover($xref),
-            self::SHEET => $this->stored($this->bookStore->sheet($xref)),
-            default => $this->stored($this->wheelStore->get($kind, $xref)),
+            default => $this->stored($this->chartStore->get($kind, $xref)),
         };
         if (null === $source) {
             return null;
@@ -63,7 +60,7 @@ class PreviewStore
         return is_file($preview) || $this->draw($source['pdf'], $preview, $kind, $xref) ? $preview : null;
     }
 
-    // A PDF kept by the books or the wheels, named after its own file
+    // A PDF kept by the charts, named after its own file
     /** @return array{fingerprint: string, pdf: \Closure(): string}|null */
     private function stored(?string $pdf): ?array
     {

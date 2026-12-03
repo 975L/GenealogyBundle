@@ -59,9 +59,9 @@ class MembersPagesTest extends TestCase
         $person->getEvents()->first()?->setAddress('1 Main street, 00001');
         $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => [$fact]]);
 
-        $this->assertStringContainsString('1921 – 1999', $html);
-        $this->assertStringContainsString('href="/genealogy_person_pdf/I8"', $html);
-        $this->assertStringContainsString('src="/genealogy_chart_preview/fiche/I8"', $html);
+        // The years read in the life, never repeated above the sheet
+        $this->assertStringNotContainsString('section-eyebrow', $html);
+        $this->assertStringNotContainsString('genealogy_person_pdf', $html);
         $this->assertStringContainsString('href="/genealogy_tree/I8"', $html);
         $this->assertStringContainsString('src="/genealogy_tree_preview/I8"', $html);
         $this->assertStringContainsString('3 avril 1921', $html);
@@ -69,6 +69,10 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Opened his own workshop after the war', $html);
         $this->assertStringContainsString('href="/genealogy_person/I12"', $html);
         $this->assertStringContainsString('href="/genealogy_chart_wheel/I8"', $html);
+        $this->assertStringContainsString('href="/genealogy_chart_tree/I8/ascendants"', $html);
+        $this->assertStringContainsString('src="/genealogy_chart_preview/sablier/I8/', $html);
+        $this->assertStringNotContainsString('genealogy_chart_tree_sheets', $html);
+        $this->assertStringContainsString('Arbre interactif', $html);
         $this->assertStringContainsString('Petits-enfants', $html);
         $this->assertStringContainsString('href="/genealogy_book/I8"', $html);
         $this->assertStringContainsString('href="/genealogy_media_file/Photos/item-1.jpg"', $html);
@@ -81,14 +85,41 @@ class MembersPagesTest extends TestCase
         $this->assertStringNotContainsString('genealogy_my_sheet', $html);
         $this->assertStringNotContainsString('genealogy_reliability', $html);
         $this->assertStringContainsString('1 Main street, 00001', $html);
+        // The kinship with anybody, and the map of the ancestors for a person who has some
+        $this->assertStringNotContainsString('genealogy-person__kinship', $html);
+        $this->assertStringContainsString('href="/genealogy_ancestor_map/I8"', $html);
+        $this->assertStringContainsString('src="/genealogy_ancestor_map_preview/I8"', $html);
+        $parentless = $this->person('I2');
+        $this->assertStringNotContainsString('genealogy_ancestor_map', $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $parentless, 'circle' => new FamilyCircle($this->entityManager)->of($parentless), 'facts' => []]));
 
         $twig = TestTwig::create(null, $this->entityManager);
         $twig->addGlobal('test_me', $person);
         $own = $twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
         $this->assertStringContainsString('href="/genealogy_my_sheet/1"', $own);
+        $this->assertStringNotContainsString('genealogy-person__kinship', $own);
+
+        // On the sheet of a relative of the member, how they are related and the path between them
+        $twig->addGlobal('test_me', $this->person('I3'));
+        $relative = $twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
+        $this->assertStringContainsString('Votre lien : l&#039;arrière-grand-père', $relative);
+        $this->assertStringContainsString('href="/genealogy_kinship/I8"', $relative);
     }
 
     // The sources cited, a website's one linked by its site without the referrer, the links and the associations, a source unknown to the tree keeping its page
+    // A tree holding the person alone left out: no descendants nor hourglass without children, no ancestors nor hourglass without parents
+    public function testTheTreesHoldingThePersonAloneAreLeftOut(): void
+    {
+        $childless = $this->twig->render('@c975LGenealogy/person/_documents.html.twig', ['person' => $this->person('I3')]);
+        $parentless = $this->twig->render('@c975LGenealogy/person/_documents.html.twig', ['person' => $this->person('I11')]);
+
+        $this->assertStringContainsString('href="/genealogy_chart_tree/I3/ascendants"', $childless);
+        $this->assertStringNotContainsString('/I3/descendants"', $childless);
+        $this->assertStringNotContainsString('/I3/sablier"', $childless);
+        $this->assertStringContainsString('href="/genealogy_chart_tree/I11/descendants"', $parentless);
+        $this->assertStringNotContainsString('/I11/ascendants"', $parentless);
+        $this->assertStringNotContainsString('/I11/sablier"', $parentless);
+    }
+
     public function testTheSourcesLinksAndAssociationsOfASheet(): void
     {
         $person = $this->person('I8');
@@ -156,6 +187,52 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Dates à vérifier', $html);
     }
 
+    // The kinship page: the tie named for the sex of the person, the common ancestors and the two lines, the search to compare with someone else; the search alone when nobody is chosen
+    public function testTheKinshipOfTwoPeople(): void
+    {
+        $html = $this->twig->render('@c975LGenealogy/lineage/kinship.html.twig', ['person' => $this->person('I5'), 'other' => $this->person('I3'), 'query' => '']);
+
+        $this->assertStringContainsString('Julie MARTIN est la tante de Hugo MARTIN.', $html);
+        $this->assertStringContainsString('Degré de parenté en droit civil : 3', $html);
+        $this->assertStringContainsString('La lignée de Hugo MARTIN', $html);
+        $this->assertStringContainsString('href="/genealogy_person/I6"', $html);
+        $this->assertStringContainsString('action="/genealogy_kinship/I5"', $html);
+
+        $unrelated = $this->twig->render('@c975LGenealogy/lineage/kinship.html.twig', ['person' => $this->person('I2'), 'other' => $this->person('I7'), 'query' => '']);
+        $this->assertStringContainsString('aucun lien de sang entre Claire BERNARD et Anne PETIT', $unrelated);
+
+        $choosing = $this->twig->render('@c975LGenealogy/lineage/kinship.html.twig', ['person' => $this->person('I5'), 'other' => null, 'query' => 'petit']);
+        $this->assertStringNotContainsString('genealogy-kinship__tie', $choosing);
+        $this->assertStringContainsString('href="/genealogy_kinship/I5/I7"', $choosing);
+    }
+
+    // The ancestor map: a point per birthplace, then the ancestors generation after generation with their place
+    public function testTheAncestorMap(): void
+    {
+        $html = $this->twig->render('@c975LGenealogy/lineage/ancestor_map.html.twig', ['person' => $this->person('I1')]);
+
+        $this->assertStringContainsString('ui-map', $html);
+        $this->assertStringContainsString('3 ancêtre(s), génération(s) 2, 3, 4', $html);
+        // Each place marked in the colour and number of its closest generation, each generation titled in its colour
+        $this->assertStringContainsString('/genealogy_ancestor_pin/2', $html);
+        $this->assertStringContainsString('genealogy-generation--3" id="generation-3"', $html);
+        $this->assertStringNotContainsString('style=', $html);
+        $this->assertStringContainsString('id="generation-4"', $html);
+        $this->assertStringNotContainsString('id="generation-1"', $html);
+    }
+
+    // The statistics under their title on « Explore »: the figures, the tables by century and the names most borne
+    public function testTheStatistics(): void
+    {
+        $html = $this->twig->render('@c975LGenealogy/directory/explore.html.twig', ['letters' => ['M'], 'places' => [], 'placeLetters' => []]);
+
+        $this->assertStringContainsString('15 personne(s)', $html);
+        $this->assertStringContainsString('1900–1999', $html);
+        $this->assertStringContainsString('81,6', $html);
+        $this->assertStringContainsString('href="/genealogy_surname/MARTIN"', $html);
+        $this->assertStringContainsString('85 ans', $html);
+    }
+
     public function testTheSearch(): void
     {
         $html = $this->twig->render('@c975LGenealogy/search/search.html.twig', ['query' => 'martin', 'people' => new PersonSearch($this->entityManager)->search('martin', 2), 'limit' => 2]);
@@ -180,6 +257,7 @@ class MembersPagesTest extends TestCase
         $this->assertLessThan(strpos($html, 'ui-map'), strpos($html, '/genealogy_places/#lettre-G'));
 
         $empty = $this->twig->render('@c975LGenealogy/directory/explore.html.twig', ['letters' => [], 'places' => [], 'placeLetters' => []]);
+        $this->assertStringNotContainsString('genealogy-statistics', $empty);
         $this->assertStringNotContainsString('genealogy-surnames', $empty);
         $this->assertStringNotContainsString('genealogy-places', $empty);
     }

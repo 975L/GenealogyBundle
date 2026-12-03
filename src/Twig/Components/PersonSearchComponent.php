@@ -17,7 +17,7 @@ use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
-// The people search field proposing the people as the member types, from three characters on, each leading to their sheet or, for a member saying who they are, tying their account to them; the form still works without JavaScript
+// The people search field proposing the people as the member types, from three characters on, each leading to their sheet, to their kinship with a person or, for a member saying who they are, tying their account to them; the form still works without JavaScript
 #[AsLiveComponent(name: 'c975LGenealogy:PersonSearch', template: '@c975LGenealogy/components/PersonSearch.html.twig')]
 class PersonSearchComponent
 {
@@ -39,6 +39,10 @@ class PersonSearchComponent
     // Whether the people found are offered to tie the member's account to, on « My sheet », rather than to open
     #[LiveProp]
     public bool $claim = false;
+
+    // The id of the person whose kinship with the one found is shown, the people found leading to it rather than to their sheet
+    #[LiveProp]
+    public string $kinshipOf = '';
 
     // The id of the field, its own on each component so that two searches on a page keep their labels apart; kept from one render to the next
     #[LiveProp]

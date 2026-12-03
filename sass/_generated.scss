@@ -23,6 +23,12 @@
     text-decoration: none;
 }
 
+// No underline on hovering, the site's own a:hover outweighing the class alone, which the label inside would inherit
+.genealogy-generated__item:hover,
+.genealogy-generated__item:focus-visible {
+    text-decoration: none;
+}
+
 // The buttons of a row as high as one another, their label wrapping inside
 .genealogy-generated__item .btn {
     display: flex;

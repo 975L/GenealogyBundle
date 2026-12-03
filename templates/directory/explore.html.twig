@@ -34,5 +34,16 @@
             </section>
             {{ include('@c975LGenealogy/directory/_places_map.html.twig', {mapTitle: ''}) }}
         {% endif %}
+        {% if letters is not empty %}
+            <section class="block-section genealogy-statistics">
+                <div class="section-wrap">
+                    {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_statistics'|trans, eyebrow: ''}) }}
+                    {# Depends on the tree alone: cached per language, dropped by the next import (see TreeCacheInvalidator) #}
+                    {% cache 'genealogy_statistics_' ~ app.request.locale tags(['genealogy_tree']) %}
+                        {{ include('@c975LGenealogy/directory/_statistics.html.twig') }}
+                    {% endcache %}
+                </div>
+            </section>
+        {% endif %}
     </div>
 {% endblock %}

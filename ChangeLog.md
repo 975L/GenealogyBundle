@@ -1,5 +1,41 @@
 # Changelog
 
+## v1.3.0
+
+Printed trees, kinship, ancestor map and statistics of the tree
+
+- Books embed a JPEG thumbnail beside the WebP of the pages (`ThumbnailStore::FOR_BOOK`), a book back to its weight (03/12/2026)
+- Trees of all the ancestors, all the descendants or both (hourglass) as PDF drawn sideways, on one poster or A4 sheets (`TreePdf`, `TreeLayout`) (03/12/2026)
+- Implex drawn once in the printed trees, met again pointing to the first Sosa number or to their descendants shown elsewhere (03/12/2026)
+- Routes `genealogy_chart_tree` and `genealogy_chart_tree_sheets`, their buttons and previews on the sheet (03/12/2026)
+- Twig function `genealogy_chart_needs_sheets()`, `genealogy_wheel_needs_sheets()` kept as its alias (03/12/2026)
+- Posters and A4 sheets printed by `SheetPrinter` from a `ChartDrawing`, sheets past Z named AA, AB… (03/12/2026)
+- [BC-Break] `WheelStore` renamed `ChartStore`, `WheelPdf` taking `SheetPrinter`, `WheelPdf::MIN_A4_TEXT` moved to `SheetPrinter` (03/12/2026)
+- Sheet button « Interactive tree » instead of « See the tree » (03/12/2026)
+- MCP tools `genealogy_person_documents` (the addresses of what a person's sheet leads to) and `genealogy_prepare` (the whole preparation asked for the next run, `PreparationRequest`) (03/12/2026)
+- [BC-Break] Sheet printed alone given up for the book which opens with it, `genealogy_person_pdf` sending there (301), `BookStore::sheet()`, `BookBuilder::sheet()` and `PreviewStore::SHEET` removed (03/12/2026)
+- Book without its final table of every ancestor, the printed tree of the ancestors holding them (03/12/2026)
+- Dashboard tile « Prepare everything again » asking the same preparation of the next scheduled run (`GenealogyShortcutProvider`, `management_genealogy_prepare`) (03/12/2026)
+- Guided project « Prepare everything again after an update » leading to that tile (03/12/2026)
+- `ChartCatalog` telling which charts of a person are shown and need A4 sheets, for the sheet and the MCP tools (03/12/2026)
+- README and skill telling to run `c975l:genealogy:prepare --all` after an update changing the drawings (03/12/2026)
+- Added `SECURITY.md`, vulnerabilities reported privately through GitHub (03/12/2026)
+- CI actions pinned by SHA, kept up to date by Dependabot (03/12/2026)
+- Kinship of two people through their closest common ancestors, with its civil degree and the two lines (`Kinship`, `genealogy_kinship`), the member by default (03/12/2026)
+- People search leading to the kinship with a person (`PersonSearchComponent::$kinshipOf`) (03/12/2026)
+- Sheet telling how the person is related to the member, leading to the path between them (`genealogy_kinship_with()`), instead of a « Kinship » button (03/12/2026)
+- Green tick before a birth or marriage and after a death or divorce a scanned record attests, leading to it, on the interactive and printed trees (`EventActs`, `genealogy_act()`) (03/12/2026)
+- Citations keeping the id of the scan cited, `RecordMapper::VERSION` 5 (03/12/2026)
+- Union years of the couples on the interactive tree, on the father's box and in the spouse's own box under a descendant in the printed trees, a descendant with several couples drawn once per couple with its own children (03/12/2026)
+- Previews of the charts asked for under the version of the drawings, a browser never keeping one drawn before (`genealogy_chart_version()`) (03/12/2026)
+- Links in the PDF charts (`PdfCanvas::link()`), placed by `SheetPrinter` on posters and A4 sheets (03/12/2026)
+- Sosa numbers explained under the title of the wheel and of the trees, linked to Wikipedia (03/12/2026)
+- Birthplaces of the ancestors on the map then by generation (`AncestorPlaces`, `genealogy_ancestor_map`), markers and titles coloured and numbered by generation (`genealogy_ancestor_pin`), its button and preview among the documents of the sheet (`genealogy_ancestor_map_preview`) (03/12/2026)
+- Sheet without its years repeated above it, document buttons no longer underlined on hover (03/12/2026)
+- Statistics of the tree: longevity, age at marriage and children by century, names most borne, longest lives (`TreeStatistics`), under their title on « Explore » (03/12/2026)
+- MCP tools `genealogy_kinship`, `genealogy_ancestor_places` and `genealogy_statistics` (`LineageMcpProvider`) (03/12/2026)
+- `FamilyTree::people()` and `families()`, `AncestorReliability::YOUNGEST_PARENT` and `LONGEST_LIFE` public (03/12/2026)
+
 ## v1.2.0
 
 Wheels kept as PDF, thumbnails and previews as WebP

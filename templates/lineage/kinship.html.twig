@@ -1,0 +1,55 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'chart.kinship_title'|trans({'%name%': person.fullName}) %}
+
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        {% if other %}
+            {# Depends on the tree alone: cached per pair and language, dropped by the next import (see TreeCacheInvalidator) #}
+            {% cache 'genealogy_kinship_' ~ person.xref ~ '_' ~ other.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+                {% set kinship = genealogy_kinship(person.xref, other.xref) %}
+                {% set names = {'%person%': person.fullName, '%other%': other.fullName} %}
+                <section class="block-section genealogy-kinship">
+                    <div class="section-wrap">
+                        <p class="genealogy-kinship__tie">
+                            {% if 'self' == kinship.relation %}
+                                {{ 'chart.kinship_self'|trans(names) }}
+                            {% elseif 'none' == kinship.relation %}
+                                {{ 'chart.kinship_none'|trans(names) }}
+                            {% else %}
+                                {{ 'chart.kinship_sentence'|trans(names|merge({'%relation%': genealogy_kinship_key(kinship.relation, person)|trans(kinship.parameters)})) }}
+                            {% endif %}
+                        </p>
+                        {% if kinship.removed > 0 %}<p>{{ 'chart.kinship_removed'|trans({'%generations%': kinship.removed}) }}</p>{% endif %}
+                        {% if kinship.degree %}<p class="genealogy-people__years">{{ 'chart.kinship_degree'|trans({'%degree%': kinship.degree}) }}</p>{% endif %}
+                    </div>
+                </section>
+                {% if kinship.ancestors is not empty %}
+                    <section class="block-section genealogy-kinship__path">
+                        <div class="section-wrap">
+                            {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'chart.kinship_path'|trans, eyebrow: ''}) }}
+                            <h3 class="genealogy-people__title">{{ 'chart.kinship_ancestors'|trans }}</h3>
+                            {{ include('@c975LGenealogy/lineage/_line.html.twig', {line: kinship.ancestors}) }}
+                            {# Each line from the person up to the child of the common ancestors, none for a person who is that ancestor #}
+                            {% for item in [{who: person, line: kinship.personLine}, {who: other, line: kinship.otherLine}]|filter(item => item.line is not empty) %}
+                                <h3 class="genealogy-people__title">{{ 'chart.kinship_line'|trans({'%name%': item.who.fullName}) }}</h3>
+                                {{ include('@c975LGenealogy/lineage/_line.html.twig', {line: item.line|reverse}) }}
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+            {% endcache %}
+        {% endif %}
+
+        {# Out of the cached fragment: the search depends on what the member types #}
+        <section class="block-section genealogy-kinship__choice">
+            <div class="section-wrap">
+                {{ include('@c975LUi/components/Section/_head.html.twig', {title: (other ? 'chart.kinship_choose_other' : 'chart.kinship_choose')|trans({'%name%': person.fullName}), eyebrow: ''}) }}
+                {{ component('c975LGenealogy:PersonSearch', {kinshipOf: person.xref, query: query}) }}
+                <p><a class="btn btn-secondary" href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'chart.kinship_back'|trans({'%name%': person.fullName}) }}</a></p>
+            </div>
+        </section>
+    </div>
+{% endblock %}

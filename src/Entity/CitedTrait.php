@@ -16,17 +16,17 @@ use Doctrine\ORM\Mapping as ORM;
 trait CitedTrait
 {
     // Nullable so that the column joins a table already filled, on any database: none is read as an empty list
-    /** @var list<array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool}>|null */
+    /** @var list<array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool, media?: ?string}>|null */
     #[ORM\Column(nullable: true)]
     private ?array $citations = null;
 
-    /** @return list<array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool}> */
+    /** @return list<array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool, media?: ?string}> */
     public function getCitations(): array
     {
         return $this->citations ?? [];
     }
 
-    /** @param list<array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool}> $citations */
+    /** @param list<array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool, media?: ?string}> $citations */
     public function setCitations(array $citations): static
     {
         $this->citations = [] !== $citations ? $citations : null;

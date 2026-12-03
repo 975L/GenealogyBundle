@@ -40,7 +40,7 @@ class AncestorReliabilityTest extends TestCase
     // The certainty and the scan of a citation are kept from the GEDCOM
     public function testTheCitationsKeepTheirCertaintyAndScan(): void
     {
-        $this->assertSame([['source' => 'S1', 'page' => null, 'note' => null, 'quality' => null, 'scan' => true]], TestEntityManager::person($this->entityManager, 'I2')->getCitations());
+        $this->assertSame([['source' => 'S1', 'page' => null, 'note' => null, 'quality' => null, 'scan' => true, 'media' => 'O1']], TestEntityManager::person($this->entityManager, 'I2')->getCitations());
         $this->assertSame(3, TestEntityManager::person($this->entityManager, 'I5')->getEvents()->first()?->getCitations()[0]['quality']);
     }
 

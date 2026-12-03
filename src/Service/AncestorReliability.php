@@ -30,13 +30,13 @@ class AncestorReliability
     public const array ISSUES = ['death_before_birth', 'too_old', 'parent_too_young', 'mother_too_old', 'born_after_death'];
 
     // The youngest a parent may be at a child's birth before the dates are doubted
-    private const int YOUNGEST_PARENT = 14;
+    public const int YOUNGEST_PARENT = 14;
 
     // The oldest a mother may be at a child's birth
     private const int OLDEST_MOTHER = 55;
 
     // The longest life before the dates are doubted
-    private const int LONGEST_LIFE = 110;
+    public const int LONGEST_LIFE = 110;
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,

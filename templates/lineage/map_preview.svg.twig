@@ -1,0 +1,10 @@
+{# The ancestor map drawn small for the button leading to it: the birthplaces as dots in the colour of their closest generation, each ancestor joined to their child's, the farthest drawn first; every colour an attribute since a picture reads no stylesheet #}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{ sketch.size }} {{ sketch.size }}" width="{{ sketch.size }}" height="{{ sketch.size }}">
+    <rect width="{{ sketch.size }}" height="{{ sketch.size }}" fill="#e8eef2"/>
+    {% for line in sketch.lines %}
+        <line x1="{{ line.x1 }}" y1="{{ line.y1 }}" x2="{{ line.x2 }}" y2="{{ line.y2 }}" stroke="#8a9aa6" stroke-width="2"/>
+    {% endfor %}
+    {% for dot in sketch.dots %}
+        <circle cx="{{ dot.x }}" cy="{{ dot.y }}" r="11" fill="{{ dot.color }}" stroke="#fff" stroke-width="3"/>
+    {% endfor %}
+</svg>

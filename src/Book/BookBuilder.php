@@ -17,7 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Twig\Environment;
 use Twig\Markup;
 
-// The printable book of a person, as HTML: their full sheet, their descendants and ancestors told generation after generation, then every ancestor listed
+// The printable book of a person, as HTML: their full sheet, their descendants and ancestors told generation after generation
 class BookBuilder
 {
     // How many generations the two accounts go down and up, as genealogy reports usually stop
@@ -43,15 +43,12 @@ class BookBuilder
             return null;
         }
 
-        $ancestors = $tree->ancestors($person);
-
         return $this->twig->render('@c975LGenealogy/book/book.html.twig', [
             ...$this->coverContext($person),
             'unions' => $this->unions($person, $tree),
             'media' => $this->media($person),
             'descendants' => $this->descendants($person, $tree),
-            'ancestors' => $this->ancestors($ancestors, $tree),
-            'allAncestors' => array_map(fn (Person $ancestor): array => ['person' => $ancestor, 'name' => $this->narrator->name($ancestor)], $ancestors),
+            'ancestors' => $this->ancestors($tree->ancestors($person), $tree),
         ]);
     }
 
@@ -79,23 +76,6 @@ class BookBuilder
         ];
     }
 
-    // The HTML of the person's sheet alone, as the book prints it, null when nobody has this xref
-    public function sheet(string $xref, FamilyTree $tree): ?string
-    {
-        $person = $tree->get($xref);
-        if (null === $person) {
-            return null;
-        }
-
-        return $this->twig->render('@c975LGenealogy/book/book.html.twig', [
-            'sheetOnly' => true,
-            'person' => $person,
-            'name' => $this->narrator->name($person),
-            'unions' => $this->unions($person, $tree),
-            'media' => $this->media($person),
-        ]);
-    }
-
     // The unions of the person, with their children
     /** @return list<array{spouse: ?string, family: \c975L\GenealogyBundle\Entity\Family, children: list<array{person: Person, name: string}>}> */
     private function unions(Person $person, FamilyTree $tree): array
@@ -113,7 +93,7 @@ class BookBuilder
     {
         $media = [];
         foreach ($person->getMedia() as $item) {
-            $thumbnail = $this->thumbnailStore->get($item->getPath());
+            $thumbnail = $this->thumbnailStore->get($item->getPath(), ThumbnailStore::FOR_BOOK);
             $media[] = ['title' => (string) $item, 'thumbnail' => null !== $thumbnail ? basename($thumbnail) : null];
         }
 

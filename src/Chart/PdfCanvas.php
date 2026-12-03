@@ -28,6 +28,10 @@ class PdfCanvas
 
     private string $content = '';
 
+    // The areas leading to an address, in the millimetres of the drawing, laid on the pages by SheetPrinter
+    /** @var list<array{x: float, y: float, width: float, height: float, url: string}> */
+    private array $links = [];
+
     // The width of a text at a font size, in the unit of that size
     public static function textWidth(string $text, float $size, bool $bold = false): float
     {
@@ -44,6 +48,41 @@ class PdfCanvas
     public function getContent(): string
     {
         return $this->content;
+    }
+
+    // An area of the drawing leading to an address once printed on screen, given in the drawing's own millimetres whatever the transformation in force
+    public function link(float $x, float $y, float $width, float $height, string $url): static
+    {
+        $this->links[] = ['x' => $x, 'y' => $y, 'width' => $width, 'height' => $height, 'url' => $url];
+
+        return $this;
+    }
+
+    // A line of text leading to an address, its link covering it whatever its anchor
+    public function linkedText(string $text, float $x, float $y, float $size, string $anchor, string $url): static
+    {
+        $width = self::textWidth($text, $size);
+        $left = match ($anchor) {
+            'start' => $x,
+            'end' => $x - $width,
+            default => $x - $width / 2,
+        };
+
+        return $this->text($text, $x, $y, $size, 0, false, $anchor)->link($left, $y - $size, $width, $size * 1.3, $url);
+    }
+
+    /** @return list<array{x: float, y: float, width: float, height: float, url: string}> */
+    public function getLinks(): array
+    {
+        return $this->links;
+    }
+
+    // A tick of the colour given, its foot on the baseline, as wide as its size, standing for a record attesting a date: Helvetica in WinAnsi has none
+    public function tick(float $x, float $y, float $size, array $rgb): static
+    {
+        $this->strokeColor($rgb, $size * 0.14);
+
+        return $this->raw(\sprintf('%s %s m %s %s l %s %s l S', self::number($x + $size * 0.08), self::number($y - $size * 0.32), self::number($x + $size * 0.34), self::number($y - $size * 0.06), self::number($x + $size * 0.82), self::number($y - $size * 0.72)));
     }
 
     // Saves the graphic state, so that a clip or a transformation ends with restore()

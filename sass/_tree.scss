@@ -61,12 +61,31 @@
     font-weight: bold;
 }
 
-.genealogy-chart__years {
+// The years toned down by their colour rather than an opacity, which would fade their ticks too
+.genealogy-chart__person .genealogy-chart__years {
     font-size: 11px;
-    opacity: 0.75;
+    fill: color-mix(in srgb, var(--text) 75%, var(--background));
 }
 
 // The arrow telling the tree goes on beyond a box, above or below
 .genealogy-chart__arrow {
     fill: var(--primary);
+}
+
+// The union of a couple, on the line joining them or under a spouse
+.genealogy-chart__union {
+    fill: color-mix(in srgb, var(--text) 75%, var(--background));
+    font-size: 11px;
+    text-anchor: middle;
+}
+
+// The tick beside a date a record attests, leading to its scan
+.genealogy-chart__act {
+    fill: var(--genealogy-birth);
+    font-weight: bold;
+}
+
+.genealogy-chart__act:hover,
+.genealogy-chart__act:focus {
+    text-decoration: underline;
 }

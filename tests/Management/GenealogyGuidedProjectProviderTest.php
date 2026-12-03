@@ -41,16 +41,17 @@ class GenealogyGuidedProjectProviderTest extends TestCase
         });
 
         $projects = new GenealogyGuidedProjectProvider($configService, $urlGenerator, $adminUrlGenerator)->getGuidedProjects();
-        $this->assertSame(['/' . GedcomController::ROUTE, '/management/account/new', '/management/fact/new', '/management/news/new', '/management/sharedblock/new'], array_map(static fn (array $project): string => $project['steps'][0]['url'], $projects));
+        $this->assertSame(['/' . GedcomController::ROUTE, '/management/account/new', '/management/fact/new', '/management/news/new', '/management/sharedblock/new', '/management'], array_map(static fn (array $project): string => $project['steps'][0]['url'], $projects));
 
         // Slugs, order and highlights fixed: a project renamed, moved or pointing elsewhere is a decision, not a drift
-        $this->assertSame(['genealogy-gedcom' => 13010, 'genealogy-account' => 13020, 'genealogy-fact' => 13030, 'genealogy-news' => 13040, 'genealogy-book-cover' => 13050], array_column($projects, 'order', 'slug'));
+        $this->assertSame(['genealogy-gedcom' => 13010, 'genealogy-account' => 13020, 'genealogy-fact' => 13030, 'genealogy-news' => 13040, 'genealogy-book-cover' => 13050, 'genealogy-prepare' => 13060], array_column($projects, 'order', 'slug'));
         $this->assertSame([
             'genealogy-gedcom' => ['#gedcom_import_file', 'form[name="gedcom_import"] button[type="submit"]'],
             'genealogy-account' => ['#Account_userId + .ts-wrapper', '#Account_xref + .ts-wrapper', 'button.action-saveAndReturn'],
             'genealogy-fact' => ['#Fact_person', '#Fact_xref + .ts-wrapper', '#Fact_content', 'button.action-saveAndReturn'],
             'genealogy-news' => ['#NewsItem_content', '#NewsItem_url', 'button.action-saveAndReturn'],
             'genealogy-book-cover' => ['#SharedBlock_name', '[data-ui-sort-group="block"]:not([data-ui-move-target])', 'button.action-saveAndReturn'],
+            'genealogy-prepare' => ['form[action$="/genealogy/prepare"] button'],
         ], array_combine(array_column($projects, 'slug'), array_map(static fn (array $project): array => array_values(array_filter(array_column($project['steps'], 'highlight'))), $projects)));
         foreach ($projects as $project) {
             $this->assertGreaterThanOrEqual(13000, $project['order']);

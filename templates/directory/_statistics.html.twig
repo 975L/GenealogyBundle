@@ -1,0 +1,63 @@
+{# The figures of the whole tree under the title « Statistics » of « Explore »: its size, the tables by century, a century read as its years so that every language reads it alike, the longest lives and the names most borne; drawn inside a fragment cached until the next import #}
+{% trans_default_domain 'genealogy' %}
+{% set statistics = genealogy_statistics() %}
+<ul class="genealogy-statistics__overview">
+    <li>{{ 'chart.statistics_people'|trans({'%count%': statistics.people}) }}</li>
+    <li>{{ 'chart.statistics_unions'|trans({'%count%': statistics.unions}) }}</li>
+    <li><a href="{{ path('genealogy_surnames') }}">{{ 'chart.statistics_surnames'|trans({'%count%': statistics.surnames}) }}</a></li>
+    {% if statistics.firstYear %}<li>{{ 'chart.statistics_span'|trans({'%first%': statistics.firstYear, '%last%': statistics.lastYear}) }}</li>{% endif %}
+</ul>
+
+{% for table in [
+    {key: 'longevity', title: 'chart.statistics_longevity', rows: statistics.longevity, columns: {average: 'chart.statistics_longevity_average'}},
+    {key: 'marriage', title: 'chart.statistics_marriage', rows: statistics.marriage, columns: {men: 'chart.statistics_marriage_men', women: 'chart.statistics_marriage_women'}},
+    {key: 'children', title: 'chart.statistics_children', rows: statistics.children, columns: {average: 'chart.statistics_children_average'}},
+]|filter(table => table.rows is not empty) %}
+    <div class="genealogy-statistics__{{ table.key }}">
+        <h3 class="genealogy-people__title">{{ table.title|trans }}</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>{{ 'chart.statistics_century'|trans }}</th>
+                    {% for label in table.columns %}<th>{{ label|trans }}</th>{% endfor %}
+                    <th>{{ 'chart.statistics_count'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in table.rows %}
+                    <tr>
+                        <td>{{ row.century }}–{{ row.century + 99 }}</td>
+                        {% for column in table.columns|keys %}<td>{{ attribute(row, column) is null ? '–' : attribute(row, column)|format_number({fraction_digit: 1}) }}</td>{% endfor %}
+                        <td>{{ row.count }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endfor %}
+
+{% if statistics.longestLives is not empty %}
+    <div class="genealogy-statistics__lives">
+        <h3 class="genealogy-people__title">{{ 'chart.statistics_longest_lives'|trans }}</h3>
+        <ol class="genealogy-people__list">
+            {% for life in statistics.longestLives %}
+                <li><a href="{{ path('genealogy_person', {xref: life.person.xref}) }}">{{ life.person.fullName }}</a> <span class="genealogy-people__years">{{ life.person|genealogy_years }}</span> · {{ 'chart.statistics_age'|trans({'%age%': life.age}) }}</li>
+            {% endfor %}
+        </ol>
+    </div>
+{% endif %}
+
+{% for list in [
+    {title: 'chart.statistics_first_names_men', names: statistics.firstNames.men},
+    {title: 'chart.statistics_first_names_women', names: statistics.firstNames.women},
+    {title: 'chart.statistics_surname_ranks', names: statistics.surnameRanks, route: 'genealogy_surname'},
+]|filter(list => list.names is not empty) %}
+    <div class="genealogy-statistics__names">
+        <h3 class="genealogy-people__title">{{ list.title|trans }}</h3>
+        <ol class="genealogy-people__list">
+            {% for item in list.names %}
+                <li>{% if list.route is defined %}<a href="{{ path(list.route, {surname: item.name}) }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %} <span class="genealogy-people__years">{{ item.count }}</span></li>
+            {% endfor %}
+        </ol>
+    </div>
+{% endfor %}

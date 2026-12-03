@@ -5,7 +5,7 @@
 {% set robots = 'noindex, nofollow' %}
 
 {% block content %}
-    {# The tree around the person drawn on the server as an SVG at its own size, scrolled sideways when wider than the page and first centred on the person: a click on someone opens the tree around them, an arrow telling where it goes on #}
+    {# The tree around the person drawn on the server as an SVG at its own size, scrolled sideways when wider than the page and first centred on the person: a click on someone opens the tree around them, an arrow telling where it goes on, a tick beside a date leading to the record attesting it #}
     <section class="block-section genealogy-chart">
         <div class="section-wrap">
             {{ include('@c975LUi/components/Section/_head.html.twig', {title: person.fullName, eyebrow: ''}) }}
@@ -15,18 +15,30 @@
                     {% for link in chart.links %}
                         <path class="genealogy-chart__link{% if link.spouse %} genealogy-chart__link--spouse{% endif %}" d="{{ link.path }}"/>
                     {% endfor %}
+                    {# Where each couple shown was married and divorced, the years attested by a record ticked #}
+                    {% for union in chart.unions %}
+                        {% set marriage = genealogy_act_year(union.family, 'marriage') %}
+                        {% set divorce = genealogy_act_year(union.family, 'divorce') %}
+                        {% if marriage or divorce %}
+                            {{ include('@c975LGenealogy/tree/_dates.svg.twig', {x: union.x, y: union.y, record: union.family, first: 'marriage', last: 'divorce', class: 'genealogy-chart__union', text: '× ' ~ (marriage ?: '?') ~ (divorce ? ' – ' ~ divorce : '')}) }}
+                        {% endif %}
+                    {% endfor %}
                     {% for box in chart.boxes %}
                         {% set middle = box.x + chart.boxWidth / 2 %}
-                        <a href="{{ path('genealogy_tree', {xref: box.person.xref}) }}" class="genealogy-chart__person genealogy-chart__person--{{ box.role }} genealogy-chart__person--{{ box.person.sex.value|lower }}">
-                            <title>{{ box.person.fullName }}{% set years = box.person|genealogy_years %}{% if years %} ({{ years }}){% endif %}</title>
-                            <rect x="{{ box.x }}" y="{{ box.y }}" width="{{ chart.boxWidth }}" height="{{ chart.boxHeight }}" rx="6"/>
-                            <text x="{{ middle }}" y="{{ box.y + 18 }}" class="genealogy-chart__given">{{ box.given }}</text>
-                            <text x="{{ middle }}" y="{{ box.y + 34 }}" class="genealogy-chart__name">{{ box.surname }}</text>
-                            <text x="{{ middle }}" y="{{ box.y + 49 }}" class="genealogy-chart__years">{{ years }}</text>
+                        {% set years = box.person|genealogy_years %}
+                        <g class="genealogy-chart__person genealogy-chart__person--{{ box.role }} genealogy-chart__person--{{ box.person.sex.value|lower }}">
+                            <a href="{{ path('genealogy_tree', {xref: box.person.xref}) }}">
+                                <title>{{ box.person.fullName }}{% if years %} ({{ years }}){% endif %}</title>
+                                <rect x="{{ box.x }}" y="{{ box.y }}" width="{{ chart.boxWidth }}" height="{{ chart.boxHeight }}" rx="6"/>
+                                <text x="{{ middle }}" y="{{ box.y + 18 }}" class="genealogy-chart__given">{{ box.given }}</text>
+                                <text x="{{ middle }}" y="{{ box.y + 34 }}" class="genealogy-chart__name">{{ box.surname }}</text>
+                            </a>
+                            {# The years out of the link to the person's tree, their ticks leading to the records #}
+                            {{ include('@c975LGenealogy/tree/_dates.svg.twig', {x: middle, y: box.y + 49, record: box.person, first: 'birth', last: 'death', class: 'genealogy-chart__years', text: years}) }}
                             {# An arrow where the tree goes on beyond the box: their ancestors above, their descendants below #}
                             {% if box.up %}<path class="genealogy-chart__arrow" d="M{{ middle - 7 }} {{ box.y - 4 }}L{{ middle }} {{ box.y - 14 }}L{{ middle + 7 }} {{ box.y - 4 }}Z"/>{% endif %}
                             {% if box.down %}<path class="genealogy-chart__arrow" d="M{{ middle - 7 }} {{ box.y + chart.boxHeight + 4 }}L{{ middle }} {{ box.y + chart.boxHeight + 14 }}L{{ middle + 7 }} {{ box.y + chart.boxHeight + 4 }}Z"/>{% endif %}
-                        </a>
+                        </g>
                     {% endfor %}
                 </svg>
             </div>
