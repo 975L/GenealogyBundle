@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Entity\Person;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The ancestor wheel of a person drawn as a PDF to print, by SheetPrinter: on one A4 page when it holds on it, otherwise as one poster or as A4 sheets to put together
@@ -26,6 +27,7 @@ class WheelPdf
     public function __construct(
         private readonly TranslatorInterface $translator,
         private readonly SheetPrinter $sheetPrinter,
+        private readonly UrlGeneratorInterface $urlGenerator,
     ) {
     }
 
@@ -51,7 +53,7 @@ class WheelPdf
     private function wheel(Person $person): ChartDrawing
     {
         $tree = AncestorTree::of($person);
-        $layout = WheelLayout::of($tree, fn (int $number): string => $this->trans('chart.sosa', ['%number%' => $number]));
+        $layout = WheelLayout::of($tree, fn (int $number): string => $this->trans('chart.sosa', ['%number%' => $number]), $this->trans(...));
         $canvas = new PdfCanvas();
         $smallest = PHP_FLOAT_MAX;
         foreach ($layout->cells as $cell) {
@@ -59,6 +61,11 @@ class WheelPdf
             foreach ($cell->texts as $text) {
                 $smallest = min($smallest, $text->size);
                 $canvas->fillColor([0.0, 0.0, 0.0])->text($text->text, $text->x, $text->y, $text->size, $text->degrees, $text->bold);
+            }
+            // The first line, the name, leading to the person's sheet
+            $name = $cell->texts[0] ?? null;
+            if (null !== $name) {
+                $canvas->turnedLink($name->x, $name->y, PdfCanvas::textWidth($name->text, $name->size, $name->bold), $name->size, $name->degrees, $this->urlGenerator->generate('genealogy_person', ['xref' => $tree->people[$cell->number]->getXref()], UrlGeneratorInterface::ABSOLUTE_URL));
             }
         }
         foreach ($layout->borders as $border) {

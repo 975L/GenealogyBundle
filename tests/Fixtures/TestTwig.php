@@ -66,13 +66,13 @@ final class TestTwig
     // The wheel drawn in French
     public static function wheelPdf(): WheelPdf
     {
-        return new WheelPdf(self::translator(), new SheetPrinter(self::translator()));
+        return new WheelPdf(self::translator(), new SheetPrinter(self::translator()), self::urlGenerator());
     }
 
     // The trees drawn in French, the records attesting their dates read in the tree given
     public static function treePdf(?EntityManagerInterface $entityManager = null): TreePdf
     {
-        return new TreePdf(self::translator(), new SheetPrinter(self::translator()), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()));
+        return new TreePdf(self::translator(), new SheetPrinter(self::translator()), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator());
     }
 
     public static function translator(): Translator
@@ -133,9 +133,9 @@ final class TestTwig
             GenealogyExtension::class => static fn (): GenealogyExtension => new GenealogyExtension($translator),
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
             DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles)),
-            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(new WheelPdf($translator, new SheetPrinter($translator)), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
+            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(new WheelPdf($translator, new SheetPrinter($translator), $urlGenerator), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
             ReliabilityExtension::class => static fn (): ReliabilityExtension => new ReliabilityExtension(new AncestorReliability($entityManager ?? throw new \LogicException('No tree given to read the reliability from.'))),
-            ActExtension::class => static fn (): ActExtension => new ActExtension(new EventActs($entityManager ?? throw new \LogicException('No tree given to read the records from.'), $urlGenerator)),
+            ActExtension::class => static fn (): ActExtension => new ActExtension(new EventActs($entityManager ?? throw new \LogicException('No tree given to read the records from.'), $urlGenerator), $translator),
             LineageExtension::class => static fn (): LineageExtension => new LineageExtension(new Kinship($entityManager ?? throw new \LogicException('No tree given to read the kinship from.')), new AncestorPlaces($entityManager), new TreeStatistics($entityManager), new TagAwareAdapter(new ArrayAdapter())),
         ]));
         // UiBundle's map reduced to its list of places: which provider draws it is the site's, not what these pages are tested for

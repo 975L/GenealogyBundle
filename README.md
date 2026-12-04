@@ -3,6 +3,7 @@
 [![GitHub](https://img.shields.io/github/license/975L/GenealogyBundle)](https://github.com/975L/GenealogyBundle/blob/main/LICENSE)
 [![Packagist Version](https://img.shields.io/packagist/v/c975l/genealogy-bundle)](https://packagist.org/packages/c975l/genealogy-bundle)
 [![PHP Version](https://img.shields.io/packagist/php-v/c975l/genealogy-bundle)](https://packagist.org/packages/c975l/genealogy-bundle)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/975L/GenealogyBundle/badge)](https://scorecard.dev/viewer/?uri=github.com/975L/GenealogyBundle)
 
 <p align="center"><img src=".github/images/GenealogyBundle.svg" alt="GenealogyBundle"></p>
 
@@ -10,9 +11,9 @@
 
 **[Bundle page](https://bundles.975l.com/en/pages/genealogy-bundle) · [Tutorials](https://bundles.975l.com/en/tutoriels/genealogy-bundle) · [Live demo](https://bundles.975l.com/demo/) · [Demo back-office](https://bundles.975l.com/demo/login)**
 
-[![Watch the GenealogyBundle film](.github/images/showcase.jpg)](https://youtu.be/Zmvcwxm7_Cg)
+[![Watch the GenealogyBundle film](.github/images/showcase.jpg)](https://youtu.be/SAmUCUKK8RU)
 
-▶ [Watch the film](https://youtu.be/Zmvcwxm7_Cg) · [GenealogyBundle's page](https://bundles.975l.com/en/pages/genealogy-bundle)
+▶ [Watch the film](https://youtu.be/SAmUCUKK8RU) · [GenealogyBundle's page](https://bundles.975l.com/en/pages/genealogy-bundle)
 
 > **BUNDLE UNDER DEVELOPMENT — USE AT YOUR OWN RISK**
 >
@@ -91,7 +92,7 @@ Add GenealogyBundle on top of the shared [CoreBundle](https://github.com/975L/Co
 - A printable book per person (`/livre/{xref}`): full sheet with photos, descendants and ancestors told over seven generations (every ancestor being on the [printed tree of the ancestors](#printed-trees)), drawn once then kept until the tree changes what it shows, see [book](#book)
 - An index of the surnames (`/noms`) and of the places by first letter under their map (`/lieux`, UiBundle's map), each place with who was born, married or died there
 - A search of the people by their names or id, and of the documents by their name, every word found whatever its accents or case (`/recherche`, `PersonSearch`, `SearchText`)
-- A tree around each person on a page of its own (`/arbre/{xref}`), opened from every sheet and the block « My sheet »: three generations of ancestors above, spouses beside, children and grandchildren below, drawn on the server as an SVG (`HourglassLayout`) scrolled sideways on a phone and fitting the page on a wide screen, the given names, surname and years on three lines, each box opening the tree around its person, an arrow above or below where it goes on, with no script nor library
+- A tree around each person on a page of its own (`/arbre/{xref}`), opened from every sheet and the block « My sheet »: three generations of ancestors above, spouses beside, children and grandchildren below, drawn on the server as an SVG (`HourglassLayout`) scrolled sideways on a phone and fitting the page on a wide screen, the given names, surname and dates on three lines, each box as wide as its longest text, dates and union included, opening the tree around its person, an arrow above or below where it goes on, with no script nor library
 - A calendar of the births, marriages and deaths of a known day, every year, for an agenda application to subscribe to (`/agenda/{token}.ics`, `TreeCalendar`)
 - Facts (`Fact`): notable facts and stories written on the back office about a person, kept by their id in the genealogy software, shown on their sheet, offered to UiBundle's « collection » block whole (`genealogy.facts`) or as the date of the latest (`genealogy.facts_latest`)
 - News (`NewsItem`): dated lines of what was added to the genealogy, written on the back office or by an import bringing new people or documents, offered to UiBundle's « collection » block (`genealogy.news`)
@@ -190,7 +191,7 @@ The media folder is named by `genealogy-media-root` (`Medias` by default): `/hom
 | `genealogy_person` | `/personne/{xref}` | a person's sheet: life span and occupations, events, notes, parents, grandparents, brothers and sisters, unions and their children, grandchildren, records, the links to the wheel, the printed trees and the interactive tree, to the kinship and, when the person has ancestors, to their map |
 | `genealogy_my_sheet` | `/ma-fiche` | the member's own sheet, for a menu link: their sheet once tied, the search of the block « My sheet » otherwise or with `?changer=1` |
 | `genealogy_claim` | `/qui-suis-je` (POST) | the member says who they are from « My sheet », then lands on their sheet |
-| `genealogy_tree` | `/arbre/{xref}` | the tree around the person as an SVG at its own size, centred on the person and moved by dragging its background, each box opening the tree around its own person, the union years of each couple shown, a tick before a birth or marriage and after a death or divorce a record attests leading to its scan, linked from every sheet and the block « My sheet » |
+| `genealogy_tree` | `/arbre/{xref}` | the tree around the person as an SVG at its own size, centred on the person and moved by dragging its background, each box opening the tree around its own person, the union dates of each couple shown, a tick before a birth or marriage and after a death or divorce a record attests leading to its scan, linked from every sheet and the block « My sheet » |
 | `genealogy_tree_preview` | `/arbre/{xref}/apercu.svg` | the same tree drawn small, without names, shown among the documents of the sheet |
 | `genealogy_surnames`, `genealogy_surname` | `/noms`, `/noms/{surname}` | every surname by its first letter, then the people bearing one |
 | `genealogy_places`, `genealogy_place` | `/lieux`, `/lieu/{id}` | the located places on UiBundle's map then their list, and what happened in one place, linked from the sheets |
@@ -210,7 +211,7 @@ The block « My sheet » (`genealogy_me`, placed on the home page for instance) 
 
 ## Ancestor wheel
 
-A vector PDF drawn by the bundle from any person, with no dependency (`WheelPdf`): each ancestor gets an angle proportional to the branches known above them, weighted by 0.85 per generation; each grandparent has its own colour and lines separate the branches. The text never goes below about 6 pt once printed.
+A vector PDF drawn by the bundle from any person, with no dependency (`WheelPdf`): each ancestor gets an angle proportional to the branches known above them, weighted by 0.85 per generation; each grandparent has its own colour and lines separate the branches. The text never goes below about 6 pt once printed. Each ancestor's name leads to their sheet once the PDF is read on screen.
 
 | Route | Path | What |
 | --- | --- | --- |
@@ -221,7 +222,9 @@ Both need `ROLE_USER` and are kept as PDF beside the books (`ChartStore`, `priva
 
 ### Printed trees
 
-Vector PDF drawn sideways by the bundle (`TreeLayout`, `TreePdf`), a generation per column: all the ancestors of a person to their right, all their descendants to their right, or both as an hourglass, the ancestors then on the left. Each box holds the given names and surname, the years, the Sosa number of an ancestor, the marriage and divorce years of an ancestor couple on the father's box, and each spouse of a descendant in a box of their own under them, with their years and those of the union, a descendant with several couples drawn once per couple, each couple leading to its own children (the person's own boxes joined by a bar on the ancestors' side of an hourglass); an ancestor coloured as on the wheel, a descendant by sex. A green tick before a birth or a marriage and after a death or a divorce tells that a record attests it, a citation of its event carrying the scan of the record (`EventActs`), and leads to its document page once the PDF is read on screen (a link annotation, on the posters and the A4 sheets alike); a date no record attests has none. Under the title of the wheel and of the trees showing Sosa numbers, a line explains them and leads to the Wikipedia article in the reader's language. Each branch is moved up as close as its generations allow to the branches above it. Someone met again by another branch (implex) is drawn alone the second time, pointing to their first Sosa number or saying their descendants are shown elsewhere in the tree.
+Vector PDF drawn sideways by the bundle (`TreeLayout`, `TreePdf`), a generation per column: all the ancestors of a person to their right, all their descendants to their right, or both as an hourglass, the ancestors then on the left. Each box holds the given names and surname, the dates, the Sosa number of an ancestor, the marriage and divorce dates of an ancestor couple on the father's box, and each spouse of a descendant in a box of their own under them, with their dates and those of the union, a descendant with several couples drawn once per couple, each couple leading to its own children (the person's own boxes joined by a bar on the ancestors' side of an hourglass); an ancestor coloured as on the wheel, a descendant by sex. A green tick before a birth or a marriage and after a death or a divorce tells that a record attests it, a citation of its event carrying the scan of the record (`EventActs`), and leads to its document page once the PDF is read on screen (a link annotation, on the posters and the A4 sheets alike); a date no record attests has none. Each name leads to the person's sheet the same way. Under the title of the wheel and of the trees showing Sosa numbers, a line explains them and leads to the Wikipedia article in the reader's language. Each branch is moved up as close as its generations allow to the branches above it. Someone met again by another branch (implex) is drawn alone the second time, pointing to their first Sosa number or saying their descendants are shown elsewhere in the tree.
+
+Every date of a life or of a union, on the trees, the wheel, the books, the pages and over MCP, is written DD/MM/YYYY, MM/YYYY or as its year, as far as it is known, an approximate or bounded date marked in short in the reader's language (« v. 1850 », « av. 1850 », « ap. 1850 », « 1850/1860 », the `date_short.*` keys) (`EventActs::format()`, the birth and death kept on `Person` at import so that a list reads them without a query). A printed tree cuts only the text after the dates to its box; the wheel writes them in full where they hold at a readable size, the years otherwise, their mark kept; the interactive tree widens its boxes to them; a list keeps them on one line.
 
 | Route | Path | What |
 | --- | --- | --- |

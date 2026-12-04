@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-04",
+        "description": [
+            {
+                "en": "Genealogy: the trees, wheels, books and pages show the dates of birth, death, marriage and divorce in full (31/01/1970), or the month and year (01/1970), when they are known, the year otherwise, an approximate or bounded date marked « c. 1850 », « bef. 1850 », « aft. 1850 » or « 1850/1860 », always within their box.",
+                "fr": "Généalogie : les arbres, roues, livres et pages affichent les dates de naissance, de décès, de mariage et de divorce en entier (31/01/1970), ou le mois et l'année (01/1970), quand on les connaît, l'année sinon, une date approximative ou bornée notée « v. 1850 », « av. 1850 », « ap. 1850 » ou « 1850/1860 », toujours dans leur case.",
+                "es": "Genealogía: los árboles, ruedas, libros y páginas muestran las fechas de nacimiento, defunción, matrimonio y divorcio completas (31/01/1970), o el mes y el año (01/1970), cuando se conocen, el año si no, una fecha aproximada o acotada marcada « h. 1850 », « ant. 1850 », « desp. 1850 » o « 1850/1860 », siempre dentro de su casilla."
+            },
+            {
+                "en": "Genealogy: on the printed trees and the wheel, each name leads to the person's sheet when the PDF is read on screen.",
+                "fr": "Généalogie : sur les arbres imprimables et la roue, chaque nom mène à la fiche de la personne quand le PDF est lu à l'écran.",
+                "es": "Genealogía: en los árboles imprimibles y la rueda, cada nombre lleva a la ficha de la persona cuando el PDF se lee en pantalla."
+            }
+        ]
+    },
+    {
         "date": "2026-12-03",
         "description": [
             {

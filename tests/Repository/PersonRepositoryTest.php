@@ -11,6 +11,10 @@
 namespace c975L\GenealogyBundle\Tests\Repository;
 
 use c975L\GenealogyBundle\Repository\PersonRepository;
+use c975L\GenealogyBundle\Service\EventActs;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
+use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\TestCase;
 
 class PersonRepositoryTest extends TestCase
@@ -24,5 +28,16 @@ class PersonRepositoryTest extends TestCase
         $this->assertSame($choices, PersonRepository::withCurrent($choices, 'I1'));
         $this->assertSame($choices, PersonRepository::withCurrent($choices, null));
         $this->assertSame($choices, PersonRepository::withCurrent($choices, ''));
+    }
+
+    // Every person a choice under their name, their birth as far as it is known and their id
+    public function testEveryPersonIsAChoice(): void
+    {
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn(TestEntityManager::withDemoTree());
+
+        $choices = new PersonRepository($registry)->choices(EventActs::translator(TestTwig::translator()));
+
+        $this->assertSame('I8', $choices['Henri MARTIN (03/04/1921, I8)'] ?? null);
     }
 }

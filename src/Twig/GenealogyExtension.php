@@ -12,7 +12,7 @@ namespace c975L\GenealogyBundle\Twig;
 
 use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\Person;
-use c975L\GenealogyBundle\Gedcom\GedcomDate;
+use c975L\GenealogyBundle\Service\EventActs;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Attribute\AsTwigFilter;
 
@@ -40,22 +40,19 @@ class GenealogyExtension
             $text = (string) $formatter->format(new \DateTimeImmutable(sprintf('%04d-%02d-%02d', $event->getYear(), $event->getMonth(), $event->getDay() ?? 1), new \DateTimeZone('UTC')));
         }
 
-        // A range names its closing year, read again from the date as written since only its opening is stored
-        $end = GedcomDate::parse($event->getDateRaw())?->endYear;
-        $qualifier = $event->getQualifier();
-        if (null !== $qualifier && null === $end && \in_array($qualifier, ['between', 'from'], true)) {
-            $qualifier .= '_open';
-        }
+        $end = $event->getEndYear();
+        $qualifier = EventActs::qualifier($event->getQualifier(), $end);
 
         return null !== $qualifier ? $this->translator->trans('date.' . $qualifier, ['%date%' => $text, '%end%' => (string) $end], 'genealogy', $locale) : $text;
     }
 
-    // A life span, "1922 – 2006", "1970", "† 1850" for a death known without the birth
+    // A life span, each date as far as it is known and marked as the GEDCOM qualifies it: "26/12/1922 – 2006", "v. 04/1970", "† 1850" for a death known without the birth
     #[AsTwigFilter('genealogy_years')]
     public function years(Person $person): string
     {
-        $birth = $person->getBirthYear();
-        $death = $person->getDeathYear();
+        $trans = EventActs::translator($this->translator);
+        $birth = EventActs::lifeDate($person, 'birth', $trans);
+        $death = EventActs::lifeDate($person, 'death', $trans);
 
         return match (true) {
             null !== $birth && null !== $death => $birth . ' – ' . $death,

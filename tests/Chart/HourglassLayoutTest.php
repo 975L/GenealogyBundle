@@ -12,7 +12,9 @@ namespace c975L\GenealogyBundle\Tests\Chart;
 
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Chart\HourglassLayout;
+use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
@@ -23,7 +25,7 @@ class HourglassLayoutTest extends TestCase
     public function testTheTreeAroundAPerson(): void
     {
         $tree = FamilyTree::load(TestEntityManager::withDemoTree());
-        $chart = HourglassLayout::of($tree->get('I1') ?? throw new \LogicException(), $tree);
+        $chart = HourglassLayout::of($tree->get('I1') ?? throw new \LogicException(), $tree, EventActs::translator(TestTwig::translator()));
         $boxes = [];
         foreach ($chart['boxes'] as $box) {
             $boxes[$box['person']->getXref()] = $box;
@@ -38,6 +40,11 @@ class HourglassLayoutTest extends TestCase
         $this->assertContains('spouse', array_column($chart['boxes'], 'role'));
         $this->assertGreaterThan($root['y'], max(array_column(array_filter($chart['boxes'], static fn (array $box): bool => 'descendant' === $box['role']), 'y')));
         $this->assertSame(['Louis', 'MARTIN'], [$root['given'], $root['surname']]);
+
+        // The boxes as wide as the longest dates in full, at the 11px they are written in, with their ticks
+        $dates = max(array_map(static fn (array $box): int => mb_strlen(EventActs::lifeSpan($box['person'], EventActs::translator(TestTwig::translator()))), $chart['boxes']));
+        $this->assertGreaterThan(10, $dates);
+        $this->assertGreaterThanOrEqual($dates * 6 + 20, $chart['boxWidth']);
 
         // Every box inside the drawing, none overlapping another of its row
         foreach ($chart['boxes'] as $box) {
@@ -69,11 +76,11 @@ class HourglassLayoutTest extends TestCase
         $tree = FamilyTree::load(TestEntityManager::withDemoTree());
         $person = $tree->get('I1') ?? throw new \LogicException();
         $person->setName('Jean Marie', 'Martin');
-        $wider = HourglassLayout::of($person, $tree);
+        $wider = HourglassLayout::of($person, $tree, EventActs::translator(TestTwig::translator()));
         $this->assertContains('Jean Marie', array_column($wider['boxes'], 'given'));
 
         $person->setName(str_repeat('Jean-Baptiste ', 6), 'Martin');
-        $chart = HourglassLayout::of($person, $tree);
+        $chart = HourglassLayout::of($person, $tree, EventActs::translator(TestTwig::translator()));
         $root = array_values(array_filter($chart['boxes'], static fn (array $box): bool => 'root' === $box['role']))[0];
         $this->assertSame(200, $chart['boxWidth']);
         $this->assertStringEndsWith('…', $root['given']);

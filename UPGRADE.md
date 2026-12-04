@@ -1,5 +1,12 @@
 # Upgrade
 
+## v1.4.0
+
+- `Person` gains the columns `birth_date` and `death_date`: run the migration, then import the tree again (`php bin/console c975l:genealogy:import`, the last file being read anew as `RecordMapper::VERSION` is 6) so that the dates show in full, and `php bin/console c975l:genealogy:prepare --all` for the books, wheels and trees.
+- `EventActs::year()`, `WheelLayout::years()` and `TreeLayout::unionYears()` are gone: use `EventActs::date()`, `EventActs::lifeSpan()` and `EventActs::unionDates()`, each taking the closure `EventActs::translator($translator)` gives.
+- `HourglassLayout::of()`, `WheelLayout::of()` and `PersonRepository::choices()` take that closure as their last argument; `ActExtension` and `TreeController` are autowired with the translator, `TreePdf` and `WheelPdf` with the URL generator (last argument).
+- A template overriding `@c975LGenealogy/tree/tree.html.twig` calls `genealogy_union_dates(family)` instead of `genealogy_act_year()`.
+
 ## v1.3.0
 
 - `WheelStore` is renamed `ChartStore` (same constants `WHEEL` and `WHEEL_SHEETS`, and the trees' kinds): rename it where it is injected.

@@ -5,6 +5,11 @@
     text-align: start;
 }
 
+// The dates beside a name kept on one line, going under the name as a whole rather than broken
+.genealogy-people__years {
+    white-space: nowrap;
+}
+
 // The tie of two people, the sentence the kinship page is read for
 .genealogy-kinship__tie {
     font-size: 1.25rem;

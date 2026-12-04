@@ -102,6 +102,12 @@ class GedcomImporterTest extends TestCase
         $this->assertSame(-1.25, $birth->getPlace()->getLongitude());
         $this->assertSame($birth->getPlace()->getId(), $john->getEvent('RESI')?->getPlace()?->getId());
         $this->assertSame('about', $this->person('I0002')?->getEvent('BIRT')?->getQualifier());
+
+        // The dates of the life kept on the sheet as far as they are known, qualifier and closing year included
+        $this->assertSame('1970-01-31', $john->getBirthDate());
+        $this->assertNull($john->getDeathDate());
+        $this->assertSame('about 1972', $this->person('I0002')->getBirthDate());
+        $this->assertSame('between 1999 2000', $this->person('I0003')?->getBirthDate());
     }
 
     // A media path is kept from the media folder on, its note being the transcription

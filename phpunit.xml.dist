@@ -17,6 +17,8 @@
     <php>
         <!-- Doctrine emits its deprecations only when this is set: without it, failOnDeprecation never sees a single one -->
         <env name="DOCTRINE_DEPRECATIONS" value="trigger" force="true" />
+        <!-- The dates are asserted in French: without this, they follow the machine's language, English on the CI runner -->
+        <ini name="intl.default_locale" value="fr_FR" />
     </php>
 
     <source ignoreSuppressionOfDeprecations="true">

@@ -70,7 +70,7 @@ class GenealogyMcpProviderTest extends BookTestCase
     {
         $provider = $this->provider();
 
-        $this->assertSame([['xref' => 'I8', 'name' => 'Henri MARTIN', 'years' => '1921 – 1999']], $provider->search('henri martin'));
+        $this->assertSame([['xref' => 'I8', 'name' => 'Henri MARTIN', 'years' => '03/04/1921 – 09/10/1999']], $provider->search('henri martin'));
         $person = $provider->get('I1');
         $this->assertSame('M', $person['sex']);
         $this->assertSame(['I6', 'I7'], array_column($person['parents'], 'xref'));

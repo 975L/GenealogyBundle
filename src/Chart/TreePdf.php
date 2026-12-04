@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\EventActs;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The trees of a person drawn sideways as a PDF to print, by SheetPrinter: all their ancestors, all their descendants, or both as an hourglass, on one A4 page when it holds on it, otherwise as one poster or as A4 sheets to put together
@@ -32,6 +33,7 @@ class TreePdf
         private readonly TranslatorInterface $translator,
         private readonly SheetPrinter $sheetPrinter,
         private readonly EventActs $eventActs,
+        private readonly UrlGeneratorInterface $urlGenerator,
     ) {
     }
 
@@ -64,7 +66,8 @@ class TreePdf
         }
         foreach ($layout->boxes as $box) {
             $canvas->fillColor($box['rgb'])->strokeColor([0.4, 0.4, 0.4], 0.2)->rectangle($box['x'], $box['y'], $layout->boxWidth, $layout->boxHeight, 'B');
-            $canvas->fillColor([0.0, 0.0, 0.0]);
+            // The name leading to the person's sheet, the ticks of the lines below leading to their records
+            $canvas->fillColor([0.0, 0.0, 0.0])->link($box['x'], $box['y'], $layout->boxWidth, TreeLayout::baseline(0) + TreeLayout::NAME_SIZE * 0.3, $this->urlGenerator->generate('genealogy_person', ['xref' => $box['xref']], UrlGeneratorInterface::ABSOLUTE_URL));
             foreach ($box['lines'] as $index => $line) {
                 $this->line($canvas, $line, $box['x'] + 2, $box['y'] + TreeLayout::baseline($index));
             }

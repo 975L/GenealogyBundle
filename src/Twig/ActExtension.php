@@ -13,13 +13,15 @@ namespace c975L\GenealogyBundle\Twig;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\EventActs;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Attribute\AsTwigFunction;
 
-// The records attesting the dates the interactive tree shows, read from its template: the address of the scan of a birth, death, marriage or divorce, and the year of a union's marriage or divorce
+// The records attesting the dates the interactive tree shows, read from its template: the address of the scan of a birth, death, marriage or divorce, and the dates of a union's marriage and divorce
 class ActExtension
 {
     public function __construct(
         private readonly EventActs $eventActs,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -30,10 +32,10 @@ class ActExtension
         return $this->eventActs->url($record, $date);
     }
 
-    // The year of a date of a person or a family, null when none is known
-    #[AsTwigFunction('genealogy_act_year')]
-    public function year(Person | Family $record, string $date): ?int
+    // The dates of a union, its marriage then its divorce, each as far as it is known, empty when neither is known
+    #[AsTwigFunction('genealogy_union_dates')]
+    public function unionDates(Family $family): string
     {
-        return EventActs::year($record, $date);
+        return EventActs::unionDates($family, EventActs::translator($this->translator));
     }
 }

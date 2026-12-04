@@ -23,7 +23,7 @@ use Symfony\Component\String\UnicodeString;
 class RecordMapper
 {
     // Raised when the mapper reads more of a file, so that the last file imported again is read anew rather than taken as unchanged
-    public const int VERSION = 5;
+    public const int VERSION = 6;
 
     // The events of a life the import keeps
     public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT', 'PROP', '_MILT', '_MDCL'];
@@ -112,10 +112,13 @@ class RecordMapper
     {
         [$givenNames, $surname] = $this->name($node->first('NAME'));
         $events = $this->events($node, self::PERSON_EVENTS);
+        $birth = $this->dated($events, ['BIRT', 'CHR', 'BAPM']);
+        $death = $this->dated($events, ['DEAT', 'BURI', 'CREM']);
         $person->setName($givenNames, $surname)
             ->setSex(Sex::fromGedcom($node->valueOf('SEX')))
             ->replaceEvents($events)
-            ->setLifeSpan($this->year($events, ['BIRT', 'CHR', 'BAPM']), $this->year($events, ['DEAT', 'BURI', 'CREM']), null !== ($node->first('DEAT') ?? $node->first('BURI') ?? $node->first('CREM')))
+            ->setLifeSpan($birth?->getYear(), $death?->getYear(), null !== ($node->first('DEAT') ?? $node->first('BURI') ?? $node->first('CREM')))
+            ->setLifeDates($birth?->getDateKey(), $death?->getDateKey())
             ->setNotes($this->notes($node))
             ->setCitations($this->citations($node))
             ->setLinks(array_values(array_filter(array_map(static fn (GedcomNode $link): string => trim($link->value), $node->all('WWW')), static fn (string $url): bool => 1 === preg_match('#^https?://\S+$#i', $url))))
@@ -190,17 +193,17 @@ class RecordMapper
         return \in_array($event->tag, self::TYPED_EVENTS, true) ? $event->valueOf('TYPE') : null;
     }
 
-    // The year of the first of these events that has one
+    // The first of these events that has a year, the one a date of the life is read in
     /**
      * @param list<Event>  $events
      * @param list<string> $kinds
      */
-    private function year(array $events, array $kinds): ?int
+    private function dated(array $events, array $kinds): ?Event
     {
         foreach ($kinds as $kind) {
             foreach ($events as $event) {
                 if ($kind === $event->getKind() && null !== $event->getYear()) {
-                    return $event->getYear();
+                    return $event;
                 }
             }
         }

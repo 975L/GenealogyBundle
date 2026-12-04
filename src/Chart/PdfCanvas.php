@@ -71,6 +71,29 @@ class PdfCanvas
         return $this->text($text, $x, $y, $size, 0, false, $anchor)->link($left, $y - $size, $width, $size * 1.3, $url);
     }
 
+    // A line of text turned by its angle leading to an address, its middle on the baseline at the point given: one area when it lies flat or upright, squares along it otherwise, so that a slanting line does not cover its neighbours
+    public function turnedLink(float $x, float $y, float $length, float $size, float $degrees, string $url): static
+    {
+        $angle = deg2rad($degrees);
+        [$cos, $sin] = [cos($angle), sin($angle)];
+        // The middle of the line's height, about a third of a size above the baseline, the glyphs' up being (sin, -cos)
+        [$x, $y] = [$x + $sin * $size * 0.35, $y - $cos * $size * 0.35];
+        if (abs($sin) < 0.05 || abs($cos) < 0.05) {
+            [$width, $height] = abs($sin) < 0.05 ? [$length, $size * 1.2] : [$size * 1.2, $length];
+
+            return $this->link($x - $width / 2, $y - $height / 2, $width, $height, $url);
+        }
+
+        $count = max(1, (int) ceil($length / $size));
+        $step = $length / $count;
+        for ($index = 0; $index < $count; ++$index) {
+            $along = ($index + 0.5) * $step - $length / 2;
+            $this->link($x + $cos * $along - $step / 2, $y + $sin * $along - $step / 2, $step, $step, $url);
+        }
+
+        return $this;
+    }
+
     /** @return list<array{x: float, y: float, width: float, height: float, url: string}> */
     public function getLinks(): array
     {

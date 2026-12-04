@@ -54,6 +54,15 @@ class Person implements \Stringable
     #[ORM\Column(nullable: true)]
     private ?int $deathYear = null;
 
+    // The birth and death dates as their events give them (Event::getDateKey()), qualifier, month, day and closing year included
+    #[ORM\Column(length: 32, nullable: true)]
+    #[Assert\Length(max: 32)]
+    private ?string $birthDate = null;
+
+    #[ORM\Column(length: 32, nullable: true)]
+    #[Assert\Length(max: 32)]
+    private ?string $deathDate = null;
+
     // Whether the GEDCOM records a death, dated or not
     #[ORM\Column]
     private bool $deceased = false;
@@ -175,6 +184,24 @@ class Person implements \Stringable
         $this->birthYear = $birthYear;
         $this->deathYear = $deathYear;
         $this->deceased = $deceased || null !== $deathYear;
+
+        return $this;
+    }
+
+    public function getBirthDate(): ?string
+    {
+        return $this->birthDate;
+    }
+
+    public function getDeathDate(): ?string
+    {
+        return $this->deathDate;
+    }
+
+    public function setLifeDates(?string $birthDate, ?string $deathDate): static
+    {
+        $this->birthDate = $birthDate;
+        $this->deathDate = $deathDate;
 
         return $this;
     }

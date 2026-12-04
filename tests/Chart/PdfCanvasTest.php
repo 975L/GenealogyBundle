@@ -39,4 +39,18 @@ class PdfCanvasTest extends TestCase
         $this->assertStringContainsString('1 0 0 1 0 -2.5 cm', $content);
         $this->assertSame(8, substr_count($content, ' c' . "\n"));
     }
+
+    // A flat or upright line is one area, a slanting one squares along it, none of them wider than the line is high
+    public function testTurnedLinks(): void
+    {
+        $this->assertCount(1, new PdfCanvas()->turnedLink(0, 0, 20, 2, 0, 'item-1')->getLinks());
+        $this->assertCount(1, new PdfCanvas()->turnedLink(0, 0, 20, 2, 90, 'item-1')->getLinks());
+
+        $links = new PdfCanvas()->turnedLink(0, 0, 20, 2, 45, 'item-1')->getLinks();
+        $this->assertCount(10, $links);
+        foreach ($links as $link) {
+            $this->assertEqualsWithDelta(2.0, $link['width'], 0.001);
+            $this->assertLessThan(1.5, abs($link['x'] + $link['width'] / 2 - ($link['y'] + $link['height'] / 2)));
+        }
+    }
 }

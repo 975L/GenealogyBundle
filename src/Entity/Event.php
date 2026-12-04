@@ -178,6 +178,24 @@ class Event
         return $this->day;
     }
 
+    // The date as a person's sheet keeps it, its qualifier, its year with the month and day known, then the year closing a range: "1850-04-03", "about 1850-04", "between 1850 1860"; null without a year
+    public function getDateKey(): ?string
+    {
+        if (null === $this->year) {
+            return null;
+        }
+
+        $date = \sprintf('%04d', $this->year) . (null !== $this->month ? \sprintf('-%02d', $this->month) . (null !== $this->day ? \sprintf('-%02d', $this->day) : '') : '');
+
+        return trim(($this->qualifier ?? '') . ' ' . $date . ' ' . ($this->getEndYear() ?? ''));
+    }
+
+    // The year closing a range, read again from the date as written since only its opening is stored
+    public function getEndYear(): ?int
+    {
+        return GedcomDate::parse($this->dateRaw)?->endYear;
+    }
+
     public function getQualifier(): ?string
     {
         return $this->qualifier;

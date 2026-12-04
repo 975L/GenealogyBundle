@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Management\EasyAdminActionHelper;
 use c975L\GenealogyBundle\Entity\Account;
 use c975L\GenealogyBundle\Entity\Fact;
 use c975L\GenealogyBundle\Repository\PersonRepository;
+use c975L\GenealogyBundle\Service\EventActs;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 
@@ -37,7 +38,7 @@ trait GenealogyCrudTrait
     {
         $current = $this->getContext()?->getEntity()->getInstance();
 
-        return PersonRepository::withCurrent($this->personRepository->choices(), $current instanceof Account || $current instanceof Fact ? $current->getXref() : null);
+        return PersonRepository::withCurrent($this->personRepository->choices(EventActs::translator($this->translator)), $current instanceof Account || $current instanceof Fact ? $current->getXref() : null);
     }
 
     // The role the screen is behind

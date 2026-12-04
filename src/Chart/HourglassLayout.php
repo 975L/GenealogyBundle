@@ -13,11 +13,12 @@ namespace c975L\GenealogyBundle\Chart;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Service\EventActs;
 
-// The tree around a person laid out as an hourglass, in pixels for an SVG: three generations of ancestors above, the person and their spouses in the middle, children and grandchildren below, each box holding the given names, the surname and the years on three lines, as wide as the longest of them, an arrow when the tree goes on beyond it, the lines joining parents to children, and where the union of each couple shown is told
+// The tree around a person laid out as an hourglass, in pixels for an SVG: three generations of ancestors above, the person and their spouses in the middle, children and grandchildren below, each box holding the given names, the surname and the dates on three lines, as wide as the longest of them, an arrow when the tree goes on beyond it, the lines joining parents to children, and where the union of each couple shown is told
 class HourglassLayout
 {
-    // The narrowest and widest a box gets, its width being that of the longest given names or surname of the drawing, and its height for the three lines
+    // The narrowest and widest a box gets, its width being that of the longest given names, surname or dates of the drawing, and its height for the three lines
     private const int MIN_WIDTH = 100;
 
     private const int MAX_WIDTH = 200;
@@ -28,6 +29,11 @@ class HourglassLayout
     private const float GIVEN_CHARACTER = 6.4;
 
     private const float SURNAME_CHARACTER = 8.4;
+
+    // Width of a character of the dates under the names, and the room their two ticks take
+    private const float DATES_CHARACTER = 6.2;
+
+    private const int TICKS = 24;
 
     private const int PADDING = 10;
 
@@ -42,9 +48,13 @@ class HourglassLayout
     // Room around the drawing, for the arrows above the farthest ancestors and below the last descendants
     private const int MARGIN = 20;
 
-    // The boxes and the lines of the tree, the unions of its couples (the parents of each ancestor on the line joining them, a spouse's under their box), and the size of the drawing
-    /** @return array{width: int, height: int, boxWidth: int, boxHeight: int, boxes: list<array{x: int, y: int, person: Person, role: string, up: bool, down: bool, given: string, surname: string}>, links: list<array{path: string, spouse: bool}>, unions: list<array{x: int, y: int, family: Family}>} */
-    public static function of(Person $person, FamilyTree $tree): array
+    // The boxes and the lines of the tree, the unions of its couples (the parents of each ancestor on the line joining them, a spouse's under their box), and the size of the drawing, $trans writing the dates its boxes are sized for as the page prints them
+    /**
+     * @param \Closure(string, array<string, int|string>): string $trans
+     *
+     * @return array{width: int, height: int, boxWidth: int, boxHeight: int, boxes: list<array{x: int, y: int, person: Person, role: string, up: bool, down: bool, given: string, surname: string}>, links: list<array{path: string, spouse: bool}>, unions: list<array{x: int, y: int, family: Family}>}
+     */
+    public static function of(Person $person, FamilyTree $tree, \Closure $trans): array
     {
         $ancestors = $tree->ancestors($person);
         $above = 0;
@@ -71,7 +81,7 @@ class HourglassLayout
         [$descendants, $links] = self::descendants($person, $tree, $above);
         $slots = [...$slots, ...$descendants];
 
-        $boxWidth = self::boxWidth(array_column($slots, 'person'));
+        $boxWidth = self::boxWidth(array_column($slots, 'person'), array_filter(array_column($slots, 'family')), $trans);
         $left = min(array_column($slots, 'slot'));
         $right = max(array_column($slots, 'slot'));
         $rows = max(array_column($slots, 'row')) + 1;
@@ -229,11 +239,19 @@ class HourglassLayout
         return null !== $person->getFather() || null !== $person->getMother();
     }
 
-    // The width of the boxes of a drawing, that of its longest given names or surname, within bounds
-    /** @param list<Person> $people */
-    private static function boxWidth(array $people): int
+    // The width of the boxes of a drawing, that of its longest given names, surname or dates, a box's own or those of the union told under it, within bounds
+    /**
+     * @param list<Person>                                        $people
+     * @param array<int, Family>                                  $families
+     * @param \Closure(string, array<string, int|string>): string $trans
+     */
+    private static function boxWidth(array $people, array $families, \Closure $trans): int
     {
-        $widest = max(array_map(static fn (Person $person): float => max(mb_strlen($person->getGivenNames()) * self::GIVEN_CHARACTER, mb_strlen($person->getSurname()) * self::SURNAME_CHARACTER), $people));
+        $dates = static fn (string $text): float => '' === $text ? 0.0 : (mb_strlen($text) * self::DATES_CHARACTER) + self::TICKS;
+        $widest = max([
+            ...array_map(static fn (Person $person): float => max(mb_strlen($person->getGivenNames()) * self::GIVEN_CHARACTER, mb_strlen($person->getSurname()) * self::SURNAME_CHARACTER, $dates(EventActs::lifeSpan($person, $trans))), $people),
+            ...array_map(static fn (Family $family): float => $dates('× ' . EventActs::unionDates($family, $trans)), $families),
+        ]);
 
         return (int) min(self::MAX_WIDTH, max(self::MIN_WIDTH, ceil($widest) + 2 * self::PADDING));
     }

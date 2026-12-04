@@ -139,6 +139,10 @@
   text-align: start;
 }
 
+.genealogy-people__years {
+  white-space: nowrap;
+}
+
 .genealogy-kinship__tie {
   font-size: 1.25rem;
 }

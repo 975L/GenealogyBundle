@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Repository;
 
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Service\EventActs;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -28,13 +29,17 @@ class PersonRepository extends ServiceEntityRepository
         return $this->findOneBy(['xref' => $xref]);
     }
 
-    // Every person as a choice, "Name (1970, I0001)" => "I0001", by surname then given names
-    /** @return array<string, string> */
-    public function choices(): array
+    // Every person as a choice, "Name (31/01/1970, I0001)" => "I0001", the birth as far as it is known, $trans writing its qualifier, by surname then given names
+    /**
+     * @param \Closure(string, array<string, int|string>): string $trans
+     *
+     * @return array<string, string>
+     */
+    public function choices(\Closure $trans): array
     {
         $choices = [];
         foreach ($this->findBy([], ['surname' => \SortDirection::Ascending, 'givenNames' => \SortDirection::Ascending]) as $person) {
-            $choices[sprintf('%s (%s, %s)', $person->getFullName(), $person->getBirthYear() ?? '?', $person->getXref())] = $person->getXref();
+            $choices[sprintf('%s (%s, %s)', $person->getFullName(), EventActs::lifeDate($person, 'birth', $trans) ?? '?', $person->getXref())] = $person->getXref();
         }
 
         return $choices;

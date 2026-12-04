@@ -51,9 +51,9 @@ final readonly class TreeLayout
     private const array TINTS = ['M' => [0.85, 0.9, 0.97], 'F' => [0.97, 0.88, 0.92], 'U' => [0.9, 0.9, 0.9]];
 
     /**
-     * @param list<array{x: float, y: float, rgb: list<float>, lines: list<array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>}>}> $boxes
-     * @param list<array{float, float, float, float}>                                                                                                                       $links
-     * @param array{float, float, float, float}                                                                                                                             $extent
+     * @param list<array{x: float, y: float, xref: string, rgb: list<float>, lines: list<array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>}>}> $boxes
+     * @param list<array{float, float, float, float}>                                                                                                                                     $links
+     * @param array{float, float, float, float}                                                                                                                                           $extent
      */
     private function __construct(
         public array $boxes,
@@ -239,7 +239,7 @@ final readonly class TreeLayout
     private static function drawn(array $placed, FamilyTree $tree, \Closure $trans, \Closure $act): self
     {
         $texts = array_map(static fn (array $entry): array => self::texts($entry['node'], $trans, $act), $placed);
-        $partners = array_map(static fn (array $entry): array => null !== ($entry['node']['couple']['spouse'] ?? null) ? self::partnerTexts($entry['node']['couple'], $act) : [], $placed);
+        $partners = array_map(static fn (array $entry): array => null !== ($entry['node']['couple']['spouse'] ?? null) ? self::partnerTexts($entry['node']['couple'], $trans, $act) : [], $placed);
         $all = [...$texts, ...array_filter($partners)];
         $widest = max(array_map(static fn (array $lines): float => max(array_map(self::width(...), $lines)), $all));
         $width = min(self::MAX_WIDTH, max(self::MIN_WIDTH, $widest + 2 * self::PADDING));
@@ -251,11 +251,11 @@ final readonly class TreeLayout
         $links = [];
         foreach ($placed as $index => $entry) {
             if ($entry['box']) {
-                $boxes[] = ['x' => $x($entry['column']), 'y' => $y($entry['row']), 'rgb' => self::color($entry['node']), 'lines' => array_map(static fn (array $line): array => self::fitted($line, $width - 2 * self::PADDING), $texts[$index])];
+                $boxes[] = ['x' => $x($entry['column']), 'y' => $y($entry['row']), 'xref' => $entry['node']['person']->getXref(), 'rgb' => self::color($entry['node']), 'lines' => array_map(static fn (array $line): array => self::fitted($line, $width - 2 * self::PADDING), $texts[$index])];
             }
             if ($entry['box'] && [] !== $partners[$index]) {
                 $spouse = $entry['node']['couple']['spouse'];
-                $boxes[] = ['x' => $x($entry['column']), 'y' => $y($entry['row'] + 1), 'rgb' => self::TINTS[$spouse->getSex()->value], 'lines' => array_map(static fn (array $line): array => self::fitted($line, $width - 2 * self::PADDING), $partners[$index])];
+                $boxes[] = ['x' => $x($entry['column']), 'y' => $y($entry['row'] + 1), 'xref' => $spouse->getXref(), 'rgb' => self::TINTS[$spouse->getSex()->value], 'lines' => array_map(static fn (array $line): array => self::fitted($line, $width - 2 * self::PADDING), $partners[$index])];
             }
             $links = [...$links, ...self::links($entry, $x, $y, $width, $height)];
         }
@@ -284,7 +284,7 @@ final readonly class TreeLayout
         return array_sum(array_map(static fn (array $part): float => isset($part['act']) ? self::TICK * $line['size'] : PdfCanvas::textWidth($part['text'] ?? '', $line['size'], $line['bold']), $line['parts']));
     }
 
-    // A line cut with « … » when wider than the room given, unless it holds a tick: cutting it would part the tick from its date
+    // A line cut with « … » when wider than the room given; one holding a tick only cut in the text after its last tick, the dates kept whole beside their ticks
     /**
      * @param array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>} $line
      *
@@ -293,11 +293,30 @@ final readonly class TreeLayout
     private static function fitted(array $line, float $room): array
     {
         if ([] !== array_filter($line['parts'], static fn (array $part): bool => isset($part['act']))) {
-            return $line;
+            return self::fittedTail($line, $room);
         }
         $text = self::cut($line['text'], $line['size'], $line['bold'], $room);
 
         return ['text' => $text, 'parts' => [['text' => $text]]] + $line;
+    }
+
+    // A line holding ticks with its last text cut to the room the parts before it leave, the Sosa number or the branch shown elsewhere after the dates, never wide enough to be cut themselves
+    /**
+     * @param array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>} $line
+     *
+     * @return array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>}
+     */
+    private static function fittedTail(array $line, float $room): array
+    {
+        $last = array_key_last($line['parts']);
+        if (self::width($line) <= $room || !isset($line['parts'][$last]['text'])) {
+            return $line;
+        }
+        $parts = $line['parts'];
+        $before = self::width(['parts' => \array_slice($parts, 0, -1)] + $line);
+        $parts[$last] = ['text' => self::cut($parts[$last]['text'], $line['size'], $line['bold'], max(0.0, $room - $before))];
+
+        return ['text' => implode('', array_column($parts, 'text')), 'parts' => $parts] + $line;
     }
 
     // A line of a box: its text alone, or texts and ticks one after the other
@@ -320,16 +339,7 @@ final readonly class TreeLayout
         return '' === $dates ? [] : [['act' => (string) $first], ['text' => $dates], ['act' => (string) $last]];
     }
 
-    // The years of a union, its marriage then its divorce, empty when neither is known
-    public static function unionYears(Family $family): string
-    {
-        $marriage = EventActs::year($family, 'marriage');
-        $divorce = EventActs::year($family, 'divorce');
-
-        return null === $marriage && null === $divorce ? '' : ($marriage ?? '?') . (null !== $divorce ? ' – ' . $divorce : '');
-    }
-
-    // The name, the years ticked and the Sosa number when there is one, the union of an ancestor couple on the father's box, each couple a descendant formed on a line of its own with its years, the one couple of a box drawn per couple, where to look for someone met again
+    // The name, the dates ticked and the Sosa number when there is one, the union of an ancestor couple on the father's box, each couple a descendant formed on a line of its own with its dates, the one couple of a box drawn per couple, where to look for someone met again
     /**
      * @param array{person: Person, number: ?int, same: ?int, spouses: bool, union?: ?Family, couple?: array{spouse: ?Person, family: Family}, children: list<array<string, mixed>>} $node
      * @param \Closure(string, array<string, int|string>): string                                                                                                                    $trans
@@ -345,40 +355,43 @@ final readonly class TreeLayout
             0 => $trans('chart.tree_seen_elsewhere', []),
             default => $trans('chart.tree_same_as', ['%number%' => $node['same']]),
         };
-        $years = WheelLayout::years($person);
+        $dates = EventActs::lifeSpan($person, $trans);
         $rest = implode(' · ', array_filter([null !== $node['number'] ? $trans('chart.sosa', ['%number%' => $node['number']]) : '', $same]));
         $lines = [
             self::line([['text' => trim($person->getGivenNames() . ' ' . mb_strtoupper($person->getSurname()))]], self::NAME_SIZE, true),
-            self::line([...self::dated($years, $act($person, 'birth'), $act($person, 'death')), ['text' => ('' !== $years && '' !== $rest ? ' · ' : '') . $rest]], self::DETAIL_SIZE),
+            self::line([...self::dated($dates, $act($person, 'birth'), $act($person, 'death')), ['text' => ('' !== $dates && '' !== $rest ? ' · ' : '') . $rest]], self::DETAIL_SIZE),
         ];
         $union = $node['union'] ?? null;
-        if (null !== $union && '' !== self::unionYears($union)) {
-            $lines[] = self::line([['text' => '× '], ...self::dated(self::unionYears($union), $act($union, 'marriage'), $act($union, 'divorce'))], self::DETAIL_SIZE);
+        $unionDates = null !== $union ? EventActs::unionDates($union, $trans) : '';
+        if (null !== $union && '' !== $unionDates) {
+            $lines[] = self::line([['text' => '× '], ...self::dated($unionDates, $act($union, 'marriage'), $act($union, 'divorce'))], self::DETAIL_SIZE);
         }
-        // A couple whose spouse is unknown tells its years on the person's box, the spouse's own box telling them otherwise
+        // A couple whose spouse is unknown tells its dates on the person's box, the spouse's own box telling them otherwise
         $couple = $node['couple'] ?? null;
-        if (null !== $couple && null === $couple['spouse'] && '' !== self::unionYears($couple['family'])) {
-            $lines[] = self::line([['text' => '× '], ...self::dated(self::unionYears($couple['family']), $act($couple['family'], 'marriage'), $act($couple['family'], 'divorce'))], self::DETAIL_SIZE);
+        $coupleDates = null !== $couple && null === $couple['spouse'] ? EventActs::unionDates($couple['family'], $trans) : '';
+        if (null !== $couple && '' !== $coupleDates) {
+            $lines[] = self::line([['text' => '× '], ...self::dated($coupleDates, $act($couple['family'], 'marriage'), $act($couple['family'], 'divorce'))], self::DETAIL_SIZE);
         }
 
         return $lines;
     }
 
-    // The box of a spouse under the person: their name, their years ticked, and the years of the union ticked
+    // The box of a spouse under the person: their name, their dates ticked, and the dates of the union ticked
     /**
-     * @param array{spouse: ?Person, family: Family}   $couple
-     * @param \Closure(Person|Family, string): ?string $act
+     * @param array{spouse: ?Person, family: Family}              $couple
+     * @param \Closure(string, array<string, int|string>): string $trans
+     * @param \Closure(Person|Family, string): ?string            $act
      *
      * @return list<array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>}>
      */
-    private static function partnerTexts(array $couple, \Closure $act): array
+    private static function partnerTexts(array $couple, \Closure $trans, \Closure $act): array
     {
         $spouse = $couple['spouse'] ?? throw new \LogicException('A couple without a spouse has no box of its own.');
-        $years = WheelLayout::years($spouse);
-        $union = self::unionYears($couple['family']);
+        $dates = EventActs::lifeSpan($spouse, $trans);
+        $union = EventActs::unionDates($couple['family'], $trans);
         $lines = [
             self::line([['text' => '× ' . trim($spouse->getGivenNames() . ' ' . mb_strtoupper($spouse->getSurname()))]], self::NAME_SIZE, true),
-            self::line(self::dated($years, $act($spouse, 'birth'), $act($spouse, 'death')), self::DETAIL_SIZE),
+            self::line(self::dated($dates, $act($spouse, 'birth'), $act($spouse, 'death')), self::DETAIL_SIZE),
         ];
         if ('' !== $union) {
             $lines[] = self::line([['text' => '× '], ...self::dated($union, $act($couple['family'], 'marriage'), $act($couple['family'], 'divorce'))], self::DETAIL_SIZE);

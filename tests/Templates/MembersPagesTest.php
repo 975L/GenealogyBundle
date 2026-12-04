@@ -65,6 +65,8 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_tree/I8"', $html);
         $this->assertStringContainsString('src="/genealogy_tree_preview/I8"', $html);
         $this->assertStringContainsString('3 avril 1921', $html);
+        // A union told with its full date beside the spouse
+        $this->assertStringContainsString('<span class="genealogy-people__years">20/10/1948</span>', $html);
         $this->assertStringContainsString('Grenoble, France', $html);
         $this->assertStringContainsString('Opened his own workshop after the war', $html);
         $this->assertStringContainsString('href="/genealogy_person/I12"', $html);

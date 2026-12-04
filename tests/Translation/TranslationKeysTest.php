@@ -90,6 +90,7 @@ class TranslationKeysTest extends TestCase
         }
         foreach ([...GedcomDate::QUALIFIERS, 'between_open', 'from_open'] as $qualifier) {
             $keys[] = 'date.' . $qualifier;
+            $keys[] = 'date_short.' . $qualifier;
         }
         // The levels and dates to check the reliability page names (see AncestorReliability)
         foreach (AncestorReliability::LEVELS as $level) {

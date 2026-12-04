@@ -16,6 +16,7 @@ use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The records attesting the dates the trees show: an event is attested when one of its citations carries the scan of the record, which the tick beside its year leads to; the birth read in a christening or baptism, the death in a burial, when the life has no such event of its own
 class EventActs
@@ -53,10 +54,75 @@ class EventActs
         return null;
     }
 
-    // The year of a date of a record, null when none is known
-    public static function year(Person | Family $record, string $date): ?int
+    // The translator the dates are written with, a text of the bundle in the reader's language
+    /** @return \Closure(string, array<string, int|string>): string */
+    public static function translator(TranslatorInterface $translator): \Closure
     {
-        return self::event($record, self::KINDS[$date])?->getYear();
+        return static fn (string $id, array $parameters = []): string => $translator->trans($id, $parameters, 'genealogy');
+    }
+
+    // The qualifier a date is told with, "between" and "from" without their closing year becoming "between_open" and "from_open"
+    public static function qualifier(?string $qualifier, ?int $end): ?string
+    {
+        return null !== $qualifier && null === $end && \in_array($qualifier, ['between', 'from'], true) ? $qualifier . '_open' : $qualifier;
+    }
+
+    // A date as the trees, the wheel and the lists print it, from a person's sheet (Event::getDateKey()): DD/MM/YYYY, MM/YYYY or the year as far as it is known, the year alone when $full is false, marked as the GEDCOM qualifies it ("v. 1850", "1850/1860"); null for no date
+    /** @param \Closure(string, array<string, int|string>): string $trans */
+    public static function format(?string $key, \Closure $trans, bool $full = true): ?string
+    {
+        if (null === $key || '' === $key) {
+            return null;
+        }
+
+        $words = explode(' ', $key);
+        $qualifier = ctype_digit($words[0][0]) ? null : array_shift($words);
+        $parts = explode('-', $words[0]);
+        $year = (string) (int) $parts[0];
+        $text = $full ? implode('/', [...array_reverse(\array_slice($parts, 1)), $year]) : $year;
+        $end = isset($words[1]) ? (int) $words[1] : null;
+        $qualifier = self::qualifier($qualifier, $end);
+
+        return null !== $qualifier ? $trans('date_short.' . $qualifier, ['%date%' => $text, '%end%' => (string) $end]) : $text;
+    }
+
+    // A date of a record (birth, death, marriage, divorce) as format() writes it, null when none is known
+    /** @param \Closure(string, array<string, int|string>): string $trans */
+    public static function date(Person | Family $record, string $date, \Closure $trans): ?string
+    {
+        return self::format(self::event($record, self::KINDS[$date])?->getDateKey(), $trans);
+    }
+
+    // The birth or the death of a person as kept on their sheet at import, as format() writes it, the year when only the year is kept
+    /** @param \Closure(string, array<string, int|string>): string $trans */
+    public static function lifeDate(Person $person, string $date, \Closure $trans, bool $full = true): ?string
+    {
+        [$key, $year] = 'birth' === $date ? [$person->getBirthDate(), $person->getBirthYear()] : [$person->getDeathDate(), $person->getDeathYear()];
+
+        return self::format($key ?? (null !== $year ? (string) $year : null), $trans, $full);
+    }
+
+    // The life span of the charts, "?" for an unknown birth when the death is known; the years alone when $full is false, for the room a narrow sector leaves
+    /** @param \Closure(string, array<string, int|string>): string $trans */
+    public static function lifeSpan(Person $person, \Closure $trans, bool $full = true): string
+    {
+        $birth = self::lifeDate($person, 'birth', $trans, $full);
+        $death = self::lifeDate($person, 'death', $trans, $full);
+        if (null === $death) {
+            return $birth ?? '';
+        }
+
+        return ($birth ?? '?') . ($full ? ' – ' : '–') . $death;
+    }
+
+    // The dates of a union, its marriage then its divorce, empty when neither is known
+    /** @param \Closure(string, array<string, int|string>): string $trans */
+    public static function unionDates(Family $family, \Closure $trans): string
+    {
+        $marriage = self::date($family, 'marriage', $trans);
+        $divorce = self::date($family, 'divorce', $trans);
+
+        return null === $marriage && null === $divorce ? '' : ($marriage ?? '?') . (null !== $divorce ? ' – ' . $divorce : '');
     }
 
     // The address of the scanned record attesting a date of a record (birth, death, marriage, divorce), absolute for a PDF read away from the site; null when no citation of its event carries a scan the tree holds

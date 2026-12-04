@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.4.0
+
+Full dates, PDF charts' names linked to sheets, OpenSSF Scorecard
+
+- OpenSSF Scorecard run weekly, its badge in the README (04/12/2026)
+- README film replaced by the one shot again (04/12/2026)
+- Tests format the dates in French whatever the machine's language, as the CI runner's is English (04/12/2026)
+- [BC-Break] Birth, death, marriage and divorce dates shown as DD/MM/YYYY, MM/YYYY or the year, as far as they are known (04/12/2026)
+- Approximate and bounded dates marked in short in the reader's language: « v. 1850 », « av. 1850 », « ap. 1850 », « 1850/1860 » (04/12/2026)
+- `Person::birthDate` and `Person::deathDate` columns filled at import (`RecordMapper::VERSION` 6), `Event::getDateKey()` and `Event::getEndYear()` (04/12/2026)
+- `EventActs::format()`, `date()`, `lifeDate()`, `lifeSpan()` and `unionDates()`, the one formatter of the dates, taking the translator `EventActs::translator()` gives; `EventActs::year()`, `WheelLayout::years()` and `TreeLayout::unionYears()` removed (04/12/2026)
+- [BC-Break] Twig function `genealogy_union_dates()` replaces `genealogy_act_year()` (04/12/2026)
+- [BC-Break] `HourglassLayout::of()`, `WheelLayout::of()` and `PersonRepository::choices()` take that translator, `ActExtension` and `TreeController` the `TranslatorInterface` (04/12/2026)
+- Wheel writes the dates in full where they hold at a readable size, the years otherwise, their qualifier kept (04/12/2026)
+- Interactive tree boxes as wide as their dates and union, printed trees cutting only the text after the dates (04/12/2026)
+- Dates beside a name kept on one line in the lists (04/12/2026)
+- Names on the printed trees and the wheel lead to the person's sheet, `PdfCanvas::turnedLink()` for the wheel's slanting lines; `TreePdf` and `WheelPdf` take the `UrlGeneratorInterface` (04/12/2026)
+
 ## v1.3.1
 
 CI actions bumped, Dependabot grouped in one pull request

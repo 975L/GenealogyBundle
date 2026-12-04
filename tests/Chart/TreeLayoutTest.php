@@ -15,7 +15,9 @@ use c975L\GenealogyBundle\Chart\TreeLayout;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\Sex;
+use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
@@ -72,6 +74,37 @@ class TreeLayoutTest extends TestCase
         $this->assertCount(2, $root['lines']);
         $this->assertNotEmpty($layout->links);
         $this->assertLaidOut($layout);
+    }
+
+    // The dates in full beside their ticks, a long text after them cut to the box rather than spilling out of it
+    public function testTheDatesHoldInTheirBox(): void
+    {
+        $person = ChartFixture::person('root', Sex::Male, 1970, 2044)->setLifeDates('1970-01-31', '2044-10-02');
+        ChartFixture::parents($person, ChartFixture::person('father', Sex::Male, 1944)->setLifeDates('1944-12-25', null), null);
+        $trans = static fn (string $key, array $parameters): string => 'chart.sosa' === $key ? str_repeat('item-' . implode('', $parameters) . ' ', 30) : $key;
+        $layout = TreeLayout::of(TreeLayout::ANCESTORS, $person, new FamilyTree(), $trans, static fn (Person | Family $record, string $date): string => 'https://example.test/' . $date);
+
+        $root = self::boxes($layout)['Given-root SURNAME-ROOT']['lines'][1];
+        $this->assertStringStartsWith('31/01/1970 – 02/10/2044 · item-1', $root['text']);
+        $this->assertStringEndsWith('…', $root['text']);
+        $this->assertSame(['act' => 'https://example.test/death'], $root['parts'][2]);
+        foreach (array_merge(...array_column($layout->boxes, 'lines')) as $line) {
+            $this->assertLessThanOrEqual($layout->boxWidth - 4, TreeLayout::width($line) - 0.001);
+        }
+    }
+
+    // The longest dates the boxes print, qualified on both ends, held whole in their box
+    public function testTheQualifiedDatesHoldInTheirBox(): void
+    {
+        $person = ChartFixture::person('root', Sex::Male, 1944, 2044)->setLifeDates('before 1944-10-02', 'after 2044-11-03');
+        ChartFixture::parents($person, ChartFixture::person('father', Sex::Male, 1900)->setLifeDates('between 1900 1905', null), null);
+        $layout = TreeLayout::of(TreeLayout::ANCESTORS, $person, new FamilyTree(), EventActs::translator(TestTwig::translator()), static fn (Person | Family $record, string $date): string => 'https://example.test/' . $date);
+
+        $this->assertStringStartsWith('av. 02/10/1944 – ap. 03/11/2044', self::boxes($layout)['Given-root SURNAME-ROOT']['lines'][1]['text']);
+        $this->assertStringStartsWith('1900/1905', self::boxes($layout)['Given-father SURNAME-FATHER']['lines'][1]['text']);
+        foreach (array_merge(...array_column($layout->boxes, 'lines')) as $line) {
+            $this->assertLessThanOrEqual($layout->boxWidth - 4, TreeLayout::width($line) - 0.001);
+        }
     }
 
     // The descendants to the right with their spouses, the hourglass with the ancestors on the left and the person drawn once

@@ -13,12 +13,14 @@ namespace c975L\GenealogyBundle\Controller;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Chart\HourglassLayout;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Service\EventActs;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The tree of the family around a person, drawn on the server as an SVG: ancestors above, spouses beside, descendants below, each box opening the tree around its person, and its preview
 #[IsGranted('ROLE_USER')]
@@ -26,6 +28,7 @@ class TreeController extends AbstractController
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -66,6 +69,6 @@ class TreeController extends AbstractController
         $tree = FamilyTree::load($this->entityManager, true);
         $person = $tree->get($xref) ?? throw $this->createNotFoundException();
 
-        return ['person' => $person, 'chart' => HourglassLayout::of($person, $tree)];
+        return ['person' => $person, 'chart' => HourglassLayout::of($person, $tree, EventActs::translator($this->translator))];
     }
 }

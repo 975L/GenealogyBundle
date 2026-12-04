@@ -52,7 +52,7 @@ class TreeControllerTest extends TestCase
     private function controller(): TreeController
     {
         $entityManager = TestEntityManager::withDemoTree();
-        $controller = new TreeController($entityManager);
+        $controller = new TreeController($entityManager, TestTwig::translator());
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $entityManager));
         $controller->setContainer($container);

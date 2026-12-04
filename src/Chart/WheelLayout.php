@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\Sex;
+use c975L\GenealogyBundle\Service\EventActs;
 
 // The ancestor wheel at print size, in millimetres around its centre: each ancestor's angle follows the branches known above them, the farther ones counting less so that thin early branches keep room for their names, and each grandparent's branch has its hue
 final readonly class WheelLayout
@@ -45,15 +46,18 @@ final readonly class WheelLayout
     ) {
     }
 
-    // The wheel of a tree, each ancestor's Sosa number written by the label given, translated by the caller
-    /** @param \Closure(int): string $sosa */
-    public static function of(AncestorTree $tree, \Closure $sosa): self
+    // The wheel of a tree, each ancestor's Sosa number written by the label given, translated by the caller, as their dates are by $trans
+    /**
+     * @param \Closure(int): string                               $sosa
+     * @param \Closure(string, array<string, int|string>): string $trans
+     */
+    public static function of(AncestorTree $tree, \Closure $sosa, \Closure $trans): self
     {
         $spans = self::spans($tree, self::weights($tree));
         $radii = self::radii($tree->getGenerations());
         $cells = [];
         foreach ($tree->people as $number => $person) {
-            $cells[] = self::cell($number, $person, $radii, $spans[$number], $sosa($number));
+            $cells[] = self::cell($number, $person, $radii, $spans[$number], $sosa($number), [EventActs::lifeSpan($person, $trans), EventActs::lifeSpan($person, $trans, false)]);
         }
 
         return new self($cells, self::borders($tree, $radii, $spans), self::extent($cells));
@@ -131,8 +135,9 @@ final readonly class WheelLayout
         return $radii;
     }
 
-    // The sector of one ancestor, its texts across it when it is wide enough, along the radius otherwise
-    private static function cell(int $number, Person $person, array $radii, array $span, string $sosa): WheelCell
+    // The sector of one ancestor, its texts across it when it is wide enough, along the radius otherwise, $dates holding the life span in full then in years
+    /** @param array{string, string} $dates */
+    private static function cell(int $number, Person $person, array $radii, array $span, string $sosa, array $dates): WheelCell
     {
         $generation = AncestorTree::generation($number);
         [$from, $to] = $span;
@@ -140,39 +145,49 @@ final readonly class WheelLayout
         $outer = $radii[$generation];
         $rgb = self::color($number, $person->getSex());
         $texts = match (true) {
-            1 === $generation => self::centreTexts($person, $outer, $sosa),
-            ($outer + $inner) / 2 * ($to - $from) > ($outer - $inner) * 1.3 => self::acrossTexts($number, $person, $inner, $outer, [$from, $to], $sosa),
-            default => self::radialTexts($number, $person, $inner, $outer, [$from, $to], $sosa),
+            1 === $generation => self::centreTexts($person, $outer, $sosa, $dates),
+            ($outer + $inner) / 2 * ($to - $from) > ($outer - $inner) * 1.3 => self::acrossTexts($number, $person, $inner, $outer, [$from, $to], $sosa, $dates),
+            default => self::radialTexts($number, $person, $inner, $outer, [$from, $to], $sosa, $dates),
         };
 
         return new WheelCell($number, $inner, $outer, $from, $to, $rgb, $texts);
     }
 
     // The person in the centre disc
-    private static function centreTexts(Person $person, float $radius, string $sosa): array
+    /** @param array{string, string} $dates */
+    private static function centreTexts(Person $person, float $radius, string $sosa, array $dates): array
     {
         $given = $person->getGivenNames();
         $givenSize = min(3.4, ($radius * 1.8) / max(1.0, PdfCanvas::textWidth($given, 1)));
+        [$span, $datesSize] = self::fittedDates($dates, 3.6, $radius * 1.8);
 
         return [
             new WheelText($person->getSurname(), 0, -5, 5, 0, true),
             new WheelText($given, 0, 1.5, $givenSize, 0),
-            new WheelText(self::years($person), 0, 7, 3.6, 0),
+            new WheelText($span, 0, 7, $datesSize, 0),
             new WheelText($sosa, 0, 12, 2.6, 0),
         ];
     }
 
     // A wide sector: short lines across it, turned to be read from outside
-    /** @param array{float, float} $angles */
-    private static function acrossTexts(int $number, Person $person, float $inner, float $outer, array $angles, string $sosa): array
+    /**
+     * @param array{float, float}   $angles
+     * @param array{string, string} $dates
+     */
+    private static function acrossTexts(int $number, Person $person, float $inner, float $outer, array $angles, string $sosa, array $dates): array
     {
         [$from, $to] = $angles;
         $bold = AncestorTree::generation($number) <= 3;
-        $lines = [[$person->getSurname(), 1.0, $bold], [$person->getFirstName(), 1.0, false], [self::years($person), 0.85, false], [$sosa, 0.7, false]];
+        $lines = [[$person->getSurname(), 1.0, $bold], [$person->getFirstName(), 1.0, false], [$dates[1], 0.85, false], [$sosa, 0.7, false]];
         $widest = max(array_map(static fn (array $line): float => PdfCanvas::textWidth($line[0], $line[1], $line[2]), $lines));
         $middle = ($from + $to) / 2;
         $radius = ($inner + $outer) / 2;
-        $size = min(4.4, ($outer - $inner) / 5.2, ($radius * ($to - $from) - 2) / max(1.0, $widest));
+        $room = $radius * ($to - $from) - 2;
+        $size = min(4.4, ($outer - $inner) / 5.2, $room / max(1.0, $widest));
+
+        // The dates in full on the years' line, smaller when needed, the names keeping the size the years allowed
+        [$span, $datesSize] = self::fittedDates($dates, $size * 0.85, $room);
+        $lines[2] = [$span, $datesSize / $size, false];
         $degrees = rad2deg($middle) + 90 + (sin($middle) > 0 ? 180 : 0);
         $texts = [];
         foreach ($lines as $index => [$text, $scale, $lineBold]) {
@@ -182,27 +197,18 @@ final readonly class WheelLayout
         return $texts;
     }
 
-    // A narrow sector: lines along the radius, as many as its narrowest side holds at a readable size
-    /** @param array{float, float} $angles */
-    private static function radialTexts(int $number, Person $person, float $inner, float $outer, array $angles, string $sosa): array
+    // A narrow sector: lines along the radius, as many as its narrowest side holds at a readable size, the dates in full when they still let it, the years otherwise
+    /**
+     * @param array{float, float}   $angles
+     * @param array{string, string} $dates
+     */
+    private static function radialTexts(int $number, Person $person, float $inner, float $outer, array $angles, string $sosa, array $dates): array
     {
         [$from, $to] = $angles;
-        $first = $person->getFirstName();
-        $years = self::years($person);
-        $candidates = [
-            [$person->getSurname(), trim($first . '  ' . $years), $sosa],
-            [trim($person->getSurname() . ' ' . $first), trim($years . '  ·  ' . $number, ' ·')],
-            [trim($person->getSurname() . ' ' . $first . ' ' . $years)],
-        ];
         $width = $inner * ($to - $from);
-        $lines = [];
-        $size = 0.0;
-        foreach ($candidates as $lines) {
-            $widest = max(array_map(static fn (string $line): float => PdfCanvas::textWidth($line, 1), $lines));
-            $size = min(3.4, $width / (\count($lines) * 1.25), ($outer - $inner - 3) / max(1.0, $widest));
-            if ($size >= self::MIN_FONT) {
-                break;
-            }
+        [$lines, $size] = self::radialLines($number, $person, $dates[0], $sosa, $width, $outer - $inner);
+        if ($size < self::MIN_FONT) {
+            [$lines, $size] = self::radialLines($number, $person, $dates[1], $sosa, $width, $outer - $inner);
         }
         $size = max($size, self::MIN_FONT * 0.85);
         $middle = ($from + $to) / 2;
@@ -216,24 +222,48 @@ final readonly class WheelLayout
         return $texts;
     }
 
+    // The first way of cutting a narrow sector's texts into lines that holds at a readable size, the last one otherwise, with its size
+    /** @return array{list<string>, float} */
+    private static function radialLines(int $number, Person $person, string $dates, string $sosa, float $width, float $depth): array
+    {
+        $first = $person->getFirstName();
+        $candidates = [
+            [$person->getSurname(), trim($first . '  ' . $dates), $sosa],
+            [trim($person->getSurname() . ' ' . $first), trim($dates . '  ·  ' . $number, ' ·')],
+            [trim($person->getSurname() . ' ' . $first . ' ' . $dates)],
+        ];
+        $lines = [];
+        $size = 0.0;
+        foreach ($candidates as $lines) {
+            $widest = max(array_map(static fn (string $line): float => PdfCanvas::textWidth($line, 1), $lines));
+            $size = min(3.4, $width / (\count($lines) * 1.25), ($depth - 3) / max(1.0, $widest));
+            if ($size >= self::MIN_FONT) {
+                break;
+            }
+        }
+
+        return [$lines, $size];
+    }
+
+    // The life span in full and its size when it holds in the room at no less than the smallest readable size, else the years at the size given
+    /**
+     * @param array{string, string} $dates
+     *
+     * @return array{string, float}
+     */
+    private static function fittedDates(array $dates, float $size, float $room): array
+    {
+        $fullSize = min($size, $room / max(1.0, PdfCanvas::textWidth($dates[0], 1)));
+
+        return $fullSize >= self::MIN_FONT ? [$dates[0], $fullSize] : [$dates[1], $size];
+    }
+
     // A line placed at a point of the sector, moved across its own direction by an offset
     private static function placed(string $text, float $radius, float $angle, float $offset, float $size, float $degrees, bool $bold): WheelText
     {
         $turn = deg2rad($degrees);
 
         return new WheelText($text, $radius * cos($angle) - $offset * sin($turn), $radius * sin($angle) + $offset * cos($turn), $size, $degrees, $bold);
-    }
-
-    // Birth and death years, "?" for an unknown birth when the death is known
-    public static function years(Person $person): string
-    {
-        $birth = $person->getBirthYear();
-        $death = $person->getDeathYear();
-        if (null === $death) {
-            return null === $birth ? '' : (string) $birth;
-        }
-
-        return ($birth ?? '?') . '–' . $death;
     }
 
     // Thick borders between the parents' branches, thinner between the grandparents' and the great-grandparents', each running out to the last generation along its edge
