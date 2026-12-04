@@ -42,7 +42,6 @@ use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\UriSigner;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Security\Core\Authorization\AccessDecision;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Component\Translation\Translator;
@@ -149,7 +148,7 @@ final class TestTwig
         // The people search component drawn from its own template, as the Live component's first render does, for a member
         $twig->addFunction(new TwigFunction('component', static function (string $name, array $props = []) use (&$twig, $entityManager, $mediaFiles): string {
             $granted = new class implements AuthorizationCheckerInterface {
-                public function isGranted(mixed $attribute, mixed $subject = null, ?AccessDecision $accessDecision = null): bool
+                public function isGranted(mixed $attribute, mixed $subject = null, ?\Symfony\Component\Security\Core\Authorization\AccessDecision $accessDecision = null): bool
                 {
                     return true;
                 }
