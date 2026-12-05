@@ -159,7 +159,7 @@ final readonly class WheelLayout
         [$span, $datesSize] = self::fittedDates($dates, 3.6, $radius * 1.8);
 
         return [
-            new WheelText($person->getSurname(), 0, -5, 5, 0, true),
+            new WheelText(mb_strtoupper($person->getSurname()), 0, -5, 5, 0, true),
             new WheelText($given, 0, 1.5, $givenSize, 0),
             new WheelText($span, 0, 7, $datesSize, 0),
             new WheelText($xref, 0, 12, 2.6, 0),
@@ -175,7 +175,7 @@ final readonly class WheelLayout
     {
         [$from, $to] = $angles;
         $bold = AncestorTree::generation($number) <= 3;
-        $lines = [[$person->getSurname(), 1.0, $bold], [$person->getFirstName(), 1.0, false], [$dates[1], 0.85, false], [$xref, 0.7, false]];
+        $lines = [[mb_strtoupper($person->getSurname()), 1.0, $bold], [$person->getGivenNames(), 1.0, false], [$dates[1], 0.85, false], [$xref, 0.7, false]];
         $widest = max(array_map(static fn (array $line): float => PdfCanvas::textWidth($line[0], $line[1], $line[2]), $lines));
         $middle = ($from + $to) / 2;
         $radius = ($inner + $outer) / 2;
@@ -219,16 +219,17 @@ final readonly class WheelLayout
         return $texts;
     }
 
-    // The first way of cutting a narrow sector's texts into lines that holds at a readable size, the last one otherwise, with its size
+    // The first way of cutting a narrow sector's texts into lines that holds at a readable size, all the given names before the first alone, the id always kept; the last one otherwise, with its size
     /** @return array{list<string>, float} */
     private static function radialLines(Person $person, string $dates, string $xref, float $width, float $depth): array
     {
-        $first = $person->getFirstName();
-        $candidates = [
-            [$person->getSurname(), trim($first . '  ' . $dates), $xref],
-            [trim($person->getSurname() . ' ' . $first), trim($dates . '  ·  ' . $xref, ' ·')],
-            [trim($person->getSurname() . ' ' . $first . ' ' . $dates)],
-        ];
+        $surname = mb_strtoupper($person->getSurname());
+        $candidates = [];
+        foreach (array_unique([$person->getGivenNames(), $person->getFirstName()]) as $given) {
+            $candidates[] = [$surname, trim($given . '  ' . $dates), $xref];
+            $candidates[] = [trim($surname . ' ' . $given), trim($dates . '  ·  ' . $xref, ' ·')];
+        }
+        $candidates[] = [trim($surname . ' ' . $person->getFirstName() . ' ' . trim($dates . ' · ' . $xref, ' ·'))];
         $lines = [];
         $size = 0.0;
         foreach ($candidates as $lines) {

@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\PreparationRequest;
+use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -41,6 +42,7 @@ class PrepareCommand extends Command
         private readonly EntityManagerInterface $entityManager,
         private readonly CacheInterface $cache,
         private readonly PreparationRequest $preparationRequest,
+        private readonly TreeCacheInvalidator $treeCacheInvalidator,
     ) {
         parent::__construct();
     }
@@ -56,7 +58,8 @@ class PrepareCommand extends Command
         $dropped = $this->importDropped($io);
         $import = $this->entityManager->getRepository(ImportLog::class)->findOneBy([], ['id' => \SortDirection::Descending])?->getId();
         $prepared = $this->cache->get(self::CACHE_KEY, static fn (ItemInterface $item): int => 0);
-        if (null === $import || (!$dropped && !$input->getOption('all') && !$this->preparationRequest->isAsked() && $prepared === $import)) {
+        $whole = $input->getOption('all') || $this->preparationRequest->isAsked();
+        if (null === $import || (!$dropped && !$whole && $prepared === $import)) {
             $io->success('Nothing dropped nor imported since the last preparation, nothing done.');
 
             return Command::SUCCESS;
@@ -73,6 +76,10 @@ class PrepareCommand extends Command
         // A whole preparation asked for (genealogy_prepare) is taken now, one asked from here on left to the next run
         $this->preparationRequest->take();
         try {
+            // A whole preparation, asked after an update of the bundle, first forgets what the pages and books kept of the tree, a cache outliving a deployment
+            if ($whole) {
+                $this->treeCacheInvalidator->invalidate();
+            }
             foreach (['c975l:genealogy:thumbnails', 'c975l:genealogy:books'] as $name) {
                 $command = $this->getApplication()?->find($name) ?? throw new \LogicException(\sprintf('No command "%s".', $name));
                 if (Command::SUCCESS !== $command->run(new ArrayInput([]), $output)) {

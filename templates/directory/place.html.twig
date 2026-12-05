@@ -16,7 +16,7 @@
                         {% set people = event.person ? [event.person] : [event.family ? event.family.husband : null, event.family ? event.family.wife : null]|filter(p => p) %}
                         <li class="genealogy-event genealogy-event--{{ event.kind|lower|trim('_') }}">
                             <strong>{{ ('event.' ~ event.kind)|trans }}</strong>{% if event.year %} · {{ event|genealogy_date }}{% endif %} ·
-                            {% for member in people %}<a href="{{ path('genealogy_person', {xref: member.xref}) }}">{{ member.fullName }}</a>{% if not loop.last %} & {% endif %}{% endfor %}
+                            {% for member in people %}{{ component('c975LGenealogy:Person:Name', {person: member}) }}{% if not loop.last %} & {% endif %}{% endfor %}
                         </li>
                     {% endfor %}
                 </ul>

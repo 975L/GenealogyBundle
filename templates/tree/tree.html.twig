@@ -24,16 +24,17 @@
                     {% endfor %}
                     {% for box in chart.boxes %}
                         {% set middle = box.x + chart.boxWidth / 2 %}
+                        {% set details = box.person|genealogy_details %}
                         {% set years = box.person|genealogy_years %}
                         <g class="genealogy-chart__person genealogy-chart__person--{{ box.role }} genealogy-chart__person--{{ box.person.sex.value|lower }}">
                             <a href="{{ path('genealogy_tree', {xref: box.person.xref}) }}">
-                                <title>{{ box.person.fullName }}{% if years %} ({{ years }}){% endif %}</title>
+                                <title>{{ box.person.fullName }} ({{ details }})</title>
                                 <rect x="{{ box.x }}" y="{{ box.y }}" width="{{ chart.boxWidth }}" height="{{ chart.boxHeight }}" rx="6"/>
                                 <text x="{{ middle }}" y="{{ box.y + 18 }}" class="genealogy-chart__given">{{ box.given }}</text>
                                 <text x="{{ middle }}" y="{{ box.y + 34 }}" class="genealogy-chart__name">{{ box.surname }}</text>
                             </a>
                             {# The dates out of the link to the person's tree, their ticks leading to the records #}
-                            {{ include('@c975LGenealogy/tree/_dates.svg.twig', {x: middle, y: box.y + 49, record: box.person, first: 'birth', last: 'death', class: 'genealogy-chart__years', text: years}) }}
+                            {{ include('@c975LGenealogy/tree/_dates.svg.twig', {x: middle, y: box.y + 49, record: box.person, first: 'birth', last: 'death', class: 'genealogy-chart__years', text: years, tail: ('' != years ? ' · ' : '') ~ box.person.xref}) }}
                             {# An arrow where the tree goes on beyond the box: their ancestors above, their descendants below #}
                             {% if box.up %}<path class="genealogy-chart__arrow" d="M{{ middle - 7 }} {{ box.y - 4 }}L{{ middle }} {{ box.y - 14 }}L{{ middle + 7 }} {{ box.y - 4 }}Z"/>{% endif %}
                             {% if box.down %}<path class="genealogy-chart__arrow" d="M{{ middle - 7 }} {{ box.y + chart.boxHeight + 4 }}L{{ middle }} {{ box.y + chart.boxHeight + 14 }}L{{ middle + 7 }} {{ box.y + chart.boxHeight + 4 }}Z"/>{% endif %}

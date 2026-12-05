@@ -44,7 +44,8 @@ class BookNarrator
 
         $parents = array_values(array_filter([$person->getFather(), $person->getMother()]));
         if ($withParents && [] !== $parents) {
-            $sentences[] = $this->trans('book.child_of', ['sex' => $sex, 'parents' => $this->names($parents)]);
+            $names = $this->names($parents);
+            $sentences[] = $this->trans('book.child_of', ['sex' => $sex, 'parents' => $names, 'vowel' => self::vowel($names)]);
         }
 
         foreach ($tree->unions($person) as $union) {
@@ -56,10 +57,16 @@ class BookNarrator
         return implode(' ', $sentences);
     }
 
-    // "SURNAME Given names", the way genealogy reports write a name
+    // The name as every page and document writes it, "Louis MARTIN"
     public function name(Person $person): string
     {
-        return trim(mb_strtoupper($person->getSurname()) . ' ' . $person->getGivenNames());
+        return $person->getFullName();
+    }
+
+    // Whether a text starts with a vowel, "yes" or "no", for a language eliding the word before it ("d'Émile" in French)
+    public static function vowel(string $text): string
+    {
+        return 1 === preg_match('/^[aeiouyàâäéèêëîïôöùûüÿ]/iu', $text) ? 'yes' : 'no';
     }
 
     // Several names joined, "A and B"

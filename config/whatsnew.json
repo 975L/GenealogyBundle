@@ -3,6 +3,11 @@
         "date": "2026-12-05",
         "description": [
             {
+                "en": "Genealogy: every page, tree, wheel and book writes a person the same way: « Louis MARTIN », then their dates and their id (I0001), which finds them whatever chart they appear on.",
+                "fr": "Généalogie : chaque page, arbre, roue et livre écrit une personne de la même façon : « Louis MARTIN », puis ses dates et son identifiant (I0001), qui la retrouve quel que soit le document.",
+                "es": "Genealogía: cada página, árbol, rueda y libro escribe a una persona de la misma manera: « Louis MARTIN », luego sus fechas y su identificador (I0001), que la encuentra en cualquier documento."
+            },
+            {
                 "en": "Genealogy: a button above the documents of a sheet downloads every PDF of the person at once, in one zip: wheel, trees, their A4 sheets and the book once ready.",
                 "fr": "Généalogie : un bouton au-dessus des documents d'une fiche télécharge d'un coup tous les PDF de la personne, dans un zip : roue, arbres, leurs feuilles A4 et le livre une fois prêt.",
                 "es": "Genealogía: un botón encima de los documentos de una ficha descarga de una vez todos los PDF de la persona, en un zip: rueda, árboles, sus hojas A4 y el libro una vez listo."

@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.6.0
+
+A person written the same way on every page and document
+
+- [BC-Break] A person written everywhere as « Louis MARTIN » then life span and id, `Person::getFullName()` putting the surname in capitals (05/12/2026)
+- [BC-Break] `genealogy_years` writing a death known without the birth « ? – 1850 », as the charts do (05/12/2026)
+- `genealogy_details` filter, `EventActs::details()` and `c975LGenealogy:Person:Name` component for a person's name, life span and id (05/12/2026)
+- Every box of the printed trees, descendants and spouses included, and the interactive tree showing the id of its person (05/12/2026)
+- The agenda writing a person « Louis MARTIN » as well (05/12/2026)
+- The wheel showing all the given names where they hold, and the id in every sector (05/12/2026)
+- French book sentences eliding « de » before a name starting with a vowel (05/12/2026)
+- A whole preparation dropping the cached tree first, so that pages and books follow an update of the bundle (05/12/2026)
+
 ## v1.5.0
 
 Every PDF of a person in one zip, ancestors named by their id

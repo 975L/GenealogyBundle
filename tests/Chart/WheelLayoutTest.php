@@ -68,7 +68,7 @@ class WheelLayoutTest extends TestCase
                 $this->assertGreaterThanOrEqual(WheelLayout::MIN_FONT * 0.85 * 0.7, $text->size);
             }
         }
-        $this->assertSame('SURNAME-root', $this->cells()[1]->texts[0]->text);
+        $this->assertSame('SURNAME-ROOT', $this->cells()[1]->texts[0]->text);
 
         // Each ancestor's id written in their cell, the wheel writing no word of its own
         $this->assertContains('root', array_map(static fn ($text): string => $text->text, $this->cells()[1]->texts));

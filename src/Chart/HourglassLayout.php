@@ -239,7 +239,7 @@ class HourglassLayout
         return null !== $person->getFather() || null !== $person->getMother();
     }
 
-    // The width of the boxes of a drawing, that of its longest given names, surname or dates, a box's own or those of the union told under it, within bounds
+    // The width of the boxes of a drawing, that of its longest given names, surname or dates with the id, a box's own or those of the union told under it, within bounds
     /**
      * @param list<Person>                                        $people
      * @param array<int, Family>                                  $families
@@ -249,7 +249,7 @@ class HourglassLayout
     {
         $dates = static fn (string $text): float => '' === $text ? 0.0 : (mb_strlen($text) * self::DATES_CHARACTER) + self::TICKS;
         $widest = max([
-            ...array_map(static fn (Person $person): float => max(mb_strlen($person->getGivenNames()) * self::GIVEN_CHARACTER, mb_strlen($person->getSurname()) * self::SURNAME_CHARACTER, $dates(EventActs::lifeSpan($person, $trans))), $people),
+            ...array_map(static fn (Person $person): float => max(mb_strlen($person->getGivenNames()) * self::GIVEN_CHARACTER, mb_strlen($person->getSurname()) * self::SURNAME_CHARACTER, $dates(EventActs::details($person, $trans))), $people),
             ...array_map(static fn (Family $family): float => $dates('× ' . EventActs::unionDates($family, $trans)), $families),
         ]);
 

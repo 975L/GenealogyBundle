@@ -102,6 +102,13 @@ class EventActs
         return self::format($key ?? (null !== $year ? (string) $year : null), $trans, $full);
     }
 
+    // What every page and document writes after a person's name: their life span and their id, "31/01/1970 – 2044 · I0001"; the years alone when $full is false
+    /** @param \Closure(string, array<string, int|string>): string $trans */
+    public static function details(Person $person, \Closure $trans, bool $full = true): string
+    {
+        return implode(' · ', array_filter([self::lifeSpan($person, $trans, $full), $person->getXref()], static fn (string $part): bool => '' !== $part));
+    }
+
     // The life span of the charts, "?" for an unknown birth when the death is known; the years alone when $full is false, for the room a narrow sector leaves
     /** @param \Closure(string, array<string, int|string>): string $trans */
     public static function lifeSpan(Person $person, \Closure $trans, bool $full = true): string

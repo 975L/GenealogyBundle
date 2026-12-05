@@ -29,7 +29,7 @@ class PersonRepository extends ServiceEntityRepository
         return $this->findOneBy(['xref' => $xref]);
     }
 
-    // Every person as a choice, "Name (31/01/1970, I0001)" => "I0001", the birth as far as it is known, $trans writing its qualifier, by surname then given names
+    // Every person as a choice, written as everywhere else, "Louis MARTIN (31/01/1970 – 2044 · I0001)" => "I0001", $trans writing the qualifiers of the dates, by surname then given names
     /**
      * @param \Closure(string, array<string, int|string>): string $trans
      *
@@ -39,7 +39,7 @@ class PersonRepository extends ServiceEntityRepository
     {
         $choices = [];
         foreach ($this->findBy([], ['surname' => \SortDirection::Ascending, 'givenNames' => \SortDirection::Ascending]) as $person) {
-            $choices[sprintf('%s (%s, %s)', $person->getFullName(), EventActs::lifeDate($person, 'birth', $trans) ?? '?', $person->getXref())] = $person->getXref();
+            $choices[sprintf('%s (%s)', $person->getFullName(), EventActs::details($person, $trans))] = $person->getXref();
         }
 
         return $choices;

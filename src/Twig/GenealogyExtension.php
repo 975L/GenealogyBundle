@@ -16,7 +16,7 @@ use c975L\GenealogyBundle\Service\EventActs;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Attribute\AsTwigFilter;
 
-// How the pages write what the tree holds: a date in the reader's language whatever the GEDCOM wrote, a life span
+// How the pages write what the tree holds: a date in the reader's language whatever the GEDCOM wrote, a life span, what follows a person's name
 class GenealogyExtension
 {
     public function __construct(
@@ -46,20 +46,18 @@ class GenealogyExtension
         return null !== $qualifier ? $this->translator->trans('date.' . $qualifier, ['%date%' => $text, '%end%' => (string) $end], 'genealogy', $locale) : $text;
     }
 
-    // A life span, each date as far as it is known and marked as the GEDCOM qualifies it: "26/12/1922 – 2006", "v. 04/1970", "† 1850" for a death known without the birth
+    // A life span, each date as far as it is known and marked as the GEDCOM qualifies it, the same as on the charts: "26/12/1922 – 2006", "v. 04/1970", "? – 1850" for a death known without the birth
     #[AsTwigFilter('genealogy_years')]
     public function years(Person $person): string
     {
-        $trans = EventActs::translator($this->translator);
-        $birth = EventActs::lifeDate($person, 'birth', $trans);
-        $death = EventActs::lifeDate($person, 'death', $trans);
+        return EventActs::lifeSpan($person, EventActs::translator($this->translator));
+    }
 
-        return match (true) {
-            null !== $birth && null !== $death => $birth . ' – ' . $death,
-            null !== $birth => (string) $birth,
-            null !== $death => '† ' . $death,
-            default => '',
-        };
+    // What follows a person's name everywhere: their life span and their id
+    #[AsTwigFilter('genealogy_details')]
+    public function details(Person $person): string
+    {
+        return EventActs::details($person, EventActs::translator($this->translator));
     }
 
     // A Gregorian calendar back to the earliest date, as GEDCOM dates are: ICU's own switches to the Julian one before October 1582, ten days off

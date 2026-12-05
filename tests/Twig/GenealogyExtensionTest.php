@@ -50,15 +50,24 @@ class GenealogyExtensionTest extends TestCase
         $this->assertSame($expected, self::extension()->date(new Event('BIRT')->setDate(GedcomDate::parse($raw)), 'fr'));
     }
 
+    // What follows a name everywhere: the life span and the id, the id alone when no date is known
+    public function testDetails(): void
+    {
+        $extension = self::extension();
+
+        $this->assertSame('26/12/1922 – 2006 · I5', $extension->details(new Person('I5')->setLifeSpan(1922, 2006, true)->setLifeDates('1922-12-26', null)));
+        $this->assertSame('I4', $extension->details(new Person('I4')));
+    }
+
     public function testLifeSpans(): void
     {
         $extension = self::extension();
 
         $this->assertSame('1922 – 2006', $extension->years(new Person('I1')->setLifeSpan(1922, 2006, true)));
         $this->assertSame('1970', $extension->years(new Person('I2')->setLifeSpan(1970, null, false)));
-        $this->assertSame('† 1850', $extension->years(new Person('I3')->setLifeSpan(null, 1850, true)));
+        $this->assertSame('? – 1850', $extension->years(new Person('I3')->setLifeSpan(null, 1850, true)));
         $this->assertSame('26/12/1922 – 2006', $extension->years(new Person('I5')->setLifeSpan(1922, 2006, true)->setLifeDates('1922-12-26', null)));
-        $this->assertSame('† 06/05/1850', $extension->years(new Person('I6')->setLifeSpan(null, 1850, true)->setLifeDates(null, '1850-05-06')));
+        $this->assertSame('? – 06/05/1850', $extension->years(new Person('I6')->setLifeSpan(null, 1850, true)->setLifeDates(null, '1850-05-06')));
         $this->assertSame('', $extension->years(new Person('I4')));
         $this->assertSame('v. 04/1850 – 1850/1860', $extension->years(new Person('I7')->setLifeSpan(1850, 1850, true)->setLifeDates('about 1850-04', 'between 1850 1860')));
     }

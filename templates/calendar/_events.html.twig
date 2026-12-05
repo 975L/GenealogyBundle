@@ -4,7 +4,7 @@
     {% for event in events %}
         <li class="genealogy-event genealogy-event--{{ event.kind|lower|trim('_') }}">
             {{ ('event.' ~ event.kind)|trans }}
-            {% for person in genealogy_event_people(event) %}{% if not loop.first %} &amp; {% endif %}<a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ person }}</a>{% endfor %}
+            {% for person in genealogy_event_people(event) %}{% if not loop.first %} &amp; {% endif %}{{ component('c975LGenealogy:Person:Name', {person: person}) }}{% endfor %}
             ({{ event.year }}{% if year > event.year %}, {{ 'label.genealogy_years_ago'|trans({'%count%': year - event.year}) }}{% endif %})
             {% if event.place %}- {{ event.place.name }}{% endif %}
         </li>

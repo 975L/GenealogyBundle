@@ -33,7 +33,7 @@
     <section class="book-cover">
         {% if cover %}<div class="book-cover__text">{{ cover }}</div>{% else %}<p>{{ 'book.title'|trans }}</p>{% endif %}
         <h1 class="book-cover__name">{{ name }}</h1>
-        <p>{{ person|genealogy_years }}</p>
+        <p>{{ person|genealogy_details }}</p>
         {% if importedAt %}<p>{{ 'book.tree_of'|trans({date: importedAt|format_date('long')}) }}</p>{% endif %}
         <p>{{ 'book.created_on'|trans({date: createdOn}) }}</p>
     </section>
@@ -53,7 +53,7 @@
     {% if person.father or person.mother %}
         <h3>{{ 'book.parents'|trans }}</h3>
         {% for parent in [person.father, person.mother]|filter(p => p) %}
-            <p>{{ parent.surname|upper }} {{ parent.givenNames }} ({{ parent|genealogy_years }})</p>
+            <p>{{ _self.person(parent) }}</p>
         {% endfor %}
     {% endif %}
     {% for union in unions %}
@@ -63,7 +63,7 @@
         {% endfor %}
         {% if union.children is not empty %}
             <ol class="book-children">
-                {% for child in union.children %}<li>{{ child.name }} ({{ child.person|genealogy_years }})</li>{% endfor %}
+                {% for child in union.children %}<li>{{ _self.person(child) }}</li>{% endfor %}
             </ol>
         {% endif %}
     {% endfor %}
@@ -81,7 +81,7 @@
     {% endif %}
 
     {% if descendants|length > 1 or descendants[0][0].children is not empty %}
-        <h2>{{ 'book.descendants'|trans({name: name}) }}</h2>
+        <h2>{{ 'book.descendants'|trans({name: name, vowel: vowel}) }}</h2>
         {% for generation in descendants %}
             <h3>{{ 'book.generation'|trans({number: loop.index}) }}</h3>
             {% for entry in generation %}
@@ -91,7 +91,7 @@
     {% endif %}
 
     {% if ancestors|length > 1 %}
-        <h2>{{ 'book.ancestors'|trans({name: name}) }}</h2>
+        <h2>{{ 'book.ancestors'|trans({name: name, vowel: vowel}) }}</h2>
         {% for level, generation in ancestors %}
             <h3>{{ 'book.generation'|trans({number: level}) }}</h3>
             {% for entry in generation %}
@@ -103,13 +103,16 @@
 </body>
 </html>
 
-{# A person of an account: id, name, life, notes, then children, each with their id when they have an account of their own #}
+{# A person as the whole book writes them, as the pages do: name, then life span and id #}
+{% macro person(person) %}{{ person.fullName }} ({{ person|genealogy_details }}){% endmacro %}
+
+{# A person of an account: name, life span and id, life, notes, then children #}
 {% macro entry(entry) %}
-    <p><strong>{{ entry.person.xref }}. {{ entry.name }}.</strong> {{ entry.life }}</p>
+    <p><strong>{{ _self.person(entry.person) }}.</strong> {{ entry.life }}</p>
     {% for note in entry.person.notes %}<p class="book-note">{{ note|nl2br }}</p>{% endfor %}
     {% if entry.children is not empty %}
         <ol class="book-children">
-            {% for child in entry.children %}<li>{% if child.number is defined %}{{ child.person.xref }}. {% endif %}{{ child.name }} ({{ child.person|genealogy_years }})</li>{% endfor %}
+            {% for child in entry.children %}<li>{{ _self.person(child) }}</li>{% endfor %}
         </ol>
     {% endif %}
 {% endmacro %}

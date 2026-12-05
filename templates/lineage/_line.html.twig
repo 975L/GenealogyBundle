@@ -1,6 +1,6 @@
-{# People of a line, each leading to their sheet with their years #}
+{# People of a line, each written as everywhere else #}
 <ul class="genealogy-people__list">
     {% for someone in line %}
-        <li><a href="{{ path('genealogy_person', {xref: someone.xref}) }}">{{ someone.fullName }}</a> <span class="genealogy-people__years">{{ someone|genealogy_years }}</span></li>
+        <li>{{ component('c975LGenealogy:Person:Name', {person: someone}) }}</li>
     {% endfor %}
 </ul>

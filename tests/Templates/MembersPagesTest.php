@@ -70,6 +70,9 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Grenoble, France', $html);
         $this->assertStringContainsString('Opened his own workshop after the war', $html);
         $this->assertStringContainsString('href="/genealogy_person/I12"', $html);
+        // A relative written as everywhere else: name, life span and id
+        $this->assertMatchesRegularExpression('#<a href="/genealogy_person/I12">Émile MARTIN</a> <span class="genealogy-people__years">[^<]* · I12</span>#', $html);
+        $this->assertStringContainsString('href="/genealogy_chart_archive/I8"', $html);
         $this->assertStringContainsString('href="/genealogy_chart_wheel/I8"', $html);
         $this->assertStringContainsString('href="/genealogy_chart_tree/I8/ascendants"', $html);
         $this->assertStringContainsString('src="/genealogy_chart_preview/sablier/I8/', $html);

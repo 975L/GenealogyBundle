@@ -153,6 +153,10 @@ final class TestTwig
                     return true;
                 }
             };
+            // An anonymous component of the bundle, its props given to its template as they are
+            if ('c975LGenealogy:Person:Name' === $name) {
+                return $twig->render('@c975LGenealogy/components/Person/Name.html.twig', $props);
+            }
             $attributes = new ComponentAttributes([], $twig->getRuntime(EscaperRuntime::class));
             if ('c975LGenealogy:DocumentSearch' === $name) {
                 $component = new DocumentSearchComponent(new DocumentLibrary($mediaFiles), $granted);

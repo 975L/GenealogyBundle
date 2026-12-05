@@ -49,7 +49,7 @@ class WheelPdfTest extends TestCase
         $this->assertReadablePdf($pdf);
         $this->assertStringContainsString('/Count 1 ', $pdf);
         $this->assertStringContainsString('(chart.title) Tj', $pdf);
-        $this->assertStringContainsString('(SURNAME-ff) Tj', $pdf);
+        $this->assertStringContainsString('(SURNAME-FF) Tj', $pdf);
         $this->assertStringContainsString('/URI (https://example.test/genealogy_person/' . ChartFixture::tree()->getXref() . ')', $pdf);
     }
 

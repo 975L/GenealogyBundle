@@ -38,6 +38,6 @@ class PersonRepositoryTest extends TestCase
 
         $choices = new PersonRepository($registry)->choices(EventActs::translator(TestTwig::translator()));
 
-        $this->assertSame('I8', $choices['Henri MARTIN (03/04/1921, I8)'] ?? null);
+        $this->assertSame('I8', $choices['Henri MARTIN (03/04/1921 – 09/10/1999 · I8)'] ?? null);
     }
 }

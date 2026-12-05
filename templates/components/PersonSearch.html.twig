@@ -17,17 +17,15 @@
                 <ul class="genealogy-people__list">
                     {% for person in people %}
                         <li>
-                            {% set years = person|genealogy_years %}
                             {% if claim %}
                                 <form method="post" action="{{ path('genealogy_claim') }}">
                                     <input type="hidden" name="_token" value="{{ csrf_token('genealogy_claim') }}">
                                     <input type="hidden" name="xref" value="{{ person.xref }}">
-                                    {{ person.fullName }}{% if years %} <span class="genealogy-people__years">{{ years }}</span>{% endif %}
+                                    {{ component('c975LGenealogy:Person:Name', {person: person, href: false}) }}
                                     <button class="btn btn-secondary" type="submit">{{ 'label.genealogy_this_is_me'|trans }}</button>
                                 </form>
                             {% else %}
-                                <a href="{{ kinshipOf ? path('genealogy_kinship', {xref: kinshipOf, avec: person.xref}) : path('genealogy_person', {xref: person.xref}) }}">{{ person.fullName }}</a>
-                                {% if years %}<span class="genealogy-people__years">{{ years }}</span>{% endif %}
+                                {{ component('c975LGenealogy:Person:Name', {person: person, href: kinshipOf ? path('genealogy_kinship', {xref: kinshipOf, avec: person.xref}) : null}) }}
                             {% endif %}
                         </li>
                     {% endfor %}

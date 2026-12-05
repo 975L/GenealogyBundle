@@ -36,8 +36,7 @@
                         <ul class="genealogy-people__list">
                             {% for ancestor in generation.ancestors %}
                                 <li>
-                                    <a href="{{ path('genealogy_person', {xref: ancestor.person.xref}) }}">{{ ancestor.person.fullName }}</a>
-                                    {% if ancestor.year %}<span class="genealogy-people__years">{{ ancestor.year }}</span>{% endif %}
+                                    {{ component('c975LGenealogy:Person:Name', {person: ancestor.person}) }}
                                     · {% if ancestor.place %}<a href="{{ path('genealogy_place', {id: ancestor.place.id}) }}">{{ ancestor.place.name }}</a>{% else %}{{ 'chart.ancestor_map_unknown'|trans }}{% endif %}
                                 </li>
                             {% endfor %}

@@ -44,9 +44,7 @@
                                 <li>
                                     <span aria-hidden="true" title="{{ ('chart.reliability_level_' ~ ancestor.level)|trans }}">{{ marks[ancestor.level] }}</span>
                                     <span class="sr-only">{{ ('chart.reliability_level_' ~ ancestor.level)|trans }}</span>
-                                    {{ ancestor.person.xref }} ·
-                                    <a href="{{ path('genealogy_person', {xref: ancestor.person.xref}) }}">{{ ancestor.person.fullName }}</a>
-                                    <span class="genealogy-people__years">{{ ancestor.person|genealogy_years }}</span>
+                                    {{ component('c975LGenealogy:Person:Name', {person: ancestor.person}) }}
                                 </li>
                             {% endfor %}
                         </ul>
@@ -62,7 +60,7 @@
                     {% else %}
                         <ul>
                             {% for issue in reliability.issues %}
-                                <li>{{ issue.person.xref }} · <a href="{{ path('genealogy_person', {xref: issue.person.xref}) }}">{{ issue.person.fullName }}</a> : {{ ('chart.reliability_issue_' ~ issue.issue)|trans(issue.parameters) }}</li>
+                                <li>{{ component('c975LGenealogy:Person:Name', {person: issue.person}) }} : {{ ('chart.reliability_issue_' ~ issue.issue)|trans(issue.parameters) }}</li>
                             {% endfor %}
                         </ul>
                     {% endif %}

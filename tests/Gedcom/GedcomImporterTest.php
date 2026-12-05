@@ -67,7 +67,7 @@ class GedcomImporterTest extends TestCase
         $this->assertSame(Sex::Male, $john->getSex());
         $this->assertSame(1970, $john->getBirthYear());
         $this->assertFalse($john->isDeceased());
-        $this->assertSame('Peter Sample', $john->getFather()?->getFullName());
+        $this->assertSame('Peter SAMPLE', $john->getFather()?->getFullName());
         $this->assertNull($john->getMother());
         $this->assertSame(["Went abroad in 1994, writing home every week.\nSecond line, mail: john@example.com"], $john->getNotes());
 
@@ -76,8 +76,8 @@ class GedcomImporterTest extends TestCase
         $this->assertNull($this->person('I0004')->getDeathYear());
 
         $family = $this->entityManager->getRepository(Family::class)->findOneBy(['xref' => 'F0001']);
-        $this->assertSame('Mary Example', $family?->getSpouseOf($john)?->getFullName());
-        $this->assertSame(['Lucy Sample'], array_map(static fn (Person $child): string => $child->getFullName(), $family->getChildren()->toArray()));
+        $this->assertSame('Mary EXAMPLE', $family?->getSpouseOf($john)?->getFullName());
+        $this->assertSame(['Lucy SAMPLE'], array_map(static fn (Person $child): string => $child->getFullName(), $family->getChildren()->toArray()));
         $this->assertSame('2005-10-22', $family->getEvent('DIV')?->getDateSort());
     }
 

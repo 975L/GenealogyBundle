@@ -1,15 +1,11 @@
-{# A titled list of people, each linked to their sheet with their years, nothing at all for an empty one #}
+{# A titled list of people, each written as everywhere else, nothing at all for an empty one #}
 {% trans_default_domain 'genealogy' %}
 {% if people is not empty %}
     <div class="genealogy-people">
         <h3 class="genealogy-people__title">{{ title }}</h3>
         <ul class="genealogy-people__list">
             {% for member in people %}
-                <li>
-                    <a href="{{ path('genealogy_person', {xref: member.xref}) }}">{{ member.fullName }}</a>
-                    {% set years = member|genealogy_years %}
-                    {% if years %}<span class="genealogy-people__years">{{ years }}</span>{% endif %}
-                </li>
+                <li>{{ component('c975LGenealogy:Person:Name', {person: member}) }}</li>
             {% endfor %}
         </ul>
     </div>

@@ -29,8 +29,8 @@ class BookStore
     public const array STEPS = ['tree', 'text', 'pdf'];
     public const string FAILED = 'failed';
 
-    // Raised whenever the way the HTML becomes a PDF changes without the HTML changing
-    private const int VERSION = 2;
+    // Raised whenever the way a book is written or drawn changes, so that a fingerprint cached before it is not reused
+    private const int VERSION = 3;
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,

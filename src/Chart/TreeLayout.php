@@ -339,7 +339,7 @@ final readonly class TreeLayout
         return '' === $dates ? [] : [['act' => (string) $first], ['text' => $dates], ['act' => (string) $last]];
     }
 
-    // The name, the dates ticked and the id of an ancestor, the union of an ancestor couple on the father's box, each couple a descendant formed on a line of its own with its dates, the one couple of a box drawn per couple, where to look for someone met again
+    // The name, the dates ticked and the id, the union of an ancestor couple on the father's box, each couple a descendant formed on a line of its own with its dates, the one couple of a box drawn per couple, where to look for someone met again
     /**
      * @param array{person: Person, number: ?int, same: ?int, spouses: bool, union?: ?Family, couple?: array{spouse: ?Person, family: Family}, children: list<array<string, mixed>>} $node
      * @param \Closure(string, array<string, int|string>): string                                                                                                                    $trans
@@ -356,9 +356,9 @@ final readonly class TreeLayout
             default => $trans('chart.tree_same_as', []),
         };
         $dates = EventActs::lifeSpan($person, $trans);
-        $rest = implode(' · ', array_filter([null !== $node['number'] ? $person->getXref() : '', $same]));
+        $rest = implode(' · ', array_filter([$person->getXref(), $same]));
         $lines = [
-            self::line([['text' => trim($person->getGivenNames() . ' ' . mb_strtoupper($person->getSurname()))]], self::NAME_SIZE, true),
+            self::line([['text' => $person->getFullName()]], self::NAME_SIZE, true),
             self::line([...self::dated($dates, $act($person, 'birth'), $act($person, 'death')), ['text' => ('' !== $dates && '' !== $rest ? ' · ' : '') . $rest]], self::DETAIL_SIZE),
         ];
         $union = $node['union'] ?? null;
@@ -376,7 +376,7 @@ final readonly class TreeLayout
         return $lines;
     }
 
-    // The box of a spouse under the person: their name, their dates ticked, and the dates of the union ticked
+    // The box of a spouse under the person: their name, their dates ticked with their id, and the dates of the union ticked
     /**
      * @param array{spouse: ?Person, family: Family}              $couple
      * @param \Closure(string, array<string, int|string>): string $trans
@@ -390,8 +390,8 @@ final readonly class TreeLayout
         $dates = EventActs::lifeSpan($spouse, $trans);
         $union = EventActs::unionDates($couple['family'], $trans);
         $lines = [
-            self::line([['text' => '× ' . trim($spouse->getGivenNames() . ' ' . mb_strtoupper($spouse->getSurname()))]], self::NAME_SIZE, true),
-            self::line(self::dated($dates, $act($spouse, 'birth'), $act($spouse, 'death')), self::DETAIL_SIZE),
+            self::line([['text' => '× ' . $spouse->getFullName()]], self::NAME_SIZE, true),
+            self::line([...self::dated($dates, $act($spouse, 'birth'), $act($spouse, 'death')), ['text' => ('' !== $dates ? ' · ' : '') . $spouse->getXref()]], self::DETAIL_SIZE),
         ];
         if ('' !== $union) {
             $lines[] = self::line([['text' => '× '], ...self::dated($union, $act($couple['family'], 'marriage'), $act($couple['family'], 'divorce'))], self::DETAIL_SIZE);

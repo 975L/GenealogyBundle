@@ -74,7 +74,7 @@
                             {% for association in person.associations %}
                                 {% set associate = associates[association.xref] ?? null %}
                                 {% if associate %}
-                                    <li>{% if association.relation %}{{ association.relation }} : {% endif %}<a href="{{ path('genealogy_person', {xref: associate.xref}) }}">{{ associate.fullName }}</a></li>
+                                    <li>{% if association.relation %}{{ association.relation }} : {% endif %}{{ component('c975LGenealogy:Person:Name', {person: associate}) }}</li>
                                 {% endif %}
                             {% endfor %}
                             {% for link in person.links %}

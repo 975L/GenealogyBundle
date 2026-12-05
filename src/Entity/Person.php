@@ -144,10 +144,10 @@ class Person implements \Stringable
         return $this;
     }
 
-    // Given names then surname, "?" when the GEDCOM names neither
+    // Given names then surname in capitals, "Louis MARTIN", as every page and document writes a person; "?" when the GEDCOM names neither
     public function getFullName(): string
     {
-        $name = trim($this->givenNames . ' ' . $this->surname);
+        $name = trim($this->givenNames . ' ' . mb_strtoupper($this->surname));
 
         return '' !== $name ? $name : '?';
     }

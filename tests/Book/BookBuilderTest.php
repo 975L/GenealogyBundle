@@ -23,11 +23,12 @@ class BookBuilderTest extends BookTestCase
 
         $this->assertStringContainsString('Ma généalogie', $html);
         $this->assertStringContainsString('Fiche individuelle', $html);
-        $this->assertStringContainsString('Union avec BERNARD Claire', $html);
-        $this->assertStringContainsString('Descendants de MARTIN Louis', $html);
-        $this->assertStringContainsString('Ascendants de MARTIN Louis', $html);
+        $this->assertStringContainsString('Union avec Claire BERNARD', $html);
+        $this->assertStringContainsString('Descendants de Louis MARTIN', $html);
+        $this->assertStringContainsString('Ascendants de Louis MARTIN', $html);
         $this->assertStringContainsString('Génération 4', $html);
-        $this->assertStringContainsString('I15. MOREL Jeanne.', $html);
+        $this->assertStringContainsString('Jeanne MOREL (1903 – 1988 · I15).', $html);
+        $this->assertStringContainsString('Ascendants de Louis MARTIN', $html);
         $this->assertStringNotContainsString('Tous les ancêtres', $html);
     }
 

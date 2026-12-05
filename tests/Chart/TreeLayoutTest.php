@@ -116,6 +116,10 @@ class TreeLayoutTest extends TestCase
         $hourglass = TreeLayout::of(TreeLayout::HOURGLASS, $person, $tree, self::trans());
         $root = self::boxes($hourglass)[trim($person->getGivenNames() . ' ' . mb_strtoupper($person->getSurname()))];
 
+        // Every box, descendants and spouses alike, tells the id of its person
+        foreach ($descendants->boxes as $box) {
+            $this->assertMatchesRegularExpression('/\bI\d+$/', $box['lines'][1]['text']);
+        }
         $this->assertSame(0.0, $descendants->extent[0]);
         $this->assertGreaterThan(0.0, $descendants->extent[2] - $descendants->boxWidth);
         $this->assertLaidOut($descendants);
@@ -170,7 +174,7 @@ class TreeLayoutTest extends TestCase
 
         $zs = array_values(array_filter($layout->boxes, static fn (array $box): bool => 'Given NAME-Z' === $box['lines'][0]['text']));
         $this->assertCount(2, $zs);
-        $this->assertSame('chart.tree_seen_elsewhere', $zs[1]['lines'][1]['text']);
+        $this->assertSame('Z · chart.tree_seen_elsewhere', $zs[1]['lines'][1]['text']);
         $this->assertLaidOut($layout);
     }
 

@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Tests\Book;
 
+use c975L\GenealogyBundle\Book\BookNarrator;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
@@ -25,8 +26,8 @@ class BookNarratorTest extends BookTestCase
         $this->assertStringContainsString('Il est né le 3 avril 1921 à Grenoble, France.', $life);
         $this->assertStringContainsString('Il était carpenter.', $life);
         $this->assertStringContainsString('Il est décédé le 9 octobre 1999 à Grenoble, France.', $life);
-        $this->assertStringContainsString('Il est le fils de MARTIN Émile et GIRARD Louise.', $life);
-        $this->assertStringContainsString('Il épousa ROUX Marie', $life);
+        $this->assertStringContainsString("Il est le fils d'Émile MARTIN et Louise GIRARD.", $life);
+        $this->assertStringContainsString('Il épousa Marie ROUX', $life);
     }
 
     public function testAWomanIsToldInTheFeminineWithoutHerParentsWhenNotAsked(): void
@@ -35,8 +36,17 @@ class BookNarratorTest extends BookTestCase
         $life = $this->narrator()->life($this->person($tree, 'I9'), $tree, false);
 
         $this->assertStringContainsString('Elle est née', $life);
-        $this->assertStringContainsString('Elle épousa MARTIN Henri', $life);
+        $this->assertStringContainsString('Elle épousa Henri MARTIN', $life);
         $this->assertStringNotContainsString('fille de', $life);
+    }
+
+    // A French name starting with a vowel elides the word before it
+    public function testAVowelIsTold(): void
+    {
+        $this->assertSame('yes', BookNarrator::vowel('Émile MARTIN'));
+        $this->assertSame('yes', BookNarrator::vowel('anne'));
+        $this->assertSame('no', BookNarrator::vowel('Louis MARTIN'));
+        $this->assertSame('no', BookNarrator::vowel(''));
     }
 
     public function testNamesAreJoined(): void
@@ -44,7 +54,7 @@ class BookNarratorTest extends BookTestCase
         $tree = FamilyTree::load($this->entityManager);
         $narrator = $this->narrator();
 
-        $this->assertSame('MARTIN Louis', $narrator->names([$this->person($tree, 'I1')]));
-        $this->assertSame('MARTIN Louis, BERNARD Claire et MARTIN Hugo', $narrator->names([$this->person($tree, 'I1'), $this->person($tree, 'I2'), $this->person($tree, 'I3')]));
+        $this->assertSame('Louis MARTIN', $narrator->names([$this->person($tree, 'I1')]));
+        $this->assertSame('Louis MARTIN, Claire BERNARD et Hugo MARTIN', $narrator->names([$this->person($tree, 'I1'), $this->person($tree, 'I2'), $this->person($tree, 'I3')]));
     }
 }

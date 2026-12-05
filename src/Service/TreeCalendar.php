@@ -82,7 +82,7 @@ class TreeCalendar
         return null !== $event->getPerson() ? [$event->getPerson()] : array_values(array_filter([$event->getFamily()?->getHusband(), $event->getFamily()?->getWife()]));
     }
 
-    // One whole day coming back every year from the year it happened, "Birth MARTIN Louis (1950)", with its place and the sheets it concerns
+    // One whole day coming back every year from the year it happened, "Birth Louis MARTIN (1950)", with its place and the sheets it concerns
     /** @return list<string> */
     private function event(Event $event): array
     {
@@ -91,7 +91,7 @@ class TreeCalendar
             return [];
         }
 
-        $names = implode(' & ', array_map(static fn ($person): string => trim(mb_strtoupper($person->getSurname()) . ' ' . $person->getGivenNames()), $people));
+        $names = implode(' & ', array_map(static fn ($person): string => $person->getFullName(), $people));
         $links = array_map(fn ($person): string => $this->urlGenerator->generate('genealogy_person', ['xref' => $person->getXref()], UrlGeneratorInterface::ABSOLUTE_URL), $people);
         // Anchored in a fixed leap year rather than the year it happened: an agenda expanding a yearly rule from 1595 on is slow or refuses it, and the 29th of February still exists there
         $day = sprintf('%04d%02d%02d', self::ANCHOR_YEAR, $event->getMonth(), $event->getDay());

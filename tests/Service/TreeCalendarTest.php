@@ -27,9 +27,9 @@ class TreeCalendarTest extends BookTestCase
         $this->assertStringStartsWith("BEGIN:VCALENDAR\r\n", $ics);
         $this->assertStringEndsWith("END:VCALENDAR\r\n", $ics);
         $this->assertStringContainsString('X-WR-CALNAME:Généalogie', $unfolded);
-        $this->assertStringContainsString('SUMMARY:Naissance MARTIN Henri (1921)', $unfolded);
+        $this->assertStringContainsString('SUMMARY:Naissance Henri MARTIN (1921)', $unfolded);
         $this->assertStringContainsString("DTSTART;VALUE=DATE:20000403\r\nDTEND;VALUE=DATE:20000404\r\nRRULE:FREQ=YEARLY", $unfolded);
-        $this->assertStringContainsString('SUMMARY:Mariage MARTIN Paul & PETIT Anne (1978)', $unfolded);
+        $this->assertStringContainsString('SUMMARY:Mariage Paul MARTIN & Anne PETIT (1978)', $unfolded);
         $this->assertStringContainsString('DESCRIPTION:https://example.test/genealogy_person/I6\\nhttps://example.test/genealogy_person/I7', $unfolded);
         $this->assertStringContainsString('LOCATION:Grenoble\\, France', $unfolded);
         foreach (explode("\r\n", $ics) as $line) {

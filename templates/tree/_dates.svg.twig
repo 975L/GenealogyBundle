@@ -1,5 +1,5 @@
-{# A line of dates of the interactive tree, the dates of a life or of a union, a tick before the first and after the last leading to the scan of the record attesting it, nothing beside a date no record attests #}
+{# A line of dates of the interactive tree, the dates of a life or of a union, a tick before the first and after the last leading to the scan of the record attesting it, nothing beside a date no record attests, then the tail given (the id of a person) #}
 {% trans_default_domain 'genealogy' %}
 {% set before = genealogy_act(record, first) %}
 {% set after = genealogy_act(record, last) %}
-<text x="{{ x }}" y="{{ y }}" class="{{ class }}">{% if before %}<a href="{{ before }}" class="genealogy-chart__act"><title>{{ 'label.genealogy_act'|trans }}</title><tspan>✓</tspan></a> {% endif %}{{ text }}{% if after %} <a href="{{ after }}" class="genealogy-chart__act"><title>{{ 'label.genealogy_act'|trans }}</title><tspan>✓</tspan></a>{% endif %}</text>
+<text x="{{ x }}" y="{{ y }}" class="{{ class }}">{% if before %}<a href="{{ before }}" class="genealogy-chart__act"><title>{{ 'label.genealogy_act'|trans }}</title><tspan>✓</tspan></a> {% endif %}{{ text }}{% if after %} <a href="{{ after }}" class="genealogy-chart__act"><title>{{ 'label.genealogy_act'|trans }}</title><tspan>✓</tspan></a>{% endif %}{{ tail|default('') }}</text>

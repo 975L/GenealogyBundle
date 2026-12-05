@@ -16,11 +16,13 @@ use c975L\GenealogyBundle\Gedcom\ImportReport;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\PreparationRequest;
+use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -46,6 +48,8 @@ class PrepareCommandTest extends TestCase
 
     private ?ImportReport $dropped = null;
 
+    private TagAwareAdapter $treeCache;
+
     private bool $refused = false;
 
     protected function setUp(): void
@@ -59,8 +63,25 @@ class PrepareCommandTest extends TestCase
         $gedcomStore = $this->createStub(GedcomStore::class);
         $gedcomStore->method('importDropped')->willReturnCallback(fn (): ?ImportReport => $this->refused ? throw new InvalidGedcomException('Not a GEDCOM.') : $this->dropped);
         $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), $this->lockFactory);
-        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest));
+        $this->treeCache = new TagAwareAdapter(new ArrayAdapter());
+        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest, new TreeCacheInvalidator($this->treeCache)));
         $this->tester = new CommandTester($application->find('c975l:genealogy:prepare'));
+    }
+
+    // A whole preparation forgets what the pages and books kept of the tree, a preparation after an import leaving it to the import
+    public function testAWholePreparationForgetsTheCachedTree(): void
+    {
+        $this->import();
+        $this->tester->execute([]);
+        $kept = static fn (TagAwareAdapter $cache): bool => $cache->getItem('item-1')->isHit();
+        $item = $this->treeCache->getItem('item-1')->set('cached')->tag(TreeCacheInvalidator::CACHE_TAG);
+        $this->treeCache->save($item);
+
+        $this->import();
+        $this->tester->execute([]);
+        $this->assertTrue($kept($this->treeCache));
+        $this->tester->execute(['--all' => true]);
+        $this->assertFalse($kept($this->treeCache));
     }
 
     public function testEachImportIsPreparedOnce(): void

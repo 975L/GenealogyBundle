@@ -70,6 +70,7 @@ class BookBuilder
         return [
             'person' => $person,
             'name' => $this->narrator->name($person),
+            'vowel' => BookNarrator::vowel($person->getFullName()),
             'cover' => new Markup($this->bookCover->html(), 'UTF-8'),
             'createdOn' => self::CREATED_ON,
             'importedAt' => $this->importedAt(),
@@ -77,13 +78,13 @@ class BookBuilder
     }
 
     // The unions of the person, with their children
-    /** @return list<array{spouse: ?string, family: \c975L\GenealogyBundle\Entity\Family, children: list<array{person: Person, name: string}>}> */
+    /** @return list<array{spouse: ?string, family: \c975L\GenealogyBundle\Entity\Family, children: list<Person>}> */
     private function unions(Person $person, FamilyTree $tree): array
     {
         return array_map(fn (array $union): array => [
             'spouse' => null !== $union['spouse'] ? $this->narrator->name($union['spouse']) : null,
             'family' => $union['family'],
-            'children' => $this->named(array_values($union['family']->getChildren()->toArray())),
+            'children' => array_values($union['family']->getChildren()->toArray()),
         ], $tree->unions($person));
     }
 
@@ -101,7 +102,7 @@ class BookBuilder
     }
 
     // The descendants, generation after generation, each numbered once in the order they are met and followed by their children
-    /** @return list<list<array{number: int, person: Person, name: string, life: string, children: list<array{number: int, person: Person, name: string}>}>> */
+    /** @return list<list<array{number: int, person: Person, life: string, children: list<Person>}>> */
     private function descendants(Person $person, FamilyTree $tree): array
     {
         $numbers = [spl_object_id($person) => 1];
@@ -114,10 +115,10 @@ class BookBuilder
                 $children = [];
                 foreach ($tree->children($member) as $child) {
                     $numbers[spl_object_id($child)] ??= \count($numbers) + 1;
-                    $children[] = ['number' => $numbers[spl_object_id($child)], 'person' => $child, 'name' => $this->narrator->name($child)];
+                    $children[] = $child;
                     $next[spl_object_id($child)] = $child;
                 }
-                $entries[] = ['number' => $numbers[spl_object_id($member)], 'person' => $member, 'name' => $this->narrator->name($member), 'life' => $this->narrator->life($member, $tree, $level > 1), 'children' => $children];
+                $entries[] = ['number' => $numbers[spl_object_id($member)], 'person' => $member, 'life' => $this->narrator->life($member, $tree, $level > 1), 'children' => $children];
             }
             $generations[] = $entries;
             $generation = array_values($next);
@@ -130,7 +131,7 @@ class BookBuilder
     /**
      * @param array<int, Person> $ancestors
      *
-     * @return array<int, list<array{number: int, person: Person, name: string, life: string, children: list<array{person: Person, name: string}>}>>
+     * @return array<int, list<array{number: int, person: Person, life: string, children: list<Person>}>>
      */
     private function ancestors(array $ancestors, FamilyTree $tree): array
     {
@@ -141,21 +142,11 @@ class BookBuilder
                 break;
             }
 
-            $children = 1 !== $number && 1 === $number % 2 ? $this->named(array_values($ancestors[intdiv($number, 2)]->getParentFamily()?->getChildren()->toArray() ?? [])) : [];
-            $generations[$level][] = ['number' => $number, 'person' => $ancestor, 'name' => $this->narrator->name($ancestor), 'life' => $this->narrator->life($ancestor, $tree, false), 'children' => $children];
+            $children = 1 !== $number && 1 === $number % 2 ? array_values($ancestors[intdiv($number, 2)]->getParentFamily()?->getChildren()->toArray() ?? []) : [];
+            $generations[$level][] = ['number' => $number, 'person' => $ancestor, 'life' => $this->narrator->life($ancestor, $tree, false), 'children' => $children];
         }
 
         return $generations;
-    }
-
-    /**
-     * @param list<Person> $people
-     *
-     * @return list<array{person: Person, name: string}>
-     */
-    private function named(array $people): array
-    {
-        return array_map(fn (Person $person): array => ['person' => $person, 'name' => $this->narrator->name($person)], $people);
     }
 
     // When the tree was last imported, null before any import

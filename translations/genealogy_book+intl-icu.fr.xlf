@@ -4,7 +4,7 @@
         <body>
             <trans-unit id="rDegPFp">
                 <source>book.ancestors</source>
-                <target>Ascendants de {name}</target>
+                <target>Ascendants {vowel, select, yes {d''} other {de }}{name}</target>
             </trans-unit>
             <trans-unit id="CkdJKOc">
                 <source>book.and</source>
@@ -24,7 +24,7 @@
             </trans-unit>
             <trans-unit id="OmZzoku">
                 <source>book.child_of</source>
-                <target>{sex, select, F {Elle est la fille} other {Il est le fils}} de {parents}.</target>
+                <target>{sex, select, F {Elle est la fille} other {Il est le fils}} {vowel, select, yes {d''} other {de }}{parents}.</target>
             </trans-unit>
             <trans-unit id="j6iIGzl">
                 <source>book.created_on</source>
@@ -40,7 +40,7 @@
             </trans-unit>
             <trans-unit id="eR8Gpd4">
                 <source>book.descendants</source>
-                <target>Descendants de {name}</target>
+                <target>Descendants {vowel, select, yes {d''} other {de }}{name}</target>
             </trans-unit>
             <trans-unit id="LrHkS9_">
                 <source>book.detail</source>

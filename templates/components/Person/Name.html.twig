@@ -1,0 +1,3 @@
+{# A person as every page writes them: their name, leading to their sheet unless href is false or another address, then their life span and their id; component('c975LGenealogy:Person:Name', {person: someone}) #}
+{% set href = href ?? path('genealogy_person', {xref: person.xref}) %}
+{% if href %}<a href="{{ href }}">{{ person.fullName }}</a>{% else %}{{ person.fullName }}{% endif %} <span class="genealogy-people__years">{{ person|genealogy_details }}</span>
