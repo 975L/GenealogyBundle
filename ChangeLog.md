@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.3
+
+PDF previews tested by the CI
+
+- ImageMagick allowed to read PDF in the CI, so the previews of the charts are tested there (05/12/2026)
+
 ## v1.4.2
 
 Quality tools updated
