@@ -30,6 +30,10 @@
                 <source>chart.book</source>
                 <target>Book (PDF)</target>
             </trans-unit>
+            <trans-unit id="WfxAJ.L">
+                <source>chart.download_all</source>
+                <target>Download every PDF (zip)</target>
+            </trans-unit>
             <trans-unit id=".S.N4.m">
                 <source>chart.glue_under</source>
                 <target>glue — under %sheet%</target>
@@ -356,7 +360,7 @@
             </trans-unit>
             <trans-unit id="VPjH6h4">
                 <source>chart.legend</source>
-                <target>%name% branch (Sosa %number%)</target>
+                <target>%name% branch (%xref%)</target>
             </trans-unit>
             <trans-unit id="VnKkyDc">
                 <source>chart.plan_help_1</source>
@@ -462,18 +466,6 @@
                 <source>chart.sheet_position</source>
                 <target>row %row%, column %column% · sheet %number%/%total%</target>
             </trans-unit>
-            <trans-unit id="Z9.RCBc">
-                <source>chart.sosa</source>
-                <target>Sosa %number%</target>
-            </trans-unit>
-            <trans-unit id="wKJXNMn">
-                <source>chart.sosa_legend</source>
-                <target>Sosa number: the person is 1, the father of n is 2n and the mother 2n + 1 (learn more)</target>
-            </trans-unit>
-            <trans-unit id="UzpONNM">
-                <source>chart.sosa_url</source>
-                <target>https://en.wikipedia.org/wiki/Ahnentafel</target>
-            </trans-unit>
             <trans-unit id="xF.hS2b">
                 <source>chart.statistics_age</source>
                 <target>%age% years</target>
@@ -576,7 +568,7 @@
             </trans-unit>
             <trans-unit id="0ftHc2I">
                 <source>chart.tree_same_as</source>
-                <target>see Sosa %number%</target>
+                <target>already in the tree</target>
             </trans-unit>
             <trans-unit id="fHcPBZH">
                 <source>chart.tree_seen_elsewhere</source>

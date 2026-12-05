@@ -103,13 +103,13 @@
 </body>
 </html>
 
-{# A person of an account: number, name, life, notes, then children #}
+{# A person of an account: id, name, life, notes, then children, each with their id when they have an account of their own #}
 {% macro entry(entry) %}
-    <p><strong>{{ entry.number }}. {{ entry.name }}.</strong> {{ entry.life }}</p>
+    <p><strong>{{ entry.person.xref }}. {{ entry.name }}.</strong> {{ entry.life }}</p>
     {% for note in entry.person.notes %}<p class="book-note">{{ note|nl2br }}</p>{% endfor %}
     {% if entry.children is not empty %}
         <ol class="book-children">
-            {% for child in entry.children %}<li>{% if child.number is defined %}{{ child.number }}. {% endif %}{{ child.name }} ({{ child.person|genealogy_years }})</li>{% endfor %}
+            {% for child in entry.children %}<li>{% if child.number is defined %}{{ child.person.xref }}. {% endif %}{{ child.name }} ({{ child.person|genealogy_years }})</li>{% endfor %}
         </ol>
     {% endif %}
 {% endmacro %}

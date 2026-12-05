@@ -53,7 +53,7 @@ class WheelPdf
     private function wheel(Person $person): ChartDrawing
     {
         $tree = AncestorTree::of($person);
-        $layout = WheelLayout::of($tree, fn (int $number): string => $this->trans('chart.sosa', ['%number%' => $number]), $this->trans(...));
+        $layout = WheelLayout::of($tree, $this->trans(...));
         $canvas = new PdfCanvas();
         $smallest = PHP_FLOAT_MAX;
         foreach ($layout->cells as $cell) {
@@ -79,11 +79,9 @@ class WheelPdf
         // The box widened when the title is wider than the wheel, a small one having only a generation or two
         [$left, $top, $right, $bottom] = $layout->extent;
         $title = $this->trans('chart.title', ['%name%' => $person->getFullName()]);
-        $sosa = $this->trans('chart.sosa_legend');
-        $half = max(PdfCanvas::textWidth($title, 12, true), PdfCanvas::textWidth($sosa, 4.5)) / 2 + self::PADDING;
+        $half = PdfCanvas::textWidth($title, 12, true) / 2 + self::PADDING;
         $bounds = [min($left - self::PADDING, -$half), $top - self::PADDING - self::TITLE, max($right + self::PADDING, $half), $bottom + self::PADDING + self::LEGEND];
         $canvas->fillColor([0.0, 0.0, 0.0])->text($title, 0, $bounds[1] + 18, 12, 0, true);
-        $canvas->linkedText($sosa, 0, $bounds[1] + 24, 4.5, 'middle', $this->trans('chart.sosa_url'));
         $this->legend($canvas, $tree, $bounds[0] + 12, $bounds[3] - self::LEGEND);
 
         return new ChartDrawing($canvas, $bounds, $smallest);
@@ -98,7 +96,7 @@ class WheelPdf
             }
             $person = $tree->people[$number];
             $canvas->fillColor(WheelLayout::hsl(WheelLayout::HUES[$number], 0.45, 0.76))->strokeColor([0.27, 0.27, 0.27], 0.3)->rectangle($x, $y + $index * 8, 10, 6, 'B');
-            $canvas->fillColor([0.0, 0.0, 0.0])->text($this->trans('chart.legend', ['%name%' => $person->getFullName(), '%number%' => $number]), $x + 13, $y + $index * 8 + 4.8, 4.5, 0, false, 'start');
+            $canvas->fillColor([0.0, 0.0, 0.0])->text($this->trans('chart.legend', ['%name%' => $person->getFullName(), '%xref%' => $person->getXref()]), $x + 13, $y + $index * 8 + 4.8, 4.5, 0, false, 'start');
         }
     }
 

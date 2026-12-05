@@ -46,18 +46,15 @@ final readonly class WheelLayout
     ) {
     }
 
-    // The wheel of a tree, each ancestor's Sosa number written by the label given, translated by the caller, as their dates are by $trans
-    /**
-     * @param \Closure(int): string                               $sosa
-     * @param \Closure(string, array<string, int|string>): string $trans
-     */
-    public static function of(AncestorTree $tree, \Closure $sosa, \Closure $trans): self
+    // The wheel of a tree, each ancestor named with their id, their dates translated by $trans
+    /** @param \Closure(string, array<string, int|string>): string $trans */
+    public static function of(AncestorTree $tree, \Closure $trans): self
     {
         $spans = self::spans($tree, self::weights($tree));
         $radii = self::radii($tree->getGenerations());
         $cells = [];
         foreach ($tree->people as $number => $person) {
-            $cells[] = self::cell($number, $person, $radii, $spans[$number], $sosa($number), [EventActs::lifeSpan($person, $trans), EventActs::lifeSpan($person, $trans, false)]);
+            $cells[] = self::cell($number, $person, $radii, $spans[$number], $person->getXref(), [EventActs::lifeSpan($person, $trans), EventActs::lifeSpan($person, $trans, false)]);
         }
 
         return new self($cells, self::borders($tree, $radii, $spans), self::extent($cells));
@@ -137,7 +134,7 @@ final readonly class WheelLayout
 
     // The sector of one ancestor, its texts across it when it is wide enough, along the radius otherwise, $dates holding the life span in full then in years
     /** @param array{string, string} $dates */
-    private static function cell(int $number, Person $person, array $radii, array $span, string $sosa, array $dates): WheelCell
+    private static function cell(int $number, Person $person, array $radii, array $span, string $xref, array $dates): WheelCell
     {
         $generation = AncestorTree::generation($number);
         [$from, $to] = $span;
@@ -145,9 +142,9 @@ final readonly class WheelLayout
         $outer = $radii[$generation];
         $rgb = self::color($number, $person->getSex());
         $texts = match (true) {
-            1 === $generation => self::centreTexts($person, $outer, $sosa, $dates),
-            ($outer + $inner) / 2 * ($to - $from) > ($outer - $inner) * 1.3 => self::acrossTexts($number, $person, $inner, $outer, [$from, $to], $sosa, $dates),
-            default => self::radialTexts($number, $person, $inner, $outer, [$from, $to], $sosa, $dates),
+            1 === $generation => self::centreTexts($person, $outer, $xref, $dates),
+            ($outer + $inner) / 2 * ($to - $from) > ($outer - $inner) * 1.3 => self::acrossTexts($number, $person, $inner, $outer, [$from, $to], $xref, $dates),
+            default => self::radialTexts($number, $person, $inner, $outer, [$from, $to], $xref, $dates),
         };
 
         return new WheelCell($number, $inner, $outer, $from, $to, $rgb, $texts);
@@ -155,7 +152,7 @@ final readonly class WheelLayout
 
     // The person in the centre disc
     /** @param array{string, string} $dates */
-    private static function centreTexts(Person $person, float $radius, string $sosa, array $dates): array
+    private static function centreTexts(Person $person, float $radius, string $xref, array $dates): array
     {
         $given = $person->getGivenNames();
         $givenSize = min(3.4, ($radius * 1.8) / max(1.0, PdfCanvas::textWidth($given, 1)));
@@ -165,7 +162,7 @@ final readonly class WheelLayout
             new WheelText($person->getSurname(), 0, -5, 5, 0, true),
             new WheelText($given, 0, 1.5, $givenSize, 0),
             new WheelText($span, 0, 7, $datesSize, 0),
-            new WheelText($sosa, 0, 12, 2.6, 0),
+            new WheelText($xref, 0, 12, 2.6, 0),
         ];
     }
 
@@ -174,11 +171,11 @@ final readonly class WheelLayout
      * @param array{float, float}   $angles
      * @param array{string, string} $dates
      */
-    private static function acrossTexts(int $number, Person $person, float $inner, float $outer, array $angles, string $sosa, array $dates): array
+    private static function acrossTexts(int $number, Person $person, float $inner, float $outer, array $angles, string $xref, array $dates): array
     {
         [$from, $to] = $angles;
         $bold = AncestorTree::generation($number) <= 3;
-        $lines = [[$person->getSurname(), 1.0, $bold], [$person->getFirstName(), 1.0, false], [$dates[1], 0.85, false], [$sosa, 0.7, false]];
+        $lines = [[$person->getSurname(), 1.0, $bold], [$person->getFirstName(), 1.0, false], [$dates[1], 0.85, false], [$xref, 0.7, false]];
         $widest = max(array_map(static fn (array $line): float => PdfCanvas::textWidth($line[0], $line[1], $line[2]), $lines));
         $middle = ($from + $to) / 2;
         $radius = ($inner + $outer) / 2;
@@ -202,13 +199,13 @@ final readonly class WheelLayout
      * @param array{float, float}   $angles
      * @param array{string, string} $dates
      */
-    private static function radialTexts(int $number, Person $person, float $inner, float $outer, array $angles, string $sosa, array $dates): array
+    private static function radialTexts(int $number, Person $person, float $inner, float $outer, array $angles, string $xref, array $dates): array
     {
         [$from, $to] = $angles;
         $width = $inner * ($to - $from);
-        [$lines, $size] = self::radialLines($number, $person, $dates[0], $sosa, $width, $outer - $inner);
+        [$lines, $size] = self::radialLines($person, $dates[0], $xref, $width, $outer - $inner);
         if ($size < self::MIN_FONT) {
-            [$lines, $size] = self::radialLines($number, $person, $dates[1], $sosa, $width, $outer - $inner);
+            [$lines, $size] = self::radialLines($person, $dates[1], $xref, $width, $outer - $inner);
         }
         $size = max($size, self::MIN_FONT * 0.85);
         $middle = ($from + $to) / 2;
@@ -224,12 +221,12 @@ final readonly class WheelLayout
 
     // The first way of cutting a narrow sector's texts into lines that holds at a readable size, the last one otherwise, with its size
     /** @return array{list<string>, float} */
-    private static function radialLines(int $number, Person $person, string $dates, string $sosa, float $width, float $depth): array
+    private static function radialLines(Person $person, string $dates, string $xref, float $width, float $depth): array
     {
         $first = $person->getFirstName();
         $candidates = [
-            [$person->getSurname(), trim($first . '  ' . $dates), $sosa],
-            [trim($person->getSurname() . ' ' . $first), trim($dates . '  ·  ' . $number, ' ·')],
+            [$person->getSurname(), trim($first . '  ' . $dates), $xref],
+            [trim($person->getSurname() . ' ' . $first), trim($dates . '  ·  ' . $xref, ' ·')],
             [trim($person->getSurname() . ' ' . $first . ' ' . $dates)],
         ];
         $lines = [];

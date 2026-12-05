@@ -33,7 +33,7 @@ class ChartStore
     public const array KINDS = [self::WHEEL, self::WHEEL_SHEETS, TreeLayout::ANCESTORS, TreeLayout::ANCESTORS . self::SHEETS, TreeLayout::DESCENDANTS, TreeLayout::DESCENDANTS . self::SHEETS, TreeLayout::HOURGLASS, TreeLayout::HOURGLASS . self::SHEETS];
 
     // Raised whenever the way a chart is drawn changes
-    private const int VERSION = 5;
+    private const int VERSION = 6;
 
     // The tree loaded for the last drawing and the import it was read after, kept while the charts of every person are drawn in a row
     private ?FamilyTree $tree = null;
@@ -62,6 +62,14 @@ class ChartStore
         }
 
         return $chart;
+    }
+
+    // The name a chart is handed over under, "roue-I1.pdf", its A4 sheets "roue-I1-a4.pdf"
+    public static function fileName(string $kind, string $xref): string
+    {
+        $sheets = str_ends_with($kind, self::SHEETS);
+
+        return ($sheets ? substr($kind, 0, -\strlen(self::SHEETS)) : $kind) . '-' . $xref . ($sheets ? self::SHEETS : '') . '.pdf';
     }
 
     // The tree read once per import, loaded only when a chart is drawn

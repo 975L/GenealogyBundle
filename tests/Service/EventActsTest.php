@@ -99,7 +99,6 @@ class EventActsTest extends TestCase
 
         $pdf = TestTwig::treePdf($this->entityManager)->poster(TreeLayout::ANCESTORS, $this->person('I0003'), $this->tree);
         $this->assertStringContainsString('/URI (https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg)', $pdf);
-        $this->assertStringContainsString('/URI (https://fr.wikipedia.org/wiki/Num%C3%A9rotation_de_Sosa-Stradonitz)', $pdf);
         $this->assertStringContainsString('/URI (https://example.test/genealogy_person/I0001)', $pdf);
     }
 

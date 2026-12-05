@@ -20,10 +20,10 @@ use PHPUnit\Framework\TestCase;
 
 class WheelLayoutTest extends TestCase
 {
-    // The tree's wheel, its Sosa numbers written by a stand-in for the translated label
+    // The tree's wheel, each ancestor named with their id
     private static function layout(int $paternalLine = 6): WheelLayout
     {
-        return WheelLayout::of(AncestorTree::of(ChartFixture::tree($paternalLine)), static fn (int $number): string => 'item-' . $number, EventActs::translator(TestTwig::translator()));
+        return WheelLayout::of(AncestorTree::of(ChartFixture::tree($paternalLine)), EventActs::translator(TestTwig::translator()));
     }
 
     /** @return array<int, \c975L\GenealogyBundle\Chart\WheelCell> */
@@ -70,9 +70,8 @@ class WheelLayoutTest extends TestCase
         }
         $this->assertSame('SURNAME-root', $this->cells()[1]->texts[0]->text);
 
-        // The Sosa number goes through the label given, the wheel writing no word of its own
-        $this->assertContains('item-1', array_map(static fn ($text): string => $text->text, $this->cells()[1]->texts));
-        $this->assertContains('item-5', array_map(static fn ($text): string => $text->text, $this->cells()[5]->texts));
+        // Each ancestor's id written in their cell, the wheel writing no word of its own
+        $this->assertContains('root', array_map(static fn ($text): string => $text->text, $this->cells()[1]->texts));
     }
 
     // The dates in full where they hold at a readable size, the years alone in a sector too narrow for them beside long names
@@ -91,7 +90,7 @@ class WheelLayoutTest extends TestCase
         }
         $last->setLifeDates('about 1900-01', 'between 1980 1985');
         $texts = [];
-        foreach (WheelLayout::of(AncestorTree::of($root), static fn (int $number): string => 'item-' . $number, EventActs::translator(TestTwig::translator()))->cells as $cell) {
+        foreach (WheelLayout::of(AncestorTree::of($root), EventActs::translator(TestTwig::translator()))->cells as $cell) {
             $texts[$cell->number] = implode(' | ', array_map(static fn ($text): string => $text->text, $cell->texts));
             foreach ($cell->texts as $text) {
                 $this->assertGreaterThanOrEqual(WheelLayout::MIN_FONT * 0.85 * 0.7, $text->size);
@@ -105,6 +104,34 @@ class WheelLayoutTest extends TestCase
         $this->assertStringContainsString('1900–1980', $texts[128]);
         $this->assertStringNotContainsString('/', $texts[128]);
         $this->assertStringContainsString('v. 1900–1980/1985', $texts[255]);
+    }
+
+    // A sector too narrow for three lines writes the id after the years, never a Sosa number
+    public function testNarrowSectorNamedByItsId(): void
+    {
+        $root = ChartFixture::person('r', Sex::Male, 1970);
+        self::grow($root, 8);
+        $this->walk($root, static fn (Person $person): Person => $person->setName('G', 'S')->setLifeDates(null, null));
+        $texts = [];
+        foreach (WheelLayout::of(AncestorTree::of($root), EventActs::translator(TestTwig::translator()))->cells as $cell) {
+            foreach ($cell->texts as $text) {
+                $texts[] = $text->text;
+            }
+        }
+
+        $this->assertNotEmpty(array_filter($texts, static fn (string $text): bool => str_ends_with($text, '  ·  rMMMMMMMM')));
+    }
+
+    // Applies a change to a person and to every ancestor
+    /** @param \Closure(Person): Person $change */
+    private function walk(Person $person, \Closure $change): void
+    {
+        $change($person);
+        foreach ([$person->getFather(), $person->getMother()] as $parent) {
+            if (null !== $parent) {
+                $this->walk($parent, $change);
+            }
+        }
     }
 
     // Both parents of a person, born on 31 January 1900 and dead on 2 October 1980, over so many generations

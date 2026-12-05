@@ -11,9 +11,12 @@
 namespace c975L\GenealogyBundle\Tests\Controller;
 
 use c975L\GenealogyBundle\Book\BookStore;
+use c975L\GenealogyBundle\Chart\ChartArchive;
+use c975L\GenealogyBundle\Chart\ChartCatalog;
 use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Controller\ChartController;
+use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
@@ -108,12 +111,54 @@ class ChartControllerTest extends BookTestCase
         $this->controller()->tree('ascendants', 'I999');
     }
 
+    // Every chart worth drawing with its A4 sheets when it needs them, under the names they open with one by one, in a zip removed once sent; the book left out until drawn
+    #[RequiresPhpExtension('zip')]
+    public function testTheArchiveOfAPerson(): void
+    {
+        $response = $this->controller()->archive('I1');
+        $this->assertStringContainsString('attachment; filename=documents-I1.zip', (string) $response->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
+
+        $zip = new \ZipArchive();
+        $this->assertTrue($zip->open($response->getFile()->getPathname()));
+        $names = [];
+        for ($index = 0; $index < $zip->numFiles; ++$index) {
+            $names[] = $zip->getNameIndex($index);
+        }
+        $zip->close();
+        new Filesystem()->remove($response->getFile()->getPathname());
+
+        $this->assertContains('roue-I1.pdf', $names);
+        $this->assertContains('descendants-I1.pdf', $names);
+        $this->assertNotContains('livre-I1.pdf', $names);
+
+        $book = (string) $this->chartBookStore()->path('I1');
+        new Filesystem()->dumpFile($book, '%PDF-1.4');
+        $this->assertArrayHasKey('livre-I1.pdf', $this->archive()->files($this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1']) ?? throw new \LogicException('No I1 in the demo tree.')));
+
+        $this->expectException(NotFoundHttpException::class);
+        $this->controller()->archive('I999');
+    }
+
+    // The book store the controller reads, its books in the same folder whichever instance asks
+    private function chartBookStore(): BookStore
+    {
+        return new BookStore($this->entityManager, $this->builder(), $this->createStub(PdfGeneratorInterface::class), new LockFactory(new InMemoryStore()), TestTwig::translator(), $this->cover(''), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/livres', $this->folder);
+    }
+
+    // The archive of the charts kept in the test folder
+    private function archive(): ChartArchive
+    {
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), $this->folder . '/livres');
+
+        return new ChartArchive(new ChartCatalog(TestTwig::wheelPdf(), TestTwig::treePdf(), $this->entityManager, new TagAwareAdapter(new ArrayAdapter())), $chartStore, $this->chartBookStore());
+    }
+
     private function controller(): ChartController
     {
-        $pdfGenerator = $this->createStub(PdfGeneratorInterface::class);
-        $bookStore = new BookStore($this->entityManager, $this->builder(), $pdfGenerator, new LockFactory(new InMemoryStore()), TestTwig::translator(), $this->cover(''), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/livres', $this->folder);
+        $bookStore = $this->chartBookStore();
         $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), $this->folder . '/livres');
-        $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, $bookStore, $this->folder . '/apercus'), new PrivateFileResponseFactory());
+        $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, $bookStore, $this->folder . '/apercus'), new PrivateFileResponseFactory(), $this->archive());
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $this->entityManager));
         $controller->setContainer($container);

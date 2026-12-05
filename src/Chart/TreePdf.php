@@ -27,8 +27,6 @@ class TreePdf
 
     private const float TITLE_SIZE = 8.0;
 
-    private const float SOSA_SIZE = 3.0;
-
     public function __construct(
         private readonly TranslatorInterface $translator,
         private readonly SheetPrinter $sheetPrinter,
@@ -79,14 +77,9 @@ class TreePdf
             TreeLayout::DESCENDANTS => 'chart.tree_title_descendants',
             default => 'chart.tree_title_sablier',
         }, ['%name%' => $person->getFullName()]);
-        // The Sosa numbers explained under the title of a tree showing them, leading to more
-        $sosa = TreeLayout::DESCENDANTS === $kind ? '' : $this->trans('chart.sosa_legend');
-        $width = max($right - $left, PdfCanvas::textWidth($title, self::TITLE_SIZE, true), PdfCanvas::textWidth($sosa, self::SOSA_SIZE));
+        $width = max($right - $left, PdfCanvas::textWidth($title, self::TITLE_SIZE, true));
         $bounds = [$left - self::PADDING, $top - self::PADDING - self::TITLE, $left + $width + self::PADDING, $bottom + self::PADDING];
         $canvas->text($title, $left, $top - self::TITLE / 2, self::TITLE_SIZE, 0, true, 'start');
-        if ('' !== $sosa) {
-            $canvas->linkedText($sosa, $left, $top - self::TITLE / 2 + 5, self::SOSA_SIZE, 'start', $this->trans('chart.sosa_url'));
-        }
 
         return new ChartDrawing($canvas, $bounds, TreeLayout::DETAIL_SIZE);
     }

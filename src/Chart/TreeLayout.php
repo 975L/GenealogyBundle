@@ -300,7 +300,7 @@ final readonly class TreeLayout
         return ['text' => $text, 'parts' => [['text' => $text]]] + $line;
     }
 
-    // A line holding ticks with its last text cut to the room the parts before it leave, the Sosa number or the branch shown elsewhere after the dates, never wide enough to be cut themselves
+    // A line holding ticks with its last text cut to the room the parts before it leave, the id or the branch shown elsewhere after the dates, never wide enough to be cut themselves
     /**
      * @param array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>} $line
      *
@@ -339,7 +339,7 @@ final readonly class TreeLayout
         return '' === $dates ? [] : [['act' => (string) $first], ['text' => $dates], ['act' => (string) $last]];
     }
 
-    // The name, the dates ticked and the Sosa number when there is one, the union of an ancestor couple on the father's box, each couple a descendant formed on a line of its own with its dates, the one couple of a box drawn per couple, where to look for someone met again
+    // The name, the dates ticked and the id of an ancestor, the union of an ancestor couple on the father's box, each couple a descendant formed on a line of its own with its dates, the one couple of a box drawn per couple, where to look for someone met again
     /**
      * @param array{person: Person, number: ?int, same: ?int, spouses: bool, union?: ?Family, couple?: array{spouse: ?Person, family: Family}, children: list<array<string, mixed>>} $node
      * @param \Closure(string, array<string, int|string>): string                                                                                                                    $trans
@@ -353,10 +353,10 @@ final readonly class TreeLayout
         $same = match ($node['same']) {
             null => '',
             0 => $trans('chart.tree_seen_elsewhere', []),
-            default => $trans('chart.tree_same_as', ['%number%' => $node['same']]),
+            default => $trans('chart.tree_same_as', []),
         };
         $dates = EventActs::lifeSpan($person, $trans);
-        $rest = implode(' · ', array_filter([null !== $node['number'] ? $trans('chart.sosa', ['%number%' => $node['number']]) : '', $same]));
+        $rest = implode(' · ', array_filter([null !== $node['number'] ? $person->getXref() : '', $same]));
         $lines = [
             self::line([['text' => trim($person->getGivenNames() . ' ' . mb_strtoupper($person->getSurname()))]], self::NAME_SIZE, true),
             self::line([...self::dated($dates, $act($person, 'birth'), $act($person, 'death')), ['text' => ('' !== $dates && '' !== $rest ? ' · ' : '') . $rest]], self::DETAIL_SIZE),

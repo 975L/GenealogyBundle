@@ -10,18 +10,21 @@
 
 namespace c975L\GenealogyBundle\Controller;
 
+use c975L\GenealogyBundle\Chart\ChartArchive;
 use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\UiBundle\Service\PrivateFileResponseFactoryInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// The ancestor wheel and the trees of a person as PDF to print, either as one poster or as A4 sheets to put together, the previews of the documents drawn for a person, and how well these ancestors are proven
+// The ancestor wheel and the trees of a person as PDF to print, either as one poster or as A4 sheets to put together, all of them at once in a zip, the previews of the documents drawn for a person, and how well these ancestors are proven
 #[IsGranted('ROLE_USER')]
 class ChartController extends AbstractController
 {
@@ -33,6 +36,7 @@ class ChartController extends AbstractController
         private readonly ChartStore $chartStore,
         private readonly PreviewStore $previewStore,
         private readonly PrivateFileResponseFactoryInterface $privateFileResponseFactory,
+        private readonly ChartArchive $chartArchive,
     ) {
     }
 
@@ -45,7 +49,7 @@ class ChartController extends AbstractController
     )]
     public function wheel(string $xref): Response
     {
-        return $this->stored(ChartStore::WHEEL, $xref, 'roue-' . $xref . '.pdf');
+        return $this->stored(ChartStore::WHEEL, $xref);
     }
 
     // SHEETS - an assembly plan, then the A4 sheets that overlap
@@ -57,7 +61,7 @@ class ChartController extends AbstractController
     )]
     public function wheelSheets(string $xref): Response
     {
-        return $this->stored(ChartStore::WHEEL_SHEETS, $xref, 'roue-' . $xref . '-a4.pdf');
+        return $this->stored(ChartStore::WHEEL_SHEETS, $xref);
     }
 
     // TREE - all the ancestors, all the descendants or both of a person, drawn sideways on one page
@@ -69,7 +73,7 @@ class ChartController extends AbstractController
     )]
     public function tree(string $kind, string $xref): Response
     {
-        return $this->stored($kind, $xref, $kind . '-' . $xref . '.pdf');
+        return $this->stored($kind, $xref);
     }
 
     // TREE SHEETS - an assembly plan, then the A4 sheets that overlap
@@ -81,7 +85,25 @@ class ChartController extends AbstractController
     )]
     public function treeSheets(string $kind, string $xref): Response
     {
-        return $this->stored($kind . ChartStore::SHEETS, $xref, $kind . '-' . $xref . '-a4.pdf');
+        return $this->stored($kind . ChartStore::SHEETS, $xref);
+    }
+
+    // ARCHIVE - the charts of the person with their A4 sheets and their book once drawn, in one zip removed once sent
+    #[Route(
+        '/documents-pdf/{xref}',
+        name: 'genealogy_chart_archive',
+        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        methods: ['GET']
+    )]
+    public function archive(string $xref): BinaryFileResponse
+    {
+        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException();
+        $response = new BinaryFileResponse($this->chartArchive->build($person) ?? throw $this->createNotFoundException());
+        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, 'documents-' . $xref . '.zip');
+        $response->headers->set('Cache-Control', 'no-store');
+        $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');
+
+        return $response->deleteFileAfterSend();
     }
 
     // RELIABILITY - the ancestors generation after generation, each marked by how well the sources prove them, and the dates to check
@@ -121,10 +143,10 @@ class ChartController extends AbstractController
     }
 
     // A chart kept as PDF, drawn the first time it is asked for after an import, opened in the browser under its file name
-    private function stored(string $kind, string $xref, string $fileName): Response
+    private function stored(string $kind, string $xref): Response
     {
         $chart = $this->chartStore->get($kind, $xref) ?? throw $this->createNotFoundException();
 
-        return $this->privateFileResponseFactory->createInlineResponse($chart, $fileName) ?? throw $this->createNotFoundException();
+        return $this->privateFileResponseFactory->createInlineResponse($chart, ChartStore::fileName($kind, $xref)) ?? throw $this->createNotFoundException();
     }
 }

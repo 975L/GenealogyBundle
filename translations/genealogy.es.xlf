@@ -30,6 +30,10 @@
                 <source>chart.book</source>
                 <target>Libro (PDF)</target>
             </trans-unit>
+            <trans-unit id="WfxAJ.L">
+                <source>chart.download_all</source>
+                <target>Descargar todos los PDF (zip)</target>
+            </trans-unit>
             <trans-unit id=".S.N4.m">
                 <source>chart.glue_under</source>
                 <target>pegamento — bajo %sheet%</target>
@@ -356,7 +360,7 @@
             </trans-unit>
             <trans-unit id="VPjH6h4">
                 <source>chart.legend</source>
-                <target>Rama %name% (Sosa %number%)</target>
+                <target>Rama %name% (%xref%)</target>
             </trans-unit>
             <trans-unit id="VnKkyDc">
                 <source>chart.plan_help_1</source>
@@ -462,18 +466,6 @@
                 <source>chart.sheet_position</source>
                 <target>fila %row%, columna %column% · hoja %number%/%total%</target>
             </trans-unit>
-            <trans-unit id="Z9.RCBc">
-                <source>chart.sosa</source>
-                <target>Sosa %number%</target>
-            </trans-unit>
-            <trans-unit id="wKJXNMn">
-                <source>chart.sosa_legend</source>
-                <target>Número Sosa: la persona lleva el 1, el padre de n el 2n y la madre el 2n + 1 (saber más)</target>
-            </trans-unit>
-            <trans-unit id="UzpONNM">
-                <source>chart.sosa_url</source>
-                <target>https://es.wikipedia.org/wiki/Numeraci%C3%B3n_de_Sosa-Stradonitz</target>
-            </trans-unit>
             <trans-unit id="xF.hS2b">
                 <source>chart.statistics_age</source>
                 <target>%age% años</target>
@@ -576,7 +568,7 @@
             </trans-unit>
             <trans-unit id="0ftHc2I">
                 <source>chart.tree_same_as</source>
-                <target>ver Sosa %number%</target>
+                <target>ya en el árbol</target>
             </trans-unit>
             <trans-unit id="fHcPBZH">
                 <source>chart.tree_seen_elsewhere</source>

@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.5.0
+
+Every PDF of a person in one zip, ancestors named by their id
+
+- Every PDF of a person downloadable in one zip from a button of their sheet, also given over MCP (05/12/2026)
+- PHP's zip extension required (05/12/2026)
+- README: a tree imported before 1.4.0 imported again to show the full dates (05/12/2026)
+- [BC-Break] Ancestors named by their id instead of their Sosa number on the wheel, the trees, the book and the reliability page, the `chart.sosa`, `chart.sosa_legend` and `chart.sosa_url` keys and the label closure of `WheelLayout::of()` removed (05/12/2026)
+
 ## v1.4.4
 
 Rector and PHPStan no longer pinned

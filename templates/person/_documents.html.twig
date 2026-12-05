@@ -2,6 +2,8 @@
 {% trans_default_domain 'genealogy' %}
 {# The version of the drawings in the address of their previews, so that the browser asks again for one drawn anew #}
 {% set chart_version = genealogy_chart_version() %}
+{# Every PDF below at once, in one zip #}
+<p><a class="btn btn-primary" href="{{ path('genealogy_chart_archive', {xref: person.xref}) }}" rel="nofollow" download>{{ 'chart.download_all'|trans }}</a></p>
 <ul class="genealogy-generated">
     {# A tree only when it holds more than the person, its A4 sheets only when too large for one page, which then holds the whole of it #}
     {% for item in [

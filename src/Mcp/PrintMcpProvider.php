@@ -45,7 +45,7 @@ class PrintMcpProvider implements McpToolProviderInterface
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('genealogy_person_documents', 'Documents of a person', 'The addresses of what the site draws for a person, as the buttons of their sheet lead to them, for members signed in: their page (sheet), the book opening with their sheet (book), the ancestor wheel (wheel), the trees of their ancestors, descendants or both (ascendants, descendants, sablier) when they hold more than the person, the A4 sheets of a chart too large for one page (wheel_a4, ascendants_a4...), and the interactive tree around them (tree).', $this->documents(...));
+        yield new McpTool('genealogy_person_documents', 'Documents of a person', 'The addresses of what the site draws for a person, as the buttons of their sheet lead to them, for members signed in: their page (sheet), the book opening with their sheet (book), the ancestor wheel (wheel), the trees of their ancestors, descendants or both (ascendants, descendants, sablier) when they hold more than the person, the A4 sheets of a chart too large for one page (wheel_a4, ascendants_a4...), the interactive tree around them (tree), and a zip of all these PDF with the book once drawn (zip).', $this->documents(...));
         yield new McpTool('genealogy_prepare', 'Prepare everything again', 'Asks the scheduled preparation to draw again the thumbnails, books, wheels, trees and previews of every person, as "c975l:genealogy:prepare --all" does by hand: to run once after an update of the bundle changing how they are drawn. Carried out by the next scheduled run, within ten minutes, over a few hours; one asked while a preparation runs waits for the next. Returns whether a preparation is running now.', $this->prepare(...), true);
     }
 
@@ -71,6 +71,7 @@ class PrintMcpProvider implements McpToolProviderInterface
             }
         }
         $documents['tree'] = $this->url('genealogy_tree', $xref);
+        $documents['zip'] = $this->url('genealogy_chart_archive', $xref);
 
         return ['xref' => $xref, 'name' => $person->getFullName(), 'documents' => $documents];
     }

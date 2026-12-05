@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-05",
+        "description": [
+            {
+                "en": "Genealogy: a button above the documents of a sheet downloads every PDF of the person at once, in one zip: wheel, trees, their A4 sheets and the book once ready.",
+                "fr": "Généalogie : un bouton au-dessus des documents d'une fiche télécharge d'un coup tous les PDF de la personne, dans un zip : roue, arbres, leurs feuilles A4 et le livre une fois prêt.",
+                "es": "Genealogía: un botón encima de los documentos de una ficha descarga de una vez todos los PDF de la persona, en un zip: rueda, árboles, sus hojas A4 y el libro una vez listo."
+            },
+            {
+                "en": "Genealogy: the wheel, the trees, the book and the reliability page name each ancestor by their id (I0042), the same whatever person they start from, instead of their Sosa number.",
+                "fr": "Généalogie : la roue, les arbres, le livre et la page de fiabilité désignent chaque ancêtre par son identifiant (I0042), le même quelle que soit la personne de départ, au lieu de son numéro Sosa.",
+                "es": "Genealogía: la rueda, los árboles, el libro y la página de fiabilidad designan a cada antepasado por su identificador (I0042), el mismo sea cual sea la persona de partida, en lugar de su número Sosa."
+            }
+        ]
+    },
+    {
         "date": "2026-12-04",
         "description": [
             {

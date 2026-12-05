@@ -85,6 +85,7 @@ Add GenealogyBundle on top of the shared [CoreBundle](https://github.com/975L/Co
 - Block « My sheet » (`genealogy_me`): the link to the member's sheet and to the tree centred on them once their account is tied to who they are in the tree (`Account`), by themselves or an administrator, the search where they find themselves otherwise, the tie erased with the account (`UserAnonymizedEvent`)
 - An ancestor wheel as a printable vector PDF, as one poster or as overlapping A4 sheets with an assembly plan (`WheelPdf`), see [ancestor wheel](#ancestor-wheel)
 - Trees of all the ancestors, all the descendants or both (hourglass) as printable vector PDF, drawn sideways, as one poster or as A4 sheets (`TreePdf`), see [printed trees](#printed-trees)
+- Every PDF of a person in one zip, from a button of their sheet (`ChartArchive`), see [every PDF at once](#every-pdf-at-once)
 - The kinship of two people (`/parente/{xref}`, `Kinship`): the tie named through their closest common ancestors (uncle, first cousin once removed...), its civil degree and the two lines up to those ancestors, with the member by default, see [kinship, ancestor map and statistics](#kinship-ancestor-map-and-statistics)
 - The birthplaces of a person's ancestors on UiBundle's map, each generation in its colour and number, then generation after generation (`/carte/{xref}`, `AncestorPlaces`)
 - The statistics of the tree under their title on « Explore » (`TreeStatistics`): longevity, age at marriage and children per union by century, the first names and surnames most borne, the longest lives
@@ -112,6 +113,7 @@ Add GenealogyBundle on top of the shared [CoreBundle](https://github.com/975L/Co
 
 - PHP >= 8.4, Symfony 8
 - [c975L/CoreBundle](https://github.com/975L/CoreBundle) — ConfigBundle and UiBundle in one package: the dashboard, the configuration, the user accounts, the PDF engine of the book
+- The `zip` extension, to read a GEDZIP and to hand over a person's PDF in one zip
 - The `imagick` extension for the thumbnails (with Ghostscript for those of PDF files): without it, the pages and the book show the titles alone
 
 ---
@@ -222,9 +224,9 @@ Both need `ROLE_USER` and are kept as PDF beside the books (`ChartStore`, `priva
 
 ### Printed trees
 
-Vector PDF drawn sideways by the bundle (`TreeLayout`, `TreePdf`), a generation per column: all the ancestors of a person to their right, all their descendants to their right, or both as an hourglass, the ancestors then on the left. Each box holds the given names and surname, the dates, the Sosa number of an ancestor, the marriage and divorce dates of an ancestor couple on the father's box, and each spouse of a descendant in a box of their own under them, with their dates and those of the union, a descendant with several couples drawn once per couple, each couple leading to its own children (the person's own boxes joined by a bar on the ancestors' side of an hourglass); an ancestor coloured as on the wheel, a descendant by sex. A green tick before a birth or a marriage and after a death or a divorce tells that a record attests it, a citation of its event carrying the scan of the record (`EventActs`), and leads to its document page once the PDF is read on screen (a link annotation, on the posters and the A4 sheets alike); a date no record attests has none. Each name leads to the person's sheet the same way. Under the title of the wheel and of the trees showing Sosa numbers, a line explains them and leads to the Wikipedia article in the reader's language. Each branch is moved up as close as its generations allow to the branches above it. Someone met again by another branch (implex) is drawn alone the second time, pointing to their first Sosa number or saying their descendants are shown elsewhere in the tree.
+Vector PDF drawn sideways by the bundle (`TreeLayout`, `TreePdf`), a generation per column: all the ancestors of a person to their right, all their descendants to their right, or both as an hourglass, the ancestors then on the left. Each box holds the given names and surname, the dates, the id (xref) of an ancestor, the marriage and divorce dates of an ancestor couple on the father's box, and each spouse of a descendant in a box of their own under them, with their dates and those of the union, a descendant with several couples drawn once per couple, each couple leading to its own children (the person's own boxes joined by a bar on the ancestors' side of an hourglass); an ancestor coloured as on the wheel, a descendant by sex. A green tick before a birth or a marriage and after a death or a divorce tells that a record attests it, a citation of its event carrying the scan of the record (`EventActs`), and leads to its document page once the PDF is read on screen (a link annotation, on the posters and the A4 sheets alike); a date no record attests has none. Each name leads to the person's sheet the same way. Each branch is moved up as close as its generations allow to the branches above it. Someone met again by another branch (implex) is drawn alone the second time, with their id, saying they are already in the tree, or saying their descendants are shown elsewhere in the tree. The wheel, the trees, the book and the reliability page name each ancestor by their id rather than by a Sosa number, which changes with the person a chart starts from.
 
-Every date of a life or of a union, on the trees, the wheel, the books, the pages and over MCP, is written DD/MM/YYYY, MM/YYYY or as its year, as far as it is known, an approximate or bounded date marked in short in the reader's language (« v. 1850 », « av. 1850 », « ap. 1850 », « 1850/1860 », the `date_short.*` keys) (`EventActs::format()`, the birth and death kept on `Person` at import so that a list reads them without a query). A printed tree cuts only the text after the dates to its box; the wheel writes them in full where they hold at a readable size, the years otherwise, their mark kept; the interactive tree widens its boxes to them; a list keeps them on one line.
+Every date of a life or of a union, on the trees, the wheel, the books, the pages and over MCP, is written DD/MM/YYYY, MM/YYYY or as its year, as far as it is known, an approximate or bounded date marked in short in the reader's language (« v. 1850 », « av. 1850 », « ap. 1850 », « 1850/1860 », the `date_short.*` keys) (`EventActs::format()`, the birth and death kept on `Person` at import so that a list reads them without a query: a tree imported before 1.4.0 shows the years alone until `c975l:genealogy:import --force` imports its GEDCOM again). A printed tree cuts only the text after the dates to its box; the wheel writes them in full where they hold at a readable size, the years otherwise, their mark kept; the interactive tree widens its boxes to them; a list keeps them on one line.
 
 | Route | Path | What |
 | --- | --- | --- |
@@ -232,6 +234,10 @@ Every date of a life or of a union, on the trees, the wheel, the books, the page
 | `genealogy_chart_tree_sheets` | `/arbre-pdf/{ascendants\|descendants\|sablier}/{xref}/a4` | only for a tree too large for one A4 page (`genealogy_chart_needs_sheets(person, kind)`): overlapping A4 sheets with their assembly plan, as for the wheel, the columns past Z named AA, AB… |
 
 Both need `ROLE_USER`, are kept by `ChartStore` beside the wheels (`{kind}-{xref}-…`, `{kind}-a4-{xref}-…`) until the next import and drawn ahead with their previews by `c975l:genealogy:books`. The wheel and the trees share `SheetPrinter`, which prints any `ChartDrawing` on one page, one poster or A4 sheets.
+
+### Every PDF at once
+
+`genealogy_chart_archive` (`/documents-pdf/{xref}`, `ROLE_USER`), the button above the documents of the sheet, hands over in one zip (`ChartArchive`, PHP's `zip` extension) the wheel and the trees shown on the sheet with their A4 sheets when they need them, under the names they open with one by one (`ChartStore::fileName()`, `roue-I1.pdf`, `roue-I1-a4.pdf`), a chart missing drawn on the spot, and the book once drawn (`livre-{xref}.pdf`), a book still to draw being left to its own page. The zip is written to the system's temporary folder and removed once sent.
 
 ### Reliability
 
@@ -291,7 +297,7 @@ The events are coloured by what they are, on the sheets, the places, the agenda 
 | `genealogy_account_list`, `genealogy_account_set` | the accounts tied to their sheets, and a tie set | `site-role-admin` |
 | `genealogy_import` | a GEDCOM given as text imported as on the back office | `site-role-admin` |
 | `genealogy_kinship`, `genealogy_ancestor_places`, `genealogy_statistics` | the kinship of two people with its common ancestors and lines, the birthplaces of a person's ancestors by generation, the figures of the tree (`LineageMcpProvider`) | `site-role-editor` |
-| `genealogy_person_documents` | the addresses of a person's page, book, wheel, trees and their A4 sheets when needed, and interactive tree, as the buttons of the sheet (`PrintMcpProvider`, `ChartCatalog`) | `site-role-editor` |
+| `genealogy_person_documents` | the addresses of a person's page, book, wheel, trees and their A4 sheets when needed, interactive tree, and zip of all their PDF, as the buttons of the sheet (`PrintMcpProvider`, `ChartCatalog`) | `site-role-editor` |
 | `genealogy_prepare` | the whole preparation asked for the next scheduled run, as `c975l:genealogy:prepare --all` (`PreparationRequest`), with whether one is running | `site-role-admin` |
 | `fact_list`, `fact_get`, `fact_create`, `fact_edit` | the facts, listed, read, added, written; deleting stays a human's | `site-role-editor` |
 | `news_list`, `news_get`, `news_create`, `news_edit` | the news, listed, read, added, written; deleting stays a human's | `site-role-editor` |
@@ -329,7 +335,7 @@ Three blocks place them on a page, each drawn for members only and never cached:
 
 ## Book
 
-`/livre/{xref}` (`genealogy_book`, `ROLE_USER`) hands over a person's book as a PDF: a cover, their full sheet with their photos and documents, their descendants then their ancestors told generation after generation over seven generations, and every known ancestor listed by Sosa number.
+`/livre/{xref}` (`genealogy_book`, `ROLE_USER`) hands over a person's book as a PDF: a cover, their full sheet with their photos and documents, their descendants then their ancestors told generation after generation over seven generations, and every known ancestor listed generation after generation, each named by their id, the same id a child of an account points to.
 
 The cover is composed in the back office as the shared block `genealogy-book-cover` (text, pictures): its pictures are inlined as JPEG, the person's name, years, the date of the tree and the day the book was made added under it; without that shared block the book's own title stands in. The guided project « Compose the cover of the books » walks an editor through creating it under that exact name.
 

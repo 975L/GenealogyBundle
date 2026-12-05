@@ -27,7 +27,7 @@ class BookBuilderTest extends BookTestCase
         $this->assertStringContainsString('Descendants de MARTIN Louis', $html);
         $this->assertStringContainsString('Ascendants de MARTIN Louis', $html);
         $this->assertStringContainsString('Génération 4', $html);
-        $this->assertStringContainsString('13. MOREL Jeanne.', $html);
+        $this->assertStringContainsString('I15. MOREL Jeanne.', $html);
         $this->assertStringNotContainsString('Tous les ancêtres', $html);
     }
 

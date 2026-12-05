@@ -70,18 +70,18 @@ class TreeLayoutTest extends TestCase
         $this->assertGreaterThan($root['x'], $father['x']);
         $this->assertSame($father['x'], $mother['x']);
         $this->assertEqualsWithDelta(($father['y'] + $mother['y']) / 2, $root['y'], 0.001);
-        $this->assertStringContainsString('chart.sosa 2', $father['lines'][1]['text']);
+        $this->assertStringContainsString((string) $person->getFather()?->getXref(), $father['lines'][1]['text']);
         $this->assertCount(2, $root['lines']);
         $this->assertNotEmpty($layout->links);
         $this->assertLaidOut($layout);
     }
 
-    // The dates in full beside their ticks, a long text after them cut to the box rather than spilling out of it
+    // The dates in full beside their ticks, a long id after them cut to the box rather than spilling out of it
     public function testTheDatesHoldInTheirBox(): void
     {
-        $person = ChartFixture::person('root', Sex::Male, 1970, 2044)->setLifeDates('1970-01-31', '2044-10-02');
+        $person = new Person(str_repeat('item-1 ', 30))->setName('Given-root', 'SURNAME-root')->setSex(Sex::Male)->setLifeSpan(1970, 2044, true)->setLifeDates('1970-01-31', '2044-10-02');
         ChartFixture::parents($person, ChartFixture::person('father', Sex::Male, 1944)->setLifeDates('1944-12-25', null), null);
-        $trans = static fn (string $key, array $parameters): string => 'chart.sosa' === $key ? str_repeat('item-' . implode('', $parameters) . ' ', 30) : $key;
+        $trans = static fn (string $key, array $parameters): string => $key;
         $layout = TreeLayout::of(TreeLayout::ANCESTORS, $person, new FamilyTree(), $trans, static fn (Person | Family $record, string $date): string => 'https://example.test/' . $date);
 
         $root = self::boxes($layout)['Given-root SURNAME-ROOT']['lines'][1];
@@ -128,7 +128,7 @@ class TreeLayoutTest extends TestCase
         $this->assertLaidOut($hourglass);
     }
 
-    // An ancestor met again through both parents drawn once with their own parents, then alone pointing to their first Sosa number
+    // An ancestor met again through both parents drawn once with their own parents, then alone with their id, saying they are already in the tree
     public function testAnAncestorMetAgain(): void
     {
         $root = ChartFixture::person('root', Sex::Male);
@@ -142,9 +142,9 @@ class TreeLayoutTest extends TestCase
         $layout = TreeLayout::of(TreeLayout::ANCESTORS, $root, FamilyTree::load(TestEntityManager::create()), self::trans());
 
         $texts = array_map(static fn (array $box): string => $box['lines'][1]['text'], $layout->boxes);
-        $this->assertContains('chart.sosa 6 · chart.tree_same_as 4', $texts);
-        $this->assertContains('chart.sosa 8', $texts);
-        $this->assertNotContains('chart.sosa 12', $texts);
+        $this->assertContains('ff · chart.tree_same_as', $texts);
+        $this->assertContains('line', $texts);
+        $this->assertCount(1, array_keys($texts, 'line', true));
     }
 
     // A descendant reached by two lines (cousins married) drawn with their branch once, the second time alone

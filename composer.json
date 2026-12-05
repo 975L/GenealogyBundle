@@ -25,6 +25,7 @@
     ],
     "require": {
         "php": ">=8.4",
+        "ext-zip": "*",
         "c975l/core-bundle": "^1.108",
         "doctrine/dbal": "^4.4",
         "doctrine/orm": "^3.7",
@@ -110,7 +111,6 @@
     },
     "homepage": "https://github.com/975L/GenealogyBundle",
     "suggest": {
-        "ext-zip": "Reads the GEDZIP carrying a GEDCOM with its media",
         "ext-imagick": "Draws the thumbnails of the photos and documents (with Ghostscript for PDF files)"
     }
 }

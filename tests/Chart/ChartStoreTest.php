@@ -73,4 +73,12 @@ class ChartStoreTest extends BookTestCase
         $this->assertNull($store->get('livre', 'I1'));
         $this->assertDirectoryDoesNotExist($this->folder);
     }
+
+    // A chart handed over under its kind and the id of the person, its A4 sheets with the mark after the id
+    public function testTheNameAChartIsHandedOverUnder(): void
+    {
+        $this->assertSame('roue-I1.pdf', ChartStore::fileName(ChartStore::WHEEL, 'I1'));
+        $this->assertSame('roue-I1-a4.pdf', ChartStore::fileName(ChartStore::WHEEL_SHEETS, 'I1'));
+        $this->assertSame('sablier-I1-a4.pdf', ChartStore::fileName('sablier' . ChartStore::SHEETS, 'I1'));
+    }
 }
