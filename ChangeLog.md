@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.7.0
+
+An event and the dates of a union written the same way everywhere
+
+- `c975LGenealogy:Event:Line` component writing an event as the sheet, the place page and the book do (05/12/2026)
+- `c975LGenealogy:Union:Dates` component writing the dates of a union with the ticks leading to their records, on the sheet as on the tree (05/12/2026)
+- The book redrawn with its unions' events written by the component (05/12/2026)
+
 ## v1.6.0
 
 A person written the same way on every page and document

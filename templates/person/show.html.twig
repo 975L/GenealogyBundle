@@ -33,11 +33,7 @@
                         <ul class="genealogy-life__events">
                             {% for event in person.events %}
                                 <li class="genealogy-event genealogy-event--{{ event.kind|lower|trim('_') }}">
-                                    <strong>{{ ('event.' ~ event.kind)|trans }}</strong>
-                                    {% if event.year or event.dateRaw %} · {{ event|genealogy_date }}{% endif %}
-                                    {% if event.place %} · <a href="{{ path('genealogy_place', {id: event.place.id}) }}">{{ event.place.name }}</a>{% endif %}
-                                    {% if event.address %} · {{ event.address }}{% endif %}
-                                    {% if event.value %} · {{ event.value }}{% endif %}
+                                    {{ component('c975LGenealogy:Event:Line', {event: event}) }}
                                     {{ include('@c975LGenealogy/person/_citations.html.twig', {citations: event.citations}) }}
                                 </li>
                             {% endfor %}

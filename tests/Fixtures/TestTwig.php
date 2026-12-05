@@ -153,9 +153,9 @@ final class TestTwig
                     return true;
                 }
             };
-            // An anonymous component of the bundle, its props given to its template as they are
-            if ('c975LGenealogy:Person:Name' === $name) {
-                return $twig->render('@c975LGenealogy/components/Person/Name.html.twig', $props);
+            // An anonymous component of the bundle (c975LGenealogy:Folder:Name), its props given to its template as they are
+            if (3 === \count($parts = explode(':', $name))) {
+                return $twig->render(\sprintf('@c975LGenealogy/components/%s/%s.html.twig', $parts[1], $parts[2]), $props);
             }
             $attributes = new ComponentAttributes([], $twig->getRuntime(EscaperRuntime::class));
             if ('c975LGenealogy:DocumentSearch' === $name) {

@@ -112,6 +112,22 @@ class EventActsTest extends TestCase
         $this->assertSame(1, substr_count($html, 'genealogy-chart__act"'));
     }
 
+    public function testTheComponentsWriteAUnionAndAnEventAsEveryPage(): void
+    {
+        $family = $this->family();
+        $family->getEvent('MARR')?->setCitations([['source' => 'S0001', 'page' => null, 'note' => null, 'media' => 'O0002']]);
+        $twig = TestTwig::create(null, $this->entityManager);
+
+        $dates = $twig->render('@c975LGenealogy/components/Union/Dates.html.twig', ['family' => $family]);
+        $this->assertSame('<span class="genealogy-people__years">× <a href="/genealogy_document/records/Sample-Birth-Copy.jpg" class="genealogy-act" title="Voir l&#039;acte qui atteste cette date">✓</a> 01/07/2000 – 22/10/2005</span>', trim($dates));
+        $this->assertSame('', trim($twig->render('@c975LGenealogy/components/Union/Dates.html.twig', ['family' => new Family('F9')])));
+
+        $marriage = $family->getEvent('MARR') ?? throw new \LogicException('No marriage.');
+        $line = $twig->render('@c975LGenealogy/components/Event/Line.html.twig', ['event' => $marriage->setAddress('1 Main street'), 'link' => false]);
+        $this->assertSame('<strong>Mariage</strong> · 1 juillet 2000 · Town-B, County-B, Country · 1 Main street', trim($line));
+        $this->assertStringNotContainsString('1 Main street', $twig->render('@c975LGenealogy/components/Event/Line.html.twig', ['event' => $marriage->setAddress(null), 'place' => false]));
+    }
+
     // The union of John and Mary, married in 2000 and divorced in 2005
     private function family(): Family
     {

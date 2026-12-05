@@ -16,7 +16,7 @@ use c975L\GenealogyBundle\Service\EventActs;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Attribute\AsTwigFunction;
 
-// The records attesting the dates the interactive tree shows, read from its template: the address of the scan of a birth, death, marriage or divorce, and the dates of a union's marriage and divorce
+// The records attesting the dates the interactive tree and the union dates component show, read from their templates: the address of the scan of a birth, death, marriage or divorce, and the dates of a union's marriage and divorce
 class ActExtension
 {
     public function __construct(

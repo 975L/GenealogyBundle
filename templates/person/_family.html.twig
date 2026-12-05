@@ -8,12 +8,11 @@
         {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_siblings'|trans, people: circle.siblings}) }}
         {% for union in circle.unions %}
             {% set marriage = union.family.event('MARR') %}
-            {% set dates = genealogy_union_dates(union.family) %}
             <div class="genealogy-people">
                 <h3 class="genealogy-people__title">
                     {{ 'label.genealogy_union'|trans }}
                     {% if union.spouse %}{{ component('c975LGenealogy:Person:Name', {person: union.spouse}) }}{% endif %}
-                    {% if dates %}<span class="genealogy-people__years">{{ dates }}</span>{% endif %}
+                    {{ component('c975LGenealogy:Union:Dates', {family: union.family}) }}
                 </h3>
                 {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_children'|trans, people: union.family.children}) }}
                 {# The sources of the union on a person's sheet only, the other lists staying an overview #}

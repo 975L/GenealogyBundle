@@ -143,6 +143,17 @@
   white-space: nowrap;
 }
 
+.genealogy-act {
+  color: var(--genealogy-birth);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.genealogy-act:hover,
+.genealogy-act:focus {
+  text-decoration: underline;
+}
+
 .genealogy-kinship__tie {
   font-size: 1.25rem;
 }

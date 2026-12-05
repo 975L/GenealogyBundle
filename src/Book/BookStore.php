@@ -30,7 +30,7 @@ class BookStore
     public const string FAILED = 'failed';
 
     // Raised whenever the way a book is written or drawn changes, so that a fingerprint cached before it is not reused
-    private const int VERSION = 3;
+    private const int VERSION = 4;
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,

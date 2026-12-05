@@ -10,6 +10,18 @@
     white-space: nowrap;
 }
 
+// The tick beside a date of a union a record attests, leading to its scan, coloured as on the tree
+.genealogy-act {
+    color: var(--genealogy-birth);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.genealogy-act:hover,
+.genealogy-act:focus {
+    text-decoration: underline;
+}
+
 // The tie of two people, the sentence the kinship page is read for
 .genealogy-kinship__tie {
     font-size: 1.25rem;

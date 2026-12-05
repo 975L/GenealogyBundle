@@ -59,7 +59,7 @@
     {% for union in unions %}
         <h3>{{ union.spouse ? 'book.union_with'|trans({name: union.spouse}) : 'book.union'|trans }}</h3>
         {% for event in union.family.events %}
-            <p>{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }} · {{ event|genealogy_date }}{% if event.place %} · {{ event.place.name }}{% endif %}{% if event.address %} · {{ event.address }}{% endif %}</p>
+            <p>{{ component('c975LGenealogy:Event:Line', {event: event, link: false}) }}</p>
         {% endfor %}
         {% if union.children is not empty %}
             <ol class="book-children">

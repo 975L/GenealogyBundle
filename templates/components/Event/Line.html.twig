@@ -1,0 +1,9 @@
+{# An event as every page and the book write it: its kind, its date, its place (linked unless link is false, left out when place is false), its address and its value, joined by « · »: component('c975LGenealogy:Event:Line', {event: something}) #}
+{% trans_default_domain 'genealogy' %}
+{% set link = link ?? true %}
+{% set place = place ?? true %}
+<strong>{{ ('event.' ~ event.kind)|trans }}</strong>
+{%- if event.year or event.dateRaw %} · {{ event|genealogy_date }}{% endif %}
+{%- if place and event.place %} · {% if link %}<a href="{{ path('genealogy_place', {id: event.place.id}) }}">{{ event.place.name }}</a>{% else %}{{ event.place.name }}{% endif %}{% endif %}
+{%- if event.address %} · {{ event.address }}{% endif %}
+{%- if event.value %} · {{ event.value }}{% endif %}
