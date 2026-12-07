@@ -37,12 +37,12 @@ class DocumentMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'The documents are the files of the media folder (scans, photos, books) members browse folder by folder, whether or not the GEDCOM names them, each with the transcription written beside it in a text file of the same name; the saves are the exports of the genealogy software members download. Both are read only here: a file is added or replaced on the server.';
+        return 'The documents are the files of the media folder (scans, photos, books) members browse folder by folder, whether or not the GEDCOM names them, each with its transcription: the one the genealogy software holds (the note of the media, or of a citation carrying it as its scan), else the one written beside it in a text file of the same name; the saves are the exports of the genealogy software members download. Both are read only here: a file is added or replaced on the server.';
     }
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('genealogy_document_list', 'Documents', 'Without folder nor query, the folders and how many documents each holds; with a folder, its documents, 50 a page in name order; with a query, the documents whose name holds it, in that folder or in all. Each document: folder, name, path in the media folder, size in bytes and whether a transcription is written beside it.', $this->list(...));
+        yield new McpTool('genealogy_document_list', 'Documents', 'Without folder nor query, the folders and how many documents each holds; with a folder, its documents, 50 a page in name order; with a query, the documents whose name or transcription holds it, in that folder or in all. Each document: folder, name, path in the media folder, size in bytes and whether it has a transcription.', $this->list(...));
         yield new McpTool('genealogy_document_get', 'Document', 'A document of a folder: path in the media folder, size in bytes and its transcription.', $this->get(...));
         yield new McpTool('genealogy_export_list', 'Saves', 'The saves and exports offered to the members: name, size in bytes and day of the file.', $this->exports(...));
     }

@@ -18,6 +18,7 @@ use c975L\GenealogyBundle\Chart\WheelPdf;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Media\TranscriptionIndex;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Service\AncestorReliability;
 use c975L\GenealogyBundle\Service\EventActs;
@@ -131,7 +132,7 @@ final class TestTwig
             CacheRuntime::class => static fn (): CacheRuntime => new CacheRuntime(new TagAwareAdapter(new ArrayAdapter())),
             GenealogyExtension::class => static fn (): GenealogyExtension => new GenealogyExtension($translator),
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
-            DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles)),
+            DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles, null !== $entityManager ? new TranscriptionIndex($entityManager) : null)),
             ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(new WheelPdf($translator, new SheetPrinter($translator), $urlGenerator), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
             ReliabilityExtension::class => static fn (): ReliabilityExtension => new ReliabilityExtension(new AncestorReliability($entityManager ?? throw new \LogicException('No tree given to read the reliability from.'))),
             ActExtension::class => static fn (): ActExtension => new ActExtension(new EventActs($entityManager ?? throw new \LogicException('No tree given to read the records from.'), $urlGenerator), $translator),
@@ -145,6 +146,9 @@ final class TestTwig
         $twig->addFunction(new TwigFunction('genealogy_event_people', TreeCalendar::people(...)));
         // The asset() of the site, a path read as it is given
         $twig->addFunction(new TwigFunction('asset', static fn (string $path): string => '/' . $path));
+        // UiBundle's Image:Zoom: no file of the site is on disk here, and its boolean props read as the site reads them
+        $twig->addFunction(new TwigFunction('asset_exists', static fn (string $path): bool => false));
+        $twig->addFilter(new TwigFilter('to_bool', static fn (mixed $value): bool => filter_var($value, FILTER_VALIDATE_BOOL)));
         // The people search component drawn from its own template, as the Live component's first render does, for a member
         $twig->addFunction(new TwigFunction('component', static function (string $name, array $props = []) use (&$twig, $entityManager, $mediaFiles): string {
             $granted = new class implements AuthorizationCheckerInterface {
@@ -175,6 +179,9 @@ final class TestTwig
 
             return $twig->render('@c975LGenealogy/components/PersonSearch.html.twig', ['this' => $component, 'query' => $component->query, 'placeholder' => $component->placeholder, 'fieldId' => $component->fieldId, 'claim' => $component->claim, 'kinshipOf' => $component->kinshipOf, 'attributes' => $attributes]);
         }, ['is_safe' => ['html']]));
+        // The records the member's nearest generation misses, the globals test_missing (a generation) and test_missing_of (those of the sheet), none otherwise
+        $twig->addFunction(new TwigFunction('genealogy_missing_sources', static fn (): ?array => $twig->getGlobals()['test_missing'] ?? null));
+        $twig->addFunction(new TwigFunction('genealogy_missing_sources_of', static fn (Person $person): array => $twig->getGlobals()['test_missing_of'] ?? []));
         $twig->addFunction(new TwigFunction('genealogy_contact_url', static fn (): string => '/contact'));
         // The member reading the page, the person set as the global test_me, nobody otherwise
         $twig->addFunction(new TwigFunction('genealogy_me', static fn (): ?Person => $twig->getGlobals()['test_me'] ?? null));

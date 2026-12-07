@@ -970,6 +970,10 @@
                 <source>flash.genealogy_prepare_asked</source>
                 <target>Preparación completa solicitada: la tarea programada la inicia en los diez minutos y vuelve a dibujar libros, fichas, ruedas, árboles y vistas previas en unas horas.</target>
             </trans-unit>
+            <trans-unit id="lbDNjLK">
+                <source>flash.genealogy_unfound</source>
+                <target>«%record%» ya no se pedirá.</target>
+            </trans-unit>
             <trans-unit id="bXRT6SQ">
                 <source>label.genealogy</source>
                 <target>Genealogía</target>
@@ -1094,6 +1098,14 @@
                 <source>label.genealogy_block_me_description</source>
                 <target>El enlace a la ficha del miembro una vez vinculada su cuenta, si no la búsqueda donde se encuentra en el árbol; mostrado solo a los miembros.</target>
             </trans-unit>
+            <trans-unit id="1Yu3.Y2">
+                <source>label.genealogy_block_missing_sources</source>
+                <target>Fuentes que faltan</target>
+            </trans-unit>
+            <trans-unit id="UP0Yc0R">
+                <source>label.genealogy_block_missing_sources_description</source>
+                <target>Las actas que aún faltan a los antepasados del miembro, generación tras generación, con dónde buscarlas.</target>
+            </trans-unit>
             <trans-unit id="blQlFbZ">
                 <source>label.genealogy_block_search</source>
                 <target>Búsqueda en el árbol</target>
@@ -1196,11 +1208,11 @@
             </trans-unit>
             <trans-unit id="ar1qFMp">
                 <source>label.genealogy_documents_none</source>
-                <target>Ningún documento lleva este nombre.</target>
+                <target>Ningún documento corresponde a esta búsqueda.</target>
             </trans-unit>
             <trans-unit id="jUatqcX">
                 <source>label.genealogy_documents_search_help</source>
-                <target>Parte del nombre del documento</target>
+                <target>Parte del nombre o de la transcripción del documento</target>
             </trans-unit>
             <trans-unit id="uXyY.Ex">
                 <source>label.genealogy_explore</source>
@@ -1342,6 +1354,22 @@
                 <source>label.genealogy_media</source>
                 <target>Medios</target>
             </trans-unit>
+            <trans-unit id="paK8T7u">
+                <source>label.genealogy_missing_generation</source>
+                <target>Generación %generation%, actas por encontrar: %count%</target>
+            </trans-unit>
+            <trans-unit id="YeIAyUF">
+                <source>label.genealogy_missing_sources</source>
+                <target>Fuentes que faltan</target>
+            </trans-unit>
+            <trans-unit id="PDWTYph">
+                <source>label.genealogy_missing_tell</source>
+                <target>Tengo la información</target>
+            </trans-unit>
+            <trans-unit id="3ZnxWcR">
+                <source>label.genealogy_missing_unfound</source>
+                <target>Inencontrable</target>
+            </trans-unit>
             <trans-unit id="Wxaijzy">
                 <source>label.genealogy_my_sheet</source>
                 <target>Mi ficha</target>
@@ -1434,6 +1462,10 @@
                 <source>label.genealogy_search_none</source>
                 <target>Nadie corresponde a esta búsqueda.</target>
             </trans-unit>
+            <trans-unit id="rzLZyQp">
+                <source>label.genealogy_see_act</source>
+                <target>Ver el acta</target>
+            </trans-unit>
             <trans-unit id="4X90AV4">
                 <source>label.genealogy_siblings</source>
                 <target>Hermanos</target>
@@ -1497,6 +1529,26 @@
             <trans-unit id="wgtnzxi">
                 <source>label.genealogy_tree_open_sheet</source>
                 <target>Ver su ficha</target>
+            </trans-unit>
+            <trans-unit id="e61hKcD">
+                <source>label.genealogy_unfound_record</source>
+                <target>Acta inencontrable</target>
+            </trans-unit>
+            <trans-unit id="TiCTQeZ">
+                <source>label.genealogy_unfound_record_date</source>
+                <target>Marcada el</target>
+            </trans-unit>
+            <trans-unit id="BYWqHZ3">
+                <source>label.genealogy_unfound_record_note</source>
+                <target>Nota</target>
+            </trans-unit>
+            <trans-unit id="xhMbcxl">
+                <source>label.genealogy_unfound_record_note_help</source>
+                <target>Dónde se buscó, para no buscar dos veces.</target>
+            </trans-unit>
+            <trans-unit id="t7yPvm4">
+                <source>label.genealogy_unfound_records</source>
+                <target>Actas inencontrables</target>
             </trans-unit>
             <trans-unit id="zW_j3nY">
                 <source>label.genealogy_union</source>
@@ -1657,6 +1709,50 @@
             <trans-unit id="VkWnSUZ">
                 <source>label.info_genealogy_news</source>
                 <target>Lo que se añadió a la genealogía, una línea fechada por adición: una importación que trae personas o documentos nuevos añade la suya.</target>
+            </trans-unit>
+            <trans-unit id="0z7LYEW">
+                <source>label.info_genealogy_unfound_records</source>
+                <target>Las actas buscadas en vano, que las fuentes que faltan ya no piden; borrar una marca vuelve a pedir el acta.</target>
+            </trans-unit>
+            <trans-unit id="4gIw4o3">
+                <source>missing_source.birth</source>
+                <target>Nacimiento de %name%</target>
+            </trans-unit>
+            <trans-unit id="67AvX74">
+                <source>missing_source.death</source>
+                <target>Defunción de %name%</target>
+            </trans-unit>
+            <trans-unit id="ojfP2UX">
+                <source>missing_source.kind_birth</source>
+                <target>Nacimiento</target>
+            </trans-unit>
+            <trans-unit id="0S.kOmd">
+                <source>missing_source.kind_death</source>
+                <target>Defunción</target>
+            </trans-unit>
+            <trans-unit id="v9ssie9">
+                <source>missing_source.kind_marriage</source>
+                <target>Matrimonio</target>
+            </trans-unit>
+            <trans-unit id="EsCLRYX">
+                <source>missing_source.marriage</source>
+                <target>Matrimonio de %name%</target>
+            </trans-unit>
+            <trans-unit id="8hEAIoe">
+                <source>missing_source.where_archives</source>
+                <target>Archivos%region%: registros de %town%, el año por encontrar</target>
+            </trans-unit>
+            <trans-unit id="aZKv599">
+                <source>missing_source.where_archives_year</source>
+                <target>Archivos%region%: registros de %town% de %year%</target>
+            </trans-unit>
+            <trans-unit id="3T8c1yU">
+                <source>missing_source.where_town_hall</source>
+                <target>Registros de %town%%region%, el acta reciente se pide al municipio</target>
+            </trans-unit>
+            <trans-unit id=".fn5KKb">
+                <source>missing_source.where_unknown_place</source>
+                <target>Lugar desconocido: buscarlo en las actas de la familia (matrimonio, nacimiento de los hijos)</target>
             </trans-unit>
         </body>
     </file>

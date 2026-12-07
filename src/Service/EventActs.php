@@ -137,17 +137,33 @@ class EventActs
     {
         $event = self::event($record, self::KINDS[$date]);
         foreach ($event?->getCitations() ?? [] as $citation) {
-            $path = $this->paths()[$citation['media'] ?? ''] ?? null;
-            if (null !== $path && '' !== $path) {
-                return $this->address($path, $absolute);
+            $url = $this->mediaUrl($citation['media'] ?? null, $absolute);
+            if (null !== $url) {
+                return $url;
             }
         }
 
         return null;
     }
 
+    // The address of a media of the tree by its id, the scan a citation carries; null when the tree holds no file of that id
+    private function mediaUrl(?string $xref, bool $absolute = false): ?string
+    {
+        $path = $this->paths()[$xref ?? ''] ?? null;
+
+        return null !== $path && '' !== $path ? $this->address($path, $absolute) : null;
+    }
+
+    // The document page of a media of the tree by its id, null when the tree holds no file of that id or it stands out of the folders, its file then having no page to hold a transcription
+    public function documentUrl(?string $xref): ?string
+    {
+        $path = $this->paths()[$xref ?? ''] ?? null;
+
+        return null !== $path && 2 === \count(explode('/', $path)) ? $this->address($path) : null;
+    }
+
     // A scan shown on its document page, with its transcription and people, when it stands in a folder of the media folder, the file itself otherwise
-    private function address(string $path, bool $absolute): string
+    public function address(string $path, bool $absolute = false): string
     {
         $parts = explode('/', $path);
         $reference = $absolute ? UrlGeneratorInterface::ABSOLUTE_URL : UrlGeneratorInterface::ABSOLUTE_PATH;

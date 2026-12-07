@@ -403,4 +403,27 @@
   margin: 0;
 }
 
+:is(.genealogy-missing, .genealogy-event-cards) .card-body {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+.genealogy-missing__where {
+  color: color-mix(in srgb, var(--text) 62%, var(--background));
+  font-size: 0.9em;
+}
+
+.genealogy-missing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: auto;
+}
+
+.genealogy-missing__actions form,
+.genealogy-missing__actions .btn {
+  margin: 0;
+}
+
 /*# sourceMappingURL=styles.css.map */

@@ -77,6 +77,7 @@ class GenealogyNewsCrudController extends AbstractCrudController
         yield TextareaField::new('content', t('label.genealogy_news_content', [], 'genealogy'));
         yield TextField::new('url', t('label.genealogy_news_url', [], 'genealogy'))
             ->setRequired(false)
+            ->setFormTypeOption('attr.placeholder', '/noms')
             ->setHelp(t('label.genealogy_news_url_help', [], 'genealogy'));
     }
 

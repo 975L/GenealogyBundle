@@ -64,6 +64,11 @@ class DocumentLibraryTest extends TestCase
         $this->assertSame([], $this->library->search('  '));
         // Every word, in any order, whatever its accents or case
         $this->assertCount(1, $this->library->search('1 ÎTEM'));
+        // The words of a transcription find its document, the second scan sharing it included
+        $this->assertSame(['item-2-Copy.jpg', 'item-2.pdf'], array_map(static fn (array $item): string => $item['file']->getFilename(), $this->library->search('shared')));
+        // The documents named come before those whose transcription alone holds the words
+        new Filesystem()->dumpFile($this->project . '/media/Photos [old]/transcribed-1.png', 'content');
+        $this->assertSame(['transcribed-1.png', 'item-1.jpg'], array_map(static fn (array $item): string => $item['file']->getFilename(), $this->library->search('transcribed')));
     }
 
     public function testTheNeighboursOfADocument(): void

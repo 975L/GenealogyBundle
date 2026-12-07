@@ -12,12 +12,14 @@ namespace c975L\GenealogyBundle\Tests\Translation;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Book\BookStore;
+use c975L\GenealogyBundle\Entity\UnfoundRecord;
 use c975L\GenealogyBundle\Gedcom\GedcomDate;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Management\GenealogyGuidedProjectProvider;
 use c975L\GenealogyBundle\Management\MenuProvider;
 use c975L\GenealogyBundle\Service\AncestorReliability;
 use c975L\GenealogyBundle\Service\Kinship;
+use c975L\GenealogyBundle\Service\MissingSources;
 use c975L\GenealogyBundle\Twig\DocumentExtension;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -112,6 +114,13 @@ class TranslationKeysTest extends TestCase
         // The steps the book's waiting page names (see BookStore)
         foreach (BookStore::STEPS as $step) {
             $keys[] = 'label.genealogy_book_step_' . $step;
+        }
+        // The records the missing sources name by their kind, and where they send to look for them (see MissingSources)
+        foreach (UnfoundRecord::KINDS as $kind) {
+            array_push($keys, 'missing_source.' . $kind, 'missing_source.kind_' . $kind);
+        }
+        foreach (MissingSources::HINTS as $hint) {
+            $keys[] = 'missing_source.where_' . $hint;
         }
         foreach (new GenealogyGuidedProjectProvider($configService, $urlGenerator, $adminUrlGenerator)->getGuidedProjects() as $project) {
             $keys[] = $project['label'];

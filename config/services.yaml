@@ -40,6 +40,22 @@ services:
               pickable: true
               cacheable: false
 
+    # The records the member's own ancestors still miss, the nearest generation at a time. Not cached: it depends on who reads it
+    genealogy.block.missing_sources:
+        class: stdClass
+        tags:
+            - name: ui.block
+              kind: genealogy_missing_sources
+              label: 'label.genealogy_block_missing_sources'
+              description: 'label.genealogy_block_missing_sources_description'
+              translation_domain: 'genealogy'
+              category: 'label.genealogy'
+              form: 'c975L\GenealogyBundle\Form\Block\TitleBlockType'
+              translatable: 'title'
+              template: '@c975LGenealogy/blocks/missing_sources.html.twig'
+              pickable: true
+              cacheable: false
+
     # The member's own sheet: the link to it, or the search where they find themselves while their account is not tied. Not cached: it depends on who reads it
     genealogy.block.me:
         class: stdClass

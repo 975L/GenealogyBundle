@@ -93,8 +93,7 @@ class DocumentController extends AbstractController
             'folder' => $folder,
             'neighbours' => $neighbours,
             'path' => $folder . '/' . $name,
-            // The note written on the media in the genealogy software first, the text file beside it otherwise
-            'transcription' => $tree['media']?->getNote() ?: $this->documentLibrary->transcription($folder, $name),
+            'transcription' => $this->documentLibrary->transcription($folder, $name),
             'people' => $tree['people'],
         ]));
     }

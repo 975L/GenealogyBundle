@@ -1,0 +1,34 @@
+{# Missing records, those of a generation or of one person, as a row of cards written as UiBundle's Card component writes them, band in the primary colour then body: the record, its people, its date and place as far as known, where to look for it, the button telling about it and, for an editor, the one marking a record searched for in vain #}
+{% trans_default_domain 'genealogy' %}
+<div class="cards genealogy-missing">
+    {% for record in records %}
+        <article class="card box-shadow genealogy-missing__record">
+            <h3 class="card-header">
+                {%- if record.event and record.event.year -%}
+                    <span class="card-header__title">{{ ('missing_source.kind_' ~ record.kind)|trans }}</span><span class="card-header__aside">{{ record.event.year }}</span>
+                {%- else -%}
+                    {{ ('missing_source.kind_' ~ record.kind)|trans }}
+                {%- endif -%}
+            </h3>
+            <div class="card-body">
+                <p class="genealogy-missing__people">
+                    {% for person in record.people %}{% if not loop.first %}<br>&amp; {% endif %}{{ component('c975LGenealogy:Person:Name', {person: person}) }}{% endfor %}
+                </p>
+                {% set dated = record.event and (record.event.year or record.event.dateRaw) %}
+                {% if dated or (record.event and record.event.place) %}
+                    <p>{{ dated ? record.event|genealogy_date }}{{ dated and record.event.place ? ' · ' }}{{ record.event.place ? record.event.place.name }}</p>
+                {% endif %}
+                <p class="genealogy-missing__where">{{ ('missing_source.where_' ~ record.where.hint)|trans(record.where.parameters) }}</p>
+                <div class="genealogy-missing__actions">
+                    <a class="btn btn-primary" role="button" href="{{ path('genealogy_missing_source_tell', {xref: record.xref, kind: record.kind}) }}">{{ 'label.genealogy_missing_tell'|trans }}</a>
+                    {% if is_granted(config('site-role-editor')) %}
+                        <form method="post" action="{{ path('genealogy_missing_source_unfound', {xref: record.xref, kind: record.kind}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('genealogy_unfound_' ~ record.xref ~ '_' ~ record.kind) }}">
+                            <button class="btn btn-secondary" type="submit">{{ 'label.genealogy_missing_unfound'|trans }}</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+    {% endfor %}
+</div>

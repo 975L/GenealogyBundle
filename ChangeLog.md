@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.8.0
+
+Missing sources asked of the members, records opening on their page
+
+- A citation carrying a scan reading « See the record » on the sheet instead of its whole transcription, its note kept when the scan has no document page (07/12/2026)
+- The documents of a sheet opening on their document page instead of the file (07/12/2026)
+- A picture read on its document page and opening over it with UiBundle's `c975LUi:Image:Zoom` (07/12/2026)
+- `TranscriptionIndex` reading the transcription of a document from the note of its media or of a citation carrying it, shared by the files of one record (07/12/2026)
+- The documents searched in their transcription as well as in their name, those named listed first (07/12/2026)
+- MCP documents and media giving the same transcription as the document page (07/12/2026)
+- The link of a news suggesting « /noms » (07/12/2026)
+- `MissingSources` listing the records the nearest generation of a person's ancestors still misses, with where to look for each (07/12/2026)
+- Block `genealogy_missing_sources` showing them as cards for the member's own ancestors, and the sheets of their people (07/12/2026)
+- Form `genealogy_missing_source` telling about a missing record, seeded in UiBundle's form system and prefilled with the record and the member (07/12/2026)
+- `UnfoundRecord` marking a record searched for in vain, from its card, the back office « Records not found » or MCP (07/12/2026)
+- MCP `missing_source_list`, `missing_source_unfound_list`, `missing_source_unfound_mark` and `missing_source_unfound_remove` (07/12/2026)
+- `AncestorReliability::proves()` telling whether a citation proves what it is written on (07/12/2026)
+- The block « Today in the family » showing its events as cards (07/12/2026)
+
 ## v1.7.0
 
 An event and the dates of a union written the same way everywhere

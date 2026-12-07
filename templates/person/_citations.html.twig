@@ -1,9 +1,10 @@
-{# The sources a record or an event cites, each named by its title or, read on a website, by the site it is on and linked there without telling it where the member came from; nothing at all for none #}
+{# The sources a record or an event cites, each named by its title or, read on a website, by the site it is on and linked there without telling it where the member came from; nothing at all for none. A citation carrying a scan leads to the page of the act, which holds its transcription, the note being written here only when there is no act to open #}
 {% trans_default_domain 'genealogy' %}
 {% if citations is not empty %}
     <ul class="genealogy-citations">
         {% for citation in citations %}
             {% set source = sources[citation.source] ?? null %}
+            {% set act = genealogy_citation_act(citation) %}
             <li>
                 {% if source and source.url %}
                     <a href="{{ source.url }}" rel="noreferrer noopener" target="_blank">{{ source.url|split('/')[2]|default(source.url) }}</a>
@@ -11,7 +12,7 @@
                     {{ source.title }}{% if source.publication %}, {{ source.publication }}{% endif %}
                 {% endif %}
                 {% if citation.page %}{% if source %} · {% endif %}{{ citation.page }}{% endif %}
-                {% if citation.note %}<br><span class="genealogy-citations__note">{{ citation.note|nl2br }}</span>{% endif %}
+                {% if act %}{% if source or citation.page %} · {% endif %}<a class="genealogy-citations__act" href="{{ act }}">{{ 'label.genealogy_see_act'|trans }}</a>{% elseif citation.note %}<br><span class="genealogy-citations__note">{{ citation.note|nl2br }}</span>{% endif %}
             </li>
         {% endfor %}
     </ul>

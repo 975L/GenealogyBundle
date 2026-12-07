@@ -96,6 +96,17 @@
             </section>
         {% endif %}
 
+        {# Out of the cached sheet too: the records asked for depend on who reads it, the person's own among those the member's nearest generation still misses #}
+        {% set missing = genealogy_missing_sources_of(person) %}
+        {% if missing is not empty %}
+            <section class="block-section genealogy-missing-sources" id="sources-manquantes">
+                <div class="section-wrap">
+                    {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_missing_sources'|trans, eyebrow: ''}) }}
+                    {{ include('@c975LGenealogy/missing/_records.html.twig', {records: missing}) }}
+                </div>
+            </section>
+        {% endif %}
+
         {# Out of the cached sheet: the thumbnails are signed for the hours to come, and a fragment kept until the next import would hand out signatures long expired #}
         {{ include('@c975LGenealogy/person/_media.html.twig', {media: person.media, title: 'label.genealogy_documents'|trans}) }}
     </div>

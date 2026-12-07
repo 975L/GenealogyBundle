@@ -18,6 +18,10 @@
                 <source>narration.genealogy_news</source>
                 <target>Here, you announce what was added to the genealogy.</target>
             </trans-unit>
+            <trans-unit id="NnNYrrw">
+                <source>narration.genealogy_unfound_records</source>
+                <target>Here, you find the records searched for in vain, with where they were looked for.</target>
+            </trans-unit>
             <trans-unit id="We4DwVs">
                 <source>narration.guided_step_genealogy_account_open</source>
                 <target>Open Accounts and sheets, in the Genealogy section, then add a tie.</target>

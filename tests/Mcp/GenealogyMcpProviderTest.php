@@ -22,7 +22,9 @@ use c975L\GenealogyBundle\Gedcom\GedcomParser;
 use c975L\GenealogyBundle\Gedcom\GedzipReader;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Mcp\GenealogyMcpProvider;
+use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Media\TranscriptionIndex;
 use c975L\GenealogyBundle\Service\AncestorReliability;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\MediaPeople;
@@ -130,8 +132,13 @@ class GenealogyMcpProviderTest extends BookTestCase
     {
         $record = new Media('O1')->setPath('Records/b.jpg')->setTitle('Birth record');
         $photo = new Media('O2')->setPath('Photos/a.jpg')->setNote('Transcribed text');
+        $cited = new Media('O3')->setPath('Records/c.jpg');
+        $fileless = new Media('O4')->setPath('')->setNote('Noted without file');
         $this->entityManager->persist($record);
         $this->entityManager->persist($photo);
+        $this->entityManager->persist($cited);
+        $this->entityManager->persist($fileless);
+        $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1'])?->setCitations([['source' => 'S1', 'page' => null, 'note' => 'Cited text', 'media' => 'O3']]);
         $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1'])?->replaceMedia([$record]);
         $this->entityManager->getRepository(Family::class)->findOneBy(['xref' => 'F1'])?->replaceMedia([$photo]);
         $this->entityManager->flush();
@@ -139,10 +146,13 @@ class GenealogyMcpProviderTest extends BookTestCase
         $provider = $this->provider();
 
         $all = $provider->media();
-        $this->assertSame(2, $all['total']);
-        $this->assertSame(['Photos/a.jpg', 'Records/b.jpg'], array_column($all['items'], 'path'));
-        $this->assertSame(['I6', 'I7'], array_column($all['items'][0]['people'], 'xref'));
-        $this->assertSame('Transcribed text', $all['items'][0]['transcription']);
+        $this->assertSame(4, $all['total']);
+        $this->assertSame(['', 'Photos/a.jpg', 'Records/b.jpg', 'Records/c.jpg'], array_column($all['items'], 'path'));
+        // The note of the citation carrying a scan is its transcription, the note of a media without file its own
+        $this->assertSame('Cited text', $all['items'][3]['transcription']);
+        $this->assertSame('Noted without file', $all['items'][0]['transcription']);
+        $this->assertSame(['I6', 'I7'], array_column($all['items'][1]['people'], 'xref'));
+        $this->assertSame('Transcribed text', $all['items'][1]['transcription']);
         $untranscribed = $provider->media(1, true);
         $this->assertSame(1, $untranscribed['total']);
         $this->assertSame(['I1'], array_column($untranscribed['items'][0]['people'], 'xref'));
@@ -187,7 +197,7 @@ class GenealogyMcpProviderTest extends BookTestCase
         $configService->method('get')->willReturn('Medias');
         $store = new GedcomStore(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, $translator), new LockFactory(new InMemoryStore()), new TreeCacheInvalidator($this->createStub(TagAwareCacheInterface::class)), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '/inbox');
 
-        return new GenealogyMcpProvider($this->entityManager, new PersonSearch($this->entityManager), new SurnameIndex($this->entityManager), new PlaceDirectory($this->entityManager), new GenealogyExtension($translator), $guard ?? $this->createStub(McpGuard::class), new MediaPeople($this->entityManager), $store, new AncestorReliability($this->entityManager), new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator()));
+        return new GenealogyMcpProvider($this->entityManager, new PersonSearch($this->entityManager), new SurnameIndex($this->entityManager), new PlaceDirectory($this->entityManager), new GenealogyExtension($translator), $guard ?? $this->createStub(McpGuard::class), new MediaPeople($this->entityManager), $store, new AncestorReliability($this->entityManager), new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator()), new DocumentLibrary(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TranscriptionIndex($this->entityManager)));
     }
 
     // A GEDCOM sent whole is imported as on the back office, a file holding nobody refused

@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Media\TranscriptionIndex;
 use c975L\GenealogyBundle\Service\MediaPeople;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
@@ -100,6 +101,20 @@ class DocumentControllerTest extends BookTestCase
         $this->controller()->document(new MediaPeople($this->entityManager), 'records', 'item-02.txt');
     }
 
+    // The note of a citation carrying the scan of a record is the transcription of its page, shared by the PDF of the same record; a picture is read on the page and opens over it
+    public function testTheTranscriptionOfACitationAndThePictureZoomed(): void
+    {
+        new Filesystem()->dumpFile($this->project . '/media/Records/item-40.jpg', 'scan');
+        $this->entityManager->persist(new Media('O40')->setPath('Records/item-40.jpg'));
+        $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1'])?->setCitations([['source' => 'S1', 'page' => null, 'note' => 'Cited in the software', 'media' => 'O40']]);
+        $this->entityManager->flush();
+
+        $picture = (string) $this->controller()->document(new MediaPeople($this->entityManager), 'records', 'item-40.jpg')->getContent();
+        $this->assertStringContainsString('Cited in the software', $picture);
+        $this->assertStringContainsString('data-controller="imageZoom"', $picture);
+        $this->assertStringNotContainsString('imageZoom', (string) $this->controller()->document(new MediaPeople($this->entityManager), 'records', 'item-01.pdf')->getContent());
+    }
+
     // A save is downloaded, a report opened in place, both kept by the member's browser alone
     public function testTheSaves(): void
     {
@@ -116,9 +131,9 @@ class DocumentControllerTest extends BookTestCase
     private function controller(): DocumentController
     {
         $requestStack = new RequestStack([new Request(attributes: ['_route' => 'genealogy_document_folder', '_route_params' => ['folder' => 'records']])]);
-        $controller = new DocumentController(new DocumentLibrary($this->mediaFiles), $this->mediaFiles, new Paginator($requestStack), new PrivateFileResponseFactory());
+        $controller = new DocumentController(new DocumentLibrary($this->mediaFiles, new TranscriptionIndex($this->entityManager)), $this->mediaFiles, new Paginator($requestStack), new PrivateFileResponseFactory());
         $container = new Container();
-        $container->set('twig', TestTwig::create($this->mediaFiles));
+        $container->set('twig', TestTwig::create($this->mediaFiles, $this->entityManager));
         $controller->setContainer($container);
 
         return $controller;

@@ -100,9 +100,10 @@ Add GenealogyBundle on top of the shared [CoreBundle](https://github.com/975L/Co
 - Block « Search in the tree » (`genealogy_search`) and the members' pages (Explore, surnames, places, search) offered as targets of menus and cards (`LinkableRouteProviderInterface`)
 - MCP tools (ConfigBundle's `McpToolProviderInterface`): the people searched and read, the media listed with their transcriptions and people, the last import, the ties between accounts and sheets read and written, the facts and the news listed, read, added and written, the documents and the saves read
 - The media files served to members from a folder outside the public one, their thumbnails drawn once by Imagick and kept under the fingerprint of their file, see [media and thumbnails](#media-and-thumbnails)
-- The documents of the media folder browsed by folder and searched by name, with their transcription and people, and the saves of the genealogy software downloaded, see [documents](#documents)
+- The documents of the media folder browsed by folder and searched by name or transcription, with their transcription and people, and the saves of the genealogy software downloaded, see [documents](#documents)
 - A demo dataset (UiBundle's `DemoFixtureProviderInterface`): a fictional family over four generations, read from `config/demo/tree.ged` the way a real GEDCOM is imported
-- Four back-office screens contributed to the EasyAdmin dashboard (`MenuProviderInterface`): the GEDCOM sent with the last imports beside it, the facts, the news, and the accounts tied to their sheets
+- Block « Missing sources » (`genealogy_missing_sources`): the civil records the member's own ancestors still miss, the nearest generation at a time, as cards with where to look for each and a form to tell what one knows, see [missing sources](#missing-sources)
+- Five back-office screens contributed to the EasyAdmin dashboard (`MenuProviderInterface`): the GEDCOM sent with the last imports beside it, the facts, the news, the records searched for in vain, and the accounts tied to their sheets
 - Guided projects (`GuidedProjectProviderInterface`): importing the tree, tying an account to its sheet, writing a fact, announcing a news, composing the cover of the books, preparing everything again after an update
 - Its own `genealogy` translation catalogue, in English, French and Spanish
 - **A skill for coding agents**, shipped in the package and read straight from `vendor/` — see [AI agent skills](#ai-agent-skills)
@@ -270,10 +271,19 @@ A news (`NewsItem`, back office › Genealogy › News, `site-role-editor`) is o
 The members' home page is composed in the back office from what the bundle offers:
 
 - the block « Search in the tree » (`genealogy_search`), the Live component `c975LGenealogy:PersonSearch` proposing ten people from three characters on and sent to `/recherche`, drawn for members only and never cached (the site keeps `/_components` behind `ROLE_USER`; the component proposes nobody to a visitor not signed in anyway);
-- the block « Today in the family » (`genealogy_today`), the births, marriages and deaths of today's date;
+- the block « Today in the family » (`genealogy_today`), the births, marriages and deaths of today's date, as a row of cards;
+- the block « Missing sources » (`genealogy_missing_sources`), see [missing sources](#missing-sources);
 - the blocks « Documents » (`genealogy_documents`), « Featured documents » (`genealogy_featured_documents`) and « Saves and exports » (`genealogy_exports`), see [documents](#documents);
 - the members' pages as targets of a card, a button or a menu link: Explore, surnames, places, search, agenda, documents (`LinkableRouteProvider`);
 - the collection sources `genealogy.news` and `genealogy.facts`, named in the `ui` domain the bundle adds keys to.
+
+## Missing sources
+
+The block « Missing sources » (`genealogy_missing_sources`) asks the members for the civil records still missing among their own ancestors, read from the GEDCOM alone (`MissingSources`): the birth, the death of a person known to be deceased and the marriage of two ancestors, whenever no citation of their events proves them (a scan attached or the highest certainty, `AncestorReliability::proves()`). The person themselves comes first, then their parents, and so on: only the nearest generation still missing a record is listed, as a row of cards (UiBundle's card markup), the next one coming once each record is found, which the next import with its scan brings, or marked as searched for in vain. It changes with every import, its list cached under the tree's tag, and is drawn for a member whose account is tied to the tree only, nothing at all for anybody else or once nothing is missing.
+
+Each card gives where to look, from the place as the GEDCOM writes it (« Town, Region, Country ») and the year: the town itself for a record under a hundred years old (`MissingSources::TOWN_HALL_YEARS`), the archives holding its registers otherwise, the family's other records when the place is unknown. « I know something » opens the form `genealogy_missing_source` (UiBundle's form system, seeded the first time, sent by email through `send_email` with a photo of the record), the record and the member's address filled in. A sheet repeats the cards of its person when they are among those the reader's generation misses (`#sources-manquantes`).
+
+An editor marks a record searched for in vain from its card (`UnfoundRecord`, kept by the id of its person or family and its kind, through imports); the back-office screen « Records not found » keeps a note on each, and deleting a mark asks for the record again.
 
 ## Calendar
 
@@ -301,6 +311,7 @@ The events are coloured by what they are, on the sheets, the places, the agenda 
 | `genealogy_kinship`, `genealogy_ancestor_places`, `genealogy_statistics` | the kinship of two people with its common ancestors and lines, the birthplaces of a person's ancestors by generation, the figures of the tree (`LineageMcpProvider`) | `site-role-editor` |
 | `genealogy_person_documents` | the addresses of a person's page, book, wheel, trees and their A4 sheets when needed, interactive tree, and zip of all their PDF, as the buttons of the sheet (`PrintMcpProvider`, `ChartCatalog`) | `site-role-editor` |
 | `genealogy_prepare` | the whole preparation asked for the next scheduled run, as `c975l:genealogy:prepare --all` (`PreparationRequest`), with whether one is running | `site-role-admin` |
+| `missing_source_list`, `missing_source_unfound_list`, `missing_source_unfound_mark`, `missing_source_unfound_remove` | the records the nearest generation of a person still misses with where to look, and the records searched for in vain, listed, marked with a note and asked for again (`MissingSourceMcpProvider`) | `site-role-editor` |
 | `fact_list`, `fact_get`, `fact_create`, `fact_edit` | the facts, listed, read, added, written; deleting stays a human's | `site-role-editor` |
 | `news_list`, `news_get`, `news_create`, `news_edit` | the news, listed, read, added, written; deleting stays a human's | `site-role-editor` |
 | `genealogy_document_list`, `genealogy_document_get`, `genealogy_export_list` | the folders of documents, their documents or those a name finds, a document with its transcription, the saves | `site-role-editor` |
@@ -324,12 +335,12 @@ Members browse the media folder itself, whether or not the GEDCOM names its file
 
 | Route | Path | What |
 | --- | --- | --- |
-| `genealogy_documents` | `/documents` | the folders and the search by a part of the name across all of them, 60 found at most |
+| `genealogy_documents` | `/documents` | the folders and the search by a part of the name or of the transcription across all of them, 60 found at most |
 | `genealogy_document_folder` | `/documents/{folder}` | the documents of a folder, written in any case, 30 a page growing as the member scrolls, and the search inside it |
-| `genealogy_document` | `/documents/{folder}/{name}` | a document: its thumbnail and file, the documents before and after it, the people of the tree it is attached to, its transcription |
+| `genealogy_document` | `/documents/{folder}/{name}` | a document: a picture read on the page and opening over it (UiBundle's `c975LUi:Image:Zoom`, as GalleryBundle's photos), a PDF its thumbnail and file, the documents before and after it, the people of the tree it is attached to, its transcription |
 | `genealogy_export` | `/sauvegarde/{name}` | a save of the exports folder, downloaded, a PDF report opened in place |
 
-All are `ROLE_USER` and never kept by the browser, the saves privately for an hour. The transcription is the note written on the media in the genealogy software, otherwise a text file beside the document under the same name; a second scan whose name ends with one more part (`item-1-Copy.jpg`) shares the one of the first (`item-1.txt`).
+All are `ROLE_USER` and never kept by the browser, the saves privately for an hour. The transcription is the one the genealogy software holds (`TranscriptionIndex`): the note written on the media, else the note of a citation carrying it as its scan, shared by the files of one record (`item-1.jpg` and `item-1.pdf`); otherwise a text file beside the document under the same name; a second scan whose name ends with one more part (`item-1-Copy.jpg`) shares the one of the first (`item-1.txt`). A sheet does not write it: a citation carrying a scan reads « See the record », leading to this page, its note written on the sheet only when its scan has no document page, and the documents of a sheet open on their page too.
 
 `genealogy-exports-folder` (relative to the project, or absolute, `private/medias/genealogy/sauvegardes` by default) names the folder the genealogy software's saves and exports are sent to, by FTP like the media, and the bundle offers whatever it finds there: only its files with the extension of a save (`ged`, `gramps`, `gpkg`, `csv`, `pdf`, `vcs`, `ics`, `zip`) are offered, never a database copy left beside them.
 

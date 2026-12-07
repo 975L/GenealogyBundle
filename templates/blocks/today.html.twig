@@ -6,7 +6,7 @@
         <section class="block-section genealogy-today"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
             <div class="section-wrap">
                 {{ include('@c975LGenealogy/blocks/_head.html.twig', {title: title|default('') ?: 'label.genealogy_today'|trans}) }}
-                {{ include('@c975LGenealogy/calendar/_events.html.twig', {events: events, year: 'now'|date('Y')}) }}
+                {{ include('@c975LGenealogy/calendar/_event_cards.html.twig', {events: events, year: 'now'|date('Y')}) }}
                 <p><a class="btn btn-primary" href="{{ path('genealogy_agenda') }}">{{ 'label.genealogy_agenda'|trans }}</a></p>
             </div>
         </section>

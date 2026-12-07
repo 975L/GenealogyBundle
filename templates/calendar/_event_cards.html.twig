@@ -1,0 +1,14 @@
+{# The events given as a row of cards written as UiBundle's Card component writes them, band in the primary colour then body: the event and its year, whom it concerns linked to their sheet, how long ago and where #}
+{% trans_default_domain 'genealogy' %}
+<div class="cards genealogy-event-cards">
+    {% for event in events %}
+        <article class="card box-shadow genealogy-event-card">
+            <h3 class="card-header"><span class="card-header__title">{{ ('event.' ~ event.kind)|trans }}</span><span class="card-header__aside">{{ event.year }}</span></h3>
+            <div class="card-body">
+                <p>{% for person in genealogy_event_people(event) %}{% if not loop.first %}<br>&amp; {% endif %}{{ component('c975LGenealogy:Person:Name', {person: person}) }}{% endfor %}</p>
+                {% if year > event.year %}<p>{{ 'label.genealogy_years_ago'|trans({'%count%': year - event.year}) }}</p>{% endif %}
+                {% if event.place %}<p>{{ event.place.name }}</p>{% endif %}
+            </div>
+        </article>
+    {% endfor %}
+</div>

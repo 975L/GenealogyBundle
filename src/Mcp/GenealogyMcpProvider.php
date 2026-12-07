@@ -23,6 +23,7 @@ use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
+use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Service\AncestorReliability;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\MediaPeople;
@@ -56,6 +57,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         private readonly GedcomStore $gedcomStore,
         private readonly AncestorReliability $ancestorReliability,
         private readonly TreeCalendar $treeCalendar,
+        private readonly DocumentLibrary $documentLibrary,
     ) {
     }
 
@@ -66,7 +68,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'The tree is a read-only copy of the GEDCOM the genealogy software exports: an agent reads its people by their id in that software ("I0001"), a correction going into the software then a new import, from the back office, the inbox folder or genealogy_import. An account of the site is tied to the person it is in the tree by the member on « Who are you? » or by an administrator, which an agent may also do, the member then finding their own family on the site. The media (scans, photos) are listed with their transcription, the note written on them in the genealogy software, and the people they are attached to.';
+        return 'The tree is a read-only copy of the GEDCOM the genealogy software exports: an agent reads its people by their id in that software ("I0001"), a correction going into the software then a new import, from the back office, the inbox folder or genealogy_import. An account of the site is tied to the person it is in the tree by the member on « Who are you? » or by an administrator, which an agent may also do, the member then finding their own family on the site. The media (scans, photos) are listed with their transcription, the note written on them or on the citation carrying them in the genealogy software, else the text file written beside them, and the people they are attached to.';
     }
 
     public function getMcpTools(): iterable
@@ -118,7 +120,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
             'sources' => $this->citations($person->getCitations()),
             'links' => $person->getLinks(),
             'associations' => $person->getAssociations(),
-            'media' => array_map(static fn ($media): array => ['path' => $media->getPath(), 'title' => $media->getTitle(), 'transcription' => $media->getNote()], $person->getMedia()->toArray()),
+            'media' => array_map(fn ($media): array => ['path' => $media->getPath(), 'title' => $media->getTitle(), 'transcription' => $this->transcription($media)], $person->getMedia()->toArray()),
         ];
     }
 
@@ -207,10 +209,10 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         ], $this->placeDirectory->all());
     }
 
-    // The media of the tree, one page of them, with the people each is attached to
+    // The media of the tree, one page of them, with their transcription and the people each is attached to
     /**
      * @param int  $page          page of 50 media, from 1
-     * @param bool $untranscribed only the media whose transcription is still to write in the genealogy software
+     * @param bool $untranscribed only the media with no transcription yet, in the genealogy software nor beside their file
      *
      * @return array{page: int, pages: int, total: int, items: list<array<string, mixed>>}
      */
@@ -218,25 +220,29 @@ class GenealogyMcpProvider implements McpToolProviderInterface
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
         $page = max(1, $page);
-        $query = $this->entityManager->createQueryBuilder()->select('m')->from(Media::class, 'm');
-        if ($untranscribed) {
-            $query->andWhere("m.note IS NULL OR m.note = ''");
-        }
-        $total = (int) (clone $query)->select('COUNT(m.id)')->getQuery()->getSingleScalarResult();
 
-        /** @var list<Media> $media */
-        $media = $query->orderBy('m.path')->addOrderBy('m.id')->setFirstResult(($page - 1) * self::MEDIA_LIMIT)->setMaxResults(self::MEDIA_LIMIT)->getQuery()->getResult();
+        // Every media read with its transcription, a few hundred at most, the filter on it being out of reach of a query
+        /** @var list<Media> $all */
+        $all = $this->entityManager->createQueryBuilder()->select('m')->from(Media::class, 'm')->orderBy('m.path')->addOrderBy('m.id')->getQuery()->getResult();
+        $transcriptions = [];
+        foreach ($all as $item) {
+            $transcriptions[(int) $item->getId()] = $this->transcription($item);
+        }
+        if ($untranscribed) {
+            $all = array_values(array_filter($all, static fn (Media $item): bool => null === $transcriptions[(int) $item->getId()]));
+        }
+        $media = \array_slice($all, ($page - 1) * self::MEDIA_LIMIT, self::MEDIA_LIMIT);
         $people = $this->mediaPeople->of($media);
 
         return [
             'page' => $page,
-            'pages' => (int) ceil($total / self::MEDIA_LIMIT),
-            'total' => $total,
+            'pages' => (int) ceil(\count($all) / self::MEDIA_LIMIT),
+            'total' => \count($all),
             'items' => array_map(fn (Media $item): array => [
                 'xref' => $item->getXref(),
                 'path' => $item->getPath(),
                 'title' => $item->getTitle(),
-                'transcription' => $item->getNote(),
+                'transcription' => $transcriptions[(int) $item->getId()],
                 'people' => array_map($this->summary(...), $people[(int) $item->getId()] ?? []),
             ], $media),
         ];
@@ -296,6 +302,12 @@ class GenealogyMcpProvider implements McpToolProviderInterface
     private function summary(Person $person): array
     {
         return ['xref' => $person->getXref(), 'name' => $person->getFullName(), 'years' => $this->genealogyExtension->years($person)];
+    }
+
+    // The transcription of a media as its document page gives it, the note written on it for a media without file
+    private function transcription(Media $media): ?string
+    {
+        return $this->documentLibrary->transcriptionOf($media->getPath()) ?? (trim((string) $media->getNote()) ?: null);
     }
 
     /** @return array{kind: string, date: ?string, place: ?string, address: ?string, value: ?string, sources: list<array{source: string, title: ?string, page: ?string, note: ?string}>} */

@@ -17,6 +17,7 @@ use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Service\AgendaView;
 use c975L\GenealogyBundle\Service\FamilyCircle;
+use c975L\GenealogyBundle\Service\MissingSources;
 use c975L\GenealogyBundle\Service\PersonSearch;
 use c975L\GenealogyBundle\Service\PlaceDirectory;
 use c975L\GenealogyBundle\Service\TreeCalendar;
@@ -82,7 +83,8 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Arbre interactif', $html);
         $this->assertStringContainsString('Petits-enfants', $html);
         $this->assertStringContainsString('href="/genealogy_book/I8"', $html);
-        $this->assertStringContainsString('href="/genealogy_media_file/Photos/item-1.jpg"', $html);
+        // A document opens on its page, which holds its transcription
+        $this->assertStringContainsString('href="/genealogy_document/photos/item-1.jpg"', $html);
         $this->assertStringContainsString('Item 1', $html);
         $this->assertStringContainsString('Item 2', $html);
         $this->assertStringNotContainsString('href="/genealogy_media_file/"', $html);
@@ -112,7 +114,6 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_kinship/I8"', $relative);
     }
 
-    // The sources cited, a website's one linked by its site without the referrer, the links and the associations, a source unknown to the tree keeping its page
     // A tree holding the person alone left out: no descendants nor hourglass without children, no ancestors nor hourglass without parents
     public function testTheTreesHoldingThePersonAloneAreLeftOut(): void
     {
@@ -127,13 +128,17 @@ class MembersPagesTest extends TestCase
         $this->assertStringNotContainsString('/I11/sablier"', $parentless);
     }
 
+    // The sources cited, a website's one linked by its site without the referrer, the links and the associations, a source unknown to the tree keeping its page; a citation carrying a scan leads to the page of the act instead of writing its transcription
     public function testTheSourcesLinksAndAssociationsOfASheet(): void
     {
+        $this->entityManager->persist(new Media('O50')->setPath('Records/item-50.jpg'));
+        $this->entityManager->persist(new Media('O51')->setPath('item-51.jpg'));
+        $this->entityManager->flush();
         $person = $this->person('I8');
         $person->setCitations([['source' => 'S1', 'page' => 'Page 12', 'note' => 'Read in the register'], ['source' => 'S9', 'page' => 'Page 3', 'note' => null]])
             ->setLinks(['https://example.com/item-1'])
             ->setAssociations([['xref' => 'I12', 'relation' => 'Godfather'], ['xref' => 'I999', 'relation' => 'Witness']]);
-        $person->getEvents()->first()?->setCitations([['source' => 'S2', 'page' => 'Act 7', 'note' => null]]);
+        $person->getEvents()->first()?->setCitations([['source' => 'S2', 'page' => 'Act 7', 'note' => null], ['source' => 'S1', 'page' => 'Act 9', 'note' => 'Transcribed on the act', 'media' => 'O50'], ['source' => 'S1', 'page' => 'Act 10', 'note' => 'Kept on the sheet', 'media' => 'O51']]);
         $sources = ['S1' => new Source('S1')->setTitle('Parish register')->setPublication('Town archives'), 'S2' => new Source('S2')->setTitle('https://records.example.org/act/7')];
         $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => [], 'sources' => $sources, 'associates' => ['I12' => $this->person('I12')]]);
 
@@ -142,6 +147,10 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Page 3', $html);
         $this->assertStringContainsString('<a href="https://records.example.org/act/7" rel="noreferrer noopener" target="_blank">records.example.org</a>', $html);
         $this->assertStringContainsString('Act 7', $html);
+        $this->assertStringContainsString('<a class="genealogy-citations__act" href="/genealogy_document/records/item-50.jpg">Voir l&#039;acte</a>', $html);
+        $this->assertStringNotContainsString('Transcribed on the act', $html);
+        // A scan out of the folders has no page to hold its transcription, which stays on the sheet
+        $this->assertStringContainsString('Kept on the sheet', $html);
         $this->assertStringContainsString('Godfather : <a href="/genealogy_person/I12"', $html);
         $this->assertStringNotContainsString('Witness', $html);
         $this->assertStringContainsString('>example.com</a>', $html);
@@ -300,6 +309,40 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Aujourd&#039;hui dans la famille', $this->twig->render('@c975LGenealogy/blocks/today.html.twig', ['block' => null]));
         $member = false;
         $this->assertSame('', trim($this->twig->render('@c975LGenealogy/blocks/today.html.twig', ['block' => null])));
+    }
+
+    // The missing sources: the nearest generation as cards with where to look and the button telling about each, the mark of a record searched for in vain for an editor only, nothing for a visitor or once nothing is missing; and the person's own on their sheet
+    public function testTheMissingSourcesBlockAndSheet(): void
+    {
+        $person = $this->person('I8');
+        $records = [
+            ['key' => 'I8:birth', 'kind' => 'birth', 'number' => 4, 'xref' => 'I8', 'people' => [$person], 'event' => $person->getEvents()->first() ?: null, 'where' => MissingSources::where('Town, Region', 1850, 2026)],
+            ['key' => 'F1:marriage', 'kind' => 'marriage', 'number' => 4, 'xref' => 'F1', 'people' => [$person, $this->person('I9')], 'event' => null, 'where' => MissingSources::where(null, null, 2026)],
+        ];
+        $granted = ['IS_AUTHENTICATED' => true, 'ROLE_EDITOR' => true];
+        $this->twig->addFunction(new TwigFunction('is_granted', static function (string $role) use (&$granted): bool {
+            return $granted[$role] ?? false;
+        }));
+        $this->twig->addFunction(new TwigFunction('config', static fn (): string => 'ROLE_EDITOR'));
+        $this->twig->addGlobal('test_missing', ['generation' => 3, 'records' => $records]);
+        $this->twig->addGlobal('test_missing_of', [$records[0]]);
+
+        $block = $this->twig->render('@c975LGenealogy/blocks/missing_sources.html.twig', ['block' => null, 'title' => null, 'content' => '<div>Tell us</div>']);
+        $this->assertStringContainsString('Génération 3, actes à trouver : 2', $block);
+        $this->assertStringContainsString('<article class="card box-shadow genealogy-missing__record">', $block);
+        $this->assertStringContainsString('Archives (Region) : registres de Town de 1850', $block);
+        $this->assertStringContainsString('Lieu inconnu', $block);
+        $this->assertStringContainsString('href="/genealogy_missing_source_tell/I8/birth"', $block);
+        $this->assertStringContainsString('token-genealogy_unfound_F1_marriage', $block);
+
+        $granted['ROLE_EDITOR'] = false;
+        $this->assertStringNotContainsString('Introuvable', $this->twig->render('@c975LGenealogy/blocks/missing_sources.html.twig', ['block' => null]));
+        $granted['IS_AUTHENTICATED'] = false;
+        $this->assertSame('', trim($this->twig->render('@c975LGenealogy/blocks/missing_sources.html.twig', ['block' => null])));
+
+        $granted['IS_AUTHENTICATED'] = true;
+        $sheet = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
+        $this->assertStringContainsString('id="sources-manquantes"', $sheet);
     }
 
     // The documents, featured documents and saves blocks are drawn for members only, the saves not at all without any

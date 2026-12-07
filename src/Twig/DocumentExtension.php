@@ -44,6 +44,13 @@ class DocumentExtension
         return $this->mediaFiles->exports();
     }
 
+    // Whether a media of the tree has a transcription, in the genealogy software or beside its file
+    #[AsTwigFunction('genealogy_transcribed')]
+    public function transcribed(string $path): bool
+    {
+        return null !== $this->documentLibrary->transcriptionOf($path);
+    }
+
     // What a save is for, read from its format, null for a format the bundle does not know
     #[AsTwigFilter('genealogy_export_use')]
     public function exportUse(\SplFileInfo $file): ?string

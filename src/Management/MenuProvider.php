@@ -16,8 +16,9 @@ use c975L\GenealogyBundle\Controller\Management\GedcomController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyAccountCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyFactCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyNewsCrudController;
+use c975L\GenealogyBundle\Controller\Management\GenealogyUnfoundRecordCrudController;
 
-// The screen taking the GEDCOM, the facts written about the people, the news of what was added, and the screen tying members' accounts to who they are in the tree: the tree itself is edited in the genealogy software, never here
+// The screen taking the GEDCOM, the facts written about the people, the news of what was added, the records searched for in vain, and the screen tying members' accounts to who they are in the tree: the tree itself is edited in the genealogy software, never here
 class MenuProvider implements MenuProviderInterface
 {
     public function __construct(
@@ -63,6 +64,15 @@ class MenuProvider implements MenuProviderInterface
                 'translation_domain' => 'genealogy',
                 'icon' => 'fas fa-bullhorn',
                 'description' => 'label.info_genealogy_news',
+                'role' => (string) $this->configService->get('site-role-editor'),
+            ],
+            'genealogy_unfound_record' => [
+                'controller' => GenealogyUnfoundRecordCrudController::class,
+                'label' => 'label.genealogy_unfound_records',
+                'narration' => 'narration.genealogy_unfound_records',
+                'translation_domain' => 'genealogy',
+                'icon' => 'fas fa-magnifying-glass-minus',
+                'description' => 'label.info_genealogy_unfound_records',
                 'role' => (string) $this->configService->get('site-role-editor'),
             ],
             'genealogy_account' => [

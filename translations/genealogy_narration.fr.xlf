@@ -18,6 +18,10 @@
                 <source>narration.genealogy_news</source>
                 <target>Ici, vous annoncez ce qui a été ajouté à la généalogie.</target>
             </trans-unit>
+            <trans-unit id="NnNYrrw">
+                <source>narration.genealogy_unfound_records</source>
+                <target>Ici, vous retrouvez les actes cherchés en vain, avec où ils ont été cherchés.</target>
+            </trans-unit>
             <trans-unit id="We4DwVs">
                 <source>narration.guided_step_genealogy_account_open</source>
                 <target>Ouvrez Comptes et fiches, dans la section Généalogie, puis ajoutez un lien.</target>

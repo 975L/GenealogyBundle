@@ -18,6 +18,10 @@
                 <source>narration.genealogy_news</source>
                 <target>Aquí anuncia lo que se añadió a la genealogía.</target>
             </trans-unit>
+            <trans-unit id="NnNYrrw">
+                <source>narration.genealogy_unfound_records</source>
+                <target>Aquí encuentra las actas buscadas en vano, con dónde se buscaron.</target>
+            </trans-unit>
             <trans-unit id="We4DwVs">
                 <source>narration.guided_step_genealogy_account_open</source>
                 <target>Abra Cuentas y fichas, en la sección Genealogía, y añada un vínculo.</target>

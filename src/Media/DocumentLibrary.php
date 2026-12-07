@@ -20,6 +20,7 @@ class DocumentLibrary
 
     public function __construct(
         private readonly MediaFiles $mediaFiles,
+        private readonly ?TranscriptionIndex $transcriptionIndex = null,
     ) {
     }
 
@@ -63,7 +64,7 @@ class DocumentLibrary
         return null !== $folder ? $this->filesIn($this->mediaFiles->getFolder() . '/' . $folder) : [];
     }
 
-    // The documents whose name holds every word of the query, whatever their accents or case, in one folder or in all of them, each with its folder
+    // The documents whose name holds every word of the query, whatever their accents or case, in one folder or in all of them, each with its folder; then those whose transcription holds them, so that a name found is never pushed out of a capped list by the records merely mentioning it
     /** @return list<array{folder: string, file: \SplFileInfo}> */
     public function search(string $query, ?string $folder = null): array
     {
@@ -72,16 +73,19 @@ class DocumentLibrary
             return [];
         }
 
-        $found = [];
+        $named = [];
+        $transcribed = [];
         foreach (null !== $folder ? array_filter([$this->folder($folder)]) : $this->folders() as $name) {
             foreach ($this->files($name) as $file) {
                 if (SearchText::matches($file->getFilename(), $terms)) {
-                    $found[] = ['folder' => $name, 'file' => $file];
+                    $named[] = ['folder' => $name, 'file' => $file];
+                } elseif (SearchText::matches((string) $this->transcription($name, $file->getFilename()), $terms)) {
+                    $transcribed[] = ['folder' => $name, 'file' => $file];
                 }
             }
         }
 
-        return $found;
+        return [...$named, ...$transcribed];
     }
 
     // A document of a folder with the names of the documents before and after it, its file null when the folder holds no such document
@@ -102,7 +106,7 @@ class DocumentLibrary
         return ['previous' => null, 'current' => null, 'next' => null];
     }
 
-    // The transcription written beside a document in a text file of the same name; a second scan of it (its name ending with one more "-part") shares the one of the first when it has none of its own
+    // The transcription of a document: the one the genealogy software holds for it (see TranscriptionIndex), else the one written beside it in a text file of the same name; a second scan of it (its name ending with one more "-part") shares the one of the first when it has none of its own
     public function transcription(string $folder, string $name): ?string
     {
         $folder = $this->folder($folder);
@@ -112,13 +116,32 @@ class DocumentLibrary
 
         $base = pathinfo($name, PATHINFO_FILENAME);
         foreach (array_unique([$base, (string) preg_replace('/-[^-]+$/', '', $base)]) as $candidate) {
-            $file = MediaFiles::resolveIn($this->mediaFiles->getFolder() . '/' . $folder, $candidate . '.txt');
-            if (null !== $file) {
-                return trim((string) file_get_contents($file)) ?: null;
+            $text = $this->transcriptionIndex?->of($folder . '/' . $candidate) ?? $this->textBeside($folder, $candidate);
+            if (null !== $text) {
+                return $text;
             }
         }
 
         return null;
+    }
+
+    // The transcription of a media by its path in the media folder, the software's alone for a file standing out of the folders, null for a media without file
+    public function transcriptionOf(string $path): ?string
+    {
+        if ('' === $path) {
+            return null;
+        }
+        $parts = explode('/', $path);
+
+        return 2 === \count($parts) && null !== $this->folder($parts[0]) ? $this->transcription($parts[0], $parts[1]) : $this->transcriptionIndex?->of(TranscriptionIndex::base($path));
+    }
+
+    // The text file written beside a document, null when there is none or it is empty
+    private function textBeside(string $folder, string $base): ?string
+    {
+        $file = MediaFiles::resolveIn($this->mediaFiles->getFolder() . '/' . $folder, $base . '.txt');
+
+        return null !== $file ? (trim((string) file_get_contents($file)) ?: null) : null;
     }
 
     // The documents right in a folder, the files a thumbnail can be drawn of, an svg able to carry a script never among them

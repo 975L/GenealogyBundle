@@ -82,7 +82,7 @@ class AncestorReliability
         $level = self::UNSOURCED;
         foreach ($records as $record) {
             foreach ($record->getCitations() as $citation) {
-                if (($citation['scan'] ?? false) || 3 === ($citation['quality'] ?? null)) {
+                if (self::proves($citation)) {
                     return self::PROVEN;
                 }
                 $level = self::SOURCED;
@@ -90,6 +90,13 @@ class AncestorReliability
         }
 
         return $level;
+    }
+
+    // Whether a citation proves what it is written on: a scan attached to it, or the highest certainty (QUAY 3)
+    /** @param array<string, mixed> $citation */
+    public static function proves(array $citation): bool
+    {
+        return true === ($citation['scan'] ?? false) || 3 === ($citation['quality'] ?? null);
     }
 
     // The dates of an ancestor that cannot be right, alone or beside the child the line goes through, each with the age or year it gives
