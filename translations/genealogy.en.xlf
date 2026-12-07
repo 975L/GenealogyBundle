@@ -62,6 +62,78 @@
                 <source>chart.implex_proofs</source>
                 <target>The links, record by record</target>
             </trans-unit>
+            <trans-unit id="OsKN3wd">
+                <source>chart.implexes_births</source>
+                <target>Births</target>
+            </trans-unit>
+            <trans-unit id="kW3hxx9">
+                <source>chart.implexes_completeness</source>
+                <target>Completeness</target>
+            </trans-unit>
+            <trans-unit id="syXU7PG">
+                <source>chart.implexes_distinct</source>
+                <target>Different</target>
+            </trans-unit>
+            <trans-unit id="yAeCb6x">
+                <source>chart.implexes_intro</source>
+                <target>Everyone has 2 parents, 4 grandparents, 8 great-grandparents, and so on. When two ancestors of %name% were already related, one ancestor holds several Sosa numbers: this is the implex, which slows down the growth of the real number of ancestors.</target>
+            </trans-unit>
+            <trans-unit id="B1opYFT">
+                <source>chart.implexes_legend_distinct</source>
+                <target>Different ancestors</target>
+            </trans-unit>
+            <trans-unit id="ZiDINdW">
+                <source>chart.implexes_legend_known</source>
+                <target>Sosa numbers known</target>
+            </trans-unit>
+            <trans-unit id="gnrs0e_">
+                <source>chart.implexes_legend_possible</source>
+                <target>Ancestors of a full tree, each line of the scale multiplying by ten</target>
+            </trans-unit>
+            <trans-unit id="csrYZ5G">
+                <source>chart.implexes_legend_rate</source>
+                <target>Implex rate, read on the right scale</target>
+            </trans-unit>
+            <trans-unit id="0mSIXrA">
+                <source>chart.implexes_mine</source>
+                <target>The implexes of my ancestors</target>
+            </trans-unit>
+            <trans-unit id="jQJE8K8">
+                <source>chart.implexes_none</source>
+                <target>No ancestor holds several Sosa numbers.</target>
+            </trans-unit>
+            <trans-unit id="ozGrEW.">
+                <source>chart.implexes_numbers</source>
+                <target>generation %generation%, numbers %numbers%</target>
+            </trans-unit>
+            <trans-unit id="Iax3EIm">
+                <source>chart.implexes_open</source>
+                <target>Implexes of the ancestors</target>
+            </trans-unit>
+            <trans-unit id="h89BYSS">
+                <source>chart.implexes_possible</source>
+                <target>Possible</target>
+            </trans-unit>
+            <trans-unit id="cdXilD3">
+                <source>chart.implexes_rate</source>
+                <target>Implex</target>
+            </trans-unit>
+            <trans-unit id="Lf7Lctr">
+                <source>chart.implexes_reading</source>
+                <target>Light bars: Sosa numbers known; green bars: different ancestors; dashes: ancestors of a full tree, each line of the scale multiplying by ten; orange curve: implex rate, read on the right scale.</target>
+            </trans-unit>
+            <trans-unit id="sk6ac0U">
+                <source>chart.implexes_repeats</source>
+                <target>Ancestors found several times (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JLCu0wK">
+                <source>chart.implexes_summary</source>
+                <target>%distinct% different ancestors for %known% Sosa numbers known, an implex of %rate% %.</target>
+            </trans-unit>
+            <trans-unit id="e1J92Q0">
+                <source>chart.implexes_title</source>
+                <target>The implexes of the ancestors of %name%</target>
+            </trans-unit>
             <trans-unit id="vv_DZk7">
                 <source>chart.kinship_ancestor_f</source>
                 <target>the ancestor, %generations% generations up</target>

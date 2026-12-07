@@ -62,6 +62,78 @@
                 <source>chart.implex_proofs</source>
                 <target>Les liens, acte par acte</target>
             </trans-unit>
+            <trans-unit id="OsKN3wd">
+                <source>chart.implexes_births</source>
+                <target>Naissances</target>
+            </trans-unit>
+            <trans-unit id="kW3hxx9">
+                <source>chart.implexes_completeness</source>
+                <target>Complétude</target>
+            </trans-unit>
+            <trans-unit id="syXU7PG">
+                <source>chart.implexes_distinct</source>
+                <target>Différents</target>
+            </trans-unit>
+            <trans-unit id="yAeCb6x">
+                <source>chart.implexes_intro</source>
+                <target>Chacun a 2 parents, 4 grands-parents, 8 arrière-grands-parents, et ainsi de suite. Quand deux ancêtres de %name% étaient déjà apparentés, un même ancêtre occupe plusieurs numéros Sosa : c'est l'implexe, qui freine la croissance du nombre réel d'ancêtres.</target>
+            </trans-unit>
+            <trans-unit id="B1opYFT">
+                <source>chart.implexes_legend_distinct</source>
+                <target>Ancêtres différents</target>
+            </trans-unit>
+            <trans-unit id="ZiDINdW">
+                <source>chart.implexes_legend_known</source>
+                <target>Numéros Sosa connus</target>
+            </trans-unit>
+            <trans-unit id="gnrs0e_">
+                <source>chart.implexes_legend_possible</source>
+                <target>Ancêtres d'un arbre complet, chaque ligne de l'échelle multipliant par dix</target>
+            </trans-unit>
+            <trans-unit id="csrYZ5G">
+                <source>chart.implexes_legend_rate</source>
+                <target>Taux d'implexe, lu sur l'échelle de droite</target>
+            </trans-unit>
+            <trans-unit id="0mSIXrA">
+                <source>chart.implexes_mine</source>
+                <target>Les implexes de mes ancêtres</target>
+            </trans-unit>
+            <trans-unit id="jQJE8K8">
+                <source>chart.implexes_none</source>
+                <target>Aucun ancêtre n'occupe plusieurs numéros Sosa.</target>
+            </trans-unit>
+            <trans-unit id="ozGrEW.">
+                <source>chart.implexes_numbers</source>
+                <target>génération %generation%, numéros %numbers%</target>
+            </trans-unit>
+            <trans-unit id="Iax3EIm">
+                <source>chart.implexes_open</source>
+                <target>Implexes des ancêtres</target>
+            </trans-unit>
+            <trans-unit id="h89BYSS">
+                <source>chart.implexes_possible</source>
+                <target>Possibles</target>
+            </trans-unit>
+            <trans-unit id="cdXilD3">
+                <source>chart.implexes_rate</source>
+                <target>Implexe</target>
+            </trans-unit>
+            <trans-unit id="Lf7Lctr">
+                <source>chart.implexes_reading</source>
+                <target>Barres claires : numéros Sosa connus ; barres vertes : ancêtres différents ; pointillés : ancêtres d'un arbre complet, chaque ligne de l'échelle multipliant par dix ; courbe orange : taux d'implexe, lu sur l'échelle de droite.</target>
+            </trans-unit>
+            <trans-unit id="sk6ac0U">
+                <source>chart.implexes_repeats</source>
+                <target>Ancêtres présents plusieurs fois (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JLCu0wK">
+                <source>chart.implexes_summary</source>
+                <target>%distinct% ancêtres différents pour %known% numéros Sosa connus, soit %rate% % d'implexe.</target>
+            </trans-unit>
+            <trans-unit id="e1J92Q0">
+                <source>chart.implexes_title</source>
+                <target>Les implexes des ancêtres de %name%</target>
+            </trans-unit>
             <trans-unit id="vv_DZk7">
                 <source>chart.kinship_ancestor_f</source>
                 <target>l'ancêtre, %generations% générations au-dessus</target>

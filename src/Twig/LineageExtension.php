@@ -10,12 +10,14 @@
 
 namespace c975L\GenealogyBundle\Twig;
 
+use c975L\GenealogyBundle\Chart\ImplexCurve;
 use c975L\GenealogyBundle\Chart\ImplexDrawing;
 use c975L\GenealogyBundle\Chart\ImplexLayout;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Place;
 use c975L\GenealogyBundle\Enum\Sex;
+use c975L\GenealogyBundle\Service\AncestorImplexes;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Service\Implexes;
 use c975L\GenealogyBundle\Service\Kinship;
@@ -25,7 +27,7 @@ use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Twig\Attribute\AsTwigFunction;
 
-// The kinship of two people, the unions of spouses related by blood, the birthplaces of the ancestors of a person and the figures of the tree read from the templates, inside their cached fragments: the whole tree is read only when a fragment is drawn again
+// The kinship of two people, the unions of spouses related by blood, the implexes and the birthplaces of the ancestors of a person and the figures of the tree read from the templates, inside their cached fragments: the whole tree is read only when a fragment is drawn again
 class LineageExtension
 {
     public function __construct(
@@ -35,6 +37,7 @@ class LineageExtension
         private readonly TagAwareCacheInterface $cache,
         private readonly Implexes $implexes,
         private readonly ImplexDrawing $implexDrawing,
+        private readonly AncestorImplexes $ancestorImplexes,
     ) {
     }
 
@@ -109,6 +112,25 @@ class LineageExtension
     public function ancestorPlaces(string $xref): ?array
     {
         return $this->ancestorPlaces->of($xref);
+    }
+
+    /** @return array{person: Person, generations: list<array{generation: int, possible: int, known: int, distinct: int, completeness: float, implex: float, from: ?int, to: ?int}>, known: int, distinct: int, implex: float, repeats: list<array{person: Person, generation: int, numbers: list<int>}>}|null */
+    #[AsTwigFunction('genealogy_ancestor_implexes')]
+    public function ancestorImplexes(string $xref): ?array
+    {
+        return $this->ancestorImplexes->of($xref);
+    }
+
+    // The curve of the implexes of an ancestry laid out on a picture of this size
+    /**
+     * @param list<array{generation: int, possible: int, known: int, distinct: int, implex: float}> $generations
+     *
+     * @return array<string, mixed>
+     */
+    #[AsTwigFunction('genealogy_implex_curve')]
+    public static function implexCurve(array $generations, int $width, int $height): array
+    {
+        return ImplexCurve::of($generations, $width, $height);
     }
 
     /** @return array{people: int, unions: int, surnames: int, firstYear: ?int, lastYear: ?int, longevity: list<array{century: int, average: float, count: int}>, marriage: list<array{century: int, men: ?float, women: ?float, count: int}>, children: list<array{century: int, average: float, count: int}>, firstNames: array{men: list<array{name: string, count: int}>, women: list<array{name: string, count: int}>}, surnameRanks: list<array{name: string, count: int}>, longestLives: list<array{person: Person, age: int}>} */

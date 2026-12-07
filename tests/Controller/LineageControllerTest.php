@@ -16,6 +16,7 @@ use c975L\GenealogyBundle\Controller\LineageController;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Repository\AccountRepository;
 use c975L\GenealogyBundle\Repository\PersonRepository;
+use c975L\GenealogyBundle\Service\AncestorImplexes;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
@@ -126,6 +127,28 @@ class LineageControllerTest extends TestCase
         $this->assertCount(7, $this->context['sketch']['dots']);
         $this->expectException(NotFoundHttpException::class);
         $this->controller(1)->ancestorMapPreview(new AncestorPlaces($this->entityManager), new TagAwareAdapter(new ArrayAdapter()), 'I999');
+    }
+
+    public function testTheImplexesOfTheAncestors(): void
+    {
+        $this->controller(1)->ancestorImplexes('I3');
+
+        $this->assertSame('I3', $this->context['person']->getXref());
+        $this->expectException(NotFoundHttpException::class);
+        $this->controller(1)->ancestorImplexes('I999');
+    }
+
+    // The preview of the implexes: the curve drawn without words, kept by the member's browser
+    public function testThePreviewOfTheImplexes(): void
+    {
+        $response = $this->controller(1)->ancestorImplexesPreview(new AncestorImplexes($this->entityManager), new TagAwareAdapter(new ArrayAdapter()), 'I1');
+
+        $this->assertSame('image/svg+xml', $response->headers->get('Content-Type'));
+        $this->assertFalse($this->context['curve']['labels']);
+        $this->assertCount(4, $this->context['curve']['bars']);
+        $this->assertStringContainsString('private', (string) $response->headers->get('Cache-Control'));
+        $this->expectException(NotFoundHttpException::class);
+        $this->controller(1)->ancestorImplexesPreview(new AncestorImplexes($this->entityManager), new TagAwareAdapter(new ArrayAdapter()), 'I999');
     }
 
     // The id of the other person the page was drawn with

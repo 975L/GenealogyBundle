@@ -1,0 +1,25 @@
+{# The implexes of an ancestry as laid out by ImplexCurve: per generation the Sosa numbers known (light) beside the different people (dark) on a logarithmic scale, the places of a full tree dashed, the implex rate as a curve on the right scale; every colour an attribute since the book and the preview read no stylesheet #}
+{% trans_default_domain 'genealogy' %}
+<svg xmlns="http://www.w3.org/2000/svg" class="genealogy-implexes__curve" viewBox="0 0 {{ curve.width }} {{ curve.height }}" width="{{ curve.width }}" height="{{ curve.height }}" font-family="sans-serif" font-size="12"{% if label|default(null) %} role="img" aria-label="{{ label }}"{% endif %}>
+    <rect width="{{ curve.width }}" height="{{ curve.height }}" fill="#ffffff"/>
+    {% for tick in curve.scale %}
+        <line x1="{{ curve.left }}" x2="{{ curve.right }}" y1="{{ tick.y }}" y2="{{ tick.y }}" stroke="#dfe6e1"/>
+        {% if curve.labels %}<text x="{{ curve.left - 6 }}" y="{{ tick.y + 4 }}" text-anchor="end" fill="#5d6a62">{{ tick.value|format_number }}</text>{% endif %}
+    {% endfor %}
+    {% if curve.labels %}
+        {% for tick in curve.rates %}
+            <text x="{{ curve.right + 6 }}" y="{{ tick.y + 4 }}" fill="#a8670c">{{ tick.value }} %</text>
+        {% endfor %}
+    {% endif %}
+    {% for bar in curve.bars %}
+        <rect x="{{ bar.x - bar.width }}" y="{{ bar.known }}" width="{{ bar.width }}" height="{{ curve.bottom - bar.known }}" fill="#b9d6be"/>
+        <rect x="{{ bar.x }}" y="{{ bar.distinct }}" width="{{ bar.width }}" height="{{ curve.bottom - bar.distinct }}" fill="#2f6b3a"/>
+        {% if bar.label %}<text x="{{ bar.x }}" y="{{ curve.bottom + 18 }}" text-anchor="middle" fill="#5d6a62">{{ bar.generation }}</text>{% endif %}
+    {% endfor %}
+    <polyline points="{{ curve.possible }}" fill="none" stroke="#5d6a62" stroke-width="2" stroke-dasharray="6 5"/>
+    <polyline points="{{ curve.implex }}" fill="none" stroke="#c77d12" stroke-width="2.5"/>
+    {% for dot in curve.dots %}
+        <circle cx="{{ dot.x }}" cy="{{ dot.y }}" r="3" fill="#c77d12"/>
+    {% endfor %}
+    {% if curve.labels %}<text x="{{ curve.left }}" y="{{ curve.height - 4 }}" fill="#5d6a62">{{ 'chart.reliability_generation'|trans }}</text>{% endif %}
+</svg>

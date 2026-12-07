@@ -3,6 +3,16 @@
         "date": "2026-12-07",
         "description": [
             {
+                "en": "Genealogy: « Implexes of the ancestors », on each sheet, tells generation after generation how many ancestors a full tree would hold, how many are known and how many different people fill those places, on a curve and in a table, then lists the ancestors found several times with their Sosa numbers; the book of a person ends with it too.",
+                "fr": "Généalogie : « Implexes des ancêtres », sur chaque fiche, montre génération après génération combien d'ancêtres compterait un arbre complet, combien sont connus et combien de personnes différentes occupent ces places, sur une courbe et dans un tableau, puis liste les ancêtres présents plusieurs fois avec leurs numéros Sosa ; le livre d'une personne se termine aussi par là.",
+                "es": "Genealogía: « Implexos de los antepasados », en cada ficha, muestra generación tras generación cuántos antepasados tendría un árbol completo, cuántos se conocen y cuántas personas distintas ocupan esos lugares, en una curva y en una tabla, y luego enumera los antepasados presentes varias veces con sus números Sosa; el libro de una persona también termina con ello."
+            }
+        ]
+    },
+    {
+        "date": "2026-12-07",
+        "description": [
+            {
                 "en": "Genealogy: a sheet no longer writes the whole transcription of a record: « See the record » opens its page, where the scan is read and enlarged with a click, its transcription beside it; the documents of a sheet open on that page too.",
                 "fr": "Généalogie : une fiche n'écrit plus toute la transcription d'un acte : « Voir l'acte » ouvre sa page, où le scan se lit et s'agrandit d'un clic, sa transcription à côté ; les documents d'une fiche s'ouvrent aussi sur cette page.",
                 "es": "Genealogía: una ficha ya no escribe toda la transcripción de un acta: « Ver el acta » abre su página, donde el escaneo se lee y se amplía con un clic, con su transcripción al lado; los documentos de una ficha también se abren en esa página."

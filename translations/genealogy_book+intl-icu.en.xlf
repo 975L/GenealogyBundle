@@ -62,6 +62,10 @@
                 <source>book.generation</source>
                 <target>Generation {number}</target>
             </trans-unit>
+            <trans-unit id="wltvQEt">
+                <source>book.implexes</source>
+                <target>Implexes of the ancestors of {name}</target>
+            </trans-unit>
             <trans-unit id="5nFxqpT">
                 <source>book.in</source>
                 <target>in {date}</target>

@@ -12,9 +12,11 @@ namespace c975L\GenealogyBundle\Controller;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\ImplexCurve;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Repository\AccountRepository;
 use c975L\GenealogyBundle\Repository\PersonRepository;
+use c975L\GenealogyBundle\Service\AncestorImplexes;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\UiBundle\Service\PrivateFileResponseFactoryInterface;
@@ -27,7 +29,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// What links a person to the others: their kinship with another person, the member by default, the unions of spouses already related by blood, and the places their ancestors came from
+// What links a person to the others: their kinship with another person, the member by default, the unions of spouses already related by blood, how far their ancestors fold onto themselves, and the places their ancestors came from
 #[IsGranted('ROLE_USER')]
 class LineageController extends AbstractController
 {
@@ -83,6 +85,39 @@ class LineageController extends AbstractController
         $chart = $chartStore->implex($xref) ?? throw $this->createNotFoundException('Union not found');
 
         return $privateFileResponseFactory->createInlineResponse($chart, ChartStore::IMPLEX . '-' . $xref . '.pdf') ?? throw $this->createNotFoundException();
+    }
+
+    // ANCESTOR IMPLEXES - how far the ancestors of a person fold onto themselves, generation after generation, and the ancestors holding several Sosa numbers
+    #[Route(
+        path: '/ancetres/{xref}/implexes',
+        name: 'genealogy_ancestor_implexes',
+        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        methods: ['GET']
+    )]
+    public function ancestorImplexes(string $xref): Response
+    {
+        return $this->render('@c975LGenealogy/lineage/ancestor_implexes.html.twig', [
+            'person' => $this->personRepository->findOneByXref($xref) ?? throw $this->createNotFoundException('Person not found'),
+        ]);
+    }
+
+    // ANCESTOR IMPLEXES PREVIEW - the curve of the implexes drawn small, without words, for the button of the sheet leading to it, kept until the next import
+    #[Route(
+        path: '/ancetres/{xref}/implexes/apercu.svg',
+        name: 'genealogy_ancestor_implexes_preview',
+        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        methods: ['GET']
+    )]
+    public function ancestorImplexesPreview(AncestorImplexes $ancestorImplexes, TagAwareCacheInterface $cache, string $xref): Response
+    {
+        $svg = $cache->get('c975l_genealogy_implexes_preview_' . hash('xxh128', $xref), function (ItemInterface $item) use ($ancestorImplexes, $xref): string {
+            $item->tag(TreeCacheInvalidator::CACHE_TAG);
+            $implexes = $ancestorImplexes->of($xref) ?? throw $this->createNotFoundException('Person not found');
+
+            return $this->renderView('@c975LGenealogy/lineage/_implex_curve.svg.twig', ['curve' => ImplexCurve::of($implexes['generations'], 400, 400, false)]);
+        });
+
+        return $this->picture($svg, 3600);
     }
 
     // ANCESTOR MAP - the birthplaces of the ancestors of a person on a map, then generation after generation

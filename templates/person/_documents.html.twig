@@ -1,4 +1,4 @@
-{# The documents drawn for a person, each a button showing its first page: the wheel and the three trees with their A4 sheets when they need them, the cover of the book, the interactive tree around the person and the map of the ancestors when they have any, these two drawn whole #}
+{# The documents drawn for a person, each a button showing its first page: the wheel and the three trees with their A4 sheets when they need them, the cover of the book, the interactive tree around the person, the map and the implexes of the ancestors when they have any, these three drawn whole #}
 {% trans_default_domain 'genealogy' %}
 {# The version of the drawings in the address of their previews, so that the browser asks again for one drawn anew #}
 {% set chart_version = genealogy_chart_version() %}
@@ -18,6 +18,7 @@
         {kind: 'livre', route: 'genealogy_book', label: 'chart.book'},
         {kind: 'arbre', route: 'genealogy_tree', label: 'label.genealogy_tree_open', preview: 'genealogy_tree_preview'},
         {kind: 'carte', route: 'genealogy_ancestor_map', label: 'chart.ancestor_map_open', preview: 'genealogy_ancestor_map_preview', ancestors: true},
+        {kind: 'implexes', route: 'genealogy_ancestor_implexes', label: 'chart.implexes_open', preview: 'genealogy_ancestor_implexes_preview', ancestors: true},
     ]|filter(item => (item.params is not defined or genealogy_chart_shown(person, item.params.kind)) and (item.chart is not defined or genealogy_chart_needs_sheets(person, item.chart)) and (item.ancestors is not defined or person.father or person.mother)) %}
         <li>
             <a class="genealogy-generated__item" href="{{ path(item.route, {xref: person.xref}|merge(item.params|default({}))) }}">

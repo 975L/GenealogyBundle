@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Tests\Mcp;
 
 use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\GenealogyBundle\Mcp\LineageMcpProvider;
+use c975L\GenealogyBundle\Service\AncestorImplexes;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Service\Implexes;
 use c975L\GenealogyBundle\Service\Kinship;
@@ -27,7 +28,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 
-// The kinship of two people, the unions of relatives, the birthplaces of the ancestors and the figures of the tree read by an agent as members read their pages, people given by their id
+// The kinship of two people, the unions of relatives, the implexes and the birthplaces of the ancestors and the figures of the tree read by an agent as members read their pages, people given by their id
 #[RequiresPhpExtension('pdo_sqlite')]
 class LineageMcpProviderTest extends TestCase
 {
@@ -46,7 +47,7 @@ class LineageMcpProviderTest extends TestCase
 
     private function provider(?McpGuard $guard = null): LineageMcpProvider
     {
-        return new LineageMcpProvider(new Kinship($this->entityManager), new Implexes($this->entityManager), new AncestorPlaces($this->entityManager), new TreeStatistics($this->entityManager), $guard ?? $this->createStub(McpGuard::class), $this->cache);
+        return new LineageMcpProvider(new Kinship($this->entityManager), new Implexes($this->entityManager), new AncestorPlaces($this->entityManager), new AncestorImplexes($this->entityManager), new TreeStatistics($this->entityManager), $guard ?? $this->createStub(McpGuard::class), $this->cache);
     }
 
     public function testTheKinshipOfTwoPeople(): void
@@ -96,6 +97,20 @@ class LineageMcpProviderTest extends TestCase
 
         $this->assertSame(['sosa' => 2, 'xref' => 'I6', 'name' => 'Paul MARTIN', 'year' => 1952, 'place' => ['name' => 'Grenoble, France', 'latitude' => 45.1885, 'longitude' => 5.7245]], $ancestry['generations'][1]['ancestors'][0]);
         $this->assertSame(['name' => 'Annecy, France', 'latitude' => 45.8992, 'longitude' => 6.1294, 'generations' => [2, 3, 4], 'ancestors' => 3], $ancestry['places'][2]);
+    }
+
+    // The implexes of the ancestors, the ancestor reached twice by id and name with their Sosa numbers
+    public function testTheImplexesOfTheAncestors(): void
+    {
+        $this->entityManager = $this->kinshipTree('full-cousins.ged');
+        $implexes = $this->provider()->implexesOfAncestors('I8');
+
+        $this->assertSame(['xref' => 'I8', 'name' => 'Item EIGHT'], $implexes['person']);
+        $this->assertSame(['xref' => 'I2', 'name' => 'Item TWO', 'generation' => 3, 'sosa' => [5, 7]], $implexes['repeats'][0]);
+        $this->assertSame(25.0, $implexes['generations'][2]['implex']);
+        $this->assertSame(14.3, $implexes['implex']);
+        $this->expectException(ToolCallException::class);
+        $this->provider()->implexesOfAncestors('I999');
     }
 
     public function testTheFiguresOfTheTree(): void

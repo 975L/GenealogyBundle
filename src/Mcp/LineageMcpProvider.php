@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Mcp\McpTool;
 use c975L\ConfigBundle\Mcp\McpToolProviderInterface;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Place;
+use c975L\GenealogyBundle\Service\AncestorImplexes;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Service\Implexes;
 use c975L\GenealogyBundle\Service\Kinship;
@@ -24,13 +25,14 @@ use Mcp\Server\Exception\ToolCallException;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// What the tree tells beyond a sheet, read as members read it on the kinship, unions between relatives and ancestor map pages and on « Explore »: how two people are related, which spouses were already related by blood, where the ancestors of a person were born, and the figures of the whole tree
+// What the tree tells beyond a sheet, read as members read it on the kinship, unions between relatives, ancestor implexes and ancestor map pages and on « Explore »: how two people are related, which spouses were already related by blood, how far the ancestors of a person fold onto themselves, where they were born, and the figures of the whole tree
 class LineageMcpProvider implements McpToolProviderInterface
 {
     public function __construct(
         private readonly Kinship $kinship,
         private readonly Implexes $implexes,
         private readonly AncestorPlaces $ancestorPlaces,
+        private readonly AncestorImplexes $ancestorImplexes,
         private readonly TreeStatistics $treeStatistics,
         private readonly McpGuard $guard,
         private readonly TagAwareCacheInterface $cache,
@@ -44,13 +46,14 @@ class LineageMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'The kinship of two people, the unions of spouses already related by blood, the birthplaces of the ancestors of a person and the figures of the tree are worked out from the tree as the last import left it, as the site shows them to members.';
+        return 'The kinship of two people, the unions of spouses already related by blood, the implexes and the birthplaces of the ancestors of a person and the figures of the tree are worked out from the tree as the last import left it, as the site shows them to members.';
     }
 
     public function getMcpTools(): iterable
     {
         yield new McpTool('genealogy_kinship', 'Kinship of two people', 'How the person of the first id is related by blood to the person of the second, through their closest common ancestors: the relation (' . implode(', ', ['self', 'none', ...Kinship::RELATIONS]) . '), read as "the first is the <relation> of the second", with "generations" for a far ancestor, descendant, sibling of an ancestor or descendant of a sibling and "degree" for a cousin beyond the second; the civil degree of kinship, the generations apart of two cousins (removed), the common ancestors, and the two lines from each person up to the child of those ancestors. Spouses with no blood tie are "spouse"; "half" tells a tie through one common ancestor only, by two of their unions.', $this->kinshipOf(...));
         yield new McpTool('genealogy_implexes', 'Unions between relatives', 'The unions of the tree whose spouses were already related by blood (implexes), the lowest civil degree first: the union id, the husband and the wife, the relation read as "the husband is the <relation> of the wife" (same names and figures as genealogy_kinship), whether the tie goes through one common ancestor only by two of their unions (half), the civil degree, the generations apart, the common ancestors and the two lines from each spouse up to the child of those ancestors. Each union has a drawing members open as PDF at /implexes/<union id>.pdf.', $this->implexesOf(...));
+        yield new McpTool('genealogy_ancestor_implexes', 'Implexes of the ancestors', 'How far the ancestors of a person fold onto themselves, an ancestor reached through several lines holding several Sosa numbers: per generation (the person being generation 1) the places of a full tree (possible), the Sosa numbers known, the different people filling them, the completeness and implex rates in percent and the first and last years of birth known; the same figures for the whole tree; and the ancestors holding several numbers, by their first one, with their generation and numbers. Members read it at /ancetres/<id>/implexes and in the book of the person.', $this->implexesOfAncestors(...));
         yield new McpTool('genealogy_ancestor_places', 'Birthplaces of the ancestors', 'Where the ancestors of a person were born, generation after generation (the person being generation 1), each with their Sosa number, birth year and place with its coordinates when known; and the places gathering them with the generations born there, the order of the first ancestor born there.', $this->placesOf(...));
         yield new McpTool('genealogy_statistics', 'Statistics of the tree', 'The figures of the whole tree: how many people, unions and surnames, the first and last years of birth, the average age at death by century of birth, the average age of husbands and wives at marriage and the average number of children per union by century (each century named by its first year, with how many were counted), the first names of men and women and the surnames most borne, and the longest lives; a figure only counts the people whose years make it plausible.', $this->statistics(...));
     }
@@ -79,6 +82,20 @@ class LineageMcpProvider implements McpToolProviderInterface
                 ...self::tie($implex['kinship']),
             ], $this->implexes->all());
         });
+    }
+
+    // The implexes of the ancestors of a person, the ancestors by id and name
+    /** @return array<string, mixed> */
+    public function implexesOfAncestors(string $xref): array
+    {
+        $this->guard->role('site-role-editor', 'This account may not read the tree.');
+        $implexes = $this->ancestorImplexes->of($xref) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
+
+        return [
+            ...$implexes,
+            'person' => self::person($implexes['person']),
+            'repeats' => array_map(static fn (array $repeat): array => [...self::person($repeat['person']), 'generation' => $repeat['generation'], 'sosa' => $repeat['numbers']], $implexes['repeats']),
+        ];
     }
 
     // The birthplaces of the ancestors of a person

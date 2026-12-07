@@ -1,0 +1,42 @@
+{# The figures of the implexes of an ancestry, on the page as in the book: the generations in a table, then the ancestors holding several Sosa numbers; links: false writes the names alone, for the book #}
+{% trans_default_domain 'genealogy' %}
+{% set href = (links ?? true) ? null : false %}
+<p>{{ 'chart.implexes_summary'|trans({'%distinct%': implexes.distinct|format_number, '%known%': implexes.known|format_number, '%rate%': implexes.implex|format_number({fraction_digit: 1})}) }}</p>
+<div class="genealogy-implexes__scroll">
+    <table class="table genealogy-implexes__table">
+        <thead>
+            <tr>
+                <th>{{ 'chart.reliability_generation'|trans }}</th>
+                <th>{{ 'chart.implexes_births'|trans }}</th>
+                <th>{{ 'chart.implexes_possible'|trans }}</th>
+                <th>{{ 'chart.reliability_known'|trans }}</th>
+                <th>{{ 'chart.implexes_completeness'|trans }}</th>
+                <th>{{ 'chart.implexes_distinct'|trans }}</th>
+                <th>{{ 'chart.implexes_rate'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for generation in implexes.generations %}
+                <tr>
+                    <td>{{ generation.generation }}</td>
+                    <td>{% if generation.from is null %}–{% elseif generation.from == generation.to %}{{ generation.from }}{% else %}{{ generation.from }}–{{ generation.to }}{% endif %}</td>
+                    <td>{{ generation.possible|format_number }}</td>
+                    <td>{{ generation.known|format_number }}</td>
+                    <td>{{ generation.completeness|format_number({fraction_digit: 1}) }} %</td>
+                    <td>{{ generation.distinct|format_number }}</td>
+                    <td>{{ generation.implex > 0 ? generation.implex|format_number({fraction_digit: 1}) ~ ' %' : '–' }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<h3 class="genealogy-people__title">{{ 'chart.implexes_repeats'|trans({'%count%': implexes.repeats|length}) }}</h3>
+{% if implexes.repeats is empty %}
+    <p>{{ 'chart.implexes_none'|trans }}</p>
+{% else %}
+    <ul class="genealogy-implexes__repeats">
+        {% for repeat in implexes.repeats %}
+            <li>{{ component('c975LGenealogy:Person:Name', {person: repeat.person, href: href}) }} · {{ 'chart.implexes_numbers'|trans({'%generation%': repeat.generation, '%numbers%': repeat.numbers|join(', ')}) }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}

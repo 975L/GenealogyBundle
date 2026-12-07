@@ -62,6 +62,78 @@
                 <source>chart.implex_proofs</source>
                 <target>Los vínculos, acta por acta</target>
             </trans-unit>
+            <trans-unit id="OsKN3wd">
+                <source>chart.implexes_births</source>
+                <target>Nacimientos</target>
+            </trans-unit>
+            <trans-unit id="kW3hxx9">
+                <source>chart.implexes_completeness</source>
+                <target>Completitud</target>
+            </trans-unit>
+            <trans-unit id="syXU7PG">
+                <source>chart.implexes_distinct</source>
+                <target>Distintos</target>
+            </trans-unit>
+            <trans-unit id="yAeCb6x">
+                <source>chart.implexes_intro</source>
+                <target>Cada uno tiene 2 padres, 4 abuelos, 8 bisabuelos, y así sucesivamente. Cuando dos antepasados de %name% ya estaban emparentados, un mismo antepasado ocupa varios números Sosa: es el implexo, que frena el crecimiento del número real de antepasados.</target>
+            </trans-unit>
+            <trans-unit id="B1opYFT">
+                <source>chart.implexes_legend_distinct</source>
+                <target>Antepasados distintos</target>
+            </trans-unit>
+            <trans-unit id="ZiDINdW">
+                <source>chart.implexes_legend_known</source>
+                <target>Números Sosa conocidos</target>
+            </trans-unit>
+            <trans-unit id="gnrs0e_">
+                <source>chart.implexes_legend_possible</source>
+                <target>Antepasados de un árbol completo, cada línea de la escala multiplicando por diez</target>
+            </trans-unit>
+            <trans-unit id="csrYZ5G">
+                <source>chart.implexes_legend_rate</source>
+                <target>Tasa de implexo, leída en la escala de la derecha</target>
+            </trans-unit>
+            <trans-unit id="0mSIXrA">
+                <source>chart.implexes_mine</source>
+                <target>Los implexos de mis antepasados</target>
+            </trans-unit>
+            <trans-unit id="jQJE8K8">
+                <source>chart.implexes_none</source>
+                <target>Ningún antepasado ocupa varios números Sosa.</target>
+            </trans-unit>
+            <trans-unit id="ozGrEW.">
+                <source>chart.implexes_numbers</source>
+                <target>generación %generation%, números %numbers%</target>
+            </trans-unit>
+            <trans-unit id="Iax3EIm">
+                <source>chart.implexes_open</source>
+                <target>Implexos de los antepasados</target>
+            </trans-unit>
+            <trans-unit id="h89BYSS">
+                <source>chart.implexes_possible</source>
+                <target>Posibles</target>
+            </trans-unit>
+            <trans-unit id="cdXilD3">
+                <source>chart.implexes_rate</source>
+                <target>Implexo</target>
+            </trans-unit>
+            <trans-unit id="Lf7Lctr">
+                <source>chart.implexes_reading</source>
+                <target>Barras claras: números Sosa conocidos; barras verdes: antepasados distintos; línea discontinua: antepasados de un árbol completo, cada línea de la escala multiplicando por diez; curva naranja: tasa de implexo, leída en la escala de la derecha.</target>
+            </trans-unit>
+            <trans-unit id="sk6ac0U">
+                <source>chart.implexes_repeats</source>
+                <target>Antepasados presentes varias veces (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JLCu0wK">
+                <source>chart.implexes_summary</source>
+                <target>%distinct% antepasados distintos para %known% números Sosa conocidos, es decir un implexo del %rate% %.</target>
+            </trans-unit>
+            <trans-unit id="e1J92Q0">
+                <source>chart.implexes_title</source>
+                <target>Los implexos de los antepasados de %name%</target>
+            </trans-unit>
             <trans-unit id="vv_DZk7">
                 <source>chart.kinship_ancestor_f</source>
                 <target>la antepasada, %generations% generaciones por encima</target>

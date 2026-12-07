@@ -8,6 +8,14 @@
     {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight), a union to each, the closest ties first, its drawing shown and its PDF opened, then how its spouses are related to the member #}
     <div class="blocks blocks--tight">
         {% set me = genealogy_me() %}
+        {# The member tied to the tree led to how far their own ancestors fold onto themselves, when they have any, as on their sheet #}
+        {% if me and (me.father or me.mother) %}
+            <section class="block-section genealogy-implexes">
+                <div class="section-wrap">
+                    <p><a class="btn btn-secondary" href="{{ path('genealogy_ancestor_implexes', {xref: me.xref}) }}">{{ 'chart.implexes_mine'|trans }}</a></p>
+                </div>
+            </section>
+        {% endif %}
         {% for union in genealogy_implex_unions() %}
             <section class="block-section genealogy-kinship" id="{{ union.union }}">
                 <div class="section-wrap">

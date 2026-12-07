@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.11.0
+
+Implexes of the ancestors of a person, on their page and in the book
+
+- `AncestorImplexes` counting by generation the places of a full tree, the Sosa numbers known and the different people filling them, and the ancestors holding several numbers (07/12/2026)
+- `ImplexCurve` laying those figures out on a logarithmic scale, drawn by `lineage/_implex_curve.svg.twig` (07/12/2026)
+- Route `genealogy_ancestor_implexes` showing the curve, the table of the generations and the ancestors found several times (07/12/2026)
+- Route `genealogy_ancestor_implexes_preview` and a button « Implexes of the ancestors » among the documents of the sheet (07/12/2026)
+- The book closing on the implexes of the ancestors, its curve inlined as a picture (07/12/2026)
+- The unions between relatives leading the member to the implexes of their own ancestors (07/12/2026)
+- MCP `genealogy_ancestor_implexes` (07/12/2026)
+
 ## v1.10.0
 
 Unions between relatives, drawn with the records proving them

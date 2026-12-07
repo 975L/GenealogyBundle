@@ -1,0 +1,32 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'chart.implexes_title'|trans({'%name%': person.fullName}) %}
+{% set robots = 'noindex, nofollow' %}
+
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
+    <div class="blocks blocks--tight">
+        {# Depends on the tree alone: cached per person and language, dropped by the next import (see TreeCacheInvalidator) #}
+        {% cache 'genealogy_ancestor_implexes_' ~ person.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+            {% set implexes = genealogy_ancestor_implexes(person.xref) %}
+            <section class="block-section genealogy-implexes">
+                <div class="section-wrap">
+                    <p>{{ 'chart.implexes_intro'|trans({'%name%': person.fullName}) }}</p>
+                    {{ include('@c975LGenealogy/lineage/_implex_curve.svg.twig', {curve: genealogy_implex_curve(implexes.generations, 960, 380), label: title}) }}
+                    <ul class="genealogy-implexes__legend">
+                        {% for key, label in {possible: 'chart.implexes_legend_possible', known: 'chart.implexes_legend_known', distinct: 'chart.implexes_legend_distinct', rate: 'chart.implexes_legend_rate'} %}
+                            <li class="genealogy-implexes__legend--{{ key }}">{{ label|trans }}</li>
+                        {% endfor %}
+                    </ul>
+                    <p><a class="btn btn-secondary" href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'chart.kinship_back'|trans({'%name%': person.fullName}) }}</a></p>
+                </div>
+            </section>
+            <section class="block-section genealogy-implexes__figures">
+                <div class="section-wrap">
+                    {{ include('@c975LGenealogy/lineage/_implex_figures.html.twig') }}
+                </div>
+            </section>
+        {% endcache %}
+    </div>
+{% endblock %}

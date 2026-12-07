@@ -100,8 +100,10 @@ class MembersPagesTest extends TestCase
         $this->assertStringNotContainsString('genealogy-person__kinship', $html);
         $this->assertStringContainsString('href="/genealogy_ancestor_map/I8"', $html);
         $this->assertStringContainsString('src="/genealogy_ancestor_map_preview/I8"', $html);
+        $this->assertStringContainsString('href="/genealogy_ancestor_implexes/I8"', $html);
+        $this->assertStringContainsString('src="/genealogy_ancestor_implexes_preview/I8"', $html);
         $parentless = $this->person('I2');
-        $this->assertStringNotContainsString('genealogy_ancestor_map', $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $parentless, 'circle' => new FamilyCircle($this->entityManager)->of($parentless), 'facts' => []]));
+        $this->assertStringNotContainsString('genealogy_ancestor_', $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $parentless, 'circle' => new FamilyCircle($this->entityManager)->of($parentless), 'facts' => []]));
 
         $twig = TestTwig::create(null, $this->entityManager);
         $twig->addGlobal('test_me', $person);
@@ -280,6 +282,35 @@ class MembersPagesTest extends TestCase
         $this->assertStringNotContainsString('style=', $html);
         $this->assertStringContainsString('id="generation-4"', $html);
         $this->assertStringNotContainsString('id="generation-1"', $html);
+    }
+
+    // The implexes of the ancestors: the curve, its legend, the generations counted and the ancestor reached twice with their Sosa numbers
+    public function testTheImplexesOfTheAncestors(): void
+    {
+        $tree = $this->kinshipTree('full-cousins.ged');
+        $html = TestTwig::create(null, $tree)->render('@c975LGenealogy/lineage/ancestor_implexes.html.twig', ['person' => TestEntityManager::person($tree, 'I8')]);
+
+        $this->assertStringContainsString('<svg xmlns="http://www.w3.org/2000/svg" class="genealogy-implexes__curve"', $html);
+        $this->assertStringContainsString('genealogy-implexes__legend--rate', $html);
+        $this->assertStringContainsString('6 ancêtres différents pour 7 numéros Sosa connus, soit 14,3 % d&#039;implexe.', $html);
+        $this->assertStringContainsString('<td>25,0 %</td>', $html);
+        $this->assertStringContainsString('Ancêtres présents plusieurs fois (1)', $html);
+        $this->assertStringContainsString('génération 3, numéros 5, 7', $html);
+        $this->assertStringContainsString('<a href="/genealogy_person/I2">Item TWO</a>', $html);
+        $this->assertStringNotContainsString('style=', $html);
+
+        $none = $this->twig->render('@c975LGenealogy/lineage/ancestor_implexes.html.twig', ['person' => $this->person('I1')]);
+        $this->assertStringContainsString('Aucun ancêtre n&#039;occupe plusieurs numéros Sosa.', $none);
+    }
+
+    // The unions of relatives lead the member tied to the tree to the implexes of their own ancestors
+    public function testTheUnionsOfRelativesLeadToTheMembersImplexes(): void
+    {
+        $this->twig->addGlobal('test_me', $this->person('I1'));
+
+        $this->assertStringContainsString('href="/genealogy_ancestor_implexes/I1"', $this->twig->render('@c975LGenealogy/lineage/implexes.html.twig'));
+        $this->twig->addGlobal('test_me', $this->person('I2'));
+        $this->assertStringNotContainsString('genealogy_ancestor_implexes', $this->twig->render('@c975LGenealogy/lineage/implexes.html.twig'));
     }
 
     // The statistics under their title on « Explore »: the figures, the tables by century and the names most borne
