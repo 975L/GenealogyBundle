@@ -970,10 +970,6 @@
                 <source>flash.genealogy_prepare_asked</source>
                 <target>Préparation complète demandée : la tâche planifiée la lance dans les dix minutes et redessine livres, fiches, roues, arbres et aperçus en quelques heures.</target>
             </trans-unit>
-            <trans-unit id="lbDNjLK">
-                <source>flash.genealogy_unfound</source>
-                <target>« %record% » ne sera plus demandé.</target>
-            </trans-unit>
             <trans-unit id="bXRT6SQ">
                 <source>label.genealogy</source>
                 <target>Généalogie</target>
@@ -1104,7 +1100,7 @@
             </trans-unit>
             <trans-unit id="UP0Yc0R">
                 <source>label.genealogy_block_missing_sources_description</source>
-                <target>Les actes que les ancêtres du membre n'ont pas encore, génération après génération, avec où les chercher.</target>
+                <target>Les actes que les ancêtres du membre n'ont pas encore, génération après génération, chacun avec son lien de parenté.</target>
             </trans-unit>
             <trans-unit id="blQlFbZ">
                 <source>label.genealogy_block_search</source>
@@ -1162,6 +1158,10 @@
                 <source>label.genealogy_book_waiting_help</source>
                 <target>Le livre de %name% se prépare : il s'ouvrira tout seul dans quelques secondes.</target>
             </trans-unit>
+            <trans-unit id="DVQF3RK">
+                <source>label.genealogy_breadcrumb</source>
+                <target>Fil d'Ariane</target>
+            </trans-unit>
             <trans-unit id="25CQ4D0">
                 <source>label.genealogy_calendar</source>
                 <target>Généalogie</target>
@@ -1174,10 +1174,6 @@
                 <source>label.genealogy_children</source>
                 <target>Enfants</target>
             </trans-unit>
-            <trans-unit id="EfwKH4V">
-                <source>label.genealogy_document_next</source>
-                <target>Document suivant</target>
-            </trans-unit>
             <trans-unit id="qcFz0KG">
                 <source>label.genealogy_document_open</source>
                 <target>Voir le fichier</target>
@@ -1186,17 +1182,9 @@
                 <source>label.genealogy_document_people</source>
                 <target>Personnes de l'arbre</target>
             </trans-unit>
-            <trans-unit id="H.Xw95y">
-                <source>label.genealogy_document_previous</source>
-                <target>Document précédent</target>
-            </trans-unit>
             <trans-unit id="l4IYvCa">
                 <source>label.genealogy_documents</source>
                 <target>Documents et photos</target>
-            </trans-unit>
-            <trans-unit id="cYljkqw">
-                <source>label.genealogy_documents_back</source>
-                <target>Tous les documents</target>
             </trans-unit>
             <trans-unit id="OtyxfMQ">
                 <source>label.genealogy_documents_cut</source>
@@ -1354,9 +1342,17 @@
                 <source>label.genealogy_media</source>
                 <target>Médias</target>
             </trans-unit>
+            <trans-unit id="NILgPFZ">
+                <source>label.genealogy_missing_all</source>
+                <target>Toutes les générations</target>
+            </trans-unit>
             <trans-unit id="paK8T7u">
                 <source>label.genealogy_missing_generation</source>
-                <target>Génération %generation%, actes à trouver : %count%</target>
+                <target>Génération %generation%</target>
+            </trans-unit>
+            <trans-unit id="uEQqP8b">
+                <source>label.genealogy_missing_none</source>
+                <target>Aucun acte ne manque parmi vos ancêtres.</target>
             </trans-unit>
             <trans-unit id="YeIAyUF">
                 <source>label.genealogy_missing_sources</source>
@@ -1366,9 +1362,9 @@
                 <source>label.genealogy_missing_tell</source>
                 <target>J'ai l'info</target>
             </trans-unit>
-            <trans-unit id="3ZnxWcR">
-                <source>label.genealogy_missing_unfound</source>
-                <target>Introuvable</target>
+            <trans-unit id="8t1LFOe">
+                <source>label.genealogy_missing_unlinked</source>
+                <target>Votre compte n'est pas encore relié à votre fiche : les actes manquants de vos ancêtres s'afficheront une fois ce lien fait.</target>
             </trans-unit>
             <trans-unit id="Wxaijzy">
                 <source>label.genealogy_my_sheet</source>
@@ -1737,22 +1733,6 @@
             <trans-unit id="EsCLRYX">
                 <source>missing_source.marriage</source>
                 <target>Mariage de %name%</target>
-            </trans-unit>
-            <trans-unit id="8hEAIoe">
-                <source>missing_source.where_archives</source>
-                <target>Archives%region% : registres de %town%, l'année à trouver</target>
-            </trans-unit>
-            <trans-unit id="aZKv599">
-                <source>missing_source.where_archives_year</source>
-                <target>Archives%region% : registres de %town% de %year%</target>
-            </trans-unit>
-            <trans-unit id="3T8c1yU">
-                <source>missing_source.where_town_hall</source>
-                <target>Registres de %town%%region%, l'acte récent se demandant à la commune</target>
-            </trans-unit>
-            <trans-unit id=".fn5KKb">
-                <source>missing_source.where_unknown_place</source>
-                <target>Lieu inconnu : le chercher dans les actes des proches (mariage, naissance des enfants)</target>
             </trans-unit>
         </body>
     </file>

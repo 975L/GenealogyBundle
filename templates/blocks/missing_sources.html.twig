@@ -1,4 +1,4 @@
-{# The records the member's own ancestors still miss, the nearest generation at a time, the next one coming once each record is found or searched for in vain; drawn for a member tied to the tree only, nothing at all once nothing is missing #}
+{# The records the member's own ancestors still miss, the nearest generation at a time with the way to every generation, the next one coming once each record is found or searched for in vain; drawn for a member tied to the tree only, nothing at all once nothing is missing #}
 {% trans_default_domain 'genealogy' %}
 {% if is_granted('IS_AUTHENTICATED') %}
     {% set missing = genealogy_missing_sources() %}
@@ -6,8 +6,7 @@
         <section class="block-section genealogy-missing-sources"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
             <div class="section-wrap">
                 {{ include('@c975LGenealogy/blocks/_head.html.twig', {title: title|default('') ?: 'label.genealogy_missing_sources'|trans}) }}
-                <p class="genealogy-missing__generation">{{ 'label.genealogy_missing_generation'|trans({'%generation%': missing.generation, '%count%': missing.records|length}) }}</p>
-                {{ include('@c975LGenealogy/missing/_records.html.twig', {records: missing.records}) }}
+                {{ include('@c975LGenealogy/missing/_records.html.twig', {records: missing.records, all_link: true}) }}
             </div>
         </section>
     {% endif %}

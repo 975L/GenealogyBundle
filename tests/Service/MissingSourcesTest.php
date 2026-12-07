@@ -25,9 +25,8 @@ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
-use Symfony\Component\Clock\MockClock;
 
-// The civil records no citation proves among the ancestors, the nearest generation at a time, a record searched for in vain giving way to the next, and where to look for each
+// The civil records no citation proves among the ancestors, the nearest generation at a time, a record searched for in vain giving way to the next
 #[RequiresPhpExtension('pdo_sqlite')]
 class MissingSourcesTest extends TestCase
 {
@@ -53,6 +52,21 @@ class MissingSourcesTest extends TestCase
         $this->assertSame([2, ['I2:birth', 'F1:marriage', 'I2:death', 'I3:birth']], $this->generation($this->missingSources()));
     }
 
+    // The records kept for the request, a record marked in between left out only once the service is reset
+    public function testTheRecordsKeptUntilReset(): void
+    {
+        $missingSources = $this->missingSources();
+        $this->assertSame([1, ['I1:birth']], $this->generation($missingSources));
+
+        $this->entityManager->persist(new UnfoundRecord('I1', 'birth', 'Birth of Item One'));
+        $this->entityManager->flush();
+        $this->assertSame([1, ['I1:birth']], $this->generation($missingSources));
+        $this->assertSame(['I1:birth'], array_column($missingSources->ofPerson('I1', 'I1'), 'key'));
+
+        $missingSources->reset();
+        $this->assertSame([2, ['I2:birth', 'F1:marriage', 'I2:death', 'I3:birth']], $this->generation($missingSources));
+    }
+
     public function testARecordProvenIsNotAsked(): void
     {
         $missingSources = $this->missingSources();
@@ -72,20 +86,27 @@ class MissingSourcesTest extends TestCase
         $this->entityManager->persist(new UnfoundRecord('I1', 'birth', 'Birth of Item One'));
         $this->entityManager->flush();
 
+        // Whatever their generation, the nearest or a further one
         $this->assertSame(['F1:marriage', 'I3:birth'], array_column($missingSources->ofPerson('I1', 'I3'), 'key'));
-        $this->assertSame([], $missingSources->ofPerson('I1', 'I5'));
+        $this->assertSame(['F2:marriage', 'I5:death'], array_column($missingSources->ofPerson('I1', 'I5'), 'key'));
+        $this->assertSame([], $missingSources->ofPerson('I1', 'I999'));
         $this->assertSame('Mariage de Item TWO & Item THREE', $missingSources->label('F1', 'marriage'));
         $this->assertNull($missingSources->label('I1', 'marriage'));
         $this->assertNull($missingSources->label('I999', 'birth'));
         $this->assertNull($missingSources->nextGeneration('I999'));
     }
 
-    public function testWhereToLook(): void
+    public function testEveryGenerationWithTheTieOfItsPeople(): void
     {
-        $this->assertSame(['hint' => 'unknown_place', 'parameters' => []], MissingSources::where(null, 1850, 2026));
-        $this->assertSame(['hint' => 'archives_year', 'parameters' => ['%town%' => 'Town', '%region%' => ' (Region, Country)', '%year%' => '1850']], MissingSources::where('Town, Region, Country', 1850, 2026));
-        $this->assertSame('town_hall', MissingSources::where('Town', 1950, 2026)['hint']);
-        $this->assertSame(['hint' => 'archives', 'parameters' => ['%town%' => 'Town', '%region%' => '', '%year%' => '']], MissingSources::where(' Town ,', null, 2026));
+        $generations = $this->missingSources()->generations('I1');
+
+        $this->assertSame([1, 2, 3], array_column($generations, 'generation'));
+        $this->assertSame(['I4:birth', 'F2:marriage', 'I4:death', 'I5:death'], array_column($generations[2]['records'], 'key'));
+        $this->assertNull($generations[0]['records'][0]['tie']);
+        $this->assertSame(['relation' => 'parent', 'parameters' => []], $generations[1]['records'][0]['tie']);
+        $this->assertSame(['relation' => 'grandparent', 'parameters' => []], $generations[2]['records'][0]['tie']);
+        $this->assertSame(['relation' => 'ancestor', 'parameters' => ['%generations%' => 4]], MissingSources::tie(5));
+        $this->assertSame([], $this->missingSources()->generations('I999'));
     }
 
     private function missingSources(): MissingSources
@@ -93,7 +114,7 @@ class MissingSourcesTest extends TestCase
         $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManagerForClass')->willReturn($this->entityManager);
 
-        return new MissingSources($this->entityManager, new TagAwareAdapter(new ArrayAdapter()), new UnfoundRecordRepository($registry), new MockClock('2026-12-07'), TestTwig::translator());
+        return new MissingSources($this->entityManager, new TagAwareAdapter(new ArrayAdapter()), new UnfoundRecordRepository($registry), TestTwig::translator());
     }
 
     // The generation listed and the keys of its records, in their order

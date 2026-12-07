@@ -10,10 +10,7 @@
 
 namespace c975L\GenealogyBundle\Controller;
 
-use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\Person;
-use c975L\GenealogyBundle\Entity\UnfoundRecord;
-use c975L\GenealogyBundle\Repository\UnfoundRecordRepository;
 use c975L\GenealogyBundle\Service\MissingSources;
 use c975L\UiBundle\Entity\FormField;
 use c975L\UiBundle\Registry\FormPageUrlRegistry;
@@ -23,11 +20,11 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
-// A missing record told about by a member, through a form sent to the site's address, or marked as searched for in vain by an editor so that it is no longer asked for
+// The missing records of the member's ancestors listed by generation, and one told about through a form sent to the site's address
 #[IsGranted('ROLE_USER')]
 class MissingSourceController extends AbstractController
 {
@@ -58,8 +55,18 @@ class MissingSourceController extends AbstractController
 
     public function __construct(
         private readonly MissingSources $missingSources,
-        private readonly TranslatorInterface $translator,
     ) {
+    }
+
+    // INDEX - every generation of the member's ancestors still missing records, the nearest first
+    #[Route(
+        path: '/sources-manquantes',
+        name: 'genealogy_missing_sources',
+        methods: ['GET']
+    )]
+    public function index(): Response
+    {
+        return $this->render('@c975LGenealogy/missing/index.html.twig');
     }
 
     // TELL - the form a member tells about a missing record with, the record and their address filled in
@@ -81,32 +88,5 @@ class MissingSourceController extends AbstractController
         $formPrefillHelper->prefill($request, self::FORM, ['email' => (string) $this->getUser()?->getUserIdentifier(), 'subject' => $label . ' (' . $xref . ')']);
 
         return $this->redirect($formPageUrlRegistry->get(self::FORM) ?? $this->generateUrl('ui_form_submit', ['name' => self::FORM]));
-    }
-
-    // UNFOUND - a missing record marked by an editor as searched for in vain, no longer asked for
-    #[Route(
-        path: '/sources-manquantes/{xref}/{kind}/introuvable',
-        name: 'genealogy_missing_source_unfound',
-        requirements: ['xref' => Person::XREF_REQUIREMENT, 'kind' => 'birth|death|marriage'],
-        methods: ['POST']
-    )]
-    public function unfound(Request $request, ConfigServiceInterface $configService, UnfoundRecordRepository $unfoundRecordRepository, EntityManagerInterface $entityManager, string $xref, string $kind): RedirectResponse
-    {
-        $this->denyAccessUnlessGranted((string) $configService->get('site-role-editor'));
-        if (!$this->isCsrfTokenValid('genealogy_unfound_' . $xref . '_' . $kind, $request->getPayload()->getString('_token'))) {
-            throw $this->createAccessDeniedException('Invalid token');
-        }
-
-        $label = $this->missingSources->label($xref, $kind) ?? throw $this->createNotFoundException('Record not found');
-        if (null === $unfoundRecordRepository->findOneByRecord($xref, $kind)) {
-            $entityManager->persist(new UnfoundRecord($xref, $kind, $label));
-            $entityManager->flush();
-        }
-        $this->addFlash('success', $this->translator->trans('flash.genealogy_unfound', ['%record%' => $label], 'genealogy'));
-
-        // Back to the page of the site the mark was given on
-        $referer = (string) $request->headers->get('referer');
-
-        return $this->redirect(str_starts_with($referer, $request->getSchemeAndHttpHost() . '/') ? $referer : $request->getBasePath() . '/');
     }
 }

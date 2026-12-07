@@ -81,7 +81,7 @@ class DocumentMcpProvider implements McpToolProviderInterface
     public function get(string $folder, string $name): array
     {
         $this->guard();
-        $file = $this->documentLibrary->neighbours($folder, $name)['current'];
+        $file = $this->documentLibrary->file($folder, $name);
         if (null === $file) {
             throw new ToolCallException(\sprintf('No document "%s" in the folder "%s".', $name, $folder));
         }

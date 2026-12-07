@@ -179,8 +179,9 @@ final class TestTwig
 
             return $twig->render('@c975LGenealogy/components/PersonSearch.html.twig', ['this' => $component, 'query' => $component->query, 'placeholder' => $component->placeholder, 'fieldId' => $component->fieldId, 'claim' => $component->claim, 'kinshipOf' => $component->kinshipOf, 'attributes' => $attributes]);
         }, ['is_safe' => ['html']]));
-        // The records the member's nearest generation misses, the globals test_missing (a generation) and test_missing_of (those of the sheet), none otherwise
+        // The records the member's ancestors miss, the globals test_missing (the nearest generation), test_missing_generations (all of them) and test_missing_of (those of the sheet), none otherwise
         $twig->addFunction(new TwigFunction('genealogy_missing_sources', static fn (): ?array => $twig->getGlobals()['test_missing'] ?? null));
+        $twig->addFunction(new TwigFunction('genealogy_missing_generations', static fn (): array => $twig->getGlobals()['test_missing_generations'] ?? []));
         $twig->addFunction(new TwigFunction('genealogy_missing_sources_of', static fn (Person $person): array => $twig->getGlobals()['test_missing_of'] ?? []));
         $twig->addFunction(new TwigFunction('genealogy_contact_url', static fn (): string => '/contact'));
         // The member reading the page, the person set as the global test_me, nobody otherwise

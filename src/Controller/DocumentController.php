@@ -73,7 +73,7 @@ class DocumentController extends AbstractController
         ]));
     }
 
-    // DOCUMENT - its thumbnail and file, its transcription, the people of the tree it is attached to, and the documents around it
+    // DOCUMENT - its thumbnail and file, its transcription, and the people of the tree it is attached to
     #[Route(
         path: '/documents/{folder}/{name}',
         name: 'genealogy_document',
@@ -82,8 +82,8 @@ class DocumentController extends AbstractController
     )]
     public function document(MediaPeople $mediaPeople, string $folder, string $name): Response
     {
-        $neighbours = $this->documentLibrary->neighbours($folder, $name);
-        if (null === $neighbours['current']) {
+        $file = $this->documentLibrary->file($folder, $name);
+        if (null === $file) {
             throw $this->createNotFoundException();
         }
         $folder = (string) $this->documentLibrary->folder($folder);
@@ -91,7 +91,7 @@ class DocumentController extends AbstractController
 
         return $this->noStore($this->render('@c975LGenealogy/document/document.html.twig', [
             'folder' => $folder,
-            'neighbours' => $neighbours,
+            'file' => $file,
             'path' => $folder . '/' . $name,
             'transcription' => $this->documentLibrary->transcription($folder, $name),
             'people' => $tree['people'],

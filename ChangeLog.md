@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.9.0
+
+Missing sources of every generation on their own page, today in one card
+
+- The button « I know something » across its card, the card of a missing record no longer marking it « Not found » (07/12/2026)
+- [BC-Break] Route `genealogy_missing_source_unfound` removed, a record searched for in vain marked through MCP `missing_source_unfound_mark` (07/12/2026)
+- The block « Missing sources » without the line telling its generation and count, its link to every generation inside the card under « I know something » (07/12/2026)
+- A card of a missing record headed by its people's names, then the record and its full date (07/12/2026)
+- The buttons « I know something » of a row lined up at the foot of their cards (07/12/2026)
+- [BC-Break] `MissingSources::where()`, `HINTS` and `TOWN_HALL_YEARS` removed, the cards and MCP `missing_source_list` no longer guessing where to look (07/12/2026)
+- Page `genealogy_missing_sources` listing every generation still missing records, offered to menus and cards, the block leading to it (07/12/2026)
+- The page « Missing sources » telling a member not linked to a sheet so, rather than that nothing is missing (07/12/2026)
+- `MissingSources::generations()` and `tie()`, each card telling how its people are related to the member with the way to the path (07/12/2026)
+- A sheet showing its person's missing records whatever their generation (07/12/2026)
+- MCP `missing_source_list` giving any generation, the tie of each person and the count of every generation (07/12/2026)
+- A PDF's document page opening the file from its thumbnail, without the button « See the file » (07/12/2026)
+- [BC-Break] `DocumentLibrary::neighbours()` replaced by `file()` (07/12/2026)
+- A breadcrumb « Documents › folder › document » on the pages of a folder and of a document, in place of the buttons to the folder and the documents around it (07/12/2026)
+- The block « Today in the family » showing the day's events in one card twice as wide under its date, the link to the agenda inside it (07/12/2026)
+
 ## v1.8.0
 
 Missing sources asked of the members, records opening on their page

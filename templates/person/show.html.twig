@@ -96,7 +96,7 @@
             </section>
         {% endif %}
 
-        {# Out of the cached sheet too: the records asked for depend on who reads it, the person's own among those the member's nearest generation still misses #}
+        {# Out of the cached sheet too: the records asked for depend on who reads it, the person's own among those the member's ancestors still miss, whatever their generation #}
         {% set missing = genealogy_missing_sources_of(person) %}
         {% if missing is not empty %}
             <section class="block-section genealogy-missing-sources" id="sources-manquantes">

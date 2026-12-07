@@ -71,28 +71,70 @@
     margin: 0;
 }
 
-// The missing records and today's events as rows of cards, their text read flush left under the band, the buttons of a record pinned to its foot so that a row lines them up on one line
-:is(.genealogy-missing, .genealogy-event-cards) .card-body {
+// Today's card twice a card's width in the middle of its row, never wider than the row, its text flush left under the band
+.genealogy-today__card {
+    width: calc(var(--card-width) * 2);
+}
+
+.genealogy-today__card .card-body {
+    text-align: start;
+}
+
+// The link to the agenda centred under today's events
+.genealogy-today__agenda {
+    text-align: center;
+}
+
+// The missing records as a row of cards, the button of a record pinned to its foot so that a row lines them up on one line
+.genealogy-missing .card-body {
     display: flex;
     flex-direction: column;
     text-align: start;
 }
 
-// Where to look, under the record and quieter than it
-.genealogy-missing__where {
+// The band of a missing record, its people's names on their own line and what is missing with its date under them, a narrow card leaving no room to set them side by side
+.genealogy-missing .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25em;
+}
+
+// The button telling about a record across the foot of its card, two classes to outweigh the theme's "a.btn" centring it with auto side margins
+.genealogy-missing .genealogy-missing__tell {
+    margin: auto 0 0;
+    width: 100%;
+    text-align: center;
+}
+
+// The way to every generation under the button of a record on the home block
+.genealogy-missing__all {
+    margin-top: 0.75em;
+    text-align: center;
+}
+
+// How a person of a missing record is tied to the member, right under their name and quieter than it
+.genealogy-missing__tie {
+    margin-top: 0;
     color: color-mix(in srgb, var(--text) 62%, var(--background));
     font-size: 0.9em;
 }
 
-// The buttons of a record side by side at the foot of its card, the form marking it standing as a button among them
-.genealogy-missing__actions {
+// Where a folder or a document stands among the documents, its steps on one line parted by a chevron, wrapping on a phone
+.genealogy-breadcrumb ol {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5em;
-    margin-top: auto;
+    gap: 0.25em 0.5em;
+    margin: 0 0 1em;
+    padding: 0;
+    list-style: none;
 }
 
-.genealogy-missing__actions form,
-.genealogy-missing__actions .btn {
-    margin: 0;
+.genealogy-breadcrumb li + li::before {
+    content: #{"\"\\203A\""};
+    margin-inline-end: 0.5em;
+}
+
+// The step the member stands on, not a link
+.genealogy-breadcrumb [aria-current] {
+    font-weight: bold;
 }

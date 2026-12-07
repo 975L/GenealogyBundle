@@ -16,7 +16,7 @@ use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 
-// The folders of the media folder holding documents, their documents, the search by name, the neighbours of a document and its transcription
+// The folders of the media folder holding documents, their documents, the search by name, a document of a folder and its transcription
 class DocumentLibraryTest extends TestCase
 {
     private string $project;
@@ -71,13 +71,12 @@ class DocumentLibraryTest extends TestCase
         $this->assertSame(['transcribed-1.png', 'item-1.jpg'], array_map(static fn (array $item): string => $item['file']->getFilename(), $this->library->search('transcribed')));
     }
 
-    public function testTheNeighboursOfADocument(): void
+    // A document found in its folder, none for a file the folder does not list
+    public function testTheFileOfADocument(): void
     {
-        $neighbours = $this->library->neighbours('records', 'item-2-Copy.jpg');
-        $this->assertSame('item-1.jpg', $neighbours['previous']);
-        $this->assertSame('item-2.pdf', $neighbours['next']);
-        $this->assertSame('item-2-Copy.jpg', $neighbours['current']?->getFilename());
-        $this->assertSame(['previous' => null, 'current' => null, 'next' => null], $this->library->neighbours('records', 'script.svg'));
+        $this->assertSame('item-2-Copy.jpg', $this->library->file('records', 'item-2-Copy.jpg')?->getFilename());
+        $this->assertNull($this->library->file('records', 'script.svg'));
+        $this->assertNull($this->library->file('unknown', 'item-1.jpg'));
     }
 
     // A second scan shares the transcription of the first when it has none of its own

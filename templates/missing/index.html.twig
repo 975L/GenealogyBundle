@@ -1,0 +1,34 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'label.genealogy_missing_sources'|trans %}
+{% set robots = 'noindex, nofollow' %}
+
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight), a generation to each, the nearest first #}
+    <div class="blocks blocks--tight">
+        {# A member whose account is not linked to their sheet yet told so, rather than that nothing is missing #}
+        {% if genealogy_me() is null %}
+            <section class="block-section genealogy-missing-sources">
+                <div class="section-wrap">
+                    <p>{{ 'label.genealogy_missing_unlinked'|trans }}</p>
+                </div>
+            </section>
+        {% else %}
+            {% for generation in genealogy_missing_generations() %}
+                <section class="block-section genealogy-missing-sources" id="generation-{{ generation.generation }}">
+                    <div class="section-wrap">
+                        {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_missing_generation'|trans({'%generation%': generation.generation}), eyebrow: ''}) }}
+                        {{ include('@c975LGenealogy/missing/_records.html.twig', {records: generation.records}) }}
+                    </div>
+                </section>
+            {% else %}
+                <section class="block-section genealogy-missing-sources">
+                    <div class="section-wrap">
+                        <p>{{ 'label.genealogy_missing_none'|trans }}</p>
+                    </div>
+                </section>
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endblock %}

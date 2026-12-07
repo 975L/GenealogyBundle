@@ -8,7 +8,7 @@
     <div class="blocks blocks--tight">
         <section class="block-section genealogy-documents">
             <div class="section-wrap">
-                <p><a href="{{ path('genealogy_documents') }}">{{ 'label.genealogy_documents_back'|trans }}</a></p>
+                {{ include('@c975LGenealogy/document/_breadcrumb.html.twig', {folder: folder}) }}
                 {{ component('c975LGenealogy:DocumentSearch', {action: path('genealogy_document_folder', {folder: folder|lower}), folder: folder, query: query}) }}
                 {% if query is empty %}
                     {# The listing grows as the member scrolls: UiBundle's infiniteScroll fetches the page the link below points to and appends its documents; without javascript, it is an ordinary link #}

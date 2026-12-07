@@ -1,0 +1,13 @@
+{# Where a folder or a document stands among the documents, the same trail whatever page led to it: the documents, the folder, then the document itself when one is given #}
+{% trans_default_domain 'genealogy' %}
+<nav class="genealogy-breadcrumb" aria-label="{{ 'label.genealogy_breadcrumb'|trans }}">
+    <ol>
+        <li><a href="{{ path('genealogy_documents') }}">{{ 'label.genealogy_library'|trans }}</a></li>
+        {% if file|default(null) %}
+            <li><a href="{{ path('genealogy_document_folder', {folder: folder|lower}) }}">{{ folder }}</a></li>
+            <li aria-current="page">{{ file.filename }}</li>
+        {% else %}
+            <li aria-current="page">{{ folder }}</li>
+        {% endif %}
+    </ol>
+</nav>

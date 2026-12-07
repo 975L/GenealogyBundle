@@ -6,8 +6,16 @@
         <section class="block-section genealogy-today"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
             <div class="section-wrap">
                 {{ include('@c975LGenealogy/blocks/_head.html.twig', {title: title|default('') ?: 'label.genealogy_today'|trans}) }}
-                {{ include('@c975LGenealogy/calendar/_event_cards.html.twig', {events: events, year: 'now'|date('Y')}) }}
-                <p><a class="btn btn-primary" href="{{ path('genealogy_agenda') }}">{{ 'label.genealogy_agenda'|trans }}</a></p>
+                {# One card written as UiBundle's Card component writes it, band in the primary colour carrying today's date, the day's events listed in its body above the link to the agenda #}
+                <div class="cards">
+                    <article class="card box-shadow genealogy-today__card">
+                        <h3 class="card-header">{{ 'now'|format_date(pattern: 'd MMMM') }}</h3>
+                        <div class="card-body">
+                            {{ include('@c975LGenealogy/calendar/_events.html.twig', {events: events, year: 'now'|date('Y')}) }}
+                            <p class="genealogy-today__agenda"><a class="btn btn-primary" href="{{ path('genealogy_agenda') }}">{{ 'label.genealogy_agenda'|trans }}</a></p>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
     {% endif %}

@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\MissingSources;
 use Twig\Attribute\AsTwigFunction;
 
-// The records the member's own ancestors still miss, for the block asking for them and the sheets of the people it lists
+// The records the member's own ancestors still miss, for the block asking for them, the page listing them all and the sheets of their people
 class MissingSourceExtension
 {
     public function __construct(
@@ -33,7 +33,17 @@ class MissingSourceExtension
         return null !== $me ? $this->missingSources->nextGeneration($me->getXref()) : null;
     }
 
-    // The records of a person among those the member's nearest generation misses, none for anybody else
+    // Every generation of the member's ancestors still missing records, the nearest first, none for a member not tied to the tree
+    /** @return list<array<string, mixed>> */
+    #[AsTwigFunction('genealogy_missing_generations')]
+    public function generations(): array
+    {
+        $me = $this->memberExtension->me();
+
+        return null !== $me ? $this->missingSources->generations($me->getXref()) : [];
+    }
+
+    // The records of a person among those the member's ancestors miss, whatever their generation, none for anybody else
     /** @return list<array<string, mixed>> */
     #[AsTwigFunction('genealogy_missing_sources_of')]
     public function of(Person $person): array

@@ -19,7 +19,6 @@ use c975L\GenealogyBundle\Management\GenealogyGuidedProjectProvider;
 use c975L\GenealogyBundle\Management\MenuProvider;
 use c975L\GenealogyBundle\Service\AncestorReliability;
 use c975L\GenealogyBundle\Service\Kinship;
-use c975L\GenealogyBundle\Service\MissingSources;
 use c975L\GenealogyBundle\Twig\DocumentExtension;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -86,6 +85,28 @@ class TranslationKeysTest extends TestCase
         $adminUrlGenerator->method('setController')->willReturnSelf();
         $adminUrlGenerator->method('setAction')->willReturnSelf();
         $adminUrlGenerator->method('generateUrl')->willReturn('/');
+        $keys = [...$keys, ...self::builtKeys()];
+        foreach (new GenealogyGuidedProjectProvider($configService, $urlGenerator, $adminUrlGenerator)->getGuidedProjects() as $project) {
+            $keys[] = $project['label'];
+            $keys[] = $project['description'];
+            foreach ($project['steps'] as $step) {
+                array_push($keys, $step['label'], $step['description'], $step['narration']);
+            }
+        }
+        foreach (new MenuProvider($configService)->getMenus() as $menu) {
+            $keys[] = $menu['narration'] ?? '';
+        }
+
+        // A key the sources only start, completed at run time, is no key of its own
+        return array_values(array_unique(array_filter($keys, static fn (string $key): bool => '' !== $key && !str_ends_with($key, '_'))));
+    }
+
+    // The keys the pages build from the bundle's constants: events, date qualifiers, reliability, kinship, saves, book steps and missing records
+    /** @return list<string> */
+    private static function builtKeys(): array
+    {
+        $keys = [];
+
         // The events and qualifiers the pages name by their GEDCOM tag (see GenealogyExtension::date())
         foreach ([...RecordMapper::PERSON_EVENTS, ...RecordMapper::FAMILY_EVENTS] as $kind) {
             $keys[] = 'event.' . $kind;
@@ -115,26 +136,12 @@ class TranslationKeysTest extends TestCase
         foreach (BookStore::STEPS as $step) {
             $keys[] = 'label.genealogy_book_step_' . $step;
         }
-        // The records the missing sources name by their kind, and where they send to look for them (see MissingSources)
+        // The records the missing sources name by their kind (see MissingSources)
         foreach (UnfoundRecord::KINDS as $kind) {
             array_push($keys, 'missing_source.' . $kind, 'missing_source.kind_' . $kind);
         }
-        foreach (MissingSources::HINTS as $hint) {
-            $keys[] = 'missing_source.where_' . $hint;
-        }
-        foreach (new GenealogyGuidedProjectProvider($configService, $urlGenerator, $adminUrlGenerator)->getGuidedProjects() as $project) {
-            $keys[] = $project['label'];
-            $keys[] = $project['description'];
-            foreach ($project['steps'] as $step) {
-                array_push($keys, $step['label'], $step['description'], $step['narration']);
-            }
-        }
-        foreach (new MenuProvider($configService)->getMenus() as $menu) {
-            $keys[] = $menu['narration'] ?? '';
-        }
 
-        // A key the sources only start, completed at run time, is no key of its own
-        return array_values(array_unique(array_filter($keys, static fn (string $key): bool => '' !== $key && !str_ends_with($key, '_'))));
+        return $keys;
     }
 
     /** @return array<string, string> */

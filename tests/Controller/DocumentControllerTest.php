@@ -77,6 +77,8 @@ class DocumentControllerTest extends BookTestCase
         $this->assertStringContainsString('item-30.pdf', $html);
         $this->assertStringNotContainsString('item-31.pdf', $html);
         $this->assertStringContainsString('rel="next"', $html);
+        $this->assertStringContainsString('<li><a href="/genealogy_documents/">Documents</a></li>', $html);
+        $this->assertStringContainsString('<li aria-current="page">Records</li>', $html);
         $this->assertStringContainsString('item-31.pdf', (string) $this->controller()->folder(new Request(['p' => 2]), 'Records')->getContent());
 
         $this->expectException(NotFoundHttpException::class);
@@ -94,7 +96,11 @@ class DocumentControllerTest extends BookTestCase
         $first = (string) $this->controller()->document(new MediaPeople($this->entityManager), 'records', 'item-01.pdf')->getContent();
         $this->assertStringContainsString('Noted in the software', $first);
         $this->assertStringContainsString('/genealogy_person/I1', $first);
-        $this->assertStringContainsString('/genealogy_document/records/item-02.pdf', $first);
+        $this->assertStringNotContainsString('/genealogy_document/records/item-02.pdf', $first);
+        $this->assertStringContainsString('class="genealogy-document__file" href="/genealogy_media_file/', $first);
+        $this->assertStringNotContainsString('<span class="btn btn-primary">', $first);
+        $this->assertStringContainsString('<li><a href="/genealogy_documents/">Documents</a></li>', $first);
+        $this->assertStringContainsString('<li aria-current="page">item-01.pdf</li>', $first);
         $this->assertStringContainsString('Written beside', (string) $this->controller()->document(new MediaPeople($this->entityManager), 'Records', 'item-02.pdf')->getContent());
 
         $this->expectException(NotFoundHttpException::class);

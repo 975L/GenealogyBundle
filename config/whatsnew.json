@@ -13,19 +13,29 @@
                 "es": "Genealogía: la búsqueda de documentos también encuentra las palabras de sus transcripciones."
             },
             {
-                "en": "Genealogy: a « Missing sources » block lists, as cards, the records still missing among your ancestors, the nearest generation first, with where to look for each; « I know something » sends what you know, with a photo of the record. The sheets of these people show them too.",
-                "fr": "Généalogie : un bloc « Sources manquantes » liste en cartes les actes qui manquent encore parmi vos ancêtres, la génération la plus proche d'abord, avec où chercher chacun ; « J'ai l'info » envoie ce que vous savez, avec une photo de l'acte. Les fiches de ces personnes les montrent aussi.",
-                "es": "Genealogía: un bloque « Fuentes que faltan » lista en tarjetas las actas que aún faltan entre sus antepasados, la generación más cercana primero, con dónde buscar cada una; « Tengo la información » envía lo que usted sabe, con una foto del acta. Las fichas de esas personas también las muestran."
+                "en": "Genealogy: a « Missing sources » block lists, as cards, the records still missing among your ancestors, the nearest generation first, each with its date; « I know something » sends what you know, with a photo of the record. The sheets of these people show them too.",
+                "fr": "Généalogie : un bloc « Sources manquantes » liste en cartes les actes qui manquent encore parmi vos ancêtres, la génération la plus proche d'abord, chacun avec sa date ; « J'ai l'info » envoie ce que vous savez, avec une photo de l'acte. Les fiches de ces personnes les montrent aussi.",
+                "es": "Genealogía: un bloque « Fuentes que faltan » lista en tarjetas las actas que aún faltan entre sus antepasados, la generación más cercana primero, cada una con su fecha; « Tengo la información » envía lo que usted sabe, con una foto del acta. Las fichas de esas personas también las muestran."
             },
             {
-                "en": "Genealogy: a record searched for in vain is marked « Not found » from its card and no longer asked for; the screen « Records not found » keeps where it was looked for.",
-                "fr": "Généalogie : un acte cherché en vain se marque « Introuvable » depuis sa carte et n'est plus demandé ; l'écran « Actes introuvables » garde où il a été cherché.",
-                "es": "Genealogía: un acta buscada en vano se marca « Inencontrable » desde su tarjeta y ya no se pide; la pantalla « Actas inencontrables » guarda dónde se buscó."
+                "en": "Genealogy: a record searched for in vain is no longer asked for once marked by an editor; the screen « Records not found » keeps where it was looked for.",
+                "fr": "Généalogie : un acte cherché en vain n'est plus demandé une fois marqué par un éditeur ; l'écran « Actes introuvables » garde où il a été cherché.",
+                "es": "Genealogía: un acta buscada en vano ya no se pide una vez marcada por un editor; la pantalla « Actas inencontrables » guarda dónde se buscó."
             },
             {
-                "en": "Genealogy: « Today in the family » shows its events as cards.",
-                "fr": "Généalogie : « Aujourd'hui dans la famille » présente ses événements en cartes.",
-                "es": "Genealogía: « Hoy en la familia » presenta sus acontecimientos en tarjetas."
+                "en": "Genealogy: « Today in the family » shows the day's events in one card.",
+                "fr": "Généalogie : « Aujourd'hui dans la famille » présente les événements du jour dans une carte.",
+                "es": "Genealogía: « Hoy en la familia » presenta los acontecimientos del día en una tarjeta."
+            },
+            {
+                "en": "Genealogy: the page « Missing sources » lists the missing records of every generation of your ancestors, each card telling how its people are related to you; a sheet shows its person's whatever their generation.",
+                "fr": "Généalogie : la page « Sources manquantes » liste les actes manquants de toutes les générations de vos ancêtres, chaque carte disant votre lien avec ses personnes ; une fiche montre ceux de sa personne quelle que soit sa génération.",
+                "es": "Genealogía: la página « Fuentes que faltan » lista las actas que faltan de todas las generaciones de sus antepasados, cada tarjeta diciendo su parentesco con sus personas; una ficha muestra las de su persona sea cual sea su generación."
+            },
+            {
+                "en": "Genealogy: a document's page shows where it stands, « Documents › folder › document », whatever page led to it, and a PDF opens from its thumbnail.",
+                "fr": "Généalogie : la page d'un document montre où il se trouve, « Documents › dossier › document », quelle que soit la page d'où l'on vient, et un PDF s'ouvre depuis sa vignette.",
+                "es": "Genealogía: la página de un documento muestra dónde está, « Documentos › carpeta › documento », venga de la página que venga, y un PDF se abre desde su miniatura."
             }
         ]
     },

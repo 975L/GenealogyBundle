@@ -88,22 +88,10 @@ class DocumentLibrary
         return [...$named, ...$transcribed];
     }
 
-    // A document of a folder with the names of the documents before and after it, its file null when the folder holds no such document
-    /** @return array{previous: ?string, current: ?\SplFileInfo, next: ?string} */
-    public function neighbours(string $folder, string $name): array
+    // A document of a folder, null when the folder holds no such document
+    public function file(string $folder, string $name): ?\SplFileInfo
     {
-        $files = $this->files($folder);
-        foreach ($files as $key => $file) {
-            if ($name === $file->getFilename()) {
-                return [
-                    'previous' => isset($files[$key - 1]) ? $files[$key - 1]->getFilename() : null,
-                    'current' => $file,
-                    'next' => isset($files[$key + 1]) ? $files[$key + 1]->getFilename() : null,
-                ];
-            }
-        }
-
-        return ['previous' => null, 'current' => null, 'next' => null];
+        return array_find($this->files($folder), static fn (\SplFileInfo $file): bool => $name === $file->getFilename());
     }
 
     // The transcription of a document: the one the genealogy software holds for it (see TranscriptionIndex), else the one written beside it in a text file of the same name; a second scan of it (its name ending with one more "-part") shares the one of the first when it has none of its own

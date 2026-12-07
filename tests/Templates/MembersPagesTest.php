@@ -17,7 +17,6 @@ use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Service\AgendaView;
 use c975L\GenealogyBundle\Service\FamilyCircle;
-use c975L\GenealogyBundle\Service\MissingSources;
 use c975L\GenealogyBundle\Service\PersonSearch;
 use c975L\GenealogyBundle\Service\PlaceDirectory;
 use c975L\GenealogyBundle\Service\TreeCalendar;
@@ -306,18 +305,21 @@ class MembersPagesTest extends TestCase
             return $member;
         }));
 
-        $this->assertStringContainsString('Aujourd&#039;hui dans la famille', $this->twig->render('@c975LGenealogy/blocks/today.html.twig', ['block' => null]));
+        $today = $this->twig->render('@c975LGenealogy/blocks/today.html.twig', ['block' => null]);
+        $this->assertStringContainsString('Aujourd&#039;hui dans la famille', $today);
+        $this->assertSame(1, substr_count($today, '<article class="card box-shadow genealogy-today__card">'));
+        $this->assertStringContainsString('<p class="genealogy-today__agenda"><a class="btn btn-primary" href="/genealogy_agenda/">', $today);
         $member = false;
         $this->assertSame('', trim($this->twig->render('@c975LGenealogy/blocks/today.html.twig', ['block' => null])));
     }
 
-    // The missing sources: the nearest generation as cards with where to look and the button telling about each, the mark of a record searched for in vain for an editor only, nothing for a visitor or once nothing is missing; and the person's own on their sheet
+    // The missing sources: the nearest generation as cards headed by their people's names with the button telling about each and the way to every generation under it, never the mark of a record searched for in vain, nothing for a visitor or once nothing is missing; the person's own on their sheet; and the page of every generation, telling a member not linked to a sheet so
     public function testTheMissingSourcesBlockAndSheet(): void
     {
         $person = $this->person('I8');
         $records = [
-            ['key' => 'I8:birth', 'kind' => 'birth', 'number' => 4, 'xref' => 'I8', 'people' => [$person], 'event' => $person->getEvents()->first() ?: null, 'where' => MissingSources::where('Town, Region', 1850, 2026)],
-            ['key' => 'F1:marriage', 'kind' => 'marriage', 'number' => 4, 'xref' => 'F1', 'people' => [$person, $this->person('I9')], 'event' => null, 'where' => MissingSources::where(null, null, 2026)],
+            ['key' => 'I8:birth', 'kind' => 'birth', 'number' => 4, 'xref' => 'I8', 'people' => [$person], 'event' => $person->getEvents()->first() ?: null, 'generation' => 3, 'tie' => ['relation' => 'grandparent', 'parameters' => []]],
+            ['key' => 'F1:marriage', 'kind' => 'marriage', 'number' => 4, 'xref' => 'F1', 'people' => [$person, $this->person('I9')], 'event' => null, 'generation' => 3, 'tie' => ['relation' => 'grandparent', 'parameters' => []]],
         ];
         $granted = ['IS_AUTHENTICATED' => true, 'ROLE_EDITOR' => true];
         $this->twig->addFunction(new TwigFunction('is_granted', static function (string $role) use (&$granted): bool {
@@ -326,23 +328,44 @@ class MembersPagesTest extends TestCase
         $this->twig->addFunction(new TwigFunction('config', static fn (): string => 'ROLE_EDITOR'));
         $this->twig->addGlobal('test_missing', ['generation' => 3, 'records' => $records]);
         $this->twig->addGlobal('test_missing_of', [$records[0]]);
+        $this->twig->addGlobal('test_missing_generations', [['generation' => 3, 'records' => $records], ['generation' => 4, 'records' => [$records[0]]]]);
+        $this->twig->addGlobal('test_me', $person);
 
         $block = $this->twig->render('@c975LGenealogy/blocks/missing_sources.html.twig', ['block' => null, 'title' => null, 'content' => '<div>Tell us</div>']);
-        $this->assertStringContainsString('Génération 3, actes à trouver : 2', $block);
+        $this->assertStringNotContainsString('Génération', $block);
         $this->assertStringContainsString('<article class="card box-shadow genealogy-missing__record">', $block);
-        $this->assertStringContainsString('Archives (Region) : registres de Town de 1850', $block);
-        $this->assertStringContainsString('Lieu inconnu', $block);
+        $this->assertStringNotContainsString('Archives', $block);
         $this->assertStringContainsString('href="/genealogy_missing_source_tell/I8/birth"', $block);
-        $this->assertStringContainsString('token-genealogy_unfound_F1_marriage', $block);
-
-        $granted['ROLE_EDITOR'] = false;
-        $this->assertStringNotContainsString('Introuvable', $this->twig->render('@c975LGenealogy/blocks/missing_sources.html.twig', ['block' => null]));
+        $this->assertSame(2, substr_count($block, 'href="/genealogy_kinship/I8"'));
+        $this->assertStringContainsString('<p class="genealogy-missing__tie">Votre lien :', $block);
+        $this->assertStringContainsString('<a class="genealogy-missing__all" href="/genealogy_missing_sources/">', $block);
+        $this->assertStringContainsString('<span class="card-header__title">' . htmlspecialchars($person->getFullName() . ' & ' . $this->person('I9')->getFullName()) . '</span>', $block);
+        $this->assertStringContainsString('<span class="card-header__aside">Mariage</span>', $block);
+        $this->assertStringNotContainsString('Introuvable', $block);
         $granted['IS_AUTHENTICATED'] = false;
         $this->assertSame('', trim($this->twig->render('@c975LGenealogy/blocks/missing_sources.html.twig', ['block' => null])));
 
         $granted['IS_AUTHENTICATED'] = true;
         $sheet = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
         $this->assertStringContainsString('id="sources-manquantes"', $sheet);
+
+        // The page, a section to each generation
+        $page = $this->twig->render('@c975LGenealogy/missing/index.html.twig');
+        $this->assertStringContainsString('id="generation-3"', $page);
+        $this->assertStringContainsString('id="generation-4"', $page);
+        $this->assertStringContainsString('Génération 4', $page);
+        $this->assertStringNotContainsString('genealogy-missing__all', $page);
+
+        // A member not linked to a sheet told so, never that nothing is missing
+        $this->twig->addGlobal('test_me', null);
+        $page = $this->twig->render('@c975LGenealogy/missing/index.html.twig');
+        $this->assertStringContainsString('pas encore relié à votre fiche', $page);
+        $this->assertStringNotContainsString('Aucun acte ne manque', $page);
+
+        // A member linked to a sheet whose ancestors miss nothing told so
+        $this->twig->addGlobal('test_me', $person);
+        $this->twig->addGlobal('test_missing_generations', []);
+        $this->assertStringContainsString('Aucun acte ne manque', $this->twig->render('@c975LGenealogy/missing/index.html.twig'));
     }
 
     // The documents, featured documents and saves blocks are drawn for members only, the saves not at all without any

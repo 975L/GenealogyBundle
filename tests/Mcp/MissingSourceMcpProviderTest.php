@@ -22,7 +22,6 @@ use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
-use Symfony\Component\Clock\MockClock;
 
 // The missing sources listed, and the records searched for in vain marked, listed and asked for again, as on the site
 #[RequiresPhpExtension('pdo_sqlite')]
@@ -39,8 +38,16 @@ class MissingSourceMcpProviderTest extends BookTestCase
     public function testARecordMarkedGivesWayAndIsAskedForAgain(): void
     {
         $provider = $this->provider();
-        $first = $provider->list('I8')['records'][0];
+        $list = $provider->list('I8');
+        $first = $list['records'][0];
         $this->assertSame(['I8', 'birth'], [$first['xref'], $first['kind']]);
+        $this->assertSame(1, $list['generation']);
+        $this->assertCount($list['generations'][1], $list['records']);
+        $this->assertNull($first['people'][0]['tie']);
+        $further = $provider->list('I8', 2);
+        $this->assertSame(2, $further['generation']);
+        $this->assertNotNull($further['records'][0]['people'][0]['tie']);
+        $this->assertSame([], $provider->list('I8', 99)['records']);
 
         $marked = $provider->mark('I8', 'birth', ' Looked for in item-1 ');
         $this->assertSame(['I8', 'birth', 'Looked for in item-1'], [$marked['xref'], $marked['kind'], $marked['note']]);
@@ -76,6 +83,6 @@ class MissingSourceMcpProviderTest extends BookTestCase
         $repository = new UnfoundRecordRepository($registry);
         $translator = TestTwig::translator();
 
-        return new MissingSourceMcpProvider($this->entityManager, new MissingSources($this->entityManager, new TagAwareAdapter(new ArrayAdapter()), $repository, new MockClock('2026-12-07'), $translator), $repository, $translator, $guard ?? $this->createStub(McpGuard::class));
+        return new MissingSourceMcpProvider($this->entityManager, new MissingSources($this->entityManager, new TagAwareAdapter(new ArrayAdapter()), $repository, $translator), $repository, $translator, $guard ?? $this->createStub(McpGuard::class));
     }
 }

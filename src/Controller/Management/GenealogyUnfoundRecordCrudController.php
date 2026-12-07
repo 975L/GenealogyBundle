@@ -52,7 +52,7 @@ class GenealogyUnfoundRecordCrudController extends AbstractCrudController
             ->showEntityActionsInlined();
     }
 
-    // Marked from the missing sources only, never added here; every action behind the screen's role, as icons
+    // Marked through MCP only (missing_source_unfound_mark), never added here; every action behind the screen's role, as icons
     #[\Override]
     public function configureActions(Actions $actions): Actions
     {
