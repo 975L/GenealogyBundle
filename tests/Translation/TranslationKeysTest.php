@@ -101,7 +101,7 @@ class TranslationKeysTest extends TestCase
         return array_values(array_unique(array_filter($keys, static fn (string $key): bool => '' !== $key && !str_ends_with($key, '_'))));
     }
 
-    // The keys the pages build from the bundle's constants: events, date qualifiers, reliability, kinship, saves, book steps and missing records
+    // The keys the pages build from the bundle's constants: events, date qualifiers, reliability, kinship, the births proving a union of relatives, saves, book steps and missing records
     /** @return list<string> */
     private static function builtKeys(): array
     {
@@ -127,6 +127,10 @@ class TranslationKeysTest extends TestCase
             foreach (Kinship::SEXES as $sex) {
                 $keys[] = 'chart.kinship_' . $relation . '_' . $sex;
             }
+        }
+        // The births proving a union of relatives, named for the sex of the child (see ImplexProofs)
+        foreach (Kinship::SEXES as $sex) {
+            $keys[] = 'chart.implex_birth_' . $sex;
         }
         // The formats of the saves whose use the block tells (see DocumentExtension)
         foreach (DocumentExtension::FORMATS as $format) {

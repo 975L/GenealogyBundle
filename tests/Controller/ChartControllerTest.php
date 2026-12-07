@@ -149,7 +149,7 @@ class ChartControllerTest extends BookTestCase
     // The archive of the charts kept in the test folder
     private function archive(): ChartArchive
     {
-        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), $this->folder . '/livres');
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $this->folder . '/livres');
 
         return new ChartArchive(new ChartCatalog(TestTwig::wheelPdf(), TestTwig::treePdf(), $this->entityManager, new TagAwareAdapter(new ArrayAdapter())), $chartStore, $this->chartBookStore());
     }
@@ -157,7 +157,7 @@ class ChartControllerTest extends BookTestCase
     private function controller(): ChartController
     {
         $bookStore = $this->chartBookStore();
-        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), $this->folder . '/livres');
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $this->folder . '/livres');
         $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, $bookStore, $this->folder . '/apercus'), new PrivateFileResponseFactory(), $this->archive());
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $this->entityManager));

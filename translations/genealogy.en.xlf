@@ -38,6 +38,30 @@
                 <source>chart.glue_under</source>
                 <target>glue — under %sheet%</target>
             </trans-unit>
+            <trans-unit id="lMiJAZM">
+                <source>chart.implex_birth_f</source>
+                <target>Birth of %name%, daughter of %father% and %mother%</target>
+            </trans-unit>
+            <trans-unit id="X6T6_jV">
+                <source>chart.implex_birth_m</source>
+                <target>Birth of %name%, son of %father% and %mother%</target>
+            </trans-unit>
+            <trans-unit id="QR2g7FQ">
+                <source>chart.implex_birth_u</source>
+                <target>Birth of %name%, child of %father% and %mother%</target>
+            </trans-unit>
+            <trans-unit id="9.UllYd">
+                <source>chart.implex_marriage</source>
+                <target>Marriage of %husband% and %wife%</target>
+            </trans-unit>
+            <trans-unit id="c9r03q1">
+                <source>chart.implex_no_record</source>
+                <target>record still to find</target>
+            </trans-unit>
+            <trans-unit id="d2w0bVR">
+                <source>chart.implex_proofs</source>
+                <target>The links, record by record</target>
+            </trans-unit>
             <trans-unit id="vv_DZk7">
                 <source>chart.kinship_ancestor_f</source>
                 <target>the ancestor, %generations% generations up</target>
@@ -238,6 +262,10 @@
                 <source>chart.kinship_great_grandparent_u</source>
                 <target>the great-grandparent</target>
             </trans-unit>
+            <trans-unit id="NKMf576">
+                <source>chart.kinship_half</source>
+                <target>Half kinship: their two lines go back to one common ancestor only, through two of their unions.</target>
+            </trans-unit>
             <trans-unit id="pc19YLN">
                 <source>chart.kinship_half_sibling_f</source>
                 <target>the half-sister</target>
@@ -357,6 +385,10 @@
             <trans-unit id="bGOdokl">
                 <source>chart.kinship_yours</source>
                 <target>Related to you: %relation%</target>
+            </trans-unit>
+            <trans-unit id="7A_Du8S">
+                <source>chart.kinship_yours_with</source>
+                <target>%name% is related to you: %relation%</target>
             </trans-unit>
             <trans-unit id="VPjH6h4">
                 <source>chart.legend</source>
@@ -1313,6 +1345,18 @@
             <trans-unit id="wvoOq64">
                 <source>label.genealogy_grandparents</source>
                 <target>Grandparents</target>
+            </trans-unit>
+            <trans-unit id="HQEpWlu">
+                <source>label.genealogy_implex_pdf</source>
+                <target>See the chart as PDF</target>
+            </trans-unit>
+            <trans-unit id="CAVR9Lr">
+                <source>label.genealogy_implexes</source>
+                <target>Unions between relatives</target>
+            </trans-unit>
+            <trans-unit id="q4NL1yt">
+                <source>label.genealogy_implexes_none</source>
+                <target>No union of the tree joins two people already related.</target>
             </trans-unit>
             <trans-unit id="xnBIqKN">
                 <source>label.genealogy_imported_at</source>

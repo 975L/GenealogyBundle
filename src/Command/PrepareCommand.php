@@ -10,6 +10,8 @@
 
 namespace c975L\GenealogyBundle\Command;
 
+use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
@@ -43,6 +45,8 @@ class PrepareCommand extends Command
         private readonly CacheInterface $cache,
         private readonly PreparationRequest $preparationRequest,
         private readonly TreeCacheInvalidator $treeCacheInvalidator,
+        private readonly ChartStore $chartStore,
+        private readonly PreviewStore $previewStore,
     ) {
         parent::__construct();
     }
@@ -80,6 +84,10 @@ class PrepareCommand extends Command
             if ($whole) {
                 $this->treeCacheInvalidator->invalidate();
             }
+
+            // The charts drawn before the last import and the previews named before the languages are never served again
+            $this->chartStore->purge();
+            $this->previewStore->purge();
             foreach (['c975l:genealogy:thumbnails', 'c975l:genealogy:books'] as $name) {
                 $command = $this->getApplication()?->find($name) ?? throw new \LogicException(\sprintf('No command "%s".', $name));
                 if (Command::SUCCESS !== $command->run(new ArrayInput([]), $output)) {

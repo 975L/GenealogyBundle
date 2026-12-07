@@ -12,6 +12,8 @@ namespace c975L\GenealogyBundle\Tests\Fixtures;
 
 use c975L\GenealogyBundle\Chart\ChartCatalog;
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\ImplexDrawing;
+use c975L\GenealogyBundle\Chart\ImplexPdf;
 use c975L\GenealogyBundle\Chart\SheetPrinter;
 use c975L\GenealogyBundle\Chart\TreePdf;
 use c975L\GenealogyBundle\Chart\WheelPdf;
@@ -22,6 +24,7 @@ use c975L\GenealogyBundle\Media\TranscriptionIndex;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Service\AncestorReliability;
 use c975L\GenealogyBundle\Service\EventActs;
+use c975L\GenealogyBundle\Service\Implexes;
 use c975L\GenealogyBundle\Service\Kinship;
 use c975L\GenealogyBundle\Service\PersonSearch;
 use c975L\GenealogyBundle\Service\TreeCalendar;
@@ -73,6 +76,18 @@ final class TestTwig
     public static function treePdf(?EntityManagerInterface $entityManager = null): TreePdf
     {
         return new TreePdf(self::translator(), new SheetPrinter(self::translator()), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator());
+    }
+
+    // A union of spouses related by blood drawn in French
+    public static function implexPdf(?EntityManagerInterface $entityManager = null): ImplexPdf
+    {
+        return new ImplexPdf(self::translator(), new SheetPrinter(self::translator()), self::implexDrawing($entityManager));
+    }
+
+    // The drawing of a union of relatives and its records in French, the records read in the tree given
+    public static function implexDrawing(?EntityManagerInterface $entityManager = null): ImplexDrawing
+    {
+        return new ImplexDrawing(self::translator(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator());
     }
 
     public static function translator(): Translator
@@ -133,10 +148,10 @@ final class TestTwig
             GenealogyExtension::class => static fn (): GenealogyExtension => new GenealogyExtension($translator),
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
             DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles, null !== $entityManager ? new TranscriptionIndex($entityManager) : null)),
-            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(new WheelPdf($translator, new SheetPrinter($translator), $urlGenerator), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
+            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(new WheelPdf($translator, new SheetPrinter($translator), $urlGenerator), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), self::implexPdf(), $translator, sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
             ReliabilityExtension::class => static fn (): ReliabilityExtension => new ReliabilityExtension(new AncestorReliability($entityManager ?? throw new \LogicException('No tree given to read the reliability from.'))),
             ActExtension::class => static fn (): ActExtension => new ActExtension(new EventActs($entityManager ?? throw new \LogicException('No tree given to read the records from.'), $urlGenerator), $translator),
-            LineageExtension::class => static fn (): LineageExtension => new LineageExtension(new Kinship($entityManager ?? throw new \LogicException('No tree given to read the kinship from.')), new AncestorPlaces($entityManager), new TreeStatistics($entityManager), new TagAwareAdapter(new ArrayAdapter())),
+            LineageExtension::class => static fn (): LineageExtension => new LineageExtension(new Kinship($entityManager ?? throw new \LogicException('No tree given to read the kinship from.')), new AncestorPlaces($entityManager), new TreeStatistics($entityManager), new TagAwareAdapter(new ArrayAdapter()), new Implexes($entityManager), self::implexDrawing($entityManager)),
         ]));
         // UiBundle's map reduced to its list of places: which provider draws it is the site's, not what these pages are tested for
         $twig->addFunction(new TwigFunction('ui_map_settings', static fn (): array => ['usable' => false, 'provider' => '', 'settings' => [], 'needsConsent' => false]));

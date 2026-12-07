@@ -67,7 +67,7 @@ class TreePdf
             // The name leading to the person's sheet, the ticks of the lines below leading to their records
             $canvas->fillColor([0.0, 0.0, 0.0])->link($box['x'], $box['y'], $layout->boxWidth, TreeLayout::baseline(0) + TreeLayout::NAME_SIZE * 0.3, $this->urlGenerator->generate('genealogy_person', ['xref' => $box['xref']], UrlGeneratorInterface::ABSOLUTE_URL));
             foreach ($box['lines'] as $index => $line) {
-                $this->line($canvas, $line, $box['x'] + 2, $box['y'] + TreeLayout::baseline($index));
+                self::line($canvas, $line, $box['x'] + 2, $box['y'] + TreeLayout::baseline($index));
             }
         }
 
@@ -84,15 +84,21 @@ class TreePdf
         return new ChartDrawing($canvas, $bounds, TreeLayout::DETAIL_SIZE);
     }
 
-    // A line of a box, its texts one after the other and a tick leading to its record where a record attests a date
-    /** @param array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>} $line */
-    private function line(PdfCanvas $canvas, array $line, float $x, float $y): void
+    // A line of texts from its left end, one after the other, and a tick leading to its record where a record attests a date; its texts in $rgb when given, in the current colour otherwise
+    /**
+     * @param array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>} $line
+     * @param list<float>|null                                                                              $rgb
+     */
+    public static function line(PdfCanvas $canvas, array $line, float $x, float $y, ?array $rgb = null): void
     {
         foreach ($line['parts'] as $part) {
             if (isset($part['act'])) {
                 $canvas->tick($x, $y, $line['size'], TreeLayout::TICK_COLOR)->link($x, $y - $line['size'], $line['size'], $line['size'] * 1.3, $part['act']);
                 $x += $line['size'];
                 continue;
+            }
+            if (null !== $rgb) {
+                $canvas->fillColor($rgb);
             }
             $canvas->text($part['text'] ?? '', $x, $y, $line['size'], 0, $line['bold'], 'start');
             $x += PdfCanvas::textWidth($part['text'] ?? '', $line['size'], $line['bold']);

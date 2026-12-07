@@ -13,17 +13,7 @@
                 {% set names = {'%person%': person.fullName, '%other%': other.fullName} %}
                 <section class="block-section genealogy-kinship">
                     <div class="section-wrap">
-                        <p class="genealogy-kinship__tie">
-                            {% if 'self' == kinship.relation %}
-                                {{ 'chart.kinship_self'|trans(names) }}
-                            {% elseif 'none' == kinship.relation %}
-                                {{ 'chart.kinship_none'|trans(names) }}
-                            {% else %}
-                                {{ 'chart.kinship_sentence'|trans(names|merge({'%relation%': genealogy_kinship_key(kinship.relation, person)|trans(kinship.parameters)})) }}
-                            {% endif %}
-                        </p>
-                        {% if kinship.removed > 0 %}<p>{{ 'chart.kinship_removed'|trans({'%generations%': kinship.removed}) }}</p>{% endif %}
-                        {% if kinship.degree %}<p class="genealogy-people__years">{{ 'chart.kinship_degree'|trans({'%degree%': kinship.degree}) }}</p>{% endif %}
+                        {{ include('@c975LGenealogy/lineage/_tie.html.twig') }}
                     </div>
                 </section>
                 {% if kinship.ancestors is not empty %}

@@ -38,6 +38,30 @@
                 <source>chart.glue_under</source>
                 <target>colle — sous %sheet%</target>
             </trans-unit>
+            <trans-unit id="lMiJAZM">
+                <source>chart.implex_birth_f</source>
+                <target>Naissance de %name%, fille de %father% et de %mother%</target>
+            </trans-unit>
+            <trans-unit id="X6T6_jV">
+                <source>chart.implex_birth_m</source>
+                <target>Naissance de %name%, fils de %father% et de %mother%</target>
+            </trans-unit>
+            <trans-unit id="QR2g7FQ">
+                <source>chart.implex_birth_u</source>
+                <target>Naissance de %name%, enfant de %father% et de %mother%</target>
+            </trans-unit>
+            <trans-unit id="9.UllYd">
+                <source>chart.implex_marriage</source>
+                <target>Mariage de %husband% et de %wife%</target>
+            </trans-unit>
+            <trans-unit id="c9r03q1">
+                <source>chart.implex_no_record</source>
+                <target>acte à trouver</target>
+            </trans-unit>
+            <trans-unit id="d2w0bVR">
+                <source>chart.implex_proofs</source>
+                <target>Les liens, acte par acte</target>
+            </trans-unit>
             <trans-unit id="vv_DZk7">
                 <source>chart.kinship_ancestor_f</source>
                 <target>l'ancêtre, %generations% générations au-dessus</target>
@@ -238,6 +262,10 @@
                 <source>chart.kinship_great_grandparent_u</source>
                 <target>l'arrière-grand-parent</target>
             </trans-unit>
+            <trans-unit id="NKMf576">
+                <source>chart.kinship_half</source>
+                <target>Demi-parenté : leurs deux lignées remontent à un seul ancêtre commun, par deux de ses unions.</target>
+            </trans-unit>
             <trans-unit id="pc19YLN">
                 <source>chart.kinship_half_sibling_f</source>
                 <target>la demi-sœur</target>
@@ -357,6 +385,10 @@
             <trans-unit id="bGOdokl">
                 <source>chart.kinship_yours</source>
                 <target>Votre lien : %relation%</target>
+            </trans-unit>
+            <trans-unit id="7A_Du8S">
+                <source>chart.kinship_yours_with</source>
+                <target>Votre lien avec %name% : %relation%</target>
             </trans-unit>
             <trans-unit id="VPjH6h4">
                 <source>chart.legend</source>
@@ -1313,6 +1345,18 @@
             <trans-unit id="wvoOq64">
                 <source>label.genealogy_grandparents</source>
                 <target>Grands-parents</target>
+            </trans-unit>
+            <trans-unit id="HQEpWlu">
+                <source>label.genealogy_implex_pdf</source>
+                <target>Voir le schéma en PDF</target>
+            </trans-unit>
+            <trans-unit id="CAVR9Lr">
+                <source>label.genealogy_implexes</source>
+                <target>Unions entre apparentés</target>
+            </trans-unit>
+            <trans-unit id="q4NL1yt">
+                <source>label.genealogy_implexes_none</source>
+                <target>Aucune union de l'arbre ne réunit deux personnes déjà apparentées.</target>
             </trans-unit>
             <trans-unit id="xnBIqKN">
                 <source>label.genealogy_imported_at</source>

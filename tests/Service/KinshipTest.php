@@ -10,32 +10,25 @@
 
 namespace c975L\GenealogyBundle\Tests\Service;
 
-use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\Person;
-use c975L\GenealogyBundle\Gedcom\GedcomImporter;
-use c975L\GenealogyBundle\Gedcom\GedcomParser;
-use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Service\Kinship;
-use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
-use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
+use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
-// The tie between two people named through their closest common ancestors: a direct line, siblings and half-siblings, uncles and nephews, cousins and their generations apart, a couple of cousins whose child reaches its ancestors twice, spouses and people unrelated
+// The tie between two people named through their closest common ancestors: a direct line, siblings and half-siblings, uncles and nephews, cousins and their generations apart, half cousins through one ancestor only, a couple of cousins whose child reaches its ancestors twice, spouses and people unrelated
 #[RequiresPhpExtension('pdo_sqlite')]
 class KinshipTest extends TestCase
 {
+    use KinshipTreeTrait;
+
     private EntityManager $entityManager;
 
     protected function setUp(): void
     {
-        $this->entityManager = TestEntityManager::create();
-        $configService = $this->createStub(ConfigServiceInterface::class);
-        $configService->method('get')->willReturn('Medias');
-        new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator())->import(\dirname(__DIR__) . '/Fixtures/kinship.ged');
-        $this->entityManager->clear();
+        $this->entityManager = $this->kinshipTree();
     }
 
     /** @return iterable<string, array{string, string, string, array<string, int>, ?int, int}> */
@@ -84,6 +77,32 @@ class KinshipTest extends TestCase
         $this->assertSame(['I1'], self::xrefs($kinship['ancestors']));
     }
 
+    // Through one ancestor of two unions: half-siblings and half first cousins, never full siblings or the cousins of a couple
+    public function testATieThroughOneAncestorIsHalf(): void
+    {
+        $halfCousins = $this->kinship()->of('I8', 'I15') ?? throw new \LogicException('Nobody found.');
+
+        $this->assertSame('cousin_1', $halfCousins['relation']);
+        $this->assertTrue($halfCousins['half']);
+        $this->assertSame(['I1'], self::xrefs($halfCousins['ancestors']));
+        $this->assertTrue($this->kinship()->of('I6', 'I3')['half'] ?? null);
+        $this->assertFalse($this->kinship()->of('I3', 'I4')['half'] ?? null);
+        $this->assertFalse($this->kinship()->of('I10', 'I8')['half'] ?? null);
+        $this->assertFalse($this->kinship()->of('I1', 'I12')['half'] ?? null);
+    }
+
+    // First cousins through two full siblings stay full, both common parents named, even when a half-sibling of one heads another line to one of them
+    public function testFullCousinsReachedTwiceByOneAncestorAreNotHalf(): void
+    {
+        $this->entityManager = $this->kinshipTree('full-cousins.ged');
+        $kinship = $this->kinship()->of('I7', 'I8') ?? throw new \LogicException('Nobody found.');
+
+        $this->assertSame('cousin_1', $kinship['relation']);
+        $this->assertFalse($kinship['half']);
+        $this->assertSame(['I1', 'I2'], self::xrefs($kinship['ancestors']));
+        $this->assertSame(['I8', 'I4'], self::xrefs($kinship['otherLine']));
+    }
+
     public function testAnAncestorHasNoLineOfTheirOwn(): void
     {
         $kinship = $this->kinship()->of('I1', 'I12') ?? throw new \LogicException('Nobody found.');
@@ -102,6 +121,20 @@ class KinshipTest extends TestCase
         $this->assertSame(['descendant_of_sibling', ['%generations%' => 4]], Kinship::name(5, 1, false));
         $this->assertSame(['cousin_2', []], Kinship::name(3, 4, false));
         $this->assertSame(['cousin', ['%degree%' => 3]], Kinship::name(4, 6, false));
+    }
+
+    // The tree read once for every tie a page asks, read again once the request is over
+    public function testTheTreeIsReadOncePerRequest(): void
+    {
+        $kinship = $this->kinship();
+        $kinship->of('I1', 'I3');
+        $this->entityManager->createQuery('UPDATE ' . Person::class . " p SET p.xref = 'I30' WHERE p.xref = 'I3'")->execute();
+
+        $this->assertNotNull($kinship->of('I1', 'I3'));
+        $kinship->reset();
+        $this->entityManager->clear();
+        $this->assertNull($kinship->of('I1', 'I3'));
+        $this->assertSame('parent', $kinship->of('I1', 'I30')['relation'] ?? null);
     }
 
     public function testNobodyForAnUnknownId(): void

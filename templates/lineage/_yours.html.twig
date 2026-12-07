@@ -1,0 +1,4 @@
+{# How a person is related to the member, by the key naming the tie for the person's sex, the person named when the page shows several, leading to the path between them #}
+{% trans_default_domain 'genealogy' %}
+{% set relation = key|trans(parameters) %}
+<p class="{{ class }}">{{ name|default(null) ? 'chart.kinship_yours_with'|trans({'%name%': name, '%relation%': relation}) : 'chart.kinship_yours'|trans({'%relation%': relation}) }} · <a href="{{ path('genealogy_kinship', {xref: xref}) }}">{{ 'chart.kinship_see_path'|trans }}</a></p>

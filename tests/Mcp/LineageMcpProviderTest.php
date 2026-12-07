@@ -13,31 +13,40 @@ namespace c975L\GenealogyBundle\Tests\Mcp;
 use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\GenealogyBundle\Mcp\LineageMcpProvider;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
+use c975L\GenealogyBundle\Service\Implexes;
 use c975L\GenealogyBundle\Service\Kinship;
+use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\GenealogyBundle\Service\TreeStatistics;
+use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\RefusingGuardTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use Doctrine\ORM\EntityManager;
 use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 
-// The kinship of two people, the birthplaces of the ancestors and the figures of the tree read by an agent as members read their pages, people given by their id
+// The kinship of two people, the unions of relatives, the birthplaces of the ancestors and the figures of the tree read by an agent as members read their pages, people given by their id
 #[RequiresPhpExtension('pdo_sqlite')]
 class LineageMcpProviderTest extends TestCase
 {
+    use KinshipTreeTrait;
     use RefusingGuardTrait;
 
     private EntityManager $entityManager;
 
+    private TagAwareAdapter $cache;
+
     protected function setUp(): void
     {
         $this->entityManager = TestEntityManager::withDemoTree();
+        $this->cache = new TagAwareAdapter(new ArrayAdapter());
     }
 
     private function provider(?McpGuard $guard = null): LineageMcpProvider
     {
-        return new LineageMcpProvider(new Kinship($this->entityManager), new AncestorPlaces($this->entityManager), new TreeStatistics($this->entityManager), $guard ?? $this->createStub(McpGuard::class));
+        return new LineageMcpProvider(new Kinship($this->entityManager), new Implexes($this->entityManager), new AncestorPlaces($this->entityManager), new TreeStatistics($this->entityManager), $guard ?? $this->createStub(McpGuard::class), $this->cache);
     }
 
     public function testTheKinshipOfTwoPeople(): void
@@ -56,6 +65,29 @@ class LineageMcpProviderTest extends TestCase
     {
         $this->expectException(ToolCallException::class);
         $this->provider()->kinshipOf('I1', 'I999');
+    }
+
+    public function testTheUnionsOfRelatives(): void
+    {
+        $this->entityManager = $this->kinshipTree();
+        $implexes = $this->provider()->implexesOf();
+
+        $this->assertSame(['F6', 'F8'], array_column($implexes, 'union'));
+        $this->assertSame(['xref' => 'I15', 'name' => 'Item FIFTEEN'], $implexes[1]['other']);
+        $this->assertTrue($implexes[1]['half']);
+        $this->assertSame(['I1'], array_column($implexes[1]['common_ancestors'], 'xref'));
+    }
+
+    // The unions of relatives kept until the next import, the tree read again after it
+    public function testTheUnionsOfRelativesAreKeptUntilTheNextImport(): void
+    {
+        $this->entityManager = $this->kinshipTree();
+        $implexes = $this->provider()->implexesOf();
+        $this->entityManager = TestEntityManager::withDemoTree();
+
+        $this->assertSame($implexes, $this->provider()->implexesOf());
+        new TreeCacheInvalidator($this->cache)->invalidate();
+        $this->assertSame([], $this->provider()->implexesOf());
     }
 
     public function testTheBirthplacesOfTheAncestors(): void

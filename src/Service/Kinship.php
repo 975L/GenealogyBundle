@@ -13,9 +13,10 @@ namespace c975L\GenealogyBundle\Service;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Contracts\Service\ResetInterface;
 
-// How a person is related to another by blood, through their closest common ancestors, read from the whole tree: the generations each climbs to them, the two lines down from them, the name of the tie and its civil degree; spouses are named as such, anybody else as unrelated
-class Kinship
+// How a person is related to another by blood, through their closest common ancestors, read from the whole tree: the generations each climbs to them, the two lines down from them, the name of the tie, its civil degree and whether it goes through one ancestor only (half); spouses are named as such, anybody else as unrelated; the tree read once per request, a page asking several ties
+class Kinship implements ResetInterface
 {
     // The ties named, each with a translation key per sex of the person ("chart.kinship_<tie>_<m|f|u>"), beside "self" and "none" told by a sentence of their own
     public const array RELATIONS = [
@@ -31,27 +32,35 @@ class Kinship
     // The suffixes of the keys by the sex of the person named
     public const array SEXES = ['m', 'f', 'u'];
 
+    private ?FamilyTree $tree = null;
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
     ) {
     }
 
     // The tie between the people of these ids, null when the tree holds either of them not
-    /** @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}|null */
+    /** @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, half: bool, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}|null */
     public function of(string $xref, string $otherXref): ?array
     {
-        $tree = FamilyTree::load($this->entityManager);
+        $tree = $this->tree ??= FamilyTree::load($this->entityManager);
         $person = $tree->get($xref);
         $other = $tree->get($otherXref);
 
         return null === $person || null === $other ? null : self::between($person, $other, $tree);
     }
 
+    // Forgets the tree read, between two requests of a long-running process
+    public function reset(): void
+    {
+        $this->tree = null;
+    }
+
     // The tie of a person to another: "person is the <relation> of other"
-    /** @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>} */
+    /** @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, half: bool, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>} */
     public static function between(Person $person, Person $other, FamilyTree $tree): array
     {
-        $tie = ['person' => $person, 'other' => $other, 'relation' => 'none', 'parameters' => [], 'degree' => null, 'removed' => 0, 'ancestors' => [], 'personLine' => [], 'otherLine' => []];
+        $tie = ['person' => $person, 'other' => $other, 'relation' => 'none', 'parameters' => [], 'degree' => null, 'removed' => 0, 'half' => false, 'ancestors' => [], 'personLine' => [], 'otherLine' => []];
         if ($person === $other) {
             return ['relation' => 'self'] + $tie;
         }
@@ -64,7 +73,7 @@ class Kinship
         }
 
         [$up, $down] = [$common['up'], $common['down']];
-        $half = 1 === $up && 1 === $down && 1 === \count($common['ancestors']) && self::hasBothParents($person) && self::hasBothParents($other);
+        $half = self::isHalf($common);
         [$relation, $parameters] = self::name($up, $down, $half);
 
         return [
@@ -72,6 +81,7 @@ class Kinship
             'parameters' => $parameters,
             'degree' => $up + $down,
             'removed' => $up >= 2 && $down >= 2 ? abs($up - $down) : 0,
+            'half' => $half,
             'ancestors' => $common['ancestors'],
             'personLine' => $common['personLine'],
             'otherLine' => $common['otherLine'],
@@ -97,7 +107,7 @@ class Kinship
         return $reached;
     }
 
-    // The closest common ancestors, the couple whose lines part there, with the generations each person climbs to them and the two lines down to the people; null when they share none
+    // The closest common ancestors, the parents the two children heading the lines share, with the generations each person climbs to them and the two lines down to the people; null when they share none
     /**
      * @param array<int, array{person: Person, depth: int, via: ?int}> $mine
      * @param array<int, array{person: Person, depth: int, via: ?int}> $theirs
@@ -118,20 +128,22 @@ class Kinship
         }
 
         $first = $best[1];
-        $ancestors = [];
-        foreach (array_intersect_key($mine, $theirs) as $id => $ancestor) {
-            if ($ancestor['depth'] === $mine[$first]['depth'] && $theirs[$id]['depth'] === $theirs[$first]['depth'] && $ancestor['via'] === $mine[$first]['via'] && $theirs[$id]['via'] === $theirs[$first]['via']) {
-                $ancestors[] = $ancestor['person'];
-            }
-        }
+        [$myHead, $theirHead] = [$mine[$first]['via'], $theirs[$first]['via']];
 
         return [
             'up' => $mine[$first]['depth'],
             'down' => $theirs[$first]['depth'],
-            'ancestors' => $ancestors,
+            'ancestors' => null === $myHead || null === $theirHead ? [$mine[$first]['person']] : self::shared($mine[$myHead]['person'], $theirs[$theirHead]['person']),
             'personLine' => self::line($mine, $mine[$first]['via']),
             'otherLine' => self::line($theirs, $theirs[$first]['via']),
         ];
+    }
+
+    // The parents two children share, the father first, whichever way each was reached from the people compared
+    /** @return list<Person> */
+    private static function shared(Person $child, Person $other): array
+    {
+        return array_values(array_filter([$child->getFather(), $child->getMother()], static fn (?Person $parent): bool => null !== $parent && \in_array($parent, [$other->getFather(), $other->getMother()], true)));
     }
 
     // The line from a person up to the child of the common ancestors, the person first
@@ -180,6 +192,19 @@ class Kinship
     private static function cousin(int $degree): array
     {
         return $degree <= 2 ? ['cousin_' . $degree, []] : ['cousin', ['%degree%' => $degree]];
+    }
+
+    // A tie through one common ancestor only, reached by two of their unions: the child of each union heading each line has both parents known, one of them not shared
+    /** @param array{up: int, down: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>} $common */
+    private static function isHalf(array $common): bool
+    {
+        if (0 === $common['up'] || 0 === $common['down'] || 1 !== \count($common['ancestors'])) {
+            return false;
+        }
+        $mine = $common['personLine'][array_key_last($common['personLine'])];
+        $theirs = $common['otherLine'][array_key_last($common['otherLine'])];
+
+        return self::hasBothParents($mine) && self::hasBothParents($theirs);
     }
 
     private static function hasBothParents(Person $person): bool

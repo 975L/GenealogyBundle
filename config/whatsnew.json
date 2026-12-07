@@ -36,6 +36,16 @@
                 "en": "Genealogy: a document's page shows where it stands, « Documents › folder › document », whatever page led to it, and a PDF opens from its thumbnail.",
                 "fr": "Généalogie : la page d'un document montre où il se trouve, « Documents › dossier › document », quelle que soit la page d'où l'on vient, et un PDF s'ouvre depuis sa vignette.",
                 "es": "Genealogía: la página de un documento muestra dónde está, « Documentos › carpeta › documento », venga de la página que venga, y un PDF se abre desde su miniatura."
+            },
+            {
+                "en": "Genealogy: the page « Unions between relatives » shows the couples whose spouses were already related by blood, each with its chart, to open as PDF, the records proving each link and how you are related to each spouse.",
+                "fr": "Généalogie : la page « Unions entre apparentés » montre les couples dont les époux étaient déjà parents par le sang, chacun avec son schéma, à ouvrir en PDF, les actes qui prouvent chaque lien et votre lien avec chacun des époux.",
+                "es": "Genealogía: la página « Uniones entre parientes » muestra las parejas cuyos cónyuges ya eran parientes de sangre, cada una con su esquema, para abrir en PDF, las actas que prueban cada vínculo y su parentesco con cada cónyuge."
+            },
+            {
+                "en": "Genealogy: a kinship through one common ancestor only says it is a half kinship, half first cousins for instance.",
+                "fr": "Généalogie : une parenté passant par un seul ancêtre commun est dite demi-parenté, des demi-cousins germains par exemple.",
+                "es": "Genealogía: un parentesco que pasa por un solo antepasado común se indica como medio parentesco, medios primos hermanos por ejemplo."
             }
         ]
     },

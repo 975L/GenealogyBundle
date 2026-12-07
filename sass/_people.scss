@@ -27,6 +27,23 @@
     font-size: 1.25rem;
 }
 
+// The drawing of a union of relatives across the section, its names and ticks leading to sheets and records
+.genealogy-implex__drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+
+    a:hover text {
+        text-decoration: underline;
+    }
+}
+
+// The records proving each link, one a line
+.genealogy-implex__proofs {
+    padding-left: 1.2rem;
+}
+
 // The colours of the generations, the same list as AncestorPlaces::COLORS, which draws them into the markers
 $genealogy-generations: #c0392b, #d35400, #b7950b, #27ae60, #16a085, #2e86c1, #7d3c98, #c2185b;
 

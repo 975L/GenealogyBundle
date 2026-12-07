@@ -1,0 +1,25 @@
+{# The drawing of a union of relatives (ImplexLayout) in millimetres scaled to the page's width, each name leading to its person's sheet and each tick to the record attesting its date #}
+{% trans_default_domain 'genealogy' %}
+{% import _self as svg %}
+{% macro rgb(color) %}rgb({{ color|map(value => (value * 255)|round)|join(',') }}){% endmacro %}
+{% set bounds = layout.bounds %}
+<svg class="genealogy-implex__drawing" xmlns="http://www.w3.org/2000/svg" viewBox="{{ bounds[0] - 2 }} {{ bounds[1] - 2 }} {{ bounds[2] - bounds[0] + 4 }} {{ bounds[3] - bounds[1] + 4 }}" role="img" aria-label="{{ label }}" font-family="Helvetica, Arial, sans-serif">
+    {% for stroke in layout.strokes %}
+        <line x1="{{ stroke.x0 }}" y1="{{ stroke.y0 }}" x2="{{ stroke.x1 }}" y2="{{ stroke.y1 }}" stroke="{{ svg.rgb(stroke.rgb) }}" stroke-width="{{ stroke.width }}" stroke-linecap="round"/>
+    {% endfor %}
+    {% for box in layout.boxes %}
+        <rect x="{{ box.x }}" y="{{ box.y }}" width="{{ constant('c975L\\GenealogyBundle\\Chart\\ImplexLayout::BOX_WIDTH') }}" height="{{ constant('c975L\\GenealogyBundle\\Chart\\ImplexLayout::BOX_HEIGHT') }}" rx="1" fill="{{ svg.rgb(box.rgb) }}" stroke="{{ svg.rgb(box.border) }}" stroke-width="{{ box.width }}"/>
+    {% endfor %}
+    {% for text in layout.texts %}
+        {% set size = text.line.size %}
+        {% for part in text.parts %}
+            {% if part.act is defined %}
+                <a href="{{ part.act }}"><title>{{ 'label.genealogy_act'|trans }}</title><rect x="{{ part.x }}" y="{{ text.y - size }}" width="{{ size }}" height="{{ size * 1.3 }}" fill="transparent"/><polyline points="{{ part.x + size * 0.08 }},{{ text.y - size * 0.32 }} {{ part.x + size * 0.34 }},{{ text.y - size * 0.06 }} {{ part.x + size * 0.82 }},{{ text.y - size * 0.72 }}" fill="none" stroke="{{ svg.rgb(constant('c975L\\GenealogyBundle\\Chart\\TreeLayout::TICK_COLOR')) }}" stroke-width="{{ size * 0.14 }}" stroke-linecap="round"/></a>
+            {% elseif text.url %}
+                <a href="{{ text.url }}"><text x="{{ part.x }}" y="{{ text.y }}" font-size="{{ size }}" font-weight="bold" fill="{{ svg.rgb(text.rgb) }}" xml:space="preserve">{{ part.text }}</text></a>
+            {% else %}
+                <text x="{{ part.x }}" y="{{ text.y }}" font-size="{{ size }}"{% if text.line.bold %} font-weight="bold"{% endif %} fill="{{ svg.rgb(text.rgb) }}" xml:space="preserve">{{ part.text }}</text>
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+</svg>

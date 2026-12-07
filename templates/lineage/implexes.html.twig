@@ -1,0 +1,52 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'label.genealogy_implexes'|trans %}
+{% set robots = 'noindex, nofollow' %}
+
+{% block content %}
+    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight), a union to each, the closest ties first, its drawing shown and its PDF opened, then how its spouses are related to the member #}
+    <div class="blocks blocks--tight">
+        {% set me = genealogy_me() %}
+        {% for union in genealogy_implex_unions() %}
+            <section class="block-section genealogy-kinship" id="{{ union.union }}">
+                <div class="section-wrap">
+                    {# Depends on the tree alone: cached per union and language, dropped by the next import (see TreeCacheInvalidator) #}
+                    {% cache 'genealogy_implex_' ~ union.union ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+                        {% set implex = genealogy_implex(union.union) %}
+                        {% if implex %}
+                            {% set kinship = implex.kinship %}
+                            {% set names = {'%person%': kinship.person.fullName, '%other%': kinship.other.fullName} %}
+                            {{ include('@c975LUi/components/Section/_head.html.twig', {title: kinship.person.fullName ~ ' × ' ~ kinship.other.fullName, eyebrow: genealogy_union_dates(implex.family)}) }}
+                            {{ include('@c975LGenealogy/lineage/_tie.html.twig') }}
+                            {% set drawing = genealogy_implex_drawing(implex) %}
+                            {{ include('@c975LGenealogy/lineage/_implex.svg.twig', {layout: drawing.layout, label: kinship.person.fullName ~ ' × ' ~ kinship.other.fullName}) }}
+                            <p><a class="btn btn-primary" href="{{ path('genealogy_implex_pdf', {xref: implex.family.xref}) }}" target="_blank" rel="noopener">{{ 'label.genealogy_implex_pdf'|trans }}</a></p>
+                            {# Each link proven by its record, the scan opening on its document page, a record not found yet told so #}
+                            <h3 class="genealogy-people__title">{{ 'chart.implex_proofs'|trans }}</h3>
+                            <ul class="genealogy-implex__proofs">
+                                {% for proof in drawing.proofs %}
+                                    <li>
+                                        {{ proof.text }}{% if proof.date %}, {{ proof.date }}{% endif %} :
+                                        {% if proof.url %}<a href="{{ proof.url }}">{{ 'label.genealogy_see_act'|trans }}</a>{% else %}<em>{{ 'chart.implex_no_record'|trans }}</em>{% endif %}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    {% endcache %}
+                    {# Out of the cache: how each spouse is related to the member reading, none to a visitor or to the spouse themselves #}
+                    {% for spouse in me ? union.spouses|filter(spouse => spouse.xref != me.xref) : [] %}
+                        {% set tie = genealogy_kinship_with(spouse.xref, me.xref) %}
+                        {% if tie and tie.relation not in ['none', 'self'] %}{{ include('@c975LGenealogy/lineage/_yours.html.twig', {key: tie.key, parameters: tie.parameters, xref: spouse.xref, name: spouse.name, class: 'genealogy-person__kinship'}) }}{% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% else %}
+            <section class="block-section genealogy-kinship">
+                <div class="section-wrap">
+                    <p>{{ 'label.genealogy_implexes_none'|trans }}</p>
+                </div>
+            </section>
+        {% endfor %}
+    </div>
+{% endblock %}

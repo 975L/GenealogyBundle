@@ -6,7 +6,7 @@ services:
 
     c975L\GenealogyBundle\:
         resource: '../src/'
-        exclude: '../src/{Entity,Enum,Gedcom/GedcomNode.php,Gedcom/GedcomDate.php,Gedcom/ImportReport.php,Chart/AncestorTree.php,Chart/WheelLayout.php,Chart/WheelCell.php,Chart/WheelText.php,Chart/WheelBorder.php,Chart/PdfCanvas.php,Chart/PdfDocument.php,Chart/ChartDrawing.php,Chart/TreeLayout.php,Book/FamilyTree.php}'
+        exclude: '../src/{Entity,Enum,Gedcom/GedcomNode.php,Gedcom/GedcomDate.php,Gedcom/ImportReport.php,Chart/AncestorTree.php,Chart/WheelLayout.php,Chart/WheelCell.php,Chart/WheelText.php,Chart/WheelBorder.php,Chart/PdfCanvas.php,Chart/PdfDocument.php,Chart/ChartDrawing.php,Chart/TreeLayout.php,Chart/ImplexLayout.php,Chart/ImplexProofs.php,Book/FamilyTree.php}'
 
     # The people search as a block a page places, sent to the search page. Not cached: drawn for members only
     genealogy.block.search:

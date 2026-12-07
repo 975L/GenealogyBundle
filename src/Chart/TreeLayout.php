@@ -325,7 +325,7 @@ final readonly class TreeLayout
      *
      * @return array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>}
      */
-    private static function line(array $parts, float $size, bool $bold = false): array
+    public static function line(array $parts, float $size, bool $bold = false): array
     {
         $parts = array_values(array_filter($parts, static fn (array $part): bool => '' !== ($part['text'] ?? $part['act'] ?? '')));
 
@@ -334,7 +334,7 @@ final readonly class TreeLayout
 
     // Dates between two ticks, the first before its date and the last after its own when a record attests them
     /** @return list<array{text?: string, act?: string}> */
-    private static function dated(string $dates, ?string $first, ?string $last): array
+    public static function dated(string $dates, ?string $first, ?string $last): array
     {
         return '' === $dates ? [] : [['act' => (string) $first], ['text' => $dates], ['act' => (string) $last]];
     }

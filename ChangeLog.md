@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.10.0
+
+Unions between relatives, drawn with the records proving them
+
+- Page `genealogy_implexes` listing the unions whose spouses were already related by blood, the closest ties first, offered to menus and cards (07/12/2026)
+- `Implexes` finding those unions from the kinship of each couple (07/12/2026)
+- `ImplexLayout` laying out a union between relatives once, drawn as SVG on the page and as PDF by `ImplexPdf` (07/12/2026)
+- `ImplexProofs` listing the records proving each link, on the page and in the PDF (07/12/2026)
+- `ChartStore::implex()` and route `genealogy_implex_pdf` keeping and opening that drawing until the next import (07/12/2026)
+- `Kinship` telling a tie through one common ancestor only as half, shown on the kinship page (07/12/2026)
+- MCP `genealogy_implexes`, and `half` in MCP `genealogy_kinship` (07/12/2026)
+- The unions between relatives telling the member how each spouse is related to them, with the path (07/12/2026)
+- `Kinship` naming as common ancestors the parents both lines' heads share, however each was reached (07/12/2026)
+- Charts and their previews kept per language, named after it (07/12/2026)
+- `ChartStore::purge()` removing at each preparation the charts of a former import (07/12/2026)
+- `PreviewStore::purge()` removing at each preparation the chart previews named before the languages (07/12/2026)
+- MCP `genealogy_implexes` kept until the next import (07/12/2026)
+
 ## v1.9.0
 
 Missing sources of every generation on their own page, today in one card

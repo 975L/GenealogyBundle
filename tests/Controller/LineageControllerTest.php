@@ -11,12 +11,16 @@
 namespace c975L\GenealogyBundle\Tests\Controller;
 
 use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Controller\LineageController;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Repository\AccountRepository;
 use c975L\GenealogyBundle\Repository\PersonRepository;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
+use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
+use c975L\UiBundle\Service\PrivateFileResponseFactoryInterface;
 use Doctrine\ORM\EntityManager;
 use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -24,16 +28,20 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 use Symfony\Component\DependencyInjection\Container;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Twig\Environment;
 
-// The kinship of a person with the member by default, with the person chosen otherwise, the search alone on the member's own sheet or for someone unknown; an unknown person answering 404
+// The kinship of a person with the member by default, with the person chosen otherwise, the search alone on the member's own sheet or for someone unknown; an unknown person answering 404; the unions of relatives, the drawing of each, none for a union of strangers
 #[RequiresPhpExtension('pdo_sqlite')]
 class LineageControllerTest extends TestCase
 {
+    use KinshipTreeTrait;
+
     private EntityManager $entityManager;
 
     // What the page was drawn with
@@ -68,6 +76,28 @@ class LineageControllerTest extends TestCase
     {
         $this->expectException(NotFoundHttpException::class);
         $this->kinship(1, 'I999');
+    }
+
+    public function testTheUnionsOfRelatives(): void
+    {
+        $this->assertSame('@c975LGenealogy/lineage/implexes.html.twig', $this->controller(1)->implexes()->getContent());
+    }
+
+    public function testTheDrawingOfAUnionOfRelatives(): void
+    {
+        $folder = sys_get_temp_dir() . '/genealogy-implexes-' . bin2hex(random_bytes(4));
+        $this->entityManager = $this->kinshipTree();
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $folder);
+        $files = $this->createStub(PrivateFileResponseFactoryInterface::class);
+        $files->method('createInlineResponse')->willReturnCallback(static fn (string $path, ?string $name): BinaryFileResponse => new BinaryFileResponse($path, headers: ['X-Name' => (string) $name]));
+        try {
+            $response = $this->controller(1)->implexPdf($chartStore, $files, 'F8');
+            $this->assertSame('implexe-F8.pdf', $response->headers->get('X-Name'));
+            $this->expectException(NotFoundHttpException::class);
+            $this->controller(1)->implexPdf($chartStore, $files, 'F5');
+        } finally {
+            new Filesystem()->remove($folder);
+        }
     }
 
     public function testTheAncestorMap(): void

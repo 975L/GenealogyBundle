@@ -1,0 +1,56 @@
+0 HEAD
+1 SOUR Generic
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Item /One/
+1 SEX M
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Item /Two/
+1 SEX F
+1 FAMS @F1@
+1 FAMS @F2@
+0 @I3@ INDI
+1 NAME Item /Three/
+1 SEX M
+1 FAMC @F1@
+1 FAMS @F3@
+0 @I4@ INDI
+1 NAME Item /Four/
+1 SEX F
+1 FAMC @F1@
+1 FAMS @F4@
+0 @I5@ INDI
+1 NAME Item /Five/
+1 SEX M
+1 FAMS @F2@
+0 @I6@ INDI
+1 NAME Item /Six/
+1 SEX M
+1 FAMC @F2@
+1 FAMS @F4@
+0 @I7@ INDI
+1 NAME Item /Seven/
+1 SEX F
+1 FAMC @F3@
+0 @I8@ INDI
+1 NAME Item /Eight/
+1 SEX M
+1 FAMC @F4@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 CHIL @I4@
+0 @F2@ FAM
+1 HUSB @I5@
+1 WIFE @I2@
+1 CHIL @I6@
+0 @F3@ FAM
+1 HUSB @I3@
+1 CHIL @I7@
+0 @F4@ FAM
+1 HUSB @I6@
+1 WIFE @I4@
+1 CHIL @I8@
+0 TRLR

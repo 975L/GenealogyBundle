@@ -20,6 +20,7 @@ use c975L\GenealogyBundle\Service\FamilyCircle;
 use c975L\GenealogyBundle\Service\PersonSearch;
 use c975L\GenealogyBundle\Service\PlaceDirectory;
 use c975L\GenealogyBundle\Service\TreeCalendar;
+use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -35,6 +36,8 @@ use Twig\TwigFunction;
 #[RequiresPhpExtension('pdo_sqlite')]
 class MembersPagesTest extends TestCase
 {
+    use KinshipTreeTrait;
+
     private EntityManager $entityManager;
 
     private Environment $twig;
@@ -219,6 +222,49 @@ class MembersPagesTest extends TestCase
         $choosing = $this->twig->render('@c975LGenealogy/lineage/kinship.html.twig', ['person' => $this->person('I5'), 'other' => null, 'query' => 'petit']);
         $this->assertStringNotContainsString('genealogy-kinship__tie', $choosing);
         $this->assertStringContainsString('href="/genealogy_kinship/I5/I7"', $choosing);
+    }
+
+    // The unions of relatives: a section per union with its tie, half when it goes through one ancestor only, its drawing with the PDF to download and the records proving each link; a sentence when there is none
+    public function testTheUnionsOfRelatives(): void
+    {
+        $html = TestTwig::create(null, $this->kinshipTree())->render('@c975LGenealogy/lineage/implexes.html.twig');
+
+        $this->assertSame(2, substr_count($html, 'Item EIGHT est le cousin germain de'));
+        $this->assertSame(1, substr_count($html, 'Demi-parenté'));
+        $this->assertStringContainsString('01/01/1900', $html);
+        $this->assertSame(2, substr_count($html, '<svg class="genealogy-implex__drawing"'));
+        $this->assertStringContainsString('href="/genealogy_implex_pdf/F8" target="_blank"', $html);
+        $this->assertStringContainsString('href="https://example.test/genealogy_person/I1"', $html);
+        $this->assertStringContainsString('Naissance de Item FIFTEEN, fille de Item SIX et de Item SIXTEEN', $html);
+        $this->assertStringContainsString('Mariage de Item EIGHT et de Item FIFTEEN, 01/01/1900 :', $html);
+        $this->assertStringContainsString('acte à trouver', $html);
+
+        $none = $this->twig->render('@c975LGenealogy/lineage/implexes.html.twig');
+        $this->assertStringContainsString('Aucune union de l&#039;arbre', $none);
+    }
+
+    // How the spouses of each union are related to the member reading, out of the cached union: never to a visitor, nor to the spouse themselves
+    public function testTheUnionsOfRelativesTellTheMemberTheirTie(): void
+    {
+        $tree = $this->kinshipTree();
+        $twig = TestTwig::create(null, $tree);
+        $people = $tree->getRepository(Person::class);
+        $twig->addGlobal('test_me', null);
+        $this->assertStringNotContainsString('genealogy-person__kinship', $twig->render('@c975LGenealogy/lineage/implexes.html.twig'));
+
+        $twig->addGlobal('test_me', $people->findOneBy(['xref' => 'I1']));
+        $ancestor = $twig->render('@c975LGenealogy/lineage/implexes.html.twig');
+        $this->assertStringContainsString('Votre lien avec Item FIFTEEN : ', $ancestor);
+        $this->assertStringContainsString('<a href="/genealogy_kinship/I15">voir le chemin</a>', $ancestor);
+        $this->assertSame(2, substr_count($ancestor, 'Votre lien avec Item EIGHT : '));
+
+        $twig->addGlobal('test_me', $people->findOneBy(['xref' => 'I8']));
+        $spouse = $twig->render('@c975LGenealogy/lineage/implexes.html.twig');
+        $this->assertStringNotContainsString('Votre lien avec Item EIGHT', $spouse);
+        $this->assertStringContainsString('Votre lien avec Item FIFTEEN : ', $spouse);
+
+        $twig->addGlobal('test_me', null);
+        $this->assertStringNotContainsString('genealogy-person__kinship', $twig->render('@c975LGenealogy/lineage/implexes.html.twig'));
     }
 
     // The ancestor map: a point per birthplace, then the ancestors generation after generation with their place

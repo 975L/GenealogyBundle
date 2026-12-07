@@ -11,11 +11,13 @@
 namespace c975L\GenealogyBundle\Controller;
 
 use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Repository\AccountRepository;
 use c975L\GenealogyBundle\Repository\PersonRepository;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
+use c975L\UiBundle\Service\PrivateFileResponseFactoryInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,7 +27,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// What links a person to the others: their kinship with another person, the member by default, and the places their ancestors came from
+// What links a person to the others: their kinship with another person, the member by default, the unions of spouses already related by blood, and the places their ancestors came from
 #[IsGranted('ROLE_USER')]
 class LineageController extends AbstractController
 {
@@ -56,6 +58,31 @@ class LineageController extends AbstractController
             'other' => $other,
             'query' => $request->query->getString('qui'),
         ]);
+    }
+
+    // IMPLEXES - the unions of spouses already related by blood, the closest ties first, each with its common ancestors, the two lines down to the spouses and its drawing
+    #[Route(
+        path: '/implexes',
+        name: 'genealogy_implexes',
+        methods: ['GET']
+    )]
+    public function implexes(): Response
+    {
+        return $this->render('@c975LGenealogy/lineage/implexes.html.twig');
+    }
+
+    // IMPLEX PDF - the drawing of a union of spouses related by blood, drawn the first time it is asked for after an import
+    #[Route(
+        path: '/implexes/{xref}.pdf',
+        name: 'genealogy_implex_pdf',
+        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        methods: ['GET']
+    )]
+    public function implexPdf(ChartStore $chartStore, PrivateFileResponseFactoryInterface $privateFileResponseFactory, string $xref): Response
+    {
+        $chart = $chartStore->implex($xref) ?? throw $this->createNotFoundException('Union not found');
+
+        return $privateFileResponseFactory->createInlineResponse($chart, ChartStore::IMPLEX . '-' . $xref . '.pdf') ?? throw $this->createNotFoundException();
     }
 
     // ANCESTOR MAP - the birthplaces of the ancestors of a person on a map, then generation after generation

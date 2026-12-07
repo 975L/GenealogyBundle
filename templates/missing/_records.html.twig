@@ -10,7 +10,7 @@
             <div class="card-body">
                 {% for person in record.people %}
                     <p class="genealogy-missing__person">{{ component('c975LGenealogy:Person:Name', {person: person}) }}</p>
-                    {% if record.tie %}<p class="genealogy-missing__tie">{{ 'chart.kinship_yours'|trans({'%relation%': genealogy_kinship_key(record.tie.relation, person)|trans(record.tie.parameters)}) }} · <a href="{{ path('genealogy_kinship', {xref: person.xref}) }}">{{ 'chart.kinship_see_path'|trans }}</a></p>{% endif %}
+                    {% if record.tie %}{{ include('@c975LGenealogy/lineage/_yours.html.twig', {key: genealogy_kinship_key(record.tie.relation, person), parameters: record.tie.parameters, xref: person.xref, class: 'genealogy-missing__tie'}) }}{% endif %}
                 {% endfor %}
                 {% if record.event and record.event.place %}<p>{{ record.event.place.name }}</p>{% endif %}
                 <a class="btn btn-primary genealogy-missing__tell" role="button" href="{{ path('genealogy_missing_source_tell', {xref: record.xref, kind: record.kind}) }}">{{ 'label.genealogy_missing_tell'|trans }}</a>

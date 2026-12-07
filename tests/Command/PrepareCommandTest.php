@@ -10,6 +10,9 @@
 
 namespace c975L\GenealogyBundle\Tests\Command;
 
+use c975L\GenealogyBundle\Book\BookStore;
+use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Command\PrepareCommand;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Gedcom\ImportReport;
@@ -18,6 +21,7 @@ use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\PreparationRequest;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
@@ -28,10 +32,11 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Tester\CommandTester;
+use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
 
-// The inbox imported, then the thumbnails and the books prepared once after each import or drop, again with --all, never while another preparation runs
+// The inbox imported, then the charts of a former import removed and the thumbnails and the books prepared once after each import or drop, again with --all, never while another preparation runs
 #[RequiresPhpExtension('pdo_sqlite')]
 class PrepareCommandTest extends TestCase
 {
@@ -52,6 +57,10 @@ class PrepareCommandTest extends TestCase
 
     private bool $refused = false;
 
+    private string $folder;
+
+    private ChartStore $chartStore;
+
     protected function setUp(): void
     {
         $this->entityManager = TestEntityManager::create();
@@ -64,8 +73,61 @@ class PrepareCommandTest extends TestCase
         $gedcomStore->method('importDropped')->willReturnCallback(fn (): ?ImportReport => $this->refused ? throw new InvalidGedcomException('Not a GEDCOM.') : $this->dropped);
         $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), $this->lockFactory);
         $this->treeCache = new TagAwareAdapter(new ArrayAdapter());
-        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest, new TreeCacheInvalidator($this->treeCache)));
+        $this->folder = sys_get_temp_dir() . '/genealogy-prepare-' . bin2hex(random_bytes(4));
+        $this->chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $this->folder);
+        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest, new TreeCacheInvalidator($this->treeCache), $this->chartStore, new PreviewStore($this->chartStore, $this->createStub(BookStore::class), $this->folder . '/apercus')));
         $this->tester = new CommandTester($application->find('c975l:genealogy:prepare'));
+    }
+
+    protected function tearDown(): void
+    {
+        new Filesystem()->remove($this->folder);
+    }
+
+    // The charts of every person, language and union drawn before the last import removed, an old name without its language too, the current ones and the books left alone
+    public function testTheChartsOfAFormerImportAreRemoved(): void
+    {
+        $this->import();
+        $former = $this->chartStore->fingerprint();
+        $this->import();
+        $current = $this->chartStore->fingerprint();
+        $stale = ['roue-I1-fr-' . $former . '.pdf', 'ascendants-a4-I2-en-' . $former . '.pdf', 'implexe-F8-' . $former . '.pdf'];
+        $kept = ['roue-I1-fr-' . $current . '.pdf', 'implexe-F8-es-' . $current . '.pdf', 'I1-' . $former . '.pdf'];
+        new Filesystem()->mkdir($this->folder);
+        foreach ([...$stale, ...$kept] as $file) {
+            touch($this->folder . '/' . $file);
+        }
+
+        $this->tester->execute([]);
+
+        foreach ($stale as $file) {
+            $this->assertFileDoesNotExist($this->folder . '/' . $file);
+        }
+        foreach ($kept as $file) {
+            $this->assertFileExists($this->folder . '/' . $file);
+        }
+    }
+
+    // The previews of the charts named before the languages removed, those named after their language and the covers of the books left alone
+    public function testThePreviewsNamedBeforeTheLanguagesAreRemoved(): void
+    {
+        $this->import();
+        $hex = str_repeat('a', 16);
+        $stale = ['roue-I1-' . $hex . '.webp', 'ascendants-a4-I2-' . $hex . '.webp', 'sablier-I3-' . $hex . '.jpg'];
+        $kept = ['roue-I1-fr-' . $hex . '.webp', 'ascendants-a4-I2-en-' . $hex . '.webp', 'livre-I1-' . $hex . '.webp'];
+        new Filesystem()->mkdir($this->folder . '/apercus');
+        foreach ([...$stale, ...$kept] as $file) {
+            touch($this->folder . '/apercus/' . $file);
+        }
+
+        $this->tester->execute([]);
+
+        foreach ($stale as $file) {
+            $this->assertFileDoesNotExist($this->folder . '/apercus/' . $file);
+        }
+        foreach ($kept as $file) {
+            $this->assertFileExists($this->folder . '/apercus/' . $file);
+        }
     }
 
     // A whole preparation forgets what the pages and books kept of the tree, a preparation after an import leaving it to the import

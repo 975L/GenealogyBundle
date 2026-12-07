@@ -158,6 +158,20 @@
   font-size: 1.25rem;
 }
 
+.genealogy-implex__drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+.genealogy-implex__drawing a:hover text {
+  text-decoration: underline;
+}
+
+.genealogy-implex__proofs {
+  padding-left: 1.2rem;
+}
+
 .genealogy-generation--1 {
   --genealogy-generation: #c0392b;
 }

@@ -20,7 +20,7 @@ class LinkableRouteProviderTest extends TestCase
     {
         $routes = new LinkableRouteProvider()->getLinkableRoutes();
 
-        $this->assertSame(['genealogy_my_sheet', 'genealogy_explore', 'genealogy_surnames', 'genealogy_places', 'genealogy_search', 'genealogy_agenda', 'genealogy_documents', 'genealogy_missing_sources'], array_keys($routes));
+        $this->assertSame(['genealogy_my_sheet', 'genealogy_explore', 'genealogy_surnames', 'genealogy_places', 'genealogy_search', 'genealogy_agenda', 'genealogy_documents', 'genealogy_missing_sources', 'genealogy_implexes'], array_keys($routes));
         $this->assertSame(['label' => 'label.genealogy_places', 'translation_domain' => 'genealogy'], $routes['genealogy_places']);
     }
 }

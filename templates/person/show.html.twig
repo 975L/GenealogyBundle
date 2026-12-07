@@ -13,7 +13,7 @@
                 {% set me = genealogy_me() %}
                 {% set tie = me and me.xref != person.xref ? genealogy_kinship_with(person.xref, me.xref) : null %}
                 {% if tie and tie.relation != 'none' %}
-                    <p class="genealogy-person__kinship">{{ 'chart.kinship_yours'|trans({'%relation%': genealogy_kinship_key(tie.relation, person)|trans(tie.parameters)}) }} · <a href="{{ path('genealogy_kinship', {xref: person.xref}) }}">{{ 'chart.kinship_see_path'|trans }}</a></p>
+                    {{ include('@c975LGenealogy/lineage/_yours.html.twig', {key: tie.key, parameters: tie.parameters, xref: person.xref, class: 'genealogy-person__kinship'}) }}
                 {% endif %}
                 {# On the member's own sheet, the way to say they are someone else #}
                 {% if me?.xref == person.xref %}<p class="genealogy-me__tie">{{ 'label.genealogy_tied_to'|trans({'%name%': person.fullName}) }} <a href="{{ path('genealogy_my_sheet', {changer: 1}) }}" rel="nofollow">{{ 'label.genealogy_change_tie'|trans }}</a></p>{% endif %}
