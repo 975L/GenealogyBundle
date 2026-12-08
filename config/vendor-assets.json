@@ -1,0 +1,40 @@
+[
+    {
+        "name": "3d-force-graph",
+        "version": "1.80.2",
+        "scope": "runtime",
+        "license": "MIT",
+        "home": "https://github.com/vasturiano/3d-force-graph",
+        "marker": "Version %version% 3d-force-graph",
+        "api": [
+            "graphData",
+            "nodeThreeObject",
+            "cameraPosition",
+            "graph2ScreenCoords",
+            "linkDirectionalParticles",
+            "onNodeClick"
+        ],
+        "files": {
+            "public/js/3d-force-graph.min.js": "https://cdn.jsdelivr.net/npm/3d-force-graph@%version%/dist/3d-force-graph.min.js"
+        },
+        "sha256": null
+    },
+    {
+        "name": "three",
+        "version": "0.186.0",
+        "scope": "runtime",
+        "license": "MIT",
+        "home": "https://threejs.org",
+        "marker": null,
+        "api": [
+            "BoxGeometry",
+            "SphereGeometry",
+            "OctahedronGeometry",
+            "MeshLambertMaterial"
+        ],
+        "files": {
+            "public/js/three.core.min.js": "https://cdn.jsdelivr.net/npm/three@%version%/build/three.core.min.js"
+        },
+        "sha256": "f3556fb8c9aff8fc6f8e090b918ae5d4e6b45152afb93815002d3319d875cdec"
+    }
+]

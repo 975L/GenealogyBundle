@@ -11,14 +11,18 @@
 namespace c975L\GenealogyBundle\Tests\Controller;
 
 use c975L\GenealogyBundle\Controller\TreeController;
+use c975L\GenealogyBundle\Service\TreeGraph;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 use Symfony\Component\DependencyInjection\Container;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-// The tree around a person drawn as an SVG, every box opening the tree around its own person, and no tree around someone unknown
+// The tree around a person drawn as an SVG, every box opening the tree around its own person, the whole tree in 3D and its data, and no tree around someone unknown
 #[RequiresPhpExtension('pdo_sqlite')]
 class TreeControllerTest extends TestCase
 {
@@ -47,6 +51,42 @@ class TreeControllerTest extends TestCase
     {
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->tree('I999');
+    }
+
+    // The 3D tree is a page the browser draws on: the person in the centre, where the data is read and the scripts drawing it
+    public function testTheTreeIn3dAroundAPerson(): void
+    {
+        $html = (string) $this->controller()->tree3d('I1')->getContent();
+
+        $this->assertStringContainsString('data-root="I1"', $html);
+        $this->assertStringContainsString('data-data-url="/genealogy_tree_3d_data/"', $html);
+        $this->assertStringContainsString('js/3d-force-graph.min.js', $html);
+        $this->assertStringContainsString('type="module"', $html);
+        $this->assertStringContainsString('Ascendants et descendants', $html);
+    }
+
+    public function testNoTreeIn3dAroundSomeoneUnknown(): void
+    {
+        $this->expectException(NotFoundHttpException::class);
+        $this->controller()->tree3d('I999');
+    }
+
+    // The data of the whole tree, private, answered "not modified" to a browser holding it already
+    public function testTheDataOfTheTreeIn3d(): void
+    {
+        $entityManager = TestEntityManager::withDemoTree();
+        $graph = new TreeGraph($entityManager, new TagAwareAdapter(new ArrayAdapter()));
+        $response = $this->controller()->tree3dData($graph, new Request());
+        $data = json_decode((string) $response->getContent(), true);
+
+        $this->assertSame(200, $response->getStatusCode());
+        $this->assertTrue($response->headers->hasCacheControlDirective('private'));
+        $this->assertContains('I1', array_column($data['people'], 0));
+        $this->assertNotEmpty($data['families']);
+
+        $request = new Request();
+        $request->headers->set('If-None-Match', (string) $response->getEtag());
+        $this->assertSame(304, $this->controller()->tree3dData($graph, $request)->getStatusCode());
     }
 
     private function controller(): TreeController

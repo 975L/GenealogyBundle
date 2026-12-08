@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.13.0
+
+The whole tree in 3D around a person
+
+- Route `genealogy_tree_3d` drawing in the browser the ancestors on a cone above the person and their descendants below, men as cubes and women as spheres, coloured by branch or by sex (08/12/2026)
+- Every name shown as the camera comes near, a person found by name, a branch singled out, the view moved by the arrows, the tree laid out again around anyone (08/12/2026)
+- Route `genealogy_tree_3d_data` and `TreeGraph` giving every person and family, kept until the next import (08/12/2026)
+- A « 3D tree » button among the documents of the sheet, and `tree_3d` in the MCP `genealogy_person_documents` (08/12/2026)
+- 3d-force-graph 1.80.2 and the core of three.js 0.186.0 served by the bundle, `config/vendor-assets.json`, `bin/vendor-assets.sh` and `VendorAssetsTest` (08/12/2026)
+
 ## v1.12.0
 
 The book of a person complete: their sources, every record with its transcription

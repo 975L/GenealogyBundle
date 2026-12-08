@@ -3,6 +3,16 @@
         "date": "2026-12-08",
         "description": [
             {
+                "en": "Genealogy: « 3D tree », among the documents of each sheet, shows the whole tree in 3D: the ancestors on a cone above the person, the descendants below, men as cubes and women as spheres, each branch in its colour; turn it, zoom, find someone and centre the tree on them.",
+                "fr": "Généalogie : « Arbre en 3D », parmi les documents de chaque fiche, montre tout l'arbre en 3D : les ancêtres en cône au-dessus de la personne, les descendants en dessous, les hommes en cubes et les femmes en sphères, chaque branche dans sa couleur ; on le fait tourner, on zoome, on cherche quelqu'un et on centre l'arbre sur lui.",
+                "es": "Genealogía: « Árbol en 3D », entre los documentos de cada ficha, muestra todo el árbol en 3D: los antepasados en un cono sobre la persona, los descendientes debajo, los hombres en cubos y las mujeres en esferas, cada rama en su color; se gira, se acerca, se busca a alguien y se centra el árbol en él."
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "description": [
+            {
                 "en": "Genealogy: the book of a person is now complete: after their life, it lists their sources, then their photos, then every record of them and of their unions, each with its transcription.",
                 "fr": "Généalogie : le livre d'une personne est désormais complet : après sa vie, il donne ses sources, puis ses photos, puis chacun de ses actes et de ceux de ses unions, avec sa transcription.",
                 "es": "Genealogía: el libro de una persona ahora está completo: tras su vida, da sus fuentes, luego sus fotos y luego cada una de sus actas y de las de sus uniones, con su transcripción."
