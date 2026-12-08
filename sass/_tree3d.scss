@@ -10,6 +10,30 @@
     flex: 1 1 16rem;
 }
 
+// The full screen button hidden until the script knows the browser can, its button display overriding the attribute otherwise
+.genealogy-tree3d__tools [hidden] {
+    display: none;
+}
+
+// The tree and its tools filling the screen, the stage taking all the height left
+.genealogy-tree3d__frame:fullscreen {
+    display: flex;
+    flex-direction: column;
+    padding: .5rem;
+    background: #070b1a;
+}
+
+.genealogy-tree3d__frame:fullscreen .genealogy-tree3d__tools {
+    margin: 0 0 .5rem;
+}
+
+.genealogy-tree3d__frame:fullscreen .genealogy-tree3d__stage {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    border-radius: 0;
+}
+
 .genealogy-tree3d__stage {
     position: relative;
     height: 75vh;
@@ -27,7 +51,9 @@
     inset: 0;
 }
 
+// The names laid out apart from the page, a name shown or hidden never laying out the rest again
 .genealogy-tree3d__labels {
+    contain: strict;
     pointer-events: none;
     overflow: hidden;
 }

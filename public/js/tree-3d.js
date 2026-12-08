@@ -11,12 +11,13 @@ const fail = () => {
 };
 
 // three.js from its versioned url given by the template, AssetMapper not rewriting a relative import outside the importmap
-const {BoxGeometry, Mesh, MeshLambertMaterial, OctahedronGeometry, SphereGeometry} = await import(stage.dataset.threeUrl).catch((error) => {
+const {BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, LineBasicMaterial, LineSegments, Mesh, MeshLambertMaterial, OctahedronGeometry, SphereGeometry} = await import(stage.dataset.threeUrl).catch((error) => {
     fail();
     throw error;
 });
 
-// The colours of the eight branches (Sosa 8 to 15), of the close family, of the unrelated and of a branch put aside
+// The colours of the background, of the eight branches (Sosa 8 to 15), of the close family, of the unrelated and of a branch put aside
+const BACKGROUND = '#070b1a';
 const COLOURS = ['#4fc3f7', '#81c784', '#ff8a65', '#ba68c8', '#4db6ac', '#f06292', '#dce775', '#9575cd'];
 const CLOSE = '#f5c542';
 const UNRELATED = '#8a8fa3';
@@ -176,8 +177,8 @@ function legend() {
     box.hidden = false;
 }
 
-// Men as cubes, women as spheres, anyone else as a diamond, each geometry and colour made once
-const shapes = {M: new BoxGeometry(1.5, 1.5, 1.5), F: new SphereGeometry(1, 20, 14), U: new OctahedronGeometry(1.1)};
+// Men as cubes, women as light spheres, anyone else as a diamond, each geometry and colour made once
+const shapes = {M: new BoxGeometry(1.5, 1.5, 1.5), F: new SphereGeometry(1, 12, 8), U: new OctahedronGeometry(1.1)};
 const paints = {};
 const paint = (hex) => (paints[hex] ??= new MeshLambertMaterial({color: hex}));
 function shape(node) {
@@ -187,11 +188,32 @@ function shape(node) {
     return mesh;
 }
 
-// The shapes and links painted again after a change of colour, branch or person chosen
+// The links of the view drawn as one set of segments, a single draw for them all, each colour blended into the background as an opacity would
+const web = new LineSegments(new BufferGeometry(), new LineBasicMaterial({vertexColors: true}));
+const tint = (hex, alpha) => new Color(BACKGROUND).lerp(new Color(hex), alpha);
+function weave() {
+    const points = [];
+    const colours = [];
+    for (const l of graph.graphData().links) {
+        const [from, to] = [people[l.s], people[l.t]];
+        const c = !lit(to) ? tint('#3c466e', 0.1) : l.spouse ? tint(CLOSE, 0.4) : tint(hexOf(to), 0.75);
+        points.push(from.x, from.y, from.z, to.x, to.y, to.z);
+        colours.push(c.r, c.g, c.b, c.r, c.g, c.b);
+    }
+    web.geometry.dispose();
+    web.geometry = new BufferGeometry();
+    web.geometry.setAttribute('position', new Float32BufferAttribute(points, 3));
+    web.geometry.setAttribute('color', new Float32BufferAttribute(colours, 3));
+}
+
+// The shapes and links painted again after a change of colour, branch or person chosen, the library drawing only the links of the person chosen, with their particles
 function refresh() {
+    const near = (l) => null !== selected && [l.s, l.t].includes(selected);
     graph.nodeThreeObject(shape)
-        .linkColor((l) => (!lit(l.target.person ?? people[l.target]) ? 'rgba(60,70,110,.12)' : l.spouse ? 'rgba(245,197,66,.5)' : hexOf(l.target.person ?? people[l.target])))
-        .linkDirectionalParticles((l) => (selected && [l.source.id, l.target.id].includes(selected) ? 3 : 0));
+        .linkVisibility(near)
+        .linkColor((l) => (!lit(people[l.t]) ? 'rgba(60,70,110,.12)' : l.spouse ? 'rgba(245,197,66,.5)' : hexOf(people[l.t])))
+        .linkDirectionalParticles((l) => (near(l) ? 3 : 0));
+    weave();
 }
 
 // The people of the view chosen: the ancestors and descendants of the person in the centre, or everyone
@@ -220,12 +242,14 @@ function relabel() {
     dirty = true;
 }
 
-// Each name over its shape, a name drawn first keeping its place: those it would cover show as the camera comes nearer
+// Each name over its shape, a name drawn first keeping its place: those it would cover show as the camera comes nearer; the size of the box read once, a name shown or hidden only when that changes, so that the page is laid out once a frame and not once a name
 function drawLabels() {
     const box = part('labels');
     const camera = graph.camera().position;
     const target = graph.controls().target;
-    const seen = [camera.x, camera.y, camera.z, target.x, target.y, target.z, box.clientWidth, box.clientHeight].join();
+    const width = box.clientWidth;
+    const height = box.clientHeight;
+    const seen = [camera.x, camera.y, camera.z, target.x, target.y, target.z, width, height].join();
     if (!dirty && seen === lastView) {
         requestAnimationFrame(drawLabels);
 
@@ -247,13 +271,15 @@ function drawLabels() {
             const c = graph.graph2ScreenCoords(p.x, p.y, p.z);
             const x = c.x + 7;
             const row = Math.round(c.y / 14);
-            free = x < box.clientWidth && x + widths[k] > 0 && c.y > 0 && c.y < box.clientHeight && ![row - 1, row, row + 1].some((r) => (rows.get(r) ?? []).some(([a, b]) => x < b && x + widths[k] > a));
+            free = x < width && x + widths[k] > 0 && c.y > 0 && c.y < height && ![row - 1, row, row + 1].some((r) => (rows.get(r) ?? []).some(([a, b]) => x < b && x + widths[k] > a));
             if (free) {
                 rows.set(row, [...(rows.get(row) ?? []), [x, x + widths[k]]]);
                 el.style.transform = `translate(${Math.round(x)}px,${Math.round(c.y - 7)}px)`;
             }
         }
-        el.hidden = !free;
+        if (el.hidden === free) {
+            el.hidden = !free;
+        }
     });
     requestAnimationFrame(drawLabels);
 }
@@ -355,19 +381,30 @@ function start(tree) {
     }
     document.getElementById('genealogy-tree3d-names').innerHTML = all.map((p) => `<option value="${escape(label(p))}">`).join('');
     graph = globalThis.ForceGraph3D()(part('canvas'))
-        .backgroundColor('#070b1a')
+        .backgroundColor(BACKGROUND)
         .nodeLabel((n) => escape(label(n.person)))
         .linkWidth((l) => (l.spouse ? 0.4 : 0.8))
         .linkOpacity(0.75)
         .linkDirectionalParticleWidth(2)
         .onNodeClick((n) => show(n.id))
         .cooldownTicks(1);
+    graph.scene().add(web);
     new ResizeObserver(() => graph.width(stage.clientWidth).height(stage.clientHeight)).observe(stage);
     part('status').hidden = true;
     center(people[centre] ? centre : all[0].id, false);
     drawLabels();
 }
 
+// The tree and its tools filling the screen, the button hidden where the browser cannot and naming the way back once there
+const frame = part('frame');
+const toggle = part('fullscreen');
+toggle.hidden = !document.fullscreenEnabled;
+toggle.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : frame.requestFullscreen()).catch(() => null));
+document.addEventListener('fullscreenchange', () => {
+    const full = document.fullscreenElement === frame;
+    toggle.textContent = full ? labels.windowed : labels.fullscreen;
+    toggle.setAttribute('aria-pressed', String(full));
+});
 part('search').addEventListener('change', (event) => {
     const found = Object.values(people).find((p) => label(p) === event.target.value);
     if (found) {

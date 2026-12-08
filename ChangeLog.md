@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.15.0
+
+The 3D tree smooth to turn and full screen
+
+- The names of the 3D tree laid out once a frame, the page no longer frozen while it loads (08/12/2026)
+- The links of the 3D tree drawn as one set of lines, those of the person chosen alone by 3d-force-graph, and lighter spheres, halving what is drawn each frame (08/12/2026)
+- A button putting the 3D tree and its tools full screen, hidden where the browser cannot (08/12/2026)
+
 ## v1.14.1
 
 The 3D tree loading three.js from its versioned url

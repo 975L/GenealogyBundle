@@ -1678,6 +1678,10 @@
                 <source>label.genealogy_tree3d_failed</source>
                 <target>L'arbre n'a pas pu être chargé.</target>
             </trans-unit>
+            <trans-unit id="06jmUZi">
+                <source>label.genealogy_tree3d_fullscreen</source>
+                <target>Plein écran</target>
+            </trans-unit>
             <trans-unit id="_c8C3Ia">
                 <source>label.genealogy_tree3d_help</source>
                 <target>Les ancêtres en cône au-dessus, les descendants en dessous, une génération par étage ; les hommes en cubes, les femmes en sphères. Glissez pour tourner, molette pour zoomer, flèches ou clic droit glissé pour vous déplacer, clic sur une personne pour sa fiche, sur une branche pour l'isoler.</target>
@@ -1749,6 +1753,10 @@
             <trans-unit id="glRACaW">
                 <source>label.genealogy_tree3d_view_lineage</source>
                 <target>Ascendants et descendants</target>
+            </trans-unit>
+            <trans-unit id="tch9D_b">
+                <source>label.genealogy_tree3d_windowed</source>
+                <target>Quitter le plein écran</target>
             </trans-unit>
             <trans-unit id="1HLynuT">
                 <source>label.genealogy_tree_chart</source>

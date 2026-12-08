@@ -369,6 +369,28 @@
   flex: 1 1 16rem;
 }
 
+.genealogy-tree3d__tools [hidden] {
+  display: none;
+}
+
+.genealogy-tree3d__frame:fullscreen {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  background: #070b1a;
+}
+
+.genealogy-tree3d__frame:fullscreen .genealogy-tree3d__tools {
+  margin: 0 0 0.5rem;
+}
+
+.genealogy-tree3d__frame:fullscreen .genealogy-tree3d__stage {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  border-radius: 0;
+}
+
 .genealogy-tree3d__stage {
   position: relative;
   height: 75vh;
@@ -387,6 +409,7 @@
 }
 
 .genealogy-tree3d__labels {
+  contain: strict;
   pointer-events: none;
   overflow: hidden;
 }

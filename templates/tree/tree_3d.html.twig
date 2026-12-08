@@ -10,49 +10,54 @@
         <div class="section-wrap">
             {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_tree3d_of'|trans({'%name%': person.fullName}), eyebrow: ''}) }}
             <p>{{ 'label.genealogy_tree3d_help'|trans }} <a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'label.genealogy_tree_open_sheet'|trans }}</a></p>
-            <div class="genealogy-tree3d__tools">
-                <input type="search" class="form-control" list="genealogy-tree3d-names" placeholder="{{ 'label.genealogy_tree3d_search'|trans }}" aria-label="{{ 'label.genealogy_tree3d_search'|trans }}" data-tree3d="search">
-                <datalist id="genealogy-tree3d-names"></datalist>
-                <select class="form-select" aria-label="{{ 'label.genealogy_tree3d_view'|trans }}" data-tree3d="view">
-                    <option value="lineage">{{ 'label.genealogy_tree3d_view_lineage'|trans }}</option>
-                    <option value="all">{{ 'label.genealogy_tree3d_view_all'|trans }}</option>
-                </select>
-                <select class="form-select" aria-label="{{ 'label.genealogy_tree3d_colour'|trans }}" data-tree3d="colour">
-                    <option value="branch">{{ 'label.genealogy_tree3d_colour_branch'|trans }}</option>
-                    <option value="sex">{{ 'label.genealogy_tree3d_colour_sex'|trans }}</option>
-                </select>
-                <button type="button" class="btn btn-secondary" data-tree3d="overview">{{ 'label.genealogy_tree3d_overview'|trans }}</button>
-                <button type="button" class="btn btn-secondary" data-tree3d="home">{{ 'label.genealogy_tree3d_home'|trans }}</button>
-            </div>
-            <div class="genealogy-tree3d__stage" data-tree3d="stage" tabindex="0"
-                data-root="{{ person.xref }}"
-                data-data-url="{{ path('genealogy_tree_3d_data') }}"
-                data-three-url="{{ asset('bundles/c975lgenealogy/js/three.core.min.js') }}"
-                data-person-url="{{ path('genealogy_person', {xref: person.xref}) }}"
-                data-labels="{{ {
-                    branches: 'label.genealogy_tree3d_branches'|trans,
-                    close: 'label.genealogy_tree3d_close_family'|trans,
-                    branch: 'label.genealogy_tree3d_branch'|trans,
-                    unrelated: 'label.genealogy_tree3d_unrelated'|trans,
-                    parents: 'label.genealogy_tree3d_parents'|trans,
-                    spouses: 'label.genealogy_tree3d_spouses'|trans,
-                    children: 'label.genealogy_tree3d_children'|trans,
-                    center: 'label.genealogy_tree3d_center'|trans,
-                    sheet: 'label.genealogy_tree_open_sheet'|trans,
-                    shut: 'label.genealogy_tree3d_shut'|trans,
-                    failed: 'label.genealogy_tree3d_failed'|trans,
-                }|json_encode }}">
-                <div class="genealogy-tree3d__canvas" data-tree3d="canvas"></div>
-                <div class="genealogy-tree3d__labels" data-tree3d="labels" aria-hidden="true"></div>
-                <p class="genealogy-tree3d__status" data-tree3d="status">{{ 'label.genealogy_tree3d_loading'|trans }}</p>
-                <aside class="genealogy-tree3d__panel genealogy-tree3d__legend" data-tree3d="legend" hidden></aside>
-                <aside class="genealogy-tree3d__panel genealogy-tree3d__card" data-tree3d="card" hidden></aside>
-                <nav class="genealogy-tree3d__pad" aria-label="{{ 'label.genealogy_tree3d_move'|trans }}" data-tree3d="pad">
-                    <button type="button" class="btn btn-secondary genealogy-tree3d__up" data-move="0,1" aria-label="{{ 'label.genealogy_tree3d_up'|trans }}">↑</button>
-                    <button type="button" class="btn btn-secondary genealogy-tree3d__left" data-move="-1,0" aria-label="{{ 'label.genealogy_tree3d_left'|trans }}">←</button>
-                    <button type="button" class="btn btn-secondary genealogy-tree3d__right" data-move="1,0" aria-label="{{ 'label.genealogy_tree3d_right'|trans }}">→</button>
-                    <button type="button" class="btn btn-secondary genealogy-tree3d__down" data-move="0,-1" aria-label="{{ 'label.genealogy_tree3d_down'|trans }}">↓</button>
-                </nav>
+            <div class="genealogy-tree3d__frame" data-tree3d="frame">
+                <div class="genealogy-tree3d__tools">
+                    <input type="search" class="form-control" list="genealogy-tree3d-names" placeholder="{{ 'label.genealogy_tree3d_search'|trans }}" aria-label="{{ 'label.genealogy_tree3d_search'|trans }}" data-tree3d="search">
+                    <datalist id="genealogy-tree3d-names"></datalist>
+                    <select class="form-select" aria-label="{{ 'label.genealogy_tree3d_view'|trans }}" data-tree3d="view">
+                        <option value="lineage">{{ 'label.genealogy_tree3d_view_lineage'|trans }}</option>
+                        <option value="all">{{ 'label.genealogy_tree3d_view_all'|trans }}</option>
+                    </select>
+                    <select class="form-select" aria-label="{{ 'label.genealogy_tree3d_colour'|trans }}" data-tree3d="colour">
+                        <option value="branch">{{ 'label.genealogy_tree3d_colour_branch'|trans }}</option>
+                        <option value="sex">{{ 'label.genealogy_tree3d_colour_sex'|trans }}</option>
+                    </select>
+                    <button type="button" class="btn btn-secondary" data-tree3d="overview">{{ 'label.genealogy_tree3d_overview'|trans }}</button>
+                    <button type="button" class="btn btn-secondary" data-tree3d="home">{{ 'label.genealogy_tree3d_home'|trans }}</button>
+                    <button type="button" class="btn btn-secondary" data-tree3d="fullscreen" aria-pressed="false" hidden>{{ 'label.genealogy_tree3d_fullscreen'|trans }}</button>
+                </div>
+                <div class="genealogy-tree3d__stage" data-tree3d="stage" tabindex="0"
+                    data-root="{{ person.xref }}"
+                    data-data-url="{{ path('genealogy_tree_3d_data') }}"
+                    data-three-url="{{ asset('bundles/c975lgenealogy/js/three.core.min.js') }}"
+                    data-person-url="{{ path('genealogy_person', {xref: person.xref}) }}"
+                    data-labels="{{ {
+                        branches: 'label.genealogy_tree3d_branches'|trans,
+                        close: 'label.genealogy_tree3d_close_family'|trans,
+                        branch: 'label.genealogy_tree3d_branch'|trans,
+                        unrelated: 'label.genealogy_tree3d_unrelated'|trans,
+                        parents: 'label.genealogy_tree3d_parents'|trans,
+                        spouses: 'label.genealogy_tree3d_spouses'|trans,
+                        children: 'label.genealogy_tree3d_children'|trans,
+                        center: 'label.genealogy_tree3d_center'|trans,
+                        sheet: 'label.genealogy_tree_open_sheet'|trans,
+                        shut: 'label.genealogy_tree3d_shut'|trans,
+                        failed: 'label.genealogy_tree3d_failed'|trans,
+                        fullscreen: 'label.genealogy_tree3d_fullscreen'|trans,
+                        windowed: 'label.genealogy_tree3d_windowed'|trans,
+                    }|json_encode }}">
+                    <div class="genealogy-tree3d__canvas" data-tree3d="canvas"></div>
+                    <div class="genealogy-tree3d__labels" data-tree3d="labels" aria-hidden="true"></div>
+                    <p class="genealogy-tree3d__status" data-tree3d="status">{{ 'label.genealogy_tree3d_loading'|trans }}</p>
+                    <aside class="genealogy-tree3d__panel genealogy-tree3d__legend" data-tree3d="legend" hidden></aside>
+                    <aside class="genealogy-tree3d__panel genealogy-tree3d__card" data-tree3d="card" hidden></aside>
+                    <nav class="genealogy-tree3d__pad" aria-label="{{ 'label.genealogy_tree3d_move'|trans }}" data-tree3d="pad">
+                        <button type="button" class="btn btn-secondary genealogy-tree3d__up" data-move="0,1" aria-label="{{ 'label.genealogy_tree3d_up'|trans }}">↑</button>
+                        <button type="button" class="btn btn-secondary genealogy-tree3d__left" data-move="-1,0" aria-label="{{ 'label.genealogy_tree3d_left'|trans }}">←</button>
+                        <button type="button" class="btn btn-secondary genealogy-tree3d__right" data-move="1,0" aria-label="{{ 'label.genealogy_tree3d_right'|trans }}">→</button>
+                        <button type="button" class="btn btn-secondary genealogy-tree3d__down" data-move="0,-1" aria-label="{{ 'label.genealogy_tree3d_down'|trans }}">↓</button>
+                    </nav>
+                </div>
             </div>
         </div>
     </section>

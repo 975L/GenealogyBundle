@@ -3,6 +3,16 @@
         "date": "2026-12-08",
         "description": [
             {
+                "en": "Genealogy: the 3D tree opens at once and turns more smoothly, and « Full screen » shows it on the whole screen with its tools.",
+                "fr": "Généalogie : l'arbre en 3D s'ouvre sans attendre et tourne plus facilement, et « Plein écran » l'affiche sur tout l'écran avec ses outils.",
+                "es": "Genealogía: el árbol en 3D se abre enseguida y gira con más fluidez, y « Pantalla completa » lo muestra en toda la pantalla con sus herramientas."
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "description": [
+            {
                 "en": "Genealogy: the documents of each sheet now come in two groups, the PDF to download, the book first, each showing the day and hour it was made, then what is seen on the site (interactive tree, 3D tree, map of the ancestors); the implexes of the ancestors are a PDF of their own, each ancestor leading to their sheet, also in the zip, and no longer in the book.",
                 "fr": "Généalogie : les documents de chaque fiche sont désormais en deux groupes, les PDF à télécharger, le livre en premier, chacun avec le jour et l'heure de sa création, puis ce qui se voit sur le site (arbre interactif, arbre en 3D, carte des ancêtres) ; les implexes des ancêtres sont un PDF à part, chaque ancêtre menant à sa fiche, aussi dans le zip, et ne sont plus dans le livre.",
                 "es": "Genealogía: los documentos de cada ficha vienen ahora en dos grupos, los PDF para descargar, el libro primero, cada uno con el día y la hora de su creación, y luego lo que se ve en el sitio (árbol interactivo, árbol en 3D, mapa de los antepasados); los implexos de los antepasados son un PDF aparte, cada antepasado llevando a su ficha, también en el zip, y ya no están en el libro."

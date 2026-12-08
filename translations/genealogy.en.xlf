@@ -1678,6 +1678,10 @@
                 <source>label.genealogy_tree3d_failed</source>
                 <target>The tree could not be loaded.</target>
             </trans-unit>
+            <trans-unit id="06jmUZi">
+                <source>label.genealogy_tree3d_fullscreen</source>
+                <target>Full screen</target>
+            </trans-unit>
             <trans-unit id="_c8C3Ia">
                 <source>label.genealogy_tree3d_help</source>
                 <target>The ancestors on a cone above, the descendants below, a generation by level; men as cubes, women as spheres. Drag to turn, scroll to zoom, arrows or right-drag to move, click a person for their card, a branch to single it out.</target>
@@ -1749,6 +1753,10 @@
             <trans-unit id="glRACaW">
                 <source>label.genealogy_tree3d_view_lineage</source>
                 <target>Ancestors and descendants</target>
+            </trans-unit>
+            <trans-unit id="tch9D_b">
+                <source>label.genealogy_tree3d_windowed</source>
+                <target>Exit full screen</target>
             </trans-unit>
             <trans-unit id="1HLynuT">
                 <source>label.genealogy_tree_chart</source>

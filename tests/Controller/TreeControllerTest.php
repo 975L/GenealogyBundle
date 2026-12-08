@@ -53,7 +53,7 @@ class TreeControllerTest extends TestCase
         $this->controller()->tree('I999');
     }
 
-    // The 3D tree is a page the browser draws on: the person in the centre, where the data is read, the scripts drawing it and the versioned url of three.js
+    // The 3D tree is a page the browser draws on: the person in the centre, where the data is read, the scripts drawing it, the versioned url of three.js and the frame put full screen with the words of its button
     public function testTheTreeIn3dAroundAPerson(): void
     {
         $html = (string) $this->controller()->tree3d('I1')->getContent();
@@ -64,6 +64,9 @@ class TreeControllerTest extends TestCase
         $this->assertStringContainsString('data-three-url="/bundles/c975lgenealogy/js/three.core.min.js"', $html);
         $this->assertStringContainsString('type="module"', $html);
         $this->assertStringContainsString('Ascendants et descendants', $html);
+        $this->assertStringContainsString('data-tree3d="frame"', $html);
+        $this->assertStringContainsString('data-tree3d="fullscreen" aria-pressed="false" hidden>Plein écran</button>', $html);
+        $this->assertStringContainsString('&quot;windowed&quot;:&quot;Quitter le plein \\u00e9cran&quot;', $html);
     }
 
     public function testNoTreeIn3dAroundSomeoneUnknown(): void
