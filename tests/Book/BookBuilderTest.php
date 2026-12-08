@@ -32,12 +32,8 @@ class BookBuilderTest extends BookTestCase
         $this->assertStringContainsString('Jeanne MOREL (1903 – 1988 · I15).', $html);
         $this->assertStringContainsString('Ascendants de Louis MARTIN', $html);
         $this->assertStringNotContainsString('Tous les ancêtres', $html);
-        // How far the ancestors fold onto themselves, drawn then counted, the names written without links
-        $this->assertStringContainsString('Implexes des ancêtres de Louis MARTIN', $html);
-        $this->assertStringContainsString('<img class="genealogy-implexes__curve" src="data:image/svg+xml;base64,', $html);
-        preg_match('/data:image\/svg\+xml;base64,([^"]+)"/', $html, $curve);
-        $this->assertNotFalse(simplexml_load_string(base64_decode($curve[1] ?? '', true) ?: ''));
-        $this->assertStringContainsString('Aucun ancêtre n&#039;occupe plusieurs numéros Sosa.', $html);
+        // How far the ancestors fold onto themselves is a PDF of its own (AncestorImplexesPdf)
+        $this->assertStringNotContainsString('Implexe', $html);
     }
 
     public function testTheSheetGivesTheSourcesTheRecordsAndTheirTranscriptions(): void

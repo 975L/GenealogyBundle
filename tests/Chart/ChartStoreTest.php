@@ -10,12 +10,15 @@
 
 namespace c975L\GenealogyBundle\Tests\Chart;
 
+use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 use Symfony\Component\Filesystem\Filesystem;
 
 // A wheel is drawn once and kept, drawn again under another name after an import, the previous one removed, and none for someone the tree does not hold
@@ -39,7 +42,7 @@ class ChartStoreTest extends BookTestCase
 
     public function testAWheelIsKeptUntilTheNextImport(): void
     {
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         $first = (string) $store->get(ChartStore::WHEEL, 'I1');
         $this->assertStringStartsWith('%PDF', (string) file_get_contents($first));
@@ -60,7 +63,7 @@ class ChartStoreTest extends BookTestCase
     // Each tree kept apart, as one poster and as A4 sheets
     public function testTheTreesAreKept(): void
     {
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         foreach (['ascendants', 'ascendants-a4', 'descendants', 'sablier-a4'] as $kind) {
             $this->assertStringStartsWith('%PDF', (string) file_get_contents((string) $store->get($kind, 'I1')));
@@ -70,7 +73,7 @@ class ChartStoreTest extends BookTestCase
 
     public function testNoWheelForSomeoneUnknownOrAnotherKind(): void
     {
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         $this->assertNull($store->get(ChartStore::WHEEL, 'I999'));
         $this->assertNull($store->get('livre', 'I1'));
@@ -81,7 +84,8 @@ class ChartStoreTest extends BookTestCase
     // The drawing of a union of relatives kept by the union's id, none for a union of strangers or unknown
     public function testTheDrawingOfAUnionOfRelatives(): void
     {
-        $store = new ChartStore($this->kinshipTree(), TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $this->folder);
+        $tree = $this->kinshipTree();
+        $store = new ChartStore($tree, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($tree), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         $chart = (string) $store->implex('F8');
         $this->assertStringStartsWith('%PDF', (string) file_get_contents($chart));
@@ -92,11 +96,51 @@ class ChartStoreTest extends BookTestCase
         $this->assertNull($store->implex('F999'));
     }
 
+    // The implexes of the ancestors kept as the other charts, none for someone without a parent
+    public function testTheImplexesOfTheAncestorsAreKept(): void
+    {
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
+
+        $chart = (string) $store->get(ChartStore::IMPLEXES, 'I1');
+        $this->assertStringStartsWith('%PDF', (string) file_get_contents($chart));
+        $this->assertSame($chart, $store->get(ChartStore::IMPLEXES, 'I1'));
+        $this->assertCount(1, glob($this->folder . '/implexes-I1-*.pdf') ?: []);
+        $this->assertSame('implexes-I1.pdf', ChartStore::fileName(ChartStore::IMPLEXES, 'I1'));
+        $this->assertNull($store->get(ChartStore::IMPLEXES, 'I12'));
+    }
+
+    // What is already drawn and when, none drawn here: the charts of the last import, the book as last drawn, found once then kept until BookStore draws another
+    public function testWhatIsAlreadyDrawn(): void
+    {
+        $cache = new TagAwareAdapter(new ArrayAdapter());
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), $cache, $this->folder);
+        $this->assertSame([], $store->drawn('I1'));
+
+        touch((string) $store->get(ChartStore::WHEEL, 'I1'), 1000);
+        new Filesystem()->dumpFile($this->folder . '/I1-0123456789abcdef.pdf', '%PDF');
+        touch($this->folder . '/I1-0123456789abcdef.pdf', 2000);
+        new Filesystem()->dumpFile($this->folder . '/I10-0123456789abcdef.pdf', '%PDF');
+        clearstatcache();
+        $this->assertSame([ChartStore::WHEEL], array_keys($store->drawn('I1')));
+
+        $cache->delete(BookStore::drawnKey('I1'));
+        $drawn = $store->drawn('I1');
+
+        $this->assertSame([ChartStore::WHEEL, ChartStore::BOOK], array_keys($drawn));
+        $this->assertSame(1000, $drawn[ChartStore::WHEEL]->getTimestamp());
+        $this->assertSame(2000, $drawn[ChartStore::BOOK]->getTimestamp());
+        $this->assertCount(3, glob($this->folder . '/*.pdf') ?: []);
+
+        // The fingerprint a caller already holds names the charts looked for
+        $this->assertEquals($drawn, $store->drawn('I1', $store->fingerprint()));
+        $this->assertSame([ChartStore::BOOK], array_keys($store->drawn('I1', '0123456789abcdef')));
+    }
+
     // A chart drawn in each language apart, named after it, a drawing in one never removing the other
     public function testAChartIsKeptPerLanguage(): void
     {
         $translator = TestTwig::translator();
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), $translator, $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), $translator, new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         $french = (string) $store->get(ChartStore::WHEEL, 'I1');
         $translator->setLocale('en');

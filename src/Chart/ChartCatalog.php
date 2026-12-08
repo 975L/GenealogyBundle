@@ -17,7 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// The charts of a person worth drawing, a tree holding the person alone being left out, and whether each needs A4 sheets; worked out for the four charts at once, the tree loaded once, and kept until the next import, the charts changing with the tree alone
+// The charts of a person worth drawing, a tree holding the person alone and the implexes of someone without a parent being left out, and whether each needs A4 sheets; worked out for every chart at once, the tree loaded once, and kept until the next import, the charts changing with the tree alone
 class ChartCatalog
 {
     public function __construct(
@@ -28,7 +28,7 @@ class ChartCatalog
     ) {
     }
 
-    // Each chart of a person (ChartStore::CHARTS): whether it needs A4 sheets, null for a tree holding the person alone; nothing for someone the tree does not hold
+    // Each chart of a person (ChartStore::CHARTS, then the implexes, never on sheets): whether it needs A4 sheets, null for a chart not worth drawing; nothing for someone the tree does not hold
     /** @return array<string, ?bool> */
     public function of(Person $person): array
     {
@@ -46,6 +46,7 @@ class ChartCatalog
             foreach ([TreeLayout::ANCESTORS => $parents, TreeLayout::DESCENDANTS => $children, TreeLayout::HOURGLASS => $parents && $children] as $kind => $shown) {
                 $charts[$kind] = $shown ? $this->treePdf->needsSheets($kind, $root, $tree) : null;
             }
+            $charts[ChartStore::IMPLEXES] = $parents ? false : null;
 
             return $charts;
         });

@@ -1,32 +1,78 @@
-{% extends 'layout.html.twig' %}
+{# How far the ancestors of a person fold onto themselves, drawn as an A4 PDF by AncestorImplexesPdf: the curve and its legend, the table of the generations, then the ancestors holding several Sosa numbers, each name leading to their sheet on the site #}
 {% trans_default_domain 'genealogy' %}
+<!doctype html>
+<html lang="{{ app.request.locale ?? 'fr' }}">
+<head>
+    <meta charset="utf-8">
+    <title>{{ 'chart.implexes_title'|trans({'%name%': person.fullName}) }}</title>
+    <style>
+        @page { size: A4; margin: 15mm; @bottom-center { content: counter(page); font-size: 8pt; } }
+        body { font-family: "DejaVu Serif", serif; font-size: 10pt; line-height: 1.4; color: #111; }
+        h1 { font-size: 16pt; color: #0a2d6b; border-bottom: 1px solid #0a2d6b; margin: 0 0 8pt; }
+        h2 { font-size: 12pt; color: #0a2d6b; margin: 14pt 0 4pt; }
+        p { margin: 0 0 6pt; }
+        a { color: #0a2d6b; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid #ccd; padding: 3pt 5pt; text-align: right; vertical-align: top; }
+        th:first-child, td:first-child { text-align: left; }
+        .implexes-curve { width: 100%; height: auto; margin: 6pt 0; }
+        .implexes-legend { margin: 0 0 8pt; padding: 0; list-style: none; font-size: 8.5pt; }
+        .implexes-legend span { display: inline-block; width: 14pt; height: 7pt; margin-right: 4pt; }
+        .implexes-legend--possible span { height: 0; border-top: 1.5pt dashed #5d6a62; vertical-align: 2pt; }
+        .implexes-legend--known span { background: #b9d6be; }
+        .implexes-legend--distinct span { background: #2f6b3a; }
+        .implexes-legend--rate span { height: 0; border-top: 2pt solid #c77d12; vertical-align: 2pt; }
+        .implexes-repeats { padding-left: 14pt; }
+        .genealogy-people__years { color: #555; font-size: 9pt; }
+    </style>
+</head>
+<body>
+    <h1>{{ 'chart.implexes_title'|trans({'%name%': person.fullName}) }}</h1>
+    <p>{{ 'chart.implexes_intro'|trans({'%name%': person.fullName}) }}</p>
+    <img class="implexes-curve" src="{{ curve }}" alt="">
+    <ul class="implexes-legend">
+        {% for key, label in {possible: 'chart.implexes_legend_possible', known: 'chart.implexes_legend_known', distinct: 'chart.implexes_legend_distinct', rate: 'chart.implexes_legend_rate'} %}
+            <li class="implexes-legend--{{ key }}"><span></span>{{ label|trans }}</li>
+        {% endfor %}
+    </ul>
+    <p>{{ 'chart.implexes_summary'|trans({'%distinct%': implexes.distinct|format_number, '%known%': implexes.known|format_number, '%rate%': implexes.implex|format_number({fraction_digit: 1})}) }}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>{{ 'chart.reliability_generation'|trans }}</th>
+                <th>{{ 'chart.implexes_births'|trans }}</th>
+                <th>{{ 'chart.implexes_possible'|trans }}</th>
+                <th>{{ 'chart.reliability_known'|trans }}</th>
+                <th>{{ 'chart.implexes_completeness'|trans }}</th>
+                <th>{{ 'chart.implexes_distinct'|trans }}</th>
+                <th>{{ 'chart.implexes_rate'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for generation in implexes.generations %}
+                <tr>
+                    <td>{{ generation.generation }}</td>
+                    <td>{% if generation.from is null %}–{% elseif generation.from == generation.to %}{{ generation.from }}{% else %}{{ generation.from }}–{{ generation.to }}{% endif %}</td>
+                    <td>{{ generation.possible|format_number }}</td>
+                    <td>{{ generation.known|format_number }}</td>
+                    <td>{{ generation.completeness|format_number({fraction_digit: 1}) }} %</td>
+                    <td>{{ generation.distinct|format_number }}</td>
+                    <td>{{ generation.implex > 0 ? generation.implex|format_number({fraction_digit: 1}) ~ ' %' : '–' }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 
-{% set title = 'chart.implexes_title'|trans({'%name%': person.fullName}) %}
-{% set robots = 'noindex, nofollow' %}
-
-{% block content %}
-    {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
-    <div class="blocks blocks--tight">
-        {# Depends on the tree alone: cached per person and language, dropped by the next import (see TreeCacheInvalidator) #}
-        {% cache 'genealogy_ancestor_implexes_' ~ person.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
-            {% set implexes = genealogy_ancestor_implexes(person.xref) %}
-            <section class="block-section genealogy-implexes">
-                <div class="section-wrap">
-                    <p>{{ 'chart.implexes_intro'|trans({'%name%': person.fullName}) }}</p>
-                    {{ include('@c975LGenealogy/lineage/_implex_curve.svg.twig', {curve: genealogy_implex_curve(implexes.generations, 960, 380), label: title}) }}
-                    <ul class="genealogy-implexes__legend">
-                        {% for key, label in {possible: 'chart.implexes_legend_possible', known: 'chart.implexes_legend_known', distinct: 'chart.implexes_legend_distinct', rate: 'chart.implexes_legend_rate'} %}
-                            <li class="genealogy-implexes__legend--{{ key }}">{{ label|trans }}</li>
-                        {% endfor %}
-                    </ul>
-                    <p><a class="btn btn-secondary" href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'chart.kinship_back'|trans({'%name%': person.fullName}) }}</a></p>
-                </div>
-            </section>
-            <section class="block-section genealogy-implexes__figures">
-                <div class="section-wrap">
-                    {{ include('@c975LGenealogy/lineage/_implex_figures.html.twig') }}
-                </div>
-            </section>
-        {% endcache %}
-    </div>
-{% endblock %}
+    {# The ancestors holding several numbers, each leading to their sheet: the PDF is read away from the site, its links absolute #}
+    <h2>{{ 'chart.implexes_repeats'|trans({'%count%': implexes.repeats|length}) }}</h2>
+    {% if implexes.repeats is empty %}
+        <p>{{ 'chart.implexes_none'|trans }}</p>
+    {% else %}
+        <ul class="implexes-repeats">
+            {% for repeat in implexes.repeats %}
+                <li>{{ component('c975LGenealogy:Person:Name', {person: repeat.person, href: url('genealogy_person', {xref: repeat.person.xref})}) }} · {{ 'chart.implexes_numbers'|trans({'%generation%': repeat.generation, '%numbers%': repeat.numbers|join(', ')}) }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

@@ -3,6 +3,16 @@
         "date": "2026-12-08",
         "description": [
             {
+                "en": "Genealogy: the documents of each sheet now come in two groups, the PDF to download, the book first, each showing the day and hour it was made, then what is seen on the site (interactive tree, 3D tree, map of the ancestors); the implexes of the ancestors are a PDF of their own, each ancestor leading to their sheet, also in the zip, and no longer in the book.",
+                "fr": "Généalogie : les documents de chaque fiche sont désormais en deux groupes, les PDF à télécharger, le livre en premier, chacun avec le jour et l'heure de sa création, puis ce qui se voit sur le site (arbre interactif, arbre en 3D, carte des ancêtres) ; les implexes des ancêtres sont un PDF à part, chaque ancêtre menant à sa fiche, aussi dans le zip, et ne sont plus dans le livre.",
+                "es": "Genealogía: los documentos de cada ficha vienen ahora en dos grupos, los PDF para descargar, el libro primero, cada uno con el día y la hora de su creación, y luego lo que se ve en el sitio (árbol interactivo, árbol en 3D, mapa de los antepasados); los implexos de los antepasados son un PDF aparte, cada antepasado llevando a su ficha, también en el zip, y ya no están en el libro."
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "description": [
+            {
                 "en": "Genealogy: « 3D tree », among the documents of each sheet, shows the whole tree in 3D: the ancestors on a cone above the person, the descendants below, men as cubes and women as spheres, each branch in its colour; turn it, zoom, find someone and centre the tree on them.",
                 "fr": "Généalogie : « Arbre en 3D », parmi les documents de chaque fiche, montre tout l'arbre en 3D : les ancêtres en cône au-dessus de la personne, les descendants en dessous, les hommes en cubes et les femmes en sphères, chaque branche dans sa couleur ; on le fait tourner, on zoome, on cherche quelqu'un et on centre l'arbre sur lui.",
                 "es": "Genealogía: « Árbol en 3D », entre los documentos de cada ficha, muestra todo el árbol en 3D: los antepasados en un cono sobre la persona, los descendientes debajo, los hombres en cubos y las mujeres en esferas, cada rama en su color; se gira, se acerca, se busca a alguien y se centra el árbol en él."

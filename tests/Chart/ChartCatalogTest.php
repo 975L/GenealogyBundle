@@ -45,8 +45,9 @@ class ChartCatalogTest extends TestCase
     {
         $charts = $this->catalog()->of($this->person('I1'));
 
-        $this->assertSame(['roue', 'ascendants', 'descendants', 'sablier'], array_keys($charts));
+        $this->assertSame(['roue', 'ascendants', 'descendants', 'sablier', 'implexes'], array_keys($charts));
         $this->assertNotContains(null, $charts);
+        $this->assertFalse($charts['implexes']);
     }
 
     public function testParentsOnlyLeaveTheDescendantsOut(): void
@@ -69,6 +70,7 @@ class ChartCatalogTest extends TestCase
         $this->assertFalse($catalog->shown($person, 'ascendants'));
         $this->assertFalse($catalog->shown($person, 'sablier'));
         $this->assertTrue($catalog->shown($person, 'roue'));
+        $this->assertFalse($catalog->shown($person, 'implexes'));
     }
 
     public function testSomeoneUnknownHasNoChart(): void

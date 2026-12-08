@@ -30,7 +30,7 @@ class BookStore
     public const string FAILED = 'failed';
 
     // Raised whenever the way a book is written or drawn changes, so that a fingerprint cached before it is not reused
-    private const int VERSION = 5;
+    private const int VERSION = 6;
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -176,5 +176,12 @@ class BookStore
         $temporary = $filesystem->tempnam($this->folder, 'book-', '.tmp');
         $filesystem->dumpFile($temporary, $pdf);
         $filesystem->rename($temporary, $book, true);
+        $this->cache->delete(self::drawnKey($prefix));
+    }
+
+    // The cache key ChartStore keeps the last book drawn of a person under, dropped once another is drawn
+    public static function drawnKey(string $xref): string
+    {
+        return 'c975l_genealogy_book_drawn_' . hash('xxh128', $xref);
     }
 }

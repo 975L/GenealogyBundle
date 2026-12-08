@@ -74,7 +74,7 @@ class PrepareCommandTest extends TestCase
         $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), $this->lockFactory);
         $this->treeCache = new TagAwareAdapter(new ArrayAdapter());
         $this->folder = sys_get_temp_dir() . '/genealogy-prepare-' . bin2hex(random_bytes(4));
-        $this->chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $this->folder);
+        $this->chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
         $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest, new TreeCacheInvalidator($this->treeCache), $this->chartStore, new PreviewStore($this->chartStore, $this->createStub(BookStore::class), $this->folder . '/apercus')));
         $this->tester = new CommandTester($application->find('c975l:genealogy:prepare'));
     }

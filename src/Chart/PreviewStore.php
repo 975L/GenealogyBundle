@@ -23,7 +23,7 @@ class PreviewStore
 
     public const string WHEEL_SHEETS = ChartStore::WHEEL_SHEETS;
 
-    public const string BOOK = 'livre';
+    public const string BOOK = ChartStore::BOOK;
 
     public const array KINDS = [...ChartStore::KINDS, self::BOOK];
 

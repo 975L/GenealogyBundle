@@ -24,7 +24,7 @@ use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// The ancestor wheel and the trees of a person as PDF to print, either as one poster or as A4 sheets to put together, all of them at once in a zip, the previews of the documents drawn for a person, and how well these ancestors are proven
+// The ancestor wheel and the trees of a person as PDF to print, either as one poster or as A4 sheets to put together, the implexes of their ancestors, all of them at once in a zip, the previews of the documents drawn for a person, and how well these ancestors are proven
 #[IsGranted('ROLE_USER')]
 class ChartController extends AbstractController
 {
@@ -88,6 +88,18 @@ class ChartController extends AbstractController
         return $this->stored($kind . ChartStore::SHEETS, $xref);
     }
 
+    // ANCESTOR IMPLEXES - how far the ancestors of a person fold onto themselves, generation after generation, and the ancestors holding several Sosa numbers, each leading to their sheet
+    #[Route(
+        '/ancetres/{xref}/implexes',
+        name: 'genealogy_ancestor_implexes',
+        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        methods: ['GET']
+    )]
+    public function ancestorImplexes(string $xref): Response
+    {
+        return $this->stored(ChartStore::IMPLEXES, $xref);
+    }
+
     // ARCHIVE - the charts of the person with their A4 sheets and their book once drawn, in one zip removed once sent
     #[Route(
         '/documents-pdf/{xref}',
@@ -120,11 +132,11 @@ class ChartController extends AbstractController
         return $this->render('@c975LGenealogy/reliability/reliability.html.twig', ['person' => $person]);
     }
 
-    // PREVIEW - the first page of the wheel, of a tree, of their A4 plans or of the book, shown on the button leading to it; a book not drawn yet gives an empty picture, never kept, rather than a broken one
+    // PREVIEW - the first page of the wheel, of a tree, of their A4 plans, of the implexes or of the book, shown on the button leading to it; a book not drawn yet gives an empty picture, never kept, rather than a broken one
     #[Route(
         '/apercu/{kind}/{xref}',
         name: 'genealogy_chart_preview',
-        requirements: ['kind' => 'roue|roue-a4|ascendants|ascendants-a4|descendants|descendants-a4|sablier|sablier-a4|livre', 'xref' => Person::XREF_REQUIREMENT],
+        requirements: ['kind' => 'roue|roue-a4|ascendants|ascendants-a4|descendants|descendants-a4|sablier|sablier-a4|implexes|livre', 'xref' => Person::XREF_REQUIREMENT],
         methods: ['GET']
     )]
     public function preview(string $kind, string $xref): Response

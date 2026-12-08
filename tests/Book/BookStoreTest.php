@@ -115,6 +115,21 @@ class BookStoreTest extends BookTestCase
         $this->assertNull($store->step('I1'));
     }
 
+    // A book drawn drops the one ChartStore kept as the last drawn of the person, the others left alone
+    public function testABookDrawnDropsTheLastDrawnKept(): void
+    {
+        $cache = new TagAwareAdapter(new ArrayAdapter());
+        $cache->get(BookStore::drawnKey('I1'), static fn (): string => 'earlier');
+        $cache->get(BookStore::drawnKey('I2'), static fn (): string => 'other');
+        $pdfGenerator = $this->createStub(PdfGeneratorInterface::class);
+        $pdfGenerator->method('renderHtml')->willReturn('%PDF-item-1');
+
+        $this->bookStore($pdfGenerator, $this->folder, $this->lockFactory, $cache)->get('I1');
+
+        $this->assertFalse($cache->hasItem(BookStore::drawnKey('I1')));
+        $this->assertTrue($cache->hasItem(BookStore::drawnKey('I2')));
+    }
+
     // The fingerprint of a book is kept until an import changes the tree
     public function testThePathIsCachedUntilTheTreeChanges(): void
     {

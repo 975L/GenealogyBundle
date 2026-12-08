@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Entity\Person;
 use Symfony\Component\Filesystem\Filesystem;
 
-// The PDF drawn for a person gathered in one zip to download at once: each chart worth drawing with its A4 sheets when it needs them, drawn now when missing, and the book once drawn, a book still to draw being left to its own page
+// The PDF drawn for a person gathered in one zip to download at once: the book once drawn, a book still to draw being left to its own page, then each chart worth drawing with its A4 sheets when it needs them and the implexes of the ancestors, drawn now when missing
 class ChartArchive
 {
     public function __construct(
@@ -55,6 +55,12 @@ class ChartArchive
     {
         $xref = $person->getXref();
         $files = [];
+
+        // The book first, once drawn, then the charts
+        $book = $this->bookStore->path($xref);
+        if (null !== $book && is_file($book)) {
+            $files['livre-' . $xref . '.pdf'] = $book;
+        }
         foreach ($this->chartCatalog->of($person) as $chart => $sheets) {
             if (null === $sheets) {
                 continue;
@@ -65,11 +71,6 @@ class ChartArchive
                     $files[ChartStore::fileName($kind, $xref)] = $file;
                 }
             }
-        }
-
-        $book = $this->bookStore->path($xref);
-        if (null !== $book && is_file($book)) {
-            $files['livre-' . $xref . '.pdf'] = $book;
         }
 
         return $files;

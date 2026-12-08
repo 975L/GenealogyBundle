@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
+use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
@@ -18,9 +19,10 @@ use c975L\GenealogyBundle\Service\Implexes;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The charts of a person kept as PDF beside the books, the ancestor wheel and the three trees, each as one poster and as A4 sheets, and the drawing of a union of spouses related by blood: drawn once per language, named after the last import, the only other thing a chart changes with, the previous one of the same person and language removed
+// The charts of a person kept as PDF beside the books, the ancestor wheel and the three trees, each as one poster and as A4 sheets, and the implexes of their ancestors, and the drawing of a union of spouses related by blood: drawn once per language, named after the last import, the only other thing a chart changes with, the previous one of the same person and language removed
 class ChartStore
 {
     public const string WHEEL = 'roue';
@@ -33,9 +35,15 @@ class ChartStore
     // The drawing of a union of spouses related by blood, named after the union
     public const string IMPLEX = 'implexe';
 
+    // How far the ancestors of a person fold onto themselves, drawn for someone with a parent only
+    public const string IMPLEXES = 'implexes';
+
+    // The book of a person, drawn by BookStore beside the charts and named after its xref alone
+    public const string BOOK = 'livre';
+
     public const array CHARTS = [self::WHEEL, ...TreeLayout::KINDS];
 
-    public const array KINDS = [self::WHEEL, self::WHEEL_SHEETS, TreeLayout::ANCESTORS, TreeLayout::ANCESTORS . self::SHEETS, TreeLayout::DESCENDANTS, TreeLayout::DESCENDANTS . self::SHEETS, TreeLayout::HOURGLASS, TreeLayout::HOURGLASS . self::SHEETS];
+    public const array KINDS = [self::WHEEL, self::WHEEL_SHEETS, TreeLayout::ANCESTORS, TreeLayout::ANCESTORS . self::SHEETS, TreeLayout::DESCENDANTS, TreeLayout::DESCENDANTS . self::SHEETS, TreeLayout::HOURGLASS, TreeLayout::HOURGLASS . self::SHEETS, self::IMPLEXES];
 
     // Raised whenever the way a chart is drawn changes
     private const int VERSION = 7;
@@ -50,16 +58,19 @@ class ChartStore
         private readonly WheelPdf $wheelPdf,
         private readonly TreePdf $treePdf,
         private readonly ImplexPdf $implexPdf,
+        private readonly AncestorImplexesPdf $ancestorImplexesPdf,
         private readonly TranslatorInterface $translator,
+        private readonly TagAwareCacheInterface $cache,
         #[Autowire('%kernel.project_dir%/private/medias/genealogy/livres')]
         private readonly string $folder,
     ) {
     }
 
-    // The path of a chart of a person, drawn when it is missing; null when nobody has this xref
+    // The path of a chart of a person, drawn when it is missing; null when nobody has this xref, or for the implexes of someone without a parent
     public function get(string $kind, string $xref): ?string
     {
-        if (!\in_array($kind, self::KINDS, true) || null === $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref])) {
+        $person = \in_array($kind, self::KINDS, true) ? $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) : null;
+        if (null === $person || (self::IMPLEXES === $kind && null === $person->getFather() && null === $person->getMother())) {
             return null;
         }
         $fingerprint = $this->fingerprint();
@@ -88,6 +99,31 @@ class ChartStore
         $this->write($stem, $chart, $this->implexPdf->poster($implex['family'], $implex['kinship']));
 
         return $chart;
+    }
+
+    // The PDF of a person already drawn and when, by kind, none drawn here: the charts of the last import in the reader's language, the fingerprint given by a caller already holding it, and the book as last drawn, which the preparation draws again after an import
+    /** @return array<string, \DateTimeImmutable> */
+    public function drawn(string $xref, ?string $fingerprint = null): array
+    {
+        $fingerprint ??= $this->fingerprint();
+        $files = [];
+        foreach (self::KINDS as $kind) {
+            $files[$kind] = $this->folder . '/' . $this->stem($kind, $xref) . '-' . $fingerprint . '.pdf';
+        }
+
+        // The book found once in a folder of thousands of files, then kept until BookStore draws another
+        $files[self::BOOK] = $this->cache->get(BookStore::drawnKey($xref), fn (): string => MediaFiles::versions($this->folder, $xref, 'pdf')[0] ?? '');
+
+        // A file gone meanwhile, or never drawn, is left out
+        $drawn = [];
+        foreach ($files as $kind => $file) {
+            $time = @filemtime($file);
+            if (false !== $time) {
+                $drawn[$kind] = new \DateTimeImmutable()->setTimestamp($time);
+            }
+        }
+
+        return $drawn;
     }
 
     // Removes the charts drawn before the last import, whatever their person or language, the books beside them left alone
@@ -145,6 +181,7 @@ class ChartStore
         $sheets = str_ends_with($kind, self::SHEETS);
         $name = $sheets ? substr($kind, 0, -\strlen(self::SHEETS)) : $kind;
         $pdf = match (true) {
+            self::IMPLEXES === $kind => $this->ancestorImplexesPdf->pdf($person),
             self::WHEEL === $name => $sheets ? $this->wheelPdf->sheets($person) : $this->wheelPdf->poster($person),
             $sheets => $this->treePdf->sheets($name, $person, $tree),
             default => $this->treePdf->poster($name, $person, $tree),

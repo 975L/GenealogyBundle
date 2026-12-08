@@ -1,4 +1,4 @@
-{# The printable book of a person: cover, full sheet, descendants, ancestors and how far these fold onto themselves, every ancestor being on the tree of the ancestors #}
+{# The printable book of a person: cover, full sheet, descendants and ancestors, every ancestor being on the tree of the ancestors, how far these fold onto themselves being a PDF of its own (AncestorImplexesPdf) #}
 {% trans_default_domain 'genealogy_book' %}
 <!doctype html>
 <html lang="{{ app.request.locale ?? 'fr' }}">
@@ -31,8 +31,6 @@
         .book-record h4 { font-size: 10pt; margin: 8pt 0 4pt; break-after: avoid; }
         .book-record img { width: 60mm; margin: 0 4pt 4pt 0; vertical-align: top; }
         .book-transcription { white-space: pre-wrap; font-size: 9pt; }
-        .genealogy-implexes__curve { width: 100%; height: auto; margin: 6pt 0; }
-        .genealogy-implexes__table td:not(:first-child), .genealogy-implexes__table th:not(:first-child) { text-align: right; }
     </style>
 </head>
 <body>
@@ -126,12 +124,6 @@
                 {{ _self.entry(entry) }}
             {% endfor %}
         {% endfor %}
-
-        {# Every generation known, beyond those written out above, drawn then counted as on the page of the implexes #}
-        <h2>{{ 'book.implexes'|trans({name: name, vowel: vowel}) }}</h2>
-        <p>{{ 'chart.implexes_reading'|trans({}, 'genealogy') }}</p>
-        <img class="genealogy-implexes__curve" src="{{ curve }}" alt="">
-        {{ include('@c975LGenealogy/lineage/_implex_figures.html.twig', {links: false}) }}
     {% endif %}
     {% endif %}
 </body>

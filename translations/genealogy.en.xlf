@@ -30,6 +30,14 @@
                 <source>chart.book</source>
                 <target>Book (PDF)</target>
             </trans-unit>
+            <trans-unit id="mDVHQZ9">
+                <source>chart.documents_online</source>
+                <target>To view on the site</target>
+            </trans-unit>
+            <trans-unit id="K66WR0V">
+                <source>chart.documents_pdf</source>
+                <target>PDF to download</target>
+            </trans-unit>
             <trans-unit id="WfxAJ.L">
                 <source>chart.download_all</source>
                 <target>Download every PDF (zip)</target>
@@ -108,7 +116,7 @@
             </trans-unit>
             <trans-unit id="Iax3EIm">
                 <source>chart.implexes_open</source>
-                <target>Implexes of the ancestors</target>
+                <target>Implexes of the ancestors (PDF)</target>
             </trans-unit>
             <trans-unit id="h89BYSS">
                 <source>chart.implexes_possible</source>
@@ -117,10 +125,6 @@
             <trans-unit id="cdXilD3">
                 <source>chart.implexes_rate</source>
                 <target>Implex</target>
-            </trans-unit>
-            <trans-unit id="Lf7Lctr">
-                <source>chart.implexes_reading</source>
-                <target>Light bars: Sosa numbers known; green bars: different ancestors; dashes: ancestors of a full tree, each line of the scale multiplying by ten; orange curve: implex rate, read on the right scale.</target>
             </trans-unit>
             <trans-unit id="sk6ac0U">
                 <source>chart.implexes_repeats</source>
@@ -466,6 +470,10 @@
                 <source>chart.legend</source>
                 <target>%name% branch (%xref%)</target>
             </trans-unit>
+            <trans-unit id="MXgmdx4">
+                <source>chart.pdf_drawn</source>
+                <target>Created on %date%</target>
+            </trans-unit>
             <trans-unit id="VnKkyDc">
                 <source>chart.plan_help_1</source>
                 <target>Print at actual size (100%, no "fit to page"). Trim only the top and left edges of each sheet</target>
@@ -808,7 +816,7 @@
             </trans-unit>
             <trans-unit id=".gcJbDg">
                 <source>description.guided_project_genealogy_prepare</source>
-                <target>After an update of the bundle changing the drawings, have the books, wheels, trees and previews of every person drawn again.</target>
+                <target>After an update of the bundle changing the drawings, have the books, wheels, trees, implexes and previews of every person drawn again.</target>
             </trans-unit>
             <trans-unit id="JFwwccI">
                 <source>description.guided_step_genealogy_account_open</source>

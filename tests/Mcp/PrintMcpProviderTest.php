@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Tests\Mcp;
 
 use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\GenealogyBundle\Chart\ChartCatalog;
+use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Mcp\PrintMcpProvider;
 use c975L\GenealogyBundle\Service\PreparationRequest;
 use c975L\GenealogyBundle\Tests\Fixtures\RefusingGuardTrait;
@@ -23,6 +24,7 @@ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
+use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
 
@@ -36,17 +38,25 @@ class PrintMcpProviderTest extends TestCase
 
     private PreparationRequest $preparationRequest;
 
+    private string $folder;
+
     protected function setUp(): void
     {
+        $this->folder = sys_get_temp_dir() . '/genealogy-print-' . bin2hex(random_bytes(4));
         $this->entityManager = TestEntityManager::withDemoTree();
         $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), new LockFactory(new InMemoryStore()));
+    }
+
+    protected function tearDown(): void
+    {
+        new Filesystem()->remove($this->folder);
     }
 
     private function provider(?McpGuard $guard = null): PrintMcpProvider
     {
         $catalog = new ChartCatalog(TestTwig::wheelPdf(), TestTwig::treePdf(), $this->entityManager, new TagAwareAdapter(new ArrayAdapter()));
 
-        return new PrintMcpProvider($this->entityManager, $catalog, $this->preparationRequest, TestTwig::urlGenerator(), $guard ?? $this->createStub(McpGuard::class));
+        return new PrintMcpProvider($this->entityManager, $catalog, new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder), $this->preparationRequest, TestTwig::urlGenerator(), $guard ?? $this->createStub(McpGuard::class));
     }
 
     public function testTheDocumentsOfAPerson(): void
@@ -60,6 +70,21 @@ class PrintMcpProviderTest extends TestCase
         $this->assertSame('https://example.test/genealogy_chart_archive/I3', $documents['zip']);
         $this->assertArrayNotHasKey('descendants', $documents);
         $this->assertArrayNotHasKey('wheel_a4', $documents);
+        // The implexes and the map of the ancestors for someone with a parent only
+        $this->assertSame('https://example.test/genealogy_ancestor_implexes/I3', $documents['implexes']);
+        $this->assertSame('https://example.test/genealogy_ancestor_map/I3', $documents['ancestor_map']);
+        $this->assertArrayNotHasKey('implexes', $this->provider()->documents('I11')['documents']);
+        $this->assertArrayNotHasKey('ancestor_map', $this->provider()->documents('I11')['documents']);
+    }
+
+    // When the PDF already drawn were, by the keys of the documents, none before any is drawn
+    public function testWhenThePdfWereDrawn(): void
+    {
+        $this->assertSame([], $this->provider()->documents('I3')['drawn']);
+        new Filesystem()->dumpFile($this->folder . '/I3-0123456789abcdef.pdf', '%PDF');
+        new Filesystem()->touch($this->folder . '/I3-0123456789abcdef.pdf', 1765222200);
+
+        $this->assertSame(['book' => date(\DateTimeInterface::ATOM, 1765222200)], $this->provider()->documents('I3')['drawn']);
     }
 
     public function testSomeoneUnknownHasNoDocuments(): void

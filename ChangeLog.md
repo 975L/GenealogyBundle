@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.14.0
+
+Implexes as their own PDF, sheet documents grouped and dated
+
+- `AncestorImplexesPdf` drawing the implexes of the ancestors on A4, each ancestor leading to their sheet (08/12/2026)
+- [BC-Break] Route `genealogy_ancestor_implexes` opening that PDF, kept by `ChartStore` as `ChartStore::IMPLEXES`, the route `genealogy_ancestor_implexes_preview` removed (08/12/2026)
+- [BC-Break] Twig functions `genealogy_ancestor_implexes()` and `genealogy_implex_curve()` and the template `lineage/_implex_figures.html.twig` removed (08/12/2026)
+- The book no longer holding the implexes, the zip opening on the book and holding the implexes (08/12/2026)
+- The documents of the sheet in two groups, the PDF to download with the book first, then what is seen on the site (08/12/2026)
+- The day and hour each PDF was drawn on its button, `ChartStore::drawn()` and `genealogy_pdf_dates()` (08/12/2026)
+- MCP `genealogy_person_documents` giving the implexes, the map of the ancestors and when each PDF was drawn (08/12/2026)
+- [BC-Break] `ChartStore` taking `AncestorImplexesPdf` and the cache, `PrintMcpProvider` taking `ChartStore`, `LineageExtension` no longer taking `AncestorImplexes` (08/12/2026)
+- Books drawn again after this update (08/12/2026)
+
 ## v1.13.0
 
 The whole tree in 3D around a person

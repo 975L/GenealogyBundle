@@ -111,7 +111,20 @@ class ChartControllerTest extends BookTestCase
         $this->controller()->tree('ascendants', 'I999');
     }
 
-    // Every chart worth drawing with its A4 sheets when it needs them, under the names they open with one by one, in a zip removed once sent; the book left out until drawn
+    // The implexes of the ancestors kept as PDF under their own name, none for someone without a parent
+    public function testTheImplexesOfTheAncestorsAreKept(): void
+    {
+        $response = $this->controller()->ancestorImplexes('I1');
+
+        $this->assertInstanceOf(BinaryFileResponse::class, $response);
+        $this->assertStringContainsString('implexes-I1.pdf', (string) $response->headers->get('Content-Disposition'));
+        $this->assertCount(1, glob($this->folder . '/livres/implexes-I1-*.pdf') ?: []);
+
+        $this->expectException(NotFoundHttpException::class);
+        $this->controller()->ancestorImplexes('I12');
+    }
+
+    // Every chart worth drawing with its A4 sheets when it needs them and the implexes, under the names they open with one by one, in a zip removed once sent; the book left out until drawn, then first
     #[RequiresPhpExtension('zip')]
     public function testTheArchiveOfAPerson(): void
     {
@@ -130,11 +143,12 @@ class ChartControllerTest extends BookTestCase
 
         $this->assertContains('roue-I1.pdf', $names);
         $this->assertContains('descendants-I1.pdf', $names);
+        $this->assertContains('implexes-I1.pdf', $names);
         $this->assertNotContains('livre-I1.pdf', $names);
 
         $book = (string) $this->chartBookStore()->path('I1');
         new Filesystem()->dumpFile($book, '%PDF-1.4');
-        $this->assertArrayHasKey('livre-I1.pdf', $this->archive()->files($this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1']) ?? throw new \LogicException('No I1 in the demo tree.')));
+        $this->assertSame('livre-I1.pdf', array_key_first($this->archive()->files($this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1']) ?? throw new \LogicException('No I1 in the demo tree.'))));
 
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->archive('I999');
@@ -149,7 +163,7 @@ class ChartControllerTest extends BookTestCase
     // The archive of the charts kept in the test folder
     private function archive(): ChartArchive
     {
-        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $this->folder . '/livres');
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/livres');
 
         return new ChartArchive(new ChartCatalog(TestTwig::wheelPdf(), TestTwig::treePdf(), $this->entityManager, new TagAwareAdapter(new ArrayAdapter())), $chartStore, $this->chartBookStore());
     }
@@ -157,7 +171,7 @@ class ChartControllerTest extends BookTestCase
     private function controller(): ChartController
     {
         $bookStore = $this->chartBookStore();
-        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::translator(), $this->folder . '/livres');
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/livres');
         $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, $bookStore, $this->folder . '/apercus'), new PrivateFileResponseFactory(), $this->archive());
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $this->entityManager));

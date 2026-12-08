@@ -1,12 +1,16 @@
-{# The documents drawn for a person, each a button showing its first page: the wheel and the three trees with their A4 sheets when they need them, the cover of the book, the interactive tree around the person and the whole tree in 3D (a picture of its own), the map and the implexes of the ancestors when they have any, these three drawn whole #}
+{# The documents drawn for a person, each a button showing its first page, in two groups: the PDF to download, the book first, then the wheel and the three trees with their A4 sheets when they need them and the implexes of the ancestors, each dated when drawn; then what is seen on the site, the interactive tree, the whole tree in 3D (a picture of its own) and the map of the ancestors, these drawn whole #}
 {% trans_default_domain 'genealogy' %}
 {# The version of the drawings in the address of their previews, so that the browser asks again for one drawn anew #}
 {% set chart_version = genealogy_chart_version() %}
-{# Every PDF below at once, in one zip #}
+{% set dates = genealogy_pdf_dates(person, chart_version) %}
+{% set ancestors = person.father or person.mother %}
+
+{# A tree only when it holds more than the person, its A4 sheets only when too large for one page, which then holds the whole of it; every PDF at once in one zip #}
+{{ include('@c975LUi/components/Section/_head.html.twig', {title: 'chart.documents_pdf'|trans, eyebrow: ''}) }}
 <p><a class="btn btn-primary" href="{{ path('genealogy_chart_archive', {xref: person.xref}) }}" rel="nofollow" download>{{ 'chart.download_all'|trans }}</a></p>
 <ul class="genealogy-generated">
-    {# A tree only when it holds more than the person, its A4 sheets only when too large for one page, which then holds the whole of it #}
     {% for item in [
+        {kind: 'livre', route: 'genealogy_book', label: 'chart.book'},
         {kind: 'roue', route: 'genealogy_chart_wheel', label: 'chart.wheel'},
         {kind: 'roue-a4', chart: 'roue', route: 'genealogy_chart_wheel_sheets', label: 'chart.wheel_sheets'},
         {kind: 'ascendants', route: 'genealogy_chart_tree', params: {kind: 'ascendants'}, label: 'chart.tree_ascendants'},
@@ -15,15 +19,31 @@
         {kind: 'descendants-a4', chart: 'descendants', route: 'genealogy_chart_tree_sheets', params: {kind: 'descendants'}, label: 'chart.tree_descendants_sheets'},
         {kind: 'sablier', route: 'genealogy_chart_tree', params: {kind: 'sablier'}, label: 'chart.tree_sablier'},
         {kind: 'sablier-a4', chart: 'sablier', route: 'genealogy_chart_tree_sheets', params: {kind: 'sablier'}, label: 'chart.tree_sablier_sheets'},
-        {kind: 'livre', route: 'genealogy_book', label: 'chart.book'},
-        {kind: 'arbre', route: 'genealogy_tree', label: 'label.genealogy_tree_open', preview: 'genealogy_tree_preview'},
-        {kind: 'arbre-3d', route: 'genealogy_tree_3d', label: 'label.genealogy_tree3d_open', picture: 'bundles/c975lgenealogy/images/tree-3d.svg'},
-        {kind: 'carte', route: 'genealogy_ancestor_map', label: 'chart.ancestor_map_open', preview: 'genealogy_ancestor_map_preview', ancestors: true},
-        {kind: 'implexes', route: 'genealogy_ancestor_implexes', label: 'chart.implexes_open', preview: 'genealogy_ancestor_implexes_preview', ancestors: true},
-    ]|filter(item => (item.params is not defined or genealogy_chart_shown(person, item.params.kind)) and (item.chart is not defined or genealogy_chart_needs_sheets(person, item.chart)) and (item.ancestors is not defined or person.father or person.mother)) %}
+        {kind: 'implexes', route: 'genealogy_ancestor_implexes', label: 'chart.implexes_open', ancestors: true},
+    ]|filter(item => (item.params is not defined or genealogy_chart_shown(person, item.params.kind)) and (item.chart is not defined or genealogy_chart_needs_sheets(person, item.chart)) and (item.ancestors is not defined or ancestors)) %}
         <li>
             <a class="genealogy-generated__item" href="{{ path(item.route, {xref: person.xref}|merge(item.params|default({}))) }}">
-                <img class="genealogy-generated__preview{% if item.preview is defined or item.picture is defined %} genealogy-generated__preview--whole{% endif %}" src="{{ item.picture is defined ? asset(item.picture) : item.preview is defined ? path(item.preview, {xref: person.xref}) : path('genealogy_chart_preview', {kind: item.kind, xref: person.xref, v: 'livre' == item.kind ? null : chart_version}) }}" alt="" loading="lazy">
+                <img class="genealogy-generated__preview" src="{{ path('genealogy_chart_preview', {kind: item.kind, xref: person.xref, v: 'livre' == item.kind ? null : chart_version}) }}" alt="" loading="lazy">
+                <span class="btn btn-secondary">
+                    {{ item.label|trans }}
+                    {% if dates[item.kind] is defined %}<small class="genealogy-generated__date">{{ 'chart.pdf_drawn'|trans({'%date%': dates[item.kind]|format_datetime('short', 'short')}) }}</small>{% endif %}
+                </span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+{# What is seen on the site rather than downloaded #}
+{{ include('@c975LUi/components/Section/_head.html.twig', {title: 'chart.documents_online'|trans, eyebrow: ''}) }}
+<ul class="genealogy-generated">
+    {% for item in [
+        {route: 'genealogy_tree', label: 'label.genealogy_tree_open', preview: path('genealogy_tree_preview', {xref: person.xref})},
+        {route: 'genealogy_tree_3d', label: 'label.genealogy_tree3d_open', preview: asset('bundles/c975lgenealogy/images/tree-3d.svg')},
+        {route: 'genealogy_ancestor_map', label: 'chart.ancestor_map_open', preview: path('genealogy_ancestor_map_preview', {xref: person.xref}), ancestors: true},
+    ]|filter(item => item.ancestors is not defined or ancestors) %}
+        <li>
+            <a class="genealogy-generated__item" href="{{ path(item.route, {xref: person.xref}) }}">
+                <img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ item.preview }}" alt="" loading="lazy">
                 <span class="btn btn-secondary">{{ item.label|trans }}</span>
             </a>
         </li>

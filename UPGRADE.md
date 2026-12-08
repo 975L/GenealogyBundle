@@ -1,5 +1,11 @@
 # Upgrade
 
+## v1.14.0
+
+- The implexes of the ancestors are now a PDF: `genealogy_ancestor_implexes` opens it, `genealogy_ancestor_implexes_preview`, `genealogy_ancestor_implexes()`, `genealogy_implex_curve()` and `lineage/_implex_figures.html.twig` are gone; a template overriding `@c975LGenealogy/lineage/ancestor_implexes.html.twig` now draws the HTML of that PDF (`person`, `implexes`, `curve`).
+- `ChartStore` takes `AncestorImplexesPdf` after `ImplexPdf` and a `TagAwareCacheInterface` after the translator, `PrintMcpProvider` takes `ChartStore` after `ChartCatalog`, `LineageExtension` no longer takes `AncestorImplexes`, all autowired.
+- The book loses its implexes: run `php bin/console c975l:genealogy:prepare --all` once deployed, so that the books are drawn again and the implexes drawn ahead.
+
 ## v1.4.0
 
 - `Person` gains the columns `birth_date` and `death_date`: run the migration, then import the tree again (`php bin/console c975l:genealogy:import`, the last file being read anew as `RecordMapper::VERSION` is 6) so that the dates show in full, and `php bin/console c975l:genealogy:prepare --all` for the books, wheels and trees.

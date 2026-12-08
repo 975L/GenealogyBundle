@@ -10,10 +10,8 @@
 
 namespace c975L\GenealogyBundle\Book;
 
-use c975L\GenealogyBundle\Chart\ImplexCurve;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
-use c975L\GenealogyBundle\Service\AncestorImplexes;
 use Doctrine\ORM\EntityManagerInterface;
 use Twig\Environment;
 use Twig\Markup;
@@ -54,7 +52,6 @@ class BookBuilder
             'media' => $this->bookDocuments->media($person, $families),
             'descendants' => $this->descendants($person, $tree),
             'ancestors' => $this->ancestors($ancestors, $tree),
-            ...$this->implexes($ancestors),
         ]);
     }
 
@@ -140,20 +137,6 @@ class BookBuilder
         }
 
         return $generations;
-    }
-
-    // How far the ancestors fold onto themselves over every generation known, beyond those the book writes out, and their curve as a picture, which WeasyPrint and Dompdf both draw
-    /**
-     * @param array<int, Person> $ancestors
-     *
-     * @return array{implexes: array<string, mixed>, curve: string}
-     */
-    private function implexes(array $ancestors): array
-    {
-        $implexes = AncestorImplexes::count($ancestors);
-        $svg = $this->twig->render('@c975LGenealogy/lineage/_implex_curve.svg.twig', ['curve' => ImplexCurve::of($implexes['generations'], 960, 380)]);
-
-        return ['implexes' => $implexes, 'curve' => 'data:image/svg+xml;base64,' . base64_encode($svg)];
     }
 
     // When the tree was last imported, null before any import

@@ -30,6 +30,14 @@
                 <source>chart.book</source>
                 <target>Livre (PDF)</target>
             </trans-unit>
+            <trans-unit id="mDVHQZ9">
+                <source>chart.documents_online</source>
+                <target>À voir sur le site</target>
+            </trans-unit>
+            <trans-unit id="K66WR0V">
+                <source>chart.documents_pdf</source>
+                <target>PDF à télécharger</target>
+            </trans-unit>
             <trans-unit id="WfxAJ.L">
                 <source>chart.download_all</source>
                 <target>Télécharger tous les PDF (zip)</target>
@@ -108,7 +116,7 @@
             </trans-unit>
             <trans-unit id="Iax3EIm">
                 <source>chart.implexes_open</source>
-                <target>Implexes des ancêtres</target>
+                <target>Implexes des ancêtres (PDF)</target>
             </trans-unit>
             <trans-unit id="h89BYSS">
                 <source>chart.implexes_possible</source>
@@ -117,10 +125,6 @@
             <trans-unit id="cdXilD3">
                 <source>chart.implexes_rate</source>
                 <target>Implexe</target>
-            </trans-unit>
-            <trans-unit id="Lf7Lctr">
-                <source>chart.implexes_reading</source>
-                <target>Barres claires : numéros Sosa connus ; barres vertes : ancêtres différents ; pointillés : ancêtres d'un arbre complet, chaque ligne de l'échelle multipliant par dix ; courbe orange : taux d'implexe, lu sur l'échelle de droite.</target>
             </trans-unit>
             <trans-unit id="sk6ac0U">
                 <source>chart.implexes_repeats</source>
@@ -466,6 +470,10 @@
                 <source>chart.legend</source>
                 <target>Branche %name% (%xref%)</target>
             </trans-unit>
+            <trans-unit id="MXgmdx4">
+                <source>chart.pdf_drawn</source>
+                <target>Créé le %date%</target>
+            </trans-unit>
             <trans-unit id="VnKkyDc">
                 <source>chart.plan_help_1</source>
                 <target>Imprimer à taille réelle (100 %, sans « ajuster à la page »). Couper seulement le haut et la gauche de chaque feuille,</target>
@@ -808,7 +816,7 @@
             </trans-unit>
             <trans-unit id=".gcJbDg">
                 <source>description.guided_project_genealogy_prepare</source>
-                <target>Après une mise à jour du bundle qui change les dessins, faites redessiner les livres, roues, arbres et aperçus de chaque personne.</target>
+                <target>Après une mise à jour du bundle qui change les dessins, faites redessiner les livres, roues, arbres, implexes et aperçus de chaque personne.</target>
             </trans-unit>
             <trans-unit id="JFwwccI">
                 <source>description.guided_step_genealogy_account_open</source>
