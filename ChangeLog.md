@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.14.1
+
+The 3D tree loading three.js from its versioned url
+
+- three.js imported from the url the template gives, the relative import answering 404 once compiled by AssetMapper (08/12/2026)
+- The 3D tree saying it could not be drawn when three.js does not load (08/12/2026)
+
 ## v1.14.0
 
 Implexes as their own PDF, sheet documents grouped and dated

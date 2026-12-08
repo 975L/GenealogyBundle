@@ -27,6 +27,7 @@
             <div class="genealogy-tree3d__stage" data-tree3d="stage" tabindex="0"
                 data-root="{{ person.xref }}"
                 data-data-url="{{ path('genealogy_tree_3d_data') }}"
+                data-three-url="{{ asset('bundles/c975lgenealogy/js/three.core.min.js') }}"
                 data-person-url="{{ path('genealogy_person', {xref: person.xref}) }}"
                 data-labels="{{ {
                     branches: 'label.genealogy_tree3d_branches'|trans,

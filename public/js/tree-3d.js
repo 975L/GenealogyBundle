@@ -1,9 +1,20 @@
 // The whole tree in 3D around a person, drawn with 3d-force-graph (loaded before as ForceGraph3D) and the shapes of three.js: the ancestors on a cone above, each at the angle of their Sosa number, the descendants below, a generation by level, everyone else beside the relative they are reached from
-import {BoxGeometry, Mesh, MeshLambertMaterial, OctahedronGeometry, SphereGeometry} from './three.core.min.js';
-
 const stage = document.querySelector('[data-tree3d="stage"]');
 const part = (name) => document.querySelector(`[data-tree3d="${name}"]`);
 const labels = JSON.parse(stage.dataset.labels);
+
+// The words saying the tree could not be drawn, in place of the loading ones
+const fail = () => {
+    const status = part('status');
+    status.textContent = labels.failed;
+    status.hidden = false;
+};
+
+// three.js from its versioned url given by the template, AssetMapper not rewriting a relative import outside the importmap
+const {BoxGeometry, Mesh, MeshLambertMaterial, OctahedronGeometry, SphereGeometry} = await import(stage.dataset.threeUrl).catch((error) => {
+    fail();
+    throw error;
+});
 
 // The colours of the eight branches (Sosa 8 to 15), of the close family, of the unrelated and of a branch put aside
 const COLOURS = ['#4fc3f7', '#81c784', '#ff8a65', '#ba68c8', '#4db6ac', '#f06292', '#dce775', '#9575cd'];
@@ -410,8 +421,4 @@ part('card').addEventListener('click', (event) => {
 fetch(stage.dataset.dataUrl, {credentials: 'same-origin'})
     .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
     .then(start)
-    .catch(() => {
-        const status = part('status');
-        status.textContent = labels.failed;
-        status.hidden = false;
-    });
+    .catch(fail);

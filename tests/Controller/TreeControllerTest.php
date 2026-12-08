@@ -53,7 +53,7 @@ class TreeControllerTest extends TestCase
         $this->controller()->tree('I999');
     }
 
-    // The 3D tree is a page the browser draws on: the person in the centre, where the data is read and the scripts drawing it
+    // The 3D tree is a page the browser draws on: the person in the centre, where the data is read, the scripts drawing it and the versioned url of three.js
     public function testTheTreeIn3dAroundAPerson(): void
     {
         $html = (string) $this->controller()->tree3d('I1')->getContent();
@@ -61,6 +61,7 @@ class TreeControllerTest extends TestCase
         $this->assertStringContainsString('data-root="I1"', $html);
         $this->assertStringContainsString('data-data-url="/genealogy_tree_3d_data/"', $html);
         $this->assertStringContainsString('js/3d-force-graph.min.js', $html);
+        $this->assertStringContainsString('data-three-url="/bundles/c975lgenealogy/js/three.core.min.js"', $html);
         $this->assertStringContainsString('type="module"', $html);
         $this->assertStringContainsString('Ascendants et descendants', $html);
     }
