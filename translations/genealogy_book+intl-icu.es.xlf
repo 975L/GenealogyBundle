@@ -102,9 +102,17 @@
                 <source>book.place</source>
                 <target>Lugar</target>
             </trans-unit>
+            <trans-unit id="1VCwe09">
+                <source>book.records</source>
+                <target>Actas y transcripciones</target>
+            </trans-unit>
             <trans-unit id="2zD6c.z">
                 <source>book.sheet</source>
                 <target>Ficha individual</target>
+            </trans-unit>
+            <trans-unit id="G.y06DS">
+                <source>book.sources</source>
+                <target>Fuentes</target>
             </trans-unit>
             <trans-unit id="MT9_DT5">
                 <source>book.title</source>

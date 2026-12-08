@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.12.0
+
+The book of a person complete: their sources, every record with its transcription
+
+- `BookDocuments` gathering for the book the sources of the person and their unions, and the media of both and the scans their citations carry (08/12/2026)
+- The sheet of the book listing the sources, the photos apart, then each record with its pictures and its transcription, the files of one record sharing one entry (08/12/2026)
+- [BC-Break] `BookBuilder` taking `BookDocuments` in place of `ThumbnailStore` (08/12/2026)
+- Books drawn again after this update (08/12/2026)
+
 ## v1.11.0
 
 Implexes of the ancestors of a person, on their page and in the book

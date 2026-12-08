@@ -40,7 +40,7 @@ class PrintMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'The site draws for each person a book opening with their sheet, an ancestor wheel and trees of their ancestors, descendants or both, as PDF members open from their sheet, each drawn ahead after an import by the scheduled preparation; an agent reads their addresses, and asks the whole preparation again after an update of the bundle changing how they are drawn, which the next scheduled run, within ten minutes, carries out over a few hours.';
+        return 'The site draws for each person a book opening with their full sheet (sources, photos, records with their transcriptions), an ancestor wheel and trees of their ancestors, descendants or both, as PDF members open from their sheet, each drawn ahead after an import by the scheduled preparation; an agent reads their addresses, and asks the whole preparation again after an update of the bundle changing how they are drawn, which the next scheduled run, within ten minutes, carries out over a few hours.';
     }
 
     public function getMcpTools(): iterable

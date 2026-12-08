@@ -12,12 +12,16 @@ namespace c975L\GenealogyBundle\Tests\Book;
 
 use c975L\GenealogyBundle\Book\BookBuilder;
 use c975L\GenealogyBundle\Book\BookCover;
+use c975L\GenealogyBundle\Book\BookDocuments;
 use c975L\GenealogyBundle\Book\BookNarrator;
 use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\ThumbnailStore;
+use c975L\GenealogyBundle\Media\TranscriptionIndex;
+use c975L\GenealogyBundle\Service\SheetReferences;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -51,9 +55,10 @@ abstract class BookTestCase extends TestCase
 
     protected function builder(): BookBuilder
     {
-        $thumbnailStore = new ThumbnailStore(new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none'), sys_get_temp_dir() . '/genealogy-none/thumbnails');
+        $mediaFiles = new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
+        $documents = new BookDocuments($this->entityManager, new ThumbnailStore($mediaFiles, sys_get_temp_dir() . '/genealogy-none/thumbnails'), new DocumentLibrary($mediaFiles, new TranscriptionIndex($this->entityManager)), new SheetReferences($this->entityManager));
 
-        return new BookBuilder($this->entityManager, $this->narrator(), $thumbnailStore, TestTwig::create(), $this->cover(''));
+        return new BookBuilder($this->entityManager, $this->narrator(), $documents, TestTwig::create(), $this->cover(''));
     }
 
     // The cover the shared block would draw, its pictures read from the given public folder

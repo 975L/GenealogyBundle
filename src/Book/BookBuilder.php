@@ -13,7 +13,6 @@ namespace c975L\GenealogyBundle\Book;
 use c975L\GenealogyBundle\Chart\ImplexCurve;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
-use c975L\GenealogyBundle\Media\ThumbnailStore;
 use c975L\GenealogyBundle\Service\AncestorImplexes;
 use Doctrine\ORM\EntityManagerInterface;
 use Twig\Environment;
@@ -31,7 +30,7 @@ class BookBuilder
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly BookNarrator $narrator,
-        private readonly ThumbnailStore $thumbnailStore,
+        private readonly BookDocuments $bookDocuments,
         private readonly Environment $twig,
         private readonly BookCover $bookCover,
     ) {
@@ -46,11 +45,13 @@ class BookBuilder
         }
 
         $ancestors = $tree->ancestors($person);
+        $families = array_column($tree->unions($person), 'family');
 
         return $this->twig->render('@c975LGenealogy/book/book.html.twig', [
             ...$this->coverContext($person),
             'unions' => $this->unions($person, $tree),
-            'media' => $this->media($person),
+            'sources' => $this->bookDocuments->sources($person, $families),
+            'media' => $this->bookDocuments->media($person, $families),
             'descendants' => $this->descendants($person, $tree),
             'ancestors' => $this->ancestors($ancestors, $tree),
             ...$this->implexes($ancestors),
@@ -91,19 +92,6 @@ class BookBuilder
             'family' => $union['family'],
             'children' => array_values($union['family']->getChildren()->toArray()),
         ], $tree->unions($person));
-    }
-
-    // The media of the person, each with its thumbnail when one can be drawn
-    /** @return list<array{title: string, thumbnail: ?string}> */
-    private function media(Person $person): array
-    {
-        $media = [];
-        foreach ($person->getMedia() as $item) {
-            $thumbnail = $this->thumbnailStore->get($item->getPath(), ThumbnailStore::FOR_BOOK);
-            $media[] = ['title' => (string) $item, 'thumbnail' => null !== $thumbnail ? basename($thumbnail) : null];
-        }
-
-        return $media;
     }
 
     // The descendants, generation after generation, each numbered once in the order they are met and followed by their children

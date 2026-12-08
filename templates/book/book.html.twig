@@ -26,6 +26,11 @@
         .book-media { font-size: 0; }
         .book-media figure { display: inline-block; vertical-align: top; width: 40mm; margin: 0 4pt 6pt 0; font-size: 8pt; }
         .book-media img { width: 40mm; height: 32mm; object-fit: cover; }
+        .book-sources { margin: 0 0 6pt; padding-left: 14pt; }
+        .book-record { margin: 0 0 10pt; }
+        .book-record h4 { font-size: 10pt; margin: 8pt 0 4pt; break-after: avoid; }
+        .book-record img { width: 60mm; margin: 0 4pt 4pt 0; vertical-align: top; }
+        .book-transcription { white-space: pre-wrap; font-size: 9pt; }
         .genealogy-implexes__curve { width: 100%; height: auto; margin: 6pt 0; }
         .genealogy-implexes__table td:not(:first-child), .genealogy-implexes__table th:not(:first-child) { text-align: right; }
     </style>
@@ -73,13 +78,34 @@
         <h3>{{ 'book.notes'|trans }}</h3>
         {% for note in person.notes %}<p class="book-note">{{ note|nl2br }}</p>{% endfor %}
     {% endif %}
-    {% if media is not empty %}
+    {% if sources is not empty %}
+        <h3>{{ 'book.sources'|trans }}</h3>
+        <ul class="book-sources">
+            {% for source in sources %}
+                <li>{{ [source.source, source.page]|filter(part => part)|join(' · ') }}{% if source.note %}<br><span class="book-note">{{ source.note|nl2br }}</span>{% endif %}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    {# The photos side by side, then every record with its pictures and its transcription #}
+    {% set photos = media|filter(item => not item.transcription) %}
+    {% if photos is not empty %}
         <h3>{{ 'book.media'|trans }}</h3>
         <div class="book-media">
-            {% for item in media %}
-                <figure>{% if item.thumbnail %}<img src="{{ item.thumbnail }}" alt="">{% endif %}<figcaption>{{ item.title }}</figcaption></figure>
+            {% for item in photos %}
+                <figure>{% for thumbnail in item.thumbnails %}<img src="{{ thumbnail }}" alt="">{% endfor %}<figcaption>{{ item.title }}</figcaption></figure>
             {% endfor %}
         </div>
+    {% endif %}
+    {% set records = media|filter(item => item.transcription) %}
+    {% if records is not empty %}
+        <h3>{{ 'book.records'|trans }}</h3>
+        {% for item in records %}
+            <div class="book-record">
+                <h4>{{ item.title }}</h4>
+                {% for thumbnail in item.thumbnails %}<img src="{{ thumbnail }}" alt="">{% endfor %}
+                <p class="book-transcription">{{ item.transcription }}</p>
+            </div>
+        {% endfor %}
     {% endif %}
 
     {% if descendants|length > 1 or descendants[0][0].children is not empty %}
