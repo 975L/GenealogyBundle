@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.15.1
+
+EasyAdmin 5.11 required
+
+- `easycorp/easyadmin-bundle` ^5.11 required (12/12/2026)
+
 ## v1.15.0
 
 The 3D tree smooth to turn and full screen

@@ -29,7 +29,7 @@
         "c975l/core-bundle": "^1.108",
         "doctrine/dbal": "^4.4",
         "doctrine/orm": "^3.7",
-        "easycorp/easyadmin-bundle": "^5.7",
+        "easycorp/easyadmin-bundle": "^5.11",
         "psr/clock": "^1.0",
         "symfony/clock": "^8.0",
         "symfony/console": "^8.0",
