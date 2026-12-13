@@ -15,15 +15,15 @@ use c975L\ConfigBundle\Mcp\McpTool;
 use c975L\ConfigBundle\Mcp\McpToolProviderInterface;
 use c975L\GenealogyBundle\Chart\ChartCatalog;
 use c975L\GenealogyBundle\Chart\ChartStore;
-use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\PreparationRequest;
 use Doctrine\ORM\EntityManagerInterface;
-use Mcp\Server\Exception\ToolCallException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 // The documents the site draws for a person, given by their addresses as the buttons of the sheet lead to them, and the whole preparation of them asked for after an update of the bundle
 class PrintMcpProvider implements McpToolProviderInterface
 {
+    use McpInputTrait;
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly ChartCatalog $chartCatalog,
@@ -46,7 +46,7 @@ class PrintMcpProvider implements McpToolProviderInterface
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('genealogy_person_documents', 'Documents of a person', 'The addresses of what the site draws for a person, as the buttons of their sheet lead to them, for members signed in: their page (sheet), the book opening with their sheet (book), the ancestor wheel (wheel), the trees of their ancestors, descendants or both (ascendants, descendants, sablier) when they hold more than the person, the A4 sheets of a chart too large for one page (wheel_a4, ascendants_a4...), how far their ancestors fold onto themselves when they have a parent (implexes), the interactive tree around them (tree), the whole tree in 3D around them (tree_3d), the map of their ancestors when they have a parent (ancestor_map), and a zip of all these PDF with the book once drawn (zip); then when each PDF already drawn was drawn (drawn, ISO 8601 by the same keys), the buttons of the sheet showing it.', $this->documents(...));
+        yield new McpTool('genealogy_person_documents', 'Documents of a person', 'The addresses of what the site draws for a person, as the buttons of their sheet lead to them, for members signed in: their page (sheet), the book opening with their sheet (book), the ancestor wheel (wheel), the trees of their ancestors, descendants or both (ascendants, descendants, sablier) when they hold more than the person, the A4 sheets of a chart too large for one page (wheel_a4, ascendants_a4...), how far their ancestors fold onto themselves when they have a parent (implexes), the interactive tree around them (tree), their ancestor wheel on the site when they have a parent (wheel_online), the whole tree in 3D around them (tree_3d), the map of their ancestors when they have a parent (ancestor_map), and a zip of all these PDF with the book once drawn (zip); then when each PDF already drawn was drawn (drawn, ISO 8601 by the same keys), the buttons of the sheet showing it.', $this->documents(...));
         yield new McpTool('genealogy_prepare', 'Prepare everything again', 'Asks the scheduled preparation to draw again the thumbnails, books, wheels, trees, implexes and previews of every person, as "c975l:genealogy:prepare --all" does by hand: to run once after an update of the bundle changing how they are drawn. Carried out by the next scheduled run, within ten minutes, over a few hours; one asked while a preparation runs waits for the next. Returns whether a preparation is running now.', $this->prepare(...), true);
     }
 
@@ -55,7 +55,7 @@ class PrintMcpProvider implements McpToolProviderInterface
     public function documents(string $xref): array
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
-        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
+        $person = $this->person($xref);
         $documents = [
             'sheet' => $this->url('genealogy_person', $xref),
             'book' => $this->url('genealogy_book', $xref),
@@ -78,6 +78,7 @@ class PrintMcpProvider implements McpToolProviderInterface
         $documents['tree'] = $this->url('genealogy_tree', $xref);
         $documents['tree_3d'] = $this->url('genealogy_tree_3d', $xref);
         if (null !== $person->getFather() || null !== $person->getMother()) {
+            $documents['wheel_online'] = $this->url('genealogy_wheel', $xref);
             $documents['ancestor_map'] = $this->url('genealogy_ancestor_map', $xref);
         }
         $documents['zip'] = $this->url('genealogy_chart_archive', $xref);

@@ -30,17 +30,18 @@ class GedcomImporter
         private readonly EntityManagerInterface $entityManager,
         private readonly ConfigServiceInterface $configService,
         private readonly TranslatorInterface $translator,
+        private readonly HistoryRecorder $historyRecorder,
     ) {
     }
 
-    // Imports the file, unless the last import already read this very content and $force is not set; a file that is no GEDCOM or holds nobody throws InvalidGedcomException before anything is touched
-    public function import(string $path, bool $force = false): ImportReport
+    // Imports the file, unless the last import already read this very content and $force is not set, the history then holding it already; $former being the file imported before, which the history compares it to; a file that is no GEDCOM or holds nobody throws InvalidGedcomException before anything is touched
+    public function import(string $path, bool $force = false, ?string $former = null): ImportReport
     {
         // The media folder and the mapper's version count as part of the content: the same file read with another folder or by a mapper reading more gives another tree
         $mediaRoot = (string) $this->configService->get('genealogy-media-root');
         $checksum = hash('sha256', hash_file('sha256', $path) . "\0" . $mediaRoot . "\0" . RecordMapper::VERSION);
         $last = $this->entityManager->getRepository(ImportLog::class)->findOneBy([], ['id' => \SortDirection::Descending]);
-        if (!$force && $last instanceof ImportLog && $checksum === $last->getChecksum()) {
+        if (!$force && $last instanceof ImportLog && $checksum === $last->getChecksum() && !$this->historyRecorder->isEmpty()) {
             return new ImportReport($last->getCounts(), 0, true);
         }
 
@@ -49,7 +50,9 @@ class GedcomImporter
             throw new InvalidGedcomException('This GEDCOM holds nobody: importing it would remove the whole tree.');
         }
 
-        return $this->entityManager->wrapInTransaction(function () use ($records, $checksum, $mediaRoot): ImportReport {
+        $formerRecords = $this->former($former);
+
+        return $this->entityManager->wrapInTransaction(function () use ($records, $formerRecords, $last, $checksum, $mediaRoot): ImportReport {
             $removed = 0;
             $added = [];
             $media = $this->sync(Media::class, $records['OBJE'] ?? [], $removed, $added);
@@ -84,10 +87,22 @@ class GedcomImporter
             $counts = ['people' => \count($people), 'families' => \count($families), 'media' => \count($media), 'sources' => \count($sources), 'places' => \count($places)];
             $this->entityManager->persist(new ImportLog($checksum, $counts));
             $this->announce($added);
+            $this->historyRecorder->record($records, $formerRecords, $last?->getImportedAt());
             $this->entityManager->flush();
 
             return new ImportReport($counts, $removed, false);
         });
+    }
+
+    // The records of the file imported before, null when it is gone or no longer reads
+    /** @return array<string, array<string, GedcomNode>>|null */
+    private function former(?string $path): ?array
+    {
+        try {
+            return null !== $path && is_file($path) ? $this->gedcomParser->parseFile($path) : null;
+        } catch (InvalidGedcomException) {
+            return null;
+        }
     }
 
     // A news telling the people and documents the import brought, none when it brought neither

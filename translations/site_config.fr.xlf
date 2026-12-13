@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="nHJZNUQ">
                 <source>description.genealogy_exports_folder</source>
-                <target>Dossier du serveur où le logiciel de généalogie envoie ses sauvegardes et exports (GEDCOM, base, tableur, rapports PDF), que les membres téléchargent tels qu'ils y sont, relatif au projet (ou chemin absolu). Vide : private/medias/genealogy/sauvegardes.</target>
+                <target>Dossier du serveur où le logiciel de généalogie envoie ses sauvegardes et exports (GEDCOM, base, tableur, rapports PDF), que les membres téléchargent tels qu'ils y sont, relatif au projet (ou chemin absolu). Vide : private/medias/genealogy/exports.</target>
             </trans-unit>
             <trans-unit id="ev7WMM6">
                 <source>description.genealogy_media_folder</source>

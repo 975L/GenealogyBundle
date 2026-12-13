@@ -26,7 +26,7 @@
         "slug": "genealogy-exports-folder",
         "sensitive": false,
         "restricted": false,
-        "value": "private/medias/genealogy/sauvegardes",
+        "value": "private/medias/genealogy/exports",
         "kind": "text",
         "group": "genealogy",
         "severity": null,

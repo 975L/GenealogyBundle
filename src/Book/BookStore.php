@@ -40,9 +40,9 @@ class BookStore
         private readonly TranslatorInterface $translator,
         private readonly BookCover $bookCover,
         private readonly TagAwareCacheInterface $cache,
-        #[Autowire('%kernel.project_dir%/private/medias/genealogy/livres')]
+        #[Autowire('%kernel.project_dir%/private/medias/genealogy/prints')]
         private readonly string $folder,
-        #[Autowire('%kernel.project_dir%/private/medias/genealogy/vignettes')]
+        #[Autowire('%kernel.project_dir%/private/medias/genealogy/thumbnails')]
         private readonly string $thumbnailFolder,
     ) {
     }
@@ -50,11 +50,14 @@ class BookStore
     // The path the book of a person has for the tree as it is, drawn or not yet, null when nobody has this xref; its HTML rendered only when the fingerprint is not cached
     public function path(string $xref): ?string
     {
-        return $this->remember('book', $xref, true, function () use ($xref): ?string {
+        $book = $this->remember('book', $xref, true, function () use ($xref): ?string {
             $html = $this->bookBuilder->html($xref, FamilyTree::load($this->entityManager));
 
             return null === $html ? null : $this->name($xref, $html);
         });
+
+        // The name alone read from the cache, a path kept there before the folder was renamed leading nowhere
+        return null === $book ? null : $this->folder . '/' . basename($book);
     }
 
     // The step a drawing of the book is at, null when none runs; FAILED when the last one failed, or was killed (time limit, memory) before it could say so, its step file left behind with nobody drawing

@@ -10,14 +10,10 @@
 
 namespace c975L\GenealogyBundle\Tests\Service;
 
-use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\UnfoundRecord;
-use c975L\GenealogyBundle\Gedcom\GedcomImporter;
-use c975L\GenealogyBundle\Gedcom\GedcomParser;
-use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Repository\UnfoundRecordRepository;
 use c975L\GenealogyBundle\Service\MissingSources;
-use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use Doctrine\Persistence\ManagerRegistry;
@@ -30,15 +26,13 @@ use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 #[RequiresPhpExtension('pdo_sqlite')]
 class MissingSourcesTest extends TestCase
 {
+    use KinshipTreeTrait;
+
     private EntityManager $entityManager;
 
     protected function setUp(): void
     {
-        $this->entityManager = TestEntityManager::create();
-        $configService = $this->createStub(ConfigServiceInterface::class);
-        $configService->method('get')->willReturn('Medias');
-        new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator())->import(\dirname(__DIR__) . '/Fixtures/reliability.ged');
-        $this->entityManager->clear();
+        $this->entityManager = $this->kinshipTree('reliability.ged');
     }
 
     public function testThePersonFirstThenTheParentsOnceSearchedForInVain(): void

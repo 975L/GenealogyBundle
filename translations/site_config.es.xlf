@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="nHJZNUQ">
                 <source>description.genealogy_exports_folder</source>
-                <target>Carpeta del servidor a la que el programa de genealogía envía sus copias y exportaciones (GEDCOM, base, hoja de cálculo, informes PDF), que los miembros descargan tal como están, relativa al proyecto (o ruta absoluta). Vacía: private/medias/genealogy/sauvegardes.</target>
+                <target>Carpeta del servidor a la que el programa de genealogía envía sus copias y exportaciones (GEDCOM, base, hoja de cálculo, informes PDF), que los miembros descargan tal como están, relativa al proyecto (o ruta absoluta). Vacía: private/medias/genealogy/exports.</target>
             </trans-unit>
             <trans-unit id="ev7WMM6">
                 <source>description.genealogy_media_folder</source>

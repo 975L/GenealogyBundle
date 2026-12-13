@@ -29,6 +29,7 @@ use c975L\GenealogyBundle\Service\Implexes;
 use c975L\GenealogyBundle\Service\Kinship;
 use c975L\GenealogyBundle\Service\PersonSearch;
 use c975L\GenealogyBundle\Service\TreeCalendar;
+use c975L\GenealogyBundle\Service\TreeHistory;
 use c975L\GenealogyBundle\Service\TreeStatistics;
 use c975L\GenealogyBundle\Twig\ActExtension;
 use c975L\GenealogyBundle\Twig\ChartExtension;
@@ -36,6 +37,7 @@ use c975L\GenealogyBundle\Twig\Components\DocumentSearchComponent;
 use c975L\GenealogyBundle\Twig\Components\PersonSearchComponent;
 use c975L\GenealogyBundle\Twig\DocumentExtension;
 use c975L\GenealogyBundle\Twig\GenealogyExtension;
+use c975L\GenealogyBundle\Twig\HistoryExtension;
 use c975L\GenealogyBundle\Twig\LineageExtension;
 use c975L\GenealogyBundle\Twig\MediaExtension;
 use c975L\GenealogyBundle\Twig\ReliabilityExtension;
@@ -163,12 +165,14 @@ final class TestTwig
         $twig->addExtension(new AttributeExtension(ChartExtension::class));
         $twig->addExtension(new AttributeExtension(ActExtension::class));
         $twig->addExtension(new AttributeExtension(LineageExtension::class));
+        $twig->addExtension(new AttributeExtension(HistoryExtension::class));
         $twig->addRuntimeLoader(new FactoryRuntimeLoader([
             CacheRuntime::class => static fn (): CacheRuntime => new CacheRuntime(new TagAwareAdapter(new ArrayAdapter())),
             GenealogyExtension::class => static fn (): GenealogyExtension => new GenealogyExtension($translator),
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
             DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles, null !== $entityManager ? new TranscriptionIndex($entityManager) : null)),
             ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(new WheelPdf($translator, new SheetPrinter($translator), $urlGenerator), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), self::implexPdf(), self::ancestorImplexesPdf($entityManager), $translator, new TagAwareAdapter(new ArrayAdapter()), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
+            HistoryExtension::class => static fn (): HistoryExtension => new HistoryExtension(new TreeHistory($entityManager ?? throw new \LogicException('No tree given to read the history from.'), new TagAwareAdapter(new ArrayAdapter())), new GenealogyExtension($translator)),
             ReliabilityExtension::class => static fn (): ReliabilityExtension => new ReliabilityExtension(new AncestorReliability($entityManager ?? throw new \LogicException('No tree given to read the reliability from.'))),
             ActExtension::class => static fn (): ActExtension => new ActExtension(new EventActs($entityManager ?? throw new \LogicException('No tree given to read the records from.'), $urlGenerator), $translator),
             LineageExtension::class => static fn (): LineageExtension => new LineageExtension(new Kinship($entityManager ?? throw new \LogicException('No tree given to read the kinship from.')), new AncestorPlaces($entityManager), new TreeStatistics($entityManager), new TagAwareAdapter(new ArrayAdapter()), new Implexes($entityManager), self::implexDrawing($entityManager)),

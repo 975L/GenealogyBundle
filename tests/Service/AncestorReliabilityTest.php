@@ -10,14 +10,10 @@
 
 namespace c975L\GenealogyBundle\Tests\Service;
 
-use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\Person;
-use c975L\GenealogyBundle\Gedcom\GedcomImporter;
-use c975L\GenealogyBundle\Gedcom\GedcomParser;
-use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Service\AncestorReliability;
+use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
-use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
@@ -26,15 +22,13 @@ use PHPUnit\Framework\TestCase;
 #[RequiresPhpExtension('pdo_sqlite')]
 class AncestorReliabilityTest extends TestCase
 {
+    use KinshipTreeTrait;
+
     private EntityManager $entityManager;
 
     protected function setUp(): void
     {
-        $this->entityManager = TestEntityManager::create();
-        $configService = $this->createStub(ConfigServiceInterface::class);
-        $configService->method('get')->willReturn('Medias');
-        new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator())->import(\dirname(__DIR__) . '/Fixtures/reliability.ged');
-        $this->entityManager->clear();
+        $this->entityManager = $this->kinshipTree('reliability.ged');
     }
 
     // The certainty and the scan of a citation are kept from the GEDCOM

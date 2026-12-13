@@ -11,9 +11,11 @@
 namespace c975L\GenealogyBundle\Tests\Templates;
 
 use c975L\GenealogyBundle\Entity\Fact;
+use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Source;
+use c975L\GenealogyBundle\Enum\HistoryAction;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Service\AgendaView;
 use c975L\GenealogyBundle\Service\FamilyCircle;
@@ -118,6 +120,37 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_kinship/I8"', $relative);
     }
 
+    // The history of a sheet: the latest days shown and the others unfolded, a change told from its former value to the new one, a long text by the new one alone and a removed one without its words, nothing for someone no import told of
+    public function testTheHistoryOfASheet(): void
+    {
+        $person = $this->person('I8');
+        $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::EVENT, 'DEAT', HistoryAction::Changed, ['', '1999', '', ''], ['', '9 OCT 1999', '<Town-A>', ''], new \DateTimeImmutable('2026-01-31')));
+        $this->entityManager->persist(new HistoryEntry('I8', 'note', null, HistoryAction::Changed, ['Former note'], ['Latest note'], new \DateTimeImmutable('2026-02-01'), false));
+        $this->entityManager->persist(new HistoryEntry('I8', 'note', null, HistoryAction::Removed, ['Gone note'], null, new \DateTimeImmutable('2026-02-02')));
+        $this->entityManager->flush();
+        $render = fn (Person $person): string => $this->twig->render('@c975LGenealogy/person/_history.html.twig', ['person' => $person]);
+        $html = $render($person);
+
+        $this->assertStringContainsString('<del>1999</del> → 9 octobre 1999 · &lt;Town-A&gt;', $html);
+        $this->assertStringContainsString('Au plus tard le 1 février 2026', $html);
+        $this->assertStringContainsString('<strong>Notes</strong> · Latest note', $html);
+        $this->assertStringNotContainsString('Former note', $html);
+        $this->assertStringNotContainsString('Gone note', $html);
+        $this->assertStringContainsString('genealogy-history__entry--removed', $html);
+        $this->assertStringContainsString('<strong>Union</strong> · Henri MARTIN × Marie ROUX', $html);
+        $this->assertStringNotContainsString('<details', $html);
+
+        foreach (['2026-03-01', '2026-03-02'] as $day) {
+            $this->entityManager->persist(new HistoryEntry('I8', 'name', null, HistoryAction::Changed, ['A'], ['B'], new \DateTimeImmutable($day)));
+        }
+        $this->entityManager->flush();
+        $this->assertStringContainsString('<details', $render($person));
+        $stranger = new Person('I999')->setName('Zoe', 'Item');
+        $this->entityManager->persist($stranger);
+        $this->entityManager->flush();
+        $this->assertSame('', trim($render($stranger)));
+    }
+
     // A tree holding the person alone left out: no descendants nor hourglass without children, no ancestors nor hourglass without parents
     public function testTheTreesHoldingThePersonAloneAreLeftOut(): void
     {
@@ -144,7 +177,7 @@ class MembersPagesTest extends TestCase
             new Filesystem()->remove($book);
         }
 
-        $order = array_map(static fn (string $part): int | false => strpos($html, $part), ['PDF à télécharger', 'href="/genealogy_book/I3"', 'href="/genealogy_chart_wheel/I3"', 'href="/genealogy_ancestor_implexes/I3"', 'À voir sur le site', 'href="/genealogy_tree/I3"', 'href="/genealogy_tree_3d/I3"', 'href="/genealogy_ancestor_map/I3"']);
+        $order = array_map(static fn (string $part): int | false => strpos($html, $part), ['PDF à télécharger', 'href="/genealogy_book/I3"', 'href="/genealogy_chart_wheel/I3"', 'href="/genealogy_ancestor_implexes/I3"', 'À voir sur le site', 'href="/genealogy_tree/I3"', 'href="/genealogy_wheel/I3"', 'href="/genealogy_tree_3d/I3"', 'href="/genealogy_ancestor_map/I3"']);
         $this->assertNotContains(false, $order);
         $sorted = $order;
         sort($sorted);

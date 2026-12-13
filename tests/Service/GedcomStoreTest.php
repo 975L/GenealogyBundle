@@ -11,10 +11,13 @@
 namespace c975L\GenealogyBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Enum\HistoryAction;
 use c975L\GenealogyBundle\Gedcom\GedcomImporter;
 use c975L\GenealogyBundle\Gedcom\GedcomParser;
 use c975L\GenealogyBundle\Gedcom\GedzipReader;
+use c975L\GenealogyBundle\Gedcom\HistoryRecorder;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
@@ -59,7 +62,7 @@ class GedcomStoreTest extends TestCase
 
             return true;
         });
-        $this->store = new GedcomStore(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator()), $this->lockFactory, new TreeCacheInvalidator($cache), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '-inbox');
+        $this->store = new GedcomStore(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator(), new HistoryRecorder($this->entityManager)), $this->lockFactory, new TreeCacheInvalidator($cache), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '-inbox');
     }
 
     protected function tearDown(): void
@@ -97,6 +100,23 @@ class GedcomStoreTest extends TestCase
         // The cached pages of the tree are dropped once, the same file again dropping nothing
         $this->store->replace($this->fixture());
         $this->assertSame([[TreeCacheInvalidator::CACHE_TAG]], $this->invalidated);
+    }
+
+    // The next file is compared to the one kept, its changes joining the history
+    public function testTheNextFileIsComparedToTheOneKept(): void
+    {
+        $this->store->replace($this->fixture());
+        $next = $this->folder . '-next.ged';
+        file_put_contents($next, str_replace('2 DATE 2 OCT 1944', '2 DATE 3 OCT 1944', (string) file_get_contents($this->fixture())));
+
+        try {
+            $this->store->replace($next);
+        } finally {
+            new Filesystem()->remove($next);
+        }
+        $changes = $this->entityManager->getRepository(HistoryEntry::class)->findBy(['action' => HistoryAction::Changed]);
+        $this->assertCount(1, $changes);
+        $this->assertSame(['I0004', '2 OCT 1944', '3 OCT 1944'], [$changes[0]->getXref(), $changes[0]->getOldValue()[1] ?? null, $changes[0]->getNewValue()[1] ?? null]);
     }
 
     // A refused file leaves the file kept and the database as they were

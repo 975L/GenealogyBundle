@@ -47,6 +47,38 @@ class TreeControllerTest extends TestCase
         $this->assertStringNotContainsString('MARTIN', (string) $response->getContent());
     }
 
+    // Everyone, the lines joining them and the unions dated by the day they joined the tree, for the cursor, hidden until its script finds days to go through
+    public function testTheTreeDatedForTheCursor(): void
+    {
+        $html = (string) $this->controller()->tree('I1')->getContent();
+
+        $this->assertStringContainsString('data-added="2024-01-14" data-xref="I1"', $html);
+        $this->assertMatchesRegularExpression('/genealogy-chart__link" data-added="20\d\d-\d\d-\d\d"/', $html);
+        $this->assertMatchesRegularExpression('/<g data-added="20\d\d-\d\d-\d\d"><text/', preg_replace('/>\s+</', '><', $html) ?? '');
+        $this->assertMatchesRegularExpression('/data-cursor="tools"[^>]* hidden>/', $html);
+        $this->assertStringContainsString('js/cursor.js', $html);
+    }
+
+    // The wheel on the page: each ancestor opens their own, the centre the sheet of the person
+    public function testTheWheelOfAPerson(): void
+    {
+        $html = (string) $this->controller()->wheel('I3')->getContent();
+
+        $this->assertStringContainsString('href="/genealogy_wheel/I1"', $html);
+        $this->assertStringNotContainsString('href="/genealogy_wheel/I3"', $html);
+        $this->assertStringContainsString('data-added="2024-05-18" data-xref="I8"', $html);
+        $this->assertStringContainsString('<title>Louis MARTIN (', $html);
+        $this->assertStringContainsString('class="genealogy-wheel__border"', $html);
+        $this->assertStringNotContainsString('style=', $html);
+        $this->assertStringContainsString('js/wheel.js', $html);
+    }
+
+    public function testNoWheelOfSomeoneUnknown(): void
+    {
+        $this->expectException(NotFoundHttpException::class);
+        $this->controller()->wheel('I999');
+    }
+
     public function testNoTreeAroundSomeoneUnknown(): void
     {
         $this->expectException(NotFoundHttpException::class);

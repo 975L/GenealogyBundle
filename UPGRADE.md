@@ -1,5 +1,13 @@
 # Upgrade
 
+## v1.16.0
+
+- The folders of `private/medias/genealogy` are renamed: `livres` to `prints`, `vignettes` and its `apercus` to `thumbnails`, `sauvegardes` to `exports`. They are moved by themselves when the container is built, with the setting `genealogy-exports-folder` when it still names the former default; a file already there under the same name is left in the former folder, to be deleted by hand.
+- Whatever sends the saves of the genealogy software to the server (FTP, script) must now send them to `private/medias/genealogy/exports`.
+- A table `genealogy_history` is created: generate and run the migration, then import the tree again so that the history starts (`php bin/console c975l:genealogy:import`, the last file being read once more, or the next file dropped).
+- `GedcomImporter` takes `HistoryRecorder` as its last argument, autowired, and `import()` the path of the former file as an optional third one; `RecordMapper::name()`, `eventValue()`, `address()` and `pointed()` are public and static.
+- The links of `HourglassLayout::of()` join two people each and name them (`people`), a parent and their children no longer sharing one path: a template overriding `@c975LGenealogy/tree/tree.html.twig` includes `@c975LGenealogy/tree/_cursor.html.twig` and dates what it draws to have the cursor.
+
 ## v1.14.0
 
 - The implexes of the ancestors are now a PDF: `genealogy_ancestor_implexes` opens it, `genealogy_ancestor_implexes_preview`, `genealogy_ancestor_implexes()`, `genealogy_implex_curve()` and `lineage/_implex_figures.html.twig` are gone; a template overriding `@c975LGenealogy/lineage/ancestor_implexes.html.twig` now draws the HTML of that PDF (`person`, `implexes`, `curve`).

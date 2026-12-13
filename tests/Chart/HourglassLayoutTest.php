@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Tests\Chart;
 
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Chart\HourglassLayout;
+use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -56,7 +57,13 @@ class HourglassLayoutTest extends TestCase
                 }
             }
         }
-        $this->assertNotEmpty($chart['links']);
+        // A line for each child and parent, each spouse, told with the two people it joins
+        $joined = array_map(static fn (array $link): string => implode('-', array_map(static fn (Person $person): string => $person->getXref(), $link['people'])), $chart['links']);
+        $this->assertSame(array_values(array_unique($joined)), $joined);
+        $this->assertCount(\count($chart['boxes']) - 1, $joined);
+        $this->assertContains('I1-' . $tree->get('I1')?->getFather()?->getXref(), $joined);
+        $this->assertContains('I1-I3', $joined);
+        $this->assertSame(['I1-I2'], array_values(array_filter($joined, static fn (string $link, int $index): bool => $chart['links'][$index]['spouse'], ARRAY_FILTER_USE_BOTH)));
 
         // An arrow wherever the tree goes on: above the farthest ancestors with parents of their own, below the grandchildren with children
         foreach ($chart['boxes'] as $box) {

@@ -61,7 +61,7 @@ class ChartStore
         private readonly AncestorImplexesPdf $ancestorImplexesPdf,
         private readonly TranslatorInterface $translator,
         private readonly TagAwareCacheInterface $cache,
-        #[Autowire('%kernel.project_dir%/private/medias/genealogy/livres')]
+        #[Autowire('%kernel.project_dir%/private/medias/genealogy/prints')]
         private readonly string $folder,
     ) {
     }
@@ -112,7 +112,10 @@ class ChartStore
         }
 
         // The book found once in a folder of thousands of files, then kept until BookStore draws another
-        $files[self::BOOK] = $this->cache->get(BookStore::drawnKey($xref), fn (): string => MediaFiles::versions($this->folder, $xref, 'pdf')[0] ?? '');
+        $book = basename($this->cache->get(BookStore::drawnKey($xref), fn (): string => MediaFiles::versions($this->folder, $xref, 'pdf')[0] ?? ''));
+        if ('' !== $book) {
+            $files[self::BOOK] = $this->folder . '/' . $book;
+        }
 
         // A file gone meanwhile, or never drawn, is left out
         $drawn = [];

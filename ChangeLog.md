@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.16.0
+
+History of the tree, interactive wheel, private folders in English
+
+- [BC-Break] Private folders `livres`, `vignettes` and `sauvegardes` renamed `prints`, `thumbnails` and `exports` (13/12/2026)
+- [BC-Break] Previews of the PDF kept in `thumbnails`, the sub-folder `apercus` gone (13/12/2026)
+- `HistoryRecorder` recording in `genealogy_history` what each import adds, changes and removes (13/12/2026)
+- Creation dates read from the GEDCOM (`CREA`, `_CREA`), the history going back before its first import (13/12/2026)
+- History of each person on their sheet (13/12/2026)
+- MCP tool `genealogy_history`, and the address of the interactive wheel in `genealogy_person_documents` (13/12/2026)
+- Interactive ancestor wheel `genealogy_wheel`, zoomed and dragged, each ancestor opening their own (13/12/2026)
+- Cursor going back in time over the interactive tree and wheel (13/12/2026)
+- Interactive tree dragged from its boxes too (13/12/2026)
+- [BC-Break] `GedcomImporter` taking `HistoryRecorder`, the links of `HourglassLayout` joining two people each (13/12/2026)
+- `PrivateFoldersCacheWarmer` moving the former folders and the setting `genealogy-exports-folder` when the container is built (13/12/2026)
+
 ## v1.15.1
 
 EasyAdmin 5.11 required

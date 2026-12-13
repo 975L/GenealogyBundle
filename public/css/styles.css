@@ -43,6 +43,38 @@
   border-inline-start-color: var(--genealogy-death);
 }
 
+.genealogy-history__days {
+  margin: 0;
+}
+
+.genealogy-history__days dt {
+  margin-top: 0.8em;
+  font-weight: bold;
+}
+
+.genealogy-history__entry {
+  margin: 0.2em 0 0;
+  border-inline-start: 4px solid var(--genealogy-union);
+  padding-inline-start: 0.4em;
+  overflow-wrap: anywhere;
+}
+
+.genealogy-history__entry--added {
+  border-inline-start-color: var(--genealogy-birth);
+}
+
+.genealogy-history__entry--removed {
+  border-inline-start-color: var(--genealogy-death);
+}
+
+.genealogy-history__more {
+  margin-top: 1em;
+}
+
+.genealogy-history__more summary {
+  cursor: pointer;
+}
+
 .genealogy-agenda__move {
   display: flex;
   flex-wrap: wrap;
@@ -356,6 +388,99 @@
 .genealogy-chart__act:hover,
 .genealogy-chart__act:focus {
   text-decoration: underline;
+}
+
+.genealogy-wheel__scroll {
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.genealogy-wheel {
+  display: block;
+  max-width: none;
+  margin: 0 auto;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.genealogy-wheel__cell path {
+  stroke: #666;
+  stroke-width: 0.15;
+}
+
+.genealogy-wheel__cell text {
+  fill: #222;
+  text-anchor: middle;
+}
+
+.genealogy-wheel__border {
+  fill: none;
+  stroke: #222;
+  pointer-events: none;
+}
+
+.genealogy-wheel__cell a:hover path,
+.genealogy-wheel__cell a:focus-visible path {
+  stroke: var(--primary);
+  stroke-width: 1;
+}
+
+.genealogy-wheel__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.genealogy-wheel__tools[hidden],
+.genealogy-cursor[hidden] {
+  display: none;
+}
+
+.genealogy-cursor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 1em;
+  margin: 1em 0;
+}
+
+.genealogy-cursor__label {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+}
+
+.genealogy-cursor__range {
+  width: 100%;
+}
+
+.genealogy-cursor__state {
+  margin: 0;
+}
+
+@media (min-width: 621px) {
+  .genealogy-cursor__label {
+    flex: 1 1 15em;
+  }
+}
+.genealogy-later,
+.genealogy-later a {
+  visibility: hidden;
+}
+
+.genealogy-wheel .genealogy-later path {
+  visibility: visible;
+  fill: transparent;
+  pointer-events: none;
+}
+
+.genealogy-arrived path,
+.genealogy-arrived rect {
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+
+.genealogy-wheel .genealogy-arrived path {
+  stroke-width: 1.2;
 }
 
 .genealogy-tree3d__tools {

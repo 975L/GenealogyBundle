@@ -36,7 +36,7 @@ class PreviewStore
     public function __construct(
         private readonly ChartStore $chartStore,
         private readonly BookStore $bookStore,
-        #[Autowire('%kernel.project_dir%/private/medias/genealogy/vignettes/apercus')]
+        #[Autowire('%kernel.project_dir%/private/medias/genealogy/thumbnails')]
         private readonly string $folder,
     ) {
     }

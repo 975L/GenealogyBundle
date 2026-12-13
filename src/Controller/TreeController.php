@@ -11,7 +11,9 @@
 namespace c975L\GenealogyBundle\Controller;
 
 use c975L\GenealogyBundle\Book\FamilyTree;
+use c975L\GenealogyBundle\Chart\AncestorTree;
 use c975L\GenealogyBundle\Chart\HourglassLayout;
+use c975L\GenealogyBundle\Chart\WheelLayout;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Service\TreeGraph;
@@ -25,7 +27,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The tree of the family around a person, drawn on the server as an SVG: ancestors above, spouses beside, descendants below, each box opening the tree around its person, and its preview; the whole tree in 3D around a person, drawn in the browser
+// The tree of the family around a person, drawn on the server as an SVG: ancestors above, spouses beside, descendants below, each box opening the tree around its person, and its preview; their ancestor wheel drawn the same way; the whole tree in 3D around a person, drawn in the browser
 #[IsGranted('ROLE_USER')]
 class TreeController extends AbstractController
 {
@@ -63,6 +65,21 @@ class TreeController extends AbstractController
         $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');
 
         return $response;
+    }
+
+    // WHEEL - the ancestor wheel of the person asked for, the one printed drawn on the page, each ancestor opening their own
+    #[Route(
+        path: '/roue-interactive/{xref}',
+        name: 'genealogy_wheel',
+        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        methods: ['GET']
+    )]
+    public function wheel(string $xref): Response
+    {
+        $person = FamilyTree::load($this->entityManager)->get($xref) ?? throw $this->createNotFoundException();
+        $ancestors = AncestorTree::of($person);
+
+        return $this->render('@c975LGenealogy/tree/wheel.html.twig', ['person' => $person, 'ancestors' => $ancestors->people, 'wheel' => WheelLayout::of($ancestors, EventActs::translator($this->translator))]);
     }
 
     // TREE 3D - the whole tree in 3D around the person asked for, their ancestors on a cone above them and their descendants below, drawn in the browser from the data below

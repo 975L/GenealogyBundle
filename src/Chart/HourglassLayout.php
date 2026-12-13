@@ -52,7 +52,7 @@ class HourglassLayout
     /**
      * @param \Closure(string, array<string, int|string>): string $trans
      *
-     * @return array{width: int, height: int, boxWidth: int, boxHeight: int, boxes: list<array{x: int, y: int, person: Person, role: string, up: bool, down: bool, given: string, surname: string}>, links: list<array{path: string, spouse: bool}>, unions: list<array{x: int, y: int, family: Family}>}
+     * @return array{width: int, height: int, boxWidth: int, boxHeight: int, boxes: list<array{x: int, y: int, person: Person, role: string, up: bool, down: bool, given: string, surname: string}>, links: list<array{path: string, spouse: bool, people: array{Person, Person}}>, unions: list<array{x: int, y: int, family: Family}>}
      */
     public static function of(Person $person, FamilyTree $tree, \Closure $trans): array
     {
@@ -107,13 +107,13 @@ class HourglassLayout
             'boxWidth' => $boxWidth,
             'boxHeight' => self::BOX_HEIGHT,
             'boxes' => $boxes,
-            'links' => [...self::ancestorLinks($centres), ...self::spouseLinks($boxes, $boxWidth), ...array_map(static fn (array $link): array => ['path' => self::path($link[0], $link[1], $x, $y, $boxWidth), 'spouse' => false], $links)],
+            'links' => [...self::ancestorLinks($centres, $ancestors), ...self::spouseLinks($boxes, $boxWidth), ...array_map(static fn (array $link): array => ['path' => self::path($link[0], $link[1], $x, $y, $boxWidth), 'spouse' => false, 'people' => [$link[0][2], $link[1][2]]], $links)],
             'unions' => [...$unions, ...self::parentUnions($centres, $ancestors)],
         ];
     }
 
-    // The children and grandchildren of the person, a child above the middle of their own children, and the links from each parent down to theirs
-    /** @return array{0: list<array{slot: float, row: int, person: Person, role: string, number: null, up: bool, down: bool, family: null}>, 1: list<array{0: array{float, int}, 1: list<array{float, int}>}>} */
+    // The children and grandchildren of the person, a child above the middle of their own children, and the link from each parent down to each of theirs
+    /** @return array{0: list<array{slot: float, row: int, person: Person, role: string, number: null, up: bool, down: bool, family: null}>, 1: list<array{array{float, int, Person}, array{float, int, Person}}>} */
     private static function descendants(Person $person, FamilyTree $tree, int $row): array
     {
         $children = $tree->children($person);
@@ -121,47 +121,35 @@ class HourglassLayout
         $start = -array_sum($widths) / 2;
         $slots = [];
         $links = [];
-        $childCentres = [];
         foreach ($children as $index => $child) {
             $centre = $start + $widths[$index] / 2;
             $slots[] = ['slot' => $centre, 'row' => $row + 1, 'person' => $child, 'role' => 'descendant', 'number' => null, 'up' => false, 'down' => false, 'family' => null];
-            $childCentres[] = [$centre, $row + 1];
-            $grandCentres = [];
+            $links[] = [[0.0, $row, $person], [$centre, $row + 1, $child]];
             foreach ($tree->children($child) as $offset => $grandchild) {
                 $slots[] = ['slot' => $start + $offset + 0.5, 'row' => $row + 2, 'person' => $grandchild, 'role' => 'descendant', 'number' => null, 'up' => false, 'down' => [] !== $tree->children($grandchild), 'family' => null];
-                $grandCentres[] = [$start + $offset + 0.5, $row + 2];
-            }
-            if ([] !== $grandCentres) {
-                $links[] = [[$centre, $row + 1], $grandCentres];
+                $links[] = [[$centre, $row + 1, $child], [$start + $offset + 0.5, $row + 2, $grandchild]];
             }
             $start += $widths[$index];
-        }
-        if ([] !== $childCentres) {
-            $links[] = [[0.0, $row], $childCentres];
         }
 
         return [$slots, $links];
     }
 
-    // A line from a parent's box down to each of their children's, turning halfway between the rows
+    // A line from a parent's box down to a child's, turning halfway between the rows
     /**
-     * @param array{float, int}       $parent
-     * @param list<array{float, int}> $children
-     * @param \Closure(float): int    $x
-     * @param \Closure(int): int      $y
+     * @param array{float, int, Person} $parent
+     * @param array{float, int, Person} $child
+     * @param \Closure(float): int      $x
+     * @param \Closure(int): int        $y
      */
-    private static function path(array $parent, array $children, \Closure $x, \Closure $y, int $boxWidth): string
+    private static function path(array $parent, array $child, \Closure $x, \Closure $y, int $boxWidth): string
     {
         $half = $boxWidth / 2;
         $from = $x($parent[0]) + $half;
         $bottom = $y($parent[1]) + self::BOX_HEIGHT;
         $middle = $bottom + self::GAP_Y / 2;
-        $path = sprintf('M%d %dV%d', $from, $bottom, $middle);
-        foreach ($children as $child) {
-            $path .= sprintf('M%d %dH%dV%d', $from, $middle, $x($child[0]) + $half, $y($child[1]));
-        }
 
-        return $path;
+        return sprintf('M%d %dV%dH%dV%d', $from, $bottom, $middle, $x($child[0]) + $half, $y($child[1]));
     }
 
     // The union of the parents of each ancestor shown under them, told on the line joining them
@@ -187,23 +175,20 @@ class HourglassLayout
     // A line from each ancestor shown up to their father and mother, turning halfway between the rows
     /**
      * @param array<int, array{float|int, int}> $centres
+     * @param array<int, Person>                $ancestors
      *
-     * @return list<array{path: string, spouse: bool}>
+     * @return list<array{path: string, spouse: bool, people: array{Person, Person}}>
      */
-    private static function ancestorLinks(array $centres): array
+    private static function ancestorLinks(array $centres, array $ancestors): array
     {
         $links = [];
         foreach ($centres as $number => [$x, $top]) {
-            $parents = array_filter([$centres[2 * $number] ?? null, $centres[2 * $number + 1] ?? null]);
-            if ([] === $parents) {
-                continue;
+            foreach ([2 * $number, 2 * $number + 1] as $parent) {
+                if (isset($centres[$parent])) {
+                    [$parentX, $parentTop] = $centres[$parent];
+                    $links[] = ['path' => sprintf('M%d %dV%dH%dV%d', $x, $top, $top - self::GAP_Y / 2, $parentX, $parentTop + self::BOX_HEIGHT), 'spouse' => false, 'people' => [$ancestors[$number], $ancestors[$parent]]];
+                }
             }
-            $middle = $top - self::GAP_Y / 2;
-            $path = sprintf('M%d %dV%d', $x, $top, $middle);
-            foreach ($parents as [$parentX, $parentTop]) {
-                $path .= sprintf('M%d %dH%dV%d', $x, $middle, $parentX, $parentTop + self::BOX_HEIGHT);
-            }
-            $links[] = ['path' => $path, 'spouse' => false];
         }
 
         return $links;
@@ -213,7 +198,7 @@ class HourglassLayout
     /**
      * @param list<array{x: int, y: int, person: Person, role: string, up: bool, down: bool, given: string, surname: string}> $boxes
      *
-     * @return list<array{path: string, spouse: bool}>
+     * @return list<array{path: string, spouse: bool, people: array{Person, Person}}>
      */
     private static function spouseLinks(array $boxes, int $boxWidth): array
     {
@@ -226,7 +211,7 @@ class HourglassLayout
         foreach ($boxes as $box) {
             if ('spouse' === $box['role']) {
                 $middle = $box['y'] + self::BOX_HEIGHT / 2;
-                $links[] = ['path' => sprintf('M%d %dH%d', $root['x'] + $boxWidth, $middle, $box['x']), 'spouse' => true];
+                $links[] = ['path' => sprintf('M%d %dH%d', $root['x'] + $boxWidth, $middle, $box['x']), 'spouse' => true, 'people' => [$root['person'], $box['person']]];
             }
         }
 

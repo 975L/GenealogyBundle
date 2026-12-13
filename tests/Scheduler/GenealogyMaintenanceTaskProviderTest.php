@@ -24,6 +24,6 @@ class GenealogyMaintenanceTaskProviderTest extends TestCase
 
     public function testTheGedcomKeptIsBackedUp(): void
     {
-        $this->assertSame(['private/medias/genealogy/gedcom', 'private/medias/genealogy/medias', 'private/medias/genealogy/sauvegardes', 'private/medias/genealogy/livres', 'private/medias/genealogy/vignettes'], array_map(static fn ($path): string => $path->path, new GenealogyBackupPathProvider()->getBackupPaths()));
+        $this->assertSame(['private/medias/genealogy/gedcom', 'private/medias/genealogy/medias', 'private/medias/genealogy/exports', 'private/medias/genealogy/prints', 'private/medias/genealogy/thumbnails'], array_map(static fn ($path): string => $path->path, new GenealogyBackupPathProvider()->getBackupPaths()));
     }
 }

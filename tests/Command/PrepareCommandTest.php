@@ -75,7 +75,7 @@ class PrepareCommandTest extends TestCase
         $this->treeCache = new TagAwareAdapter(new ArrayAdapter());
         $this->folder = sys_get_temp_dir() . '/genealogy-prepare-' . bin2hex(random_bytes(4));
         $this->chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
-        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest, new TreeCacheInvalidator($this->treeCache), $this->chartStore, new PreviewStore($this->chartStore, $this->createStub(BookStore::class), $this->folder . '/apercus')));
+        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest, new TreeCacheInvalidator($this->treeCache), $this->chartStore, new PreviewStore($this->chartStore, $this->createStub(BookStore::class), $this->folder . '/thumbnails')));
         $this->tester = new CommandTester($application->find('c975l:genealogy:prepare'));
     }
 
@@ -115,18 +115,18 @@ class PrepareCommandTest extends TestCase
         $hex = str_repeat('a', 16);
         $stale = ['roue-I1-' . $hex . '.webp', 'ascendants-a4-I2-' . $hex . '.webp', 'sablier-I3-' . $hex . '.jpg'];
         $kept = ['roue-I1-fr-' . $hex . '.webp', 'ascendants-a4-I2-en-' . $hex . '.webp', 'livre-I1-' . $hex . '.webp'];
-        new Filesystem()->mkdir($this->folder . '/apercus');
+        new Filesystem()->mkdir($this->folder . '/thumbnails');
         foreach ([...$stale, ...$kept] as $file) {
-            touch($this->folder . '/apercus/' . $file);
+            touch($this->folder . '/thumbnails/' . $file);
         }
 
         $this->tester->execute([]);
 
         foreach ($stale as $file) {
-            $this->assertFileDoesNotExist($this->folder . '/apercus/' . $file);
+            $this->assertFileDoesNotExist($this->folder . '/thumbnails/' . $file);
         }
         foreach ($kept as $file) {
-            $this->assertFileExists($this->folder . '/apercus/' . $file);
+            $this->assertFileExists($this->folder . '/thumbnails/' . $file);
         }
     }
 

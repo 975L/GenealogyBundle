@@ -80,7 +80,7 @@
             </trans-unit>
             <trans-unit id="UEwPeUG">
                 <source>narration.guided_step_genealogy_gedcom_done</source>
-                <target>Le tableau en dessous montre ce que le fichier a apporté.</target>
+                <target>Le tableau en dessous montre ce que le fichier a apporté, et l'historique de chaque fiche ce qu'il y a changé.</target>
             </trans-unit>
             <trans-unit id="iLmQRYd">
                 <source>narration.guided_step_genealogy_gedcom_file</source>

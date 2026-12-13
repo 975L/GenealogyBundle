@@ -26,4 +26,18 @@ final readonly class WheelBorder
     {
         return $this->fromRadius === $this->toRadius;
     }
+
+    // The border as the path of an SVG, an arc in two halves so that one all around the wheel is drawn too
+    public function path(): string
+    {
+        $point = static fn (float $radius, float $angle): string => sprintf('%.2F %.2F', $radius * cos($angle), $radius * sin($angle));
+        $from = 'M' . $point($this->fromRadius, $this->fromAngle);
+        if (!$this->isArc()) {
+            return $from . 'L' . $point($this->toRadius, $this->toAngle);
+        }
+
+        $arc = sprintf('A%.2F %.2F 0 0 1 ', $this->fromRadius, $this->fromRadius);
+
+        return $from . $arc . $point($this->fromRadius, ($this->fromAngle + $this->toAngle) / 2) . $arc . $point($this->fromRadius, $this->toAngle);
+    }
 }

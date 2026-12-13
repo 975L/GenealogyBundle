@@ -22,8 +22,10 @@ use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Enum\Sex;
 use c975L\GenealogyBundle\Gedcom\GedcomImporter;
 use c975L\GenealogyBundle\Gedcom\GedcomParser;
+use c975L\GenealogyBundle\Gedcom\HistoryRecorder;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
+use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
@@ -33,6 +35,8 @@ use PHPUnit\Framework\TestCase;
 #[RequiresPhpExtension('pdo_sqlite')]
 class GedcomImporterTest extends TestCase
 {
+    use KinshipTreeTrait;
+
     private EntityManager $entityManager;
 
     private GedcomImporter $importer;
@@ -40,9 +44,7 @@ class GedcomImporterTest extends TestCase
     protected function setUp(): void
     {
         $this->entityManager = TestEntityManager::create();
-        $configService = $this->createStub(ConfigServiceInterface::class);
-        $configService->method('get')->willReturn('Medias');
-        $this->importer = new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator());
+        $this->importer = $this->importer($this->entityManager);
     }
 
     private function fixture(): string
@@ -239,7 +241,7 @@ class GedcomImporterTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('Other');
 
-        $this->assertFalse(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator())->import($this->fixture())->unchanged);
+        $this->assertFalse(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator(), new HistoryRecorder($this->entityManager))->import($this->fixture())->unchanged);
     }
 
     // A surname written only between slashes is kept when GIVN alone is given, and the other way round

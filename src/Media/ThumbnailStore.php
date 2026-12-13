@@ -28,7 +28,7 @@ class ThumbnailStore
 
     public function __construct(
         private readonly MediaFiles $mediaFiles,
-        #[Autowire('%kernel.project_dir%/private/medias/genealogy/vignettes')]
+        #[Autowire('%kernel.project_dir%/private/medias/genealogy/thumbnails')]
         private readonly string $folder,
     ) {
     }
@@ -49,7 +49,7 @@ class ThumbnailStore
         return $thumbnail;
     }
 
-    // Removes the thumbnails no media of the list leads to any more, and returns how many went
+    // Removes the thumbnails no media of the list leads to any more, and returns how many went, the previews PreviewStore keeps in the same folder left alone
     /** @param iterable<string> $paths */
     public function prune(iterable $paths): int
     {
@@ -65,7 +65,7 @@ class ThumbnailStore
 
         $removed = 0;
         foreach (glob($this->folder . '/*.{jpg,webp}', \GLOB_BRACE) ?: [] as $file) {
-            if (!isset($kept[basename($file)])) {
+            if (!isset($kept[basename($file)]) && !MediaFiles::isVersion(basename($file))) {
                 unlink($file);
                 ++$removed;
             }

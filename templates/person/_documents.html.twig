@@ -1,4 +1,4 @@
-{# The documents drawn for a person, each a button showing its first page, in two groups: the PDF to download, the book first, then the wheel and the three trees with their A4 sheets when they need them and the implexes of the ancestors, each dated when drawn; then what is seen on the site, the interactive tree, the whole tree in 3D (a picture of its own) and the map of the ancestors, these drawn whole #}
+{# The documents drawn for a person, each a button showing its first page, in two groups: the PDF to download, the book first, then the wheel and the three trees with their A4 sheets when they need them and the implexes of the ancestors, each dated when drawn; then what is seen on the site, the interactive tree, the interactive wheel, the whole tree in 3D (a picture of its own) and the map of the ancestors, these drawn whole #}
 {% trans_default_domain 'genealogy' %}
 {# The version of the drawings in the address of their previews, so that the browser asks again for one drawn anew #}
 {% set chart_version = genealogy_chart_version() %}
@@ -38,6 +38,7 @@
 <ul class="genealogy-generated">
     {% for item in [
         {route: 'genealogy_tree', label: 'label.genealogy_tree_open', preview: path('genealogy_tree_preview', {xref: person.xref})},
+        {route: 'genealogy_wheel', label: 'label.genealogy_wheel_open', preview: path('genealogy_chart_preview', {kind: 'roue', xref: person.xref, v: chart_version}), ancestors: true},
         {route: 'genealogy_tree_3d', label: 'label.genealogy_tree3d_open', preview: asset('bundles/c975lgenealogy/images/tree-3d.svg')},
         {route: 'genealogy_ancestor_map', label: 'chart.ancestor_map_open', preview: path('genealogy_ancestor_map_preview', {xref: person.xref}), ancestors: true},
     ]|filter(item => item.ancestors is not defined or ancestors) %}

@@ -39,6 +39,8 @@ use Symfony\Component\Filesystem\Filesystem;
 // The tree on the site's MCP endpoint, read as a member reads it, and the ties between accounts and sheets written as an administrator does on the back office; the tree itself is only ever written by an import of the genealogy software's GEDCOM
 class GenealogyMcpProvider implements McpToolProviderInterface
 {
+    use McpInputTrait;
+
     // Media a list gives at most, one page of them
     public const int MEDIA_LIMIT = 50;
 
@@ -287,7 +289,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         if (null === $user || null === $user->getId()) {
             throw new ToolCallException(sprintf('No account "%s".', $identifier));
         }
-        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
+        $person = $this->person($xref);
 
         $account = $this->entityManager->getRepository(Account::class)->findOneBy(['userId' => $user->getId()]) ?? new Account()->setUserId((int) $user->getId());
         $account->setXref($xref);

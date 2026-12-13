@@ -21,9 +21,9 @@ class GenealogyBackupPathProvider implements BackupPathProviderInterface
         return [
             new BackupPath('private/medias/genealogy/gedcom', BackupPath::MODE_MIRROR),
             new BackupPath('private/medias/genealogy/medias', BackupPath::MODE_MIRROR),
-            new BackupPath('private/medias/genealogy/sauvegardes', BackupPath::MODE_MIRROR),
-            new BackupPath('private/medias/genealogy/livres', BackupPath::MODE_MIRROR),
-            new BackupPath('private/medias/genealogy/vignettes', BackupPath::MODE_MIRROR),
+            new BackupPath('private/medias/genealogy/exports', BackupPath::MODE_MIRROR),
+            new BackupPath('private/medias/genealogy/prints', BackupPath::MODE_MIRROR),
+            new BackupPath('private/medias/genealogy/thumbnails', BackupPath::MODE_MIRROR),
         ];
     }
 }

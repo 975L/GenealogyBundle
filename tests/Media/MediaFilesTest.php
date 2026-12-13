@@ -84,7 +84,7 @@ class MediaFilesTest extends TestCase
     {
         $mediaFiles = new MediaFiles(new TestConfig(), $this->project);
 
-        $this->assertSame($this->project . '/private/medias/genealogy/sauvegardes', $mediaFiles->getExportsFolder());
+        $this->assertSame($this->project . '/private/medias/genealogy/exports', $mediaFiles->getExportsFolder());
         $this->assertSame([], $mediaFiles->exports());
         $this->assertNull($mediaFiles->resolveExport('item.ged'));
     }

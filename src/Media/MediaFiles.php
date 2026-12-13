@@ -35,7 +35,7 @@ class MediaFiles
     // The folder holding the saves and exports of the genealogy software offered to the members, whatever it put there
     public function getExportsFolder(): string
     {
-        return $this->absolute(trim((string) $this->configService->get('genealogy-exports-folder')) ?: 'private/medias/genealogy/sauvegardes');
+        return $this->absolute(trim((string) $this->configService->get('genealogy-exports-folder')) ?: 'private/medias/genealogy/exports');
     }
 
     // The absolute path of a media file, null when it is missing or would leave the media folder; a path in sub-folders falls back on its file name, for a media folder kept flat
@@ -115,6 +115,12 @@ class MediaFiles
         }
 
         return $versions;
+    }
+
+    // Whether a file is named as the version of a drawing, "<prefix>-<fingerprint of 16 hex>.<extension>"
+    public static function isVersion(string $name): bool
+    {
+        return 1 === preg_match('/-[0-9a-f]{16}\.[a-z]+$/', $name);
     }
 
     // What a folder holds, nothing when it is missing; read without glob(), which takes a "[" of a name for a pattern

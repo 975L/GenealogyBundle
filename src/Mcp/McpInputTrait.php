@@ -10,9 +10,10 @@
 
 namespace c975L\GenealogyBundle\Mcp;
 
+use c975L\GenealogyBundle\Entity\Person;
 use Mcp\Server\Exception\ToolCallException;
 
-// What the writing tools share: a day and a text read the same way, and an entity checked as its screen's form checks it before being written
+// What the tools share: a person found by their id, a day and a text read the same way, and an entity checked as its screen's form checks it before being written
 trait McpInputTrait
 {
     // Checked by the constraints of the entity as the screen's form runs them, then written, a refused change taken back off an entity already stored
@@ -29,6 +30,12 @@ trait McpInputTrait
         }
         $this->entityManager->persist($entity);
         $this->entityManager->flush();
+    }
+
+    // The person of an id, refused when nobody has it
+    private function person(string $xref): Person
+    {
+        return $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
     }
 
     // A "Y-m-d" day, null for an empty one, refused when it is no real day

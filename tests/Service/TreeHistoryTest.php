@@ -1,0 +1,108 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\GenealogyBundle\Tests\Service;
+
+use c975L\GenealogyBundle\Entity\HistoryEntry;
+use c975L\GenealogyBundle\Entity\Media;
+use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Enum\HistoryAction;
+use c975L\GenealogyBundle\Service\TreeHistory;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
+use c975L\GenealogyBundle\Twig\GenealogyExtension;
+use c975L\GenealogyBundle\Twig\HistoryExtension;
+use Doctrine\ORM\EntityManager;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapter;
+
+// The history of a person read day after day with that of their unions and documents, the day people joined the tree, and the values told in words
+#[RequiresPhpExtension('pdo_sqlite')]
+class TreeHistoryTest extends TestCase
+{
+    private EntityManager $entityManager;
+
+    protected function setUp(): void
+    {
+        $this->entityManager = TestEntityManager::withDemoTree();
+    }
+
+    private function history(): TreeHistory
+    {
+        return new TreeHistory($this->entityManager, new TagAwareAdapter(new ArrayAdapter()));
+    }
+
+    private function person(string $xref): Person
+    {
+        return TestEntityManager::person($this->entityManager, $xref);
+    }
+
+    private function entry(string $xref, string $kind, string $day, bool $exact = true, HistoryAction $action = HistoryAction::Changed): HistoryEntry
+    {
+        $entry = new HistoryEntry($xref, $kind, null, $action, ['before'], ['after'], new \DateTimeImmutable($day), $exact);
+        $this->entityManager->persist($entry);
+
+        return $entry;
+    }
+
+    public function testTheHistoryOfAPersonDayAfterDay(): void
+    {
+        $person = $this->person('I8');
+        $media = new Media('O1')->setPath('item-1.jpg');
+        $this->entityManager->persist($media);
+        $person->replaceMedia([$media]);
+        $this->entry('O1', HistoryEntry::TRANSCRIPTION, '2026-02-01');
+        $this->entry('I8', 'name', '2026-02-01', false);
+        // The history of somebody else, and of a document of somebody else
+        $this->entry('I9', 'name', '2026-03-01');
+        $this->entry('O2', HistoryEntry::TRANSCRIPTION, '2026-03-01');
+        $this->entityManager->flush();
+
+        $days = $this->history()->of($person);
+        $this->assertSame(['2026-02-01', '2026-02-01', '2025-06-07', '2024-05-18'], array_map(static fn (array $day): string => $day['day']->format('Y-m-d'), $days));
+        $this->assertSame([true, false, true, true], array_column($days, 'exact'));
+        $this->assertSame(['O1'], array_map(static fn (HistoryEntry $entry): string => $entry->getXref(), $days[0]['entries']));
+        // The union of the person with its wedding, then the person with their life
+        $this->assertSame(['FAM', 'MARR'], array_map(static fn (HistoryEntry $entry): ?string => $entry->getDetail(), $days[2]['entries']));
+        $this->assertSame(['INDI', 'BIRT', 'OCCU', 'DEAT'], array_map(static fn (HistoryEntry $entry): ?string => $entry->getDetail(), $days[3]['entries']));
+    }
+
+    // What joins several people is there once the last of them is, someone back in the tree being so since their return
+    public function testTheDayPeopleJoinedTheTree(): void
+    {
+        $this->entry('I2', HistoryEntry::RECORD, '2026-02-01', true, HistoryAction::Removed);
+        $this->entry('I3', HistoryEntry::RECORD, '2026-02-01', true, HistoryAction::Added);
+        $this->entry('I998', HistoryEntry::RECORD, '2026-02-01', false, HistoryAction::Added);
+        $this->entityManager->flush();
+        $history = $this->history();
+
+        $this->assertSame('2024-01-14', $history->arrival([$this->person('I1')]));
+        $this->assertSame('2024-05-18', $history->arrival([$this->person('I1'), $this->person('I8'), null]));
+        $this->assertSame('2024-01-14', $history->arrival([$this->person('I2')]));
+        $this->assertSame('2026-02-01', $history->arrival([$this->person('I3')]));
+        $this->assertNull($history->arrival([new Person('I999')]));
+        $this->assertNull($history->arrival([new Person('I998')]));
+        $this->assertNull($history->arrival([]));
+    }
+
+    public function testTheValuesInWords(): void
+    {
+        $extension = new HistoryExtension($this->history(), new GenealogyExtension(TestTwig::translator()));
+        $event = new HistoryEntry('I1', HistoryEntry::EVENT, 'BIRT', HistoryAction::Added, null, [], new \DateTimeImmutable());
+        $source = new HistoryEntry('I1', HistoryEntry::SOURCE, 'S1', HistoryAction::Added, null, [], new \DateTimeImmutable());
+
+        $this->assertSame('3 avril 1921 · Town-A', $extension->value(['', '3 APR 1921', 'Town-A', ''], $event));
+        $this->assertSame('Baker', $extension->value(['Baker', '', '', ''], $event));
+        $this->assertSame('Register · 1921', $extension->value(['Register', '1921'], $source));
+        $this->assertSame('', $extension->value(null, $event));
+    }
+}

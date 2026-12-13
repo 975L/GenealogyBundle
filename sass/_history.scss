@@ -1,0 +1,32 @@
+// The history of a person, its days and what each brought, marked by what was done
+.genealogy-history__days {
+    margin: 0;
+}
+
+.genealogy-history__days dt {
+    margin-top: 0.8em;
+    font-weight: bold;
+}
+
+.genealogy-history__entry {
+    margin: 0.2em 0 0;
+    border-inline-start: 4px solid var(--genealogy-union);
+    padding-inline-start: 0.4em;
+    overflow-wrap: anywhere;
+}
+
+.genealogy-history__entry--added {
+    border-inline-start-color: var(--genealogy-birth);
+}
+
+.genealogy-history__entry--removed {
+    border-inline-start-color: var(--genealogy-death);
+}
+
+.genealogy-history__more {
+    margin-top: 1em;
+}
+
+.genealogy-history__more summary {
+    cursor: pointer;
+}

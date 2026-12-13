@@ -1,0 +1,50 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% set title = 'label.genealogy_wheel'|trans %}
+{% set robots = 'noindex, nofollow' %}
+
+{% block content %}
+    {# The ancestor wheel of the person, the one printed as a PDF, drawn on the server as an SVG: a click on an ancestor opens their own wheel, a click on the centre the sheet of the person; everyone dated by the day they joined the tree, which the cursor above goes back by #}
+    <section class="block-section genealogy-chart">
+        <div class="section-wrap">
+            {{ include('@c975LUi/components/Section/_head.html.twig', {title: person.fullName, eyebrow: ''}) }}
+            <p>{{ 'label.genealogy_wheel_help'|trans }} <a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'label.genealogy_tree_open_sheet'|trans }}</a></p>
+            {{ include('@c975LGenealogy/tree/_cursor.html.twig') }}
+            {# Shown by wheel.js alone #}
+            <p class="genealogy-wheel__tools" data-wheel="tools" hidden>
+                <button type="button" class="btn btn-secondary" data-wheel="out" aria-label="{{ 'label.genealogy_wheel_out'|trans }}">−</button>
+                <button type="button" class="btn btn-secondary" data-wheel="in" aria-label="{{ 'label.genealogy_wheel_in'|trans }}">+</button>
+                <button type="button" class="btn btn-secondary" data-wheel="whole">{{ 'label.genealogy_wheel_whole'|trans }}</button>
+            </p>
+            {% set left = wheel.extent[0] - 4 %}
+            {% set top = wheel.extent[1] - 4 %}
+            {% set width = wheel.extent[2] - left + 4 %}
+            {% set height = wheel.extent[3] - top + 4 %}
+            <div class="genealogy-chart__scroll genealogy-wheel__scroll" data-cursor="chart">
+                <svg class="genealogy-wheel" data-wheel="drawing" viewBox="{{ left|round(2) }} {{ top|round(2) }} {{ width|round(2) }} {{ height|round(2) }}" role="img" aria-label="{{ 'label.genealogy_wheel'|trans }} - {{ person.fullName }}">
+                    {% for cell in wheel.cells %}
+                        {% set ancestor = ancestors[cell.number] %}
+                        <g class="genealogy-wheel__cell" data-added="{{ genealogy_arrival([ancestor]) }}" data-xref="{{ ancestor.xref }}">
+                            <a href="{{ path(1 == cell.number ? 'genealogy_person' : 'genealogy_wheel', {xref: ancestor.xref}) }}">
+                                <title>{{ ancestor.fullName }} ({{ ancestor|genealogy_details }})</title>
+                                <path d="{{ cell.path }}" fill="{{ cell.color }}" fill-rule="evenodd"/>
+                                {% for text in cell.texts|filter(text => '' != text.text) %}
+                                    {% set x = text.x|round(2) %}
+                                    {% set y = text.y|round(2) %}
+                                    <text x="{{ x }}" y="{{ y }}" font-size="{{ text.size|round(2) }}"{% if text.bold %} font-weight="bold"{% endif %}{% if text.degrees %} transform="rotate({{ text.degrees|round(2) }} {{ x }} {{ y }})"{% endif %}>{{ text.text }}</text>
+                                {% endfor %}
+                            </a>
+                        </g>
+                    {% endfor %}
+                    {% for border in wheel.borders %}
+                        <path class="genealogy-wheel__border" d="{{ border.path }}" stroke-width="{{ border.width }}"/>
+                    {% endfor %}
+                </svg>
+            </div>
+        </div>
+    </section>
+    <script src="{{ asset('bundles/c975lgenealogy/js/tree.js') }}" defer></script>
+    <script src="{{ asset('bundles/c975lgenealogy/js/wheel.js') }}" defer></script>
+    <script src="{{ asset('bundles/c975lgenealogy/js/cursor.js') }}" defer></script>
+{% endblock %}

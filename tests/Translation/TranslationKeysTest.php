@@ -12,7 +12,9 @@ namespace c975L\GenealogyBundle\Tests\Translation;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Book\BookStore;
+use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\UnfoundRecord;
+use c975L\GenealogyBundle\Enum\HistoryAction;
 use c975L\GenealogyBundle\Gedcom\GedcomDate;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Management\GenealogyGuidedProjectProvider;
@@ -101,7 +103,7 @@ class TranslationKeysTest extends TestCase
         return array_values(array_unique(array_filter($keys, static fn (string $key): bool => '' !== $key && !str_ends_with($key, '_'))));
     }
 
-    // The keys the pages build from the bundle's constants: events, date qualifiers, reliability, kinship, the births proving a union of relatives, saves, book steps and missing records
+    // The keys the pages build from the bundle's constants: events, date qualifiers, reliability, kinship, the births proving a union of relatives, saves, book steps, history and missing records
     /** @return list<string> */
     private static function builtKeys(): array
     {
@@ -139,6 +141,13 @@ class TranslationKeysTest extends TestCase
         // The steps the book's waiting page names (see BookStore)
         foreach (BookStore::STEPS as $step) {
             $keys[] = 'label.genealogy_book_step_' . $step;
+        }
+        // What the history of a sheet names, an event by its own tag (see HistoryEntry)
+        foreach (HistoryAction::cases() as $action) {
+            $keys[] = 'label.genealogy_history_action_' . $action->value;
+        }
+        foreach ([...array_diff(HistoryEntry::KINDS, [HistoryEntry::EVENT]), 'union'] as $kind) {
+            $keys[] = 'label.genealogy_history_kind_' . $kind;
         }
         // The records the missing sources name by their kind (see MissingSources)
         foreach (UnfoundRecord::KINDS as $kind) {

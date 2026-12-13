@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="nHJZNUQ">
                 <source>description.genealogy_exports_folder</source>
-                <target>Server folder the genealogy software sends its saves and exports to (GEDCOM, database, spreadsheet, PDF reports), downloaded by the members as they are there, relative to the project (or an absolute path). Empty: private/medias/genealogy/sauvegardes.</target>
+                <target>Server folder the genealogy software sends its saves and exports to (GEDCOM, database, spreadsheet, PDF reports), downloaded by the members as they are there, relative to the project (or an absolute path). Empty: private/medias/genealogy/exports.</target>
             </trans-unit>
             <trans-unit id="ev7WMM6">
                 <source>description.genealogy_media_folder</source>

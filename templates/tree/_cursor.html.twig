@@ -1,0 +1,10 @@
+{# The cursor going back in time through a chart of the page (data-cursor="chart"), by the days its people joined the tree: shown by cursor.js alone, when the history knows at least two of them #}
+{% trans_default_domain 'genealogy' %}
+<div class="genealogy-cursor" data-cursor="tools" data-play="{{ 'label.genealogy_cursor_play'|trans }}" data-pause="{{ 'label.genealogy_cursor_pause'|trans }}" hidden>
+    <button type="button" class="btn btn-secondary" data-cursor="play">{{ 'label.genealogy_cursor_play'|trans }}</button>
+    <label class="genealogy-cursor__label">
+        <span>{{ 'label.genealogy_cursor'|trans }}</span>
+        <input type="range" class="genealogy-cursor__range" data-cursor="range" min="0" step="1">
+    </label>
+    <p class="genealogy-cursor__state"><strong data-cursor="day"></strong> · {{ 'label.genealogy_cursor_people'|trans }} <span data-cursor="count"></span></p>
+</div>

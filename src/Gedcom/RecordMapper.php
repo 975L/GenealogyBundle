@@ -110,7 +110,7 @@ class RecordMapper
      */
     public function mapPerson(Person $person, GedcomNode $node, array $families, array $media): void
     {
-        [$givenNames, $surname] = $this->name($node->first('NAME'));
+        [$givenNames, $surname] = self::name($node->first('NAME'));
         $events = $this->events($node, self::PERSON_EVENTS);
         $birth = $this->dated($events, ['BIRT', 'CHR', 'BAPM']);
         $death = $this->dated($events, ['DEAT', 'BURI', 'CREM']);
@@ -123,8 +123,8 @@ class RecordMapper
             ->setCitations($this->citations($node))
             ->setLinks(array_values(array_filter(array_map(static fn (GedcomNode $link): string => trim($link->value), $node->all('WWW')), static fn (string $url): bool => 1 === preg_match('#^https?://\S+$#i', $url))))
             ->setAssociations(array_values(array_filter(array_map(static fn (GedcomNode $association): ?array => null !== $association->pointer() ? ['xref' => $association->pointer(), 'relation' => self::blank($association->valueOf('RELA'))] : null, $node->all('ASSO')))))
-            ->replaceMedia($this->pointed($node, 'OBJE', $media))
-            ->setParentFamily($this->pointed($node, 'FAMC', $families)[0] ?? null);
+            ->replaceMedia(self::pointed($node, 'OBJE', $media))
+            ->setParentFamily(self::pointed($node, 'FAMC', $families)[0] ?? null);
     }
 
     // A family: its couple, its events and its media, the children being set from their own side
@@ -134,15 +134,15 @@ class RecordMapper
      */
     public function mapFamily(Family $family, GedcomNode $node, array $people, array $media): void
     {
-        $family->setSpouses($this->pointed($node, 'HUSB', $people)[0] ?? null, $this->pointed($node, 'WIFE', $people)[0] ?? null)
+        $family->setSpouses(self::pointed($node, 'HUSB', $people)[0] ?? null, self::pointed($node, 'WIFE', $people)[0] ?? null)
             ->replaceEvents($this->events($node, self::FAMILY_EVENTS))
             ->setCitations($this->citations($node))
-            ->replaceMedia($this->pointed($node, 'OBJE', $media));
+            ->replaceMedia(self::pointed($node, 'OBJE', $media));
     }
 
     // Given names and surname, each from GIVN and SURN when the file writes it, from "Given /Surname/" otherwise
     /** @return array{string, string} */
-    private function name(?GedcomNode $name): array
+    public static function name(?GedcomNode $name): array
     {
         if (null === $name) {
             return ['', ''];
@@ -168,7 +168,7 @@ class RecordMapper
             }
 
             $events[] = new Event($child->tag)
-                ->setValue($this->eventValue($child))
+                ->setValue(self::eventValue($child))
                 ->setDate(GedcomDate::parse($child->valueOf('DATE')))
                 ->setPlace($this->place($child->first('PLAC')) ?? $this->cityPlace($child->first('ADDR')))
                 ->setAddress(self::address($child->first('ADDR')))
@@ -179,7 +179,7 @@ class RecordMapper
     }
 
     // What an event says beside its kind: its own value, the TYPE of a custom event, nothing for a residence, whose TYPE some software fills with the address
-    private function eventValue(GedcomNode $event): ?string
+    public static function eventValue(GedcomNode $event): ?string
     {
         if ('RESI' === $event->tag) {
             return null;
@@ -248,7 +248,7 @@ class RecordMapper
     }
 
     // The street and postcode of an address whose city is told apart, the place then naming the city, else its lines on one
-    private static function address(?GedcomNode $address): ?string
+    public static function address(?GedcomNode $address): ?string
     {
         if (null === $address) {
             return null;
@@ -364,7 +364,7 @@ class RecordMapper
      *
      * @return list<T>
      */
-    private function pointed(GedcomNode $node, string $tag, array $entities): array
+    public static function pointed(GedcomNode $node, string $tag, array $entities): array
     {
         $found = [];
         $parents = [];

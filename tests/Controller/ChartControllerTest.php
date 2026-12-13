@@ -69,8 +69,8 @@ class ChartControllerTest extends BookTestCase
         $response = $this->controller()->preview('roue', 'I1');
         $this->assertInstanceOf(BinaryFileResponse::class, $response);
         $this->assertSame('image/webp', mime_content_type($response->getFile()->getPathname()));
-        $this->assertCount(1, glob($this->folder . '/apercus/roue-I1-*.webp') ?: []);
-        $this->assertCount(1, glob($this->folder . '/livres/roue-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/thumbnails/roue-I1-*.webp') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/roue-I1-*.pdf') ?: []);
 
         $book = $this->controller()->preview('livre', 'I1');
         $this->assertSame('image/gif', $book->headers->get('Content-Type'));
@@ -88,8 +88,8 @@ class ChartControllerTest extends BookTestCase
         $this->assertSame('application/pdf', mime_content_type($poster->getFile()->getPathname()));
         $this->assertStringContainsString('roue-I1.pdf', (string) $poster->headers->get('Content-Disposition'));
         $this->assertStringContainsString('roue-I1-a4.pdf', (string) $sheets->headers->get('Content-Disposition'));
-        $this->assertCount(1, glob($this->folder . '/livres/roue-I1-*.pdf') ?: []);
-        $this->assertCount(1, glob($this->folder . '/livres/roue-a4-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/roue-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/roue-a4-I1-*.pdf') ?: []);
 
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->wheel('I999');
@@ -105,7 +105,7 @@ class ChartControllerTest extends BookTestCase
         $this->assertSame('application/pdf', mime_content_type($poster->getFile()->getPathname()));
         $this->assertStringContainsString('sablier-I1.pdf', (string) $poster->headers->get('Content-Disposition'));
         $this->assertStringContainsString('descendants-I1-a4.pdf', (string) $sheets->headers->get('Content-Disposition'));
-        $this->assertCount(1, glob($this->folder . '/livres/descendants-a4-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/descendants-a4-I1-*.pdf') ?: []);
 
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->tree('ascendants', 'I999');
@@ -118,7 +118,7 @@ class ChartControllerTest extends BookTestCase
 
         $this->assertInstanceOf(BinaryFileResponse::class, $response);
         $this->assertStringContainsString('implexes-I1.pdf', (string) $response->headers->get('Content-Disposition'));
-        $this->assertCount(1, glob($this->folder . '/livres/implexes-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/implexes-I1-*.pdf') ?: []);
 
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->ancestorImplexes('I12');
@@ -157,13 +157,13 @@ class ChartControllerTest extends BookTestCase
     // The book store the controller reads, its books in the same folder whichever instance asks
     private function chartBookStore(): BookStore
     {
-        return new BookStore($this->entityManager, $this->builder(), $this->createStub(PdfGeneratorInterface::class), new LockFactory(new InMemoryStore()), TestTwig::translator(), $this->cover(''), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/livres', $this->folder);
+        return new BookStore($this->entityManager, $this->builder(), $this->createStub(PdfGeneratorInterface::class), new LockFactory(new InMemoryStore()), TestTwig::translator(), $this->cover(''), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints', $this->folder);
     }
 
     // The archive of the charts kept in the test folder
     private function archive(): ChartArchive
     {
-        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/livres');
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints');
 
         return new ChartArchive(new ChartCatalog(TestTwig::wheelPdf(), TestTwig::treePdf(), $this->entityManager, new TagAwareAdapter(new ArrayAdapter())), $chartStore, $this->chartBookStore());
     }
@@ -171,8 +171,8 @@ class ChartControllerTest extends BookTestCase
     private function controller(): ChartController
     {
         $bookStore = $this->chartBookStore();
-        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/livres');
-        $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, $bookStore, $this->folder . '/apercus'), new PrivateFileResponseFactory(), $this->archive());
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints');
+        $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, $bookStore, $this->folder . '/thumbnails'), new PrivateFileResponseFactory(), $this->archive());
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $this->entityManager));
         $controller->setContainer($container);

@@ -79,6 +79,16 @@ class ThumbnailStoreTest extends TestCase
         $this->assertFileDoesNotExist($this->project . '/thumbnails/item-1.jpg');
     }
 
+    // The previews of the PDF, kept in the same folder under names of their own, are none of its business
+    public function testThePreviewsOfThePdfAreNotPruned(): void
+    {
+        $preview = $this->project . '/thumbnails/roue-I1-fr-' . str_repeat('a', 16) . '.webp';
+        new Filesystem()->dumpFile($preview, 'preview');
+
+        $this->assertSame(0, $this->thumbnailStore->prune([]));
+        $this->assertFileExists($preview);
+    }
+
     // A book embeds a JPEG beside the WebP of the pages, both kept while their media leads to them
     public function testABookGetsAJpegKeptBesideTheWebp(): void
     {

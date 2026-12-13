@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Entity\Fact;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Gedcom\GedcomParser;
+use c975L\GenealogyBundle\Gedcom\HistoryRecorder;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\UiBundle\Contract\DemoFixtureProviderInterface;
 
@@ -55,6 +56,9 @@ class GenealogyDemoFixtureProvider implements DemoFixtureProviderInterface
         yield from $this->recordMapper->getPlaces();
         yield from array_values($people);
         yield from array_values($families);
+
+        // The history the import of this tree would have written, for the sheets and the cursor of the wheel and of the tree
+        yield from HistoryRecorder::initial($records);
 
         // A fact written on the site about the founder of the line, shown on his sheet
         yield new Fact()->setDate(new \DateTimeImmutable('2026-01-15'))->setPerson('Émile MARTIN')->setXref('I12')->setContent('Ran the village forge for forty years and taught the trade to his son.');

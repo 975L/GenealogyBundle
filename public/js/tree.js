@@ -1,4 +1,4 @@
-// The tree around a person, wider than the page: scrolled once so that the person stands in the middle, then dragged with the pointer pressed on its background as well as with the scrollbar
+// A chart wider than the page, the tree around a person or their wheel: scrolled once so that the person stands in the middle, then dragged with the pointer as well as with the scrollbars
 document.querySelectorAll('.genealogy-chart__scroll').forEach((scroll) => {
     const root = scroll.querySelector('.genealogy-chart__person--root rect');
     if (null !== root) {
@@ -7,21 +7,31 @@ document.querySelectorAll('.genealogy-chart__scroll').forEach((scroll) => {
         scroll.scrollLeft += box.left + box.width / 2 - (frame.left + scroll.clientWidth / 2);
     }
 
-    // A press on a person still opens their tree: only the background drags, and a move of a few pixels at least, so that a click stays a click
+    // A press drags once it moved by a few pixels, a click on a person staying a click; a chart scrolled in its own frame moves there, one as high as it is drawn moves the page
     let start = null;
+    let dragged = false;
+    scroll.addEventListener('dragstart', (event) => event.preventDefault());
     scroll.addEventListener('pointerdown', (event) => {
-        if ('mouse' !== event.pointerType || 0 !== event.button || null !== event.target.closest('a')) {
-            return;
+        dragged = false;
+        if ('mouse' === event.pointerType && 0 === event.button) {
+            const frame = scroll.scrollHeight > scroll.clientHeight ? scroll : document.scrollingElement;
+            start = {x: event.clientX, y: event.clientY, left: scroll.scrollLeft, top: frame.scrollTop, frame: frame};
         }
-        start = {x: event.clientX, y: event.clientY, left: scroll.scrollLeft, top: window.scrollY};
-        scroll.setPointerCapture(event.pointerId);
-        scroll.classList.add('genealogy-chart__scroll--dragging');
     });
     scroll.addEventListener('pointermove', (event) => {
-        if (null !== start) {
-            scroll.scrollLeft = start.left - (event.clientX - start.x);
-            window.scrollTo(window.scrollX, start.top - (event.clientY - start.y));
+        if (null === start) {
+            return;
         }
+        if (!dragged && 5 > Math.hypot(event.clientX - start.x, event.clientY - start.y)) {
+            return;
+        }
+        if (!dragged) {
+            dragged = true;
+            scroll.setPointerCapture(event.pointerId);
+            scroll.classList.add('genealogy-chart__scroll--dragging');
+        }
+        scroll.scrollLeft = start.left - (event.clientX - start.x);
+        start.frame.scrollTop = start.top - (event.clientY - start.y);
     });
     const stop = () => {
         start = null;
@@ -29,4 +39,15 @@ document.querySelectorAll('.genealogy-chart__scroll').forEach((scroll) => {
     };
     scroll.addEventListener('pointerup', stop);
     scroll.addEventListener('pointercancel', stop);
+    scroll.addEventListener('pointerleave', () => {
+        if (!dragged) {
+            stop();
+        }
+    });
+    scroll.addEventListener('click', (event) => {
+        if (dragged) {
+            event.preventDefault();
+            dragged = false;
+        }
+    }, true);
 });

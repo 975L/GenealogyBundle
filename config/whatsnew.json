@@ -1,5 +1,30 @@
 [
     {
+        "date": "2026-12-13",
+        "description": [
+            {
+                "en": "Genealogy: each sheet now ends with its history, what every import of the tree added, corrected or removed, day after day, with the value before and after.",
+                "fr": "Généalogie : chaque fiche se termine désormais par son historique, ce que chaque import de l'arbre a ajouté, corrigé ou retiré, jour après jour, avec la valeur d'avant et celle d'après.",
+                "es": "Genealogía: cada ficha termina ahora con su historial, lo que cada importación del árbol ha añadido, corregido o retirado, día tras día, con el valor anterior y el nuevo."
+            },
+            {
+                "en": "Genealogy: « Interactive wheel », among the documents of each sheet, shows the ancestor wheel on the site: zoom in, drag it, click an ancestor to open their own wheel.",
+                "fr": "Généalogie : « Roue interactive », parmi les documents de chaque fiche, montre la roue d'ascendance sur le site : on l'agrandit, on la déplace, on clique sur un ancêtre pour ouvrir sa propre roue.",
+                "es": "Genealogía: « Rueda interactiva », entre los documentos de cada ficha, muestra la rueda de antepasados en el sitio: se amplía, se desplaza y se hace clic en un antepasado para abrir su propia rueda."
+            },
+            {
+                "en": "Genealogy: a cursor above the interactive tree and wheel goes back in time, and « Watch the tree fill up » plays it from the first people added to the latest.",
+                "fr": "Généalogie : un curseur au-dessus de l'arbre et de la roue interactifs remonte dans le temps, et « Voir l'arbre se remplir » le déroule des premières personnes ajoutées aux dernières.",
+                "es": "Genealogía: un cursor sobre el árbol y la rueda interactivos vuelve atrás en el tiempo, y « Ver cómo se llena el árbol » lo recorre desde las primeras personas añadidas hasta las últimas."
+            },
+            {
+                "en": "Genealogy: the saves of the genealogy software are now sent to the folder « exports » instead of « sauvegardes »; the files already there were moved on their own.",
+                "fr": "Généalogie : les sauvegardes du logiciel de généalogie s'envoient désormais dans le dossier « exports » au lieu de « sauvegardes » ; les fichiers déjà présents ont été déplacés tout seuls.",
+                "es": "Genealogía: las copias del programa de genealogía se envían ahora a la carpeta « exports » en lugar de « sauvegardes »; los archivos ya presentes se han movido solos."
+            }
+        ]
+    },
+    {
         "date": "2026-12-08",
         "description": [
             {

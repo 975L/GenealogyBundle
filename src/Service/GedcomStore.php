@@ -121,7 +121,7 @@ class GedcomStore
                 } else {
                     $filesystem->copy($source, $copy, true);
                 }
-                $report = $this->gedcomImporter->import($copy, $force);
+                $report = $this->gedcomImporter->import($copy, $force, $this->getPath());
             } catch (\Throwable $exception) {
                 $filesystem->remove($copy);
 

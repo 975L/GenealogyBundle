@@ -96,6 +96,19 @@ class ChartStoreTest extends BookTestCase
         $this->assertNull($store->implex('F999'));
     }
 
+    // A book cached under the folder its PDF were kept in before is read from the current one
+    public function testABookCachedUnderAFormerFolderIsStillFound(): void
+    {
+        $cache = new TagAwareAdapter(new ArrayAdapter());
+        $name = '/I1-0123456789abcdef.pdf';
+        $cache->get(BookStore::drawnKey('I1'), static fn (): string => '/former' . $name);
+        new Filesystem()->dumpFile($this->folder . $name, '%PDF-item-1');
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), $cache, $this->folder);
+
+        $this->assertArrayHasKey(ChartStore::BOOK, $store->drawn('I1'));
+        $this->assertArrayNotHasKey(ChartStore::BOOK, $store->drawn('I2'));
+    }
+
     // The implexes of the ancestors kept as the other charts, none for someone without a parent
     public function testTheImplexesOfTheAncestorsAreKept(): void
     {

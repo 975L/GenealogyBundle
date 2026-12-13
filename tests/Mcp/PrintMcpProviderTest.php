@@ -74,6 +74,8 @@ class PrintMcpProviderTest extends TestCase
         $this->assertSame('https://example.test/genealogy_ancestor_implexes/I3', $documents['implexes']);
         $this->assertSame('https://example.test/genealogy_ancestor_map/I3', $documents['ancestor_map']);
         $this->assertArrayNotHasKey('implexes', $this->provider()->documents('I11')['documents']);
+        $this->assertSame('https://example.test/genealogy_wheel/I3', $documents['wheel_online']);
+        $this->assertArrayNotHasKey('wheel_online', $this->provider()->documents('I11')['documents']);
         $this->assertArrayNotHasKey('ancestor_map', $this->provider()->documents('I11')['documents']);
     }
 
