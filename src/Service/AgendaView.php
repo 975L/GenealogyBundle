@@ -20,9 +20,9 @@ class AgendaView
     ) {
     }
 
-    // The days of the month holding the date, week after week, with the first days of the previous and next months
-    /** @return array{date: \DateTimeImmutable, previous: \DateTimeImmutable, next: \DateTimeImmutable, weeks: list<list<array{date: \DateTimeImmutable, current: bool, today: bool, events: list<Event>}>>} */
-    public function of(\DateTimeImmutable $date, \DateTimeImmutable $today): array
+    // The days of the month holding the date, week after week, the one asked for marked, with the first days of the previous and next months
+    /** @return array{date: \DateTimeImmutable, previous: \DateTimeImmutable, next: \DateTimeImmutable, weeks: list<list<array{date: \DateTimeImmutable, current: bool, today: bool, chosen: bool, events: list<Event>}>>} */
+    public function of(\DateTimeImmutable $date, \DateTimeImmutable $today, ?\DateTimeImmutable $chosen = null): array
     {
         $date = $date->setTime(0, 0)->modify('first day of this month');
         $start = self::monday($date);
@@ -35,6 +35,7 @@ class AgendaView
                 'date' => $day,
                 'current' => $day->format('n') === $date->format('n'),
                 'today' => $day->format('Y-m-d') === $today->format('Y-m-d'),
+                'chosen' => $day->format('Y-m-d') === $chosen?->format('Y-m-d'),
                 'events' => self::eventsOf($events, $day),
             ];
         }

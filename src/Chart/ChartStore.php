@@ -143,14 +143,6 @@ class ChartStore
         new Filesystem()->remove($stale);
     }
 
-    // The name a chart is handed over under, "roue-I1.pdf", its A4 sheets "roue-I1-a4.pdf"
-    public static function fileName(string $kind, string $xref): string
-    {
-        $sheets = str_ends_with($kind, self::SHEETS);
-
-        return ($sheets ? substr($kind, 0, -\strlen(self::SHEETS)) : $kind) . '-' . $xref . ($sheets ? self::SHEETS : '') . '.pdf';
-    }
-
     // What the files of a chart are named before the import they were drawn after: its kind, the id and the language it is written in
     private function stem(string $kind, string $xref): string
     {

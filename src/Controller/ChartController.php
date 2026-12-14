@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Controller;
 
 use c975L\GenealogyBundle\Chart\ChartArchive;
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\UiBundle\Service\PrivateFileResponseFactoryInterface;
@@ -111,7 +112,7 @@ class ChartController extends AbstractController
     {
         $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException();
         $response = new BinaryFileResponse($this->chartArchive->build($person) ?? throw $this->createNotFoundException());
-        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, 'documents-' . $xref . '.zip');
+        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, DocumentName::archive($person));
         $response->headers->set('Cache-Control', 'no-store');
         $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');
 
@@ -157,8 +158,9 @@ class ChartController extends AbstractController
     // A chart kept as PDF, drawn the first time it is asked for after an import, opened in the browser under its file name
     private function stored(string $kind, string $xref): Response
     {
+        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException();
         $chart = $this->chartStore->get($kind, $xref) ?? throw $this->createNotFoundException();
 
-        return $this->privateFileResponseFactory->createInlineResponse($chart, ChartStore::fileName($kind, $xref)) ?? throw $this->createNotFoundException();
+        return $this->privateFileResponseFactory->createInlineResponse($chart, DocumentName::of($kind, $person)) ?? throw $this->createNotFoundException();
     }
 }

@@ -35,6 +35,13 @@
     overflow-wrap: anywhere;
 }
 
+// The day a date of a sheet leads to, kept off the top of the window where a fixed header may stand
+.genealogy-agenda__day--chosen {
+    display: block;
+    scroll-margin-block-start: 8rem;
+    background: color-mix(in srgb, var(--primary) 12%, var(--background));
+}
+
 .genealogy-agenda__day--today {
     outline: 2px solid var(--primary);
     outline-offset: -2px;

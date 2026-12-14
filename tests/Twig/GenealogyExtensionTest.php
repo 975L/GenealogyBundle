@@ -50,6 +50,17 @@ class GenealogyExtensionTest extends TestCase
         $this->assertSame($expected, self::extension()->date(new Event('BIRT')->setDate(GedcomDate::parse($raw)), 'fr'));
     }
 
+    // The day and month of an event the agenda holds, none for a date partly known or qualified, nor for a kind the agenda leaves out
+    public function testTheDayAnAgendaHolds(): void
+    {
+        $extension = self::extension();
+
+        $this->assertSame('26 décembre', $extension->agendaDay(new Event('BIRT')->setDate(GedcomDate::parse('26 DEC 1922'))));
+        $this->assertNull($extension->agendaDay(new Event('BIRT')->setDate(GedcomDate::parse('DEC 1922'))));
+        $this->assertNull($extension->agendaDay(new Event('BIRT')->setDate(GedcomDate::parse('ABT 26 DEC 1922'))));
+        $this->assertNull($extension->agendaDay(new Event('OCCU')->setDate(GedcomDate::parse('26 DEC 1922'))));
+    }
+
     // What follows a name everywhere: the life span and the id, the id alone when no date is known
     public function testDetails(): void
     {

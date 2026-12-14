@@ -24,19 +24,27 @@
         </section>
 
         {# The rest of the sheet depends on the tree alone, never on who reads it: cached per person and language, dropped by the next import (see TreeCacheInvalidator) #}
-        {% cache 'genealogy_person_' ~ person.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+        {% cache 'genealogy_sheet_' ~ person.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
 
-            {% if person.events is not empty %}
+            {% set life = genealogy_life(person, circle.unions) %}
+            {% if life.lines is not empty or life.others is not empty %}
                 <section class="block-section genealogy-life" id="vie">
                     <div class="section-wrap">
                         {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_life'|trans, eyebrow: ''}) }}
                         <ul class="genealogy-life__events">
-                            {% for event in person.events %}
-                                <li class="genealogy-event genealogy-event--{{ event.kind|lower|trim('_') }}">
-                                    {{ component('c975LGenealogy:Event:Line', {event: event}) }}
-                                    {{ include('@c975LGenealogy/person/_citations.html.twig', {citations: event.citations}) }}
+                            {% for line in life.lines %}
+                                <li class="genealogy-event genealogy-event--{{ line.event.kind|lower|trim('_') }}">
+                                    {{ component('c975LGenealogy:Event:Line', {event: line.event, tie: line.tie, people: line.people}) }}
+                                    {{ include('@c975LGenealogy/person/_citations.html.twig', {citations: line.citations}) }}
                                 </li>
                             {% endfor %}
+                            {# What the person is read in beside the events above #}
+                            {% if life.others is not empty %}
+                                <li class="genealogy-event">
+                                    <strong>{{ 'label.genealogy_other_sources'|trans }}</strong>
+                                    {{ include('@c975LGenealogy/person/_citations.html.twig', {citations: life.others}) }}
+                                </li>
+                            {% endif %}
                         </ul>
                     </div>
                 </section>
@@ -47,17 +55,8 @@
                     <div class="section-wrap">
                         {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_notes'|trans, eyebrow: ''}) }}
                         {% for note in person.notes %}
-                            <p>{{ note|nl2br }}</p>
+                            <p>{{ note|linkify|nl2br }}</p>
                         {% endfor %}
-                    </div>
-                </section>
-            {% endif %}
-
-            {% if person.citations is not empty %}
-                <section class="block-section genealogy-sources" id="sources">
-                    <div class="section-wrap">
-                        {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_sources'|trans, eyebrow: ''}) }}
-                        {{ include('@c975LGenealogy/person/_citations.html.twig', {citations: person.citations}) }}
                     </div>
                 </section>
             {% endif %}

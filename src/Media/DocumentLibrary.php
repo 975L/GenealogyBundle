@@ -88,13 +88,16 @@ class DocumentLibrary
         return [...$named, ...$transcribed];
     }
 
-    // A document of a folder, null when the folder holds no such document
+    // A document of a folder, the one bearing that name with the ids of its people otherwise, null when the folder holds no such document
     public function file(string $folder, string $name): ?\SplFileInfo
     {
-        return array_find($this->files($folder), static fn (\SplFileInfo $file): bool => $name === $file->getFilename());
+        $files = $this->files($folder);
+
+        return array_find($files, static fn (\SplFileInfo $file): bool => $name === $file->getFilename())
+            ?? array_find($files, static fn (\SplFileInfo $file): bool => MediaFiles::isIdentified($file->getFilename(), $name));
     }
 
-    // The transcription of a document: the one the genealogy software holds for it (see TranscriptionIndex), else the one written beside it in a text file of the same name; a second scan of it (its name ending with one more "-part") shares the one of the first when it has none of its own
+    // The transcription of a document: the one the genealogy software holds for it (see TranscriptionIndex), else the one written beside it in a text file of the same name; a second scan of it (its name holding one more "-part") shares the one of the first when it has none of its own
     public function transcription(string $folder, string $name): ?string
     {
         $folder = $this->folder($folder);
@@ -102,8 +105,7 @@ class DocumentLibrary
             return null;
         }
 
-        $base = pathinfo($name, PATHINFO_FILENAME);
-        foreach (array_unique([$base, (string) preg_replace('/-[^-]+$/', '', $base)]) as $candidate) {
+        foreach (self::sharing(pathinfo($name, PATHINFO_FILENAME)) as $candidate) {
             $text = $this->transcriptionIndex?->of($folder . '/' . $candidate) ?? $this->textBeside($folder, $candidate);
             if (null !== $text) {
                 return $text;
@@ -111,6 +113,16 @@ class DocumentLibrary
         }
 
         return null;
+    }
+
+    // The names a document may share its transcription under, its own first, then without its last "-part"; the ids closing a name ("Item-Record-Verso-I1-I2") kept after it
+    /** @return list<string> */
+    private static function sharing(string $base): array
+    {
+        preg_match('/^(.+?)((?:-[A-Z]\d+)*)$/', $base, $matches);
+        $name = (string) preg_replace('/-[^-]+$/', '', $matches[1] ?? $base);
+
+        return array_values(array_unique([$base, $name . ($matches[2] ?? ''), $name]));
     }
 
     // The transcription of a media by its path in the media folder, the software's alone for a file standing out of the folders, null for a media without file

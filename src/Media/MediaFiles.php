@@ -38,12 +38,30 @@ class MediaFiles
         return $this->absolute(trim((string) $this->configService->get('genealogy-exports-folder')) ?: 'private/medias/genealogy/exports');
     }
 
-    // The absolute path of a media file, null when it is missing or would leave the media folder; a path in sub-folders falls back on its file name, for a media folder kept flat
+    // The absolute path of a media file, null when it is missing or would leave the media folder; a path in sub-folders falls back on its file name, for a media folder kept flat, and one without the ids its file now ends with falls back on that file, so that an address or a block written before still opens it
     public function resolve(string $path): ?string
     {
         $folder = $this->getFolder();
 
-        return self::resolveIn($folder, $path) ?? (str_contains($path, '/') ? self::resolveIn($folder, basename($path)) : null);
+        return self::resolveIn($folder, $path) ?? (str_contains($path, '/') ? self::resolveIn($folder, basename($path)) : null) ?? self::identified($folder, $path);
+    }
+
+    // Whether a file bears the name asked for followed by the ids of its people, "Item-Record-I1-I2.jpg" for "Item-Record.jpg"
+    public static function isIdentified(string $file, string $name): bool
+    {
+        return 1 === preg_match('/^' . preg_quote(pathinfo($name, PATHINFO_FILENAME), '/') . '(?:-[A-Z]\d+)+\.' . preg_quote(pathinfo($name, PATHINFO_EXTENSION), '/') . '$/', $file);
+    }
+
+    // The absolute path of the one file bearing that name with ids, null for none or several
+    private static function identified(string $folder, string $path): ?string
+    {
+        $directory = \dirname($path);
+        if (str_contains($path, "\0") || !is_dir($folder . '/' . $directory)) {
+            return null;
+        }
+        $files = array_values(array_filter(self::entries($folder . '/' . $directory), static fn (\SplFileInfo $file): bool => self::isIdentified($file->getFilename(), basename($path))));
+
+        return 1 === \count($files) ? self::resolveIn($folder, $directory . '/' . $files[0]->getFilename()) : null;
     }
 
     // The saves and exports offered to the members, in name order

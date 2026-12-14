@@ -25,7 +25,7 @@
                     {% endfor %}
                 </ul>
 
-                {# Three events a day, the others folded under how many more there are #}
+                {# Three events a day, the others folded under how many more there are, unfolded on the day a sheet leads to (#jour) #}
                 {% set limit = 3 %}
                 <div class="genealogy-agenda__grid">
                     {% for day in agenda.weeks[0] %}
@@ -33,7 +33,7 @@
                     {% endfor %}
                     {% for week in agenda.weeks %}
                         {% for day in week %}
-                            <div class="genealogy-agenda__day{% if not day.current %} genealogy-agenda__day--other{% endif %}{% if day.events is empty %} genealogy-agenda__day--empty{% endif %}{% if day.today %} genealogy-agenda__day--today{% endif %}">
+                            <div{% if day.chosen %} id="jour"{% endif %} class="genealogy-agenda__day{% if day.chosen %} genealogy-agenda__day--chosen{% endif %}{% if not day.current %} genealogy-agenda__day--other{% endif %}{% if day.events is empty %} genealogy-agenda__day--empty{% endif %}{% if day.today %} genealogy-agenda__day--today{% endif %}">
                                 <span class="genealogy-agenda__date" title="{{ day.date|format_date('full') }}">
                                     <span class="genealogy-agenda__weekday-inline">{{ day.date|format_date(pattern: 'EEE') }}</span> {{ day.date|date('j') }}
                                 </span>
@@ -44,7 +44,7 @@
                                         {% endfor %}
                                     </ul>
                                     {% if day.events|length > limit %}
-                                        <details class="genealogy-agenda__more">
+                                        <details class="genealogy-agenda__more"{% if day.chosen %} open{% endif %}>
                                             <summary>{{ 'label.genealogy_agenda_more'|trans({'%count%': day.events|length - limit}) }}</summary>
                                             <ul class="genealogy-agenda__events">
                                                 {% for event in day.events|slice(limit) %}

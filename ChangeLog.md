@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.17.0
+
+Life told in order with its sources, documents named by their id
+
+- `LifeLine` telling on each sheet the person's events, unions, births of their children and deaths of their closest relatives in order (14/12/2026)
+- Sources written once under the event they prove, the section « Sources » and the sources of the family section gone, the rest as « Other sources » (14/12/2026)
+- The name of an act leading to its page, every web address of a source, a note or a transcription clickable (14/12/2026)
+- The day of a birth, marriage or death leading to the agenda, opened on it by `?jour=MM-DD` (14/12/2026)
+- Address of a residence read from its `TYPE`, the `TYPE` of a custom event kept with its value, merged ids and empty residences left out (`RecordMapper::VERSION` 7) (14/12/2026)
+- [BC-Break] PDF and zip named after the person, their id last (`DocumentName`), `ChartStore::fileName()` removed (14/12/2026)
+- Media files ending with the ids of their people opened by their former name too, their pages still sharing a transcription (14/12/2026)
+- [BC-Break] `Source::getUrl()` removed, replaced by `genealogy_citation_urls()` (14/12/2026)
+
 ## v1.16.0
 
 History of the tree, interactive wheel, private folders in English

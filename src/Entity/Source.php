@@ -68,12 +68,6 @@ class Source implements \Stringable
         return $this;
     }
 
-    // The title as an address a member may follow, null when it is no http(s) address
-    public function getUrl(): ?string
-    {
-        return 1 === preg_match('#^https?://\S+$#i', $this->title) ? $this->title : null;
-    }
-
     public function getPublication(): ?string
     {
         return $this->publication;

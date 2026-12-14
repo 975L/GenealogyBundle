@@ -63,6 +63,21 @@ class MediaFilesTest extends TestCase
         $this->assertNull($mediaFiles->resolve("Photos/item-1.jpg\0"));
     }
 
+    // A name written before its file was given the ids of its people still opens it, never one of several nor one out of the folder
+    public function testAFormerNameOpensTheFileNowEndingWithIds(): void
+    {
+        $filesystem = new Filesystem();
+        foreach (['media/Photos/item-2-I1-I2.jpg', 'media/Photos/item-3-I1.jpg', 'media/Photos/item-3-I2.jpg', 'secret-I1.txt'] as $file) {
+            $filesystem->dumpFile($this->project . '/files/' . $file, 'picture');
+        }
+        $mediaFiles = new MediaFiles(new TestConfig(['genealogy-media-folder' => 'files/media']), $this->project);
+
+        $this->assertSame(realpath($this->project . '/files/media/Photos/item-2-I1-I2.jpg'), $mediaFiles->resolve('Photos/item-2.jpg'));
+        $this->assertNull($mediaFiles->resolve('Photos/item-2.pdf'));
+        $this->assertNull($mediaFiles->resolve('Photos/item-3.jpg'));
+        $this->assertNull($mediaFiles->resolve('../secret.txt'));
+    }
+
     // Only the saves of the exports folder are offered, by their name and with an extension of a save
     public function testTheExportsOfTheFolder(): void
     {

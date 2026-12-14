@@ -118,7 +118,6 @@ class ChartStoreTest extends BookTestCase
         $this->assertStringStartsWith('%PDF', (string) file_get_contents($chart));
         $this->assertSame($chart, $store->get(ChartStore::IMPLEXES, 'I1'));
         $this->assertCount(1, glob($this->folder . '/implexes-I1-*.pdf') ?: []);
-        $this->assertSame('implexes-I1.pdf', ChartStore::fileName(ChartStore::IMPLEXES, 'I1'));
         $this->assertNull($store->get(ChartStore::IMPLEXES, 'I12'));
     }
 
@@ -162,12 +161,5 @@ class ChartStoreTest extends BookTestCase
         $this->assertStringStartsWith($this->folder . '/roue-I1-fr-', $french);
         $this->assertStringStartsWith($this->folder . '/roue-I1-en-', $english);
         $this->assertFileExists($french);
-    }
-
-    public function testTheNameAChartIsHandedOverUnder(): void
-    {
-        $this->assertSame('roue-I1.pdf', ChartStore::fileName(ChartStore::WHEEL, 'I1'));
-        $this->assertSame('roue-I1-a4.pdf', ChartStore::fileName(ChartStore::WHEEL_SHEETS, 'I1'));
-        $this->assertSame('sablier-I1-a4.pdf', ChartStore::fileName('sablier' . ChartStore::SHEETS, 'I1'));
     }
 }

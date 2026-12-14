@@ -25,7 +25,7 @@
                 {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_document_people'|trans, people: people}) }}
                 {% if transcription %}
                     <h3>{{ 'label.genealogy_transcription'|trans }}</h3>
-                    <p class="genealogy-document__transcription">{{ transcription|nl2br }}</p>
+                    <p class="genealogy-document__transcription">{{ transcription|linkify|nl2br }}</p>
                 {% endif %}
             </div>
         </section>

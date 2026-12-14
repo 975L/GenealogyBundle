@@ -86,8 +86,8 @@ class ChartControllerTest extends BookTestCase
 
         $this->assertInstanceOf(BinaryFileResponse::class, $poster);
         $this->assertSame('application/pdf', mime_content_type($poster->getFile()->getPathname()));
-        $this->assertStringContainsString('roue-I1.pdf', (string) $poster->headers->get('Content-Disposition'));
-        $this->assertStringContainsString('roue-I1-a4.pdf', (string) $sheets->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('MartinLouis-Roue-I1.pdf', (string) $poster->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('MartinLouis-Roue-A4-I1.pdf', (string) $sheets->headers->get('Content-Disposition'));
         $this->assertCount(1, glob($this->folder . '/prints/roue-I1-*.pdf') ?: []);
         $this->assertCount(1, glob($this->folder . '/prints/roue-a4-I1-*.pdf') ?: []);
 
@@ -103,8 +103,8 @@ class ChartControllerTest extends BookTestCase
 
         $this->assertInstanceOf(BinaryFileResponse::class, $poster);
         $this->assertSame('application/pdf', mime_content_type($poster->getFile()->getPathname()));
-        $this->assertStringContainsString('sablier-I1.pdf', (string) $poster->headers->get('Content-Disposition'));
-        $this->assertStringContainsString('descendants-I1-a4.pdf', (string) $sheets->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('MartinLouis-Sablier-I1.pdf', (string) $poster->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('MartinLouis-Descendants-A4-I1.pdf', (string) $sheets->headers->get('Content-Disposition'));
         $this->assertCount(1, glob($this->folder . '/prints/descendants-a4-I1-*.pdf') ?: []);
 
         $this->expectException(NotFoundHttpException::class);
@@ -117,7 +117,7 @@ class ChartControllerTest extends BookTestCase
         $response = $this->controller()->ancestorImplexes('I1');
 
         $this->assertInstanceOf(BinaryFileResponse::class, $response);
-        $this->assertStringContainsString('implexes-I1.pdf', (string) $response->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('MartinLouis-Implexes-I1.pdf', (string) $response->headers->get('Content-Disposition'));
         $this->assertCount(1, glob($this->folder . '/prints/implexes-I1-*.pdf') ?: []);
 
         $this->expectException(NotFoundHttpException::class);
@@ -129,7 +129,7 @@ class ChartControllerTest extends BookTestCase
     public function testTheArchiveOfAPerson(): void
     {
         $response = $this->controller()->archive('I1');
-        $this->assertStringContainsString('attachment; filename=documents-I1.zip', (string) $response->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('attachment; filename=MartinLouis-Documents-I1.zip', (string) $response->headers->get('Content-Disposition'));
         $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
 
         $zip = new \ZipArchive();
@@ -141,14 +141,14 @@ class ChartControllerTest extends BookTestCase
         $zip->close();
         new Filesystem()->remove($response->getFile()->getPathname());
 
-        $this->assertContains('roue-I1.pdf', $names);
-        $this->assertContains('descendants-I1.pdf', $names);
-        $this->assertContains('implexes-I1.pdf', $names);
-        $this->assertNotContains('livre-I1.pdf', $names);
+        $this->assertContains('MartinLouis-Roue-I1.pdf', $names);
+        $this->assertContains('MartinLouis-Descendants-I1.pdf', $names);
+        $this->assertContains('MartinLouis-Implexes-I1.pdf', $names);
+        $this->assertNotContains('MartinLouis-Livre-I1.pdf', $names);
 
         $book = (string) $this->chartBookStore()->path('I1');
         new Filesystem()->dumpFile($book, '%PDF-1.4');
-        $this->assertSame('livre-I1.pdf', array_key_first($this->archive()->files($this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1']) ?? throw new \LogicException('No I1 in the demo tree.'))));
+        $this->assertSame('MartinLouis-Livre-I1.pdf', array_key_first($this->archive()->files($this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1']) ?? throw new \LogicException('No I1 in the demo tree.'))));
 
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->archive('I999');

@@ -55,6 +55,17 @@ class CalendarControllerTest extends BookTestCase
         $this->assertMatchesRegularExpression('/(février|February) \d{4}/', (string) $controller->agenda($agendaView, new Request(['mois' => '2']))->getContent());
     }
 
+    // The day a date of a sheet leads to opens its month this year, whatever the year of the event, the 29th of February included, anything else falling back to today
+    public function testTheAgendaOpensTheDayOfASheet(): void
+    {
+        $controller = $this->controller('token-1');
+        $open = fn (string $day): string => (string) $controller->agenda(new AgendaView($this->treeCalendar()), new Request(['jour' => $day]))->getContent();
+
+        $this->assertMatchesRegularExpression('#<strong>avril ' . date('Y') . '</strong>.*id="jour"[^>]*>\s*<span[^>]*>\s*<span[^>]*>[^<]*</span> 3\s#s', $open('04-03'));
+        $this->assertMatchesRegularExpression('#<strong>février ' . date('Y') . '</strong>.*id="jour"[^>]*>\s*<span[^>]*>\s*<span[^>]*>[^<]*</span> 2[89]\s#s', $open('02-29'));
+        $this->assertStringNotContainsString('id="jour"', $open('13-01') . $open('02-30') . $open('1'));
+    }
+
     private function controller(string $token): CalendarController
     {
         $controller = new CalendarController(new TestConfig(['genealogy-calendar-token' => $token]), $this->treeCalendar());

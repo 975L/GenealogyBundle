@@ -42,6 +42,7 @@ use c975L\GenealogyBundle\Twig\LineageExtension;
 use c975L\GenealogyBundle\Twig\MediaExtension;
 use c975L\GenealogyBundle\Twig\ReliabilityExtension;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
+use c975L\UiBundle\Twig\LinkifyExtension;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Extension\RoutingExtension;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
@@ -158,6 +159,7 @@ final class TestTwig
         $twig->addExtension(new RoutingExtension($urlGenerator));
         $twig->addExtension(new IntlExtension());
         $twig->addExtension(new CacheExtension());
+        $twig->addExtension(new LinkifyExtension());
         $twig->addExtension(new AttributeExtension(GenealogyExtension::class));
         $twig->addExtension(new AttributeExtension(MediaExtension::class));
         $twig->addExtension(new AttributeExtension(DocumentExtension::class));

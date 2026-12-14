@@ -29,7 +29,7 @@ class CalendarController extends AbstractController
     ) {
     }
 
-    // AGENDA - the births, marriages and deaths laid out as a month calendar, and the address to subscribe to; "mois" alone, the address of the former month list, still opens that month
+    // AGENDA - the births, marriages and deaths laid out as a month calendar, and the address to subscribe to; "jour" (MM-DD), the day a date of a sheet leads to, opens this year's month on it; "mois" alone, the address of the former month list, still opens that month
     #[Route(
         path: '/agenda',
         name: 'genealogy_agenda',
@@ -40,14 +40,26 @@ class CalendarController extends AbstractController
     {
         $today = new \DateTimeImmutable('today');
         $month = $request->query->getInt('mois');
-        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $request->query->getString('date')) ?: ($month >= 1 && $month <= 12 ? $today->setDate((int) $today->format('Y'), $month, 1) : $today);
+        $day = self::day($request->query->getString('jour'), $today);
+        $date = $day ?? \DateTimeImmutable::createFromFormat('!Y-m-d', $request->query->getString('date')) ?: ($month >= 1 && $month <= 12 ? $today->setDate((int) $today->format('Y'), $month, 1) : $today);
         $token = (string) $this->configService->get('genealogy-calendar-token');
 
         return $this->render('@c975LGenealogy/calendar/agenda.html.twig', [
-            'agenda' => $agendaView->of($date, $today),
+            'agenda' => $agendaView->of($date, $today, $day),
             'today' => $today,
             'subscription' => '' !== $token ? $this->generateUrl('genealogy_calendar', ['token' => $token], UrlGeneratorInterface::ABSOLUTE_URL) : null,
         ]);
+    }
+
+    // The day of this year a "MM-DD" names, the 29th of February read on the 28th in a year without one, where the agenda shows it; null for anything else
+    private static function day(string $text, \DateTimeImmutable $today): ?\DateTimeImmutable
+    {
+        if (1 !== preg_match('/^(\d{2})-(\d{2})$/', $text, $matches) || !checkdate((int) $matches[1], (int) $matches[2], 2000)) {
+            return null;
+        }
+        $first = $today->setDate((int) $today->format('Y'), (int) $matches[1], 1);
+
+        return $first->modify('+' . (min((int) $matches[2], (int) $first->format('t')) - 1) . ' days');
     }
 
     // CALENDAR - compared in constant time, an empty token publishing nothing

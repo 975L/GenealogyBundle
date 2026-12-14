@@ -23,7 +23,7 @@ use Symfony\Component\String\UnicodeString;
 class RecordMapper
 {
     // Raised when the mapper reads more of a file, so that the last file imported again is read anew rather than taken as unchanged
-    public const int VERSION = 6;
+    public const int VERSION = 7;
 
     // The events of a life the import keeps
     public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT', 'PROP', '_MILT', '_MDCL'];
@@ -163,7 +163,7 @@ class RecordMapper
     {
         $events = [];
         foreach ($node->children as $child) {
-            if (!\in_array($child->tag, $kinds, true)) {
+            if (!self::isKept($child, $kinds)) {
                 continue;
             }
 
@@ -171,26 +171,42 @@ class RecordMapper
                 ->setValue(self::eventValue($child))
                 ->setDate(GedcomDate::parse($child->valueOf('DATE')))
                 ->setPlace($this->place($child->first('PLAC')) ?? $this->cityPlace($child->first('ADDR')))
-                ->setAddress(self::address($child->first('ADDR')))
+                ->setAddress(self::eventAddress($child))
                 ->setCitations($this->citations($child));
         }
 
         return $events;
     }
 
-    // What an event says beside its kind: its own value, the TYPE of a custom event, nothing for a residence, whose TYPE some software fills with the address
+    // Whether an event is one of the kinds kept and tells something: a residence naming neither place, address nor source is left out, as is the fact whose value is the id of a person, the trace of a merge the software keeps for itself
+    /** @param list<string> $kinds */
+    public static function isKept(GedcomNode $event, array $kinds): bool
+    {
+        if (!\in_array($event->tag, $kinds, true)) {
+            return false;
+        }
+
+        return match ($event->tag) {
+            'FACT' => 1 !== preg_match('/^@?I\d+@?$/', trim($event->value)),
+            'RESI' => null !== ($event->first('PLAC') ?? $event->first('ADDR') ?? $event->first('SOUR')) || null !== self::eventAddress($event),
+            default => true,
+        };
+    }
+
+    // What an event says beside its kind: its own value, after the TYPE naming a custom event unless it repeats it, nothing for a residence, whose TYPE some software fills with the address
     public static function eventValue(GedcomNode $event): ?string
     {
         if ('RESI' === $event->tag) {
             return null;
         }
 
-        $value = trim($event->value);
-        if ('' !== $value && 'Y' !== $value) {
-            return $value;
+        $value = 'Y' !== trim($event->value) ? trim($event->value) : '';
+        $type = \in_array($event->tag, self::TYPED_EVENTS, true) ? trim((string) $event->valueOf('TYPE')) : '';
+        if ('' !== $value && '' !== $type && !str_contains(mb_strtolower($value), mb_strtolower($type))) {
+            return $type . ' : ' . $value;
         }
 
-        return \in_array($event->tag, self::TYPED_EVENTS, true) ? $event->valueOf('TYPE') : null;
+        return self::blank($value) ?? self::blank($type);
     }
 
     // The first of these events that has a year, the one a date of the life is read in
@@ -245,6 +261,12 @@ class RecordMapper
         $this->used[$key] = true;
 
         return $this->places[$key];
+    }
+
+    // The address of an event, the TYPE of a residence standing for the one it does not write
+    public static function eventAddress(GedcomNode $event): ?string
+    {
+        return self::address($event->first('ADDR')) ?? ('RESI' === $event->tag ? self::blank($event->valueOf('TYPE')) : null);
     }
 
     // The street and postcode of an address whose city is told apart, the place then naming the city, else its lines on one

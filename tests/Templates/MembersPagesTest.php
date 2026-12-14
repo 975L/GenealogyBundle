@@ -70,11 +70,16 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_tree/I8"', $html);
         $this->assertStringContainsString('src="/genealogy_tree_preview/I8"', $html);
         $this->assertStringContainsString('3 avril 1921', $html);
+        // The day of a birth leads to the agenda, its year left beside it, and the life tells the marriage and the births of the children
+        $this->assertStringContainsString('href="/genealogy_agenda/04-03/jour"', $html);
+        $this->assertMatchesRegularExpression('#>3 avril</a> 1921#', $html);
+        $this->assertStringContainsString('<strong>Mariage</strong> avec <a href="/genealogy_person/I9">Marie ROUX</a>', $html);
+        $this->assertStringContainsString('<strong>Naissance</strong> de son fils <a href="/genealogy_person/I6">Paul MARTIN</a>', $html);
         // A union told with its full date beside the spouse
         $this->assertStringContainsString('<span class="genealogy-people__years">× 20/10/1948</span>', $html);
         $this->assertStringContainsString('Grenoble, France', $html);
         // An event written by its component, its place linked and its address after it
-        $this->assertMatchesRegularExpression('#<strong>[^<]+</strong> · [^<]+ · <a href="/genealogy_place/\d+">[^<]+</a> · 1 Main street, 00001#', $html);
+        $this->assertMatchesRegularExpression('#<strong>[^<]+</strong> · <a class="genealogy-day"[^>]+>[^<]+</a> \d+ · <a href="/genealogy_place/\d+">[^<]+</a> · 1 Main street, 00001#', $html);
         $this->assertStringContainsString('Opened his own workshop after the war', $html);
         $this->assertStringContainsString('href="/genealogy_person/I12"', $html);
         // A relative written as everywhere else: name, life span and id
@@ -186,14 +191,14 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Créé le 08/12/2026 20:58', $html);
     }
 
-    // The sources cited, a website's one linked by its site without the referrer, the links and the associations, a source unknown to the tree keeping its page; a citation carrying a scan leads to the page of the act instead of writing its transcription
+    // The sources cited, a website's one linked by its site without the referrer, the links and the associations, a source unknown to the tree keeping its page; a citation carrying a scan leads by its own name to the page of the act instead of writing its transcription, and every address it holds is followed
     public function testTheSourcesLinksAndAssociationsOfASheet(): void
     {
         $this->entityManager->persist(new Media('O50')->setPath('Records/item-50.jpg'));
         $this->entityManager->persist(new Media('O51')->setPath('item-51.jpg'));
         $this->entityManager->flush();
         $person = $this->person('I8');
-        $person->setCitations([['source' => 'S1', 'page' => 'Page 12', 'note' => 'Read in the register'], ['source' => 'S9', 'page' => 'Page 3', 'note' => null]])
+        $person->setCitations([['source' => 'S1', 'page' => 'Page 12', 'note' => 'Read in the register'], ['source' => 'S9', 'page' => 'Page 3, https://example.org/view/3.', 'note' => 'See https://example.org/help']])
             ->setLinks(['https://example.com/item-1'])
             ->setAssociations([['xref' => 'I12', 'relation' => 'Godfather'], ['xref' => 'I999', 'relation' => 'Witness']]);
         $person->getEvents()->first()?->setCitations([['source' => 'S2', 'page' => 'Act 7', 'note' => null], ['source' => 'S1', 'page' => 'Act 9', 'note' => 'Transcribed on the act', 'media' => 'O50'], ['source' => 'S1', 'page' => 'Act 10', 'note' => 'Kept on the sheet', 'media' => 'O51']]);
@@ -205,7 +210,11 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Page 3', $html);
         $this->assertStringContainsString('<a href="https://records.example.org/act/7" rel="noreferrer noopener" target="_blank">records.example.org</a>', $html);
         $this->assertStringContainsString('Act 7', $html);
-        $this->assertStringContainsString('<a class="genealogy-citations__act" href="/genealogy_document/records/item-50.jpg">Voir l&#039;acte</a>', $html);
+        $this->assertMatchesRegularExpression('#Page 3\s+· <a href="https://example.org/view/3"[^>]*>example.org</a>#', $html);
+        $this->assertStringContainsString('See <a href="https://example.org/help"', $html);
+        $this->assertStringContainsString('<strong>Autres sources</strong>', $html);
+        $this->assertStringNotContainsString('id="sources"', $html);
+        $this->assertStringContainsString('<a class="genealogy-citations__act" href="/genealogy_document/records/item-50.jpg">Parish register, Town archives · Act 9</a>', $html);
         $this->assertStringNotContainsString('Transcribed on the act', $html);
         // A scan out of the folders has no page to hold its transcription, which stays on the sheet
         $this->assertStringContainsString('Kept on the sheet', $html);
@@ -394,7 +403,7 @@ class MembersPagesTest extends TestCase
     {
         $agendaView = new AgendaView(new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator()));
         $today = new \DateTimeImmutable('2026-04-03');
-        $render = fn (?string $subscription = 'https://example.test/agenda/token-1.ics'): string => $this->twig->render('@c975LGenealogy/calendar/agenda.html.twig', ['agenda' => $agendaView->of($today, $today), 'today' => $today, 'subscription' => $subscription]);
+        $render = fn (?string $subscription = 'https://example.test/agenda/token-1.ics', ?\DateTimeImmutable $chosen = null): string => $this->twig->render('@c975LGenealogy/calendar/agenda.html.twig', ['agenda' => $agendaView->of($today, $today, $chosen), 'today' => $today, 'subscription' => $subscription]);
 
         $month = $render();
         $this->assertStringContainsString('avril 2026', $month);
@@ -405,6 +414,8 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('genealogy-agenda__legend', $month);
         $this->assertStringContainsString('genealogy-event genealogy-event--birt', $month);
         $this->assertStringNotContainsString('S\'abonner', $render(null));
+        $this->assertStringNotContainsString('id="jour"', $month);
+        $this->assertSame(1, substr_count($render(null, $today->modify('+2 days')), '<div id="jour" class="genealogy-agenda__day genealogy-agenda__day--chosen'));
     }
 
     // Today's block is drawn for members only, and not at all on a day without any event

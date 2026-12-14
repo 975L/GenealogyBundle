@@ -59,7 +59,7 @@ class ChartArchive
         // The book first, once drawn, then the charts
         $book = $this->bookStore->path($xref);
         if (null !== $book && is_file($book)) {
-            $files['livre-' . $xref . '.pdf'] = $book;
+            $files[DocumentName::of(ChartStore::BOOK, $person)] = $book;
         }
         foreach ($this->chartCatalog->of($person) as $chart => $sheets) {
             if (null === $sheets) {
@@ -68,7 +68,7 @@ class ChartArchive
             foreach ($sheets ? [$chart, $chart . ChartStore::SHEETS] : [$chart] as $kind) {
                 $file = $this->chartStore->get($kind, $xref);
                 if (null !== $file) {
-                    $files[ChartStore::fileName($kind, $xref)] = $file;
+                    $files[DocumentName::of($kind, $person)] = $file;
                 }
             }
         }

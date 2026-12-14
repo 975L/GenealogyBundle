@@ -1118,6 +1118,10 @@
                 <source>label.genealogy_agenda_apple</source>
                 <target>iPhone, iPad: Ajustes → Calendario → Cuentas → Añadir cuenta → Otra → Añadir calendario suscrito; Mac: Archivo → Nueva suscripción a calendario.</target>
             </trans-unit>
+            <trans-unit id="rxslcKz">
+                <source>label.genealogy_agenda_day</source>
+                <target>Ver este día en la agenda</target>
+            </trans-unit>
             <trans-unit id="oGsVebD">
                 <source>label.genealogy_agenda_google</source>
                 <target>Google Calendar, en la web (calendar.google.com): Otros calendarios → + → Desde URL; luego aparece en el teléfono.</target>
@@ -1606,6 +1610,10 @@
                 <source>label.genealogy_notes</source>
                 <target>Notas</target>
             </trans-unit>
+            <trans-unit id="_wQryDW">
+                <source>label.genealogy_other_sources</source>
+                <target>Otras fuentes</target>
+            </trans-unit>
             <trans-unit id="weRqyKJ">
                 <source>label.genealogy_parents</source>
                 <target>Padres</target>
@@ -2057,6 +2065,42 @@
             <trans-unit id="0z7LYEW">
                 <source>label.info_genealogy_unfound_records</source>
                 <target>Las actas buscadas en vano, que las fuentes que faltan ya no piden; borrar una marca vuelve a pedir el acta.</target>
+            </trans-unit>
+            <trans-unit id="9pAPWd_">
+                <source>life.child_f</source>
+                <target>de su hija</target>
+            </trans-unit>
+            <trans-unit id="5a.XFFe">
+                <source>life.child_m</source>
+                <target>de su hijo</target>
+            </trans-unit>
+            <trans-unit id="pRnLawz">
+                <source>life.child_u</source>
+                <target>de su hijo</target>
+            </trans-unit>
+            <trans-unit id=".XlJTxL">
+                <source>life.father</source>
+                <target>de su padre</target>
+            </trans-unit>
+            <trans-unit id="ABdLIDM">
+                <source>life.mother</source>
+                <target>de su madre</target>
+            </trans-unit>
+            <trans-unit id="4UxZ4gP">
+                <source>life.spouse_f</source>
+                <target>de su cónyuge</target>
+            </trans-unit>
+            <trans-unit id="GdrjyzT">
+                <source>life.spouse_m</source>
+                <target>de su cónyuge</target>
+            </trans-unit>
+            <trans-unit id="YROXmzh">
+                <source>life.spouse_u</source>
+                <target>de su cónyuge</target>
+            </trans-unit>
+            <trans-unit id="3vAuulC">
+                <source>life.with</source>
+                <target>con</target>
             </trans-unit>
             <trans-unit id="4gIw4o3">
                 <source>missing_source.birth</source>

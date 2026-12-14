@@ -12,8 +12,10 @@ namespace c975L\GenealogyBundle\Controller;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Repository\AccountRepository;
+use c975L\GenealogyBundle\Repository\FamilyRepository;
 use c975L\GenealogyBundle\Repository\PersonRepository;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
@@ -78,11 +80,12 @@ class LineageController extends AbstractController
         requirements: ['xref' => Person::XREF_REQUIREMENT],
         methods: ['GET']
     )]
-    public function implexPdf(ChartStore $chartStore, PrivateFileResponseFactoryInterface $privateFileResponseFactory, string $xref): Response
+    public function implexPdf(ChartStore $chartStore, FamilyRepository $familyRepository, PrivateFileResponseFactoryInterface $privateFileResponseFactory, string $xref): Response
     {
+        $family = $familyRepository->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException('Union not found');
         $chart = $chartStore->implex($xref) ?? throw $this->createNotFoundException('Union not found');
 
-        return $privateFileResponseFactory->createInlineResponse($chart, ChartStore::IMPLEX . '-' . $xref . '.pdf') ?? throw $this->createNotFoundException();
+        return $privateFileResponseFactory->createInlineResponse($chart, DocumentName::union($family)) ?? throw $this->createNotFoundException();
     }
 
     // ANCESTOR MAP - the birthplaces of the ancestors of a person on a map, then generation after generation

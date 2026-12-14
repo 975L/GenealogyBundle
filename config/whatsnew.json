@@ -1,5 +1,25 @@
 [
     {
+        "date": "2026-12-14",
+        "description": [
+            {
+                "en": "Genealogy: « Life », on each sheet, now tells everything in order: marriages, births of the children, deaths of parents and spouses, moves. Each source stands under the event it proves, and its name opens the act.",
+                "fr": "Généalogie : « Sa vie », sur chaque fiche, raconte désormais tout dans l'ordre : mariages, naissances des enfants, décès des parents et conjoints, déménagements. Chaque source est sous l'événement qu'elle prouve, et son nom ouvre l'acte.",
+                "es": "Genealogía: « Su vida », en cada ficha, lo cuenta ahora todo en orden: matrimonios, nacimientos de los hijos, fallecimientos de padres y cónyuges, mudanzas. Cada fuente está bajo el acontecimiento que prueba, y su nombre abre el acta."
+            },
+            {
+                "en": "Genealogy: on a sheet, the day of a birth, a marriage or a death opens the family agenda on that day.",
+                "fr": "Généalogie : sur une fiche, le jour d'une naissance, d'un mariage ou d'un décès ouvre l'agenda de la famille à ce jour.",
+                "es": "Genealogía: en una ficha, el día de un nacimiento, un matrimonio o un fallecimiento abre la agenda de la familia en ese día."
+            },
+            {
+                "en": "Genealogy: the PDF to download bear the person's name and id, so that they sort by name once saved.",
+                "fr": "Généalogie : les PDF à télécharger portent le nom de la personne et son identifiant, pour se ranger par nom une fois enregistrés.",
+                "es": "Genealogía: los PDF para descargar llevan el nombre de la persona y su identificador, para ordenarse por nombre una vez guardados."
+            }
+        ]
+    },
+    {
         "date": "2026-12-13",
         "description": [
             {

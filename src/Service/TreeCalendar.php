@@ -75,6 +75,12 @@ class TreeCalendar
         return $query->getQuery()->getResult();
     }
 
+    // Whether the calendar holds an event, its kind and its full date being those of() reads
+    public static function holds(Event $event): bool
+    {
+        return \in_array($event->getKind(), self::KINDS, true) && null !== $event->getYear() && null !== $event->getMonth() && null !== $event->getDay() && null === $event->getQualifier();
+    }
+
     // The people an event concerns: the person, or the two of the couple
     /** @return list<Person> */
     public static function people(Event $event): array

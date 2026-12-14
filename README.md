@@ -80,7 +80,7 @@ Add GenealogyBundle on top of the shared [CoreBundle](https://github.com/975L/Co
 - Media (`Media`): a path kept from the media folder on, a title, and the note of the media, which is the transcription of a scanned record
 - Ids kept as the software writes them, case included (`I1` and `i1` are two people, the xref columns in `utf8mb4_bin`), any but a slash or an at sign accepted by the routes (`Person::XREF_REQUIREMENT`)
 - An import that updates each record under its id rather than emptying the tables, and removes what the file no longer holds (`GedcomImporter`), recorded with the file's sha256 (`ImportLog`)
-- A person's sheet (`/personne/{xref}`): how they are related to the member (`genealogy_kinship_with()`), life span, occupations, events with their dates in the reader's language, notes, close family and records, cached until the next import
+- A person's sheet (`/personne/{xref}`): how they are related to the member (`genealogy_kinship_with()`), life span, occupations, their [life](#a-persons-life) with the sources it is read in, notes, close family and records, cached until the next import
 - The blocks of the bundle take a title and a text introducing them (`content`, rich text), read as one section.
 - Block « My sheet » (`genealogy_me`): the link to the member's sheet and to the tree centred on them once their account is tied to who they are in the tree (`Account`), by themselves or an administrator, the search where they find themselves otherwise, the tie erased with the account (`UserAnonymizedEvent`)
 - An ancestor wheel as a printable vector PDF, as one poster or as overlapping A4 sheets with an assembly plan (`WheelPdf`), see [ancestor wheel](#ancestor-wheel)
@@ -173,6 +173,8 @@ Once a new tree is imported, whichever way, the same `c975l:genealogy:prepare` (
 
 The media files the GEDCOM points to go into the media folder (`private/medias/genealogy/medias` by default), sent by FTP under the paths the GEDCOM gives, or carried with it in a GEDZIP (the zip GEDCOM 7 defines: `gedcom.ged` and its media), accepted wherever a GEDCOM is (back office, inbox, console): `GedzipReader` writes each picture, document, sound, video or transcription where its media will look for it once the GEDCOM is imported (a refused GEDZIP writes nothing), a file of the same size and checksum left alone, nothing else and nothing outside that folder. A relative media path is kept whole, an absolute one from the `genealogy-media-root` folder on; a path in sub-folders missing from the media folder is read by its file name, for a folder kept flat.
 
+A file may end with the ids of its people (`SampleJohn-BirthRecord-I1.jpg`, `SampleJohn-ExampleMary-Marriage-Verso-I1-I2.jpg`), as the documents the site draws do: a former name without them still opens it (`MediaFiles::resolve()`), in a block as in an address kept, and its pages still share one transcription.
+
 The file is imported from a copy of its own, then kept in `private/medias/genealogy/gedcom/tree.ged` (declared to the backups by `GenealogyBackupPathProvider`): a file that is no GEDCOM or holds nobody is refused, and an import that fails leaves both the database and the file as they were. One import runs at a time (`symfony/lock`). Run without a file, the command imports again the one kept; `--force` imports even a file identical to the last one; a new `genealogy-media-root` counts as a change.
 
 A person is updated under its id in the software at each import: whatever points to `I0001` keeps pointing to them. A person the file no longer holds is removed.
@@ -196,7 +198,7 @@ The sheet shows the history under the documents, the latest five days then the o
 | --- | --- |
 | `INDI` | `NAME` (`GIVN`/`SURN`, or `Given /Surname/`), `SEX`, the events of a life (Gramps' `_MILT` and `_MDCL` and `PROP` among them), `NOTE`, `SOUR`, `OBJE` (those of its citations too), `WWW` (http(s) only), `ASSO` with its `RELA`, the first `FAMC` |
 | `FAM` | `HUSB`, `WIFE`, `CHIL`, the events of a union, `SOUR`, `OBJE` |
-| Events | `DATE`, `PLAC` and its `MAP`, `ADDR` (`ADR1` to `ADR3` and `POST` as the address, `CITY` and `CTRY` as the place when no `PLAC` names one, its lines otherwise), their value, the `TYPE` of a custom `EVEN`, `FACT`, `_MILT` or `_MDCL`, their `SOUR`; a residence (`RESI`) no value, its `TYPE` holding the address in some software |
+| Events | `DATE`, `PLAC` and its `MAP`, `ADDR` (`ADR1` to `ADR3` and `POST` as the address, `CITY` and `CTRY` as the place when no `PLAC` names one, its lines otherwise), their value, after the `TYPE` of a custom `EVEN`, `FACT`, `_MILT` or `_MDCL` (« Prize : First of the class »), their `SOUR`; a residence (`RESI`) no value, its `TYPE` standing for its address when it writes none; a residence naming neither place, address nor source, and a `FACT` whose value is the id of a person (a merge noted by the software), are left out |
 | `OBJE` | `FILE` from the media folder on, `TITL`, `NOTE` |
 | `SOUR` | the record: `TITL`, `PUBL`, `NOTE` (`Source`); a citation pointing to it: its `PAGE` and `NOTE`, kept on the person, family or event citing it |
 | `NOTE` | read where a record points to it |
@@ -210,7 +212,7 @@ The media folder is named by `genealogy-media-root` (`Medias` by default): `/hom
 
 | Route | Path | What |
 | --- | --- | --- |
-| `genealogy_person` | `/personne/{xref}` | a person's sheet: life span and occupations, events, notes, parents, grandparents, brothers and sisters, unions and their children, grandchildren, records, the links to the wheel, the printed trees and the interactive tree, to the kinship and, when the person has ancestors, to their map |
+| `genealogy_person` | `/personne/{xref}` | a person's sheet: life span and occupations, life with its sources, notes, parents, grandparents, brothers and sisters, unions and their children, grandchildren, records, the links to the wheel, the printed trees and the interactive tree, to the kinship and, when the person has ancestors, to their map |
 | `genealogy_my_sheet` | `/ma-fiche` | the member's own sheet, for a menu link: their sheet once tied, the search of the block « My sheet » otherwise or with `?changer=1` |
 | `genealogy_claim` | `/qui-suis-je` (POST) | the member says who they are from « My sheet », then lands on their sheet |
 | `genealogy_tree` | `/arbre/{xref}` | the tree around the person as an SVG at its own size, centred on the person and moved by dragging it, gone back through by the cursor of its [history](#history), each box opening the tree around its own person, the union dates of each couple shown, a tick before a birth or marriage and after a death or divorce a record attests leading to its scan, linked from every sheet and the block « My sheet » |
@@ -263,7 +265,7 @@ Both need `ROLE_USER`, are kept by `ChartStore` beside the wheels (`{kind}-{xref
 
 ### Every PDF at once
 
-`genealogy_chart_archive` (`/documents-pdf/{xref}`, `ROLE_USER`), the button above the documents of the sheet, hands over in one zip (`ChartArchive`, PHP's `zip` extension) the book once drawn (`livre-{xref}.pdf`), a book still to draw being left to its own page, then the wheel and the trees shown on the sheet with their A4 sheets when they need them and the implexes of the ancestors, under the names they open with one by one (`ChartStore::fileName()`, `roue-I1.pdf`, `roue-I1-a4.pdf`, `implexes-I1.pdf`), a chart missing drawn on the spot. The zip is written to the system's temporary folder and removed once sent.
+`genealogy_chart_archive` (`/documents-pdf/{xref}`, `ROLE_USER`), the button above the documents of the sheet, hands over in one zip (`ChartArchive`, PHP's `zip` extension) the book once drawn, a book still to draw being left to its own page, then the wheel and the trees shown on the sheet with their A4 sheets when they need them and the implexes of the ancestors, under the names they open with one by one (`DocumentName`, `SampleJohn-Livre-I1.pdf`, `SampleJohn-Roue-I1.pdf`, `SampleJohn-Roue-A4-I1.pdf`, the id last so that a folder of them keeps its alphabetical order), a chart missing drawn on the spot. The zip is written to the system's temporary folder and removed once sent.
 
 ### Reliability
 
@@ -316,9 +318,15 @@ An editor marks a record searched for in vain through MCP, never from its card w
 
 `/explorer` (`genealogy_explore`, `ROLE_USER`) gathers the ways into the tree on one page: the people search, the letters of the surnames, the map of the places and their letters, each part left out when it holds nothing; the documents have their own page.
 
+### A person's life
+
+« Life », on a sheet, tells everything in the order it was lived (`LifeLine`, read by `genealogy_life()`): the person's own events, those of their unions with whom, the births of their children, and the deaths of their parents, spouses and children while they lived; the birth first, what is undated after what is dated, the death and burial last. The day and month of a birth, marriage or death lead to the agenda, the year aside.
+
+Under each event, the sources it is read in, each once: the name of the act leads to its page, scan and transcription, and every web address held by the source or the page cited is linked beside it. A source of the person or of a union that no event gives closes the section as « Other sources »; a relative's event shows only the sources shared with the person, the others being on that relative's own sheet.
+
 The events are coloured by what they are, on the sheets, the places, the agenda and the block of the day: births (`--genealogy-birth`), unions (`--genealogy-union`) and deaths (`--genealogy-death`), three custom properties a site overrides in its own stylesheet.
 
-`/agenda` (`genealogy_agenda`, `ROLE_USER`) lays the births, marriages and deaths out as a month calendar (`AgendaView`, weeks from Monday, three events a day and the others folded under how many more), at the month of the date given (`?date=YYYY-MM-DD`, today by default; `?mois=N` still opens that month). The grid is styled by the bundle's own stylesheet (`StylesheetProvider`, `public/css/styles.min.css` from `sass/`): a phone reads the days holding events as a list. Under it, the address to subscribe to with how to add it to Google Calendar, an iPhone, a Mac, Outlook or Thunderbird. The block « Today in the family » (`genealogy_today`) puts those of today's date on a page, for members only, nothing at all on a day without any, with a button to the agenda.
+`/agenda` (`genealogy_agenda`, `ROLE_USER`) lays the births, marriages and deaths out as a month calendar (`AgendaView`, weeks from Monday, three events a day and the others folded under how many more), at the month of the date given (`?date=YYYY-MM-DD`, today by default; `?mois=N` still opens that month; `?jour=MM-DD` opens this year's month on that day, marked and unfolded, where the dates of the sheets lead). The grid is styled by the bundle's own stylesheet (`StylesheetProvider`, `public/css/styles.min.css` from `sass/`): a phone reads the days holding events as a list. Under it, the address to subscribe to with how to add it to Google Calendar, an iPhone, a Mac, Outlook or Thunderbird. The block « Today in the family » (`genealogy_today`) puts those of today's date on a page, for members only, nothing at all on a day without any, with a button to the agenda.
 
 `/agenda/{token}.ics` (`genealogy_calendar`) answers the token set in `genealogy-calendar-token`, compared in constant time; empty, it publishes nothing. An agenda application such as Google Calendar subscribes to that address: every birth, marriage and death of a known day comes back each year, « Birth Louis MARTIN (1950) », with its place and the addresses of the sheets it concerns.
 

@@ -110,6 +110,12 @@
   overflow-wrap: anywhere;
 }
 
+.genealogy-agenda__day--chosen {
+  display: block;
+  scroll-margin-block-start: 8rem;
+  background: color-mix(in srgb, var(--primary) 12%, var(--background));
+}
+
 .genealogy-agenda__day--today {
   outline: 2px solid var(--primary);
   outline-offset: -2px;

@@ -87,6 +87,7 @@ class DocumentController extends AbstractController
             throw $this->createNotFoundException();
         }
         $folder = (string) $this->documentLibrary->folder($folder);
+        $name = $file->getFilename();
         $tree = $mediaPeople->ofPath($folder . '/' . $name);
 
         return $this->noStore($this->render('@c975LGenealogy/document/document.html.twig', [

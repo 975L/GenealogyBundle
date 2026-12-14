@@ -84,6 +84,14 @@ class DocumentLibraryTest extends TestCase
     {
         $this->assertSame('Transcribed', $this->library->transcription('Records', 'item-1.jpg'));
         $this->assertSame('Shared', $this->library->transcription('Records', 'item-2-Copy.jpg'));
+        // The ids closing a name stay last, the part of a second scan standing before them
+        new Filesystem()->dumpFile($this->project . '/media/Records/item-3-I1-I2.txt', 'Of two people');
+        new Filesystem()->dumpFile($this->project . '/media/Records/item-3-I1-I2.jpg', 'content');
+        $this->assertSame('item-3-I1-I2.jpg', $this->library->file('Records', 'item-3.jpg')?->getFilename());
+        $this->assertNull($this->library->file('Records', 'item-9.jpg'));
+        $this->assertSame('Of two people', $this->library->transcription('Records', 'item-3-I1-I2.pdf'));
+        $this->assertSame('Of two people', $this->library->transcription('Records', 'item-3-Verso-I1-I2.jpg'));
+        $this->assertNull($this->library->transcription('Records', 'item-3-Verso-I1-I9.jpg'));
         $this->assertNull($this->library->transcription('Photos [old]', 'photo-1.png'));
         $this->assertNull($this->library->transcription('Unknown', 'item-1.jpg'));
     }

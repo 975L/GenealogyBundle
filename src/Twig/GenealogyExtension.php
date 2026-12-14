@@ -11,12 +11,16 @@
 namespace c975L\GenealogyBundle\Twig;
 
 use c975L\GenealogyBundle\Entity\Event;
+use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\EventActs;
+use c975L\GenealogyBundle\Service\LifeLine;
+use c975L\GenealogyBundle\Service\TreeCalendar;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Attribute\AsTwigFilter;
+use Twig\Attribute\AsTwigFunction;
 
-// How the pages write what the tree holds: a date in the reader's language whatever the GEDCOM wrote, a life span, what follows a person's name
+// How the pages write what the tree holds: a date in the reader's language whatever the GEDCOM wrote, a life span, a whole life, what follows a person's name
 class GenealogyExtension
 {
     public function __construct(
@@ -35,15 +39,32 @@ class GenealogyExtension
         $locale ??= $this->translator->getLocale();
         $text = (string) $event->getYear();
         if (null !== $event->getMonth()) {
-            $pattern = null !== $event->getDay() ? 'd MMMM y' : 'MMMM y';
-            $formatter = new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'UTC', self::gregorian(), $pattern);
-            $text = (string) $formatter->format(new \DateTimeImmutable(sprintf('%04d-%02d-%02d', $event->getYear(), $event->getMonth(), $event->getDay() ?? 1), new \DateTimeZone('UTC')));
+            $text = self::format($event, null !== $event->getDay() ? 'd MMMM y' : 'MMMM y', $locale);
         }
 
         $end = $event->getEndYear();
         $qualifier = EventActs::qualifier($event->getQualifier(), $end);
 
         return null !== $qualifier ? $this->translator->trans('date.' . $qualifier, ['%date%' => $text, '%end%' => (string) $end], 'genealogy', $locale) : $text;
+    }
+
+    // The day and month of an event the agenda holds, "26 December", null for any other, whose date leads nowhere
+    #[AsTwigFilter('genealogy_agenda_day')]
+    public function agendaDay(Event $event): ?string
+    {
+        return TreeCalendar::holds($event) ? self::format($event, 'd MMMM', $this->translator->getLocale()) : null;
+    }
+
+    // The life of a person in the order it was lived, read inside the cached sheet only, the events of every relative being queried for it
+    /**
+     * @param list<array{spouse: ?Person, family: Family}> $unions
+     *
+     * @return array{lines: list<array<string, mixed>>, others: list<array<string, mixed>>}
+     */
+    #[AsTwigFunction('genealogy_life')]
+    public function life(Person $person, array $unions): array
+    {
+        return LifeLine::of($person, $unions);
     }
 
     // A life span, each date as far as it is known and marked as the GEDCOM qualifies it, the same as on the charts: "26/12/1922 – 2006", "v. 04/1970", "? – 1850" for a death known without the birth
@@ -58,6 +79,14 @@ class GenealogyExtension
     public function details(Person $person): string
     {
         return EventActs::details($person, EventActs::translator($this->translator));
+    }
+
+    // The date of an event, whose year and month are known, written as a pattern of ICU asks
+    private static function format(Event $event, string $pattern, string $locale): string
+    {
+        $formatter = new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'UTC', self::gregorian(), $pattern);
+
+        return (string) $formatter->format(new \DateTimeImmutable(sprintf('%04d-%02d-%02d', $event->getYear(), $event->getMonth(), $event->getDay() ?? 1), new \DateTimeZone('UTC')));
     }
 
     // A Gregorian calendar back to the earliest date, as GEDCOM dates are: ICU's own switches to the Julian one before October 1582, ten days off

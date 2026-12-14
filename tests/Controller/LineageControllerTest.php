@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Controller\LineageController;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Repository\AccountRepository;
+use c975L\GenealogyBundle\Repository\FamilyRepository;
 use c975L\GenealogyBundle\Repository\PersonRepository;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
@@ -90,11 +91,14 @@ class LineageControllerTest extends TestCase
         $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $folder);
         $files = $this->createStub(PrivateFileResponseFactoryInterface::class);
         $files->method('createInlineResponse')->willReturnCallback(static fn (string $path, ?string $name): BinaryFileResponse => new BinaryFileResponse($path, headers: ['X-Name' => (string) $name]));
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($this->entityManager);
+        $families = new FamilyRepository($registry);
         try {
-            $response = $this->controller(1)->implexPdf($chartStore, $files, 'F8');
-            $this->assertSame('implexe-F8.pdf', $response->headers->get('X-Name'));
+            $response = $this->controller(1)->implexPdf($chartStore, $families, $files, 'F8');
+            $this->assertMatchesRegularExpression('/^[A-Z][a-z]+Item-[A-Z][a-z]+Item-Implexe-F8\.pdf$/', (string) $response->headers->get('X-Name'));
             $this->expectException(NotFoundHttpException::class);
-            $this->controller(1)->implexPdf($chartStore, $files, 'F5');
+            $this->controller(1)->implexPdf($chartStore, $families, $files, 'F5');
         } finally {
             new Filesystem()->remove($folder);
         }

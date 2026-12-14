@@ -139,9 +139,9 @@ class DetailReader
     {
         $details = [];
         foreach ($record->children as $event) {
-            if (\in_array($event->tag, $kinds, true)) {
+            if (RecordMapper::isKept($event, $kinds)) {
                 $address = $event->first('ADDR');
-                $value = [(string) RecordMapper::eventValue($event), (string) $event->valueOf('DATE'), $event->valueOf('PLAC') ?? (string) $address?->valueOf('CITY'), (string) RecordMapper::address($address)];
+                $value = [(string) RecordMapper::eventValue($event), (string) $event->valueOf('DATE'), $event->valueOf('PLAC') ?? (string) $address?->valueOf('CITY'), (string) RecordMapper::eventAddress($event)];
                 $details[] = new RecordDetail(HistoryEntry::EVENT, $event->tag, $value, implode('|', $value), self::created($event));
             }
         }

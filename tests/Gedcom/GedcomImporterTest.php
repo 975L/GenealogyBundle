@@ -290,10 +290,9 @@ class GedcomImporterTest extends TestCase
         $this->entityManager->clear();
 
         $register = $this->entityManager->getRepository(Source::class)->findOneBy(['xref' => 'S0001']);
-        $this->assertSame('https://example.com/register/1', $register?->getUrl());
+        $this->assertSame('https://example.com/register/1', $register?->getTitle());
         $parish = $this->entityManager->getRepository(Source::class)->findOneBy(['xref' => 'S0002']);
-        $this->assertNull($parish?->getUrl());
-        $this->assertSame('Town-A archives', $parish->getPublication());
+        $this->assertSame('Town-A archives', $parish?->getPublication());
 
         $john = $this->person('I0001');
         $this->assertSame([['source' => 'S0002', 'page' => 'p. 12', 'note' => 'Read in the register', 'quality' => null, 'scan' => false, 'media' => null]], $john?->getCitations());

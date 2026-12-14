@@ -1118,6 +1118,10 @@
                 <source>label.genealogy_agenda_apple</source>
                 <target>iPhone, iPad : Réglages → Calendrier → Comptes → Ajouter un compte → Autre → Ajouter un calendrier avec abonnement ; Mac : Fichier → Nouvel abonnement à un calendrier.</target>
             </trans-unit>
+            <trans-unit id="rxslcKz">
+                <source>label.genealogy_agenda_day</source>
+                <target>Voir ce jour dans l'agenda</target>
+            </trans-unit>
             <trans-unit id="oGsVebD">
                 <source>label.genealogy_agenda_google</source>
                 <target>Google Agenda, sur le web (calendar.google.com) : Autres agendas → + → À partir de l'URL ; il apparaît ensuite sur le téléphone.</target>
@@ -1606,6 +1610,10 @@
                 <source>label.genealogy_notes</source>
                 <target>Notes</target>
             </trans-unit>
+            <trans-unit id="_wQryDW">
+                <source>label.genealogy_other_sources</source>
+                <target>Autres sources</target>
+            </trans-unit>
             <trans-unit id="weRqyKJ">
                 <source>label.genealogy_parents</source>
                 <target>Parents</target>
@@ -2057,6 +2065,42 @@
             <trans-unit id="0z7LYEW">
                 <source>label.info_genealogy_unfound_records</source>
                 <target>Les actes cherchés en vain, que les sources manquantes ne demandent plus ; supprimer une marque redemande l'acte.</target>
+            </trans-unit>
+            <trans-unit id="9pAPWd_">
+                <source>life.child_f</source>
+                <target>de sa fille</target>
+            </trans-unit>
+            <trans-unit id="5a.XFFe">
+                <source>life.child_m</source>
+                <target>de son fils</target>
+            </trans-unit>
+            <trans-unit id="pRnLawz">
+                <source>life.child_u</source>
+                <target>de son enfant</target>
+            </trans-unit>
+            <trans-unit id=".XlJTxL">
+                <source>life.father</source>
+                <target>de son père</target>
+            </trans-unit>
+            <trans-unit id="ABdLIDM">
+                <source>life.mother</source>
+                <target>de sa mère</target>
+            </trans-unit>
+            <trans-unit id="4UxZ4gP">
+                <source>life.spouse_f</source>
+                <target>de sa conjointe</target>
+            </trans-unit>
+            <trans-unit id="GdrjyzT">
+                <source>life.spouse_m</source>
+                <target>de son conjoint</target>
+            </trans-unit>
+            <trans-unit id="YROXmzh">
+                <source>life.spouse_u</source>
+                <target>de son conjoint</target>
+            </trans-unit>
+            <trans-unit id="3vAuulC">
+                <source>life.with</source>
+                <target>avec</target>
             </trans-unit>
             <trans-unit id="4gIw4o3">
                 <source>missing_source.birth</source>

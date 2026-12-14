@@ -1,5 +1,12 @@
 # Upgrade
 
+## v1.17.0
+
+- The last GEDCOM is read once more at the next import (`RecordMapper::VERSION` is 7): run `php bin/console c975l:genealogy:import`, or drop the next file, so that the addresses of the residences and the titles of the events show.
+- `ChartStore::fileName()` is gone, the PDF and the zip being named by `DocumentName` (`SampleJohn-Roue-I1.pdf`); `LineageController::implexPdf()` takes `FamilyRepository`, autowired.
+- `Source::getUrl()` is gone: use `genealogy_citation_urls(citation, source)`.
+- A template overriding `@c975LGenealogy/person/show.html.twig` reads the life with `genealogy_life(person, circle.unions)`; `person/_family.html.twig` no longer writes the sources of the unions, `components/Event/Line.html.twig` takes `tie` and `people`, and an override of `calendar/agenda.html.twig` marks the day asked for with `day.chosen` and the id `jour`.
+
 ## v1.16.0
 
 - The folders of `private/medias/genealogy` are renamed: `livres` to `prints`, `vignettes` and its `apercus` to `thumbnails`, `sauvegardes` to `exports`. They are moved by themselves when the container is built, with the setting `genealogy-exports-folder` when it still names the former default; a file already there under the same name is left in the former folder, to be deleted by hand.

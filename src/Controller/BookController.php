@@ -11,6 +11,8 @@
 namespace c975L\GenealogyBundle\Controller;
 
 use c975L\GenealogyBundle\Book\BookStore;
+use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Repository\PersonRepository;
 use Psr\Log\LoggerInterface;
@@ -52,7 +54,7 @@ class BookController extends AbstractController
         if (null === $step) {
             $book = $this->bookStore->path($xref) ?? throw $this->createNotFoundException();
             if (is_file($book)) {
-                return $this->pdf($book);
+                return $this->pdf($book, $person);
             }
 
             // Drawn once the waiting page has left, the session already written so that the reloads are not held behind it
@@ -102,10 +104,10 @@ class BookController extends AbstractController
     }
 
     // The book opened in the browser under its own file name, kept privately by the member's browser for an hour
-    private function pdf(string $book): BinaryFileResponse
+    private function pdf(string $book, Person $person): BinaryFileResponse
     {
         $response = new BinaryFileResponse($book);
-        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_INLINE, 'livre-' . basename($book));
+        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_INLINE, DocumentName::of(ChartStore::BOOK, $person));
         $response->setPrivate();
         $response->setMaxAge(3600);
         $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');

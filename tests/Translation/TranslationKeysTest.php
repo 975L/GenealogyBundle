@@ -73,7 +73,7 @@ class TranslationKeysTest extends TestCase
     {
         $keys = [];
         $root = \dirname(__DIR__, 2);
-        foreach ([...glob($root . '/src/*/*.php') ?: [], ...glob($root . '/src/*/*/*.php') ?: [], ...glob($root . '/templates/*/*.twig') ?: [], ...glob($root . '/config/*.yaml') ?: []] as $file) {
+        foreach ([...glob($root . '/src/*/*.php') ?: [], ...glob($root . '/src/*/*/*.php') ?: [], ...glob($root . '/templates/*/*.twig') ?: [], ...glob($root . '/templates/*/*/*.twig') ?: [], ...glob($root . '/config/*.yaml') ?: []] as $file) {
             preg_match_all("/['\"]((?:label|flash|description|narration)\\.[a-z0-9_]*genealogy[a-z0-9_]*|chart\\.[a-z0-9_]+|book\\.[a-z_]+)['\"]/", (string) file_get_contents($file), $matches);
             $keys = [...$keys, ...$matches[1]];
         }
@@ -116,6 +116,10 @@ class TranslationKeysTest extends TestCase
         foreach ([...GedcomDate::QUALIFIERS, 'between_open', 'from_open'] as $qualifier) {
             $keys[] = 'date.' . $qualifier;
             $keys[] = 'date_short.' . $qualifier;
+        }
+        // Whose an event of a life is (see LifeLine)
+        foreach (['father', 'mother', 'spouse_m', 'spouse_f', 'spouse_u', 'child_m', 'child_f', 'child_u', 'with'] as $tie) {
+            $keys[] = 'life.' . $tie;
         }
         // The levels and dates to check the reliability page names (see AncestorReliability)
         foreach (AncestorReliability::LEVELS as $level) {
