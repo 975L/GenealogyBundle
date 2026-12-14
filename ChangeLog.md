@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.18.0
+
+Cover sheet of each person, opening their book
+
+- `CoverSheet` at `genealogy_cover_sheet` (`/personne/{xref}/page-de-garde`): who the person is, their family, the records held and missing, each linked, the address of their page as a QR code (14/12/2026)
+- Cover sheet after the cover of the book, among the PDF of a person's page and in their zip (14/12/2026)
+- `PersonRecords` telling the civil records held of a person from those missing, `RecordName` reading the names of the files (14/12/2026)
+- Command `c975l:genealogy:cover-sheets` writing the cover sheets in a folder to print them in one go (14/12/2026)
+- `cover_sheet` in the MCP tool `genealogy_person_documents` (14/12/2026)
+- [BC-Break] `ChartStore` and `BookBuilder` taking `CoverSheet` (14/12/2026)
+
 ## v1.17.1
 
 3D tree libraries updated

@@ -10,6 +10,9 @@
 
 namespace c975L\GenealogyBundle\Tests\Fixtures;
 
+use c975L\GenealogyBundle\Book\BookDocuments;
+use c975L\GenealogyBundle\Book\CoverSheet;
+use c975L\GenealogyBundle\Book\PersonRecords;
 use c975L\GenealogyBundle\Chart\AncestorImplexesPdf;
 use c975L\GenealogyBundle\Chart\ChartCatalog;
 use c975L\GenealogyBundle\Chart\ChartStore;
@@ -21,6 +24,7 @@ use c975L\GenealogyBundle\Chart\WheelPdf;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Media\ThumbnailStore;
 use c975L\GenealogyBundle\Media\TranscriptionIndex;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Service\AncestorReliability;
@@ -28,6 +32,7 @@ use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Service\Implexes;
 use c975L\GenealogyBundle\Service\Kinship;
 use c975L\GenealogyBundle\Service\PersonSearch;
+use c975L\GenealogyBundle\Service\SheetReferences;
 use c975L\GenealogyBundle\Service\TreeCalendar;
 use c975L\GenealogyBundle\Service\TreeHistory;
 use c975L\GenealogyBundle\Service\TreeStatistics;
@@ -42,6 +47,7 @@ use c975L\GenealogyBundle\Twig\LineageExtension;
 use c975L\GenealogyBundle\Twig\MediaExtension;
 use c975L\GenealogyBundle\Twig\ReliabilityExtension;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
+use c975L\UiBundle\Service\QrCodeGenerator;
 use c975L\UiBundle\Twig\LinkifyExtension;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Extension\RoutingExtension;
@@ -92,7 +98,31 @@ final class TestTwig
     // The implexes of the ancestors of a person, their PDF being the HTML it is drawn from behind a PDF header
     public static function ancestorImplexesPdf(?EntityManagerInterface $entityManager = null): AncestorImplexesPdf
     {
-        $pdfGenerator = new class implements PdfGeneratorInterface {
+        return new AncestorImplexesPdf(self::create(null, $entityManager), self::pdfGenerator());
+    }
+
+    // The cover sheet of a person, its PDF being the HTML it is drawn from behind a PDF header, its files read in the media given
+    public static function coverSheet(EntityManagerInterface $entityManager, ?MediaFiles $mediaFiles = null): CoverSheet
+    {
+        $mediaFiles ??= new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
+        $thumbnailStore = new ThumbnailStore($mediaFiles, sys_get_temp_dir() . '/genealogy-none/thumbnails');
+
+        return new CoverSheet(self::personRecords($entityManager), $thumbnailStore, new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter())), self::urlGenerator(), self::create($mediaFiles, $entityManager), self::pdfGenerator());
+    }
+
+    // The records held of the people of the tree given
+    public static function personRecords(EntityManagerInterface $entityManager): PersonRecords
+    {
+        $mediaFiles = new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
+        $documents = new BookDocuments($entityManager, new ThumbnailStore($mediaFiles, sys_get_temp_dir() . '/genealogy-none/thumbnails'), new DocumentLibrary($mediaFiles, new TranscriptionIndex($entityManager)), new SheetReferences($entityManager));
+
+        return new PersonRecords($documents, new EventActs($entityManager, self::urlGenerator()));
+    }
+
+    // A PDF being its HTML behind a PDF header
+    private static function pdfGenerator(): PdfGeneratorInterface
+    {
+        return new class implements PdfGeneratorInterface {
             public function render(string $template, array $context = [], array $options = []): string
             {
                 throw new \LogicException('Only HTML is drawn here.');
@@ -103,8 +133,6 @@ final class TestTwig
                 return "%PDF-1.4\n" . $html;
             }
         };
-
-        return new AncestorImplexesPdf(self::create(null, $entityManager), $pdfGenerator);
     }
 
     // The drawing of a union of relatives and its records in French, the records read in the tree given
@@ -173,7 +201,7 @@ final class TestTwig
             GenealogyExtension::class => static fn (): GenealogyExtension => new GenealogyExtension($translator),
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
             DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles, null !== $entityManager ? new TranscriptionIndex($entityManager) : null)),
-            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(new WheelPdf($translator, new SheetPrinter($translator), $urlGenerator), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), self::implexPdf(), self::ancestorImplexesPdf($entityManager), $translator, new TagAwareAdapter(new ArrayAdapter()), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
+            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(new WheelPdf($translator, new SheetPrinter($translator), $urlGenerator), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), self::implexPdf(), self::ancestorImplexesPdf($entityManager), self::coverSheet($entityManager), $translator, new TagAwareAdapter(new ArrayAdapter()), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
             HistoryExtension::class => static fn (): HistoryExtension => new HistoryExtension(new TreeHistory($entityManager ?? throw new \LogicException('No tree given to read the history from.'), new TagAwareAdapter(new ArrayAdapter())), new GenealogyExtension($translator)),
             ReliabilityExtension::class => static fn (): ReliabilityExtension => new ReliabilityExtension(new AncestorReliability($entityManager ?? throw new \LogicException('No tree given to read the reliability from.'))),
             ActExtension::class => static fn (): ActExtension => new ActExtension(new EventActs($entityManager ?? throw new \LogicException('No tree given to read the records from.'), $urlGenerator), $translator),

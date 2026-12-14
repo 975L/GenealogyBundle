@@ -3,6 +3,11 @@
         "date": "2026-12-14",
         "description": [
             {
+                "en": "Genealogy: each person has a cover sheet, a PDF to slip in front of their papers: family, records held and still missing, links to each record and a QR code to their page. It also opens their book.",
+                "fr": "Généalogie : chaque personne a sa page de garde, un PDF à glisser devant ses papiers : famille, actes présents et manquants, lien vers chaque acte et QR code vers sa fiche. Elle ouvre aussi son livre.",
+                "es": "Genealogía: cada persona tiene su portada, un PDF para poner delante de sus papeles: familia, actas presentes y pendientes, enlace a cada acta y código QR hacia su ficha. También abre su libro."
+            },
+            {
                 "en": "Genealogy: « Life », on each sheet, now tells everything in order: marriages, births of the children, deaths of parents and spouses, moves. Each source stands under the event it proves, and its name opens the act.",
                 "fr": "Généalogie : « Sa vie », sur chaque fiche, raconte désormais tout dans l'ordre : mariages, naissances des enfants, décès des parents et conjoints, déménagements. Chaque source est sous l'événement qu'elle prouve, et son nom ouvre l'acte.",
                 "es": "Genealogía: « Su vida », en cada ficha, lo cuenta ahora todo en orden: matrimonios, nacimientos de los hijos, fallecimientos de padres y cónyuges, mudanzas. Cada fuente está bajo el acontecimiento que prueba, y su nombre abre el acta."

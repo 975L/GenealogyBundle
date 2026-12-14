@@ -101,6 +101,18 @@ class ChartController extends AbstractController
         return $this->stored(ChartStore::IMPLEXES, $xref);
     }
 
+    // COVER SHEET - who the person is, their family, the records held and those missing, to slip in front of their papers
+    #[Route(
+        '/personne/{xref}/page-de-garde',
+        name: 'genealogy_cover_sheet',
+        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        methods: ['GET']
+    )]
+    public function coverSheet(string $xref): Response
+    {
+        return $this->stored(ChartStore::COVER_SHEET, $xref);
+    }
+
     // ARCHIVE - the charts of the person with their A4 sheets and their book once drawn, in one zip removed once sent
     #[Route(
         '/documents-pdf/{xref}',
@@ -137,7 +149,7 @@ class ChartController extends AbstractController
     #[Route(
         '/apercu/{kind}/{xref}',
         name: 'genealogy_chart_preview',
-        requirements: ['kind' => 'roue|roue-a4|ascendants|ascendants-a4|descendants|descendants-a4|sablier|sablier-a4|implexes|livre', 'xref' => Person::XREF_REQUIREMENT],
+        requirements: ['kind' => 'roue|roue-a4|ascendants|ascendants-a4|descendants|descendants-a4|sablier|sablier-a4|implexes|garde|livre', 'xref' => Person::XREF_REQUIREMENT],
         methods: ['GET']
     )]
     public function preview(string $kind, string $xref): Response

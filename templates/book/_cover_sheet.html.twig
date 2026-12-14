@@ -1,0 +1,77 @@
+{# The cover sheet of a person (see CoverSheet): their name, family, records held and missing, each name and record leading to its page on the site #}
+{% trans_default_domain 'genealogy_book' %}
+{% import _self as macros %}
+<section class="cover-sheet">
+    <table class="cover-sheet__head">
+        <tr>
+            <td>
+                <div class="cover-sheet__surname">{{ sheet.person.surname|upper ?: '?' }}</div>
+                <div class="cover-sheet__given">{{ sheet.person.givenNames ?: '?' }}</div>
+                <div class="cover-sheet__details">{{ sheet.person|genealogy_details }}</div>
+                <div class="cover-sheet__url"><a href="{{ sheet.url }}">{{ sheet.url }}</a></div>
+            </td>
+            {% if sheet.portrait %}<td class="cover-sheet__picture"><img src="{{ sheet.portrait }}" alt=""></td>{% endif %}
+            <td class="cover-sheet__code"><img src="{{ sheet.qrCode }}" alt=""></td>
+        </tr>
+    </table>
+
+    <div class="cover-sheet__life">
+        <table>
+            {% for kind in ['BIRT', 'DEAT'] %}
+                {% set event = sheet.person.event(kind) %}
+                {% if event %}<tr><th>{{ ('event.' ~ kind)|trans({}, 'genealogy') }}</th><td>{{ macros.event(event) }}</td></tr>{% endif %}
+            {% endfor %}
+            {% for label, parent in {'book.father': sheet.person.father, 'book.mother': sheet.person.mother}|filter(parent => parent) %}
+                <tr><th>{{ label|trans }}</th><td>{{ macros.person(parent) }}</td></tr>
+            {% endfor %}
+            {% for union in sheet.unions %}
+                {% set marriage = union.family.event('MARR') %}
+                <tr><th>{{ 'book.union'|trans }}</th><td>
+                    {{ union.spouse ? macros.person(union.spouse) : '?' }}
+                    {% if marriage %}<br>{{ 'event.MARR'|trans({}, 'genealogy') }}{{ ' · ' }}{{ macros.event(marriage) }}{% endif %}
+                </td></tr>
+                {% if union.family.children is not empty %}
+                    <tr><th>{{ 'book.children'|trans({count: union.family.children|length}) }}</th><td>{% for child in union.family.children %}{{ child.givenNames ?: '?' }}{% if child|genealogy_years %} ({{ child|genealogy_years }}){% endif %}{{ loop.last ? '' : ', ' }}{% endfor %}</td></tr>
+                {% endif %}
+            {% endfor %}
+            {% if sheet.trades is not empty %}<tr><th>{{ 'event.OCCU'|trans({}, 'genealogy') }}</th><td>{{ sheet.trades|join(', ') }}</td></tr>{% endif %}
+        </table>
+    </div>
+
+    {# The records held ticked, then those no file proves, left to tick #}
+    {% if sheet.records is not empty or sheet.missing is not empty %}
+        <h3>{{ 'book.civil_records'|trans }}</h3>
+        <table class="cover-sheet__list">
+            {% for entry in sheet.records %}
+                <tr><td><span class="cover-sheet__box">☑</span></td><td><a href="{{ entry.url }}">{{ ('book.record_' ~ entry.kind)|trans }}{{ macros.with(entry.people) }}{% if entry.event %}{{ ' · ' }}{{ macros.event(entry.event) }}{% endif %}{{ macros.details(entry.details) }}</a>{{ macros.keeper(entry.keeper) }}</td></tr>
+            {% endfor %}
+            {% for entry in sheet.missing %}
+                <tr class="cover-sheet__missing"><td><span class="cover-sheet__box">☐</span></td><td>{{ ('book.record_' ~ entry.kind)|trans }}{{ macros.with(entry.spouse ? [entry.spouse] : []) }}</td></tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+    {% if sheet.documents is not empty or sheet.photos is not empty %}
+        <h3>{{ 'book.other_documents'|trans }}</h3>
+        <table class="cover-sheet__list">
+            {% for entry in sheet.documents %}
+                <tr><td>–</td><td><a href="{{ entry.url }}">{{ entry.title }}{{ macros.with(entry.people) }}{{ macros.details(entry.details) }}</a>{{ macros.keeper(entry.keeper) }}</td></tr>
+            {% endfor %}
+            {% if sheet.photos is not empty %}<tr><td>–</td><td>{{ 'book.photos'|trans({count: sheet.photos|length}) }}</td></tr>{% endif %}
+        </table>
+    {% endif %}
+</section>
+
+{# The date and place of an event #}
+{% macro event(event) %}{{ [event|genealogy_date, event.place ? event.place.name]|filter(part => part)|join(', ') ?: '?' }}{% endmacro %}
+
+{# A relative, leading to their sheet #}
+{% macro person(person) %}<a href="{{ url('genealogy_person', {xref: person.xref}) }}">{{ person.fullName }} ({{ person|genealogy_details }})</a>{% endmacro %}
+
+{# The others a record names #}
+{% macro with(people) %}{% if people is not empty %}{{ ' ' }}{{ 'book.with'|trans({name: people|map(person => person.fullName)|join(', ')}, 'genealogy_book') }}{% endif %}{% endmacro %}
+
+{# What tells a record from another of the same kind, a year or a mention #}
+{% macro details(details) %}{% if details is not empty %}{{ ' (' }}{{ details|join(', ') }}{{ ')' }}{% endif %}{% endmacro %}
+
+{# Whose papers a record naming several people is kept with #}
+{% macro keeper(keeper) %}{% if keeper %}<span class="cover-sheet__keeper">{{ ' → ' }}{{ 'book.kept_with'|trans({name: keeper.fullName}, 'genealogy_book') }}</span>{% endif %}{% endmacro %}

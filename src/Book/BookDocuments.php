@@ -107,7 +107,7 @@ class BookDocuments
      *
      * @return list<Media>
      */
-    private function allMedia(Person $person, array $families): array
+    public function allMedia(Person $person, array $families): array
     {
         $media = [...$person->getMedia()->toArray(), ...array_merge([], ...array_map(static fn (Family $family): array => $family->getMedia()->toArray(), $families))];
         $scans = array_values(array_filter(array_map(static fn (array $citation): ?string => \is_string($citation['media'] ?? null) ? $citation['media'] : null, $this->citations($person, $families))));

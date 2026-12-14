@@ -24,6 +24,9 @@ class PrintMcpProvider implements McpToolProviderInterface
 {
     use McpInputTrait;
 
+    // The documents never printed on A4 sheets, their key and their route
+    private const array SINGLE = [ChartStore::IMPLEXES => ['implexes', 'genealogy_ancestor_implexes'], ChartStore::COVER_SHEET => ['cover_sheet', 'genealogy_cover_sheet']];
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly ChartCatalog $chartCatalog,
@@ -41,13 +44,13 @@ class PrintMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'The site draws for each person a book opening with their full sheet (sources, photos, records with their transcriptions), an ancestor wheel and trees of their ancestors, descendants or both, as PDF members open from their sheet, each drawn ahead after an import by the scheduled preparation; an agent reads their addresses, and asks the whole preparation again after an update of the bundle changing how they are drawn, which the next scheduled run, within ten minutes, carries out over a few hours.';
+        return 'The site draws for each person a book opening with their full sheet (sources, photos, records with their transcriptions), a cover sheet to slip in front of their papers, an ancestor wheel and trees of their ancestors, descendants or both, as PDF members open from their sheet, each drawn ahead after an import by the scheduled preparation; an agent reads their addresses, and asks the whole preparation again after an update of the bundle changing how they are drawn, which the next scheduled run, within ten minutes, carries out over a few hours.';
     }
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('genealogy_person_documents', 'Documents of a person', 'The addresses of what the site draws for a person, as the buttons of their sheet lead to them, for members signed in: their page (sheet), the book opening with their sheet (book), the ancestor wheel (wheel), the trees of their ancestors, descendants or both (ascendants, descendants, sablier) when they hold more than the person, the A4 sheets of a chart too large for one page (wheel_a4, ascendants_a4...), how far their ancestors fold onto themselves when they have a parent (implexes), the interactive tree around them (tree), their ancestor wheel on the site when they have a parent (wheel_online), the whole tree in 3D around them (tree_3d), the map of their ancestors when they have a parent (ancestor_map), and a zip of all these PDF with the book once drawn (zip); then when each PDF already drawn was drawn (drawn, ISO 8601 by the same keys), the buttons of the sheet showing it.', $this->documents(...));
-        yield new McpTool('genealogy_prepare', 'Prepare everything again', 'Asks the scheduled preparation to draw again the thumbnails, books, wheels, trees, implexes and previews of every person, as "c975l:genealogy:prepare --all" does by hand: to run once after an update of the bundle changing how they are drawn. Carried out by the next scheduled run, within ten minutes, over a few hours; one asked while a preparation runs waits for the next. Returns whether a preparation is running now.', $this->prepare(...), true);
+        yield new McpTool('genealogy_person_documents', 'Documents of a person', 'The addresses of what the site draws for a person, as the buttons of their sheet lead to them, for members signed in: their page (sheet), the book opening with their sheet (book), the cover sheet to slip in front of their papers, with the records held and those missing (cover_sheet), the ancestor wheel (wheel), the trees of their ancestors, descendants or both (ascendants, descendants, sablier) when they hold more than the person, the A4 sheets of a chart too large for one page (wheel_a4, ascendants_a4...), how far their ancestors fold onto themselves when they have a parent (implexes), the interactive tree around them (tree), their ancestor wheel on the site when they have a parent (wheel_online), the whole tree in 3D around them (tree_3d), the map of their ancestors when they have a parent (ancestor_map), and a zip of all these PDF with the book once drawn (zip); then when each PDF already drawn was drawn (drawn, ISO 8601 by the same keys), the buttons of the sheet showing it.', $this->documents(...));
+        yield new McpTool('genealogy_prepare', 'Prepare everything again', 'Asks the scheduled preparation to draw again the thumbnails, books, cover sheets, wheels, trees, implexes and previews of every person, as "c975l:genealogy:prepare --all" does by hand: to run once after an update of the bundle changing how they are drawn. Carried out by the next scheduled run, within ten minutes, over a few hours; one asked while a preparation runs waits for the next. Returns whether a preparation is running now.', $this->prepare(...), true);
     }
 
     // The addresses of the documents of a person, a chart they would not add to left out, and when the PDF already drawn were
@@ -64,8 +67,9 @@ class PrintMcpProvider implements McpToolProviderInterface
             if (null === $sheets) {
                 continue;
             }
-            if (ChartStore::IMPLEXES === $chart) {
-                $documents['implexes'] = $this->url('genealogy_ancestor_implexes', $xref);
+            if (isset(self::SINGLE[$chart])) {
+                [$key, $route] = self::SINGLE[$chart];
+                $documents[$key] = $this->url($route, $xref);
                 continue;
             }
             $wheel = ChartStore::WHEEL === $chart;
@@ -92,7 +96,7 @@ class PrintMcpProvider implements McpToolProviderInterface
     {
         $drawn = [];
         foreach ($this->chartStore->drawn($xref) as $kind => $date) {
-            $drawn[str_replace([ChartStore::BOOK, ChartStore::WHEEL, ChartStore::SHEETS], ['book', 'wheel', '_a4'], $kind)] = $date->format(\DateTimeInterface::ATOM);
+            $drawn[str_replace([ChartStore::BOOK, ChartStore::COVER_SHEET, ChartStore::WHEEL, ChartStore::SHEETS], ['book', 'cover_sheet', 'wheel', '_a4'], $kind)] = $date->format(\DateTimeInterface::ATOM);
         }
 
         return $drawn;

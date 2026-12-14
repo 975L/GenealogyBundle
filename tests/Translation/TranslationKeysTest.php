@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Tests\Translation;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Book\BookStore;
+use c975L\GenealogyBundle\Book\PersonRecords;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\UnfoundRecord;
 use c975L\GenealogyBundle\Enum\HistoryAction;
@@ -103,11 +104,12 @@ class TranslationKeysTest extends TestCase
         return array_values(array_unique(array_filter($keys, static fn (string $key): bool => '' !== $key && !str_ends_with($key, '_'))));
     }
 
-    // The keys the pages build from the bundle's constants: events, date qualifiers, reliability, kinship, the births proving a union of relatives, saves, book steps, history and missing records
+    // The keys the pages build from the bundle's constants: events, date qualifiers, reliability, kinship, the births proving a union of relatives, saves, book steps, the records of a cover sheet, history and missing records
     /** @return list<string> */
     private static function builtKeys(): array
     {
-        $keys = [];
+        // The civil records a cover sheet names (see PersonRecords)
+        $keys = array_map(static fn (string $kind): string => 'book.record_' . $kind, array_keys(PersonRecords::EVENTS));
 
         // The events and qualifiers the pages name by their GEDCOM tag (see GenealogyExtension::date())
         foreach ([...RecordMapper::PERSON_EVENTS, ...RecordMapper::FAMILY_EVENTS] as $kind) {

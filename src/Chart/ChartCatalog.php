@@ -28,11 +28,11 @@ class ChartCatalog
     ) {
     }
 
-    // Each chart of a person (ChartStore::CHARTS, then the implexes, never on sheets): whether it needs A4 sheets, null for a chart not worth drawing; nothing for someone the tree does not hold
+    // Each chart of a person (the cover sheet, ChartStore::CHARTS, then the implexes, the first and the last never on sheets): whether it needs A4 sheets, null for a chart not worth drawing; nothing for someone the tree does not hold
     /** @return array<string, ?bool> */
     public function of(Person $person): array
     {
-        return $this->cache->get('c975l_genealogy_charts_' . $person->getXref(), function (ItemInterface $item) use ($person): array {
+        return $this->cache->get('c975l_genealogy_person_charts_' . $person->getXref(), function (ItemInterface $item) use ($person): array {
             $item->tag(TreeCacheInvalidator::CACHE_TAG);
             $tree = FamilyTree::load($this->entityManager, true);
             $root = $tree->get($person->getXref());
@@ -42,7 +42,7 @@ class ChartCatalog
 
             $parents = null !== $root->getFather() || null !== $root->getMother();
             $children = [] !== $tree->children($root);
-            $charts = [ChartStore::WHEEL => $this->wheelPdf->needsSheets($root)];
+            $charts = [ChartStore::COVER_SHEET => false, ChartStore::WHEEL => $this->wheelPdf->needsSheets($root)];
             foreach ([TreeLayout::ANCESTORS => $parents, TreeLayout::DESCENDANTS => $children, TreeLayout::HOURGLASS => $parents && $children] as $kind => $shown) {
                 $charts[$kind] = $shown ? $this->treePdf->needsSheets($kind, $root, $tree) : null;
             }

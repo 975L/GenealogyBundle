@@ -1,0 +1,21 @@
+{# The look of the cover sheet, shared by its own PDF and the book: tables only, Dompdf knowing neither flex nor grid #}
+.cover-sheet { page-break-before: always; font-family: Arial, "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 10.5pt; line-height: 1.35; color: #111; }
+.cover-sheet a { color: inherit; text-decoration: none; }
+.cover-sheet table { border-collapse: collapse; width: 100%; margin: 0; }
+.cover-sheet th, .cover-sheet td { border: none; padding: 1.5pt 0; text-align: left; vertical-align: top; }
+.cover-sheet__head td { padding: 0 0 8pt; }
+.cover-sheet__surname { font-size: 28pt; line-height: 1.1; font-weight: bold; }
+.cover-sheet__given { font-size: 19pt; line-height: 1.2; }
+.cover-sheet__details { color: #555; font-size: 12pt; }
+.cover-sheet__picture { width: 34mm; }
+.cover-sheet__picture img { max-width: 30mm; max-height: 36mm; }
+.cover-sheet__code { width: 25mm; }
+.cover-sheet__code img { width: 25mm; height: 25mm; }
+.cover-sheet__url { color: #555; font-size: 8.5pt; }
+.cover-sheet__life { border-top: 0.7pt solid #999; padding-top: 5pt; }
+.cover-sheet__life th { width: 25mm; }
+.cover-sheet h3 { border-top: 0.7pt solid #999; color: #111; font-size: 12.5pt; margin: 8pt 0 3pt; padding-top: 5pt; page-break-after: avoid; }
+.cover-sheet__list td:first-child { width: 6mm; }
+.cover-sheet__box { font-family: "DejaVu Sans", sans-serif; }
+.cover-sheet__missing td { color: #777; }
+.cover-sheet__keeper { color: #555; font-style: italic; }

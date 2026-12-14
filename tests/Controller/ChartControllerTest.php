@@ -111,6 +111,19 @@ class ChartControllerTest extends BookTestCase
         $this->controller()->tree('ascendants', 'I999');
     }
 
+    // The cover sheet kept as PDF under its own name, none for someone unknown
+    public function testTheCoverSheetIsKept(): void
+    {
+        $response = $this->controller()->coverSheet('I1');
+
+        $this->assertInstanceOf(BinaryFileResponse::class, $response);
+        $this->assertStringContainsString('MartinLouis-Garde-I1.pdf', (string) $response->headers->get('Content-Disposition'));
+        $this->assertCount(1, glob($this->folder . '/prints/garde-I1-*.pdf') ?: []);
+
+        $this->expectException(NotFoundHttpException::class);
+        $this->controller()->coverSheet('I999');
+    }
+
     // The implexes of the ancestors kept as PDF under their own name, none for someone without a parent
     public function testTheImplexesOfTheAncestorsAreKept(): void
     {
@@ -144,6 +157,7 @@ class ChartControllerTest extends BookTestCase
         $this->assertContains('MartinLouis-Roue-I1.pdf', $names);
         $this->assertContains('MartinLouis-Descendants-I1.pdf', $names);
         $this->assertContains('MartinLouis-Implexes-I1.pdf', $names);
+        $this->assertContains('MartinLouis-Garde-I1.pdf', $names);
         $this->assertNotContains('MartinLouis-Livre-I1.pdf', $names);
 
         $book = (string) $this->chartBookStore()->path('I1');
@@ -163,7 +177,7 @@ class ChartControllerTest extends BookTestCase
     // The archive of the charts kept in the test folder
     private function archive(): ChartArchive
     {
-        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints');
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints');
 
         return new ChartArchive(new ChartCatalog(TestTwig::wheelPdf(), TestTwig::treePdf(), $this->entityManager, new TagAwareAdapter(new ArrayAdapter())), $chartStore, $this->chartBookStore());
     }
@@ -171,7 +185,7 @@ class ChartControllerTest extends BookTestCase
     private function controller(): ChartController
     {
         $bookStore = $this->chartBookStore();
-        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints');
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints');
         $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, $bookStore, $this->folder . '/thumbnails'), new PrivateFileResponseFactory(), $this->archive());
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $this->entityManager));

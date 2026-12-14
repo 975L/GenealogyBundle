@@ -1,5 +1,10 @@
 # Upgrade
 
+## v1.18.0
+
+- `ChartStore` and `BookBuilder` take `CoverSheet`, autowired. Every book is drawn again, opening with the cover sheet: ask the whole preparation (`php bin/console c975l:genealogy:prepare --all`, or « Prepare everything again » on the dashboard).
+- A template overriding `@c975LGenealogy/book/book.html.twig` includes `@c975LGenealogy/book/_cover_sheet.css.twig` in its style and `@c975LGenealogy/book/_cover_sheet.html.twig` after the cover to have it.
+
 ## v1.17.0
 
 - The last GEDCOM is read once more at the next import (`RecordMapper::VERSION` is 7): run `php bin/console c975l:genealogy:import`, or drop the next file, so that the addresses of the residences and the titles of the events show.

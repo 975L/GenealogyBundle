@@ -16,7 +16,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Twig\Environment;
 use Twig\Markup;
 
-// The printable book of a person, as HTML: their full sheet, their descendants and ancestors told generation after generation
+// The printable book of a person, as HTML: their cover sheet, their full sheet, their descendants and ancestors told generation after generation
 class BookBuilder
 {
     // How many generations the two accounts go down and up, as genealogy reports usually stop
@@ -31,6 +31,7 @@ class BookBuilder
         private readonly BookDocuments $bookDocuments,
         private readonly Environment $twig,
         private readonly BookCover $bookCover,
+        private readonly CoverSheet $coverSheet,
     ) {
     }
 
@@ -47,6 +48,7 @@ class BookBuilder
 
         return $this->twig->render('@c975LGenealogy/book/book.html.twig', [
             ...$this->coverContext($person),
+            'sheet' => $this->coverSheet->context($person, $tree),
             'unions' => $this->unions($person, $tree),
             'sources' => $this->bookDocuments->sources($person, $families),
             'media' => $this->bookDocuments->media($person, $families),

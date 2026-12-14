@@ -58,7 +58,7 @@ abstract class BookTestCase extends TestCase
         $mediaFiles = new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
         $documents = new BookDocuments($this->entityManager, new ThumbnailStore($mediaFiles, sys_get_temp_dir() . '/genealogy-none/thumbnails'), new DocumentLibrary($mediaFiles, new TranscriptionIndex($this->entityManager)), new SheetReferences($this->entityManager));
 
-        return new BookBuilder($this->entityManager, $this->narrator(), $documents, TestTwig::create(), $this->cover(''));
+        return new BookBuilder($this->entityManager, $this->narrator(), $documents, TestTwig::create(), $this->cover(''), TestTwig::coverSheet($this->entityManager));
     }
 
     // The cover the shared block would draw, its pictures read from the given public folder

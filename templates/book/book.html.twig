@@ -1,4 +1,4 @@
-{# The printable book of a person: cover, full sheet, descendants and ancestors, every ancestor being on the tree of the ancestors, how far these fold onto themselves being a PDF of its own (AncestorImplexesPdf) #}
+{# The printable book of a person: cover, cover sheet, full sheet, descendants and ancestors, every ancestor being on the tree of the ancestors, how far these fold onto themselves being a PDF of its own (AncestorImplexesPdf) #}
 {% trans_default_domain 'genealogy_book' %}
 <!doctype html>
 <html lang="{{ app.request.locale ?? 'fr' }}">
@@ -31,6 +31,8 @@
         .book-record h4 { font-size: 10pt; margin: 8pt 0 4pt; break-after: avoid; }
         .book-record img { width: 60mm; margin: 0 4pt 4pt 0; vertical-align: top; }
         .book-transcription { white-space: pre-wrap; font-size: 9pt; }
+        {{ include('@c975LGenealogy/book/_cover_sheet.css.twig') }}
+        .cover-sheet { page-break-after: always; }
     </style>
 </head>
 <body>
@@ -45,6 +47,7 @@
 
     {# The cover alone draws the preview of the book on the button leading to it (see PreviewStore) #}
     {% if not coverOnly|default(false) %}
+    {{ include('@c975LGenealogy/book/_cover_sheet.html.twig') }}
     <h2>{{ 'book.sheet'|trans }}</h2>
     <h1>{{ name }}</h1>
     {% if person.events is not empty %}

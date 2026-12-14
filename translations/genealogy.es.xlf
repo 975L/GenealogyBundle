@@ -30,6 +30,10 @@
                 <source>chart.book</source>
                 <target>Libro (PDF)</target>
             </trans-unit>
+            <trans-unit id=".OlrQHo">
+                <source>chart.cover_sheet</source>
+                <target>Portada (PDF)</target>
+            </trans-unit>
             <trans-unit id="mDVHQZ9">
                 <source>chart.documents_online</source>
                 <target>Para ver en el sitio</target>
@@ -816,7 +820,7 @@
             </trans-unit>
             <trans-unit id=".gcJbDg">
                 <source>description.guided_project_genealogy_prepare</source>
-                <target>Tras una actualización del bundle que cambia los dibujos, haga redibujar los libros, ruedas, árboles, implexos y vistas previas de cada persona.</target>
+                <target>Tras una actualización del bundle que cambia los dibujos, haga redibujar los libros, portadas, ruedas, árboles, implexos y vistas previas de cada persona.</target>
             </trans-unit>
             <trans-unit id="JFwwccI">
                 <source>description.guided_step_genealogy_account_open</source>

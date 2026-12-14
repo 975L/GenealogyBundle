@@ -26,6 +26,14 @@
                 <source>book.child_of</source>
                 <target>{sex, select, F {Es hija} other {Es hijo}} de {parents}.</target>
             </trans-unit>
+            <trans-unit id="HbAosmY">
+                <source>book.children</source>
+                <target>{count, plural, one {Hijo} other {Hijos}}</target>
+            </trans-unit>
+            <trans-unit id="sRZsfTX">
+                <source>book.civil_records</source>
+                <target>Actas</target>
+            </trans-unit>
             <trans-unit id="j6iIGzl">
                 <source>book.created_on</source>
                 <target>Libro creado el {date}</target>
@@ -58,6 +66,10 @@
                 <source>book.event</source>
                 <target>Evento</target>
             </trans-unit>
+            <trans-unit id="W5vHzye">
+                <source>book.father</source>
+                <target>Padre</target>
+            </trans-unit>
             <trans-unit id="zBJxVS3">
                 <source>book.generation</source>
                 <target>Generación {number}</target>
@@ -66,6 +78,10 @@
                 <source>book.in</source>
                 <target>en {date}</target>
             </trans-unit>
+            <trans-unit id=".B7XzNV">
+                <source>book.kept_with</source>
+                <target>guardada con {name}</target>
+            </trans-unit>
             <trans-unit id="11ukSFw">
                 <source>book.married</source>
                 <target>Se casó con {spouse}{when}{where}.</target>
@@ -73,6 +89,10 @@
             <trans-unit id="dSboKrj">
                 <source>book.media</source>
                 <target>Fotos y documentos</target>
+            </trans-unit>
+            <trans-unit id="zpygf23">
+                <source>book.mother</source>
+                <target>Madre</target>
             </trans-unit>
             <trans-unit id="nbCrR5j">
                 <source>book.notes</source>
@@ -86,6 +106,10 @@
                 <source>book.on</source>
                 <target>el {date}</target>
             </trans-unit>
+            <trans-unit id="1TKNoY9">
+                <source>book.other_documents</source>
+                <target>Otros documentos</target>
+            </trans-unit>
             <trans-unit id="0tV6Cvz">
                 <source>book.parents</source>
                 <target>Padres</target>
@@ -94,9 +118,33 @@
                 <source>book.partner</source>
                 <target>Tuvo una relación con {spouse}.</target>
             </trans-unit>
+            <trans-unit id="t63YfBM">
+                <source>book.photos</source>
+                <target>{count, plural, one {# foto} other {# fotos}}</target>
+            </trans-unit>
             <trans-unit id="DuL4ElI">
                 <source>book.place</source>
                 <target>Lugar</target>
+            </trans-unit>
+            <trans-unit id="UyWWoAE">
+                <source>book.record_baptism</source>
+                <target>Acta de bautismo</target>
+            </trans-unit>
+            <trans-unit id="IfvYkVW">
+                <source>book.record_birth</source>
+                <target>Acta de nacimiento</target>
+            </trans-unit>
+            <trans-unit id="aE5oc03">
+                <source>book.record_burial</source>
+                <target>Acta de entierro</target>
+            </trans-unit>
+            <trans-unit id="YbIApvn">
+                <source>book.record_death</source>
+                <target>Acta de defunción</target>
+            </trans-unit>
+            <trans-unit id="EpvSCqR">
+                <source>book.record_marriage</source>
+                <target>Acta de matrimonio</target>
             </trans-unit>
             <trans-unit id="1VCwe09">
                 <source>book.records</source>
@@ -125,6 +173,10 @@
             <trans-unit id="01_Xq_1">
                 <source>book.union_with</source>
                 <target>Unión con {name}</target>
+            </trans-unit>
+            <trans-unit id="NDkSnTp">
+                <source>book.with</source>
+                <target>con {name}</target>
             </trans-unit>
         </body>
     </file>

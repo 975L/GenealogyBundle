@@ -88,7 +88,7 @@ class LineageControllerTest extends TestCase
     {
         $folder = sys_get_temp_dir() . '/genealogy-implexes-' . bin2hex(random_bytes(4));
         $this->entityManager = $this->kinshipTree();
-        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $folder);
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $folder);
         $files = $this->createStub(PrivateFileResponseFactoryInterface::class);
         $files->method('createInlineResponse')->willReturnCallback(static fn (string $path, ?string $name): BinaryFileResponse => new BinaryFileResponse($path, headers: ['X-Name' => (string) $name]));
         $registry = $this->createStub(ManagerRegistry::class);

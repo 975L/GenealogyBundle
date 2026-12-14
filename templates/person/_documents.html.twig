@@ -1,4 +1,4 @@
-{# The documents drawn for a person, each a button showing its first page, in two groups: the PDF to download, the book first, then the wheel and the three trees with their A4 sheets when they need them and the implexes of the ancestors, each dated when drawn; then what is seen on the site, the interactive tree, the interactive wheel, the whole tree in 3D (a picture of its own) and the map of the ancestors, these drawn whole #}
+{# The documents drawn for a person, each a button showing its first page, in two groups: the PDF to download, the book first, then the cover sheet, the wheel and the three trees with their A4 sheets when they need them and the implexes of the ancestors, each dated when drawn; then what is seen on the site, the interactive tree, the interactive wheel, the whole tree in 3D (a picture of its own) and the map of the ancestors, these drawn whole #}
 {% trans_default_domain 'genealogy' %}
 {# The version of the drawings in the address of their previews, so that the browser asks again for one drawn anew #}
 {% set chart_version = genealogy_chart_version() %}
@@ -11,6 +11,7 @@
 <ul class="genealogy-generated">
     {% for item in [
         {kind: 'livre', route: 'genealogy_book', label: 'chart.book'},
+        {kind: 'garde', route: 'genealogy_cover_sheet', label: 'chart.cover_sheet'},
         {kind: 'roue', route: 'genealogy_chart_wheel', label: 'chart.wheel'},
         {kind: 'roue-a4', chart: 'roue', route: 'genealogy_chart_wheel_sheets', label: 'chart.wheel_sheets'},
         {kind: 'ascendants', route: 'genealogy_chart_tree', params: {kind: 'ascendants'}, label: 'chart.tree_ascendants'},

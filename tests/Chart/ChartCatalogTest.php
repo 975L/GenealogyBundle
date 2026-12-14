@@ -45,7 +45,7 @@ class ChartCatalogTest extends TestCase
     {
         $charts = $this->catalog()->of($this->person('I1'));
 
-        $this->assertSame(['roue', 'ascendants', 'descendants', 'sablier', 'implexes'], array_keys($charts));
+        $this->assertSame(['garde', 'roue', 'ascendants', 'descendants', 'sablier', 'implexes'], array_keys($charts));
         $this->assertNotContains(null, $charts);
         $this->assertFalse($charts['implexes']);
     }

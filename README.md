@@ -384,7 +384,7 @@ Three blocks place them on a page, each drawn for members only and never cached:
 
 ## Book
 
-`/livre/{xref}` (`genealogy_book`, `ROLE_USER`) hands over a person's book as a PDF: a cover, their full sheet with their sources, their photos and every record of them, of their unions or carried by a citation, followed by its transcription (`BookDocuments`, the files of one record sharing one entry), their descendants then their ancestors told generation after generation over seven generations, and every known ancestor listed generation after generation, each named by their id, the same id a child of an account points to. The implexes of the ancestors are a PDF of their own, beside it in the zip.
+`/livre/{xref}` (`genealogy_book`, `ROLE_USER`) hands over a person's book as a PDF: a cover, their cover sheet, their full sheet with their sources, their photos and every record of them, of their unions or carried by a citation, followed by its transcription (`BookDocuments`, the files of one record sharing one entry), their descendants then their ancestors told generation after generation over seven generations, and every known ancestor listed generation after generation, each named by their id, the same id a child of an account points to. The implexes of the ancestors are a PDF of their own, beside it in the zip.
 
 The cover is composed in the back office as the shared block `genealogy-book-cover` (text, pictures): its pictures are inlined as JPEG, the person's name, years, the date of the tree and the day the book was made added under it; without that shared block the book's own title stands in. The guided project « Compose the cover of the books » walks an editor through creating it under that exact name.
 
@@ -393,6 +393,14 @@ The cover is composed in the back office as the shared block `genealogy-book-cov
 A book not drawn yet answers a waiting page that reloads itself every second (`Refresh` header, no JavaScript) and shows the step reached (tree, texts, PDF); the book is drawn once that page has left (`kernel.terminate`), and the same address hands it over when it is ready. A failed drawing shows a button to try again (`genealogy_book_retry`). One drawing per person at a time (`symfony/lock`); a book of several hundred ancestors takes about ten seconds with WeasyPrint, seven with Dompdf.
 
 `c975l:genealogy:books` draws ahead the books of every person of the tree, a member exploring the sheets of the others too, the people the members' accounts are tied to first, only those whose tree changed: run it after an import, by cron or a scheduled task, so that a member's first click opens their book at once. The thumbnails are drawn beforehand by `c975l:genealogy:thumbnails`.
+
+### Cover sheet
+
+`/personne/{xref}/page-de-garde` (`genealogy_cover_sheet`, `ROLE_USER`) hands over an A4 page to slip in front of someone's papers (`CoverSheet`, `book/_cover_sheet.html.twig`): their name, portrait, dates and id, the address of their page written and as a QR code, their parents, unions, children and trades, then their civil records, ticked when a file proves them and left to tick otherwise, and their other documents, each leading to its page. It opens the book after its cover, is in the zip and kept by `ChartStore` (kind `garde`) until the next import.
+
+`PersonRecords` sorts the files of a person through their names (`RecordName`): a name ending with ids (`SampleJohn-BirthRecord-I1.pdf`) belongs to the people it names alone, whoever else the tree attaches it to, and the record of a couple is kept with the first one named, the other's sheet saying so; the scans page after page and the PDF of one record are one entry. Which civil record a file is comes from its title or name, in English, French or Spanish (`MarriageRecord`, `Acte de naissance`, `PartidaBautismo`…), or from the only event citing it when the name says nothing (`scan-12.jpg`). The portrait is the photo named « Portrait » showing the person alone.
+
+`c975l:genealogy:cover-sheets <folder> [xref…]` writes the cover sheets of the people given, of everyone holding a civil record otherwise, in a folder, to print them in one go.
 
 ## Translations
 

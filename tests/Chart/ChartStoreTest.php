@@ -42,7 +42,7 @@ class ChartStoreTest extends BookTestCase
 
     public function testAWheelIsKeptUntilTheNextImport(): void
     {
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         $first = (string) $store->get(ChartStore::WHEEL, 'I1');
         $this->assertStringStartsWith('%PDF', (string) file_get_contents($first));
@@ -63,7 +63,7 @@ class ChartStoreTest extends BookTestCase
     // Each tree kept apart, as one poster and as A4 sheets
     public function testTheTreesAreKept(): void
     {
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         foreach (['ascendants', 'ascendants-a4', 'descendants', 'sablier-a4'] as $kind) {
             $this->assertStringStartsWith('%PDF', (string) file_get_contents((string) $store->get($kind, 'I1')));
@@ -73,7 +73,7 @@ class ChartStoreTest extends BookTestCase
 
     public function testNoWheelForSomeoneUnknownOrAnotherKind(): void
     {
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         $this->assertNull($store->get(ChartStore::WHEEL, 'I999'));
         $this->assertNull($store->get('livre', 'I1'));
@@ -85,7 +85,7 @@ class ChartStoreTest extends BookTestCase
     public function testTheDrawingOfAUnionOfRelatives(): void
     {
         $tree = $this->kinshipTree();
-        $store = new ChartStore($tree, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($tree), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
+        $store = new ChartStore($tree, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($tree), TestTwig::coverSheet($tree), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         $chart = (string) $store->implex('F8');
         $this->assertStringStartsWith('%PDF', (string) file_get_contents($chart));
@@ -103,7 +103,7 @@ class ChartStoreTest extends BookTestCase
         $name = '/I1-0123456789abcdef.pdf';
         $cache->get(BookStore::drawnKey('I1'), static fn (): string => '/former' . $name);
         new Filesystem()->dumpFile($this->folder . $name, '%PDF-item-1');
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), $cache, $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), $cache, $this->folder);
 
         $this->assertArrayHasKey(ChartStore::BOOK, $store->drawn('I1'));
         $this->assertArrayNotHasKey(ChartStore::BOOK, $store->drawn('I2'));
@@ -112,7 +112,7 @@ class ChartStoreTest extends BookTestCase
     // The implexes of the ancestors kept as the other charts, none for someone without a parent
     public function testTheImplexesOfTheAncestorsAreKept(): void
     {
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         $chart = (string) $store->get(ChartStore::IMPLEXES, 'I1');
         $this->assertStringStartsWith('%PDF', (string) file_get_contents($chart));
@@ -125,7 +125,7 @@ class ChartStoreTest extends BookTestCase
     public function testWhatIsAlreadyDrawn(): void
     {
         $cache = new TagAwareAdapter(new ArrayAdapter());
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), $cache, $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), $cache, $this->folder);
         $this->assertSame([], $store->drawn('I1'));
 
         touch((string) $store->get(ChartStore::WHEEL, 'I1'), 1000);
@@ -152,7 +152,7 @@ class ChartStoreTest extends BookTestCase
     public function testAChartIsKeptPerLanguage(): void
     {
         $translator = TestTwig::translator();
-        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), $translator, new TagAwareAdapter(new ArrayAdapter()), $this->folder);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), $translator, new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
         $french = (string) $store->get(ChartStore::WHEEL, 'I1');
         $translator->setLocale('en');

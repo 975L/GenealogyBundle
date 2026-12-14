@@ -1,0 +1,17 @@
+{# The cover sheet of a person alone, an A4 PDF kept by ChartStore #}
+<!doctype html>
+<html lang="{{ app.request.locale ?? 'fr' }}">
+<head>
+    <meta charset="utf-8">
+    <title>{{ sheet.person.fullName }}</title>
+    <style>
+        @page { size: A4; margin: 15mm; }
+        body { margin: 0; }
+        {{ include('@c975LGenealogy/book/_cover_sheet.css.twig') }}
+        .cover-sheet { page-break-before: auto; }
+    </style>
+</head>
+<body>
+    {{ include('@c975LGenealogy/book/_cover_sheet.html.twig') }}
+</body>
+</html>

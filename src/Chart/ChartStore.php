@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Book\BookStore;
+use c975L\GenealogyBundle\Book\CoverSheet;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
@@ -22,7 +23,7 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The charts of a person kept as PDF beside the books, the ancestor wheel and the three trees, each as one poster and as A4 sheets, and the implexes of their ancestors, and the drawing of a union of spouses related by blood: drawn once per language, named after the last import, the only other thing a chart changes with, the previous one of the same person and language removed
+// The charts of a person kept as PDF beside the books, the ancestor wheel and the three trees, each as one poster and as A4 sheets, the implexes of their ancestors and their cover sheet, and the drawing of a union of spouses related by blood: drawn once per language, named after the last import, the only other thing a chart changes with, the previous one of the same person and language removed
 class ChartStore
 {
     public const string WHEEL = 'roue';
@@ -38,12 +39,15 @@ class ChartStore
     // How far the ancestors of a person fold onto themselves, drawn for someone with a parent only
     public const string IMPLEXES = 'implexes';
 
+    // The sheet to slip in front of the papers of a person
+    public const string COVER_SHEET = 'garde';
+
     // The book of a person, drawn by BookStore beside the charts and named after its xref alone
     public const string BOOK = 'livre';
 
     public const array CHARTS = [self::WHEEL, ...TreeLayout::KINDS];
 
-    public const array KINDS = [self::WHEEL, self::WHEEL_SHEETS, TreeLayout::ANCESTORS, TreeLayout::ANCESTORS . self::SHEETS, TreeLayout::DESCENDANTS, TreeLayout::DESCENDANTS . self::SHEETS, TreeLayout::HOURGLASS, TreeLayout::HOURGLASS . self::SHEETS, self::IMPLEXES];
+    public const array KINDS = [self::WHEEL, self::WHEEL_SHEETS, TreeLayout::ANCESTORS, TreeLayout::ANCESTORS . self::SHEETS, TreeLayout::DESCENDANTS, TreeLayout::DESCENDANTS . self::SHEETS, TreeLayout::HOURGLASS, TreeLayout::HOURGLASS . self::SHEETS, self::IMPLEXES, self::COVER_SHEET];
 
     // Raised whenever the way a chart is drawn changes
     private const int VERSION = 7;
@@ -59,6 +63,7 @@ class ChartStore
         private readonly TreePdf $treePdf,
         private readonly ImplexPdf $implexPdf,
         private readonly AncestorImplexesPdf $ancestorImplexesPdf,
+        private readonly CoverSheet $coverSheet,
         private readonly TranslatorInterface $translator,
         private readonly TagAwareCacheInterface $cache,
         #[Autowire('%kernel.project_dir%/private/medias/genealogy/prints')]
@@ -177,6 +182,7 @@ class ChartStore
         $name = $sheets ? substr($kind, 0, -\strlen(self::SHEETS)) : $kind;
         $pdf = match (true) {
             self::IMPLEXES === $kind => $this->ancestorImplexesPdf->pdf($person),
+            self::COVER_SHEET === $kind => $this->coverSheet->pdf($person, $tree),
             self::WHEEL === $name => $sheets ? $this->wheelPdf->sheets($person) : $this->wheelPdf->poster($person),
             $sheets => $this->treePdf->sheets($name, $person, $tree),
             default => $this->treePdf->poster($name, $person, $tree),

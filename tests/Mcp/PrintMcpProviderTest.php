@@ -56,7 +56,7 @@ class PrintMcpProviderTest extends TestCase
     {
         $catalog = new ChartCatalog(TestTwig::wheelPdf(), TestTwig::treePdf(), $this->entityManager, new TagAwareAdapter(new ArrayAdapter()));
 
-        return new PrintMcpProvider($this->entityManager, $catalog, new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder), $this->preparationRequest, TestTwig::urlGenerator(), $guard ?? $this->createStub(McpGuard::class));
+        return new PrintMcpProvider($this->entityManager, $catalog, new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder), $this->preparationRequest, TestTwig::urlGenerator(), $guard ?? $this->createStub(McpGuard::class));
     }
 
     public function testTheDocumentsOfAPerson(): void
@@ -64,6 +64,7 @@ class PrintMcpProviderTest extends TestCase
         $documents = $this->provider()->documents('I3')['documents'];
 
         $this->assertSame('https://example.test/genealogy_book/I3', $documents['book']);
+        $this->assertSame('https://example.test/genealogy_cover_sheet/I3', $documents['cover_sheet']);
         $this->assertSame('https://example.test/genealogy_chart_tree/I3/ascendants', $documents['ascendants']);
         $this->assertSame('https://example.test/genealogy_chart_wheel/I3', $documents['wheel']);
         $this->assertSame('https://example.test/genealogy_tree/I3', $documents['tree']);
