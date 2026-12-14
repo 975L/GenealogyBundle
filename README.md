@@ -196,13 +196,15 @@ The sheet shows the history under the documents, the latest five days then the o
 
 | GEDCOM | Kept |
 | --- | --- |
-| `INDI` | `NAME` (`GIVN`/`SURN`, or `Given /Surname/`), `SEX`, the events of a life (Gramps' `_MILT` and `_MDCL` and `PROP` among them), `NOTE`, `SOUR`, `OBJE` (those of its citations too), `WWW` (http(s) only), `ASSO` with its `RELA`, the first `FAMC` |
+| `INDI` | `NAME` (`GIVN`/`SURN`, or `Given /Surname/`), `SEX`, the events of a life (Gramps' `_MILT` and `_MDCL` and `PROP` among them), `NOTE`, `SOUR`, `OBJE` (those of its events and citations too, a civil record tied to the event it tells, see below), `WWW` (http(s) only), `ASSO` with its `RELA`, the first `FAMC` |
 | `FAM` | `HUSB`, `WIFE`, `CHIL`, the events of a union, `SOUR`, `OBJE` |
 | Events | `DATE`, `PLAC` and its `MAP`, `ADDR` (`ADR1` to `ADR3` and `POST` as the address, `CITY` and `CTRY` as the place when no `PLAC` names one, its lines otherwise), their value, after the `TYPE` of a custom `EVEN`, `FACT`, `_MILT` or `_MDCL` (« Prize : First of the class »), their `SOUR`; a residence (`RESI`) no value, its `TYPE` standing for its address when it writes none; a residence naming neither place, address nor source, and a `FACT` whose value is the id of a person (a merge noted by the software), are left out |
 | `OBJE` | `FILE` from the media folder on, `TITL`, `NOTE` |
 | `SOUR` | the record: `TITL`, `PUBL`, `NOTE` (`Source`); a citation pointing to it: its `PAGE` and `NOTE`, kept on the person, family or event citing it |
 | `NOTE` | read where a record points to it |
 | `HEAD`, `SUBM`, `SUBN`, `TRLR` | never |
+
+Each civil record is tied to the event it tells (`EventRecords`), as a citation without a source: first those the software attaches to the event itself, then those whose file names the record and ends with the ids of its people (`SampleJohn-BirthRecord-I1.jpg`, `SampleJohn-ExampleMary-MarriageRecord-I1-I2.jpg`), wherever they are attached. The record of the event and of its people comes first among the citations: the tick of the date leads to it, the sheet lists it under the event, and it counts as a proof for the missing sources and the reliability.
 
 The media folder is named by `genealogy-media-root` (`Medias` by default): `/home/me/tree/Medias/Photos/a.jpg` is kept as `Photos/a.jpg`.
 

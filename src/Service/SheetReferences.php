@@ -37,6 +37,7 @@ class SheetReferences
                 $xrefs[$citation['source']] = true;
             }
         }
+
         // A record tied to its event without a source (EventRecords)
         unset($xrefs['']);
 

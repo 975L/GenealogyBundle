@@ -2,6 +2,7 @@
 
 ## v1.19.0
 
+- The last GEDCOM is read once more at the next import (`RecordMapper::VERSION` is 8): run `php bin/console c975l:genealogy:import`, or drop the next file, so that the civil records are tied to their events. A citation may now have an empty `source`.
 - `WheelPdf` and `TreeController` take `EventActs`, autowired. Every chart kept as a PDF is drawn again, with the ticks of the wheel: by itself the first time it is asked for, or ahead with `php bin/console c975l:genealogy:prepare --all`.
 - A template overriding `@c975LGenealogy/tree/wheel.html.twig` draws the ticks of each sector from `cell.ticks`, out of the link of the sector.
 

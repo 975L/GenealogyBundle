@@ -3,6 +3,11 @@
         "date": "2026-12-14",
         "description": [
             {
+                "en": "Genealogy: every birth, marriage or death record of the tree is now tied to its event: the sheet lists it under the event and the green tick of the date opens it, rather than a family book.",
+                "fr": "Généalogie : chaque acte de naissance, de mariage ou de décès de l'arbre est désormais relié à son événement : la fiche le montre sous celui-ci et la coche verte de la date l'ouvre, plutôt qu'un livret de famille.",
+                "es": "Genealogía: cada acta de nacimiento, matrimonio o defunción del árbol está ahora vinculada a su acontecimiento: la ficha la muestra bajo este y la marca verde de la fecha la abre, en lugar de un libro de familia."
+            },
+            {
                 "en": "Genealogy: on the ancestor wheel, on the site and in print, a green tick beside a birth or a death attested by a record leads to its scan. The interactive wheel zooms with the mouse wheel or two fingers.",
                 "fr": "Généalogie : sur la roue d'ascendance, sur le site et imprimée, une coche verte à côté d'une naissance ou d'un décès attesté par un acte mène à son scan. La roue interactive se zoome à la molette ou à deux doigts.",
                 "es": "Genealogía: en la rueda de antepasados, en el sitio e impresa, una marca verde junto a un nacimiento o un fallecimiento atestiguado por un acta lleva a su imagen. La rueda interactiva se amplía con la rueda del ratón o con dos dedos."

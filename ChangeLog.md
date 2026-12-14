@@ -2,8 +2,10 @@
 
 ## v1.19.0
 
-Ancestor wheel ticking the dates its records attest, zoomed by mouse
+Records tied to their events, ancestor wheel ticked and zoomed by mouse
 
+- Civil records tied to their event at import, as attached in the software or by the ids ending their file name (`EventRecords`, `RecordMapper::VERSION` 8) (14/12/2026)
+- Tick of a date leading to its own record before any other scan (14/12/2026)
 - Green tick before a birth and after a death a scanned record attests, leading to it, on the interactive and printed wheels (`WheelTick`) (14/12/2026)
 - Interactive wheel zoomed by the wheel of the mouse or two fingers, around the pointer (14/12/2026)
 - Buttons of the interactive wheel side by side (14/12/2026)
