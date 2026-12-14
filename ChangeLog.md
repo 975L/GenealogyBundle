@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.19.1
+
+Value objects kept out of the services
+
+- `WheelTick` and `EventRecords` excluded from the services, their autowiring broke the container of the sites (14/12/2026)
+- Test of every service of the bundle being autowirable (14/12/2026)
+
 ## v1.19.0
 
 Records tied to their events, ancestor wheel ticked and zoomed by mouse
