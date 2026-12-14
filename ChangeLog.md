@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.17.1
+
+3D tree libraries updated
+
+- `three` updated to 0.187.0 and `3d-force-graph` to 1.80.3 (14/12/2026)
+
 ## v1.17.0
 
 Life told in order with its sources, documents named by their id

@@ -1,7 +1,7 @@
 [
     {
         "name": "3d-force-graph",
-        "version": "1.80.2",
+        "version": "1.80.3",
         "scope": "runtime",
         "license": "MIT",
         "home": "https://github.com/vasturiano/3d-force-graph",
@@ -21,7 +21,7 @@
     },
     {
         "name": "three",
-        "version": "0.186.0",
+        "version": "0.187.0",
         "scope": "runtime",
         "license": "MIT",
         "home": "https://threejs.org",
@@ -35,6 +35,6 @@
         "files": {
             "public/js/three.core.min.js": "https://cdn.jsdelivr.net/npm/three@%version%/build/three.core.min.js"
         },
-        "sha256": "f3556fb8c9aff8fc6f8e090b918ae5d4e6b45152afb93815002d3319d875cdec"
+        "sha256": "60880f0fd017e6ad08a80c2f0f7015c336ba0a5b6dbdde733b9272ca89eb95e2"
     }
 ]
