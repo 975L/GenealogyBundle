@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Tests\Controller;
 
 use c975L\GenealogyBundle\Controller\TreeController;
+use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Service\TreeGraph;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -128,7 +129,7 @@ class TreeControllerTest extends TestCase
     private function controller(): TreeController
     {
         $entityManager = TestEntityManager::withDemoTree();
-        $controller = new TreeController($entityManager, TestTwig::translator());
+        $controller = new TreeController($entityManager, TestTwig::translator(), new EventActs($entityManager, TestTwig::urlGenerator()));
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $entityManager));
         $controller->setContainer($container);

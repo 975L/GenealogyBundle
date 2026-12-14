@@ -10,7 +10,9 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
+use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Service\EventActs;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -27,6 +29,7 @@ class WheelPdf
     public function __construct(
         private readonly TranslatorInterface $translator,
         private readonly SheetPrinter $sheetPrinter,
+        private readonly EventActs $eventActs,
         private readonly UrlGeneratorInterface $urlGenerator,
     ) {
     }
@@ -53,7 +56,7 @@ class WheelPdf
     private function wheel(Person $person): ChartDrawing
     {
         $tree = AncestorTree::of($person);
-        $layout = WheelLayout::of($tree, $this->trans(...));
+        $layout = WheelLayout::of($tree, $this->trans(...), fn (Person | Family $record, string $date): ?string => $this->eventActs->url($record, $date, true));
         $canvas = new PdfCanvas();
         $smallest = PHP_FLOAT_MAX;
         foreach ($layout->cells as $cell) {
@@ -61,6 +64,11 @@ class WheelPdf
             foreach ($cell->texts as $text) {
                 $smallest = min($smallest, $text->size);
                 $canvas->fillColor([0.0, 0.0, 0.0])->text($text->text, $text->x, $text->y, $text->size, $text->degrees, $text->bold);
+            }
+            // The ticks of its dates leading to their records
+            foreach ($cell->ticks as $tick) {
+                $angle = deg2rad($tick->degrees);
+                $canvas->tick($tick->x - cos($angle) * $tick->size / 2, $tick->y - sin($angle) * $tick->size / 2, $tick->size, TreeLayout::TICK_COLOR, $tick->degrees)->turnedLink($tick->x, $tick->y, $tick->size, $tick->size, $tick->degrees, $tick->url);
             }
             // The first line, the name, leading to the person's sheet
             $name = $cell->texts[0] ?? null;

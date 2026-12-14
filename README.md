@@ -11,9 +11,9 @@
 
 **[Bundle page](https://bundles.975l.com/en/pages/genealogy-bundle) · [Tutorials](https://bundles.975l.com/en/tutoriels/genealogy-bundle) · [Live demo](https://bundles.975l.com/demo/) · [Demo back-office](https://bundles.975l.com/demo/login)**
 
-[![Watch the GenealogyBundle film](.github/images/showcase.jpg)](https://youtu.be/SAmUCUKK8RU)
+[![Watch the GenealogyBundle film](.github/images/showcase.jpg)](https://youtu.be/117p1oWAhWU)
 
-▶ [Watch the film](https://youtu.be/SAmUCUKK8RU) · [GenealogyBundle's page](https://bundles.975l.com/en/pages/genealogy-bundle)
+▶ [Watch the film](https://youtu.be/117p1oWAhWU) · [GenealogyBundle's page](https://bundles.975l.com/en/pages/genealogy-bundle)
 
 > **BUNDLE UNDER DEVELOPMENT — USE AT YOUR OWN RISK**
 >
@@ -217,7 +217,7 @@ The media folder is named by `genealogy-media-root` (`Medias` by default): `/hom
 | `genealogy_claim` | `/qui-suis-je` (POST) | the member says who they are from « My sheet », then lands on their sheet |
 | `genealogy_tree` | `/arbre/{xref}` | the tree around the person as an SVG at its own size, centred on the person and moved by dragging it, gone back through by the cursor of its [history](#history), each box opening the tree around its own person, the union dates of each couple shown, a tick before a birth or marriage and after a death or divorce a record attests leading to its scan, linked from every sheet and the block « My sheet » |
 | `genealogy_tree_preview` | `/arbre/{xref}/apercu.svg` | the same tree drawn small, without names, shown among the documents of the sheet |
-| `genealogy_wheel` | `/roue-interactive/{xref}` | the ancestor wheel of the person as an SVG, whole in the page then zoomed and dragged (`public/js/wheel.js`), each ancestor opening their own wheel and the centre the sheet, linked from the documents of the sheet |
+| `genealogy_wheel` | `/roue-interactive/{xref}` | the ancestor wheel of the person as an SVG, whole in the page then zoomed by the wheel of the mouse, two fingers or its buttons and dragged (`public/js/wheel.js`), each ancestor opening their own wheel and the centre the sheet, a tick before a birth and after a death a record attests leading to its scan, linked from the documents of the sheet |
 | `genealogy_tree_3d` | `/arbre-3d/{xref}` | the whole tree in 3D around the person, drawn in the browser (`public/js/tree-3d.js`), linked from the documents of the sheet |
 | `genealogy_tree_3d_data` | `/arbre-3d.json` | every person and family the 3D tree lays out (`TreeGraph`), kept until the next import, answered « not modified » while the tree is the same |
 | `genealogy_surnames`, `genealogy_surname` | `/noms`, `/noms/{surname}` | every surname by its first letter, then the people bearing one |
@@ -239,7 +239,7 @@ The block « My sheet » (`genealogy_me`, placed on the home page for instance) 
 
 ## Ancestor wheel
 
-A vector PDF drawn by the bundle from any person, with no dependency (`WheelPdf`): each ancestor gets an angle proportional to the branches known above them, weighted by 0.85 per generation; each grandparent has its own colour and lines separate the branches. The text never goes below about 6 pt once printed. Each ancestor's name leads to their sheet once the PDF is read on screen.
+A vector PDF drawn by the bundle from any person, with no dependency (`WheelPdf`): each ancestor gets an angle proportional to the branches known above them, weighted by 0.85 per generation; each grandparent has its own colour and lines separate the branches. The text never goes below about 6 pt once printed. Each ancestor's name leads to their sheet once the PDF is read on screen. A green tick before a birth and after a death tells that a record attests it and leads to its document page, as on the [printed trees](#printed-trees) (`WheelLayout::of()` given `EventActs::url()`, `WheelTick`).
 
 | Route | Path | What |
 | --- | --- | --- |

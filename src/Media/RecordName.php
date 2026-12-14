@@ -79,6 +79,15 @@ final class RecordName
         return array_values(array_map(static fn (string $part): string => ucfirst((string) preg_replace_callback('/(?<=\p{Ll})\p{Lu}(?=\p{Ll})/u', static fn (array $match): string => ' ' . mb_strtolower($match[0]), str_replace('_', ' ', $part))), $parts));
     }
 
+    // What a civil record is called by its file, from the part naming it on, the people before it left out: "Birth record · 03/05/1999"
+    public static function title(string $path): ?string
+    {
+        $words = self::words($path, []);
+        $first = array_find_key($words, static fn (string $word): bool => null !== self::kind($word));
+
+        return null !== $first ? implode(' · ', \array_slice($words, $first)) : null;
+    }
+
     // A text without accents, capitals nor separators
     private static function key(string $text): string
     {

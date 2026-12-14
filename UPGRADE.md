@@ -1,5 +1,10 @@
 # Upgrade
 
+## v1.19.0
+
+- `WheelPdf` and `TreeController` take `EventActs`, autowired. Every chart kept as a PDF is drawn again, with the ticks of the wheel: by itself the first time it is asked for, or ahead with `php bin/console c975l:genealogy:prepare --all`.
+- A template overriding `@c975LGenealogy/tree/wheel.html.twig` draws the ticks of each sector from `cell.ticks`, out of the link of the sector.
+
 ## v1.18.0
 
 - `ChartStore` and `BookBuilder` take `CoverSheet`, autowired. Every book is drawn again, opening with the cover sheet: ask the whole preparation (`php bin/console c975l:genealogy:prepare --all`, or « Prepare everything again » on the dashboard).

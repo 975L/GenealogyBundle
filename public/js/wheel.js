@@ -1,4 +1,4 @@
-// The ancestor wheel brought nearer or put back whole, what stands in the middle of its frame staying there
+// The ancestor wheel brought nearer or put back whole by its buttons, the wheel of the mouse or two fingers, what stands under the pointer, or in the middle of its frame, staying there
 document.querySelectorAll('[data-wheel="drawing"]').forEach((drawing) => {
     const scroll = drawing.parentElement;
     const tools = document.querySelector('[data-wheel="tools"]');
@@ -7,15 +7,15 @@ document.querySelectorAll('[data-wheel="drawing"]').forEach((drawing) => {
     let zoom = 1;
 
     // The whole wheel held in the width of the page and the height of the screen, then as many times larger as asked
-    const show = (wanted) => {
-        const next = Math.min(12, Math.max(1, wanted));
-        const ratio = next / zoom;
-        const left = (scroll.scrollLeft + scroll.clientWidth / 2) * ratio;
-        const top = (scroll.scrollTop + scroll.clientHeight / 2) * ratio;
-        zoom = next;
+    const show = (wanted, point = null) => {
+        const frame = scroll.getBoundingClientRect();
+        const {x, y} = point ?? {x: frame.left + scroll.clientWidth / 2, y: frame.top + scroll.clientHeight / 2};
+        const before = drawing.getBoundingClientRect();
+        zoom = Math.min(12, Math.max(1, wanted));
         drawing.setAttribute('width', Math.floor(zoom * Math.min(scroll.clientWidth, 0.85 * window.innerHeight * box.width / box.height)));
-        scroll.scrollLeft = left - scroll.clientWidth / 2;
-        scroll.scrollTop = top - scroll.clientHeight / 2;
+        const after = drawing.getBoundingClientRect();
+        scroll.scrollLeft += after.left + (x - before.left) / before.width * after.width - x;
+        scroll.scrollTop += after.top + (y - before.top) / before.height * after.height - y;
         button('out').disabled = 1 === zoom;
         button('whole').disabled = 1 === zoom;
         button('in').disabled = 12 === zoom;
@@ -25,6 +25,33 @@ document.querySelectorAll('[data-wheel="drawing"]').forEach((drawing) => {
     button('out').addEventListener('click', () => show(zoom / 1.5));
     button('whole').addEventListener('click', () => show(1));
     window.addEventListener('resize', () => show(zoom));
+
+    // The wheel of the mouse, or two fingers on a touchpad, told in smaller steps with the control key; the page scrolling again once the drawing is whole or as near as it gets
+    scroll.addEventListener('wheel', (event) => {
+        const step = (1 === event.deltaMode ? 33 : 1) * (event.ctrlKey ? 3 : 1);
+        const next = Math.min(12, Math.max(1, zoom * 2 ** (-event.deltaY * step / 300)));
+        if (next !== zoom) {
+            event.preventDefault();
+            show(next, {x: event.clientX, y: event.clientY});
+        }
+    }, {passive: false});
+
+    // Two fingers, the drawing as many times nearer as they part
+    let pinch = null;
+    const apart = (touches) => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+    scroll.addEventListener('touchstart', (event) => {
+        pinch = 2 === event.touches.length ? {distance: Math.max(1, apart(event.touches)), zoom: zoom} : null;
+    }, {passive: true});
+    scroll.addEventListener('touchmove', (event) => {
+        if (null !== pinch && 2 === event.touches.length) {
+            event.preventDefault();
+            const [one, other] = event.touches;
+            show(pinch.zoom * apart(event.touches) / pinch.distance, {x: (one.clientX + other.clientX) / 2, y: (one.clientY + other.clientY) / 2});
+        }
+    }, {passive: false});
+    scroll.addEventListener('touchend', () => {
+        pinch = null;
+    });
     tools.hidden = false;
     show(1);
 });

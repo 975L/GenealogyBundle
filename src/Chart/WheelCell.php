@@ -10,12 +10,13 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
-// The ring sector of one ancestor, between two radii and two angles (radians, clockwise from the right), with its color and its lines of text
+// The ring sector of one ancestor, between two radii and two angles (radians, clockwise from the right), with its color, its lines of text and the ticks of its dates
 final readonly class WheelCell
 {
     /**
      * @param list<float>     $rgb
      * @param list<WheelText> $texts
+     * @param list<WheelTick> $ticks
      */
     public function __construct(
         public int $number,
@@ -25,6 +26,7 @@ final readonly class WheelCell
         public float $toAngle,
         public array $rgb,
         public array $texts,
+        public array $ticks = [],
     ) {
     }
 

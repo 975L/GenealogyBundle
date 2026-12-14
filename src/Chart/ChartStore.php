@@ -50,7 +50,7 @@ class ChartStore
     public const array KINDS = [self::WHEEL, self::WHEEL_SHEETS, TreeLayout::ANCESTORS, TreeLayout::ANCESTORS . self::SHEETS, TreeLayout::DESCENDANTS, TreeLayout::DESCENDANTS . self::SHEETS, TreeLayout::HOURGLASS, TreeLayout::HOURGLASS . self::SHEETS, self::IMPLEXES, self::COVER_SHEET];
 
     // Raised whenever the way a chart is drawn changes
-    private const int VERSION = 7;
+    private const int VERSION = 8;
 
     // The tree loaded for the last drawing and the import it was read after, kept while the charts of every person are drawn in a row
     private ?FamilyTree $tree = null;

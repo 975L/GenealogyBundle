@@ -1900,7 +1900,7 @@
             </trans-unit>
             <trans-unit id="65.CTtl">
                 <source>label.genealogy_wheel_help</source>
-                <target>Cliquez sur un ancêtre pour ouvrir sa propre roue.</target>
+                <target>Zoomez avec la molette, deux doigts ou les boutons, puis faites glisser la roue. Cliquez sur un ancêtre pour ouvrir sa propre roue, sur une coche verte pour voir l'acte.</target>
             </trans-unit>
             <trans-unit id="ITPDM05">
                 <source>label.genealogy_wheel_in</source>

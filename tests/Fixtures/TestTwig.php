@@ -77,10 +77,10 @@ use Twig\TwigFunction;
 // The bundle's templates rendered for real, in French, with the site's layout reduced to its content block and every route written "/route/arguments"
 final class TestTwig
 {
-    // The wheel drawn in French
-    public static function wheelPdf(): WheelPdf
+    // The wheel drawn in French, the records attesting its dates read in the tree given
+    public static function wheelPdf(?EntityManagerInterface $entityManager = null): WheelPdf
     {
-        return new WheelPdf(self::translator(), new SheetPrinter(self::translator()), self::urlGenerator());
+        return new WheelPdf(self::translator(), new SheetPrinter(self::translator()), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator());
     }
 
     // The trees drawn in French, the records attesting their dates read in the tree given
@@ -201,7 +201,7 @@ final class TestTwig
             GenealogyExtension::class => static fn (): GenealogyExtension => new GenealogyExtension($translator),
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
             DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles, null !== $entityManager ? new TranscriptionIndex($entityManager) : null)),
-            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(new WheelPdf($translator, new SheetPrinter($translator), $urlGenerator), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), self::implexPdf(), self::ancestorImplexesPdf($entityManager), self::coverSheet($entityManager), $translator, new TagAwareAdapter(new ArrayAdapter()), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
+            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(self::wheelPdf($entityManager), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), self::implexPdf(), self::ancestorImplexesPdf($entityManager), self::coverSheet($entityManager), $translator, new TagAwareAdapter(new ArrayAdapter()), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
             HistoryExtension::class => static fn (): HistoryExtension => new HistoryExtension(new TreeHistory($entityManager ?? throw new \LogicException('No tree given to read the history from.'), new TagAwareAdapter(new ArrayAdapter())), new GenealogyExtension($translator)),
             ReliabilityExtension::class => static fn (): ReliabilityExtension => new ReliabilityExtension(new AncestorReliability($entityManager ?? throw new \LogicException('No tree given to read the reliability from.'))),
             ActExtension::class => static fn (): ActExtension => new ActExtension(new EventActs($entityManager ?? throw new \LogicException('No tree given to read the records from.'), $urlGenerator), $translator),

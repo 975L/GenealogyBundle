@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.19.0
+
+Ancestor wheel ticking the dates its records attest, zoomed by mouse
+
+- Green tick before a birth and after a death a scanned record attests, leading to it, on the interactive and printed wheels (`WheelTick`) (14/12/2026)
+- Interactive wheel zoomed by the wheel of the mouse or two fingers, around the pointer (14/12/2026)
+- Buttons of the interactive wheel side by side (14/12/2026)
+- [BC-Break] `WheelPdf` and `TreeController` taking `EventActs` (14/12/2026)
+- README film replaced by the one shot again (14/12/2026)
+
 ## v1.18.0
 
 Cover sheet of each person, opening their book

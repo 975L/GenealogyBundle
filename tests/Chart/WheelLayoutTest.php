@@ -106,6 +106,24 @@ class WheelLayoutTest extends TestCase
         $this->assertStringContainsString('v. 1900–1980/1985', $texts[255]);
     }
 
+    // Ticks on every date leave the narrowest lines readable and inside their sector
+    public function testTicksStayReadable(): void
+    {
+        $root = ChartFixture::person('r', Sex::Male, 1970);
+        self::grow($root, 6);
+        $this->walk($root, static fn (Person $person): Person => $person->setName('Given', 'SURNAME'));
+        foreach (WheelLayout::of(AncestorTree::of($root), EventActs::translator(TestTwig::translator()), static fn (object $record, string $date): ?string => 'r' === $record->getXref() ? null : '/' . $date)->cells as $cell) {
+            $this->assertSame(1 === $cell->number ? [] : ['/birth', '/death'], array_column($cell->ticks, 'url'));
+            foreach ([...$cell->texts, ...$cell->ticks] as $drawn) {
+                $this->assertGreaterThanOrEqual(WheelLayout::MIN_FONT * 0.85 * 0.7, $drawn->size);
+            }
+            foreach ($cell->ticks as $tick) {
+                $this->assertGreaterThan($cell->innerRadius, hypot($tick->x, $tick->y));
+                $this->assertLessThan($cell->outerRadius, hypot($tick->x, $tick->y));
+            }
+        }
+    }
+
     // A sector too narrow for three lines writes the id after the years, never a Sosa number
     public function testNarrowSectorNamedByItsId(): void
     {

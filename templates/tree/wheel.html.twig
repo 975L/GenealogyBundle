@@ -5,7 +5,7 @@
 {% set robots = 'noindex, nofollow' %}
 
 {% block content %}
-    {# The ancestor wheel of the person, the one printed as a PDF, drawn on the server as an SVG: a click on an ancestor opens their own wheel, a click on the centre the sheet of the person; everyone dated by the day they joined the tree, which the cursor above goes back by #}
+    {# The ancestor wheel of the person, the one printed as a PDF, drawn on the server as an SVG: a click on an ancestor opens their own wheel, a click on the centre the sheet of the person, a tick beside a date the record attesting it; everyone dated by the day they joined the tree, which the cursor above goes back by #}
     <section class="block-section genealogy-chart">
         <div class="section-wrap">
             {{ include('@c975LUi/components/Section/_head.html.twig', {title: person.fullName, eyebrow: ''}) }}
@@ -35,6 +35,14 @@
                                     <text x="{{ x }}" y="{{ y }}" font-size="{{ text.size|round(2) }}"{% if text.bold %} font-weight="bold"{% endif %}{% if text.degrees %} transform="rotate({{ text.degrees|round(2) }} {{ x }} {{ y }})"{% endif %}>{{ text.text }}</text>
                                 {% endfor %}
                             </a>
+                            {# The ticks out of the link of the sector, each leading to its record, a clear square around it to click on #}
+                            {% for tick in cell.ticks %}
+                                <a href="{{ tick.url }}" class="genealogy-wheel__act" transform="translate({{ tick.x|round(2) }} {{ tick.y|round(2) }}) rotate({{ tick.degrees|round(2) }}) scale({{ tick.size|round(3) }})">
+                                    <title>{{ 'label.genealogy_act'|trans }}</title>
+                                    <rect x="-0.5" y="-0.9" width="1" height="1.1"/>
+                                    <polyline points="-0.42,-0.32 -0.16,-0.06 0.32,-0.72"/>
+                                </a>
+                            {% endfor %}
                         </g>
                     {% endfor %}
                     {% for border in wheel.borders %}

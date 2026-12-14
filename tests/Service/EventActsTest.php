@@ -11,8 +11,11 @@
 namespace c975L\GenealogyBundle\Tests\Service;
 
 use c975L\GenealogyBundle\Book\FamilyTree;
+use c975L\GenealogyBundle\Chart\AncestorTree;
 use c975L\GenealogyBundle\Chart\HourglassLayout;
+use c975L\GenealogyBundle\Chart\PdfCanvas;
 use c975L\GenealogyBundle\Chart\TreeLayout;
+use c975L\GenealogyBundle\Chart\WheelLayout;
 use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
@@ -94,6 +97,29 @@ class EventActsTest extends TestCase
         $pdf = TestTwig::treePdf($this->entityManager)->poster(TreeLayout::ANCESTORS, $this->person('I0003'), $this->tree);
         $this->assertStringContainsString('/URI (https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg)', $pdf);
         $this->assertStringContainsString('/URI (https://example.test/genealogy_person/I0001)', $pdf);
+    }
+
+    // The wheel ticks the same dates, on the page as in print, the tick beside its date in a line turned like it
+    public function testTheWheelTicksTheDates(): void
+    {
+        $lucy = $this->person('I0003');
+        $cells = array_column(WheelLayout::of(AncestorTree::of($lucy), self::trans(), $this->acts()->url(...))->cells, null, 'number');
+        $ticks = array_merge([], ...array_column($cells, 'ticks'));
+        $this->assertContains('/genealogy_document/records/Sample-Birth-Copy.jpg', array_column($ticks, 'url'));
+
+        $cell = array_find($cells, static fn ($cell): bool => [] !== $cell->ticks);
+        $line = array_find($cell->texts, static fn ($text): bool => str_contains($text->text, '/'));
+        $tick = $cell->ticks[0];
+        $this->assertSame([$line->size, $line->degrees], [$tick->size, $tick->degrees]);
+        $this->assertEqualsWithDelta((PdfCanvas::textWidth($line->text, $line->size) + $tick->size) / 2, hypot($line->x - $tick->x, $line->y - $tick->y), 0.01);
+
+        // Nothing left of the places of the ticks in the texts, nor any tick without the records
+        $this->assertDoesNotMatchRegularExpression('/[\x00-\x1f]/', implode('', array_map(static fn ($cell): string => implode('', array_column($cell->texts, 'text')), $cells)));
+        $this->assertSame([], array_merge([], ...array_column(WheelLayout::of(AncestorTree::of($lucy), self::trans())->cells, 'ticks')));
+
+        $this->assertStringContainsString('/URI (https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg)', TestTwig::wheelPdf($this->entityManager)->poster($lucy));
+        $html = TestTwig::create(null, $this->entityManager)->render('@c975LGenealogy/tree/wheel.html.twig', ['person' => $lucy, 'ancestors' => AncestorTree::of($lucy)->people, 'wheel' => WheelLayout::of(AncestorTree::of($lucy), self::trans(), $this->acts()->url(...))]);
+        $this->assertStringContainsString('<a href="/genealogy_document/records/Sample-Birth-Copy.jpg" class="genealogy-wheel__act"', $html);
     }
 
     public function testTheInteractiveTreeTicksTheDatesAndTellsTheUnions(): void

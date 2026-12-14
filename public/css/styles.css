@@ -399,6 +399,7 @@
 .genealogy-wheel__scroll {
   max-height: 90vh;
   overflow: auto;
+  touch-action: pan-x pan-y;
 }
 
 .genealogy-wheel {
@@ -434,6 +435,21 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5em;
+}
+.genealogy-wheel__tools .btn {
+  margin: 0;
+}
+
+.genealogy-wheel__act rect {
+  fill: transparent;
+}
+.genealogy-wheel__act polyline {
+  fill: none;
+  stroke: var(--genealogy-birth);
+  stroke-width: 0.16;
+}
+.genealogy-wheel__act:hover rect, .genealogy-wheel__act:focus-visible rect {
+  fill: color-mix(in srgb, var(--genealogy-birth) 25%, transparent);
 }
 
 .genealogy-wheel__tools[hidden],
@@ -480,7 +496,7 @@
 }
 
 .genealogy-arrived path,
-.genealogy-arrived rect {
+.genealogy-arrived rect:not(.genealogy-wheel__act rect) {
   stroke: var(--primary);
   stroke-width: 3;
 }

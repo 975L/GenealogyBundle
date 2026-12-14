@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
+use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\Sex;
 use c975L\GenealogyBundle\Service\EventActs;
@@ -27,6 +28,10 @@ final readonly class WheelLayout
     private const float CENTRE = 28.0;
     private const float INNER_RING = 28.0;
     private const float OUTER_RING = 36.0;
+
+    // What stands in a line for the tick of the birth and of the death until it is placed, counted one size wide
+    private const string BIRTH_TICK = "\x01";
+    private const string DEATH_TICK = "\x02";
 
     // The hue of each grandparent's branch, by Sosa number
     public const array HUES = [4 => 205, 5 => 140, 6 => 30, 7 => 330];
@@ -46,15 +51,21 @@ final readonly class WheelLayout
     ) {
     }
 
-    // The wheel of a tree, each ancestor named with their id, their dates translated by $trans
-    /** @param \Closure(string, array<string, int|string>): string $trans */
-    public static function of(AncestorTree $tree, \Closure $trans): self
+    // The wheel of a tree, each ancestor named with their id, their dates translated by $trans and ticked where $act gives the address of the record attesting them (EventActs::url()), no tick drawn without it
+    /**
+     * @param \Closure(string, array<string, int|string>): string $trans
+     * @param (\Closure(Person|Family, string): ?string)|null     $act
+     */
+    public static function of(AncestorTree $tree, \Closure $trans, ?\Closure $act = null): self
     {
+        $act ??= static fn (Person | Family $record, string $date): ?string => null;
         $spans = self::spans($tree, self::weights($tree));
         $radii = self::radii($tree->getGenerations());
         $cells = [];
         foreach ($tree->people as $number => $person) {
-            $cells[] = self::cell($number, $person, $radii, $spans[$number], $person->getXref(), [EventActs::lifeSpan($person, $trans), EventActs::lifeSpan($person, $trans, false)]);
+            $acts = array_filter([self::BIRTH_TICK => $act($person, 'birth'), self::DEATH_TICK => $act($person, 'death')], static fn (?string $url): bool => null !== $url);
+            $dates = [self::dated(EventActs::lifeSpan($person, $trans), $acts), self::dated(EventActs::lifeSpan($person, $trans, false), $acts)];
+            $cells[] = self::cell($number, $person, $radii, $spans[$number], $person->getXref(), $dates, $acts);
         }
 
         return new self($cells, self::borders($tree, $radii, $spans), self::extent($cells));
@@ -132,9 +143,12 @@ final readonly class WheelLayout
         return $radii;
     }
 
-    // The sector of one ancestor, its texts across it when it is wide enough, along the radius otherwise, $dates holding the life span in full then in years
-    /** @param array{string, string} $dates */
-    private static function cell(int $number, Person $person, array $radii, array $span, string $xref, array $dates): WheelCell
+    // The sector of one ancestor, its texts across it when it is wide enough, along the radius otherwise, $dates holding the life span in full then in years, $acts the records its ticks lead to
+    /**
+     * @param array{string, string} $dates
+     * @param array<string, string> $acts
+     */
+    private static function cell(int $number, Person $person, array $radii, array $span, string $xref, array $dates, array $acts): WheelCell
     {
         $generation = AncestorTree::generation($number);
         [$from, $to] = $span;
@@ -147,7 +161,59 @@ final readonly class WheelLayout
             default => self::radialTexts($number, $person, $inner, $outer, [$from, $to], $xref, $dates),
         };
 
-        return new WheelCell($number, $inner, $outer, $from, $to, $rgb, $texts);
+        return new WheelCell($number, $inner, $outer, $from, $to, $rgb, ...self::ticked($texts, $acts));
+    }
+
+    // A life span with the places of its ticks, before the birth and after the death
+    /** @param array<string, string> $acts */
+    private static function dated(string $span, array $acts): string
+    {
+        return '' === $span ? '' : (isset($acts[self::BIRTH_TICK]) ? self::BIRTH_TICK : '') . $span . (isset($acts[self::DEATH_TICK]) ? self::DEATH_TICK : '');
+    }
+
+    // The width of a line at a font size, its ticks included
+    private static function width(string $text, float $size, bool $bold = false): float
+    {
+        $written = str_replace([self::BIRTH_TICK, self::DEATH_TICK], '', $text);
+
+        return PdfCanvas::textWidth($written, $size, $bold) + (\strlen($text) - \strlen($written)) * $size;
+    }
+
+    // The lines of a sector cut around their ticks, each piece and each tick centred on its own place along the line
+    /**
+     * @param list<WheelText>       $lines
+     * @param array<string, string> $acts
+     *
+     * @return array{list<WheelText>, list<WheelTick>}
+     */
+    private static function ticked(array $lines, array $acts): array
+    {
+        $texts = [];
+        $ticks = [];
+        foreach ($lines as $line) {
+            $pieces = preg_split('/([' . self::BIRTH_TICK . self::DEATH_TICK . '])/', $line->text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY) ?: [];
+            if (\count($pieces) < 2) {
+                $texts[] = $line;
+                continue;
+            }
+            $angle = deg2rad($line->degrees);
+            $along = -self::width($line->text, $line->size, $line->bold) / 2;
+            foreach ($pieces as $piece) {
+                $width = self::width($piece, $line->size, $line->bold);
+                // The spaces around a piece move it, an SVG not drawing them
+                $start = $along + $width - self::width(ltrim($piece, ' '), $line->size, $line->bold);
+                $middle = $start + self::width(trim($piece, ' '), $line->size, $line->bold) / 2;
+                [$x, $y] = [$line->x + $middle * cos($angle), $line->y + $middle * sin($angle)];
+                if (isset($acts[$piece])) {
+                    $ticks[] = new WheelTick($x, $y, $line->size, $line->degrees, $acts[$piece]);
+                } else {
+                    $texts[] = new WheelText(trim($piece, ' '), $x, $y, $line->size, $line->degrees, $line->bold);
+                }
+                $along += $width;
+            }
+        }
+
+        return [$texts, $ticks];
     }
 
     // The person in the centre disc
@@ -176,7 +242,7 @@ final readonly class WheelLayout
         [$from, $to] = $angles;
         $bold = AncestorTree::generation($number) <= 3;
         $lines = [[mb_strtoupper($person->getSurname()), 1.0, $bold], [$person->getGivenNames(), 1.0, false], [$dates[1], 0.85, false], [$xref, 0.7, false]];
-        $widest = max(array_map(static fn (array $line): float => PdfCanvas::textWidth($line[0], $line[1], $line[2]), $lines));
+        $widest = max(array_map(static fn (array $line): float => self::width($line[0], $line[1], $line[2]), $lines));
         $middle = ($from + $to) / 2;
         $radius = ($inner + $outer) / 2;
         $room = $radius * ($to - $from) - 2;
@@ -233,7 +299,7 @@ final readonly class WheelLayout
         $lines = [];
         $size = 0.0;
         foreach ($candidates as $lines) {
-            $widest = max(array_map(static fn (string $line): float => PdfCanvas::textWidth($line, 1), $lines));
+            $widest = max(array_map(static fn (string $line): float => self::width($line, 1), $lines));
             $size = min(3.4, $width / (\count($lines) * 1.25), ($depth - 3) / max(1.0, $widest));
             if ($size >= self::MIN_FONT) {
                 break;
@@ -251,7 +317,7 @@ final readonly class WheelLayout
      */
     private static function fittedDates(array $dates, float $size, float $room): array
     {
-        $fullSize = min($size, $room / max(1.0, PdfCanvas::textWidth($dates[0], 1)));
+        $fullSize = min($size, $room / max(1.0, self::width($dates[0], 1)));
 
         return $fullSize >= self::MIN_FONT ? [$dates[0], $fullSize] : [$dates[1], $size];
     }

@@ -19,11 +19,11 @@ use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Enum\Sex;
 use Symfony\Component\String\UnicodeString;
 
-// Writes one GEDCOM record onto its entity: names, events with their place and address, notes, the sources it cites, its links and associations, and the media it points to. Only the tags below are read
+// Writes one GEDCOM record onto its entity: names, events with their place and address, notes, the sources it cites, its links and associations, and the media it points to, the civil records among them tied to the event they tell (EventRecords). Only the tags below are read
 class RecordMapper
 {
     // Raised when the mapper reads more of a file, so that the last file imported again is read anew rather than taken as unchanged
-    public const int VERSION = 7;
+    public const int VERSION = 8;
 
     // The events of a life the import keeps
     public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT', 'PROP', '_MILT', '_MDCL'];
@@ -38,6 +38,9 @@ class RecordMapper
     private array $notes = [];
 
     private string $mediaRoot = '';
+
+    // The civil records of this import, read from its media once mapped
+    private ?EventRecords $eventRecords = null;
 
     // The places by their key, the name without case nor accents the way the database compares them, so that "Paris" and "PARIS" are one place rather than a duplicate key
     /** @var array<string, Place> */
@@ -60,6 +63,7 @@ class RecordMapper
     {
         $this->notes = $notes;
         $this->mediaRoot = trim($mediaRoot, '/');
+        $this->eventRecords = null;
         $this->places = [];
         $this->used = [];
         $this->mapped = [];
@@ -111,7 +115,7 @@ class RecordMapper
     public function mapPerson(Person $person, GedcomNode $node, array $families, array $media): void
     {
         [$givenNames, $surname] = self::name($node->first('NAME'));
-        $events = $this->events($node, self::PERSON_EVENTS);
+        $events = $this->events($node, self::PERSON_EVENTS, $media, [$person->getXref()]);
         $birth = $this->dated($events, ['BIRT', 'CHR', 'BAPM']);
         $death = $this->dated($events, ['DEAT', 'BURI', 'CREM']);
         $person->setName($givenNames, $surname)
@@ -134,8 +138,10 @@ class RecordMapper
      */
     public function mapFamily(Family $family, GedcomNode $node, array $people, array $media): void
     {
-        $family->setSpouses(self::pointed($node, 'HUSB', $people)[0] ?? null, self::pointed($node, 'WIFE', $people)[0] ?? null)
-            ->replaceEvents($this->events($node, self::FAMILY_EVENTS))
+        $husband = self::pointed($node, 'HUSB', $people)[0] ?? null;
+        $wife = self::pointed($node, 'WIFE', $people)[0] ?? null;
+        $family->setSpouses($husband, $wife)
+            ->replaceEvents($this->events($node, self::FAMILY_EVENTS, $media, null !== $husband && null !== $wife ? [$husband->getXref(), $wife->getXref()] : []))
             ->setCitations($this->citations($node))
             ->replaceMedia(self::pointed($node, 'OBJE', $media));
     }
@@ -153,15 +159,18 @@ class RecordMapper
         return [$name->valueOf('GIVN') ?? trim($parts[0] . ' ' . ($parts[2] ?? '')), $name->valueOf('SURN') ?? trim($parts[1] ?? '')];
     }
 
-    // The events of a record among the kinds kept, each with its date, place and value
+    // The events of a record among the kinds kept, each with its date, place and value, and the civil records of these people telling it
     /**
-     * @param list<string> $kinds
+     * @param list<string>         $kinds
+     * @param array<string, Media> $media
+     * @param list<string>         $xrefs
      *
      * @return list<Event>
      */
-    private function events(GedcomNode $node, array $kinds): array
+    private function events(GedcomNode $node, array $kinds, array $media, array $xrefs): array
     {
         $events = [];
+        $attached = [];
         foreach ($node->children as $child) {
             if (!self::isKept($child, $kinds)) {
                 continue;
@@ -173,7 +182,10 @@ class RecordMapper
                 ->setPlace($this->place($child->first('PLAC')) ?? $this->cityPlace($child->first('ADDR')))
                 ->setAddress(self::eventAddress($child))
                 ->setCitations($this->citations($child));
+            $attached[] = array_values(array_filter(array_map(static fn (GedcomNode $object): ?Media => $media[$object->pointer() ?? ''] ?? null, $child->all('OBJE'))));
         }
+        $this->eventRecords ??= new EventRecords($media);
+        $this->eventRecords->tie($events, $attached, $xrefs);
 
         return $events;
     }

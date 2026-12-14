@@ -100,12 +100,15 @@ class PdfCanvas
         return $this->links;
     }
 
-    // A tick of the colour given, its foot on the baseline, as wide as its size, standing for a record attesting a date: Helvetica in WinAnsi has none
-    public function tick(float $x, float $y, float $size, array $rgb): static
+    // A tick of the colour given, its foot on the baseline, as wide as its size, turned around its left end by an angle in degrees, standing for a record attesting a date: Helvetica in WinAnsi has none
+    public function tick(float $x, float $y, float $size, array $rgb, float $degrees = 0.0): static
     {
         $this->strokeColor($rgb, $size * 0.14);
 
-        return $this->raw(\sprintf('%s %s m %s %s l %s %s l S', self::number($x + $size * 0.08), self::number($y - $size * 0.32), self::number($x + $size * 0.34), self::number($y - $size * 0.06), self::number($x + $size * 0.82), self::number($y - $size * 0.72)));
+        [$cos, $sin] = [cos(deg2rad($degrees)) * $size, sin(deg2rad($degrees)) * $size];
+        $points = array_map(static fn (array $point): string => self::number($x + $point[0] * $cos - $point[1] * $sin) . ' ' . self::number($y + $point[0] * $sin + $point[1] * $cos), [[0.08, -0.32], [0.34, -0.06], [0.82, -0.72]]);
+
+        return $this->raw(\sprintf('%s m %s l %s l S', ...$points));
     }
 
     // Saves the graphic state, so that a clip or a transformation ends with restore()

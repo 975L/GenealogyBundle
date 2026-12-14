@@ -1900,7 +1900,7 @@
             </trans-unit>
             <trans-unit id="65.CTtl">
                 <source>label.genealogy_wheel_help</source>
-                <target>Haga clic en un antepasado para abrir su propia rueda.</target>
+                <target>Amplíe con la rueda del ratón, dos dedos o los botones, y arrastre la rueda. Haga clic en un antepasado para abrir su propia rueda, en una marca verde para ver el acta.</target>
             </trans-unit>
             <trans-unit id="ITPDM05">
                 <source>label.genealogy_wheel_in</source>
