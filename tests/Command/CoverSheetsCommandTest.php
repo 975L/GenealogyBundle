@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Tests\Command;
 
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Command\CoverSheetsCommand;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
@@ -46,7 +47,7 @@ class CoverSheetsCommandTest extends TestCase
     {
         $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints');
 
-        return new CommandTester(new CoverSheetsCommand($this->entityManager, TestTwig::personRecords($this->entityManager), $store));
+        return new CommandTester(new CoverSheetsCommand($this->entityManager, TestTwig::personRecords($this->entityManager), $store, new DocumentName(TestTwig::translator())));
     }
 
     public function testThePeopleNamed(): void

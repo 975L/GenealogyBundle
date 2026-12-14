@@ -173,7 +173,7 @@ class MembersPagesTest extends TestCase
     // The PDF to download first, the book leading and each dated once drawn, then what is seen on the site
     public function testTheDocumentsOfASheetInTwoGroups(): void
     {
-        $book = sys_get_temp_dir() . '/c975l-genealogy-test-charts/I3-0123456789abcdef.pdf';
+        $book = sys_get_temp_dir() . '/c975l-genealogy-test-charts/book/I3-0123456789abcdef.pdf';
         new Filesystem()->dumpFile($book, '%PDF');
         new Filesystem()->touch($book, (int) mktime(20, 58, 0, 12, 8, 2026));
         try {

@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.20.0
+
+Printed documents kept in one folder per kind, named in the reader's language
+
+- PDF of `prints` and their previews of `thumbnails` kept in one sub-folder per kind, named in English (`DrawingFolders`, `wheel/I1-fr-….pdf`), those already drawn moved when the container is built (14/12/2026)
+- [BC-Break] `DocumentName` a service, naming the PDF and the zip handed over in the reader's language (14/12/2026)
+- Person sheets (`fiche`), no longer drawn, and their previews removed by the next preparation (14/12/2026)
+
 ## v1.19.1
 
 Value objects kept out of the services
@@ -414,6 +422,7 @@ Imports the GEDCOM of a genealogy software as a copy of the tree
 - `genealogy-media-root`: folder a media path is kept from (30/11/2026)
 - Back-office screen « Tree (GEDCOM) » and `c975l:genealogy:import`, an identical file changing nothing (30/11/2026)
 - Guided project « Import the tree » (30/11/2026)
+- [BC-Break] `DocumentName` a service, naming the PDF and the zip handed over in the reader's language (14/12/2026)
 - Person sheets on `/personne/{xref}`, cached until the next import (30/11/2026)
 - « My family » on `/ma-famille`: coming birthdays and close family of the person a member's account is tied to (30/11/2026)
 - Back-office screen « Accounts and sheets » and its guided project, the tie erased with the account (30/11/2026)

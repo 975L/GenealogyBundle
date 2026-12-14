@@ -46,6 +46,42 @@
                 <source>chart.download_all</source>
                 <target>Télécharger tous les PDF (zip)</target>
             </trans-unit>
+            <trans-unit id="y1rcWw7">
+                <source>chart.file_ancestors</source>
+                <target>Ascendants</target>
+            </trans-unit>
+            <trans-unit id="MppDeQ9">
+                <source>chart.file_book</source>
+                <target>Livre</target>
+            </trans-unit>
+            <trans-unit id="r0v5sSx">
+                <source>chart.file_cover_sheet</source>
+                <target>Garde</target>
+            </trans-unit>
+            <trans-unit id="Jv3tuAO">
+                <source>chart.file_descendants</source>
+                <target>Descendants</target>
+            </trans-unit>
+            <trans-unit id="mwaDroA">
+                <source>chart.file_documents</source>
+                <target>Documents</target>
+            </trans-unit>
+            <trans-unit id="1VOPUYH">
+                <source>chart.file_hourglass</source>
+                <target>Sablier</target>
+            </trans-unit>
+            <trans-unit id="2I03peX">
+                <source>chart.file_implex</source>
+                <target>Implexe</target>
+            </trans-unit>
+            <trans-unit id=".OvUjaq">
+                <source>chart.file_implexes</source>
+                <target>Implexes</target>
+            </trans-unit>
+            <trans-unit id="TsvKVeU">
+                <source>chart.file_wheel</source>
+                <target>Roue</target>
+            </trans-unit>
             <trans-unit id=".S.N4.m">
                 <source>chart.glue_under</source>
                 <target>colle — sous %sheet%</target>

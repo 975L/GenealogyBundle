@@ -84,8 +84,8 @@ class PrintMcpProviderTest extends TestCase
     public function testWhenThePdfWereDrawn(): void
     {
         $this->assertSame([], $this->provider()->documents('I3')['drawn']);
-        new Filesystem()->dumpFile($this->folder . '/I3-0123456789abcdef.pdf', '%PDF');
-        new Filesystem()->touch($this->folder . '/I3-0123456789abcdef.pdf', 1765222200);
+        new Filesystem()->dumpFile($this->folder . '/book/I3-0123456789abcdef.pdf', '%PDF');
+        new Filesystem()->touch($this->folder . '/book/I3-0123456789abcdef.pdf', 1765222200);
 
         $this->assertSame(['book' => date(\DateTimeInterface::ATOM, 1765222200)], $this->provider()->documents('I3')['drawn']);
     }

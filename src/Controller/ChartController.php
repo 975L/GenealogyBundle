@@ -38,6 +38,7 @@ class ChartController extends AbstractController
         private readonly PreviewStore $previewStore,
         private readonly PrivateFileResponseFactoryInterface $privateFileResponseFactory,
         private readonly ChartArchive $chartArchive,
+        private readonly DocumentName $documentName,
     ) {
     }
 
@@ -124,7 +125,7 @@ class ChartController extends AbstractController
     {
         $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException();
         $response = new BinaryFileResponse($this->chartArchive->build($person) ?? throw $this->createNotFoundException());
-        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, DocumentName::archive($person));
+        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, $this->documentName->archive($person));
         $response->headers->set('Cache-Control', 'no-store');
         $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');
 
@@ -173,6 +174,6 @@ class ChartController extends AbstractController
         $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException();
         $chart = $this->chartStore->get($kind, $xref) ?? throw $this->createNotFoundException();
 
-        return $this->privateFileResponseFactory->createInlineResponse($chart, DocumentName::of($kind, $person)) ?? throw $this->createNotFoundException();
+        return $this->privateFileResponseFactory->createInlineResponse($chart, $this->documentName->of($kind, $person)) ?? throw $this->createNotFoundException();
     }
 }

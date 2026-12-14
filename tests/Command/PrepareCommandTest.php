@@ -84,7 +84,7 @@ class PrepareCommandTest extends TestCase
         new Filesystem()->remove($this->folder);
     }
 
-    // The charts of every person, language and union drawn before the last import removed, an old name without its language too, the current ones and the books left alone
+    // The charts of every person, language and union drawn before the last import removed, left right in the folder or under an old name without its language, the books left alone
     public function testTheChartsOfAFormerImportAreRemoved(): void
     {
         $this->import();
@@ -92,10 +92,33 @@ class PrepareCommandTest extends TestCase
         $this->import();
         $current = $this->chartStore->fingerprint();
         $stale = ['roue-I1-fr-' . $former . '.pdf', 'ascendants-a4-I2-en-' . $former . '.pdf', 'implexe-F8-' . $former . '.pdf'];
-        $kept = ['roue-I1-fr-' . $current . '.pdf', 'implexe-F8-es-' . $current . '.pdf', 'I1-' . $former . '.pdf'];
+        $kept = ['I1-' . $former . '.pdf'];
         new Filesystem()->mkdir($this->folder);
         foreach ([...$stale, ...$kept] as $file) {
             touch($this->folder . '/' . $file);
+        }
+
+        $this->tester->execute([]);
+
+        foreach ($stale as $file) {
+            $this->assertFileDoesNotExist($this->folder . '/' . $file);
+        }
+        foreach ($kept as $file) {
+            $this->assertFileExists($this->folder . '/' . $file);
+        }
+    }
+
+    // The same in the sub-folder of each kind, and the drawings of a kind no longer drawn removed whenever they were, with their previews
+    public function testTheSubFoldersAndTheRetiredKindsArePurged(): void
+    {
+        $this->import();
+        $former = $this->chartStore->fingerprint();
+        $this->import();
+        $current = $this->chartStore->fingerprint();
+        $stale = ['wheel/I1-fr-' . $former . '.pdf', 'implex/F8-fr-' . $former . '.pdf', 'fiche-I1-fr-' . $current . '.pdf', 'thumbnails/fiche-I1-fr-' . $current . '.webp', 'thumbnails/wheel/I1-' . $current . '.webp'];
+        $kept = ['wheel/I1-fr-' . $current . '.pdf', 'book/I1-' . $former . '.pdf', 'thumbnails/wheel/I1-fr-' . $former . '.webp'];
+        foreach ([...$stale, ...$kept] as $file) {
+            new Filesystem()->dumpFile($this->folder . '/' . $file, 'item-1');
         }
 
         $this->tester->execute([]);
@@ -114,8 +137,8 @@ class PrepareCommandTest extends TestCase
         $this->import();
         $hex = str_repeat('a', 16);
         $stale = ['roue-I1-' . $hex . '.webp', 'ascendants-a4-I2-' . $hex . '.webp', 'sablier-I3-' . $hex . '.jpg'];
-        $kept = ['roue-I1-fr-' . $hex . '.webp', 'ascendants-a4-I2-en-' . $hex . '.webp', 'livre-I1-' . $hex . '.webp'];
-        new Filesystem()->mkdir($this->folder . '/thumbnails');
+        $kept = ['wheel/I1-fr-' . $hex . '.webp', 'ancestors-a4/I2-en-' . $hex . '.webp', 'book/I1-' . $hex . '.webp'];
+        new Filesystem()->mkdir(array_map(fn (string $kind): string => $this->folder . '/thumbnails/' . $kind, ['wheel', 'ancestors-a4', 'book']));
         foreach ([...$stale, ...$kept] as $file) {
             touch($this->folder . '/thumbnails/' . $file);
         }

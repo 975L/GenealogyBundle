@@ -3,6 +3,11 @@
         "date": "2026-12-14",
         "description": [
             {
+                "en": "Genealogy: the PDF of a person (book, wheel, trees, cover sheet...) and their zip are now named in the reader's language when downloaded.",
+                "fr": "Généalogie : les PDF d'une personne (livre, roue, arbres, page de garde...) et leur zip portent désormais, au téléchargement, un nom dans la langue du lecteur.",
+                "es": "Genealogía: los PDF de una persona (libro, rueda, árboles, portada...) y su zip llevan ahora, al descargarlos, un nombre en el idioma del lector."
+            },
+            {
                 "en": "Genealogy: every birth, marriage or death record of the tree is now tied to its event: the sheet lists it under the event and the green tick of the date opens it, rather than a family book.",
                 "fr": "Généalogie : chaque acte de naissance, de mariage ou de décès de l'arbre est désormais relié à son événement : la fiche le montre sous celui-ci et la coche verte de la date l'ouvre, plutôt qu'un livret de famille.",
                 "es": "Genealogía: cada acta de nacimiento, matrimonio o defunción del árbol está ahora vinculada a su acontecimiento: la ficha la muestra bajo este y la marca verde de la fecha la abre, en lugar de un libro de familia."

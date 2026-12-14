@@ -14,6 +14,8 @@ use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Chart\ChartArchive;
 use c975L\GenealogyBundle\Chart\ChartCatalog;
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\DocumentName;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\TestCase;
 
 // The zip of the PDF of a person, none written when there is nothing to gather
@@ -28,7 +30,7 @@ class ChartArchiveTest extends TestCase
         $chartStore->method('get')->willReturn(null);
         $bookStore = $this->createStub(BookStore::class);
         $bookStore->method('path')->willReturn(null);
-        $archive = new ChartArchive($chartCatalog, $chartStore, $bookStore);
+        $archive = new ChartArchive($chartCatalog, $chartStore, $bookStore, new DocumentName(TestTwig::translator()));
 
         $this->assertNull($archive->build(ChartFixture::person('item-1')));
     }

@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Book\BookStore;
+use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\ThumbnailStore;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -50,36 +51,34 @@ class PreviewStore
 
         $source = match ($kind) {
             self::BOOK => $this->bookStore->cover($xref),
-            default => $this->stored($this->chartStore->get($kind, $xref)),
+            default => $this->stored($kind, $this->chartStore->get($kind, $xref)),
         };
         if (null === $source) {
             return null;
         }
-        $stem = $source['stem'] ?? $kind . '-' . $xref;
-        $preview = $this->folder . '/' . $stem . '-' . $source['fingerprint'] . '.webp';
+        $stem = $source['stem'] ?? $xref;
+        $preview = $this->folder . '/' . DrawingFolders::of($kind) . '/' . $stem . '-' . $source['fingerprint'] . '.webp';
 
         return is_file($preview) || $this->draw($source['pdf'], $preview, $stem) ? $preview : null;
     }
 
-    // Removes the previews of the charts named before they were kept per language, never served again, the covers of the books left alone
+    // Removes the previews of the charts named before they were kept per language and those of a kind no longer drawn, never served again, the covers of the books left alone
     public function purge(): void
     {
-        $kinds = implode('|', array_map(static fn (string $kind): string => preg_quote($kind, '/'), ChartStore::KINDS));
-        $stale = [];
-        foreach (MediaFiles::entries($this->folder) as $entry) {
-            $name = $entry->getFilename();
-            if ($entry->isFile() && 1 === preg_match('/^(' . $kinds . ')-.+-[0-9a-f]{16}\.(webp|jpg)$/', $name) && 1 !== preg_match('/-[a-z]{2,3}(_[A-Za-z]{2,4})?-[0-9a-f]{16}\.webp$/', $name)) {
-                $stale[] = $entry->getPathname();
+        $stale = DrawingFolders::leftovers($this->folder);
+        foreach (DrawingFolders::drawings($this->folder, ChartStore::KINDS) as $file) {
+            if (1 !== preg_match('/-[a-z]{2,3}(_[A-Za-z]{2,4})?-[0-9a-f]{16}\.webp$/', $file->getFilename())) {
+                $stale[] = $file;
             }
         }
         new Filesystem()->remove($stale);
     }
 
-    // A PDF kept by the charts, named after its own file, its previews after its kind, person and language
+    // A PDF kept by the charts, its preview named after its person and language, the fingerprint telling the kind as the name of the PDF did, so that those drawn before are kept
     /** @return array{fingerprint: string, pdf: \Closure(): string, stem: string}|null */
-    private function stored(?string $pdf): ?array
+    private function stored(string $kind, ?string $pdf): ?array
     {
-        return null === $pdf ? null : ['fingerprint' => substr(hash('sha256', basename($pdf) . '|' . self::VERSION), 0, 16), 'pdf' => static fn (): string => (string) file_get_contents($pdf), 'stem' => substr(basename($pdf), 0, -\strlen('-0123456789abcdef.pdf'))];
+        return null === $pdf ? null : ['fingerprint' => substr(hash('sha256', $kind . '-' . basename($pdf) . '|' . self::VERSION), 0, 16), 'pdf' => static fn (): string => (string) file_get_contents($pdf), 'stem' => substr(basename($pdf), 0, -\strlen('-0123456789abcdef.pdf'))];
     }
 
     // The first page written as a WebP, at a resolution drawing it twice as wide as needed whatever the size of the page; the previews of the same document of the person in the same language removed
@@ -87,16 +86,17 @@ class PreviewStore
     private function draw(\Closure $pdf, string $preview, string $stem): bool
     {
         $filesystem = new Filesystem();
-        $filesystem->mkdir($this->folder);
-        $source = $filesystem->tempnam($this->folder, 'preview-', '.pdf');
-        $temporary = $filesystem->tempnam($this->folder, 'preview-', '.tmp');
+        $folder = \dirname($preview);
+        $filesystem->mkdir($folder);
+        $source = $filesystem->tempnam($folder, 'preview-', '.pdf');
+        $temporary = $filesystem->tempnam($folder, 'preview-', '.tmp');
         try {
             $filesystem->dumpFile($source, $pdf());
             $page = new \Imagick();
             $page->pingImage($source . '[0]');
             $resolution = max(10, min(100, (int) ceil(72 * 2 * self::WIDTH / max(1, $page->getImageWidth()))));
             ThumbnailStore::webp($source, self::WIDTH, $resolution)->writeImage($temporary);
-            $filesystem->remove([...MediaFiles::versions($this->folder, $stem, 'jpg'), ...array_diff(MediaFiles::versions($this->folder, $stem, 'webp'), [$preview])]);
+            $filesystem->remove([...MediaFiles::versions($folder, $stem, 'jpg'), ...array_diff(MediaFiles::versions($folder, $stem, 'webp'), [$preview])]);
             $filesystem->rename($temporary, $preview, true);
         } catch (\ImagickException) {
             return false;

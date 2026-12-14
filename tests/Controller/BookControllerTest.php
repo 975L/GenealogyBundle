@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Tests\Controller;
 
+use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Controller\BookController;
 use c975L\GenealogyBundle\Repository\PersonRepository;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
@@ -82,7 +83,7 @@ class BookControllerTest extends BookTestCase
         $store = $this->bookStore($pdfGenerator, $this->folder);
         $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManagerForClass')->willReturn($this->entityManager);
-        $controller = new BookController($store, new PersonRepository($registry), $this->eventDispatcher, new NullLogger());
+        $controller = new BookController($store, new PersonRepository($registry), $this->eventDispatcher, new NullLogger(), new DocumentName(TestTwig::translator()));
         $container = new Container();
         $container->set('twig', TestTwig::create());
         $container->set('router', TestTwig::urlGenerator());

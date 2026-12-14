@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Book;
 
+use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
@@ -40,7 +41,7 @@ class BookStore
         private readonly TranslatorInterface $translator,
         private readonly BookCover $bookCover,
         private readonly TagAwareCacheInterface $cache,
-        #[Autowire('%kernel.project_dir%/private/medias/genealogy/prints')]
+        #[Autowire('%kernel.project_dir%/private/medias/genealogy/prints/' . DrawingFolders::BOOKS)]
         private readonly string $folder,
         #[Autowire('%kernel.project_dir%/private/medias/genealogy/thumbnails')]
         private readonly string $thumbnailFolder,

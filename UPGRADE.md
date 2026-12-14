@@ -1,5 +1,10 @@
 # Upgrade
 
+## v1.20.0
+
+- The PDF of `private/medias/genealogy/prints` and their previews in `thumbnails` are kept in one sub-folder per kind, named after the id and the language (`prints/wheel/I1-fr-….pdf`, `prints/book/I1-….pdf`). Those already drawn are moved by themselves when the container is built, nothing being drawn again; a script reading these folders must look one level deeper.
+- `DocumentName` is a service, its methods no longer static, and names the documents in the reader's language (`SampleJohn-Wheel-I1.pdf`, `SampleJohn-Roue-I1.pdf`); `ChartArchive`, `BookController`, `ChartController`, `CoverSheetsCommand` and `LineageController::implexPdf()` take it, autowired.
+
 ## v1.19.0
 
 - The last GEDCOM is read once more at the next import (`RecordMapper::VERSION` is 8): run `php bin/console c975l:genealogy:import`, or drop the next file, so that the civil records are tied to their events. A citation may now have an empty `source`.

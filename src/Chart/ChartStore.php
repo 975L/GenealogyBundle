@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Book\CoverSheet;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Service\Implexes;
 use Doctrine\ORM\EntityManagerInterface;
@@ -79,10 +80,9 @@ class ChartStore
             return null;
         }
         $fingerprint = $this->fingerprint();
-        $stem = $this->stem($kind, $xref);
-        $chart = $this->folder . '/' . $stem . '-' . $fingerprint . '.pdf';
+        $chart = $this->file($kind, $xref, $fingerprint);
         if (!is_file($chart)) {
-            $this->draw($kind, $xref, $stem, $chart, $fingerprint);
+            $this->draw($kind, $xref, $chart, $fingerprint);
         }
 
         return $chart;
@@ -92,8 +92,7 @@ class ChartStore
     public function implex(string $xref): ?string
     {
         $fingerprint = $this->fingerprint();
-        $stem = $this->stem(self::IMPLEX, $xref);
-        $chart = $this->folder . '/' . $stem . '-' . $fingerprint . '.pdf';
+        $chart = $this->file(self::IMPLEX, $xref, $fingerprint);
         if (is_file($chart)) {
             return $chart;
         }
@@ -101,7 +100,7 @@ class ChartStore
         if (null === $implex) {
             return null;
         }
-        $this->write($stem, $chart, $this->implexPdf->poster($implex['family'], $implex['kinship']));
+        $this->write($this->stem($xref), $chart, $this->implexPdf->poster($implex['family'], $implex['kinship']));
 
         return $chart;
     }
@@ -112,14 +111,15 @@ class ChartStore
     {
         $fingerprint ??= $this->fingerprint();
         $files = [];
+        $books = $this->folder . '/' . DrawingFolders::BOOKS;
         foreach (self::KINDS as $kind) {
-            $files[$kind] = $this->folder . '/' . $this->stem($kind, $xref) . '-' . $fingerprint . '.pdf';
+            $files[$kind] = $this->file($kind, $xref, $fingerprint);
         }
 
         // The book found once in a folder of thousands of files, then kept until BookStore draws another
-        $book = basename($this->cache->get(BookStore::drawnKey($xref), fn (): string => MediaFiles::versions($this->folder, $xref, 'pdf')[0] ?? ''));
+        $book = basename($this->cache->get(BookStore::drawnKey($xref), static fn (): string => MediaFiles::versions($books, $xref, 'pdf')[0] ?? ''));
         if ('' !== $book) {
-            $files[self::BOOK] = $this->folder . '/' . $book;
+            $files[self::BOOK] = $books . '/' . $book;
         }
 
         // A file gone meanwhile, or never drawn, is left out
@@ -134,24 +134,29 @@ class ChartStore
         return $drawn;
     }
 
-    // Removes the charts drawn before the last import, whatever their person or language, the books beside them left alone
+    // Removes the charts drawn before the last import, whatever their person or language, and every one of a kind no longer drawn, the books beside them left alone
     public function purge(): void
     {
         $current = '-' . $this->fingerprint() . '.pdf';
-        $pattern = '/^(' . implode('|', array_map(static fn (string $kind): string => preg_quote($kind, '/'), [...self::KINDS, self::IMPLEX])) . ')-.+-[0-9a-f]{16}\\.pdf$/';
-        $stale = [];
-        foreach (MediaFiles::entries($this->folder) as $entry) {
-            if ($entry->isFile() && 1 === preg_match($pattern, $entry->getFilename()) && !str_ends_with($entry->getFilename(), $current)) {
-                $stale[] = $entry->getPathname();
+        $stale = DrawingFolders::leftovers($this->folder);
+        foreach (DrawingFolders::drawings($this->folder, [...self::KINDS, self::IMPLEX]) as $file) {
+            if (!str_ends_with($file->getFilename(), $current)) {
+                $stale[] = $file;
             }
         }
         new Filesystem()->remove($stale);
     }
 
-    // What the files of a chart are named before the import they were drawn after: its kind, the id and the language it is written in
-    private function stem(string $kind, string $xref): string
+    // The path of a chart, in the sub-folder of its kind
+    private function file(string $kind, string $xref, string $fingerprint): string
     {
-        return $kind . '-' . $xref . '-' . $this->translator->getLocale();
+        return $this->folder . '/' . DrawingFolders::of($kind) . '/' . $this->stem($xref) . '-' . $fingerprint . '.pdf';
+    }
+
+    // What the files of a chart are named before the import they were drawn after: the id and the language it is written in, the folder telling its kind
+    private function stem(string $xref): string
+    {
+        return $xref . '-' . $this->translator->getLocale();
     }
 
     // The tree read once per import, loaded only when a chart is drawn
@@ -174,7 +179,7 @@ class ChartStore
     }
 
     // The chart of a person drawn from the tree read once per import
-    private function draw(string $kind, string $xref, string $stem, string $chart, string $fingerprint): void
+    private function draw(string $kind, string $xref, string $chart, string $fingerprint): void
     {
         $tree = $this->tree($fingerprint);
         $person = $tree->get($xref) ?? throw new \RuntimeException(\sprintf('Nobody has the id "%s".', $xref));
@@ -187,18 +192,19 @@ class ChartStore
             $sheets => $this->treePdf->sheets($name, $person, $tree),
             default => $this->treePdf->poster($name, $person, $tree),
         };
-        $this->write($stem, $chart, $pdf);
+        $this->write($this->stem($xref), $chart, $pdf);
     }
 
     // A chart written aside then moved in place, so that a reader never meets half a file nor none while another drawing ends, its previous versions removed
     private function write(string $stem, string $chart, string $pdf): void
     {
         $filesystem = new Filesystem();
-        $filesystem->mkdir($this->folder);
-        $temporary = $filesystem->tempnam($this->folder, 'chart-', '.tmp');
+        $folder = \dirname($chart);
+        $filesystem->mkdir($folder);
+        $temporary = $filesystem->tempnam($folder, 'chart-', '.tmp');
         try {
             $filesystem->dumpFile($temporary, $pdf);
-            $filesystem->remove(array_diff(MediaFiles::versions($this->folder, $stem, 'pdf'), [$chart]));
+            $filesystem->remove(array_diff(MediaFiles::versions($folder, $stem, 'pdf'), [$chart]));
             $filesystem->rename($temporary, $chart, true);
         } finally {
             $filesystem->remove($temporary);

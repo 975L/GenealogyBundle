@@ -72,6 +72,39 @@ class PrivateFoldersCacheWarmerTest extends TestCase
         $this->assertStringEqualsFile($this->path('livres/I1.pdf'), 'former');
     }
 
+    // The drawings kept side by side moved to the sub-folder of their kind, their name without it, the A4 sheets apart from the poster, a book by its id alone; a thumbnail of a media, a retired kind and a file already there left alone
+    public function testTheDrawingsAreSortedByKind(): void
+    {
+        $hex = '-0123456789abcdef';
+        $moved = [
+            'prints/roue-I1-fr' . $hex . '.pdf' => 'prints/wheel/I1-fr' . $hex . '.pdf',
+            'prints/roue-a4-I1-fr' . $hex . '.pdf' => 'prints/wheel-a4/I1-fr' . $hex . '.pdf',
+            'prints/implexe-F1-fr' . $hex . '.pdf' => 'prints/implex/F1-fr' . $hex . '.pdf',
+            'prints/implexes-I1-fr' . $hex . '.pdf' => 'prints/implexes/I1-fr' . $hex . '.pdf',
+            'livres/I1' . $hex . '.pdf' => 'prints/book/I1' . $hex . '.pdf',
+            'prints/I2.step' => 'prints/book/I2.step',
+            'thumbnails/livre-I1' . $hex . '.webp' => 'thumbnails/book/I1' . $hex . '.webp',
+        ];
+        $left = ['prints/fiche-I1-fr' . $hex . '.pdf', 'thumbnails/' . str_repeat('a', 32) . '.webp', 'prints/garde-I1-fr' . $hex . '.pdf'];
+        foreach ([...array_keys($moved), ...$left] as $file) {
+            $this->write($file, 'former');
+        }
+        $this->write('prints/cover-sheet/I1-fr' . $hex . '.pdf', 'current');
+
+        // Run twice: the second one finds nothing left to do
+        $this->warmUp('');
+        $this->warmUp('');
+
+        foreach ($moved as $former => $file) {
+            $this->assertFileDoesNotExist($this->path($former));
+            $this->assertStringEqualsFile($this->path($file), 'former');
+        }
+        foreach ($left as $file) {
+            $this->assertStringEqualsFile($this->path($file), 'former');
+        }
+        $this->assertStringEqualsFile($this->path('prints/cover-sheet/I1-fr' . $hex . '.pdf'), 'current');
+    }
+
     // A site naming a folder of its own keeps its setting, and whatever it left in the former default
     public function testAFolderNamedByTheSiteIsLeftAlone(): void
     {

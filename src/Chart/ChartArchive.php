@@ -21,6 +21,7 @@ class ChartArchive
         private readonly ChartCatalog $chartCatalog,
         private readonly ChartStore $chartStore,
         private readonly BookStore $bookStore,
+        private readonly DocumentName $documentName,
     ) {
     }
 
@@ -59,7 +60,7 @@ class ChartArchive
         // The book first, once drawn, then the charts
         $book = $this->bookStore->path($xref);
         if (null !== $book && is_file($book)) {
-            $files[DocumentName::of(ChartStore::BOOK, $person)] = $book;
+            $files[$this->documentName->of(ChartStore::BOOK, $person)] = $book;
         }
         foreach ($this->chartCatalog->of($person) as $chart => $sheets) {
             if (null === $sheets) {
@@ -68,7 +69,7 @@ class ChartArchive
             foreach ($sheets ? [$chart, $chart . ChartStore::SHEETS] : [$chart] as $kind) {
                 $file = $this->chartStore->get($kind, $xref);
                 if (null !== $file) {
-                    $files[DocumentName::of($kind, $person)] = $file;
+                    $files[$this->documentName->of($kind, $person)] = $file;
                 }
             }
         }

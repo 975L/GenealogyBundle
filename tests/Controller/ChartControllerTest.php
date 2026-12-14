@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Chart\ChartArchive;
 use c975L\GenealogyBundle\Chart\ChartCatalog;
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Controller\ChartController;
 use c975L\GenealogyBundle\Entity\Person;
@@ -69,8 +70,12 @@ class ChartControllerTest extends BookTestCase
         $response = $this->controller()->preview('roue', 'I1');
         $this->assertInstanceOf(BinaryFileResponse::class, $response);
         $this->assertSame('image/webp', mime_content_type($response->getFile()->getPathname()));
-        $this->assertCount(1, glob($this->folder . '/thumbnails/roue-I1-*.webp') ?: []);
-        $this->assertCount(1, glob($this->folder . '/prints/roue-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/thumbnails/wheel/I1-*.webp') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/wheel/I1-*.pdf') ?: []);
+
+        // The fingerprint read under the former name of the PDF, so that a preview moved to the folder of its kind is not drawn again
+        $pdf = basename((glob($this->folder . '/prints/wheel/I1-*.pdf') ?: [''])[0]);
+        $this->assertSame('I1-fr-' . substr(hash('sha256', 'roue-' . $pdf . '|4'), 0, 16) . '.webp', $response->getFile()->getFilename());
 
         $book = $this->controller()->preview('livre', 'I1');
         $this->assertSame('image/gif', $book->headers->get('Content-Type'));
@@ -88,8 +93,8 @@ class ChartControllerTest extends BookTestCase
         $this->assertSame('application/pdf', mime_content_type($poster->getFile()->getPathname()));
         $this->assertStringContainsString('MartinLouis-Roue-I1.pdf', (string) $poster->headers->get('Content-Disposition'));
         $this->assertStringContainsString('MartinLouis-Roue-A4-I1.pdf', (string) $sheets->headers->get('Content-Disposition'));
-        $this->assertCount(1, glob($this->folder . '/prints/roue-I1-*.pdf') ?: []);
-        $this->assertCount(1, glob($this->folder . '/prints/roue-a4-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/wheel/I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/wheel-a4/I1-*.pdf') ?: []);
 
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->wheel('I999');
@@ -105,7 +110,7 @@ class ChartControllerTest extends BookTestCase
         $this->assertSame('application/pdf', mime_content_type($poster->getFile()->getPathname()));
         $this->assertStringContainsString('MartinLouis-Sablier-I1.pdf', (string) $poster->headers->get('Content-Disposition'));
         $this->assertStringContainsString('MartinLouis-Descendants-A4-I1.pdf', (string) $sheets->headers->get('Content-Disposition'));
-        $this->assertCount(1, glob($this->folder . '/prints/descendants-a4-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/descendants-a4/I1-*.pdf') ?: []);
 
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->tree('ascendants', 'I999');
@@ -118,7 +123,7 @@ class ChartControllerTest extends BookTestCase
 
         $this->assertInstanceOf(BinaryFileResponse::class, $response);
         $this->assertStringContainsString('MartinLouis-Garde-I1.pdf', (string) $response->headers->get('Content-Disposition'));
-        $this->assertCount(1, glob($this->folder . '/prints/garde-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/cover-sheet/I1-*.pdf') ?: []);
 
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->coverSheet('I999');
@@ -131,7 +136,7 @@ class ChartControllerTest extends BookTestCase
 
         $this->assertInstanceOf(BinaryFileResponse::class, $response);
         $this->assertStringContainsString('MartinLouis-Implexes-I1.pdf', (string) $response->headers->get('Content-Disposition'));
-        $this->assertCount(1, glob($this->folder . '/prints/implexes-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/prints/implexes/I1-*.pdf') ?: []);
 
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->ancestorImplexes('I12');
@@ -171,7 +176,7 @@ class ChartControllerTest extends BookTestCase
     // The book store the controller reads, its books in the same folder whichever instance asks
     private function chartBookStore(): BookStore
     {
-        return new BookStore($this->entityManager, $this->builder(), $this->createStub(PdfGeneratorInterface::class), new LockFactory(new InMemoryStore()), TestTwig::translator(), $this->cover(''), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints', $this->folder);
+        return new BookStore($this->entityManager, $this->builder(), $this->createStub(PdfGeneratorInterface::class), new LockFactory(new InMemoryStore()), TestTwig::translator(), $this->cover(''), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints/book', $this->folder);
     }
 
     // The archive of the charts kept in the test folder
@@ -179,14 +184,14 @@ class ChartControllerTest extends BookTestCase
     {
         $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints');
 
-        return new ChartArchive(new ChartCatalog(TestTwig::wheelPdf(), TestTwig::treePdf(), $this->entityManager, new TagAwareAdapter(new ArrayAdapter())), $chartStore, $this->chartBookStore());
+        return new ChartArchive(new ChartCatalog(TestTwig::wheelPdf(), TestTwig::treePdf(), $this->entityManager, new TagAwareAdapter(new ArrayAdapter())), $chartStore, $this->chartBookStore(), new DocumentName(TestTwig::translator()));
     }
 
     private function controller(): ChartController
     {
         $bookStore = $this->chartBookStore();
         $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder . '/prints');
-        $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, $bookStore, $this->folder . '/thumbnails'), new PrivateFileResponseFactory(), $this->archive());
+        $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, $bookStore, $this->folder . '/thumbnails'), new PrivateFileResponseFactory(), $this->archive(), new DocumentName(TestTwig::translator()));
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $this->entityManager));
         $controller->setContainer($container);

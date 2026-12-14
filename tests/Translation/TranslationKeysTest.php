@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Tests\Translation;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Book\PersonRecords;
+use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\UnfoundRecord;
 use c975L\GenealogyBundle\Enum\HistoryAction;
@@ -20,6 +21,7 @@ use c975L\GenealogyBundle\Gedcom\GedcomDate;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Management\GenealogyGuidedProjectProvider;
 use c975L\GenealogyBundle\Management\MenuProvider;
+use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Service\AncestorReliability;
 use c975L\GenealogyBundle\Service\Kinship;
 use c975L\GenealogyBundle\Twig\DocumentExtension;
@@ -110,6 +112,12 @@ class TranslationKeysTest extends TestCase
     {
         // The civil records a cover sheet names (see PersonRecords)
         $keys = array_map(static fn (string $kind): string => 'book.record_' . $kind, array_keys(PersonRecords::EVENTS));
+
+        // What the PDF and the zip are named after (see DocumentName), the A4 sheets under the word of their poster
+        foreach ([...ChartStore::CHARTS, ChartStore::IMPLEXES, ChartStore::IMPLEX, ChartStore::COVER_SHEET, ChartStore::BOOK] as $kind) {
+            $keys[] = 'chart.file_' . str_replace('-', '_', DrawingFolders::of($kind));
+        }
+        $keys[] = 'chart.file_documents';
 
         // The events and qualifiers the pages name by their GEDCOM tag (see GenealogyExtension::date())
         foreach ([...RecordMapper::PERSON_EVENTS, ...RecordMapper::FAMILY_EVENTS] as $kind) {

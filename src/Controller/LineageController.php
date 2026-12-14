@@ -80,12 +80,12 @@ class LineageController extends AbstractController
         requirements: ['xref' => Person::XREF_REQUIREMENT],
         methods: ['GET']
     )]
-    public function implexPdf(ChartStore $chartStore, FamilyRepository $familyRepository, PrivateFileResponseFactoryInterface $privateFileResponseFactory, string $xref): Response
+    public function implexPdf(ChartStore $chartStore, FamilyRepository $familyRepository, PrivateFileResponseFactoryInterface $privateFileResponseFactory, DocumentName $documentName, string $xref): Response
     {
         $family = $familyRepository->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException('Union not found');
         $chart = $chartStore->implex($xref) ?? throw $this->createNotFoundException('Union not found');
 
-        return $privateFileResponseFactory->createInlineResponse($chart, DocumentName::union($family)) ?? throw $this->createNotFoundException();
+        return $privateFileResponseFactory->createInlineResponse($chart, $documentName->union($family)) ?? throw $this->createNotFoundException();
     }
 
     // ANCESTOR MAP - the birthplaces of the ancestors of a person on a map, then generation after generation

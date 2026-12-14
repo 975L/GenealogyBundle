@@ -37,6 +37,7 @@ class BookController extends AbstractController
         private readonly PersonRepository $personRepository,
         private readonly EventDispatcherInterface $eventDispatcher,
         private readonly LoggerInterface $logger,
+        private readonly DocumentName $documentName,
     ) {
     }
 
@@ -107,7 +108,7 @@ class BookController extends AbstractController
     private function pdf(string $book, Person $person): BinaryFileResponse
     {
         $response = new BinaryFileResponse($book);
-        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_INLINE, DocumentName::of(ChartStore::BOOK, $person));
+        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_INLINE, $this->documentName->of(ChartStore::BOOK, $person));
         $response->setPrivate();
         $response->setMaxAge(3600);
         $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');

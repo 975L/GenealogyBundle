@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\CacheWarmer;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception as DbalException;
@@ -18,7 +19,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
 
-// Brings the private folders named in French before v1.16.0 to their English names, as soon as the container is built after the update, so that nothing is drawn again nor missing from a page; costs three is_dir() afterwards
+// Brings the private folders named in French before v1.16.0 to their English names, and the drawings kept side by side before v1.20.0 to the sub-folder of their kind, as soon as the container is built after the update, so that nothing is drawn again nor missing from a page; costs three is_dir() and the reading of two folders afterwards
 class PrivateFoldersCacheWarmer implements CacheWarmerInterface
 {
     // The drawings, the previews first so that their folder is gone from the thumbnails' when those are moved
@@ -51,6 +52,9 @@ class PrivateFoldersCacheWarmer implements CacheWarmerInterface
         foreach (self::DRAWINGS as $former => $folder) {
             $this->move($former, $folder);
         }
+        foreach (['prints', 'thumbnails'] as $folder) {
+            $this->sort($this->path($folder));
+        }
         $this->moveExports();
 
         return [];
@@ -74,6 +78,22 @@ class PrivateFoldersCacheWarmer implements CacheWarmerInterface
         $this->configService->invalidateCache();
         if ($this->mediaFiles->getExportsFolder() === $this->path(self::EXPORTS)) {
             $this->move(self::FORMER_EXPORTS, self::EXPORTS);
+        }
+    }
+
+    // The drawings kept right in a folder moved to the sub-folder of their kind, their fingerprint kept so that none is drawn again; one already there is left where it was
+    private function sort(string $folder): void
+    {
+        foreach (MediaFiles::entries($folder) as $entry) {
+            $target = $entry->isFile() ? DrawingFolders::target($entry->getFilename()) : null;
+            if (null === $target) {
+                continue;
+            }
+            $moved = $folder . '/' . $target;
+            $directory = \dirname($moved);
+            if (!file_exists($moved) && (is_dir($directory) || @mkdir($directory) || is_dir($directory)) && !@rename($entry->getPathname(), $moved)) {
+                $this->logger?->warning('Genealogy drawing not moved to the folder of its kind', ['from' => $entry->getPathname(), 'to' => $moved]);
+            }
         }
     }
 

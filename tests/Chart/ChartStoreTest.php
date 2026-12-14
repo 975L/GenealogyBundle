@@ -57,7 +57,7 @@ class ChartStoreTest extends BookTestCase
 
         $this->assertNotSame($first, $second);
         $this->assertFileDoesNotExist($first);
-        $this->assertCount(1, glob($this->folder . '/roue-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/wheel/I1-*.pdf') ?: []);
     }
 
     // Each tree kept apart, as one poster and as A4 sheets
@@ -65,9 +65,9 @@ class ChartStoreTest extends BookTestCase
     {
         $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
 
-        foreach (['ascendants', 'ascendants-a4', 'descendants', 'sablier-a4'] as $kind) {
+        foreach (['ascendants' => 'ancestors', 'ascendants-a4' => 'ancestors-a4', 'descendants' => 'descendants', 'sablier-a4' => 'hourglass-a4'] as $kind => $folder) {
             $this->assertStringStartsWith('%PDF', (string) file_get_contents((string) $store->get($kind, 'I1')));
-            $this->assertCount(1, glob($this->folder . '/' . $kind . '-I1-*.pdf') ?: []);
+            $this->assertCount(1, glob($this->folder . '/' . $folder . '/I1-*.pdf') ?: []);
         }
     }
 
@@ -90,7 +90,7 @@ class ChartStoreTest extends BookTestCase
         $chart = (string) $store->implex('F8');
         $this->assertStringStartsWith('%PDF', (string) file_get_contents($chart));
         $this->assertSame($chart, $store->implex('F8'));
-        $this->assertCount(1, glob($this->folder . '/implexe-F8-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/implex/F8-*.pdf') ?: []);
         $this->assertStringContainsString('/genealogy_person/I1', (string) file_get_contents($chart));
         $this->assertNull($store->implex('F5'));
         $this->assertNull($store->implex('F999'));
@@ -102,7 +102,7 @@ class ChartStoreTest extends BookTestCase
         $cache = new TagAwareAdapter(new ArrayAdapter());
         $name = '/I1-0123456789abcdef.pdf';
         $cache->get(BookStore::drawnKey('I1'), static fn (): string => '/former' . $name);
-        new Filesystem()->dumpFile($this->folder . $name, '%PDF-item-1');
+        new Filesystem()->dumpFile($this->folder . '/book' . $name, '%PDF-item-1');
         $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), $cache, $this->folder);
 
         $this->assertArrayHasKey(ChartStore::BOOK, $store->drawn('I1'));
@@ -117,7 +117,7 @@ class ChartStoreTest extends BookTestCase
         $chart = (string) $store->get(ChartStore::IMPLEXES, 'I1');
         $this->assertStringStartsWith('%PDF', (string) file_get_contents($chart));
         $this->assertSame($chart, $store->get(ChartStore::IMPLEXES, 'I1'));
-        $this->assertCount(1, glob($this->folder . '/implexes-I1-*.pdf') ?: []);
+        $this->assertCount(1, glob($this->folder . '/implexes/I1-*.pdf') ?: []);
         $this->assertNull($store->get(ChartStore::IMPLEXES, 'I12'));
     }
 
@@ -129,9 +129,9 @@ class ChartStoreTest extends BookTestCase
         $this->assertSame([], $store->drawn('I1'));
 
         touch((string) $store->get(ChartStore::WHEEL, 'I1'), 1000);
-        new Filesystem()->dumpFile($this->folder . '/I1-0123456789abcdef.pdf', '%PDF');
-        touch($this->folder . '/I1-0123456789abcdef.pdf', 2000);
-        new Filesystem()->dumpFile($this->folder . '/I10-0123456789abcdef.pdf', '%PDF');
+        new Filesystem()->dumpFile($this->folder . '/book/I1-0123456789abcdef.pdf', '%PDF');
+        touch($this->folder . '/book/I1-0123456789abcdef.pdf', 2000);
+        new Filesystem()->dumpFile($this->folder . '/book/I10-0123456789abcdef.pdf', '%PDF');
         clearstatcache();
         $this->assertSame([ChartStore::WHEEL], array_keys($store->drawn('I1')));
 
@@ -141,7 +141,7 @@ class ChartStoreTest extends BookTestCase
         $this->assertSame([ChartStore::WHEEL, ChartStore::BOOK], array_keys($drawn));
         $this->assertSame(1000, $drawn[ChartStore::WHEEL]->getTimestamp());
         $this->assertSame(2000, $drawn[ChartStore::BOOK]->getTimestamp());
-        $this->assertCount(3, glob($this->folder . '/*.pdf') ?: []);
+        $this->assertCount(3, glob($this->folder . '/*/*.pdf') ?: []);
 
         // The fingerprint a caller already holds names the charts looked for
         $this->assertEquals($drawn, $store->drawn('I1', $store->fingerprint()));
@@ -158,8 +158,8 @@ class ChartStoreTest extends BookTestCase
         $translator->setLocale('en');
         $english = (string) $store->get(ChartStore::WHEEL, 'I1');
 
-        $this->assertStringStartsWith($this->folder . '/roue-I1-fr-', $french);
-        $this->assertStringStartsWith($this->folder . '/roue-I1-en-', $english);
+        $this->assertStringStartsWith($this->folder . '/wheel/I1-fr-', $french);
+        $this->assertStringStartsWith($this->folder . '/wheel/I1-en-', $english);
         $this->assertFileExists($french);
     }
 }

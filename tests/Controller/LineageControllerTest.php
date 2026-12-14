@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Tests\Controller;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Controller\LineageController;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Repository\AccountRepository;
@@ -95,10 +96,10 @@ class LineageControllerTest extends TestCase
         $registry->method('getManagerForClass')->willReturn($this->entityManager);
         $families = new FamilyRepository($registry);
         try {
-            $response = $this->controller(1)->implexPdf($chartStore, $families, $files, 'F8');
+            $response = $this->controller(1)->implexPdf($chartStore, $families, $files, new DocumentName(TestTwig::translator()), 'F8');
             $this->assertMatchesRegularExpression('/^[A-Z][a-z]+Item-[A-Z][a-z]+Item-Implexe-F8\.pdf$/', (string) $response->headers->get('X-Name'));
             $this->expectException(NotFoundHttpException::class);
-            $this->controller(1)->implexPdf($chartStore, $families, $files, 'F5');
+            $this->controller(1)->implexPdf($chartStore, $families, $files, new DocumentName(TestTwig::translator()), 'F5');
         } finally {
             new Filesystem()->remove($folder);
         }

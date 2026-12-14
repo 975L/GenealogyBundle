@@ -35,6 +35,7 @@ class CoverSheetsCommand extends Command
         private readonly EntityManagerInterface $entityManager,
         private readonly PersonRecords $personRecords,
         private readonly ChartStore $chartStore,
+        private readonly DocumentName $documentName,
     ) {
         parent::__construct();
     }
@@ -65,7 +66,7 @@ class CoverSheetsCommand extends Command
         $filesystem->mkdir($folder);
         foreach ($io->progressIterate($people) as $person) {
             $sheet = $this->chartStore->get(ChartStore::COVER_SHEET, $person->getXref()) ?? throw new \RuntimeException(sprintf('No cover sheet for "%s".', $person->getXref()));
-            $filesystem->copy($sheet, $folder . '/' . DocumentName::of(ChartStore::COVER_SHEET, $person), true);
+            $filesystem->copy($sheet, $folder . '/' . $this->documentName->of(ChartStore::COVER_SHEET, $person), true);
         }
         $io->success(sprintf('%d cover sheets in "%s".', \count($people), $folder));
 
