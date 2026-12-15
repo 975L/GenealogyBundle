@@ -1,0 +1,7 @@
+{# The buttons bringing a chart of the page (data-zoom="drawing") nearer or back whole, shown by zoom.js alone; whole names the button putting it back #}
+{% trans_default_domain 'genealogy' %}
+<p class="genealogy-zoom" data-zoom="tools" hidden>
+    <button type="button" class="btn btn-secondary" data-zoom="out" aria-label="{{ 'label.genealogy_wheel_out'|trans }}">−</button>
+    <button type="button" class="btn btn-secondary" data-zoom="in" aria-label="{{ 'label.genealogy_wheel_in'|trans }}">+</button>
+    <button type="button" class="btn btn-secondary" data-zoom="whole">{{ whole|trans }}</button>
+</p>

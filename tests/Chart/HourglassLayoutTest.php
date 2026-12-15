@@ -26,7 +26,8 @@ class HourglassLayoutTest extends TestCase
     public function testTheTreeAroundAPerson(): void
     {
         $tree = FamilyTree::load(TestEntityManager::withDemoTree());
-        $chart = HourglassLayout::of($tree->get('I1') ?? throw new \LogicException(), $tree, EventActs::translator(TestTwig::translator()));
+        $person = $tree->get('I1') ?? throw new \LogicException();
+        $chart = HourglassLayout::of($person, $tree, EventActs::translator(TestTwig::translator()));
         $boxes = [];
         foreach ($chart['boxes'] as $box) {
             $boxes[$box['person']->getXref()] = $box;
@@ -34,8 +35,8 @@ class HourglassLayoutTest extends TestCase
 
         $root = $boxes['I1'];
         $this->assertSame('root', $root['role']);
-        $father = $boxes[$tree->get('I1')?->getFather()?->getXref() ?? ''];
-        $mother = $boxes[$tree->get('I1')?->getMother()?->getXref() ?? ''];
+        $father = $boxes[$person->getFather()?->getXref() ?? ''];
+        $mother = $boxes[$person->getMother()?->getXref() ?? ''];
         $this->assertLessThan($root['y'], $father['y']);
         $this->assertSame($root['x'], intdiv($father['x'] + $mother['x'], 2));
         $this->assertContains('spouse', array_column($chart['boxes'], 'role'));
@@ -61,9 +62,29 @@ class HourglassLayoutTest extends TestCase
         $joined = array_map(static fn (array $link): string => implode('-', array_map(static fn (Person $person): string => $person->getXref(), $link['people'])), $chart['links']);
         $this->assertSame(array_values(array_unique($joined)), $joined);
         $this->assertCount(\count($chart['boxes']) - 1, $joined);
-        $this->assertContains('I1-' . $tree->get('I1')?->getFather()?->getXref(), $joined);
+        $this->assertContains('I1-' . $person->getFather()?->getXref(), $joined);
         $this->assertContains('I1-I3', $joined);
         $this->assertSame(['I1-I2'], array_values(array_filter($joined, static fn (string $link, int $index): bool => $chart['links'][$index]['spouse'], ARRAY_FILTER_USE_BOTH)));
+
+        // Everything leads down to the person through the people it is drawn from, a link and a union by the farther of the people they join
+        $xrefs = static fn (array $line): array => array_map(static fn (Person $person): string => $person->getXref(), $line);
+        foreach ($chart['boxes'] as $box) {
+            $this->assertSame($box['person'], $box['line'][0]);
+            $this->assertSame('I1', $box['line'][array_key_last($box['line'])]->getXref());
+        }
+        $descendants = array_filter($chart['boxes'], static fn (array $box): bool => 'descendant' === $box['role']);
+        $this->assertNotEmpty($descendants);
+        foreach ($descendants as $box) {
+            $this->assertContains($box['line'][1], [$box['person']->getFather(), $box['person']->getMother()]);
+        }
+        foreach ($chart['links'] as $link) {
+            $this->assertContains($link['line'][0], $link['people']);
+            $this->assertSame('I1', $link['line'][array_key_last($link['line'])]->getXref());
+        }
+        $this->assertSame(['I2', 'I1'], $xrefs(array_values(array_filter($chart['links'], static fn (array $link): bool => $link['spouse']))[0]['line']));
+        foreach ($chart['unions'] as $union) {
+            $this->assertSame('I1', $union['line'][array_key_last($union['line'])]->getXref());
+        }
 
         // An arrow wherever the tree goes on: above the farthest ancestors with parents of their own, below the grandchildren with children
         foreach ($chart['boxes'] as $box) {

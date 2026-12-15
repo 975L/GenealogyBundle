@@ -60,6 +60,19 @@ class TreeControllerTest extends TestCase
         $this->assertStringContainsString('js/cursor.js', $html);
     }
 
+    // The tree around a person grows from them: a parent known before them is shown with them, a line once both its ends are linked to them, and it is brought nearer by the same buttons as the wheel
+    public function testTheTreeGrowingFromItsPerson(): void
+    {
+        $html = (string) $this->controller()->tree('I3')->getContent();
+
+        $this->assertStringContainsString('data-added="2024-02-02" data-xref="I3"', $html);
+        $this->assertStringContainsString('data-added="2024-02-02" data-xref="I1"', $html);
+        $this->assertStringNotContainsString('data-added="2024-01-14"', $html);
+        $this->assertStringContainsString('data-zoom="drawing"', $html);
+        $this->assertMatchesRegularExpression('/data-zoom="tools"[^>]* hidden>/', $html);
+        $this->assertStringContainsString('js/zoom.js', $html);
+    }
+
     // The wheel on the page: each ancestor opens their own, the centre the sheet of the person
     public function testTheWheelOfAPerson(): void
     {
@@ -68,10 +81,13 @@ class TreeControllerTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_wheel/I1"', $html);
         $this->assertStringNotContainsString('href="/genealogy_wheel/I3"', $html);
         $this->assertStringContainsString('data-added="2024-05-18" data-xref="I8"', $html);
+        // An ancestor known before the person at the centre is shown with them, the wheel growing from its centre
+        $this->assertStringContainsString('data-added="2024-02-02" data-xref="I1"', $html);
+        $this->assertStringContainsString('data-zoom="drawing"', $html);
         $this->assertStringContainsString('<title>Louis MARTIN (', $html);
         $this->assertStringContainsString('class="genealogy-wheel__border"', $html);
         $this->assertStringNotContainsString('style=', $html);
-        $this->assertStringContainsString('js/wheel.js', $html);
+        $this->assertStringContainsString('js/zoom.js', $html);
     }
 
     public function testNoWheelOfSomeoneUnknown(): void

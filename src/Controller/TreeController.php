@@ -80,7 +80,7 @@ class TreeController extends AbstractController
         $person = FamilyTree::load($this->entityManager, true)->get($xref) ?? throw $this->createNotFoundException();
         $ancestors = AncestorTree::of($person);
 
-        return $this->render('@c975LGenealogy/tree/wheel.html.twig', ['person' => $person, 'ancestors' => $ancestors->people, 'wheel' => WheelLayout::of($ancestors, EventActs::translator($this->translator), $this->eventActs->url(...))]);
+        return $this->render('@c975LGenealogy/tree/wheel.html.twig', ['person' => $person, 'ancestors' => $ancestors->people, 'tree' => $ancestors, 'wheel' => WheelLayout::of($ancestors, EventActs::translator($this->translator), $this->eventActs->url(...))]);
     }
 
     // TREE 3D - the whole tree in 3D around the person asked for, their ancestors on a cone above them and their descendants below, drawn in the browser from the data below

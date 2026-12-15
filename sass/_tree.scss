@@ -1,8 +1,13 @@
-// The tree around a person, drawn on the server as an SVG at its own size, never shrunk below what reads, scrolled sideways when wider than the page; its boxes coloured by sex, the person's own outlined
+// The tree around a person and the ancestor wheel, drawn on the server as SVGs in a frame bleeding over the whole width of the screen past the measure of the page, as the site's full-bleeds do, the half scrollbar it sticks out by clipped by the body and covered by its gutter; whole at first in a frame low enough to leave their tools in sight, brought nearer in it (zoom.js); the tree's boxes coloured by sex, the person's own outlined
 .genealogy-chart__scroll {
-    overflow-x: auto;
-    margin-top: 1em;
+    box-sizing: border-box;
+    max-height: var(--genealogy-chart-height, 70vh);
+    overflow: auto;
+    margin: 1em calc(50% - 50vw) 0;
+    padding-inline: clamp(8px, 2vw, 24px);
     cursor: grab;
+    // One finger moves the drawing, two bring it nearer rather than the whole page
+    touch-action: pan-x pan-y;
 }
 
 // While the background is dragged, nothing is selected and the hand closes

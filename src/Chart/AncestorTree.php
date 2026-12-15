@@ -70,6 +70,31 @@ final readonly class AncestorTree
         return self::generation((int) array_key_last($this->people));
     }
 
+    // The people from a Sosa number down to the root, the ancestor first: what links them to the person a chart is drawn around
+    /** @return list<Person> */
+    public function line(int $number): array
+    {
+        return self::lineIn($this->people, $number);
+    }
+
+    // The people of a numbering from a Sosa number down to the root, a number missing on the way leaving its place out
+    /**
+     * @param array<int, Person> $people
+     *
+     * @return list<Person>
+     */
+    public static function lineIn(array $people, int $number): array
+    {
+        $line = [];
+        for (; $number >= 1; $number >>= 1) {
+            if (isset($people[$number])) {
+                $line[] = $people[$number];
+            }
+        }
+
+        return $line;
+    }
+
     // Whether a person already stands on the line from a Sosa number down to the root, an implex through another child being no such case
     /** @param array<int, Person> $people */
     private static function onLine(array $people, int $number, Person $person): bool

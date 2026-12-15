@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-15",
+        "description": [
+            {
+                "en": "Genealogy: the interactive wheel and tree now use the whole width of the page and first show whole, their buttons in sight; the tree is now zoomed like the wheel, with the buttons, the mouse wheel or two fingers.",
+                "fr": "Généalogie : la roue et l'arbre interactifs occupent désormais toute la largeur de la page et s'affichent d'abord en entier, leurs boutons restant visibles ; l'arbre se zoome maintenant comme la roue, avec les boutons, la molette ou deux doigts.",
+                "es": "Genealogía: la rueda y el árbol interactivos ocupan ahora todo el ancho de la página y se muestran primero enteros, con sus botones a la vista; el árbol se amplía ahora como la rueda, con los botones, la rueda del ratón o dos dedos."
+            },
+            {
+                "en": "Genealogy: going back in time, the wheel and the tree now grow from their person, each relative appearing once linked to them, and people merged in the genealogy software keep the day they first joined the tree.",
+                "fr": "Généalogie : en remontant le temps, la roue et l'arbre grandissent désormais depuis leur personne, chaque proche n'apparaissant qu'une fois relié à elle, et les personnes fusionnées dans le logiciel de généalogie gardent le jour de leur première arrivée dans l'arbre.",
+                "es": "Genealogía: al retroceder en el tiempo, la rueda y el árbol crecen ahora desde su persona, cada pariente apareciendo solo una vez unido a ella, y las personas fusionadas en el programa de genealogía conservan el día de su primera llegada al árbol."
+            }
+        ]
+    },
+    {
         "date": "2026-12-14",
         "description": [
             {

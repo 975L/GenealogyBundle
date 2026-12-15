@@ -1,12 +1,5 @@
-// A chart wider than the page, the tree around a person or their wheel: scrolled once so that the person stands in the middle, then dragged with the pointer as well as with the scrollbars
+// A chart brought nearer than its frame, the tree around a person or their wheel (zoom.js showing it whole at first), dragged with the pointer as well as with the scrollbars
 document.querySelectorAll('.genealogy-chart__scroll').forEach((scroll) => {
-    const root = scroll.querySelector('.genealogy-chart__person--root rect');
-    if (null !== root) {
-        const box = root.getBoundingClientRect();
-        const frame = scroll.getBoundingClientRect();
-        scroll.scrollLeft += box.left + box.width / 2 - (frame.left + scroll.clientWidth / 2);
-    }
-
     // A press drags once it moved by a few pixels, a click on a person staying a click; a chart scrolled in its own frame moves there, one as high as it is drawn moves the page
     let start = null;
     let dragged = false;

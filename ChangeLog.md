@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.21.0
+
+Interactive wheel and tree over the whole page, growing from their person
+
+- Interactive wheel and tree over the whole width of the page, whole at first in a frame leaving their tools in sight (`--genealogy-chart-height`) (15/12/2026)
+- Interactive tree zoomed like the wheel, by its buttons, the wheel of the mouse or two fingers (15/12/2026)
+- [BC-Break] `wheel.js` replaced by `zoom.js`, its buttons in `tree/_zoom.html.twig` (`data-zoom`, `.genealogy-zoom`) (15/12/2026)
+- Cursor of the wheel and of the tree showing each person once linked to the one at the centre (`AncestorTree::line()`, `line` of `HourglassLayout`) (15/12/2026)
+- Arrival of a person and of what came with them moved back to the creation a later file tells, for two people merged in the software (15/12/2026)
+
 ## v1.20.0
 
 Printed documents kept in one folder per kind, named in the reader's language

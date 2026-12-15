@@ -30,6 +30,17 @@ class AncestorTreeTest extends TestCase
         $this->assertSame(5, $tree->getGenerations());
     }
 
+    // The people from an ancestor down to the root, a missing number on the way left out
+    public function testTheLineDownToTheRoot(): void
+    {
+        $tree = AncestorTree::of(ChartFixture::tree(2));
+        $xrefs = static fn (array $line): array => array_map(static fn ($person): string => $person->getXref(), $line);
+
+        $this->assertSame(['mm', 'mother', 'root'], $xrefs($tree->line(7)));
+        $this->assertSame(['root'], $xrefs($tree->line(1)));
+        $this->assertSame(['mother', 'root'], $xrefs(AncestorTree::lineIn([1 => $tree->people[1], 3 => $tree->people[3]], 6)));
+    }
+
     // An ancestor reached through two children (implex) holds both numbers
     public function testImplexKeepsBothNumbers(): void
     {

@@ -1,11 +1,4 @@
-// The ancestor wheel drawn on its page as it is printed, whole at first in a frame it is brought nearer in, its texts in the font they were measured for
-.genealogy-wheel__scroll {
-    max-height: 90vh;
-    overflow: auto;
-    // One finger moves the wheel, two bring it nearer (wheel.js) rather than the whole page
-    touch-action: pan-x pan-y;
-}
-
+// The ancestor wheel drawn on its page as it is printed, its texts in the font they were measured for
 .genealogy-wheel {
     display: block;
     max-width: none;
@@ -35,7 +28,7 @@
     stroke-width: 1;
 }
 
-.genealogy-wheel__tools {
+.genealogy-zoom {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5em;
@@ -64,7 +57,7 @@
 }
 
 // The tools wait for their script
-.genealogy-wheel__tools[hidden],
+.genealogy-zoom[hidden],
 .genealogy-cursor[hidden] {
     display: none;
 }

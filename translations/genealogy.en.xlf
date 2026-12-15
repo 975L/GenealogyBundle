@@ -1888,7 +1888,7 @@
             </trans-unit>
             <trans-unit id="Olv6xQ2">
                 <source>label.genealogy_tree_chart_help</source>
-                <target>Click on a person to centre the tree on them.</target>
+                <target>Zoom with the mouse wheel, two fingers or the buttons, then drag the tree. Click on a person to centre the tree on them.</target>
             </trans-unit>
             <trans-unit id="SgOAfYd">
                 <source>label.genealogy_tree_open</source>
@@ -1897,6 +1897,10 @@
             <trans-unit id="wgtnzxi">
                 <source>label.genealogy_tree_open_sheet</source>
                 <target>See their sheet</target>
+            </trans-unit>
+            <trans-unit id="f2m9vyC">
+                <source>label.genealogy_tree_whole</source>
+                <target>Whole tree</target>
             </trans-unit>
             <trans-unit id="e61hKcD">
                 <source>label.genealogy_unfound_record</source>

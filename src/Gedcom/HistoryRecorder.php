@@ -200,7 +200,7 @@ class HistoryRecorder
         return new HistoryEntry($xref, $detail->kind, $detail->detail, $action, $old?->value, $new?->value, $day, $exact);
     }
 
-    // The days still unknown set to those this file tells, when it was exported with more than the former one
+    // The days still unknown set to those this file tells, when it was exported with more than the former one, and the first arrival of a record moved back to the creation the file tells when it is earlier
     /**
      * @param array<string, array<string, GedcomNode>> $records
      * @param list<HistoryEntry>                       $entries the ones not flushed yet
@@ -208,9 +208,13 @@ class HistoryRecorder
     private function settle(array $records, array $entries): void
     {
         $days = [];
+        $arrivals = [];
         foreach (['INDI', 'FAM'] as $type) {
             foreach ($records[$type] ?? [] as $xref => $record) {
                 $arrived = DetailReader::created($record);
+                if (null !== $arrived) {
+                    $arrivals[(string) $xref] = $arrived;
+                }
                 foreach (self::arriving($record, $records) as $detail) {
                     if (null !== $detail->created) {
                         $days[RecordDetail::key((string) $xref, $detail->kind, $detail->detail, $detail->value)] = max($detail->created, $arrived ?? $detail->created);
@@ -225,6 +229,27 @@ class HistoryRecorder
         foreach ([...$entries, ...$this->entityManager->getRepository(HistoryEntry::class)->findBy(['exact' => false])] as $entry) {
             $day = $entry->isExact() ? null : $days[RecordDetail::key($entry->getXref(), $entry->getKind(), $entry->getDetail(), $entry->getNewValue() ?? [])] ?? null;
             if (null !== $day) {
+                $entry->setExactDay($day);
+            }
+        }
+        $this->backdate($arrivals, $days);
+    }
+
+    // The first arrival of each record, and of what came with it, moved back to the day the file tells it was created, when earlier: two records merged in the software that keeps the later one, its creation then read from what it holds; a record back after leaving the tree keeps the day of its return
+    /**
+     * @param array<string, \DateTimeImmutable> $arrivals the creation of each record
+     * @param array<string, \DateTimeImmutable> $days     the creation of what came with it, by RecordDetail::key()
+     */
+    private function backdate(array $arrivals, array $days): void
+    {
+        $first = [];
+        $entries = $this->entityManager->getRepository(HistoryEntry::class)->findBy(['action' => HistoryAction::Added, 'exact' => true], ['day' => \SortDirection::Ascending, 'id' => \SortDirection::Ascending]);
+        foreach ($entries as $entry) {
+            $key = HistoryEntry::RECORD === $entry->getKind() ? $entry->getXref() : RecordDetail::key($entry->getXref(), $entry->getKind(), $entry->getDetail(), $entry->getNewValue() ?? []);
+            $first[$key] ??= [$entry, HistoryEntry::RECORD === $entry->getKind() ? $arrivals[$entry->getXref()] ?? null : $days[$key] ?? null];
+        }
+        foreach ($first as [$entry, $day]) {
+            if (null !== $day && $day < $entry->getDay()) {
                 $entry->setExactDay($day);
             }
         }

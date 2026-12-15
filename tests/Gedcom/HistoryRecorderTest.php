@@ -246,6 +246,20 @@ class HistoryRecorderTest extends TestCase
         ], \array_slice(array_map(self::told(...), $this->entries()), 0, 5));
     }
 
+    // A record told created earlier than the day it arrived, two records merged into the later one, moved back to that day with what came with it; a later creation changing nothing
+    public function testAnArrivalMovedBack(): void
+    {
+        $this->import(str_replace(["1 NAME Anna /Item/\n", "2 DATE 1980\n"], ["1 NAME Anna /Item/\n1 _CREA\n2 DATE 1 FEB 2024\n", "2 DATE 1980\n2 _CREA\n3 DATE 2 FEB 2019\n"], self::TREE));
+        $told = $this->import(str_replace(["1 NAME Anna /Item/\n", "2 DATE 1980\n"], ["1 NAME Anna /Item/\n1 _CREA\n2 DATE 1 FEB 2020\n", "2 DATE 1980\n2 _CREA\n3 DATE 2 FEB 2019\n"], self::TREE));
+
+        $this->assertSame([], $told);
+        $this->assertSame('I1 added record INDI >Anna ITEM 2020-02-01', self::told($this->entries()[0]));
+        $this->assertContains('I1 added event DEAT >1980 2020-02-01', array_map(self::told(...), $this->entries()));
+
+        $this->import(str_replace("1 NAME Anna /Item/\n", "1 NAME Anna /Item/\n1 _CREA\n2 DATE 1 MAR 2020\n", self::TREE));
+        $this->assertSame('I1 added record INDI >Anna ITEM 2020-02-01', self::told($this->entries()[0]));
+    }
+
     // A site updated with its tree already imported: the same file is read once more to start the history, and the former file gone starts it anew without comparing
     public function testAHistoryStartedAfterTheTree(): void
     {

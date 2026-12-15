@@ -118,7 +118,7 @@ class EventActsTest extends TestCase
         $this->assertSame([], array_merge([], ...array_column(WheelLayout::of(AncestorTree::of($lucy), self::trans())->cells, 'ticks')));
 
         $this->assertStringContainsString('/URI (https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg)', TestTwig::wheelPdf($this->entityManager)->poster($lucy));
-        $html = TestTwig::create(null, $this->entityManager)->render('@c975LGenealogy/tree/wheel.html.twig', ['person' => $lucy, 'ancestors' => AncestorTree::of($lucy)->people, 'wheel' => WheelLayout::of(AncestorTree::of($lucy), self::trans(), $this->acts()->url(...))]);
+        $html = TestTwig::create(null, $this->entityManager)->render('@c975LGenealogy/tree/wheel.html.twig', ['person' => $lucy, 'ancestors' => AncestorTree::of($lucy)->people, 'tree' => AncestorTree::of($lucy), 'wheel' => WheelLayout::of(AncestorTree::of($lucy), self::trans(), $this->acts()->url(...))]);
         $this->assertStringContainsString('<a href="/genealogy_document/records/Sample-Birth-Copy.jpg" class="genealogy-wheel__act"', $html);
     }
 
