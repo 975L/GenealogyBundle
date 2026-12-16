@@ -394,7 +394,7 @@ The cover is composed in the back office as the shared block `genealogy-book-cov
 
 A book not drawn yet answers a waiting page that reloads itself every second (`Refresh` header, no JavaScript) and shows the step reached (tree, texts, PDF); the book is drawn once that page has left (`kernel.terminate`), and the same address hands it over when it is ready. A failed drawing shows a button to try again (`genealogy_book_retry`). One drawing per person at a time (`symfony/lock`); a book of several hundred ancestors takes about ten seconds with WeasyPrint, seven with Dompdf.
 
-`c975l:genealogy:books` draws ahead the books of every person of the tree, a member exploring the sheets of the others too, the people the members' accounts are tied to first, only those whose tree changed: run it after an import, by cron or a scheduled task, so that a member's first click opens their book at once. The thumbnails are drawn beforehand by `c975l:genealogy:thumbnails`.
+`c975l:genealogy:books` draws ahead the books of every person of the tree, a member exploring the sheets of the others too, the people the members' accounts are tied to first, only those whose tree changed: run it after an import, by cron or a scheduled task, so that a member's first click opens their book at once; a run overtaken by a newer import stops, the next one drawing the new tree. The thumbnails are drawn beforehand by `c975l:genealogy:thumbnails`.
 
 ### Cover sheet
 

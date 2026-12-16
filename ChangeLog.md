@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.21.1
+
+Book drawing stopped by a newer import
+
+- Drawing of the books stopped once a newer import arrives, the rest left to the next run on the new tree (15/12/2026)
+
 ## v1.21.0
 
 Interactive wheel and tree over the whole page, growing from their person

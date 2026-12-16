@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Tests\Command;
 use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Command\BooksCommand;
 use c975L\GenealogyBundle\Entity\Account;
+use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
@@ -76,5 +77,27 @@ class BooksCommandTest extends BookTestCase
         $this->assertStringContainsString('0 books ready', $tester->getDisplay());
         $this->assertNull($store->step('I1'));
         $this->assertFileDoesNotExist($this->folder . '/.step');
+    }
+
+    // A newer import arriving during the run stops it after the book being drawn, the rest left to the next run on the new tree
+    public function testARunOvertakenByANewerImportStops(): void
+    {
+        $this->folder = sys_get_temp_dir() . '/genealogy-books-' . bin2hex(random_bytes(4));
+        $pdfGenerator = $this->createMock(PdfGeneratorInterface::class);
+        $pdfGenerator->expects($this->once())->method('renderHtml')->willReturn('%PDF-item-1');
+        $previewStore = $this->createStub(PreviewStore::class);
+        $previewStore->method('get')->willReturnCallback(function (): null {
+            if ([] === $this->entityManager->getRepository(ImportLog::class)->findAll()) {
+                $this->entityManager->persist(new ImportLog('item-1', ['people' => 1]));
+                $this->entityManager->flush();
+            }
+
+            return null;
+        });
+        $tester = new CommandTester(new BooksCommand($this->entityManager, $this->bookStore($pdfGenerator, $this->folder), $previewStore));
+
+        $this->assertSame(Command::SUCCESS, $tester->execute([]));
+        $this->assertStringContainsString('newer import arrived', $tester->getDisplay());
+        $this->assertStringContainsString('1 books ready', $tester->getDisplay());
     }
 }

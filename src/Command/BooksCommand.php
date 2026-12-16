@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Command;
 use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Entity\Account;
+use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -21,7 +22,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Draws ahead the book and the previews of every person of the tree, the members' own first, since a member explores the sheets of the others too: each sheet shows them and opens the book at once after an import; run again, it only draws what the tree changed
+// Draws ahead the book and the previews of every person of the tree, the members' own first, since a member explores the sheets of the others too: each sheet shows them and opens the book at once after an import; run again, it only draws what the tree changed, and a run overtaken by a newer import stops for the next one
 #[AsCommand(
     name: 'c975l:genealogy:books',
     description: 'Draws the books and the previews of every person of the tree whose tree changed, the members\' people first'
@@ -40,10 +41,19 @@ class BooksCommand extends Command
     {
         $io = new SymfonyStyle($input, $output);
         $xrefs = $this->xrefs();
+        $import = $this->lastImport();
 
         // A book or a preview that fails is told and left to the next run, the others drawn all the same; its failure forgotten, the member never shown a book they did not ask for as failed
         $failed = [];
+        $done = 0;
         foreach ($io->progressIterate($xrefs) as $xref) {
+            // A newer import overtakes this run: the next one draws its tree, keeping the books it leaves unchanged
+            if ($import !== $this->lastImport()) {
+                $io->note('A newer import arrived, the remaining books are left to the next run.');
+
+                break;
+            }
+            ++$done;
             try {
                 $this->bookStore->get($xref);
                 foreach (PreviewStore::KINDS as $kind) {
@@ -58,9 +68,17 @@ class BooksCommand extends Command
         if ([] !== $failed) {
             $io->warning($failed);
         }
-        $io->success(sprintf('%d books ready.', \count($xrefs) - \count($failed)));
+        $io->success(sprintf('%d books ready.', $done - \count($failed)));
 
         return Command::SUCCESS;
+    }
+
+    // The id of the last import, null before the first one
+    private function lastImport(): ?int
+    {
+        $id = $this->entityManager->createQueryBuilder()->select('MAX(i.id)')->from(ImportLog::class, 'i')->getQuery()->getSingleScalarResult();
+
+        return null === $id ? null : (int) $id;
     }
 
     // The people the accounts are tied to, then everyone else of the tree, each once
