@@ -11,6 +11,21 @@
                 "en": "Genealogy: a page may now show the history of the whole tree day after day, the people added and the sheets completed linked to their sheets and the documents added counted, your news among them; an import no longer writes a news of its own.",
                 "fr": "Généalogie : une page peut désormais montrer l'historique de tout l'arbre jour après jour, les personnes ajoutées et les fiches complétées reliées à leurs fiches, les documents ajoutés comptés, vos nouveautés intercalées ; un import n'écrit plus de nouveauté de lui-même.",
                 "es": "Genealogía: una página puede mostrar ahora el historial de todo el árbol día tras día, las personas añadidas y las fichas completadas enlazadas a sus fichas, los documentos añadidos contados, con sus novedades intercaladas; una importación ya no escribe una novedad propia."
+            },
+            {
+                "en": "Genealogy: the history of the tree now shows its dates in a column beside what each day brought, one date per day, and twins are now told as a twin brother or sister.",
+                "fr": "Généalogie : l'historique de l'arbre montre désormais ses dates en colonne à côté de ce que chaque jour a apporté, une seule date par jour, et les jumeaux sont maintenant présentés comme jumeau ou jumelle.",
+                "es": "Genealogía: el historial del árbol muestra ahora sus fechas en columna junto a lo que trajo cada día, una sola fecha por día, y los gemelos se presentan ahora como gemelo o gemela."
+            },
+            {
+                "en": "Genealogy: on a sheet, each event of the life now stands behind a coloured sign telling its family (birth, union, death, work, home, military service, health), with a legend, and a custom event is named by its type, such as « Civil baptism »; a new section lists the births, marriages and deaths of others on the same day of the year as the person's birth.",
+                "fr": "Généalogie : sur une fiche, chaque événement de la vie s'affiche désormais derrière un signe coloré qui dit sa famille (naissance, union, décès, métier, domicile, service militaire, santé), avec une légende, et un événement personnalisé est nommé par son type, comme « Baptême civil » ; une nouvelle section liste les naissances, mariages et décès des autres au même jour de l'année que la naissance de la personne.",
+                "es": "Genealogía: en una ficha, cada evento de la vida aparece ahora tras un signo de color que indica su familia (nacimiento, unión, fallecimiento, oficio, domicilio, servicio militar, salud), con una leyenda, y un evento personalizado se nombra por su tipo, como « Bautismo civil »; una nueva sección lista los nacimientos, matrimonios y fallecimientos de otros el mismo día del año que el nacimiento de la persona."
+            },
+            {
+                "en": "Genealogy: the history of a sheet now shows its dates in a column, and a document added leads to its page.",
+                "fr": "Généalogie : l'historique d'une fiche montre désormais ses dates en colonne, et un document ajouté mène à sa page.",
+                "es": "Genealogía: el historial de una ficha muestra ahora sus fechas en columna, y un documento añadido lleva a su página."
             }
         ]
     },

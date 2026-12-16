@@ -23,6 +23,17 @@ class Event
 {
     use CitedTrait;
 
+    // The families of events, each kind in one, those named nowhere being other
+    public const array GROUPS = [
+        'birth' => ['BIRT', 'CHR', 'BAPM', 'ADOP', 'CONF'],
+        'union' => ['ENGA', 'MARB', 'MARC', 'MARL', 'MARS', 'MARR', 'DIVF', 'DIV', 'ANUL'],
+        'death' => ['DEAT', 'BURI', 'CREM', 'WILL', 'PROB'],
+        'work' => ['OCCU', 'EDUC', 'GRAD', 'RETI'],
+        'home' => ['RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI'],
+        'military' => ['_MILT'],
+        'health' => ['_MDCL'],
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -36,7 +47,12 @@ class Event
     #[ORM\JoinColumn(onDelete: 'CASCADE')]
     private ?Family $family = null;
 
-    // What the GEDCOM says beside its tag: the occupation of an OCCU, the kind of a custom EVEN
+    // The kind of event the genealogy software names in its TYPE: a custom EVEN (« Civil baptism »), a military service
+    #[ORM\Column(length: 100, nullable: true)]
+    #[Assert\Length(max: 100)]
+    private ?string $type = null;
+
+    // What the GEDCOM says beside its tag and type: the occupation of an OCCU, the words of a custom EVEN
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     private ?string $value = null;
@@ -114,6 +130,36 @@ class Event
         $this->family = $family;
 
         return $this;
+    }
+
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+
+    public function setType(?string $type): static
+    {
+        $this->type = null !== $type ? mb_substr($type, 0, 100) : null;
+
+        return $this;
+    }
+
+    // The family of events the kind belongs to, the colour and sign the pages give it
+    public function getGroup(): string
+    {
+        return self::groupOf($this->kind);
+    }
+
+    // The family of events of a kind: birth, union, death, work, home, military, health, anything else being other
+    public static function groupOf(string $kind): string
+    {
+        foreach (self::GROUPS as $group => $kinds) {
+            if (\in_array($kind, $kinds, true)) {
+                return $group;
+            }
+        }
+
+        return 'other';
     }
 
     public function getValue(): ?string

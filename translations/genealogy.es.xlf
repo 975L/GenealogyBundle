@@ -1098,6 +1098,58 @@
                 <source>event._MILT</source>
                 <target>Servicio militar</target>
             </trans-unit>
+            <trans-unit id="tYDskQx">
+                <source>event_type.alternate_birth</source>
+                <target>Otro nacimiento</target>
+            </trans-unit>
+            <trans-unit id="qWGFR1o">
+                <source>event_type.alternate_marriage</source>
+                <target>Otro matrimonio</target>
+            </trans-unit>
+            <trans-unit id="fOzYsV6">
+                <source>event_type.award</source>
+                <target>Distinción</target>
+            </trans-unit>
+            <trans-unit id="9scsrjc">
+                <source>event_type.blessing</source>
+                <target>Bendición</target>
+            </trans-unit>
+            <trans-unit id="hpFcgX6">
+                <source>event_type.cause_of_death</source>
+                <target>Causa del fallecimiento</target>
+            </trans-unit>
+            <trans-unit id="LO5QlU2">
+                <source>event_type.degree</source>
+                <target>Título</target>
+            </trans-unit>
+            <trans-unit id="pBlXA0C">
+                <source>event_type.elected</source>
+                <target>Elección</target>
+            </trans-unit>
+            <trans-unit id="lkHRHk8">
+                <source>event_type.first_communion</source>
+                <target>Primera comunión</target>
+            </trans-unit>
+            <trans-unit id="WEVfytj">
+                <source>event_type.medical_information</source>
+                <target>Información médica</target>
+            </trans-unit>
+            <trans-unit id="q6BGVuu">
+                <source>event_type.military_service</source>
+                <target>Servicio militar</target>
+            </trans-unit>
+            <trans-unit id="PC.ooxS">
+                <source>event_type.nobility_title</source>
+                <target>Título nobiliario</target>
+            </trans-unit>
+            <trans-unit id="AxB0u8q">
+                <source>event_type.ordination</source>
+                <target>Ordenación</target>
+            </trans-unit>
+            <trans-unit id="9y0Rx58">
+                <source>event_type.religion</source>
+                <target>Religión</target>
+            </trans-unit>
             <trans-unit id="WKEbx79">
                 <source>flash.genealogy_gedcom_ansel</source>
                 <target>Este archivo está codificado en ANSEL: vuelva a exportarlo en UTF-8 desde su programa de genealogía. El árbol no se ha modificado.</target>
@@ -1378,6 +1430,38 @@
                 <source>label.genealogy_documents_search_help</source>
                 <target>Parte del nombre o de la transcripción del documento</target>
             </trans-unit>
+            <trans-unit id="kK0qpAp">
+                <source>label.genealogy_event_group_birth</source>
+                <target>Nacimiento, bautismo</target>
+            </trans-unit>
+            <trans-unit id="jLNnOg5">
+                <source>label.genealogy_event_group_death</source>
+                <target>Fallecimiento, sepultura</target>
+            </trans-unit>
+            <trans-unit id="5trGzB4">
+                <source>label.genealogy_event_group_health</source>
+                <target>Salud</target>
+            </trans-unit>
+            <trans-unit id="4murSHU">
+                <source>label.genealogy_event_group_home</source>
+                <target>Domicilio, nacionalidad</target>
+            </trans-unit>
+            <trans-unit id="bhJm5s.">
+                <source>label.genealogy_event_group_military</source>
+                <target>Servicio militar</target>
+            </trans-unit>
+            <trans-unit id="TDUdnbF">
+                <source>label.genealogy_event_group_other</source>
+                <target>Otro evento</target>
+            </trans-unit>
+            <trans-unit id="LXKsFc5">
+                <source>label.genealogy_event_group_union</source>
+                <target>Unión, separación</target>
+            </trans-unit>
+            <trans-unit id="KtTzs_W">
+                <source>label.genealogy_event_group_work</source>
+                <target>Oficio, estudios</target>
+            </trans-unit>
             <trans-unit id="uXyY.Ex">
                 <source>label.genealogy_explore</source>
                 <target>Explorar</target>
@@ -1520,7 +1604,15 @@
             </trans-unit>
             <trans-unit id="ORddWaz">
                 <source>label.genealogy_fact_rule_twins</source>
-                <target>Nacimiento el mismo día que %names%</target>
+                <target>Gemelo o gemela de %names%</target>
+            </trans-unit>
+            <trans-unit id="vQKnV44">
+                <source>label.genealogy_fact_rule_twins_female</source>
+                <target>Gemela de %names%</target>
+            </trans-unit>
+            <trans-unit id="MRgVxdG">
+                <source>label.genealogy_fact_rule_twins_male</source>
+                <target>Gemelo de %names%</target>
             </trans-unit>
             <trans-unit id="H2m5gd8">
                 <source>label.genealogy_fact_rule_unions</source>
@@ -1601,10 +1693,6 @@
             <trans-unit id="ZNVgoYn">
                 <source>label.genealogy_history_action_removed</source>
                 <target>Retirado</target>
-            </trans-unit>
-            <trans-unit id="zCtPmdf">
-                <source>label.genealogy_history_before</source>
-                <target>A más tardar el %date%</target>
             </trans-unit>
             <trans-unit id="p_dPUFQ">
                 <source>label.genealogy_history_kind_media</source>
@@ -1789,6 +1877,10 @@
             <trans-unit id="nfqT4gJ">
                 <source>label.genealogy_prepare_asked</source>
                 <target>Preparación solicitada</target>
+            </trans-unit>
+            <trans-unit id="OAQU8kd">
+                <source>label.genealogy_same_day</source>
+                <target>El mismo día, un %day%</target>
             </trans-unit>
             <trans-unit id="t6STRX0">
                 <source>label.genealogy_search</source>

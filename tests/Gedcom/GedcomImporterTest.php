@@ -89,7 +89,9 @@ class GedcomImporterTest extends TestCase
         $john = $this->person('I0001');
         $this->assertSame(['BIRT', 'OCCU', 'RESI', 'EVEN', '_MILT'], array_map(static fn ($event): string => $event->getKind(), $john?->getEvents()->toArray() ?? []));
         $this->assertSame('Engineer', $john->getEvent('OCCU')?->getValue());
-        $this->assertSame('Award', $john->getEvent('EVEN')?->getValue());
+        // A custom event named by its TYPE, apart from its words
+        $this->assertSame('Award', $john->getEvent('EVEN')?->getType());
+        $this->assertNull($john->getEvent('EVEN')->getValue());
         $this->assertSame('Navy, sailor', $john->getEvent('_MILT')?->getValue());
         // A caption the software writes in TYPE is no value, and a residence keeps its place and its address, read from ADDR
         $this->assertNull($john->getEvent('BIRT')?->getValue());

@@ -37,6 +37,7 @@ use c975L\GenealogyBundle\Service\TreeCalendar;
 use c975L\GenealogyBundle\Service\TreeHistory;
 use c975L\GenealogyBundle\Service\TreeStatistics;
 use c975L\GenealogyBundle\Twig\ActExtension;
+use c975L\GenealogyBundle\Twig\CalendarExtension;
 use c975L\GenealogyBundle\Twig\ChartExtension;
 use c975L\GenealogyBundle\Twig\Components\DocumentSearchComponent;
 use c975L\GenealogyBundle\Twig\Components\PersonSearchComponent;
@@ -201,7 +202,7 @@ final class TestTwig
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
             DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles, null !== $entityManager ? new TranscriptionIndex($entityManager) : null)),
             ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(self::wheelPdf($entityManager), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), self::implexPdf(), self::ancestorImplexesPdf($entityManager), self::coverSheet($entityManager), $translator, new TagAwareAdapter(new ArrayAdapter()), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
-            HistoryExtension::class => static fn (): HistoryExtension => new HistoryExtension(new TreeHistory($entityManager ?? throw new \LogicException('No tree given to read the history from.'), new TagAwareAdapter(new ArrayAdapter())), new GenealogyExtension($translator)),
+            HistoryExtension::class => static fn (): HistoryExtension => new HistoryExtension(new TreeHistory($entityManager ?? throw new \LogicException('No tree given to read the history from.'), new TagAwareAdapter(new ArrayAdapter())), new GenealogyExtension($translator), new EventActs($entityManager, $urlGenerator)),
             ReliabilityExtension::class => static fn (): ReliabilityExtension => new ReliabilityExtension(new AncestorReliability($entityManager ?? throw new \LogicException('No tree given to read the reliability from.'))),
             ActExtension::class => static fn (): ActExtension => new ActExtension(new EventActs($entityManager ?? throw new \LogicException('No tree given to read the records from.'), $urlGenerator), $translator),
             LineageExtension::class => static fn (): LineageExtension => new LineageExtension(new Kinship($entityManager ?? throw new \LogicException('No tree given to read the kinship from.')), new AncestorPlaces($entityManager), new TreeStatistics($entityManager), new TagAwareAdapter(new ArrayAdapter()), new Implexes($entityManager), self::implexDrawing($entityManager)),
@@ -212,6 +213,8 @@ final class TestTwig
         $twig->addFunction(new TwigFunction('ui_map_place_url', static fn (array $point): string => (string) ($point['url'] ?? '')));
         $twig->addFunction(new TwigFunction('ui_map_diagnostic', static fn (): bool => false));
         $twig->addFunction(new TwigFunction('genealogy_event_people', TreeCalendar::people(...)));
+        // The day a person was born, read in the tree the sheet is drawn from
+        $twig->addFunction(new TwigFunction('genealogy_same_day', static fn (Person $person): array => new CalendarExtension(new TreeCalendar($entityManager ?? throw new \LogicException('No tree given to read the calendar from.'), $urlGenerator, $translator))->sameDay($person)));
         // The asset() of the site, a path read as it is given
         $twig->addFunction(new TwigFunction('asset', static fn (string $path): string => '/' . $path));
         // UiBundle's Image:Zoom: no file of the site is on disk here, and its boolean props read as the site reads them

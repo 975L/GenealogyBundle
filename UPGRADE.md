@@ -1,5 +1,12 @@
 # Upgrade
 
+## v1.23.0
+
+- The column `type` is added to `genealogy_event`: generate and run the migration, then import the tree again (`RecordMapper::VERSION` is 10: `php bin/console c975l:genealogy:import`, or the next file dropped) so that the custom events are named by their type.
+- A custom event (`EVEN`, `FACT`) no longer holds its type in its value (« Prize : Item award 1 » is now the type « Prize » and the value « Item award 1 »): a template writing `event.value` for one names it with `event|genealogy_event_label`.
+- The events carry the class of their family (`genealogy-event--birth`, `--union`, `--death`...) beside that of their kind, the colours being set on the family: a site colouring `.genealogy-event--birt` itself moves its rule to `.genealogy-event--birth`.
+- `HistoryExtension` takes `EventActs`, autowired; the key `label.genealogy_history_before` is removed, a day of the history being told by its date alone.
+
 ## v1.22.0
 
 - The columns `rule` and `hidden` are added to `genealogy_fact`: generate and run the migration, then import the tree again (`RecordMapper::VERSION` is 9, the last file being read once more: `php bin/console c975l:genealogy:import`, or the next file dropped) so that the facts are found.

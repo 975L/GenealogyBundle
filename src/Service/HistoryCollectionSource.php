@@ -41,31 +41,36 @@ class HistoryCollectionSource implements CollectionSourceProviderInterface
     /** @return list<CollectionItem> */
     private function items(?int $limit): array
     {
+        // One item a date, a day known only as an upper bound told with the one known exactly
         $days = [];
         foreach ($this->treeHistory->days($limit) as $day) {
-            $days[TreeHistory::dayKey($day['day'], $day['exact'])] = [
-                'date' => $day['day'],
-                'exact' => $day['exact'],
-                'news' => [],
-                'added' => $this->people($day['added'], $day['present']),
-                'changed' => $this->people($day['changed'], array_keys($day['changed'])),
-                'removed' => $this->people($day['removed'], []),
-                'media' => $day['media'],
-            ];
+            $key = $day['day']->format('Y-m-d');
+            $days[$key] ??= ['date' => $day['day'], 'news' => [], 'added' => [], 'present' => [], 'changed' => [], 'removed' => [], 'media' => 0];
+            $days[$key]['added'] += $day['added'];
+            $days[$key]['present'] = [...$days[$key]['present'], ...$day['present']];
+            $days[$key]['changed'] += $day['changed'];
+            $days[$key]['removed'] += $day['removed'];
+            $days[$key]['media'] += $day['media'];
         }
         foreach ($this->newsFinder->latest() as $news) {
             $date = $news->getDate() ?? new \DateTimeImmutable('today');
-            $days[TreeHistory::dayKey($date, true)] ??= ['date' => $date, 'exact' => true, 'news' => [], 'added' => [], 'changed' => [], 'removed' => [], 'media' => 0];
-            $days[TreeHistory::dayKey($date, true)]['news'][] = self::news($news);
+            $days[$date->format('Y-m-d')] ??= ['date' => $date, 'news' => [], 'added' => [], 'present' => [], 'changed' => [], 'removed' => [], 'media' => 0];
+            $days[$date->format('Y-m-d')]['news'][] = self::news($news);
         }
-        // The latest day first, a day known exactly before the same one as an upper bound
-        uksort($days, static fn (string $a, string $b): int => [substr($b, 0, 10), \strlen($a)] <=> [substr($a, 0, 10), \strlen($b)]);
+        krsort($days);
         $days = \array_slice($days, 0, $limit, true);
 
-        return array_map(static fn (string $key, array $day): CollectionItem => new CollectionItem(
+        return array_map(fn (string $key, array $day): CollectionItem => new CollectionItem(
             title: $day['date']->format('d/m/Y'),
             slug: $key,
-            data: $day,
+            data: [
+                'date' => $day['date'],
+                'news' => $day['news'],
+                'added' => $this->people($day['added'], $day['present']),
+                'changed' => $this->people(array_diff_key($day['changed'], $day['added']), array_keys($day['changed'])),
+                'removed' => $this->people($day['removed'], []),
+                'media' => $day['media'],
+            ],
         ), array_map(strval(...), array_keys($days)), array_values($days));
     }
 

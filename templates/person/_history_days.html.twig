@@ -1,16 +1,18 @@
-{# The days of a history, each with what it brought: what was done, to what, and the value before and after, a long text told by its latest version alone, and one removed without its words #}
+{# The days of a history, each date beside what it brought: what was done, to what, linked to the page of its document, and the value before and after, a long text told by its latest version alone, and one removed without its words #}
 {% trans_default_domain 'genealogy' %}
+{% set documents = genealogy_history_documents(days) %}
 <dl class="genealogy-history__days">
     {% for day in days %}
-        {% set date = day.day|format_date('long') %}
-        <dt>{{ day.exact ? date : 'label.genealogy_history_before'|trans({'%date%': date}) }}</dt>
+        <dt>{{ day.day|format_date('short') }}</dt>
         {% for entry in day.entries %}
             {% set old = entry.oldValue|genealogy_history_value(entry) %}
             {% set new = entry.newValue|genealogy_history_value(entry) %}
             {% set long = entry.kind in ['note', 'transcription'] %}
             <dd class="genealogy-history__entry genealogy-history__entry--{{ entry.action.value }}">
                 <span class="genealogy-history__action">{{ ('label.genealogy_history_action_' ~ entry.action.value)|trans }}</span>
-                <strong>{{ ('event' == entry.kind ? 'event.' ~ entry.detail : 'label.genealogy_history_kind_' ~ ('record' == entry.kind and 'FAM' == entry.detail ? 'union' : entry.kind))|trans }}</strong>
+                {% set label = ('event' == entry.kind ? 'event.' ~ entry.detail : 'label.genealogy_history_kind_' ~ ('record' == entry.kind and 'FAM' == entry.detail ? 'union' : entry.kind))|trans %}
+                {% set url = documents['media' == entry.kind ? entry.detail : entry.xref] ?? null %}
+                <strong>{% if url and entry.kind in ['media', 'transcription'] %}<a href="{{ url }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</strong>
                 {%- if '' != old and not long %} · <del>{{ old }}</del>{% endif %}
                 {%- if '' != new %} {{ '' != old and not long ? '→' : '·' }} {{ new }}{% endif %}
             </dd>

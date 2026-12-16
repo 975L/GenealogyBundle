@@ -54,7 +54,7 @@
         <table>
             <tr><th>{{ 'book.event'|trans }}</th><th>{{ 'book.date_label'|trans }}</th><th>{{ 'book.place'|trans }}</th><th>{{ 'book.detail'|trans }}</th></tr>
             {% for event in person.events %}
-                <tr><td>{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }}</td><td>{{ event|genealogy_date }}</td><td>{{ [event.place ? event.place.name, event.address]|filter(part => part)|join(', ') }}</td><td>{{ event.value }}</td></tr>
+                <tr><td>{{ event|genealogy_event_label }}</td><td>{{ event|genealogy_date }}</td><td>{{ [event.place ? event.place.name, event.address]|filter(part => part)|join(', ') }}</td><td>{{ event.value }}</td></tr>
             {% endfor %}
         </table>
     {% endif %}

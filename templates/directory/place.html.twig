@@ -14,7 +14,7 @@
                 <ul class="genealogy-life__events">
                     {% for event in events %}
                         {% set people = event.person ? [event.person] : [event.family ? event.family.husband : null, event.family ? event.family.wife : null]|filter(p => p) %}
-                        <li class="genealogy-event genealogy-event--{{ event.kind|lower|trim('_') }}">
+                        <li class="genealogy-event genealogy-event--{{ event.group }} genealogy-event--{{ event.kind|lower|trim('_') }}">
                             {{ component('c975LGenealogy:Event:Line', {event: event, place: false}) }} ·
                             {% for member in people %}{{ component('c975LGenealogy:Person:Name', {person: member}) }}{% if not loop.last %} & {% endif %}{% endfor %}
                         </li>

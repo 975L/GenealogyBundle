@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Command\BooksCommand;
 use c975L\GenealogyBundle\Entity\Account;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -51,7 +52,7 @@ class BooksCommandTest extends BookTestCase
 
             return null;
         });
-        $tester = new CommandTester(new BooksCommand($this->entityManager, $store, $previewStore));
+        $tester = new CommandTester(new BooksCommand($this->entityManager, $store, $previewStore, $this->createStub(GedcomStore::class)));
 
         $this->assertSame(Command::SUCCESS, $tester->execute([]));
         $this->assertStringContainsString(\count($xrefs) . ' books ready', $tester->getDisplay());
@@ -70,7 +71,7 @@ class BooksCommandTest extends BookTestCase
         $pdfGenerator = $this->createStub(PdfGeneratorInterface::class);
         $pdfGenerator->method('renderHtml')->willThrowException(new \RuntimeException('item-1'));
         $store = $this->bookStore($pdfGenerator, $this->folder);
-        $tester = new CommandTester(new BooksCommand($this->entityManager, $store, $this->createStub(PreviewStore::class)));
+        $tester = new CommandTester(new BooksCommand($this->entityManager, $store, $this->createStub(PreviewStore::class), $this->createStub(GedcomStore::class)));
 
         $this->assertSame(Command::SUCCESS, $tester->execute([]));
         $this->assertStringContainsString('I1: item-1', $tester->getDisplay());
@@ -94,10 +95,25 @@ class BooksCommandTest extends BookTestCase
 
             return null;
         });
-        $tester = new CommandTester(new BooksCommand($this->entityManager, $this->bookStore($pdfGenerator, $this->folder), $previewStore));
+        $tester = new CommandTester(new BooksCommand($this->entityManager, $this->bookStore($pdfGenerator, $this->folder), $previewStore, $this->createStub(GedcomStore::class)));
 
         $this->assertSame(Command::SUCCESS, $tester->execute([]));
-        $this->assertStringContainsString('newer import arrived', $tester->getDisplay());
+        $this->assertStringContainsString('newer tree arrived', $tester->getDisplay());
+        $this->assertStringContainsString('1 books ready', $tester->getDisplay());
+    }
+
+    // A GEDCOM dropped while the books are drawn stops the run, the scheduler importing it only once the run ends
+    public function testARunOvertakenByADroppedGedcomStops(): void
+    {
+        $this->folder = sys_get_temp_dir() . '/genealogy-books-' . bin2hex(random_bytes(4));
+        $pdfGenerator = $this->createMock(PdfGeneratorInterface::class);
+        $pdfGenerator->expects($this->once())->method('renderHtml')->willReturn('%PDF-item-1');
+        $gedcomStore = $this->createStub(GedcomStore::class);
+        $gedcomStore->method('getDropped')->willReturnOnConsecutiveCalls(null, '/inbox/item-1.ged');
+        $tester = new CommandTester(new BooksCommand($this->entityManager, $this->bookStore($pdfGenerator, $this->folder), $this->createStub(PreviewStore::class), $gedcomStore));
+
+        $this->assertSame(Command::SUCCESS, $tester->execute([]));
+        $this->assertStringContainsString('newer tree arrived', $tester->getDisplay());
         $this->assertStringContainsString('1 books ready', $tester->getDisplay());
     }
 }

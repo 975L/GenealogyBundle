@@ -23,6 +23,23 @@ use Twig\Attribute\AsTwigFunction;
 // How the pages write what the tree holds: a date in the reader's language whatever the GEDCOM wrote, a life span, a whole life, what follows a person's name
 class GenealogyExtension
 {
+    // The types Gramps writes in English for its own kinds of event, each by its key in "event_type.*"; any other type is the user's own, shown as written
+    public const array GRAMPS_TYPES = [
+        'Alternate Birth' => 'alternate_birth',
+        'Alternate Marriage' => 'alternate_marriage',
+        'Award' => 'award',
+        'Blessing' => 'blessing',
+        'Cause Of Death' => 'cause_of_death',
+        'Degree' => 'degree',
+        'Elected' => 'elected',
+        'First Communion' => 'first_communion',
+        'Medical Information' => 'medical_information',
+        'Military Service' => 'military_service',
+        'Nobility Title' => 'nobility_title',
+        'Ordination' => 'ordination',
+        'Religion' => 'religion',
+    ];
+
     public function __construct(
         private readonly TranslatorInterface $translator,
     ) {
@@ -46,6 +63,19 @@ class GenealogyExtension
         $qualifier = EventActs::qualifier($event->getQualifier(), $end);
 
         return null !== $qualifier ? $this->translator->trans('date.' . $qualifier, ['%date%' => $text, '%end%' => (string) $end], 'genealogy', $locale) : $text;
+    }
+
+    // What an event is, as its line names it: the type of a custom event, translated when Gramps wrote one of its own, the kind of any other
+    #[AsTwigFilter('genealogy_event_label')]
+    public function label(Event $event): string
+    {
+        $type = $event->getType();
+        if (null === $type || !\in_array($event->getKind(), ['EVEN', 'FACT'], true)) {
+            return $this->translator->trans('event.' . $event->getKind(), [], 'genealogy');
+        }
+        $key = self::GRAMPS_TYPES[$type] ?? null;
+
+        return null !== $key ? $this->translator->trans('event_type.' . $key, [], 'genealogy') : $type;
     }
 
     // The day and month of an event the agenda holds, "26 December", null for any other, whose date leads nowhere

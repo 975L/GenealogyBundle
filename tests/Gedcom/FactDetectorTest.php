@@ -162,8 +162,8 @@ class FactDetectorTest extends TestCase
             'old_father|I4' => 'Père âgé de 72 ans à la naissance',
             'republican|I5' => 'Naissance sous le calendrier républicain : 3 brumaire an XII',
             'short_life|I3' => 'Décès le jour de sa naissance',
-            'twins|I3' => 'Naissance le même jour que Louis OLD',
-            'twins|I4' => 'Naissance le même jour que Anne OLD',
+            'twins|I3' => 'Jumelle de Louis OLD',
+            'twins|I4' => 'Jumeau de Anne OLD',
             'unions|I9' => '3 unions',
             'unknown_father|I6' => 'Père inconnu',
         ], $this->found());

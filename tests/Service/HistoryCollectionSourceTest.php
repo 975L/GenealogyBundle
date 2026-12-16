@@ -52,6 +52,8 @@ class HistoryCollectionSourceTest extends TestCase
         $this->entityManager->persist(new HistoryEntry('I998', HistoryEntry::RECORD, 'INDI', HistoryAction::Removed, ['item-2'], null, new \DateTimeImmutable('2030-01-01')));
         // Someone added then gone from the tree, named without a link
         $this->entityManager->persist(new HistoryEntry('I997', HistoryEntry::RECORD, 'INDI', HistoryAction::Added, null, ['item-5'], new \DateTimeImmutable('2030-01-01')));
+        // A day known only as an upper bound, told with the one known exactly
+        $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::RECORD, 'INDI', HistoryAction::Added, null, ['item-6'], new \DateTimeImmutable('2030-01-01'), false));
         $this->entityManager->persist(new NewsItem()->setDate(new \DateTimeImmutable('2030-01-01'))->setContent('item-3')->setUrl('/catalog'));
         $this->entityManager->persist(new NewsItem()->setDate(new \DateTimeImmutable('2030-02-01'))->setContent('item-4'));
         $this->entityManager->flush();
@@ -62,10 +64,11 @@ class HistoryCollectionSourceTest extends TestCase
         $this->assertSame(['2030-02-01', '2030-01-01'], array_map(static fn ($item): ?string => $item->slug, $items));
         $this->assertSame([['content' => 'item-4', 'url' => null]], $items[0]->data['news']);
         $this->assertSame([['content' => 'item-3', 'url' => '/catalog']], $items[1]->data['news']);
-        $this->assertCount(2, $items[1]->data['added']);
+        $this->assertCount(3, $items[1]->data['added']);
         $this->assertSame('item-1', $items[1]->data['added'][0]['name']);
         $this->assertNotNull($items[1]->data['added'][0]['url']);
         $this->assertSame(['name' => 'item-5', 'url' => null], $items[1]->data['added'][1]);
+        $this->assertSame('item-6', $items[1]->data['added'][2]['name']);
         $this->assertSame([['name' => 'item-2', 'url' => null]], $items[1]->data['removed']);
     }
 
@@ -73,7 +76,6 @@ class HistoryCollectionSourceTest extends TestCase
     {
         $html = TestTwig::create()->render('@c975LGenealogy/collection/history.html.twig', [
             'date' => new \DateTimeImmutable('2026-01-31'),
-            'exact' => true,
             'news' => [['content' => 'item-1', 'url' => '/catalog']],
             'added' => [['name' => 'item-2', 'url' => '/person/I1'], ['name' => 'item-3', 'url' => '/person/I2']],
             'changed' => [],
@@ -81,7 +83,7 @@ class HistoryCollectionSourceTest extends TestCase
             'media' => 3,
         ]);
 
-        $this->assertStringContainsString('31 janvier 2026', $html);
+        $this->assertStringContainsString('31/01/2026', $html);
         $this->assertStringContainsString('<a href="/catalog">item-1</a>', $html);
         $this->assertStringContainsString('2 personnes ajoutées', $html);
         $this->assertStringContainsString('<a href="/person/I1">item-2</a>, <a href="/person/I2">item-3</a>', $html);

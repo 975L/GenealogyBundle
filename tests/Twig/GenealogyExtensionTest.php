@@ -50,6 +50,18 @@ class GenealogyExtensionTest extends TestCase
         $this->assertSame($expected, self::extension()->date(new Event('BIRT')->setDate(GedcomDate::parse($raw)), 'fr'));
     }
 
+    // What an event is named: the type of a custom event, translated when Gramps wrote one of its own, the kind of any other, and the family each falls in
+    public function testTheLabelAndFamilyOfAnEvent(): void
+    {
+        $extension = self::extension();
+
+        $this->assertSame('Baptême civil', $extension->label(new Event('EVEN')->setType('Baptême civil')));
+        $this->assertSame('Cause du décès', $extension->label(new Event('EVEN')->setType('Cause Of Death')));
+        $this->assertSame('Événement', $extension->label(new Event('EVEN')));
+        $this->assertSame('Service militaire', $extension->label(new Event('_MILT')->setType('Navy')));
+        $this->assertSame(['birth', 'union', 'death', 'work', 'home', 'military', 'other'], array_map(Event::groupOf(...), ['BAPM', 'DIV', 'BURI', 'OCCU', 'RESI', '_MILT', 'EVEN']));
+    }
+
     // The day and month of an event the agenda holds, none for a date partly known or qualified, nor for a kind the agenda leaves out
     public function testTheDayAnAgendaHolds(): void
     {

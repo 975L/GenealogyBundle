@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.23.0
+
+Event families and types, the same day on a sheet, history dates in a column
+
+- Drawing of the books stopped once a GEDCOM is dropped in the inbox, the scheduled preparation importing it only after the run (16/12/2026)
+- Dates of the tree's history shown in a column beside what each day brought (16/12/2026)
+- Days of the tree's history known exactly or as an upper bound merged under their date alone (16/12/2026)
+- Twins fact worded « Twin brother of … » or « Twin sister of … » after the person's sex (16/12/2026)
+- [BC-Break] Custom events named by their type, kept apart from their words in the new column `type` of `genealogy_event` (16/12/2026)
+- Caption Gramps writes from an event's type and names dropped (16/12/2026)
+- Couple's residence written by Gramps as a custom event read as a residence (16/12/2026)
+- Events of a sheet's life shown behind the sign of their family in its colour, with a legend (16/12/2026)
+- Families of events coloured on every page: work, home, military service, health and others beside births, unions and deaths (16/12/2026)
+- Section « The same day » on a sheet, listing the births, marriages and deaths of others on the person's birthday (16/12/2026)
+- History of a sheet shown with its dates in a column, merged under their date alone (16/12/2026)
+- Documents in the history of a sheet linked to their page (16/12/2026)
+- Field `type` of an event given by the MCP tool `genealogy_person_get` (16/12/2026)
+
 ## v1.22.1
 
 Blank line before return in the cover sheet test fixture

@@ -1,38 +1,112 @@
-// The colour of an event by what it is, births, unions and deaths, and of a person of the tree by their sex, each overridable by the site through its custom property
+// The colour of each family of events (Event::GROUPS) and of a person of the tree by their sex, each overridable by the site through its custom property
 :root {
     --genealogy-birth: #2e8b57;
     --genealogy-union: #3a6fb0;
     --genealogy-death: #7a7a7a;
+    --genealogy-work: #a8670c;
+    --genealogy-home: #6b4fa0;
+    --genealogy-military: #8b3a3a;
+    --genealogy-health: #0f8a8a;
+    --genealogy-other: #5d6a62;
     --genealogy-male: #3a6fb0;
     --genealogy-female: #c2185b;
 }
 
 .genealogy-event {
-    border-inline-start: 4px solid transparent;
+    border-inline-start: 4px solid var(--genealogy-event, transparent);
     padding-inline-start: 0.4em;
 }
 
-.genealogy-event--birt,
-.genealogy-event--chr,
-.genealogy-event--bapm,
-.genealogy-event--adop {
-    border-inline-start-color: var(--genealogy-birth);
+// Each family of events by its colour and the sign the sheet shows in it
+.genealogy-event--birth {
+    --genealogy-event: var(--genealogy-birth);
+    --genealogy-sign: "\00B0";
 }
 
-.genealogy-event--enga,
-.genealogy-event--marb,
-.genealogy-event--marc,
-.genealogy-event--marl,
-.genealogy-event--mars,
-.genealogy-event--marr,
-.genealogy-event--divf,
-.genealogy-event--div,
-.genealogy-event--anul {
-    border-inline-start-color: var(--genealogy-union);
+.genealogy-event--union {
+    --genealogy-event: var(--genealogy-union);
+    --genealogy-sign: "\26AD";
 }
 
-.genealogy-event--deat,
-.genealogy-event--buri,
-.genealogy-event--crem {
-    border-inline-start-color: var(--genealogy-death);
+.genealogy-event--death {
+    --genealogy-event: var(--genealogy-death);
+    --genealogy-sign: "\2020";
+}
+
+.genealogy-event--work {
+    --genealogy-event: var(--genealogy-work);
+    --genealogy-sign: "\2692\FE0E";
+}
+
+.genealogy-event--home {
+    --genealogy-event: var(--genealogy-home);
+    --genealogy-sign: "\2302";
+}
+
+.genealogy-event--military {
+    --genealogy-event: var(--genealogy-military);
+    --genealogy-sign: "\2694\FE0E";
+}
+
+.genealogy-event--health {
+    --genealogy-event: var(--genealogy-health);
+    --genealogy-sign: "\271A";
+}
+
+.genealogy-event--other {
+    --genealogy-event: var(--genealogy-other);
+    --genealogy-sign: "\2726";
+}
+
+// The life on a sheet: each event behind its sign in a disc of its colour, the legend naming the families shown
+.genealogy-life__events,
+.genealogy-life__legend {
+    padding: 0;
+    list-style: none;
+}
+
+.genealogy-life__events .genealogy-event {
+    position: relative;
+    margin-bottom: 0.6em;
+    border-inline-start: 0;
+    padding-inline-start: 2em;
+}
+
+.genealogy-life__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.2em;
+    margin: 0 0 1em;
+    font-size: 0.9em;
+}
+
+.genealogy-life__legend .genealogy-event {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+}
+
+.genealogy-life__events .genealogy-event::before,
+.genealogy-life__legend .genealogy-event::before {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: var(--genealogy-event);
+    color: #fff;
+    font-size: 0.85em;
+    line-height: 1;
+    content: var(--genealogy-sign, none);
+}
+
+.genealogy-life__events .genealogy-event::before {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.1em;
+}
+
+.genealogy-life__legend .genealogy-event::before {
+    margin-inline-end: 0.35em;
+    vertical-align: middle;
 }

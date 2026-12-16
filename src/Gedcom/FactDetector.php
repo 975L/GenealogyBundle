@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Gedcom;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Fact;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Enum\Sex;
 use c975L\GenealogyBundle\Service\Implexes;
 use c975L\GenealogyBundle\Service\TreeHistory;
 use c975L\GenealogyBundle\Twig\LineageExtension;
@@ -197,7 +198,7 @@ class FactDetector
         return self::UNIONS <= $count ? $this->trans('label.genealogy_fact_rule_unions', ['%count%' => $count]) : null;
     }
 
-    // The brothers and sisters born the very same day
+    // The brothers and sisters of the same couple born the very same day, told as a twin brother or sister
     /** @param list<Person> $siblings */
     private function twins(Person $person, array $siblings): ?string
     {
@@ -211,7 +212,16 @@ class FactDetector
             }
         }
 
-        return [] !== $names ? $this->trans('label.genealogy_fact_rule_twins', ['%names%' => implode(', ', $names)]) : null;
+        if ([] === $names) {
+            return null;
+        }
+        $key = match ($person->getSex()) {
+            Sex::Male => 'label.genealogy_fact_rule_twins_male',
+            Sex::Female => 'label.genealogy_fact_rule_twins_female',
+            Sex::Unknown => 'label.genealogy_fact_rule_twins',
+        };
+
+        return $this->trans($key, ['%names%' => implode(', ', $names)]);
     }
 
     private function centenarian(Person $person): ?string

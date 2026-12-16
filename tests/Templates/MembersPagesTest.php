@@ -10,12 +10,14 @@
 
 namespace c975L\GenealogyBundle\Tests\Templates;
 
+use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\Fact;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Enum\HistoryAction;
+use c975L\GenealogyBundle\Gedcom\GedcomDate;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Service\AgendaView;
 use c975L\GenealogyBundle\Service\FamilyCircle;
@@ -98,6 +100,10 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Item 2', $html);
         $this->assertStringNotContainsString('href="/genealogy_media_file/"', $html);
         $this->assertStringContainsString('Built the family table', $html);
+        // The life's events each in its family, named in the legend
+        $this->assertStringContainsString('<ul class="genealogy-life__legend">', $html);
+        $this->assertStringContainsString('genealogy-event genealogy-event--birth genealogy-event--birt', $html);
+        $this->assertStringContainsString('Naissance, baptême', $html);
         // The tie of an account to a sheet is changed on « My sheet », offered only on the member's own sheet
         $this->assertStringNotContainsString('genealogy_claim', $html);
         $this->assertStringNotContainsString('genealogy_my_sheet', $html);
@@ -125,6 +131,25 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_kinship/I8"', $relative);
     }
 
+    // The others born, married or dead on the day and month the person was born, whatever the year, linked to their sheet and to the agenda
+    public function testTheSameDayOnASheet(): void
+    {
+        $person = $this->person('I8');
+        $other = new Person('I777')->setName('Item', 'SAMEDAY');
+        $other->replaceEvents([new Event('BIRT')->setDate(GedcomDate::parse('3 APR 1950'))]);
+        $this->entityManager->persist($other);
+        $this->entityManager->flush();
+        $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
+
+        $this->assertStringContainsString('Le même jour, un 3 avril', $html);
+        $this->assertStringContainsString('href="/genealogy_person/I777"', $html);
+        $this->assertStringContainsString('(1950)', $html);
+        $this->assertSame(1, substr_count($html, 'id="meme-jour"'));
+        // The other way round
+        $theirs = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $other, 'circle' => new FamilyCircle($this->entityManager)->of($other), 'facts' => []]);
+        $this->assertStringContainsString('href="/genealogy_person/I8"', $theirs);
+    }
+
     // The history of a sheet: the latest days shown and the others unfolded, a change told from its former value to the new one, a long text by the new one alone and a removed one without its words, nothing for someone no import told of
     public function testTheHistoryOfASheet(): void
     {
@@ -132,13 +157,19 @@ class MembersPagesTest extends TestCase
         $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::EVENT, 'DEAT', HistoryAction::Changed, ['', '1999', '', ''], ['', '9 OCT 1999', '<Town-A>', ''], new \DateTimeImmutable('2026-01-31')));
         $this->entityManager->persist(new HistoryEntry('I8', 'note', null, HistoryAction::Changed, ['Former note'], ['Latest note'], new \DateTimeImmutable('2026-02-01'), false));
         $this->entityManager->persist(new HistoryEntry('I8', 'note', null, HistoryAction::Removed, ['Gone note'], null, new \DateTimeImmutable('2026-02-02')));
+        // A document added, leading to its page
+        $this->entityManager->persist(new Media('O5')->setPath('Photos/item-5.jpg'));
+        $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::MEDIA, 'O5', HistoryAction::Added, null, ['Item 5'], new \DateTimeImmutable('2026-02-02')));
         $this->entityManager->flush();
         $render = fn (Person $person): string => $this->twig->render('@c975LGenealogy/person/_history.html.twig', ['person' => $person]);
         $html = $render($person);
 
         $this->assertStringContainsString('<del>1999</del> → 9 octobre 1999 · &lt;Town-A&gt;', $html);
-        $this->assertStringContainsString('Au plus tard le 1 février 2026', $html);
+        // Each date alone in its column, never told as an upper bound
+        $this->assertStringContainsString('<dt>01/02/2026</dt>', $html);
+        $this->assertStringNotContainsString('Au plus tard', $html);
         $this->assertStringContainsString('<strong>Notes</strong> · Latest note', $html);
+        $this->assertMatchesRegularExpression('#<strong><a href="/genealogy_document/photos/item-5.jpg">[^<]+</a></strong> · Item 5#', $html);
         $this->assertStringNotContainsString('Former note', $html);
         $this->assertStringNotContainsString('Gone note', $html);
         $this->assertStringContainsString('genealogy-history__entry--removed', $html);
@@ -412,7 +443,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('value="https://example.test/agenda/token-1.ics"', $month);
         $this->assertStringNotContainsString('vue=', $month);
         $this->assertStringContainsString('genealogy-agenda__legend', $month);
-        $this->assertStringContainsString('genealogy-event genealogy-event--birt', $month);
+        $this->assertStringContainsString('genealogy-event genealogy-event--birth genealogy-event--birt', $month);
         $this->assertStringNotContainsString('S\'abonner', $render(null));
         $this->assertStringNotContainsString('id="jour"', $month);
         $this->assertSame(1, substr_count($render(null, $today->modify('+2 days')), '<div id="jour" class="genealogy-agenda__day genealogy-agenda__day--chosen'));

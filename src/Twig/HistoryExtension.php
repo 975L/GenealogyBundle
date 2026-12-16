@@ -14,16 +14,18 @@ use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Gedcom\GedcomDate;
+use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Service\TreeHistory;
 use Twig\Attribute\AsTwigFilter;
 use Twig\Attribute\AsTwigFunction;
 
-// The history of the tree for the pages: that of a person on their sheet, its values in words, and the day people joined the tree for the cursor of the wheel and of the tree
+// The history of the tree for the pages: that of a person on their sheet, its values in words, the pages of its documents, and the day people joined the tree for the cursor of the wheel and of the tree
 class HistoryExtension
 {
     public function __construct(
         private readonly TreeHistory $treeHistory,
         private readonly GenealogyExtension $genealogyExtension,
+        private readonly EventActs $eventActs,
     ) {
     }
 
@@ -33,6 +35,18 @@ class HistoryExtension
     public function history(Person $person): array
     {
         return $this->treeHistory->of($person);
+    }
+
+    // The pages of the documents these days of a history tell of, by their id
+    /**
+     * @param list<array{entries: list<HistoryEntry>}> $days
+     *
+     * @return array<string, string>
+     */
+    #[AsTwigFunction('genealogy_history_documents')]
+    public function documents(array $days): array
+    {
+        return array_map($this->eventActs->address(...), $this->treeHistory->documents($days));
     }
 
     // The day the last of these people joined the tree, null when unknown

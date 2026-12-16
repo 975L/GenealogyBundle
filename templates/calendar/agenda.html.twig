@@ -20,8 +20,8 @@
 
                 {# The colours of the births, marriages and deaths #}
                 <ul class="genealogy-agenda__legend">
-                    {% for kind in ['BIRT', 'MARR', 'DEAT'] %}
-                        <li class="genealogy-event genealogy-event--{{ kind|lower }}">{{ signs[kind] }} {{ ('event.' ~ kind)|trans }}</li>
+                    {% for kind, group in {BIRT: 'birth', MARR: 'union', DEAT: 'death'} %}
+                        <li class="genealogy-event genealogy-event--{{ group }} genealogy-event--{{ kind|lower }}">{{ signs[kind] }} {{ ('event.' ~ kind)|trans }}</li>
                     {% endfor %}
                 </ul>
 
@@ -80,7 +80,7 @@
 
 {# An event of a day: its sign, its people and its year #}
 {% macro event(event, signs) %}
-    <li class="genealogy-event genealogy-event--{{ event.kind|lower|trim('_') }}">
+    <li class="genealogy-event genealogy-event--{{ event.group }} genealogy-event--{{ event.kind|lower|trim('_') }}">
         <span title="{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }}">{{ signs[event.kind] }}</span>
         {% for person in genealogy_event_people(event) %}{% if not loop.first %} &amp; {% endif %}<a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ person }}</a>{% endfor %}
         <span class="genealogy-agenda__year">{{ event.year }}</span>

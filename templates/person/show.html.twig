@@ -31,9 +31,15 @@
                 <section class="block-section genealogy-life" id="vie">
                     <div class="section-wrap">
                         {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_life'|trans, eyebrow: ''}) }}
+                        {# The families of the events below, each by its colour and sign #}
+                        <ul class="genealogy-life__legend">
+                            {% for group in life.lines|map(line => line.event.group)|reduce((groups, group) => group in groups ? groups : groups|merge([group]), []) %}
+                                <li class="genealogy-event genealogy-event--{{ group }}">{{ ('label.genealogy_event_group_' ~ group)|trans }}</li>
+                            {% endfor %}
+                        </ul>
                         <ul class="genealogy-life__events">
                             {% for line in life.lines %}
-                                <li class="genealogy-event genealogy-event--{{ line.event.kind|lower|trim('_') }}">
+                                <li class="genealogy-event genealogy-event--{{ line.event.group }} genealogy-event--{{ line.event.kind|lower|trim('_') }}">
                                     {{ component('c975LGenealogy:Event:Line', {event: line.event, tie: line.tie, people: line.people}) }}
                                     {{ include('@c975LGenealogy/person/_citations.html.twig', {citations: line.citations}) }}
                                 </li>
@@ -46,6 +52,18 @@
                                 </li>
                             {% endif %}
                         </ul>
+                    </div>
+                </section>
+            {% endif %}
+
+            {# The others born, married or dead on the day and month the person was born, whatever the year #}
+            {% set same = genealogy_same_day(person) %}
+            {% if same.events is not empty %}
+                <section class="block-section genealogy-same-day" id="meme-jour">
+                    <div class="section-wrap">
+                        {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_same_day'|trans({'%day%': same.birth|genealogy_agenda_day}), eyebrow: ''}) }}
+                        {{ include('@c975LGenealogy/calendar/_events.html.twig', {events: same.events, year: 0}) }}
+                        <p><a href="{{ path('genealogy_agenda', {jour: '%02d-%02d'|format(same.birth.month, same.birth.day), _fragment: 'jour'}) }}" rel="nofollow">{{ 'label.genealogy_agenda_day'|trans }}</a></p>
                     </div>
                 </section>
             {% endif %}

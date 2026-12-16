@@ -23,7 +23,7 @@ use Symfony\Component\String\UnicodeString;
 class RecordMapper
 {
     // Raised when the mapper reads more of a file, or the import draws more from it (FactDetector), so that the last file imported again is read anew rather than taken as unchanged
-    public const int VERSION = 9;
+    public const int VERSION = 10;
 
     // The events of a life the import keeps
     public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT', 'PROP', '_MILT', '_MDCL'];
@@ -33,6 +33,12 @@ class RecordMapper
 
     // The events whose TYPE names what they are, the software writing a mere caption there for the others ("Birth of ..."); Gramps writes its military service and medical events that way
     private const array TYPED_EVENTS = ['EVEN', 'FACT', '_MILT', '_MDCL'];
+
+    // The events whose TYPE names what they are on the pages, their words told apart
+    private const array NAMED_BY_TYPE = ['EVEN', 'FACT'];
+
+    // The TYPE Gramps gives the residence of a couple, written as a custom event
+    private const string RESIDENCE = 'Residence';
 
     /** @var array<string, GedcomNode> */
     private array $notes = [];
@@ -176,11 +182,9 @@ class RecordMapper
                 continue;
             }
 
-            $events[] = new Event($child->tag)
-                ->setValue(self::eventValue($child))
+            $events[] = self::typed($child)
                 ->setDate(GedcomDate::parse($child->valueOf('DATE')))
                 ->setPlace($this->place($child->first('PLAC')) ?? $this->cityPlace($child->first('ADDR')))
-                ->setAddress(self::eventAddress($child))
                 ->setCitations($this->citations($child));
             $attached[] = array_values(array_filter(array_map(static fn (GedcomNode $object): ?Media => $media[$object->pointer() ?? ''] ?? null, $child->all('OBJE'))));
         }
@@ -273,6 +277,31 @@ class RecordMapper
         $this->used[$key] = true;
 
         return $this->places[$key];
+    }
+
+    // An event by what it is: its kind, the TYPE naming a custom event or fact apart from its own words, and its address; a custom event typed as a residence, as Gramps writes a couple's, is a residence at the address its words give
+    public static function typed(GedcomNode $event): Event
+    {
+        if (!\in_array($event->tag, self::NAMED_BY_TYPE, true)) {
+            return new Event($event->tag)->setValue(self::eventValue($event))->setAddress(self::eventAddress($event));
+        }
+        $type = self::blank($event->valueOf('TYPE'));
+        if (self::RESIDENCE === $type) {
+            return new Event('RESI')->setAddress(self::address($event->first('ADDR')) ?? self::blank($event->value));
+        }
+
+        return new Event($event->tag)->setType($type)->setValue(self::ownValue($event, $type))->setAddress(self::eventAddress($event));
+    }
+
+    // The words of a custom event beside its type, none for the caption the software writes from the type and the names (« Civil baptism MARTIN, Jean »)
+    private static function ownValue(GedcomNode $event, ?string $type): ?string
+    {
+        $value = self::blank($event->value);
+        if (null !== $type && null !== $value && str_starts_with(mb_strtolower($value), mb_strtolower($type))) {
+            return null;
+        }
+
+        return $value;
     }
 
     // The address of an event, the TYPE of a residence standing for the one it does not write

@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\HistoryAction;
+use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Service\TreeHistory;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -67,13 +68,18 @@ class TreeHistoryTest extends TestCase
         $this->entry('O2', HistoryEntry::TRANSCRIPTION, '2026-03-01');
         $this->entityManager->flush();
 
+        // A day known exactly and one known as an upper bound told under their date alone
         $days = $this->history()->of($person);
-        $this->assertSame(['2026-02-01', '2026-02-01', '2025-06-07', '2024-05-18'], array_map(static fn (array $day): string => $day['day']->format('Y-m-d'), $days));
-        $this->assertSame([true, false, true, true], array_column($days, 'exact'));
-        $this->assertSame(['O1'], array_map(static fn (HistoryEntry $entry): string => $entry->getXref(), $days[0]['entries']));
+        $this->assertSame(['2026-02-01', '2025-06-07', '2024-05-18'], array_map(static fn (array $day): string => $day['day']->format('Y-m-d'), $days));
+        $this->assertSame(['O1', 'I8'], array_map(static fn (HistoryEntry $entry): string => $entry->getXref(), $days[0]['entries']));
         // The union of the person with its wedding, then the person with their life
-        $this->assertSame(['FAM', 'MARR'], array_map(static fn (HistoryEntry $entry): ?string => $entry->getDetail(), $days[2]['entries']));
-        $this->assertSame(['INDI', 'BIRT', 'OCCU', 'DEAT'], array_map(static fn (HistoryEntry $entry): ?string => $entry->getDetail(), $days[3]['entries']));
+        $this->assertSame(['FAM', 'MARR'], array_map(static fn (HistoryEntry $entry): ?string => $entry->getDetail(), $days[1]['entries']));
+        $this->assertSame(['INDI', 'BIRT', 'OCCU', 'DEAT'], array_map(static fn (HistoryEntry $entry): ?string => $entry->getDetail(), $days[2]['entries']));
+        // The documents of these days by their id, one no longer in the tree left out
+        $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::MEDIA, 'O9', HistoryAction::Added, null, ['Item 9'], new \DateTimeImmutable('2026-02-01')));
+        $this->entityManager->flush();
+        $this->assertSame(['O1' => 'item-1.jpg'], $this->history()->documents($this->history()->of($person)));
+        $this->assertSame([], $this->history()->documents([]));
     }
 
     // What joins several people is there once the last of them is, someone back in the tree being so since their return
@@ -125,7 +131,7 @@ class TreeHistoryTest extends TestCase
 
     public function testTheValuesInWords(): void
     {
-        $extension = new HistoryExtension($this->history(), new GenealogyExtension(TestTwig::translator()));
+        $extension = new HistoryExtension($this->history(), new GenealogyExtension(TestTwig::translator()), new EventActs($this->entityManager, TestTwig::urlGenerator()));
         $event = new HistoryEntry('I1', HistoryEntry::EVENT, 'BIRT', HistoryAction::Added, null, [], new \DateTimeImmutable());
         $source = new HistoryEntry('I1', HistoryEntry::SOURCE, 'S1', HistoryAction::Added, null, [], new \DateTimeImmutable());
 

@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Book\PersonRecords;
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\UnfoundRecord;
 use c975L\GenealogyBundle\Enum\HistoryAction;
@@ -26,6 +27,7 @@ use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Service\AncestorReliability;
 use c975L\GenealogyBundle\Service\Kinship;
 use c975L\GenealogyBundle\Twig\DocumentExtension;
+use c975L\GenealogyBundle\Twig\GenealogyExtension;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -175,6 +177,14 @@ class TranslationKeysTest extends TestCase
         }
         foreach (['added', 'changed', 'removed'] as $group) {
             $keys[] = 'label.genealogy_history_people_' . $group;
+        }
+
+        // The families of events of the life's legend (see Event::GROUPS) and the kinds of event Gramps types in English (see GenealogyExtension::label())
+        foreach ([...array_keys(Event::GROUPS), 'other'] as $group) {
+            $keys[] = 'label.genealogy_event_group_' . $group;
+        }
+        foreach (GenealogyExtension::GRAMPS_TYPES as $type) {
+            $keys[] = 'event_type.' . $type;
         }
 
         return $keys;

@@ -50,6 +50,29 @@ class RecordMapperTest extends TestCase
         ];
     }
 
+    // What a custom event is named by on the pages, its TYPE, apart from its words, the caption the software writes from the type and the names dropped; Gramps' residence of a couple a residence
+    #[DataProvider('typed')]
+    public function testAnEventByWhatItIs(string $record, string $kind, ?string $type, ?string $value, ?string $address): void
+    {
+        $event = RecordMapper::typed($this->event($record));
+
+        $this->assertSame([$kind, $type, $value, $address], [$event->getKind(), $event->getType(), $event->getValue(), $event->getAddress()]);
+    }
+
+    /** @return list<array{string, string, ?string, ?string, ?string}> */
+    public static function typed(): array
+    {
+        return [
+            ["1 EVEN Civil baptism MARTIN, Jean\n2 TYPE Civil baptism", 'EVEN', 'Civil baptism', null, null],
+            ["1 EVEN Choked on a bone\n2 TYPE Cause Of Death", 'EVEN', 'Cause Of Death', 'Choked on a bone', null],
+            ["1 EVEN\n2 TYPE Separation", 'EVEN', 'Separation', null, null],
+            ["1 FACT 180 cm\n2 TYPE Height", 'FACT', 'Height', '180 cm', null],
+            ["1 EVEN 1 Main street\n2 TYPE Residence\n2 PLAC Town-A", 'RESI', null, null, '1 Main street'],
+            ["1 _MILT Navy\n2 TYPE Military Service", '_MILT', null, 'Military Service : Navy', null],
+            ['1 OCCU Engineer', 'OCCU', null, 'Engineer', null],
+        ];
+    }
+
     // The events telling nothing to a reader: the id of a merged record, a residence without place, address nor source, a kind not kept
     #[DataProvider('leftOut')]
     public function testAnEventTellingNothingIsLeftOut(string $record): void

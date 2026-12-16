@@ -32,7 +32,7 @@ class TreeHistory
     ) {
     }
 
-    // The history of a person and of the unions they founded, with the transcriptions of their documents, the latest day first
+    // The history of a person and of the unions they founded, with the transcriptions of their documents, the latest day first, a day known exactly and one known as an upper bound told under their date alone
     /** @return list<array{day: \DateTimeImmutable, exact: bool, entries: list<HistoryEntry>}> */
     public function of(Person $person): array
     {
@@ -53,12 +53,41 @@ class TreeHistory
 
         $days = [];
         foreach ($entries as $entry) {
-            $key = self::dayKey($entry->getDay(), $entry->isExact());
+            $key = $entry->getDay()->format('Y-m-d');
             $days[$key] ??= ['day' => $entry->getDay(), 'exact' => $entry->isExact(), 'entries' => []];
             $days[$key]['entries'][] = $entry;
         }
 
         return array_values($days);
+    }
+
+    // The paths of the documents these days of a history added, changed or transcribed, by their id, those still in the tree
+    /**
+     * @param list<array{entries: list<HistoryEntry>}> $days
+     *
+     * @return array<string, string>
+     */
+    public function documents(array $days): array
+    {
+        $xrefs = [];
+        foreach ($days as $day) {
+            foreach ($day['entries'] as $entry) {
+                if (HistoryEntry::MEDIA === $entry->getKind() || HistoryEntry::TRANSCRIPTION === $entry->getKind()) {
+                    $xrefs[] = HistoryEntry::MEDIA === $entry->getKind() ? (string) $entry->getDetail() : $entry->getXref();
+                }
+            }
+        }
+        if ([] === $xrefs) {
+            return [];
+        }
+
+        /** @var list<array{xref: string, path: string}> $media */
+        $media = $this->entityManager->createQueryBuilder()
+            ->select('m.xref', 'm.path')->from(Media::class, 'm')->where('m.xref IN (:xrefs)')
+            ->setParameter('xrefs', array_values(array_unique($xrefs)))
+            ->getQuery()->getArrayResult();
+
+        return array_column($media, 'path', 'xref');
     }
 
     // The history of the whole tree, the latest day first: the people added, those whose sheet or unions changed and those removed, each by their id and name, the ids of those added still in the tree, and the photos and documents added; $limit days at most

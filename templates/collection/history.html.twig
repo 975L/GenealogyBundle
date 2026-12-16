@@ -1,20 +1,21 @@
-{# Item of the "genealogy.history" source: a day, the news written then, and what the imports brought, each group of people folded under its count, linked to their sheets #}
+{# Item of the "genealogy.history" source: a date in its column, beside the news written then and what the imports brought, each group of people folded under its count, linked to their sheets #}
 {% trans_default_domain 'genealogy' %}
-{% set when = date|format_date('long') %}
 <div class="genealogy-history__day">
-    <p class="genealogy-history__date"><strong>{{ exact ? when : 'label.genealogy_history_before'|trans({'%date%': when}) }}</strong></p>
-    {% for item in news %}
-        <p class="genealogy-history__entry">{% if item.url %}<a href="{{ item.url }}">{{ item.content }}</a>{% else %}{{ item.content }}{% endif %}</p>
-    {% endfor %}
-    {% for group, people in {added: added, changed: changed, removed: removed} %}
-        {% if people is not empty %}
-            <details class="genealogy-history__entry genealogy-history__entry--{{ group }}">
-                <summary>{{ ('label.genealogy_history_people_' ~ group)|trans({'%count%': people|length}) }}</summary>
-                {% for person in people %}{% if person.url %}<a href="{{ person.url }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}{{ not loop.last ? ', ' }}{% endfor %}
-            </details>
+    <p class="genealogy-history__date"><strong>{{ date|format_date('short') }}</strong></p>
+    <div class="genealogy-history__brought">
+        {% for item in news %}
+            <p class="genealogy-history__entry">{% if item.url %}<a href="{{ item.url }}">{{ item.content }}</a>{% else %}{{ item.content }}{% endif %}</p>
+        {% endfor %}
+        {% for group, people in {added: added, changed: changed, removed: removed} %}
+            {% if people is not empty %}
+                <details class="genealogy-history__entry genealogy-history__entry--{{ group }}">
+                    <summary>{{ ('label.genealogy_history_people_' ~ group)|trans({'%count%': people|length}) }}</summary>
+                    {% for person in people %}{% if person.url %}<a href="{{ person.url }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}{{ not loop.last ? ', ' }}{% endfor %}
+                </details>
+            {% endif %}
+        {% endfor %}
+        {% if media > 0 %}
+            <p class="genealogy-history__entry genealogy-history__entry--added">{{ 'label.genealogy_history_media_added'|trans({'%count%': media}) }}</p>
         {% endif %}
-    {% endfor %}
-    {% if media > 0 %}
-        <p class="genealogy-history__entry genealogy-history__entry--added">{{ 'label.genealogy_history_media_added'|trans({'%count%': media}) }}</p>
-    {% endif %}
+    </div>
 </div>

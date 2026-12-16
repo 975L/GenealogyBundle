@@ -312,7 +312,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         return $this->documentLibrary->transcriptionOf($media->getPath()) ?? (trim((string) $media->getNote()) ?: null);
     }
 
-    /** @return array{kind: string, date: ?string, place: ?string, address: ?string, value: ?string, sources: list<array{source: string, title: ?string, page: ?string, note: ?string}>} */
+    /** @return array{kind: string, date: ?string, place: ?string, address: ?string, type: ?string, value: ?string, sources: list<array{source: string, title: ?string, page: ?string, note: ?string}>} */
     private function event(Event $event): array
     {
         return [
@@ -320,6 +320,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
             'date' => null !== $event->getDateRaw() ? $this->genealogyExtension->date($event, 'en') : null,
             'place' => $event->getPlace()?->getName(),
             'address' => $event->getAddress(),
+            'type' => $event->getType(),
             'value' => $event->getValue(),
             'sources' => $this->citations($event->getCitations()),
         ];

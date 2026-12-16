@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Entity\Account;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Service\GedcomStore;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -22,7 +23,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Draws ahead the book and the previews of every person of the tree, the members' own first, since a member explores the sheets of the others too: each sheet shows them and opens the book at once after an import; run again, it only draws what the tree changed, and a run overtaken by a newer import stops for the next one
+// Draws ahead the book and the previews of every person of the tree, the members' own first, since a member explores the sheets of the others too: each sheet shows them and opens the book at once after an import; run again, it only draws what the tree changed, and a run overtaken by a newer import, or by a GEDCOM dropped in the inbox, stops for the next one
 #[AsCommand(
     name: 'c975l:genealogy:books',
     description: 'Draws the books and the previews of every person of the tree whose tree changed, the members\' people first'
@@ -33,6 +34,7 @@ class BooksCommand extends Command
         private readonly EntityManagerInterface $entityManager,
         private readonly BookStore $bookStore,
         private readonly PreviewStore $previewStore,
+        private readonly GedcomStore $gedcomStore,
     ) {
         parent::__construct();
     }
@@ -47,9 +49,9 @@ class BooksCommand extends Command
         $failed = [];
         $done = 0;
         foreach ($io->progressIterate($xrefs) as $xref) {
-            // A newer import overtakes this run: the next one draws its tree, keeping the books it leaves unchanged
-            if ($import !== $this->lastImport()) {
-                $io->note('A newer import arrived, the remaining books are left to the next run.');
+            // A newer import, or a GEDCOM dropped that the scheduler imports only once this run ends, overtakes it: the next one draws its tree, keeping the books it leaves unchanged
+            if ($import !== $this->lastImport() || null !== $this->gedcomStore->getDropped()) {
+                $io->note('A newer tree arrived, the remaining books are left to the next run.');
 
                 break;
             }
