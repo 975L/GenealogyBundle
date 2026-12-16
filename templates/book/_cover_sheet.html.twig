@@ -10,7 +10,6 @@
                 <div class="cover-sheet__details">{{ sheet.person|genealogy_details }}</div>
                 <div class="cover-sheet__url"><a href="{{ sheet.url }}">{{ sheet.url }}</a></div>
             </td>
-            {% if sheet.portrait %}<td class="cover-sheet__picture"><img src="{{ sheet.portrait }}" alt=""></td>{% endif %}
             <td class="cover-sheet__code"><img src="{{ sheet.qrCode }}" alt=""></td>
         </tr>
     </table>

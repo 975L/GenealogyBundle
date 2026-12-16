@@ -62,6 +62,10 @@
                 <source>narration.guided_step_genealogy_fact_content</source>
                 <target>Tell the fact.</target>
             </trans-unit>
+            <trans-unit id="8najZvi">
+                <source>narration.guided_step_genealogy_fact_hidden</source>
+                <target>Hide it if it is not worth telling.</target>
+            </trans-unit>
             <trans-unit id="yxZD7lz">
                 <source>narration.guided_step_genealogy_fact_open</source>
                 <target>Open Notable facts, in the Genealogy section, then add a fact.</target>

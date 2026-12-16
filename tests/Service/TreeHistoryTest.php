@@ -94,6 +94,35 @@ class TreeHistoryTest extends TestCase
         $this->assertNull($history->arrival([]));
     }
 
+    // The whole tree day after day: the people added and removed by the name written, the sheets changed by their own or their union's details, the documents added counted once
+    public function testTheHistoryOfTheWholeTree(): void
+    {
+        $this->entry('I3', HistoryEntry::RECORD, '2030-01-01', true, HistoryAction::Added);
+        $this->entry('I998', HistoryEntry::RECORD, '2030-01-01', true, HistoryAction::Removed);
+        $this->entry('I3', 'name', '2030-01-01');
+        $this->entry('I8', 'name', '2030-01-01');
+        $this->entry('F1', HistoryEntry::EVENT, '2030-01-01');
+        $this->entityManager->persist(new HistoryEntry('I9', HistoryEntry::MEDIA, 'O5', HistoryAction::Added, null, ['item-1'], new \DateTimeImmutable('2030-01-01')));
+        $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::MEDIA, 'O5', HistoryAction::Added, null, ['item-1'], new \DateTimeImmutable('2030-01-01')));
+        $this->entry('I8', 'name', '2030-01-01', false);
+        // A media record arriving is no person, a day bringing nothing else told by none
+        $this->entityManager->persist(new HistoryEntry('O5', HistoryEntry::RECORD, 'OBJE', HistoryAction::Added, null, ['item-1'], new \DateTimeImmutable('2030-01-01')));
+        $this->entityManager->persist(new HistoryEntry('O6', HistoryEntry::RECORD, 'OBJE', HistoryAction::Added, null, ['item-2'], new \DateTimeImmutable('2031-01-01')));
+        $this->entityManager->flush();
+
+        $days = $this->history()->days(2);
+        $this->assertCount(2, $days);
+        $this->assertSame(['2030-01-01', true], [$days[0]['day']->format('Y-m-d'), $days[0]['exact']]);
+        $this->assertSame(['I3' => 'after'], $days[0]['added']);
+        $this->assertSame(['I3'], $days[0]['present']);
+        $this->assertSame(['I998' => 'before'], $days[0]['removed']);
+        $this->assertEqualsCanonicalizing(['I6', 'I7', 'I8', 'I9'], array_keys($days[0]['changed']));
+        $this->assertSame($this->person('I8')->getFullName(), $days[0]['changed']['I8']);
+        $this->assertSame(1, $days[0]['media']);
+        $this->assertSame(['2030-01-01', false], [$days[1]['day']->format('Y-m-d'), $days[1]['exact']]);
+        $this->assertNotEmpty($this->history()->days());
+    }
+
     public function testTheValuesInWords(): void
     {
         $extension = new HistoryExtension($this->history(), new GenealogyExtension(TestTwig::translator()));

@@ -105,9 +105,7 @@ final class TestTwig
     public static function coverSheet(EntityManagerInterface $entityManager, ?MediaFiles $mediaFiles = null): CoverSheet
     {
         $mediaFiles ??= new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
-        $thumbnailStore = new ThumbnailStore($mediaFiles, sys_get_temp_dir() . '/genealogy-none/thumbnails');
-
-        return new CoverSheet(self::personRecords($entityManager), $thumbnailStore, new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter())), self::urlGenerator(), self::create($mediaFiles, $entityManager), self::pdfGenerator());
+        return new CoverSheet(self::personRecords($entityManager), new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter())), self::urlGenerator(), self::create($mediaFiles, $entityManager), self::pdfGenerator());
     }
 
     // The records held of the people of the tree given

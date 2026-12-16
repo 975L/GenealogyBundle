@@ -14,19 +14,15 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\HistoryAction;
-use c975L\GenealogyBundle\Gedcom\GedcomImporter;
-use c975L\GenealogyBundle\Gedcom\GedcomParser;
 use c975L\GenealogyBundle\Gedcom\GedzipReader;
-use c975L\GenealogyBundle\Gedcom\HistoryRecorder;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
-use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
-use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
+use c975L\GenealogyBundle\Tests\Fixtures\TestImporter;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
@@ -62,7 +58,7 @@ class GedcomStoreTest extends TestCase
 
             return true;
         });
-        $this->store = new GedcomStore(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator(), new HistoryRecorder($this->entityManager)), $this->lockFactory, new TreeCacheInvalidator($cache), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '-inbox');
+        $this->store = new GedcomStore(TestImporter::create($this->entityManager, $configService), $this->lockFactory, new TreeCacheInvalidator($cache), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '-inbox');
     }
 
     protected function tearDown(): void

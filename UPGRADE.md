@@ -1,5 +1,11 @@
 # Upgrade
 
+## v1.22.0
+
+- The columns `rule` and `hidden` are added to `genealogy_fact`: generate and run the migration, then import the tree again (`RecordMapper::VERSION` is 9, the last file being read once more: `php bin/console c975l:genealogy:import`, or the next file dropped) so that the facts are found.
+- An import no longer writes a news: the lines it wrote (« 12 people added to the tree… ») are now told by the history of the tree, to delete from the back office if a page shows both. A page listing the news may show `genealogy.history` instead, the news then among the days of the history.
+- `GedcomImporter` takes `FactDetector` instead of the translator, autowired.
+
 ## v1.20.0
 
 - The PDF of `private/medias/genealogy/prints` and their previews in `thumbnails` are kept in one sub-folder per kind, named after the id and the language (`prints/wheel/I1-fr-….pdf`, `prints/book/I1-….pdf`). Those already drawn are moved by themselves when the container is built, nothing being drawn again; a script reading these folders must look one level deeper.

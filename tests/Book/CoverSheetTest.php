@@ -97,9 +97,12 @@ class CoverSheetTest extends BookTestCase
     // The sheet names the person, gives the address of their page and its QR code, and opens the book after its cover
     public function testTheSheetAndTheBookOpeningWithIt(): void
     {
-        $this->attach('I1', 'Records/MartinLouis-ActeNaissance-I1.pdf');
+        $this->attach('I1', 'Records/MartinLouis-ActeNaissance-I1.pdf', 'Photos/Portrait.jpg');
         $tree = FamilyTree::load($this->entityManager, true);
         $html = TestTwig::coverSheet($this->entityManager)->html($this->person($tree, 'I1'), $tree);
+
+        // No portrait on the sheet, its QR code the only picture of its head
+        $this->assertSame(1, substr_count(strstr((string) strstr($html, 'class="cover-sheet__head"'), '</table>', true) ?: '', '<img'));
 
         $this->assertStringContainsString('<div class="cover-sheet__surname">MARTIN</div>', $html);
         $this->assertStringContainsString('https://example.test/genealogy_person/I1</a>', $html);

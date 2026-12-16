@@ -10,6 +10,10 @@
                 <source>label.genealogy_facts_latest_collection_source</source>
                 <target>Faits notables (date du dernier ajout)</target>
             </trans-unit>
+            <trans-unit id="Usx42zg">
+                <source>label.genealogy_history_collection_source</source>
+                <target>Historique de la généalogie</target>
+            </trans-unit>
             <trans-unit id="e0ozlrc">
                 <source>label.genealogy_news_collection_source</source>
                 <target>Nouveautés de la généalogie</target>

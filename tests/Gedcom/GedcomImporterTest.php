@@ -21,13 +21,10 @@ use c975L\GenealogyBundle\Entity\Place;
 use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Enum\Sex;
 use c975L\GenealogyBundle\Gedcom\GedcomImporter;
-use c975L\GenealogyBundle\Gedcom\GedcomParser;
-use c975L\GenealogyBundle\Gedcom\HistoryRecorder;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
-use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
-use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
+use c975L\GenealogyBundle\Tests\Fixtures\TestImporter;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
@@ -153,17 +150,12 @@ class GedcomImporterTest extends TestCase
         $this->assertCount(2, $this->entityManager->getRepository(Place::class)->findAll());
     }
 
-    // An import bringing people or documents announces them in a news of the day, one bringing nothing new adds none
-    public function testAnImportAnnouncesWhatItBrought(): void
+    // An import writes no news, the history of the tree telling what it brought
+    public function testAnImportWritesNoNews(): void
     {
         $this->importer->import($this->fixture());
-        $news = $this->entityManager->getRepository(NewsItem::class)->findAll();
-        $this->assertCount(1, $news);
-        $this->assertSame('4 personnes ajoutées à l\'arbre ; 2 photos et documents ajoutés', $news[0]->getContent());
-        $this->assertSame(new \DateTimeImmutable('today')->format('Y-m-d'), $news[0]->getDate()?->format('Y-m-d'));
 
-        $this->importer->import($this->fixture(), true);
-        $this->assertCount(1, $this->entityManager->getRepository(NewsItem::class)->findAll());
+        $this->assertSame([], $this->entityManager->getRepository(NewsItem::class)->findAll());
     }
 
     // A file holding nobody is refused before anything is touched, rather than removing the whole tree
@@ -241,7 +233,7 @@ class GedcomImporterTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('Other');
 
-        $this->assertFalse(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, TestTwig::translator(), new HistoryRecorder($this->entityManager))->import($this->fixture())->unchanged);
+        $this->assertFalse(TestImporter::create($this->entityManager, $configService)->import($this->fixture())->unchanged);
     }
 
     // A surname written only between slashes is kept when GIVN alone is given, and the other way round

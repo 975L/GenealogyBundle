@@ -22,8 +22,8 @@ use Symfony\Component\String\UnicodeString;
 // Writes one GEDCOM record onto its entity: names, events with their place and address, notes, the sources it cites, its links and associations, and the media it points to, the civil records among them tied to the event they tell (EventRecords). Only the tags below are read
 class RecordMapper
 {
-    // Raised when the mapper reads more of a file, so that the last file imported again is read anew rather than taken as unchanged
-    public const int VERSION = 8;
+    // Raised when the mapper reads more of a file, or the import draws more from it (FactDetector), so that the last file imported again is read anew rather than taken as unchanged
+    public const int VERSION = 9;
 
     // The events of a life the import keeps
     public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT', 'PROP', '_MILT', '_MDCL'];

@@ -17,7 +17,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 use function Symfony\Component\String\u;
 
-// One dated line of what was added to the genealogy, written on the back office or by an import that brought new people or documents
+// One dated announcement of what was added to the genealogy, written on the back office, the history of the tree telling what the imports brought
 #[ORM\Entity(repositoryClass: NewsItemRepository::class)]
 #[ORM\Table(name: 'genealogy_news_item')]
 class NewsItem implements \Stringable

@@ -75,6 +75,18 @@
   cursor: pointer;
 }
 
+.genealogy-history__day {
+  margin-top: 0.8em;
+}
+
+.genealogy-history__date {
+  margin: 0;
+}
+
+.genealogy-history__day summary {
+  cursor: pointer;
+}
+
 .genealogy-agenda__move {
   display: flex;
   flex-wrap: wrap;

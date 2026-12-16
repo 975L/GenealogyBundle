@@ -24,7 +24,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// The dated lines of what was added to the genealogy, written by the site's editors or by an import bringing new people or documents
+// The dated announcements of what was added to the genealogy, written by the site's editors, the history of the tree telling what the imports brought
 /** @extends AbstractCrudController<NewsItem> */
 class GenealogyNewsCrudController extends AbstractCrudController
 {

@@ -31,13 +31,26 @@ class FactMcpProviderTest extends BookTestCase
     {
         $provider = $this->provider();
         $fact = $provider->create('Henri MARTIN', ' item-1 ', '2026-01-31', 'I8');
-        $this->assertSame(['id' => 2, 'date' => '2026-01-31', 'person' => 'Henri MARTIN', 'xref' => 'I8', 'relationship' => null, 'content' => 'item-1'], $fact);
+        $this->assertSame(['id' => 2, 'date' => '2026-01-31', 'person' => 'Henri MARTIN', 'xref' => 'I8', 'relationship' => null, 'content' => 'item-1', 'rule' => null, 'hidden' => false], $fact);
 
         $edited = $provider->edit(2, content: 'item-2', xref: '');
         $this->assertSame('item-2', $edited['content']);
         $this->assertNull($edited['xref']);
         $this->assertSame(2, $provider->list()['total']);
         $this->assertSame('item-2', $provider->get(2)['content']);
+    }
+
+    // A hidden fact stays in the editors' list, flagged, and leaves the sheet
+    public function testAFactIsHiddenAndShownAgain(): void
+    {
+        $provider = $this->provider();
+        $this->assertTrue($provider->edit(1, hidden: true)['hidden']);
+        $this->assertSame(1, $provider->list()['total']);
+        $this->assertTrue($provider->list()['items'][0]['hidden']);
+        $this->assertSame(0, new FactFinder($this->entityManager)->count());
+
+        $this->assertFalse($provider->edit(1, hidden: false)['hidden']);
+        $this->assertSame(1, new FactFinder($this->entityManager)->count());
     }
 
     public function testAWrongDayIsRefused(): void

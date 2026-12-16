@@ -17,11 +17,7 @@ use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Source;
-use c975L\GenealogyBundle\Gedcom\GedcomImporter;
-use c975L\GenealogyBundle\Gedcom\GedcomParser;
 use c975L\GenealogyBundle\Gedcom\GedzipReader;
-use c975L\GenealogyBundle\Gedcom\HistoryRecorder;
-use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Mcp\GenealogyMcpProvider;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
@@ -38,6 +34,7 @@ use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\Entity\TestUser;
 use c975L\GenealogyBundle\Tests\Fixtures\RefusingGuardTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
+use c975L\GenealogyBundle\Tests\Fixtures\TestImporter;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use c975L\GenealogyBundle\Twig\GenealogyExtension;
 use Mcp\Server\Exception\ToolCallException;
@@ -196,7 +193,7 @@ class GenealogyMcpProviderTest extends BookTestCase
 
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('Medias');
-        $store = new GedcomStore(new GedcomImporter(new GedcomParser(), new RecordMapper(), $this->entityManager, $configService, $translator, new HistoryRecorder($this->entityManager)), new LockFactory(new InMemoryStore()), new TreeCacheInvalidator($this->createStub(TagAwareCacheInterface::class)), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '/inbox');
+        $store = new GedcomStore(TestImporter::create($this->entityManager, $configService), new LockFactory(new InMemoryStore()), new TreeCacheInvalidator($this->createStub(TagAwareCacheInterface::class)), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '/inbox');
 
         return new GenealogyMcpProvider($this->entityManager, new PersonSearch($this->entityManager), new SurnameIndex($this->entityManager), new PlaceDirectory($this->entityManager), new GenealogyExtension($translator), $guard ?? $this->createStub(McpGuard::class), new MediaPeople($this->entityManager), $store, new AncestorReliability($this->entityManager), new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator()), new DocumentLibrary(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TranscriptionIndex($this->entityManager)));
     }

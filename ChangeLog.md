@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.22.0
+
+Notable facts found by each import, history of the whole tree
+
+- Notable facts found by each import and written once (`FactDetector`): short life, unknown father, abandonment, old father, several unions, twins, centenarian, Republican calendar, union between close relatives (16/12/2026)
+- Facts hidden from the pages and the sheet, never found again by the next import (`Fact::isHidden()`, `fact_edit`) (16/12/2026)
+- Rule of a fact found shown on its screen and over MCP (`Fact::getRule()`) (16/12/2026)
+- History of the whole tree day after day, with the news among it (`TreeHistory::days()`, collection source `genealogy.history`, `genealogy_history_days`) (16/12/2026)
+- [BC-Break] News no longer written by an import, `GedcomImporter` taking `FactDetector` instead of the translator (16/12/2026)
+- Last file imported again once (`RecordMapper::VERSION` 9) (16/12/2026)
+- [BC-Break] Portrait left off the cover sheet, `CoverSheet` no longer taking `ThumbnailStore` (16/12/2026)
+
 ## v1.21.1
 
 Book drawing stopped by a newer import

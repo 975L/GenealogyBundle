@@ -15,10 +15,11 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A notable fact or story about a person of the tree, written on the site rather than in the genealogy software: kept by the person's id there, so that a new import keeps it and the sheet it belongs to is found again. Its content is private, only its date ever meant for a public page
+// A notable fact or story about a person of the tree, written on the site or found by an import (FactDetector), never in the genealogy software: kept by the person's id there, so that a new import keeps it and the sheet it belongs to is found again. Its content is private, only its date ever meant for a public page
 #[ORM\Entity(repositoryClass: FactRepository::class)]
 #[ORM\Table(name: 'genealogy_fact')]
 #[ORM\Index(name: 'genealogy_fact_xref', fields: ['xref'])]
+#[ORM\Index(name: 'genealogy_fact_rule', fields: ['rule', 'xref'])]
 class Fact implements \Stringable
 {
     #[ORM\Id]
@@ -47,6 +48,15 @@ class Fact implements \Stringable
     #[ORM\Column(type: Types::TEXT)]
     #[Assert\NotBlank]
     private ?string $content = null;
+
+    // The rule of FactDetector that found it, null for a fact written on the site: the import adds it once, never writes it again, and removes it when the tree no longer bears it out
+    #[ORM\Column(length: 30, nullable: true)]
+    #[Assert\Length(max: 30)]
+    private ?string $rule = null;
+
+    // Kept out of the pages and of the sheet, so that a fact found by an import and not worth telling is not found again by the next
+    #[ORM\Column(options: ['default' => false])]
+    private bool $hidden = false;
 
     public function __toString(): string
     {
@@ -114,6 +124,30 @@ class Fact implements \Stringable
     public function setContent(?string $content): static
     {
         $this->content = $content;
+
+        return $this;
+    }
+
+    public function getRule(): ?string
+    {
+        return $this->rule;
+    }
+
+    public function setRule(?string $rule): static
+    {
+        $this->rule = $rule;
+
+        return $this;
+    }
+
+    public function isHidden(): bool
+    {
+        return $this->hidden;
+    }
+
+    public function setHidden(bool $hidden): static
+    {
+        $this->hidden = $hidden;
 
         return $this;
     }

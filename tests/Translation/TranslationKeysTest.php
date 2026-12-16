@@ -17,6 +17,7 @@ use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\UnfoundRecord;
 use c975L\GenealogyBundle\Enum\HistoryAction;
+use c975L\GenealogyBundle\Gedcom\FactDetector;
 use c975L\GenealogyBundle\Gedcom\GedcomDate;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Management\GenealogyGuidedProjectProvider;
@@ -166,6 +167,14 @@ class TranslationKeysTest extends TestCase
         // The records the missing sources name by their kind (see MissingSources)
         foreach (UnfoundRecord::KINDS as $kind) {
             array_push($keys, 'missing_source.' . $kind, 'missing_source.kind_' . $kind);
+        }
+
+        // The rules of the facts an import finds, named on their screen (see GenealogyFactCrudController), and the groups of a day of the whole tree's history (see collection/history.html.twig)
+        foreach (FactDetector::RULES as $rule) {
+            $keys[] = 'label.genealogy_fact_rule_name_' . $rule;
+        }
+        foreach (['added', 'changed', 'removed'] as $group) {
+            $keys[] = 'label.genealogy_history_people_' . $group;
         }
 
         return $keys;

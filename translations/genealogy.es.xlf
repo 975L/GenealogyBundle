@@ -898,6 +898,10 @@
                 <source>description.guided_step_genealogy_fact_content</source>
                 <target>Cuéntelo en una o dos frases.</target>
             </trans-unit>
+            <trans-unit id="iKK1e5L">
+                <source>description.guided_step_genealogy_fact_hidden</source>
+                <target>Marque para mantener el hecho fuera de las páginas y de la ficha: así se aparta un hecho encontrado por la importación, que la siguiente no vuelve a crear.</target>
+            </trans-unit>
             <trans-unit id="iVoBhO8">
                 <source>description.guided_step_genealogy_fact_open</source>
                 <target>La pantalla de hechos se abre con un hecho fechado hoy.</target>
@@ -1402,6 +1406,10 @@
                 <source>label.genealogy_fact</source>
                 <target>Hecho</target>
             </trans-unit>
+            <trans-unit id="JsudU8.">
+                <source>label.genealogy_fact_abandoned_keywords</source>
+                <target>abandonad|expósit|inclusa</target>
+            </trans-unit>
             <trans-unit id="PEBQDvI">
                 <source>label.genealogy_fact_content</source>
                 <target>Hecho</target>
@@ -1409,6 +1417,14 @@
             <trans-unit id="XZHnHVv">
                 <source>label.genealogy_fact_date</source>
                 <target>Fecha</target>
+            </trans-unit>
+            <trans-unit id="7aIF89G">
+                <source>label.genealogy_fact_hidden</source>
+                <target>Oculto</target>
+            </trans-unit>
+            <trans-unit id="wqcI8Mz">
+                <source>label.genealogy_fact_hidden_help</source>
+                <target>Un hecho oculto no se muestra ni en las páginas ni en la ficha, y la importación no lo vuelve a crear.</target>
             </trans-unit>
             <trans-unit id="HqTzXlk">
                 <source>label.genealogy_fact_latest</source>
@@ -1429,6 +1445,90 @@
             <trans-unit id="g_OSBPC">
                 <source>label.genealogy_fact_relationship_label</source>
                 <target>Parentesco</target>
+            </trans-unit>
+            <trans-unit id="BOdcy9z">
+                <source>label.genealogy_fact_republican_date</source>
+                <target>%day% de %month% del año %year%</target>
+            </trans-unit>
+            <trans-unit id="4raJIUf">
+                <source>label.genealogy_fact_rule</source>
+                <target>Encontrado por la importación</target>
+            </trans-unit>
+            <trans-unit id="yJS7K1N">
+                <source>label.genealogy_fact_rule_centenarian</source>
+                <target>Centenario: %count% años</target>
+            </trans-unit>
+            <trans-unit id="esXPb1P">
+                <source>label.genealogy_fact_rule_half</source>
+                <target>(medio parentesco)</target>
+            </trans-unit>
+            <trans-unit id="9mPtXOg">
+                <source>label.genealogy_fact_rule_help</source>
+                <target>La regla que encontró este hecho: la importación siguiente no lo reescribe, y lo retira si el árbol ya no lo confirma.</target>
+            </trans-unit>
+            <trans-unit id="jRFNZhW">
+                <source>label.genealogy_fact_rule_implex</source>
+                <target>Unión entre parientes de sangre: %relation% de %name%</target>
+            </trans-unit>
+            <trans-unit id="zBtV398">
+                <source>label.genealogy_fact_rule_name_abandoned</source>
+                <target>Abandono</target>
+            </trans-unit>
+            <trans-unit id="bwcw2bX">
+                <source>label.genealogy_fact_rule_name_centenarian</source>
+                <target>Centenario</target>
+            </trans-unit>
+            <trans-unit id="XaLUBkC">
+                <source>label.genealogy_fact_rule_name_implex</source>
+                <target>Unión entre parientes</target>
+            </trans-unit>
+            <trans-unit id="TihhBkp">
+                <source>label.genealogy_fact_rule_name_old_father</source>
+                <target>Padre mayor</target>
+            </trans-unit>
+            <trans-unit id="nLLxxng">
+                <source>label.genealogy_fact_rule_name_republican</source>
+                <target>Calendario republicano</target>
+            </trans-unit>
+            <trans-unit id="j7gnv78">
+                <source>label.genealogy_fact_rule_name_short_life</source>
+                <target>Vida muy corta</target>
+            </trans-unit>
+            <trans-unit id="FkbhbY5">
+                <source>label.genealogy_fact_rule_name_twins</source>
+                <target>Gemelos</target>
+            </trans-unit>
+            <trans-unit id="HzR.V3a">
+                <source>label.genealogy_fact_rule_name_unions</source>
+                <target>Varias uniones</target>
+            </trans-unit>
+            <trans-unit id="beyOj3l">
+                <source>label.genealogy_fact_rule_name_unknown_father</source>
+                <target>Padre desconocido</target>
+            </trans-unit>
+            <trans-unit id="rA4Gz5I">
+                <source>label.genealogy_fact_rule_old_father</source>
+                <target>Padre de %count% años al nacer</target>
+            </trans-unit>
+            <trans-unit id="kvaenOu">
+                <source>label.genealogy_fact_rule_republican</source>
+                <target>Nacimiento bajo el calendario republicano francés: %date%</target>
+            </trans-unit>
+            <trans-unit id="4W.A4ge">
+                <source>label.genealogy_fact_rule_short_life</source>
+                <target>{0}Fallecimiento el día de su nacimiento|{1}Un solo día de vida|]1,Inf[%count% días de vida</target>
+            </trans-unit>
+            <trans-unit id="ORddWaz">
+                <source>label.genealogy_fact_rule_twins</source>
+                <target>Nacimiento el mismo día que %names%</target>
+            </trans-unit>
+            <trans-unit id="H2m5gd8">
+                <source>label.genealogy_fact_rule_unions</source>
+                <target>%count% uniones</target>
+            </trans-unit>
+            <trans-unit id=".GjpDKT">
+                <source>label.genealogy_fact_rule_unknown_father</source>
+                <target>Padre desconocido</target>
             </trans-unit>
             <trans-unit id="k2Oz1YS">
                 <source>label.genealogy_fact_xref</source>
@@ -1542,9 +1642,25 @@
                 <source>label.genealogy_history_kind_union</source>
                 <target>Unión</target>
             </trans-unit>
+            <trans-unit id="5mBjm_3">
+                <source>label.genealogy_history_media_added</source>
+                <target>{1}Una foto o documento añadido|]1,Inf[%count% fotos y documentos añadidos</target>
+            </trans-unit>
             <trans-unit id="qRYByd5">
                 <source>label.genealogy_history_more</source>
                 <target>Ver todo el historial</target>
+            </trans-unit>
+            <trans-unit id="oDLGptC">
+                <source>label.genealogy_history_people_added</source>
+                <target>{1}Una persona añadida|]1,Inf[%count% personas añadidas</target>
+            </trans-unit>
+            <trans-unit id="6xoG7tW">
+                <source>label.genealogy_history_people_changed</source>
+                <target>{1}Una ficha completada o corregida|]1,Inf[%count% fichas completadas o corregidas</target>
+            </trans-unit>
+            <trans-unit id="4E4YxKv">
+                <source>label.genealogy_history_people_removed</source>
+                <target>{1}Una persona retirada|]1,Inf[%count% personas retiradas</target>
             </trans-unit>
             <trans-unit id="HQEpWlu">
                 <source>label.genealogy_implex_pdf</source>
@@ -1625,14 +1741,6 @@
             <trans-unit id="KhLSEx0">
                 <source>label.genealogy_news_date</source>
                 <target>Fecha</target>
-            </trans-unit>
-            <trans-unit id="imxuEq4">
-                <source>label.genealogy_news_import_media</source>
-                <target>{1}Una foto o documento añadido|]1,Inf[%count% fotos y documentos añadidos</target>
-            </trans-unit>
-            <trans-unit id="EzeVEvD">
-                <source>label.genealogy_news_import_people</source>
-                <target>{1}Una persona añadida al árbol|]1,Inf[%count% personas añadidas al árbol</target>
             </trans-unit>
             <trans-unit id="HUp61YQ">
                 <source>label.genealogy_news_item</source>
@@ -2030,6 +2138,10 @@
                 <source>label.guided_step_genealogy_fact_content</source>
                 <target>El hecho</target>
             </trans-unit>
+            <trans-unit id="cbgUlmG">
+                <source>label.guided_step_genealogy_fact_hidden</source>
+                <target>Ocultar</target>
+            </trans-unit>
             <trans-unit id="U4Qf1ps">
                 <source>label.guided_step_genealogy_fact_open</source>
                 <target>Un nuevo hecho</target>
@@ -2096,7 +2208,7 @@
             </trans-unit>
             <trans-unit id="fKerM00">
                 <source>label.info_genealogy_facts</source>
-                <target>Los hechos e historias de las personas del árbol, escritos aquí en lugar de en el programa de genealogía: se muestran en su ficha.</target>
+                <target>Los hechos e historias de las personas del árbol, escritos aquí o encontrados por cada importación (vida muy corta, padre desconocido, gemelos, centenario...): se muestran en su ficha. Oculte un hecho encontrado que no merezca contarse.</target>
             </trans-unit>
             <trans-unit id="vV9ypzW">
                 <source>label.info_genealogy_gedcom</source>
@@ -2104,7 +2216,7 @@
             </trans-unit>
             <trans-unit id="VkWnSUZ">
                 <source>label.info_genealogy_news</source>
-                <target>Lo que se añadió a la genealogía, una línea fechada por adición: una importación que trae personas o documentos nuevos añade la suya.</target>
+                <target>Sus anuncios sobre la genealogía, una línea fechada cada uno: la página del historial los intercala con lo que las importaciones añadieron, cambiaron o retiraron.</target>
             </trans-unit>
             <trans-unit id="0z7LYEW">
                 <source>label.info_genealogy_unfound_records</source>

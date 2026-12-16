@@ -12,7 +12,6 @@ namespace c975L\GenealogyBundle\Book;
 
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
-use c975L\GenealogyBundle\Media\ThumbnailStore;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 use c975L\UiBundle\Model\QrCodeOptions;
 use c975L\UiBundle\Service\QrCodeGenerator;
@@ -24,7 +23,6 @@ class CoverSheet
 {
     public function __construct(
         private readonly PersonRecords $personRecords,
-        private readonly ThumbnailStore $thumbnailStore,
         private readonly QrCodeGenerator $qrCodeGenerator,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly Environment $twig,
@@ -58,21 +56,10 @@ class CoverSheet
             'person' => $person,
             'url' => $url,
             'qrCode' => self::inline($qrCode->mimeType, $qrCode->content),
-            'portrait' => $this->portrait($records['photos']),
             'unions' => self::unions($person, $tree),
             'trades' => self::trades($person),
             ...$records,
         ];
-    }
-
-    // The photo named a portrait and showing nobody else, inlined, null when there is none
-    /** @param list<array<string, mixed>> $photos */
-    private function portrait(array $photos): ?string
-    {
-        $portrait = array_find($photos, static fn (array $photo): bool => [] === $photo['people'] && str_contains(mb_strtolower($photo['title']), 'portrait'));
-        $thumbnail = null !== $portrait ? $this->thumbnailStore->get($portrait['paths'][0], ThumbnailStore::FOR_BOOK) : null;
-
-        return null !== $thumbnail ? self::inline('image/jpeg', (string) file_get_contents($thumbnail)) : null;
     }
 
     // The unions in the order of their marriages, those without a date last

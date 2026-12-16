@@ -41,7 +41,17 @@ class HistoryMcpProviderTest extends TestCase
         $this->assertSame(['2025-06-07', '2024-05-18'], array_column($days, 'day'));
         $this->assertTrue($days[0]['exact']);
         $this->assertSame(['record' => 'I8', 'action' => 'added', 'kind' => 'record', 'detail' => 'INDI', 'before' => null, 'after' => ['Henri MARTIN']], $days[1]['entries'][0]);
-        $this->assertSame(['genealogy_history'], array_column(iterator_to_array($this->provider()->getMcpTools(), false), 'name'));
+        $this->assertSame(['genealogy_history', 'genealogy_history_days'], array_column(iterator_to_array($this->provider()->getMcpTools(), false), 'name'));
+    }
+
+    // The whole tree day after day, the days asked at most
+    public function testTheHistoryOfTheTree(): void
+    {
+        $days = $this->provider()->days(1);
+
+        $this->assertCount(1, $days);
+        $this->assertSame(['day', 'exact', 'added', 'present', 'removed', 'changed', 'media'], array_keys($days[0]));
+        $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}$/', $days[0]['day']);
     }
 
     public function testSomeoneUnknownHasNoHistory(): void

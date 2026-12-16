@@ -48,7 +48,7 @@ class GenealogyGuidedProjectProviderTest extends TestCase
         $this->assertSame([
             'genealogy-gedcom' => ['#gedcom_import_file', 'form[name="gedcom_import"] button[type="submit"]'],
             'genealogy-account' => ['#Account_userId + .ts-wrapper', '#Account_xref + .ts-wrapper', 'button.action-saveAndReturn'],
-            'genealogy-fact' => ['#Fact_person', '#Fact_xref + .ts-wrapper', '#Fact_content', 'button.action-saveAndReturn'],
+            'genealogy-fact' => ['#Fact_person', '#Fact_xref + .ts-wrapper', '#Fact_content', '#Fact_hidden', 'button.action-saveAndReturn'],
             'genealogy-news' => ['#NewsItem_content', '#NewsItem_url', 'button.action-saveAndReturn'],
             'genealogy-book-cover' => ['#SharedBlock_name', '[data-ui-sort-group="block"]:not([data-ui-move-target])', 'button.action-saveAndReturn'],
             'genealogy-prepare' => ['form[action$="/genealogy/prepare"] button'],

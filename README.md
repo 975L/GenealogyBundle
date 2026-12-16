@@ -27,8 +27,8 @@
 - The header of the file (the submitter's address, phone, email) never read; the address of an event read for the members only, its city becoming its place when no `PLAC` names one
 - Person sheets, a « My sheet » block leading each member to theirs, an ancestor wheel, trees of all the ancestors, all the descendants or both, and a printable book per person, with their sources, photos and records with their transcriptions
 - A search of the people, a tree around each person drawn on the site, and a yearly calendar of the births, marriages and deaths for an agenda application
-- Facts and stories about the people, written on the site, shown on their sheet
-- News of what was added to the genealogy, one written by each import that brings new people or documents
+- Facts and stories about the people, written on the site or found by each import (a very short life, an unknown father, twins, a centenarian...), shown on their sheet
+- The history of the whole tree day after day, with the news written on the site among what the imports brought
 - A people search block and the members' pages offered to menus and cards, to compose the members' home page
 
 ## Quick start
@@ -101,10 +101,10 @@ Add GenealogyBundle on top of the shared [CoreBundle](https://github.com/975L/Co
 - The history of each person on their sheet: what every import added, changed or removed (`HistoryRecorder`, `HistoryEntry`), see [history](#history)
 - The whole tree in 3D around a person (`/arbre-3d/{xref}`), opened from every sheet: their ancestors on a cone above, each at the angle of their Sosa number, their descendants below, a generation by level, men as cubes and women as spheres, coloured by the branches of their eight great-grandparents or by sex; every name shown as the camera comes near, a person found by name, a branch singled out, the view moved by the arrows, the tree and its tools put full screen, and the tree laid out again around anyone; drawn in the browser by 3d-force-graph and three.js, which the bundle serves itself (`config/vendor-assets.json`, `bin/vendor-assets.sh`)
 - A calendar of the births, marriages and deaths of a known day, every year, for an agenda application to subscribe to (`/agenda/{token}.ics`, `TreeCalendar`)
-- Facts (`Fact`): notable facts and stories written on the back office about a person, kept by their id in the genealogy software, shown on their sheet, offered to UiBundle's « collection » block whole (`genealogy.facts`) or as the date of the latest (`genealogy.facts_latest`)
-- News (`NewsItem`): dated lines of what was added to the genealogy, written on the back office or by an import bringing new people or documents, offered to UiBundle's « collection » block (`genealogy.news`)
+- Facts (`Fact`): notable facts and stories written on the back office about a person or found by each import (`FactDetector`), kept by their id in the genealogy software, shown on their sheet, offered to UiBundle's « collection » block whole (`genealogy.facts`) or as the date of the latest (`genealogy.facts_latest`)
+- News (`NewsItem`): dated lines written on the back office, offered to UiBundle's « collection » block alone (`genealogy.news`) or among the history of the whole tree (`genealogy.history`)
 - Block « Search in the tree » (`genealogy_search`) and the members' pages (Explore, surnames, places, search, agenda, documents, missing sources, unions between relatives) offered as targets of menus and cards (`LinkableRouteProviderInterface`)
-- MCP tools (ConfigBundle's `McpToolProviderInterface`): the people searched and read, the media listed with their transcriptions and people, the last import, the history of a person, the ties between accounts and sheets read and written, the facts and the news listed, read, added and written, the documents and the saves read
+- MCP tools (ConfigBundle's `McpToolProviderInterface`): the people searched and read, the media listed with their transcriptions and people, the last import, the history of a person and of the whole tree, the ties between accounts and sheets read and written, the facts listed, read, added, written and hidden, the news listed, read, added and written, the documents and the saves read
 - The media files served to members from a folder outside the public one, their thumbnails drawn once by Imagick and kept under the fingerprint of their file, see [media and thumbnails](#media-and-thumbnails)
 - The documents of the media folder browsed by folder and searched by name or transcription, with their transcription and people, and the saves of the genealogy software downloaded, see [documents](#documents)
 - A demo dataset (UiBundle's `DemoFixtureProviderInterface`): a fictional family over four generations, read from `config/demo/tree.ged` the way a real GEDCOM is imported
@@ -190,7 +190,7 @@ The history starts by itself with the first import after the update, the same fi
 
 A later file giving more of these days sets those still unknown, and moves back the arrival of a person or a family the file says was created earlier: two records merged in the software that keeps the later one, an export script then telling the earliest creation of what it holds. Gramps exports none of them, though it holds them: an export script of one's own may write `_CREA` from its handles.
 
-The sheet shows the history under the documents, the latest five days then the others unfolded, a note or a transcription by its latest version alone, one removed without its words (kept for the MCP tool). The cursor of the interactive tree and wheel (`public/js/cursor.js`, reading the `data-added` the function `genealogy_arrival(people)` writes) appears once the history knows at least two days of arrival among the people drawn; those whose day is unknown are shown all along. A chart grows from its person: each thing it draws appears once the last of the people leading from it to that person joined the tree (`AncestorTree::line()`, the `line` of each box, link and union of `HourglassLayout`), a relative added before the person waiting for them. Nothing is ever restored from the history: the tree is changed in the software.
+The sheet shows the history under the documents, the latest five days then the others unfolded, a note or a transcription by its latest version alone, one removed without its words (kept for the MCP tool). The history of the whole tree (`TreeHistory::days()`) is offered to UiBundle's « collection » block, source `genealogy.history`, for a members' page as it names the people of the tree: one item a day, the latest first, the news written that day, then the people added, the sheets completed or corrected (a union's change counting for both spouses) and the people removed, each group folded under its count and linked to the sheets, and the photos and documents added counted; the items are cached under the tags of the tree and of the news. The cursor of the interactive tree and wheel (`public/js/cursor.js`, reading the `data-added` the function `genealogy_arrival(people)` writes) appears once the history knows at least two days of arrival among the people drawn; those whose day is unknown are shown all along. A chart grows from its person: each thing it draws appears once the last of the people leading from it to that person joined the tree (`AncestorTree::line()`, the `line` of each box, link and union of `HourglassLayout`), a relative added before the person waiting for them. Nothing is ever restored from the history: the tree is changed in the software.
 
 ## What is read
 
@@ -291,11 +291,27 @@ The section « Statistics » of « Explore » works out the figures of the whole
 
 A fact (`Fact`, back office › Genealogy › Notable facts, `site-role-editor`) tells something about a person: the name as it is to show, the person's id in the genealogy software, the fact itself, and how they relate to the root of the tree. Written on the site rather than in the genealogy software, it is kept from one import to the next by that id.
 
-It shows on the person's sheet (« Stories »). A page composed in the back office shows them with UiBundle's « collection » block: `genealogy.facts` for a members' page, `genealogy.facts_latest` (the date alone) for a public one. `FactCacheListener` drops the `genealogy_facts` cache tag at each change.
+Each import also finds facts by itself (`FactDetector`, run once the tree is flushed), told in the site's default language, each named by its rule (`Fact::getRule()`, shown on the screen):
+
+| Rule | Case | Told |
+|---|---|---|
+| `short_life` | birth and death days both known, 30 days apart at most | « 3 days of life » |
+| `unknown_father` | a dead person whose parents are a mother alone (a living one may have a father kept private) | « Father unknown » |
+| `abandoned` | a note naming an abandonment, by the words of `label.genealogy_fact_abandoned_keywords` | the note itself |
+| `old_father` | a father aged 60 or more at the birth | « Father aged 62 at the birth » |
+| `unions` | three unions or more with a known spouse | « 3 unions » |
+| `twins` | brothers and sisters born the very same day | « Born the same day as … » |
+| `centenarian` | a life of 100 years or more, both dates plain | « Centenarian: 100 years » |
+| `republican` | a birth in France between 24 November 1793 and 31 December 1805 | « Born under the French Republican calendar: 3 brumaire year XII » |
+| `implex` | spouses related by blood up to first cousins (civil degree 4), told on the husband with both named | « Union between blood relatives: the first cousin of … » |
+
+A qualified or partial date (« about », a year alone where a day is needed) tells nothing. A fact found is added once, dated the day its person joined the tree (or today when the history does not know it); the next imports never write it again, so that an editor may complete it, and remove it when the tree no longer bears it out. A fact not worth telling is hidden (`Fact::isHidden()`), not deleted, the next import then leaving it hidden. `RecordMapper::VERSION` was raised for the first import after the update to find them on an unchanged file.
+
+It shows on the person's sheet (« Stories »), unless hidden. A page composed in the back office shows them with UiBundle's « collection » block: `genealogy.facts` for a members' page, `genealogy.facts_latest` (the date alone) for a public one. `FactCacheListener` drops the `genealogy_facts` cache tag at each change.
 
 ## News
 
-A news (`NewsItem`, back office › Genealogy › News, `site-role-editor`) is one dated line of what was added to the genealogy, with an optional link to where it is seen. An import that brings new people or documents writes its own, dated of the day (« 12 people added to the tree ; 3 photos and documents added »); one bringing nothing new writes none. A page shows them with UiBundle's « collection » block, source `genealogy.news`, the latest first; `NewsCacheListener` drops the `genealogy_news` cache tag at each change.
+A news (`NewsItem`, back office › Genealogy › News, `site-role-editor`) is one dated line written on the site, an announcement of what was added to the genealogy or to the site, with an optional link to where it is seen; an import writes none, the history of the tree telling what it brought. A page shows them with UiBundle's « collection » block, source `genealogy.news` alone, or `genealogy.history` among the days of the [history](#history), the latest first; `NewsCacheListener` drops the `genealogy_news` cache tag at each change.
 
 ## Home page blocks
 
@@ -306,7 +322,7 @@ The members' home page is composed in the back office from what the bundle offer
 - the block « Missing sources » (`genealogy_missing_sources`), see [missing sources](#missing-sources);
 - the blocks « Documents » (`genealogy_documents`), « Featured documents » (`genealogy_featured_documents`) and « Saves and exports » (`genealogy_exports`), see [documents](#documents);
 - the members' pages as targets of a card, a button or a menu link: Explore, surnames, places, search, agenda, documents, missing sources (`LinkableRouteProvider`);
-- the collection sources `genealogy.news` and `genealogy.facts`, named in the `ui` domain the bundle adds keys to.
+- the collection sources `genealogy.history`, `genealogy.news` and `genealogy.facts`, named in the `ui` domain the bundle adds keys to.
 
 ## Missing sources
 
@@ -348,9 +364,10 @@ The events are coloured by what they are, on the sheets, the places, the agenda 
 | `genealogy_kinship`, `genealogy_implexes`, `genealogy_ancestor_implexes`, `genealogy_ancestor_places`, `genealogy_statistics` | the kinship of two people with its common ancestors and lines, the unions of spouses already related by blood, how far a person's ancestors fold onto themselves by generation with the ancestors holding several Sosa numbers, the birthplaces of a person's ancestors by generation, the figures of the tree (`LineageMcpProvider`) | `site-role-editor` |
 | `genealogy_person_documents` | the addresses of a person's page, book, wheel, trees and their A4 sheets when needed, implexes of their ancestors, interactive tree and wheel, 3D tree, map of their ancestors, and zip of all their PDF, as the buttons of the sheet, with when each PDF already drawn was (`PrintMcpProvider`, `ChartCatalog`, `ChartStore::drawn()`) | `site-role-editor` |
 | `genealogy_history` | what the imports added to a person and to their unions, changed or removed, day after day (`HistoryMcpProvider`, `TreeHistory`) | `site-role-editor` |
+| `genealogy_history_days` | what the imports did to the whole tree, day after day: people added, sheets changed, people removed, documents added | `site-role-editor` |
 | `genealogy_prepare` | the whole preparation asked for the next scheduled run, as `c975l:genealogy:prepare --all` (`PreparationRequest`), with whether one is running | `site-role-admin` |
 | `missing_source_list`, `missing_source_unfound_list`, `missing_source_unfound_mark`, `missing_source_unfound_remove` | the records a generation of a person still misses, the nearest unless one is given, with the tie of their people and the count of every generation, and the records searched for in vain, listed, marked with a note and asked for again (`MissingSourceMcpProvider`) | `site-role-editor` |
-| `fact_list`, `fact_get`, `fact_create`, `fact_edit` | the facts, listed, read, added, written; deleting stays a human's | `site-role-editor` |
+| `fact_list`, `fact_get`, `fact_create`, `fact_edit` | the facts, hidden ones included, with the rule of the import that found them, listed, read, added, written and hidden; deleting stays a human's | `site-role-editor` |
 | `news_list`, `news_get`, `news_create`, `news_edit` | the news, listed, read, added, written; deleting stays a human's | `site-role-editor` |
 | `genealogy_document_list`, `genealogy_document_get`, `genealogy_export_list` | the folders of documents, their documents or those a name finds, a document with its transcription, the saves | `site-role-editor` |
 
@@ -398,9 +415,9 @@ A book not drawn yet answers a waiting page that reloads itself every second (`R
 
 ### Cover sheet
 
-`/personne/{xref}/page-de-garde` (`genealogy_cover_sheet`, `ROLE_USER`) hands over an A4 page to slip in front of someone's papers (`CoverSheet`, `book/_cover_sheet.html.twig`): their name, portrait, dates and id, the address of their page written and as a QR code, their parents, unions, children and trades, then their civil records, ticked when a file proves them and left to tick otherwise, and their other documents, each leading to its page. It opens the book after its cover, is in the zip and kept by `ChartStore` (kind `garde`) until the next import.
+`/personne/{xref}/page-de-garde` (`genealogy_cover_sheet`, `ROLE_USER`) hands over an A4 page to slip in front of someone's papers (`CoverSheet`, `book/_cover_sheet.html.twig`): their name, dates and id, the address of their page written and as a QR code, their parents, unions, children and trades, then their civil records, ticked when a file proves them and left to tick otherwise, and their other documents, each leading to its page. It opens the book after its cover, is in the zip and kept by `ChartStore` (kind `garde`) until the next import.
 
-`PersonRecords` sorts the files of a person through their names (`RecordName`): a name ending with ids (`SampleJohn-BirthRecord-I1.pdf`) belongs to the people it names alone, whoever else the tree attaches it to, and the record of a couple is kept with the first one named, the other's sheet saying so; the scans page after page and the PDF of one record are one entry. Which civil record a file is comes from its title or name, in English, French or Spanish (`MarriageRecord`, `Acte de naissance`, `PartidaBautismo`…), or from the only event citing it when the name says nothing (`scan-12.jpg`). The portrait is the photo named « Portrait » showing the person alone.
+`PersonRecords` sorts the files of a person through their names (`RecordName`): a name ending with ids (`SampleJohn-BirthRecord-I1.pdf`) belongs to the people it names alone, whoever else the tree attaches it to, and the record of a couple is kept with the first one named, the other's sheet saying so; the scans page after page and the PDF of one record are one entry. Which civil record a file is comes from its title or name, in English, French or Spanish (`MarriageRecord`, `Acte de naissance`, `PartidaBautismo`…), or from the only event citing it when the name says nothing (`scan-12.jpg`).
 
 `c975l:genealogy:cover-sheets <folder> [xref…]` writes the cover sheets of the people given, of everyone holding a civil record otherwise, in a folder, to print them in one go.
 
@@ -414,7 +431,7 @@ The bundle speaks English, French and Spanish in its `genealogy` domain, the nar
 | --- | --- |
 | Import the tree | open the screen, pick the file, import, read what it brought |
 | Tie an account to its sheet | add a tie, pick the account, pick the person, save |
-| Write a fact | add a fact, name the person, pick their sheet, tell the fact, save |
+| Write a fact | add a fact, name the person, pick their sheet, tell the fact, hide it if not worth telling, save |
 | Announce a news | add a news, say what was added, link where it is seen, save |
 | Compose the cover of the books | add a shared block, name it, add its text and pictures, save |
 | Prepare everything again after an update | open the dashboard, click « Prepare everything again », let the scheduled run draw |

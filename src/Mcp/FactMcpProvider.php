@@ -15,11 +15,12 @@ use c975L\ConfigBundle\Mcp\McpTool;
 use c975L\ConfigBundle\Mcp\McpToolProviderInterface;
 use c975L\GenealogyBundle\Entity\Fact;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Gedcom\FactDetector;
 use c975L\GenealogyBundle\Service\FactFinder;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 
-// The facts on the site's MCP endpoint, for an account that writes them on the back office: listed, read, added and written, deleting left to a human
+// The facts on the site's MCP endpoint, for an account that writes them on the back office: listed, read, added, written and hidden, deleting left to a human
 class FactMcpProvider implements McpToolProviderInterface
 {
     use McpInputTrait;
@@ -41,33 +42,33 @@ class FactMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'Facts are notable facts about the people of the tree, private to members and with no draft state, so a fact added or edited by an agent shows at once on the person\'s sheet, and its date on a public page showing the latest one, deleting one staying a human\'s, on the back office. A fact points to its person by their id in the genealogy software ("I0001"), found with genealogy_person_search.';
+        return 'Facts are notable facts about the people of the tree, private to members and with no draft state, so a fact added or edited by an agent shows at once on the person\'s sheet, and its date on a public page showing the latest one, deleting one staying a human\'s, on the back office. A fact points to its person by their id in the genealogy software ("I0001"), found with genealogy_person_search. Each import of the tree also finds facts by itself, named by their rule (' . implode(', ', FactDetector::RULES) . '): it adds them once, never writes them again and removes them when the tree no longer bears them out; a fact not worth telling is hidden rather than deleted, so that the next import does not find it again.';
     }
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('fact_list', 'Facts', 'The facts, the latest dated first, 50 a page: date, person, their id in the tree, relationship and content of each.', $this->list(...));
-        yield new McpTool('fact_get', 'Fact', 'A fact: date, person, their id in the tree, relationship and content.', $this->get(...));
+        yield new McpTool('fact_list', 'Facts', 'The facts, hidden ones included, the latest dated first, 50 a page: date, person, their id in the tree, relationship, content, the rule of the import that found it (null when written on the site) and whether it is hidden.', $this->list(...));
+        yield new McpTool('fact_get', 'Fact', 'A fact: date, person, their id in the tree, relationship, content, the rule of the import that found it and whether it is hidden.', $this->get(...));
         yield new McpTool('fact_create', 'Add a fact', 'Adds a fact, dated today unless a day is given. Facts have no draft state: it shows at once to the members.', $this->create(...), true);
-        yield new McpTool('fact_edit', 'Write a fact', 'Changes only the fields given of a fact, an empty one clearing it; the change shows at once to the members.', $this->edit(...), true);
+        yield new McpTool('fact_edit', 'Write a fact', 'Changes only the fields given of a fact, an empty one clearing it, or hides it from the pages and the sheet; the change shows at once to the members.', $this->edit(...), true);
     }
 
-    /** @return array{page: int, pages: int, total: int, items: list<array<string, int|string|null>>} */
+    /** @return array{page: int, pages: int, total: int, items: list<array<string, bool|int|string|null>>} */
     public function list(int $page = 1): array
     {
         $this->guard();
         $page = max(1, $page);
-        $total = $this->factFinder->count();
+        $total = $this->factFinder->count(true);
 
         return [
             'page' => $page,
             'pages' => (int) ceil($total / self::LIMIT),
             'total' => $total,
-            'items' => array_map(self::item(...), $this->factFinder->latest(self::LIMIT, ($page - 1) * self::LIMIT)),
+            'items' => array_map(self::item(...), $this->factFinder->latest(self::LIMIT, ($page - 1) * self::LIMIT, true)),
         ];
     }
 
-    /** @return array<string, int|string|null> */
+    /** @return array<string, bool|int|string|null> */
     public function get(int $fact): array
     {
         $this->guard();
@@ -83,7 +84,7 @@ class FactMcpProvider implements McpToolProviderInterface
      * @param ?string $xref         id of the person in the genealogy software, as "I0001"
      * @param ?string $relationship how the person relates to the root of the tree
      *
-     * @return array<string, int|string|null>
+     * @return array<string, bool|int|string|null>
      */
     public function create(string $person, string $content, ?string $date = null, ?string $xref = null, ?string $relationship = null): array
     {
@@ -107,10 +108,11 @@ class FactMcpProvider implements McpToolProviderInterface
      * @param ?string $content      new fact or story
      * @param ?string $xref         new id in the genealogy software, empty to clear it
      * @param ?string $relationship new relationship, empty to clear it
+     * @param ?bool   $hidden       true to keep it out of the pages and the sheet, false to show it again
      *
-     * @return array<string, int|string|null>
+     * @return array<string, bool|int|string|null>
      */
-    public function edit(int $fact, ?string $date = null, ?string $person = null, ?string $content = null, ?string $xref = null, ?string $relationship = null): array
+    public function edit(int $fact, ?string $date = null, ?string $person = null, ?string $content = null, ?string $xref = null, ?string $relationship = null, ?bool $hidden = null): array
     {
         $this->guard();
         $found = $this->found($fact);
@@ -128,6 +130,9 @@ class FactMcpProvider implements McpToolProviderInterface
         }
         if (null !== $relationship) {
             $found->setRelationship(self::text($relationship));
+        }
+        if (null !== $hidden) {
+            $found->setHidden($hidden);
         }
         $this->save($found, true);
 
@@ -156,7 +161,7 @@ class FactMcpProvider implements McpToolProviderInterface
         throw new ToolCallException(sprintf('Nobody has the id "%s": find it with genealogy_person_search.', $xref));
     }
 
-    /** @return array<string, int|string|null> */
+    /** @return array<string, bool|int|string|null> */
     private static function item(Fact $fact): array
     {
         return [
@@ -166,6 +171,8 @@ class FactMcpProvider implements McpToolProviderInterface
             'xref' => $fact->getXref(),
             'relationship' => $fact->getRelationship(),
             'content' => $fact->getContent(),
+            'rule' => $fact->getRule(),
+            'hidden' => $fact->isHidden(),
         ];
     }
 }

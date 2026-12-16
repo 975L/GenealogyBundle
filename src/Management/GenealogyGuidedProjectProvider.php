@@ -67,7 +67,7 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
         ]);
     }
 
-    // Writing a fact about a person of the tree, which their sheet then shows
+    // Writing a fact about a person of the tree, which their sheet then shows unless it is hidden, as one an import found and not worth telling
     private function factProject(): array
     {
         $url = $this->adminUrlGenerator->unsetAll()->setController(GenealogyFactCrudController::class)->setAction(Action::NEW)->generateUrl();
@@ -77,6 +77,7 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
             ['key' => 'person', 'highlight' => '#Fact_person'],
             ['key' => 'xref', 'highlight' => '#Fact_xref + .ts-wrapper'],
             ['key' => 'content', 'highlight' => '#Fact_content'],
+            ['key' => 'hidden', 'highlight' => '#Fact_hidden'],
             ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
         ]);
     }

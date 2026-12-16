@@ -1,4 +1,4 @@
-// The history of a person, its days and what each brought, marked by what was done
+// The history of a person or of the tree, its days and what each brought, marked by what was done
 .genealogy-history__days {
     margin: 0;
 }
@@ -28,5 +28,18 @@
 }
 
 .genealogy-history__more summary {
+    cursor: pointer;
+}
+
+// The history of the whole tree, a day a collection item, its groups of people folded
+.genealogy-history__day {
+    margin-top: 0.8em;
+}
+
+.genealogy-history__date {
+    margin: 0;
+}
+
+.genealogy-history__day summary {
     cursor: pointer;
 }

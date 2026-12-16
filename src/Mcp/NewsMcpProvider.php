@@ -40,7 +40,7 @@ class NewsMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'News are dated lines of what was added to the genealogy, with no draft state, so a news added or edited by an agent shows at once wherever the site lists them, deleting one staying a human\'s, on the back office. An import bringing new people or documents adds its own.';
+        return 'News are dated lines of what was added to the genealogy, with no draft state, so a news added or edited by an agent shows at once wherever the site lists them, deleting one staying a human\'s, on the back office. An import writes none: what it brought is the history of the tree (genealogy_history_days), the history page of the site showing the news among it.';
     }
 
     public function getMcpTools(): iterable

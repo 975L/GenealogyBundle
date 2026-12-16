@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-16",
+        "description": [
+            {
+                "en": "Genealogy: each import now finds notable facts by itself (a very short life, an unknown father, an abandoned child, an old father, several unions, twins, a centenarian, a birth under the Republican calendar, a union between close relatives) and shows them on the sheets; a fact not worth telling is hidden from its screen and is not found again.",
+                "fr": "Généalogie : chaque import trouve désormais seul les faits notables (vie très courte, père inconnu, enfant abandonné, père âgé, unions multiples, jumeaux, centenaire, naissance sous le calendrier républicain, union entre proches parents) et les affiche sur les fiches ; un fait qui ne vaut pas d'être raconté se masque depuis son écran et n'est pas retrouvé.",
+                "es": "Genealogía: cada importación encuentra ahora por sí sola los hechos destacados (vida muy corta, padre desconocido, niño abandonado, padre mayor, varias uniones, gemelos, centenario, nacimiento bajo el calendario republicano, unión entre parientes cercanos) y los muestra en las fichas; un hecho que no merece contarse se oculta desde su pantalla y no se vuelve a encontrar."
+            },
+            {
+                "en": "Genealogy: a page may now show the history of the whole tree day after day, the people added and the sheets completed linked to their sheets and the documents added counted, your news among them; an import no longer writes a news of its own.",
+                "fr": "Généalogie : une page peut désormais montrer l'historique de tout l'arbre jour après jour, les personnes ajoutées et les fiches complétées reliées à leurs fiches, les documents ajoutés comptés, vos nouveautés intercalées ; un import n'écrit plus de nouveauté de lui-même.",
+                "es": "Genealogía: una página puede mostrar ahora el historial de todo el árbol día tras día, las personas añadidas y las fichas completadas enlazadas a sus fichas, los documentos añadidos contados, con sus novedades intercaladas; una importación ya no escribe una novedad propia."
+            }
+        ]
+    },
+    {
         "date": "2026-12-15",
         "description": [
             {

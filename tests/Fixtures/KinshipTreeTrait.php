@@ -12,9 +12,6 @@ namespace c975L\GenealogyBundle\Tests\Fixtures;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Gedcom\GedcomImporter;
-use c975L\GenealogyBundle\Gedcom\GedcomParser;
-use c975L\GenealogyBundle\Gedcom\HistoryRecorder;
-use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use Doctrine\ORM\EntityManager;
 
 // The tree of the kinship tests imported for real: a couple and a second union of the husband, their lines down four generations, first cousins married (F6) and half first cousins married (F8); or another file of the fixtures, through the importer the tests share
@@ -35,6 +32,6 @@ trait KinshipTreeTrait
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('Medias');
 
-        return new GedcomImporter(new GedcomParser(), new RecordMapper(), $entityManager, $configService, TestTwig::translator(), new HistoryRecorder($entityManager));
+        return TestImporter::create($entityManager, $configService);
     }
 }
