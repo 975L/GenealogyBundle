@@ -105,6 +105,7 @@ final class TestTwig
     public static function coverSheet(EntityManagerInterface $entityManager, ?MediaFiles $mediaFiles = null): CoverSheet
     {
         $mediaFiles ??= new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
+
         return new CoverSheet(self::personRecords($entityManager), new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter())), self::urlGenerator(), self::create($mediaFiles, $entityManager), self::pdfGenerator());
     }
 

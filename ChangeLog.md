@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.22.1
+
+Blank line before return in the cover sheet test fixture
+
+- Blank line before the return of `TestTwig::coverSheet()` (16/12/2026)
+
 ## v1.22.0
 
 Notable facts found by each import, history of the whole tree
