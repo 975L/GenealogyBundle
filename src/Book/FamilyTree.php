@@ -27,16 +27,19 @@ final class FamilyTree
     /** @var list<Family> */
     private array $families = [];
 
+    private ?EntityManagerInterface $entityManager = null;
+
     // The tree, with the events of every person and family read in the same queries when asked, for a walk reading their citations
     public static function load(EntityManagerInterface $entityManager, bool $events = false): self
     {
         $tree = new self();
+        $tree->entityManager = $entityManager;
         $query = $entityManager->createQueryBuilder()
             ->select('p', 'f')
             ->from(Person::class, 'p')
             ->leftJoin('p.parentFamily', 'f');
         if ($events) {
-            $query->addSelect('e')->leftJoin('p.events', 'e');
+            $query->addSelect('e', 'ep')->leftJoin('p.events', 'e')->leftJoin('e.place', 'ep');
         }
         /** @var list<Person> $people */
         $people = $query->getQuery()->getResult();
@@ -44,12 +47,14 @@ final class FamilyTree
             $tree->people[$person->getXref()] = $person;
         }
 
+        // The children read with their family, in the order the mapping gives them, the people being already in memory
         $query = $entityManager->createQueryBuilder()
-            ->select('f')
+            ->select('f', 'c')
             ->from(Family::class, 'f')
+            ->leftJoin('f.children', 'c')
             ->orderBy('f.id', \SortDirection::Ascending);
         if ($events) {
-            $query->addSelect('e')->leftJoin('f.events', 'e');
+            $query->addSelect('e', 'ep')->leftJoin('f.events', 'e')->leftJoin('e.place', 'ep');
         }
         /** @var list<Family> $families */
         $families = $query->getQuery()->getResult();
@@ -63,6 +68,38 @@ final class FamilyTree
         }
 
         return $tree;
+    }
+
+    // The events of these people and of the unions they founded, with their places, read in two queries rather than one per person, family and place as a walk reaches them
+    /**
+     * @param list<Person> $people
+     */
+    public function loadEventsOf(array $people): void
+    {
+        if ([] === $people || null === $this->entityManager) {
+            return;
+        }
+
+        $families = [];
+        foreach ($people as $person) {
+            foreach ($this->unions($person) as $union) {
+                $families[spl_object_id($union['family'])] = $union['family'];
+            }
+        }
+
+        foreach ([Person::class => $people, Family::class => array_values($families)] as $class => $owners) {
+            if ([] !== $owners) {
+                $this->entityManager->createQueryBuilder()
+                    ->select('o', 'e', 'ep')
+                    ->from($class, 'o')
+                    ->leftJoin('o.events', 'e')
+                    ->leftJoin('e.place', 'ep')
+                    ->where('o IN (:owners)')
+                    ->setParameter('owners', $owners)
+                    ->getQuery()
+                    ->getResult();
+            }
+        }
     }
 
     public function get(string $xref): ?Person

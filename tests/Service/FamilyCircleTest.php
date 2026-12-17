@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\FamilyCircle;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\PersistentCollection;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
@@ -55,5 +56,31 @@ class FamilyCircleTest extends TestCase
 
         // Two generations up, the grandchildren are there
         $this->assertSame(['Louis MARTIN', 'Julie MARTIN'], self::names($this->familyCircle->of($this->person('I8'))['grandchildren']));
+    }
+
+    // The unions come with their children and spouses, the page walking them asking nothing more
+    public function testTheUnionsComeWithTheirChildrenAndSpouses(): void
+    {
+        $this->entityManager->clear();
+        $circle = $this->familyCircle->of($this->person('I8'));
+
+        $this->assertNotSame([], $circle['unions']);
+        foreach ($circle['unions'] as $union) {
+            $children = $union['family']->getChildren();
+            $this->assertInstanceOf(PersistentCollection::class, $children);
+            $this->assertTrue($children->isInitialized());
+            $this->assertNotNull($union['spouse']);
+            $this->assertFalse($this->entityManager->getUnitOfWork()->isUninitializedObject($union['spouse']));
+        }
+    }
+
+    // The children read with the unions come in their order of birth, as the mapping orders them
+    public function testTheChildrenKeepTheirOrderOfBirth(): void
+    {
+        $youngest = $this->familyCircle->of($this->person('I1'))['children'][1];
+        $this->entityManager->createQuery('UPDATE ' . Person::class . ' p SET p.birthYear = 1 WHERE p.id = :id')->setParameter('id', $youngest->getId())->execute();
+        $this->entityManager->clear();
+
+        $this->assertSame(['Emma MARTIN', 'Hugo MARTIN'], self::names($this->familyCircle->of($this->person('I1'))['children']));
     }
 }

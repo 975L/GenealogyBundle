@@ -29,7 +29,7 @@ class FamilyCircle
     {
         $parents = self::parents($person);
         $unions = $this->unions($person);
-        $children = array_merge([], ...array_map(static fn (array $union): array => array_values($union['family']->getChildren()->toArray()), $unions));
+        $children = FamilyTree::childrenOf($unions);
 
         return [
             'parents' => $parents,
@@ -37,7 +37,7 @@ class FamilyCircle
             'siblings' => array_values(array_filter($person->getParentFamily()?->getChildren()->toArray() ?? [], static fn (Person $sibling): bool => $sibling !== $person)),
             'unions' => $unions,
             'children' => $children,
-            'grandchildren' => array_merge([], ...array_map($this->childrenOf(...), $children)),
+            'grandchildren' => $this->childrenOf($children),
         ];
     }
 
@@ -51,23 +51,53 @@ class FamilyCircle
     /** @return list<array{spouse: ?Person, family: Family}> */
     private function unions(Person $person): array
     {
-        /** @var list<Family> $families */
-        $families = $this->entityManager->createQueryBuilder()
-            ->select('f')
+        return array_map(static fn (Family $family): array => ['spouse' => $family->getSpouseOf($person), 'family' => $family], $this->familiesOf([$person]));
+    }
+
+    // The children of the unions of every person, person after person, read in one query rather than two per person
+    /**
+     * @param list<Person> $people
+     *
+     * @return list<Person>
+     */
+    private function childrenOf(array $people): array
+    {
+        $families = $this->familiesOf($people);
+        $children = [];
+        foreach ($people as $person) {
+            foreach ($families as $family) {
+                if ($person === $family->getHusband() || $person === $family->getWife()) {
+                    $children[] = array_values($family->getChildren()->toArray());
+                }
+            }
+        }
+
+        return array_merge([], ...$children);
+    }
+
+    // The unions founded by these people, the oldest first, read with their spouses and children so that walking them asks nothing more
+    /**
+     * @param list<Person> $people
+     *
+     * @return list<Family>
+     */
+    private function familiesOf(array $people): array
+    {
+        if ([] === $people) {
+            return [];
+        }
+
+        /* @var list<Family> */
+        return $this->entityManager->createQueryBuilder()
+            ->select('f', 'h', 'w', 'c')
             ->from(Family::class, 'f')
-            ->where('f.husband = :person OR f.wife = :person')
-            ->setParameter('person', $person)
+            ->leftJoin('f.husband', 'h')
+            ->leftJoin('f.wife', 'w')
+            ->leftJoin('f.children', 'c')
+            ->where('f.husband IN (:people) OR f.wife IN (:people)')
+            ->setParameter('people', $people)
             ->orderBy('f.id', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
-
-        return array_map(static fn (Family $family): array => ['spouse' => $family->getSpouseOf($person), 'family' => $family], $families);
-    }
-
-    // The children of every union of a person
-    /** @return list<Person> */
-    private function childrenOf(Person $person): array
-    {
-        return FamilyTree::childrenOf($this->unions($person));
     }
 }

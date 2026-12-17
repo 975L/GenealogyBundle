@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Book;
 
+use c975L\GenealogyBundle\Chart\AncestorTree;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
@@ -45,6 +46,8 @@ class BookBuilder
 
         $ancestors = $tree->ancestors($person);
         $families = array_column($tree->unions($person), 'family');
+        // Their events and places read now, in a few queries, rather than one by one as the narration reaches them
+        $tree->loadEventsOf(self::narrated($person, $ancestors, $tree));
 
         return $this->twig->render('@c975LGenealogy/book/book.html.twig', [
             ...$this->coverContext($person),
@@ -99,24 +102,61 @@ class BookBuilder
     {
         $numbers = [spl_object_id($person) => 1];
         $generations = [];
-        $generation = [$person];
-        for ($level = 1; $level <= self::GENERATIONS && [] !== $generation; ++$level) {
+        foreach (self::descendantGenerations($person, $tree) as $index => $generation) {
             $entries = [];
-            $next = [];
             foreach ($generation as $member) {
-                $children = [];
-                foreach ($tree->children($member) as $child) {
+                $children = $tree->children($member);
+                foreach ($children as $child) {
                     $numbers[spl_object_id($child)] ??= \count($numbers) + 1;
-                    $children[] = $child;
-                    $next[spl_object_id($child)] = $child;
                 }
-                $entries[] = ['number' => $numbers[spl_object_id($member)], 'person' => $member, 'life' => $this->narrator->life($member, $tree, $level > 1), 'children' => $children];
+                $entries[] = ['number' => $numbers[spl_object_id($member)], 'person' => $member, 'life' => $this->narrator->life($member, $tree, $index > 0), 'children' => $children];
             }
             $generations[] = $entries;
+        }
+
+        return $generations;
+    }
+
+    // The person then their descendants, one list per generation over the generations the book covers, each met once
+    /** @return list<list<Person>> */
+    private static function descendantGenerations(Person $person, FamilyTree $tree): array
+    {
+        $generations = [];
+        $generation = [$person];
+        for ($level = 1; $level <= self::GENERATIONS && [] !== $generation; ++$level) {
+            $generations[] = $generation;
+            $next = [];
+            foreach ($generation as $member) {
+                foreach ($tree->children($member) as $child) {
+                    $next[spl_object_id($child)] = $child;
+                }
+            }
             $generation = array_values($next);
         }
 
         return $generations;
+    }
+
+    // Everyone the book narrates, the person, their descendants and their ancestors over the generations it covers
+    /**
+     * @param array<int, Person> $ancestors
+     *
+     * @return list<Person>
+     */
+    private static function narrated(Person $person, array $ancestors, FamilyTree $tree): array
+    {
+        $people = [];
+        foreach (array_merge([], ...self::descendantGenerations($person, $tree)) as $member) {
+            $people[spl_object_id($member)] = $member;
+        }
+        foreach ($ancestors as $number => $ancestor) {
+            if (AncestorTree::generation($number) > self::GENERATIONS) {
+                break;
+            }
+            $people[spl_object_id($ancestor)] = $ancestor;
+        }
+
+        return array_values($people);
     }
 
     // The ancestors by Sosa number, generation after generation, a mother followed by the children of the couple
@@ -129,7 +169,7 @@ class BookBuilder
     {
         $generations = [];
         foreach ($ancestors as $number => $ancestor) {
-            $level = (int) floor(log($number, 2)) + 1;
+            $level = AncestorTree::generation($number);
             if ($level > self::GENERATIONS) {
                 break;
             }

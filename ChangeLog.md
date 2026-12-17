@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.23.1
+
+Fewer queries on the book and the person page
+
+- Family tree reading the children with each union, and the places with the events (17/12/2026)
+- Book reading the events of the people it narrates in a few queries (17/12/2026)
+- Person page reading the unions with their spouses and children in one query, the grandchildren in another (17/12/2026)
+
 ## v1.23.0
 
 Event families and types, the same day on a sheet, history dates in a column
