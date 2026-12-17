@@ -23,6 +23,9 @@ use Symfony\Contracts\Cache\TagAwareCacheInterface;
 // The history of the tree as the pages read it: what was added to a person, changed or removed, day after day, the same for the whole tree, and the day each person joined the tree, which the cursor of the wheel and of the tree goes back in time by
 class TreeHistory
 {
+    // The most ids a query of names is given at once
+    private const int NAMES_BATCH = 500;
+
     /** @var array<string, string>|null */
     private ?array $arrivals = null;
 
@@ -104,7 +107,7 @@ class TreeHistory
         }
         /** @var list<HistoryEntry> $entries */
         $entries = $query->getQuery()->getResult();
-        $spouses = $this->spouses();
+        $spouses = $this->spouses($since);
 
         $days = [];
         foreach ($entries as $entry) {
@@ -166,24 +169,33 @@ class TreeHistory
         }
     }
 
-    // The spouses of every union by its id
+    // The spouses of the unions the history tells of since that day, by the union's id
     /** @return array<string, list<string>> */
-    private function spouses(): array
+    private function spouses(?\DateTimeImmutable $since): array
     {
-        $rows = $this->entityManager->createQueryBuilder()
+        $told = $this->entityManager->createQueryBuilder()
+            ->select('t.xref')->from(HistoryEntry::class, 't')->where('t.kind != :transcription');
+        if (null !== $since) {
+            $told->andWhere('t.day >= :since');
+        }
+        $query = $this->entityManager->createQueryBuilder()
             ->select('f.xref', 'h.xref AS husband', 'w.xref AS wife')->from(Family::class, 'f')
             ->leftJoin('f.husband', 'h')->leftJoin('f.wife', 'w')
-            ->getQuery()->getArrayResult();
+            ->where('f.xref IN (' . $told->getDQL() . ')')
+            ->setParameter('transcription', HistoryEntry::TRANSCRIPTION);
+        if (null !== $since) {
+            $query->setParameter('since', $since, Types::DATE_IMMUTABLE);
+        }
 
         $spouses = [];
-        foreach ($rows as $row) {
+        foreach ($query->getQuery()->getArrayResult() as $row) {
             $spouses[$row['xref']] = array_values(array_filter([$row['husband'], $row['wife']]));
         }
 
         return $spouses;
     }
 
-    // The names of the people of these ids still in the tree, those gone left out
+    // The names of the people of these ids still in the tree, those gone left out, read by batches so that no list of ids grows with the tree
     /**
      * @param list<string> $xrefs
      *
@@ -191,14 +203,15 @@ class TreeHistory
      */
     private function names(array $xrefs): array
     {
-        if ([] === $xrefs) {
-            return [];
-        }
-        /** @var list<Person> $people */
-        $people = $this->entityManager->getRepository(Person::class)->findBy(['xref' => array_values(array_unique(array_map(strval(...), $xrefs)))]);
         $names = [];
-        foreach ($people as $person) {
-            $names[$person->getXref()] = $person->getFullName();
+        foreach (array_chunk(array_values(array_unique(array_map(strval(...), $xrefs))), self::NAMES_BATCH) as $batch) {
+            $rows = $this->entityManager->createQueryBuilder()
+                ->select('p.xref', 'p.givenNames', 'p.surname')->from(Person::class, 'p')->where('p.xref IN (:xrefs)')
+                ->setParameter('xrefs', $batch)
+                ->getQuery()->getArrayResult();
+            foreach ($rows as $row) {
+                $names[$row['xref']] = Person::writtenName($row['givenNames'], $row['surname']);
+            }
         }
 
         return $names;

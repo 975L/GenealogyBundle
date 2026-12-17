@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.23.3
+
+Lighter history of the tree
+
+- History of the tree reading only the unions it tells of, and the names of its people by batches (17/12/2026)
+- `3d-force-graph` updated to 1.81.0 (17/12/2026)
+
 ## v1.23.2
 
 Abandoned drawing steps removed after a successful preparation

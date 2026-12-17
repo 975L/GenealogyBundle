@@ -147,7 +147,13 @@ class Person implements \Stringable
     // Given names then surname in capitals, "Louis MARTIN", as every page and document writes a person; "?" when the GEDCOM names neither
     public function getFullName(): string
     {
-        $name = trim($this->givenNames . ' ' . mb_strtoupper($this->surname));
+        return self::writtenName($this->givenNames, $this->surname);
+    }
+
+    // The full name written from given names and surname, for a list read without its people
+    public static function writtenName(string $givenNames, string $surname): string
+    {
+        $name = trim($givenNames . ' ' . mb_strtoupper($surname));
 
         return '' !== $name ? $name : '?';
     }

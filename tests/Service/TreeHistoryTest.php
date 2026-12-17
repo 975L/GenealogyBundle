@@ -129,6 +129,20 @@ class TreeHistoryTest extends TestCase
         $this->assertNotEmpty($this->history()->days());
     }
 
+    // The unions told before the days read change no sheet of them, and a person named by neither part of their name is written "?"
+    public function testTheUnionsAndNamesOfTheDaysRead(): void
+    {
+        $this->entry('F1', HistoryEntry::EVENT, '2029-01-01');
+        $this->entry('I8', 'name', '2030-01-01');
+        $this->entityManager->flush();
+
+        $days = $this->history()->days(1);
+        $this->assertSame(['I8'], array_keys($days[0]['changed']));
+        $this->assertEqualsCanonicalizing(['I6', 'I7'], array_keys($this->history()->days(2)[1]['changed']));
+        $this->assertSame('?', Person::writtenName('', ''));
+        $this->assertSame('Item MARTIN', Person::writtenName('Item', 'Martin'));
+    }
+
     public function testTheValuesInWords(): void
     {
         $extension = new HistoryExtension($this->history(), new GenealogyExtension(TestTwig::translator()), new EventActs($this->entityManager, TestTwig::urlGenerator()));
