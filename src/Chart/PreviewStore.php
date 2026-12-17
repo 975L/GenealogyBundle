@@ -74,6 +74,12 @@ class PreviewStore
         new Filesystem()->remove($stale);
     }
 
+    // Removes the steps of the previews and thumbnails that never ended, at the end of a preparation
+    public function sweep(): void
+    {
+        new Filesystem()->remove(DrawingFolders::abandoned($this->folder));
+    }
+
     // A PDF kept by the charts, its preview named after its person and language, the fingerprint telling the kind as the name of the PDF did, so that those drawn before are kept
     /** @return array{fingerprint: string, pdf: \Closure(): string, stem: string}|null */
     private function stored(string $kind, ?string $pdf): ?array

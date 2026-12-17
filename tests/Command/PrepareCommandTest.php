@@ -57,6 +57,8 @@ class PrepareCommandTest extends TestCase
 
     private bool $refused = false;
 
+    private bool $failing = false;
+
     private string $folder;
 
     private ChartStore $chartStore;
@@ -150,6 +152,35 @@ class PrepareCommandTest extends TestCase
         }
         foreach ($kept as $file) {
             $this->assertFileExists($this->folder . '/thumbnails/' . $file);
+        }
+    }
+
+    // The steps of the drawings stopped midway removed at the end of a successful pass, those of an hour ago and less left to a drawing still running
+    public function testTheAbandonedStepsAreRemovedAfterASuccessfulPass(): void
+    {
+        $this->import();
+        $abandoned = ['descendants-a4/chart-item-1.tmp', 'book/book-item-1.tmp', 'thumbnails/preview-item-1.tmp', 'thumbnails/book/preview-item-1.pdf', 'thumbnails/thumbnail-item-1.tmp'];
+        $kept = ['descendants-a4/chart-item-2.tmp', 'thumbnails/preview-item-2.pdf', 'book/I1-' . str_repeat('a', 16) . '.pdf'];
+        foreach ([...$abandoned, ...$kept] as $file) {
+            new Filesystem()->dumpFile($this->folder . '/' . $file, 'item-1');
+        }
+        foreach ([...$abandoned, $kept[2]] as $file) {
+            touch($this->folder . '/' . $file, time() - 7200);
+        }
+
+        $this->failing = true;
+        $this->tester->execute([]);
+        foreach ($abandoned as $file) {
+            $this->assertFileExists($this->folder . '/' . $file);
+        }
+
+        $this->failing = false;
+        $this->tester->execute([]);
+        foreach ($abandoned as $file) {
+            $this->assertFileDoesNotExist($this->folder . '/' . $file);
+        }
+        foreach ($kept as $file) {
+            $this->assertFileExists($this->folder . '/' . $file);
         }
     }
 
@@ -257,10 +288,11 @@ class PrepareCommandTest extends TestCase
     private function recording(string $name): Command
     {
         $ran = &$this->ran;
+        $failing = &$this->failing;
 
-        return new class ($name, $ran) extends Command {
+        return new class ($name, $ran, $failing) extends Command {
             /** @param list<string> $ran */
-            public function __construct(string $name, private array &$ran)
+            public function __construct(string $name, private array &$ran, private bool &$failing)
             {
                 parent::__construct($name);
             }
@@ -269,7 +301,7 @@ class PrepareCommandTest extends TestCase
             {
                 $this->ran[] = (string) $this->getName();
 
-                return Command::SUCCESS;
+                return $this->failing ? Command::FAILURE : Command::SUCCESS;
             }
         };
     }

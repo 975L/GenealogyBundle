@@ -96,6 +96,10 @@ class PrepareCommand extends Command
             }
             $this->cache->delete(self::CACHE_KEY);
             $this->cache->get(self::CACHE_KEY, static fn (ItemInterface $item): int => $import);
+
+            // A successful pass removes what a drawing stopped midway left aside, so that no step lingers nor is copied with the drawings
+            $this->chartStore->sweep();
+            $this->previewStore->sweep();
         } finally {
             $lock->release();
         }

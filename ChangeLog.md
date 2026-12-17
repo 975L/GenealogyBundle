@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.23.2
+
+Abandoned drawing steps removed after a successful preparation
+
+- Steps left by a drawing stopped midway removed at the end of a successful preparation, once an hour old (17/12/2026)
+
 ## v1.23.1
 
 Fewer queries on the book and the person page

@@ -37,6 +37,9 @@ final class DrawingFolders
     // The kinds no longer drawn, whose files are only waiting to be removed
     private const array RETIRED = ['fiche'];
 
+    // How long a file written aside is left before being taken for abandoned, a drawing asked by a member running meanwhile
+    private const int ABANDONED_AFTER = 3600;
+
     // The sub-folder of a kind
     public static function of(string $kind): string
     {
@@ -75,6 +78,20 @@ final class DrawingFolders
     public static function leftovers(string $folder): array
     {
         return array_values(array_filter(MediaFiles::entries($folder), static fn (\SplFileInfo $file): bool => $file->isFile() && null !== self::kindOf($file->getFilename())));
+    }
+
+    // The files written aside by a drawing that never ended, a process stopped before removing them, in the folder and its sub-folders: the steps ".tmp" and the PDF a preview is drawn from, older than an hour
+    /** @return list<\SplFileInfo> */
+    public static function abandoned(string $folder): array
+    {
+        if (!is_dir($folder)) {
+            return [];
+        }
+
+        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($folder, \FilesystemIterator::SKIP_DOTS));
+        $before = time() - self::ABANDONED_AFTER;
+
+        return array_values(array_filter(iterator_to_array($files, false), static fn (\SplFileInfo $file): bool => $file->isFile() && $file->getMTime() < $before && 1 === preg_match('/(\.tmp|^preview-.+\.pdf)$/', $file->getFilename())));
     }
 
     // The kind a drawing was named after, the longest first: "roue-a4-I1-…" is no "roue"

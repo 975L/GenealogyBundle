@@ -147,6 +147,12 @@ class ChartStore
         new Filesystem()->remove($stale);
     }
 
+    // Removes the steps of the drawings that never ended, at the end of a preparation
+    public function sweep(): void
+    {
+        new Filesystem()->remove(DrawingFolders::abandoned($this->folder));
+    }
+
     // The path of a chart, in the sub-folder of its kind
     private function file(string $kind, string $xref, string $fingerprint): string
     {
