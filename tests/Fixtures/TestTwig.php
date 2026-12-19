@@ -257,6 +257,8 @@ final class TestTwig
         $twig->addFunction(new TwigFunction('genealogy_contact_url', static fn (): string => '/contact'));
         // The member reading the page, the person set as the global test_me, nobody otherwise
         $twig->addFunction(new TwigFunction('genealogy_me', static fn (): ?Person => $twig->getGlobals()['test_me'] ?? null));
+        // The invitation offered to an administrator, the address set as the global test_invitation_url, none otherwise
+        $twig->addFunction(new TwigFunction('genealogy_invitation_url', static fn (Person $person): ?string => $twig->getGlobals()['test_invitation_url'] ?? null));
         // The rich text of a block, sanitized by the site's HtmlSanitizer, stood for by the tags it keeps
         $twig->addFilter(new TwigFilter('sanitize_html', static fn (?string $html): string => strip_tags((string) $html, '<div><p><ul><li><strong><em><a><br>'), ['is_safe' => ['html']]));
         $twig->addFunction(new TwigFunction('csrf_token', static fn (string $id): string => 'token-' . $id));

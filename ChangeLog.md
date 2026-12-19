@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.24.0
+
+Invitation of a relative from their sheet
+
+- « Invite by email » on the sheet of a living person, for an administrator, the account opened by the link being tied to it (19/12/2026)
+- Guided project « Invite a relative » (19/12/2026)
+- Guided projects and block forms moved onto the shared bases of `c975l/core-bundle` (19/12/2026)
+- Test holding every narration of the guided projects to its three languages (19/12/2026)
+- `c975l/core-bundle` `^1.123` required (19/12/2026)
+
 ## v1.23.3
 
 Lighter history of the tree

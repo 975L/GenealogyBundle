@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-19",
+        "description": [
+            {
+                "en": "Genealogy: on the sheet of a living person, an administrator may now invite them by email; they choose a password from the link received, and their account is ready, approved and already tied to their sheet. A guided project shows the way.",
+                "fr": "Généalogie : sur la fiche d'une personne vivante, un administrateur peut désormais l'inviter par email ; elle choisit un mot de passe depuis le lien reçu, et son compte est prêt, validé et déjà relié à sa fiche. Un projet guidé montre le chemin.",
+                "es": "Genealogía: en la ficha de una persona viva, un administrador puede ahora invitarla por correo; elige una contraseña desde el enlace recibido, y su cuenta queda lista, aprobada y ya vinculada a su ficha. Un proyecto guiado muestra el camino."
+            }
+        ]
+    },
+    {
         "date": "2026-12-16",
         "description": [
             {

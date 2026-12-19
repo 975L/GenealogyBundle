@@ -10,15 +10,16 @@
 
 namespace c975L\GenealogyBundle\Form\Block;
 
-use Symfony\Component\Form\AbstractType;
+use c975L\UiBundle\Form\Block\AbstractBlockType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
 
 // One entry of FeaturedDocumentsBlockType's "items": a file of the media folder, given by its path as the documents list it, and its caption
-class FeaturedDocumentType extends AbstractType
+class FeaturedDocumentType extends AbstractBlockType
 {
+    protected const string TRANSLATION_DOMAIN = 'genealogy';
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -31,13 +32,5 @@ class FeaturedDocumentType extends AbstractType
                 'label' => 'label.genealogy_block_featured_label',
                 'required' => false,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'genealogy',
-        ]);
     }
 }

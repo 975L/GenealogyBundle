@@ -850,6 +850,10 @@
                 <source>description.guided_project_genealogy_gedcom</source>
                 <target>Send the GEDCOM exported by your genealogy software to update the tree of the site.</target>
             </trans-unit>
+            <trans-unit id="Bv.P.Vx">
+                <source>description.guided_project_genealogy_invite</source>
+                <target>Let a relative in with a single email, their account already tied to their sheet.</target>
+            </trans-unit>
             <trans-unit id=".Zi.2EJ">
                 <source>description.guided_project_genealogy_news</source>
                 <target>Say what was added to the genealogy: the line shows at once wherever the news are listed.</target>
@@ -933,6 +937,22 @@
             <trans-unit id="PeRwSKW">
                 <source>description.guided_step_genealogy_gedcom_open</source>
                 <target>First export the tree as GEDCOM from your genealogy software.</target>
+            </trans-unit>
+            <trans-unit id="WAViBli">
+                <source>description.guided_step_genealogy_invite_done</source>
+                <target>The relative chooses a password from the link received, valid for 7 days, and lands on their sheet.</target>
+            </trans-unit>
+            <trans-unit id="BEqRBcY">
+                <source>description.guided_step_genealogy_invite_email</source>
+                <target>Type the relative's address, their name being already filled in, then send.</target>
+            </trans-unit>
+            <trans-unit id="_qEBv_O">
+                <source>description.guided_step_genealogy_invite_open</source>
+                <target>This screen lists the invitations sent and not accepted yet. The one for a relative starts from their sheet.</target>
+            </trans-unit>
+            <trans-unit id="MtMWGEg">
+                <source>description.guided_step_genealogy_invite_sheet</source>
+                <target>On the site, open the relative's sheet and click Invite by email. The button is missing when the person has died or an account is already tied to their sheet.</target>
             </trans-unit>
             <trans-unit id="B1E1E99">
                 <source>description.guided_step_genealogy_news_content</source>
@@ -1774,6 +1794,10 @@
                 <source>label.genealogy_imports_none</source>
                 <target>No tree imported yet.</target>
             </trans-unit>
+            <trans-unit id="6Wx_aGx">
+                <source>label.genealogy_invite</source>
+                <target>Invite by email</target>
+            </trans-unit>
             <trans-unit id="6A12eUu">
                 <source>label.genealogy_keep_tie</source>
                 <target>Keep this tie</target>
@@ -2182,6 +2206,10 @@
                 <source>label.guided_project_genealogy_gedcom</source>
                 <target>Import the tree</target>
             </trans-unit>
+            <trans-unit id="ukHQsEt">
+                <source>label.guided_project_genealogy_invite</source>
+                <target>Invite a relative</target>
+            </trans-unit>
             <trans-unit id="XgZ.Py3">
                 <source>label.guided_project_genealogy_news</source>
                 <target>Announce a news</target>
@@ -2265,6 +2293,22 @@
             <trans-unit id="qtMcT4y">
                 <source>label.guided_step_genealogy_gedcom_open</source>
                 <target>The tree screen</target>
+            </trans-unit>
+            <trans-unit id="iGFIAsw">
+                <source>label.guided_step_genealogy_invite_done</source>
+                <target>On its way</target>
+            </trans-unit>
+            <trans-unit id="8mYpbqN">
+                <source>label.guided_step_genealogy_invite_email</source>
+                <target>The address</target>
+            </trans-unit>
+            <trans-unit id="GRjkTRq">
+                <source>label.guided_step_genealogy_invite_open</source>
+                <target>The invitations</target>
+            </trans-unit>
+            <trans-unit id="S.LygT0">
+                <source>label.guided_step_genealogy_invite_sheet</source>
+                <target>The relative's sheet</target>
             </trans-unit>
             <trans-unit id="QGArRlL">
                 <source>label.guided_step_genealogy_news_content</source>

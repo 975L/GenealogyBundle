@@ -17,6 +17,9 @@
                 {% endif %}
                 {# On the member's own sheet, the way to say they are someone else #}
                 {% if me?.xref == person.xref %}<p class="genealogy-me__tie">{{ 'label.genealogy_tied_to'|trans({'%name%': person.fullName}) }} <a href="{{ path('genealogy_my_sheet', {changer: 1}) }}" rel="nofollow">{{ 'label.genealogy_change_tie'|trans }}</a></p>{% endif %}
+                {# For an administrator, inviting by email a living person no account is tied to yet #}
+                {% set invitation_url = genealogy_invitation_url(person) %}
+                {% if invitation_url %}<p><a class="btn btn-secondary btn-sm" href="{{ invitation_url }}" rel="nofollow">{{ 'label.genealogy_invite'|trans }}</a></p>{% endif %}
                 {% set occupations = person.events|filter(event => 'OCCU' == event.kind and event.value)|map(event => event.value) %}
                 {% if occupations is not empty %}<p class="genealogy-person__occupations">{{ occupations|join(', ') }}</p>{% endif %}
                 {{ include('@c975LGenealogy/person/_documents.html.twig') }}

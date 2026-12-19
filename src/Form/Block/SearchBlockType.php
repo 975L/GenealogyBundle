@@ -10,14 +10,15 @@
 
 namespace c975L\GenealogyBundle\Form\Block;
 
-use Symfony\Component\Form\AbstractType;
+use c975L\UiBundle\Form\Block\AbstractBlockType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 // The "data" sub-form of the "genealogy_search" kind: the search is the bundle's own page, the block only says what the field is introduced with
-class SearchBlockType extends AbstractType
+class SearchBlockType extends AbstractBlockType
 {
+    protected const string TRANSLATION_DOMAIN = 'genealogy';
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -29,13 +30,5 @@ class SearchBlockType extends AbstractType
                 'label' => 'label.genealogy_block_search_placeholder',
                 'required' => false,
             ]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'genealogy',
-        ]);
     }
 }

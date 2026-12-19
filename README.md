@@ -237,6 +237,8 @@ They all need `ROLE_USER`. A sheet depends on the tree alone and is cached per p
 
 The block « My sheet » (`genealogy_me`, placed on the home page for instance) or the menu link `genealogy_my_sheet` (`/ma-fiche`, drawing the same search on a page of its own) leads a member to their sheet once their account is tied to who they are in the tree. A member not tied yet searches their name there (`?qui=`) and picks their sheet (`genealogy_claim`, a POST with its CSRF token), then lands on it. A member not found in the tree is offered the site's contact page when `genealogy-contact-url` holds its address. The block, and the member's own sheet, say which sheet the account is tied to, with « Not you? Change » (`?changer=1`) bringing the same search back to pick another; an administrator can still set or change the tie on the back office (Genealogy › Accounts and sheets). On a private site, check CoreBundle's `site-registration-approval` so that every account is approved first. The tie is kept by the account's id and the person's id in the genealogy software, so a new import keeps it; it is erased when the account is anonymized or deleted.
 
+An administrator also finds « Invite by email » (`genealogy_invitation_url()`) on the sheet of a living person no account is tied to: it opens CoreBundle's invitation screen with the person filled in, and the relative entering by the link, valid 7 days, has their account created, approved and tied to that sheet, where they land (`PersonInvitationTarget`, the `genealogy_person` target of `InvitationTargetInterface`). Living means no death recorded and no birth more than 110 years old.
+
 ---
 
 ## Ancestor wheel
@@ -431,6 +433,7 @@ The bundle speaks English, French and Spanish in its `genealogy` domain, the nar
 | --- | --- |
 | Import the tree | open the screen, pick the file, import, read what it brought |
 | Tie an account to its sheet | add a tie, pick the account, pick the person, save |
+| Invite a relative | open the invitations, go to the relative's sheet, type their address, send |
 | Write a fact | add a fact, name the person, pick their sheet, tell the fact, hide it if not worth telling, save |
 | Announce a news | add a news, say what was added, link where it is seen, save |
 | Compose the cover of the books | add a shared block, name it, add its text and pictures, save |

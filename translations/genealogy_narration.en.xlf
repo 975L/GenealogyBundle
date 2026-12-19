@@ -98,6 +98,22 @@
                 <source>narration.guided_step_genealogy_gedcom_open</source>
                 <target>Open the Tree screen, in the Genealogy section of the left column.</target>
             </trans-unit>
+            <trans-unit id="QMO5izc">
+                <source>narration.guided_step_genealogy_invite_done</source>
+                <target>Your relative chooses a password and lands on their sheet.</target>
+            </trans-unit>
+            <trans-unit id="LYMfGBp">
+                <source>narration.guided_step_genealogy_invite_email</source>
+                <target>Type their address, then send.</target>
+            </trans-unit>
+            <trans-unit id="_.L14hW">
+                <source>narration.guided_step_genealogy_invite_open</source>
+                <target>Here are the invitations sent and not accepted yet.</target>
+            </trans-unit>
+            <trans-unit id="qjKTiqE">
+                <source>narration.guided_step_genealogy_invite_sheet</source>
+                <target>On the site, open the relative's sheet, then click Invite by email.</target>
+            </trans-unit>
             <trans-unit id="0eA7Mgy">
                 <source>narration.guided_step_genealogy_news_content</source>
                 <target>Say what was added.</target>

@@ -70,7 +70,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'The tree is a read-only copy of the GEDCOM the genealogy software exports: an agent reads its people by their id in that software ("I0001"), a correction going into the software then a new import, from the back office, the inbox folder or genealogy_import. An account of the site is tied to the person it is in the tree by the member on « Who are you? » or by an administrator, which an agent may also do, the member then finding their own family on the site. The media (scans, photos) are listed with their transcription, the note written on them or on the citation carrying them in the genealogy software, else the text file written beside them, and the people they are attached to.';
+        return 'The tree is a read-only copy of the GEDCOM the genealogy software exports: an agent reads its people by their id in that software ("I0001"), a correction going into the software then a new import, from the back office, the inbox folder or genealogy_import. An account of the site is tied to the person it is in the tree by the member on « Who are you? » or by an administrator, which an agent may also do, the member then finding their own family on the site. A relative without an account is invited by email with config_invitation_send, its target "genealogy_person" and its reference the id of the person: the account they open is tied to that sheet. The media (scans, photos) are listed with their transcription, the note written on them or on the citation carrying them in the genealogy software, else the text file written beside them, and the people they are attached to.';
     }
 
     public function getMcpTools(): iterable

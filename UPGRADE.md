@@ -1,5 +1,10 @@
 # Upgrade
 
+## v1.24.0
+
+- `c975l/core-bundle` `^1.123` is required, whose own upgrade adds the table `site_invitation`: generate and run the migration.
+- A site overriding `person/show.html.twig` adds the link given by `genealogy_invitation_url(person)` itself, null for anyone but an administrator.
+
 ## v1.23.0
 
 - The column `type` is added to `genealogy_event`: generate and run the migration, then import the tree again (`RecordMapper::VERSION` is 10: `php bin/console c975l:genealogy:import`, or the next file dropped) so that the custom events are named by their type.

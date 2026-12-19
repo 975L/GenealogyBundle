@@ -107,6 +107,7 @@ class MembersPagesTest extends TestCase
         // The tie of an account to a sheet is changed on « My sheet », offered only on the member's own sheet
         $this->assertStringNotContainsString('genealogy_claim', $html);
         $this->assertStringNotContainsString('genealogy_my_sheet', $html);
+        $this->assertStringNotContainsString('Inviter par email', $html);
         $this->assertStringNotContainsString('genealogy_reliability', $html);
         $this->assertStringContainsString('1 Main street, 00001', $html);
         // The kinship with anybody, and the map of the ancestors for a person who has some
@@ -120,8 +121,10 @@ class MembersPagesTest extends TestCase
 
         $twig = TestTwig::create(null, $this->entityManager);
         $twig->addGlobal('test_me', $person);
+        $twig->addGlobal('test_invitation_url', '/management/invitation/new?target=genealogy_person&reference=I8');
         $own = $twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
         $this->assertStringContainsString('href="/genealogy_my_sheet/1"', $own);
+        $this->assertStringContainsString('href="/management/invitation/new?target=genealogy_person&amp;reference=I8" rel="nofollow">Inviter par email</a>', $own);
         $this->assertStringNotContainsString('genealogy-person__kinship', $own);
 
         // On the sheet of a relative of the member, how they are related and the path between them

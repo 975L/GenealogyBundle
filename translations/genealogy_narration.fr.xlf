@@ -98,6 +98,22 @@
                 <source>narration.guided_step_genealogy_gedcom_open</source>
                 <target>Ouvrez l'écran Arbre, dans la section Généalogie de la colonne de gauche.</target>
             </trans-unit>
+            <trans-unit id="QMO5izc">
+                <source>narration.guided_step_genealogy_invite_done</source>
+                <target>Votre proche choisit un mot de passe et arrive sur sa fiche.</target>
+            </trans-unit>
+            <trans-unit id="LYMfGBp">
+                <source>narration.guided_step_genealogy_invite_email</source>
+                <target>Saisissez son adresse, puis envoyez.</target>
+            </trans-unit>
+            <trans-unit id="_.L14hW">
+                <source>narration.guided_step_genealogy_invite_open</source>
+                <target>Voici les invitations envoyées et pas encore acceptées.</target>
+            </trans-unit>
+            <trans-unit id="qjKTiqE">
+                <source>narration.guided_step_genealogy_invite_sheet</source>
+                <target>Sur le site, ouvrez la fiche du proche, puis cliquez sur Inviter par email.</target>
+            </trans-unit>
             <trans-unit id="0eA7Mgy">
                 <source>narration.guided_step_genealogy_news_content</source>
                 <target>Dites ce qui a été ajouté.</target>

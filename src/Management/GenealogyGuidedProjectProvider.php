@@ -10,7 +10,8 @@
 
 namespace c975L\GenealogyBundle\Management;
 
-use c975L\ConfigBundle\Management\GuidedProjectProviderInterface;
+use c975L\ConfigBundle\Controller\Management\InvitationCrudController;
+use c975L\ConfigBundle\Management\AbstractGuidedProjectProvider;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Controller\Management\GedcomController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyAccountCrudController;
@@ -22,8 +23,10 @@ use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 // This bundle's guided projects, in the 13000 block GuidedProjectProviderInterface reserves them. Only the opening step carries an url
-class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
+class GenealogyGuidedProjectProvider extends AbstractGuidedProjectProvider
 {
+    protected const string TRANSLATION_DOMAIN = 'genealogy';
+
     public function __construct(
         private readonly ConfigServiceInterface $configService,
         private readonly UrlGeneratorInterface $urlGenerator,
@@ -36,6 +39,7 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
         return [
             $this->gedcomProject(),
             $this->accountProject(),
+            $this->inviteProject(),
             $this->factProject(),
             $this->newsProject(),
             $this->bookCoverProject(),
@@ -64,6 +68,19 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
             ['key' => 'user', 'highlight' => '#Account_userId + .ts-wrapper'],
             ['key' => 'person', 'highlight' => '#Account_xref + .ts-wrapper'],
             ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
+        ]);
+    }
+
+    // Inviting a relative from their sheet, the one place the invitation learns who they are in the tree from: the project opens on the list the invitation then waits in
+    private function inviteProject(): array
+    {
+        $url = $this->adminUrlGenerator->unsetAll()->setController(InvitationCrudController::class)->setAction(Action::INDEX)->generateUrl();
+
+        return self::project('genealogy_invite', 13025, (string) $this->configService->get('site-role-admin'), [
+            ['key' => 'open', 'url' => $url],
+            ['key' => 'sheet'],
+            ['key' => 'email', 'highlight' => '#Invitation_email'],
+            ['key' => 'done'],
         ]);
     }
 
@@ -118,30 +135,5 @@ class GenealogyGuidedProjectProvider implements GuidedProjectProviderInterface
             ['key' => 'run', 'highlight' => 'form[action$="/genealogy/prepare"] button'],
             ['key' => 'done'],
         ]);
-    }
-
-    // A project and its steps, every key named after its slug
-    /** @param list<array<string, string>> $steps */
-    private static function project(string $name, int $order, string $role, array $steps): array
-    {
-        return [
-            'slug' => str_replace('_', '-', $name),
-            'label' => 'label.guided_project_' . $name,
-            'description' => 'description.guided_project_' . $name,
-            'translation_domain' => 'genealogy',
-            'order' => $order,
-            'role' => $role,
-            'steps' => array_map(static function (array $step) use ($name): array {
-                $key = $step['key'];
-                unset($step['key']);
-
-                return [
-                    'label' => 'label.guided_step_' . $name . '_' . $key,
-                    'description' => 'description.guided_step_' . $name . '_' . $key,
-                    'narration' => 'narration.guided_step_' . $name . '_' . $key,
-                    ...$step,
-                ];
-            }, $steps),
-        ];
     }
 }

@@ -850,6 +850,10 @@
                 <source>description.guided_project_genealogy_gedcom</source>
                 <target>Envíe el GEDCOM exportado por su programa de genealogía para actualizar el árbol del sitio.</target>
             </trans-unit>
+            <trans-unit id="Bv.P.Vx">
+                <source>description.guided_project_genealogy_invite</source>
+                <target>Haga entrar a un familiar con un simple correo, con su cuenta ya vinculada a su ficha.</target>
+            </trans-unit>
             <trans-unit id=".Zi.2EJ">
                 <source>description.guided_project_genealogy_news</source>
                 <target>Diga lo que se añadió a la genealogía: la línea aparece enseguida donde se listan las novedades.</target>
@@ -933,6 +937,22 @@
             <trans-unit id="PeRwSKW">
                 <source>description.guided_step_genealogy_gedcom_open</source>
                 <target>Primero exporte el árbol en formato GEDCOM desde su programa de genealogía.</target>
+            </trans-unit>
+            <trans-unit id="WAViBli">
+                <source>description.guided_step_genealogy_invite_done</source>
+                <target>El familiar elige una contraseña desde el enlace recibido, válido 7 días, y llega a su ficha.</target>
+            </trans-unit>
+            <trans-unit id="BEqRBcY">
+                <source>description.guided_step_genealogy_invite_email</source>
+                <target>Escriba la dirección del familiar, cuyo nombre ya está rellenado, y envíe.</target>
+            </trans-unit>
+            <trans-unit id="_qEBv_O">
+                <source>description.guided_step_genealogy_invite_open</source>
+                <target>Esta pantalla lista las invitaciones enviadas y aún no aceptadas. La de un familiar parte de su ficha.</target>
+            </trans-unit>
+            <trans-unit id="MtMWGEg">
+                <source>description.guided_step_genealogy_invite_sheet</source>
+                <target>En el sitio, abra la ficha del familiar y haga clic en Invitar por correo. El botón no aparece si la persona ha fallecido o si una cuenta ya está vinculada a su ficha.</target>
             </trans-unit>
             <trans-unit id="B1E1E99">
                 <source>description.guided_step_genealogy_news_content</source>
@@ -1774,6 +1794,10 @@
                 <source>label.genealogy_imports_none</source>
                 <target>Todavía no se ha importado ningún árbol.</target>
             </trans-unit>
+            <trans-unit id="6Wx_aGx">
+                <source>label.genealogy_invite</source>
+                <target>Invitar por correo</target>
+            </trans-unit>
             <trans-unit id="6A12eUu">
                 <source>label.genealogy_keep_tie</source>
                 <target>Mantener este vínculo</target>
@@ -2182,6 +2206,10 @@
                 <source>label.guided_project_genealogy_gedcom</source>
                 <target>Importar el árbol</target>
             </trans-unit>
+            <trans-unit id="ukHQsEt">
+                <source>label.guided_project_genealogy_invite</source>
+                <target>Invitar a un familiar</target>
+            </trans-unit>
             <trans-unit id="XgZ.Py3">
                 <source>label.guided_project_genealogy_news</source>
                 <target>Anunciar una novedad</target>
@@ -2265,6 +2293,22 @@
             <trans-unit id="qtMcT4y">
                 <source>label.guided_step_genealogy_gedcom_open</source>
                 <target>La pantalla del árbol</target>
+            </trans-unit>
+            <trans-unit id="iGFIAsw">
+                <source>label.guided_step_genealogy_invite_done</source>
+                <target>En camino</target>
+            </trans-unit>
+            <trans-unit id="8mYpbqN">
+                <source>label.guided_step_genealogy_invite_email</source>
+                <target>La dirección</target>
+            </trans-unit>
+            <trans-unit id="GRjkTRq">
+                <source>label.guided_step_genealogy_invite_open</source>
+                <target>Las invitaciones</target>
+            </trans-unit>
+            <trans-unit id="S.LygT0">
+                <source>label.guided_step_genealogy_invite_sheet</source>
+                <target>La ficha del familiar</target>
             </trans-unit>
             <trans-unit id="QGArRlL">
                 <source>label.guided_step_genealogy_news_content</source>

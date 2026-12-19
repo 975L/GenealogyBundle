@@ -98,6 +98,22 @@
                 <source>narration.guided_step_genealogy_gedcom_open</source>
                 <target>Abra la pantalla Árbol, en la sección Genealogía de la columna izquierda.</target>
             </trans-unit>
+            <trans-unit id="QMO5izc">
+                <source>narration.guided_step_genealogy_invite_done</source>
+                <target>Su familiar elige una contraseña y llega a su ficha.</target>
+            </trans-unit>
+            <trans-unit id="LYMfGBp">
+                <source>narration.guided_step_genealogy_invite_email</source>
+                <target>Escriba su dirección y envíe.</target>
+            </trans-unit>
+            <trans-unit id="_.L14hW">
+                <source>narration.guided_step_genealogy_invite_open</source>
+                <target>Estas son las invitaciones enviadas y aún no aceptadas.</target>
+            </trans-unit>
+            <trans-unit id="qjKTiqE">
+                <source>narration.guided_step_genealogy_invite_sheet</source>
+                <target>En el sitio, abra la ficha del familiar y haga clic en Invitar por correo.</target>
+            </trans-unit>
             <trans-unit id="0eA7Mgy">
                 <source>narration.guided_step_genealogy_news_content</source>
                 <target>Diga lo que se añadió.</target>
