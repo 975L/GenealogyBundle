@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Tests\Controller;
 
 use c975L\GenealogyBundle\Controller\CalendarController;
 use c975L\GenealogyBundle\Service\AgendaView;
+use c975L\GenealogyBundle\Service\CalendarToken;
 use c975L\GenealogyBundle\Service\TreeCalendar;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
@@ -68,7 +69,7 @@ class CalendarControllerTest extends BookTestCase
 
     private function controller(string $token): CalendarController
     {
-        $controller = new CalendarController(new TestConfig(['genealogy-calendar-token' => $token]), $this->treeCalendar());
+        $controller = new CalendarController(new CalendarToken(new TestConfig(['genealogy-calendar-token' => $token])), $this->treeCalendar());
         $container = new Container();
         $container->set('twig', TestTwig::create());
         $container->set('router', TestTwig::urlGenerator());

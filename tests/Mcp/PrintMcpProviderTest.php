@@ -48,7 +48,7 @@ class PrintMcpProviderTest extends TestCase
     {
         $this->folder = sys_get_temp_dir() . '/genealogy-print-' . bin2hex(random_bytes(4));
         $this->entityManager = TestEntityManager::withDemoTree();
-        $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), new LockFactory(new InMemoryStore()));
+        $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), new LockFactory(new InMemoryStore()), new TestFolders());
     }
 
     protected function tearDown(): void

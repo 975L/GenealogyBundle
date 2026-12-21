@@ -22,6 +22,7 @@ use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\GenealogyBundle\Service\TreeHistory;
+use c975L\GenealogyBundle\Service\TreeLock;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
@@ -162,7 +163,7 @@ class GedcomStoreTest extends TestCase
     // A second import waits for nobody: it is refused while the first holds the lock
     public function testASecondImportIsRefusedWhileOneRuns(): void
     {
-        $lock = $this->lockFactory->createLock('c975l-genealogy-import');
+        $lock = $this->lockFactory->createLock(TreeLock::key('c975l-genealogy-import', new TestFolders(['gedcom' => $this->folder])));
         $lock->acquire();
 
         $this->expectException(ImportBusyException::class);
@@ -171,6 +172,21 @@ class GedcomStoreTest extends TestCase
         } finally {
             $lock->release();
         }
+    }
+
+    // The import of another tree holds its own lock and never stops this one
+    public function testAnImportOfAnotherTreeDoesNotStopThisOne(): void
+    {
+        $lock = $this->lockFactory->createLock(TreeLock::key('c975l-genealogy-import', new TestFolders(['gedcom' => $this->folder . '-other'])));
+        $lock->acquire();
+
+        try {
+            $this->store->replace($this->fixture());
+        } finally {
+            $lock->release();
+        }
+
+        $this->assertFileExists($this->folder . '/tree.ged');
     }
 
     // The latest GEDCOM dropped in the inbox is imported and the inbox emptied of them, an empty inbox doing nothing

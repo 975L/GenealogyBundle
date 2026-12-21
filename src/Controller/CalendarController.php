@@ -10,8 +10,8 @@
 
 namespace c975L\GenealogyBundle\Controller;
 
-use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Service\AgendaView;
+use c975L\GenealogyBundle\Service\CalendarTokenInterface;
 use c975L\GenealogyBundle\Service\TreeCalendar;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +24,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class CalendarController extends AbstractController
 {
     public function __construct(
-        private readonly ConfigServiceInterface $configService,
+        private readonly CalendarTokenInterface $calendarToken,
         private readonly TreeCalendar $treeCalendar,
     ) {
     }
@@ -42,7 +42,7 @@ class CalendarController extends AbstractController
         $month = $request->query->getInt('mois');
         $day = self::day($request->query->getString('jour'), $today);
         $date = $day ?? \DateTimeImmutable::createFromFormat('!Y-m-d', $request->query->getString('date')) ?: ($month >= 1 && $month <= 12 ? $today->setDate((int) $today->format('Y'), $month, 1) : $today);
-        $token = (string) $this->configService->get('genealogy-calendar-token');
+        $token = $this->calendarToken->get();
 
         return $this->render('@c975LGenealogy/calendar/agenda.html.twig', [
             'agenda' => $agendaView->of($date, $today, $day),
@@ -71,7 +71,7 @@ class CalendarController extends AbstractController
     )]
     public function calendar(string $token): Response
     {
-        $expected = (string) $this->configService->get('genealogy-calendar-token');
+        $expected = $this->calendarToken->get();
         if ('' === $expected || !hash_equals($expected, $token)) {
             throw $this->createNotFoundException();
         }

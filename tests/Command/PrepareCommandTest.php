@@ -74,7 +74,7 @@ class PrepareCommandTest extends TestCase
         $application->addCommand($this->recording('c975l:genealogy:thumbnails'));
         $gedcomStore = $this->createStub(GedcomStore::class);
         $gedcomStore->method('importDropped')->willReturnCallback(fn (): ?ImportReport => $this->refused ? throw new InvalidGedcomException('Not a GEDCOM.') : $this->dropped);
-        $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), $this->lockFactory);
+        $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), $this->lockFactory, new TestFolders());
         $this->treeCache = new TagAwareAdapter(new ArrayAdapter());
         $this->folder = sys_get_temp_dir() . '/genealogy-prepare-' . bin2hex(random_bytes(4));
         $this->chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $this->folder, 'thumbnails' => $this->folder . '/thumbnails']));
@@ -257,7 +257,7 @@ class PrepareCommandTest extends TestCase
     public function testNothingRunsBesideAnotherPreparation(): void
     {
         $this->import();
-        $lock = $this->lockFactory->createLock('c975l-genealogy-prepare');
+        $lock = $this->preparationRequest->lock();
         $lock->acquire();
 
         $this->tester->execute([]);

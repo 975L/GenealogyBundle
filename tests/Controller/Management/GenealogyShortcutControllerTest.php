@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Tests\Controller\Management;
 use c975L\GenealogyBundle\Controller\Management\GenealogyShortcutController;
 use c975L\GenealogyBundle\Service\PreparationRequest;
 use c975L\GenealogyBundle\Tests\Fixtures\ManagementControllerTrait;
+use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\HttpFoundation\Request;
@@ -33,7 +34,7 @@ class GenealogyShortcutControllerTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), new LockFactory(new InMemoryStore()));
+        $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), new LockFactory(new InMemoryStore()), new TestFolders());
         $this->session = new Session(new MockArraySessionStorage());
     }
 

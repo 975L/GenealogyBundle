@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.27.0
+
+Import and preparation locked by tree, calendar token by tree
+
+- Import and preparation locks, and the preparation asked for, keyed by the tree's GEDCOM folder (`TreeLock`), so that a site holding several trees imports or prepares one while another does; `PreparationRequest` taking `TreeFoldersInterface` (21/12/2026)
+- `CalendarTokenInterface`: the token of `/agenda/{token}.ics` read through it, `CalendarToken` reading `genealogy-calendar-token` by default, `CalendarController` taking it (21/12/2026)
+
 ## v1.26.0
 
 PDF drawn on demand in one language, a picture per kind, tree state reset

@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Service;
 
+use c975L\GenealogyBundle\Media\TreeFoldersInterface;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\LockInterface;
 use Symfony\Contracts\Cache\CacheInterface;
@@ -28,32 +29,33 @@ class PreparationRequest
     public function __construct(
         private readonly CacheInterface $cache,
         private readonly LockFactory $lockFactory,
+        private readonly TreeFoldersInterface $treeFolders,
     ) {
     }
 
     // Asks the next scheduled preparation to draw everything again
     public function ask(): void
     {
-        $this->cache->delete(self::CACHE_KEY);
-        $this->cache->get(self::CACHE_KEY, static fn (ItemInterface $item): bool => true);
+        $this->cache->delete($this->cacheKey());
+        $this->cache->get($this->cacheKey(), static fn (ItemInterface $item): bool => true);
     }
 
     // Whether a whole preparation is waiting for the next run
     public function isAsked(): bool
     {
-        return $this->cache->get(self::CACHE_KEY, static fn (ItemInterface $item): bool => false);
+        return $this->cache->get($this->cacheKey(), static fn (ItemInterface $item): bool => false);
     }
 
     // The request taken by the preparation starting it, one asked from then on waiting for the next run
     public function take(): void
     {
-        $this->cache->delete(self::CACHE_KEY);
+        $this->cache->delete($this->cacheKey());
     }
 
-    // The lock a preparation holds while it runs
+    // The lock a preparation of the tree being read holds while it runs
     public function lock(): LockInterface
     {
-        return $this->lockFactory->createLock(self::LOCK, self::LOCK_TTL);
+        return $this->lockFactory->createLock(TreeLock::key(self::LOCK, $this->treeFolders), self::LOCK_TTL);
     }
 
     // Whether a preparation is running now
@@ -66,5 +68,11 @@ class PreparationRequest
         $lock->release();
 
         return false;
+    }
+
+    // The key of the request of the tree being read
+    private function cacheKey(): string
+    {
+        return TreeLock::key(self::CACHE_KEY, $this->treeFolders);
     }
 }

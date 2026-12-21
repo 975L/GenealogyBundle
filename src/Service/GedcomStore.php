@@ -25,7 +25,7 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 // Keeps the last GEDCOM imported, outside the public folder: the file stays the reference, the database a copy for the pages, and a copy without addresses nor submitter the one the tree viewers read. A GEDCOM, or a GEDZIP carrying its media, dropped in the inbox (by FTP, whatever the software that wrote it) is imported from there
 class GedcomStore
 {
-    // One import at a time, from the back office or the console
+    // One import of a tree at a time, from the back office or the console
     private const string LOCK = 'c975l-genealogy-import';
 
     // What the inbox takes: a GEDCOM, or a GEDZIP
@@ -106,7 +106,7 @@ class GedcomStore
     // Imports a new GEDCOM, or the one of a GEDZIP whose media are written into the media folder once the import succeeded, from a copy of its own, then puts it in place of the one kept, the cached pages dropped once the tree or a media changed and TreeImportedEvent dispatched once the tree changed: a file the import refuses or fails on leaves the database, the file and the media as they were, and a reader never meets half a file
     public function replace(string $source, bool $force = false): ImportReport
     {
-        $lock = $this->lockFactory->createLock(self::LOCK, 3600);
+        $lock = $this->lockFactory->createLock(TreeLock::key(self::LOCK, $this->treeFolders), 3600);
         if (!$lock->acquire()) {
             throw new ImportBusyException('Another import of the tree is running.');
         }
