@@ -15,10 +15,11 @@ use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Source;
+use c975L\GenealogyBundle\Service\TreeStateInterface;
 use Doctrine\ORM\EntityManagerInterface;
 
 // The transcriptions written in the genealogy software, read once a request: the note of a media, else the note of a citation carrying it as its scan; kept by the path of the file without its extension, the scan and the PDF of one record sharing it, a media without file never kept
-class TranscriptionIndex
+class TranscriptionIndex implements TreeStateInterface
 {
     // The records a citation note may be written on
     private const array CITED = [Event::class, Person::class, Family::class];
@@ -35,6 +36,14 @@ class TranscriptionIndex
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
     ) {
+    }
+
+    // Forgets the notes and citations read, for another tree read within the same process
+    public function reset(): void
+    {
+        $this->notes = null;
+        $this->paths = [];
+        $this->cited = null;
     }
 
     // The path of a file of the media folder without its extension, "Records/item-1" for "Records/item-1.jpg"

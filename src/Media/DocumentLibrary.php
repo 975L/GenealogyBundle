@@ -12,9 +12,10 @@ namespace c975L\GenealogyBundle\Media;
 
 use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Service\SearchText;
+use c975L\GenealogyBundle\Service\TreeStateInterface;
 
 // The documents of the media folder as members browse them: each folder right under it holding documents is a shelf, whatever the GEDCOM says of them
-class DocumentLibrary
+class DocumentLibrary implements TreeStateInterface
 {
     /** @var list<string>|null */
     private ?array $folders = null;
@@ -23,6 +24,12 @@ class DocumentLibrary
         private readonly MediaFiles $mediaFiles,
         private readonly ?TranscriptionIndex $transcriptionIndex = null,
     ) {
+    }
+
+    // Forgets the folders listed, for another tree read within the same process
+    public function reset(): void
+    {
+        $this->folders = null;
     }
 
     // The folders holding at least one document, in name order; a folder holding only folders (thumbnails drawn by another tool) is none

@@ -21,7 +21,7 @@ use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 // The history of the tree as the pages read it: what was added to a person, changed or removed, day after day, the same for the whole tree, and the day each person joined the tree, which the cursor of the wheel and of the tree goes back in time by
-class TreeHistory
+class TreeHistory implements TreeStateInterface
 {
     // The most ids a query of names is given at once
     private const int NAMES_BATCH = 500;
@@ -33,6 +33,12 @@ class TreeHistory
         private readonly EntityManagerInterface $entityManager,
         private readonly TagAwareCacheInterface $cache,
     ) {
+    }
+
+    // Forgets the arrivals read, for another tree read within the same process
+    public function reset(): void
+    {
+        $this->arrivals = null;
     }
 
     // The history of a person and of the unions they founded, with the transcriptions of their documents, the latest day first, a line read twice the same day told once, a day known exactly and one known as an upper bound told under their date alone

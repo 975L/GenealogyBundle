@@ -112,7 +112,7 @@
             </trans-unit>
             <trans-unit id="2_M_lPv">
                 <source>narration.guided_step_genealogy_prepare_done</source>
-                <target>The documents will be drawn again over a few hours.</target>
+                <target>The documents will be drawn again when next opened.</target>
             </trans-unit>
             <trans-unit id=".4_nhfM">
                 <source>narration.guided_step_genealogy_prepare_open</source>

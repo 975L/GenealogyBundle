@@ -11,15 +11,17 @@
 namespace c975L\GenealogyBundle\Tests\Command;
 
 use c975L\GenealogyBundle\Chart\ChartStore;
-use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Command\PrepareCommand;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Gedcom\ImportReport;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
+use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Media\ThumbnailStore;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\PreparationRequest;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
+use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -37,7 +39,7 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
 
-// The inbox imported, then the charts of a former import removed and the thumbnails and the books prepared once after each import or drop, again with --all, never while another preparation runs
+// The inbox imported, then the charts of a former import removed and the thumbnails prepared once after each import or drop, again with --all, never while another preparation runs
 #[RequiresPhpExtension('pdo_sqlite')]
 class PrepareCommandTest extends TestCase
 {
@@ -69,16 +71,14 @@ class PrepareCommandTest extends TestCase
         $this->entityManager = TestEntityManager::create();
         $this->lockFactory = new LockFactory(new InMemoryStore());
         $application = new Application();
-        foreach (['c975l:genealogy:thumbnails', 'c975l:genealogy:books'] as $name) {
-            $application->addCommand($this->recording($name));
-        }
+        $application->addCommand($this->recording('c975l:genealogy:thumbnails'));
         $gedcomStore = $this->createStub(GedcomStore::class);
         $gedcomStore->method('importDropped')->willReturnCallback(fn (): ?ImportReport => $this->refused ? throw new InvalidGedcomException('Not a GEDCOM.') : $this->dropped);
         $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), $this->lockFactory);
         $this->treeCache = new TagAwareAdapter(new ArrayAdapter());
         $this->folder = sys_get_temp_dir() . '/genealogy-prepare-' . bin2hex(random_bytes(4));
-        $this->chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $this->folder]));
-        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest, new TreeCacheInvalidator($this->treeCache), $this->chartStore, new PreviewStore($this->chartStore, new TestFolders(['thumbnails' => $this->folder . '/thumbnails'])), TestEntityManager::uidBackfill($this->entityManager)));
+        $this->chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $this->folder, 'thumbnails' => $this->folder . '/thumbnails']));
+        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest, new TreeCacheInvalidator($this->treeCache), $this->chartStore, new ThumbnailStore(new MediaFiles(new TestConfig([]), $this->folder), new TestFolders(['thumbnails' => $this->folder . '/thumbnails'])), TestEntityManager::uidBackfill($this->entityManager)));
         $this->tester = new CommandTester($application->find('c975l:genealogy:prepare'));
     }
 
@@ -104,7 +104,7 @@ class PrepareCommandTest extends TestCase
         $this->assertPurged($stale, $kept);
     }
 
-    // The same in the sub-folder of each kind, the drawings of a kind no longer drawn removed whenever they were, with their previews, as the book no application claims, the folders of the application left alone
+    // The same in the sub-folder of each kind, the drawings of a kind no longer drawn removed whenever they were, as the book no application claims, the folders of the application left alone
     public function testTheSubFoldersAndTheRetiredKindsArePurged(): void
     {
         $this->import();
@@ -112,7 +112,7 @@ class PrepareCommandTest extends TestCase
         $this->import();
         $current = $this->chartStore->fingerprint();
         $stale = ['wheel/I1-fr-' . $former . '.pdf', 'implex/F8-fr-' . $former . '.pdf', 'fiche-I1-fr-' . $current . '.pdf', 'thumbnails/fiche-I1-fr-' . $current . '.webp', 'thumbnails/wheel/I1-' . $current . '.webp', 'book/I1-' . $former . '.pdf', 'thumbnails/book/I1-' . $former . '.webp'];
-        $kept = ['wheel/I1-fr-' . $current . '.pdf', 'item/I1-' . $former . '.pdf', 'thumbnails/wheel/I1-fr-' . $former . '.webp'];
+        $kept = ['wheel/I1-fr-' . $current . '.pdf', 'item/I1-' . $former . '.pdf'];
         foreach ([...$stale, ...$kept] as $file) {
             new Filesystem()->dumpFile($this->folder . '/' . $file, 'item-1');
         }
@@ -120,13 +120,13 @@ class PrepareCommandTest extends TestCase
         $this->assertPurged($stale, $kept);
     }
 
-    // The previews of the charts named before the languages removed, those named after their language and the previews of the application left alone
-    public function testThePreviewsNamedBeforeTheLanguagesAreRemoved(): void
+    // Every preview once drawn per person removed, a picture of each kind showing since, the thumbnails of the media and a folder no chart claims left alone
+    public function testThePreviewsOnceDrawnAreRemoved(): void
     {
         $this->import();
         $hex = str_repeat('a', 16);
-        $stale = ['roue-I1-' . $hex . '.webp', 'ascendants-a4-I2-' . $hex . '.webp', 'sablier-I3-' . $hex . '.jpg'];
-        $kept = ['wheel/I1-fr-' . $hex . '.webp', 'ancestors-a4/I2-en-' . $hex . '.webp', 'item/I1-' . $hex . '.webp'];
+        $stale = ['roue-I1-' . $hex . '.webp', 'sablier-I3-' . $hex . '.jpg', 'wheel/I1-fr-' . $hex . '.webp', 'ancestors-a4/I2-en-' . $hex . '.webp'];
+        $kept = [$hex . '.webp', 'item/I1-' . $hex . '.webp'];
         new Filesystem()->mkdir(array_map(fn (string $kind): string => $this->folder . '/thumbnails/' . $kind, ['wheel', 'ancestors-a4', 'item']));
         foreach ([...$stale, ...$kept] as $file) {
             touch($this->folder . '/thumbnails/' . $file);
@@ -194,15 +194,15 @@ class PrepareCommandTest extends TestCase
 
         $this->import();
         $this->tester->execute([]);
-        $this->assertSame(['c975l:genealogy:thumbnails', 'c975l:genealogy:books'], $this->ran);
+        $this->assertSame(['c975l:genealogy:thumbnails'], $this->ran);
         $this->tester->execute([]);
-        $this->assertCount(2, $this->ran);
+        $this->assertCount(1, $this->ran);
 
         $this->tester->execute(['--all' => true]);
-        $this->assertCount(4, $this->ran);
+        $this->assertCount(2, $this->ran);
         $this->import();
         $this->tester->execute([]);
-        $this->assertCount(6, $this->ran);
+        $this->assertCount(3, $this->ran);
     }
 
     // An unchanged GEDCOM dropped with new media still has their thumbnails drawn
@@ -214,7 +214,7 @@ class PrepareCommandTest extends TestCase
 
         $this->tester->execute([]);
 
-        $this->assertCount(4, $this->ran);
+        $this->assertCount(2, $this->ran);
     }
 
     // A refused file is told, and what was imported before is still prepared
@@ -226,7 +226,7 @@ class PrepareCommandTest extends TestCase
         $this->tester->execute([]);
 
         $this->assertStringContainsString('Not a GEDCOM.', $this->tester->getDisplay());
-        $this->assertCount(2, $this->ran);
+        $this->assertCount(1, $this->ran);
     }
 
     // A whole preparation asked for (genealogy_prepare) runs once at the next run, as --all would; one asked while a preparation runs waits for the next
@@ -238,10 +238,10 @@ class PrepareCommandTest extends TestCase
         $this->assertTrue($this->preparationRequest->isAsked());
 
         $this->tester->execute([]);
-        $this->assertCount(4, $this->ran);
+        $this->assertCount(2, $this->ran);
         $this->assertFalse($this->preparationRequest->isAsked());
         $this->tester->execute([]);
-        $this->assertCount(4, $this->ran);
+        $this->assertCount(2, $this->ran);
 
         $lock = $this->preparationRequest->lock();
         $lock->acquire();
@@ -251,7 +251,7 @@ class PrepareCommandTest extends TestCase
         $lock->release();
         $this->assertFalse($this->preparationRequest->isRunning());
         $this->tester->execute([]);
-        $this->assertCount(6, $this->ran);
+        $this->assertCount(3, $this->ran);
     }
 
     public function testNothingRunsBesideAnotherPreparation(): void

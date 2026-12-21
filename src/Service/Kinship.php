@@ -13,10 +13,9 @@ namespace c975L\GenealogyBundle\Service;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Contracts\Service\ResetInterface;
 
 // How a person is related to another by blood, through their closest common ancestors, read from the whole tree: the generations each climbs to them, the two lines down from them, the name of the tie, its civil degree and whether it goes through one ancestor only (half); spouses are named as such, anybody else as unrelated; the tree read once per request, a page asking several ties
-class Kinship implements ResetInterface
+class Kinship implements TreeStateInterface
 {
     // The ties named, each with a translation key per sex of the person ("chart.kinship_<tie>_<m|f|u>"), beside "self" and "none" told by a sentence of their own
     public const array RELATIONS = [

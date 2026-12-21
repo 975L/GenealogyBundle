@@ -45,17 +45,6 @@ class TreeControllerTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_person/' . $this->uid('I1') . '"', $html);
     }
 
-    // The preview is the same tree as a picture, coloured by attributes, without names
-    public function testThePreviewOfTheTree(): void
-    {
-        $response = $this->controller()->preview($this->uid('I1'));
-
-        $this->assertSame('image/svg+xml', $response->headers->get('Content-Type'));
-        $this->assertStringContainsString('<rect ', (string) $response->getContent());
-        $this->assertStringContainsString('fill="#d6e2f1"', (string) $response->getContent());
-        $this->assertStringNotContainsString('MARTIN', (string) $response->getContent());
-    }
-
     // Everyone, the lines joining them and the unions dated by the day they joined the tree, for the cursor, hidden until its script finds days to go through
     public function testTheTreeDatedForTheCursor(): void
     {

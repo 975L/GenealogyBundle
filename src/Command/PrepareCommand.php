@@ -11,11 +11,11 @@
 namespace c975L\GenealogyBundle\Command;
 
 use c975L\GenealogyBundle\Chart\ChartStore;
-use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Gedcom\UidBackfill;
+use c975L\GenealogyBundle\Media\ThumbnailStore;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\PreparationRequest;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
@@ -30,10 +30,10 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 
-// Imports the GEDCOM dropped in the inbox, then prepares what the members would otherwise wait for once a tree is imported, whichever way it came, or once a whole preparation is asked for (PreparationRequest): the thumbnails, then the charts; run on a cadence, it does nothing until the next drop, import or request
+// Imports the GEDCOM dropped in the inbox, then prepares what the members would otherwise wait for once a tree is imported, whichever way it came, or once a whole preparation is asked for (PreparationRequest): the thumbnails, the charts drawn before being purged and each drawn anew when first opened; run on a cadence, it does nothing until the next drop, import or request
 #[AsCommand(
     name: 'c975l:genealogy:prepare',
-    description: 'Imports the GEDCOM dropped in the inbox, then draws the thumbnails and the books once a tree is imported'
+    description: 'Imports the GEDCOM dropped in the inbox, then draws the thumbnails once a tree is imported'
 )]
 class PrepareCommand extends Command
 {
@@ -47,7 +47,7 @@ class PrepareCommand extends Command
         private readonly PreparationRequest $preparationRequest,
         private readonly TreeCacheInvalidator $treeCacheInvalidator,
         private readonly ChartStore $chartStore,
-        private readonly PreviewStore $previewStore,
+        private readonly ThumbnailStore $thumbnailStore,
         private readonly UidBackfill $uidBackfill,
     ) {
         parent::__construct();
@@ -92,21 +92,18 @@ class PrepareCommand extends Command
                 $this->treeCacheInvalidator->invalidate();
             }
 
-            // The charts drawn before the last import and the previews named before the languages are never served again
+            // The charts drawn before the last import are never served again, each drawn anew when first opened
             $this->chartStore->purge();
-            $this->previewStore->purge();
-            foreach (['c975l:genealogy:thumbnails', 'c975l:genealogy:books'] as $name) {
-                $command = $this->getApplication()?->find($name) ?? throw new \LogicException(\sprintf('No command "%s".', $name));
-                if (Command::SUCCESS !== $command->run(new ArrayInput([]), $output)) {
-                    return Command::FAILURE;
-                }
+            $command = $this->getApplication()?->find('c975l:genealogy:thumbnails') ?? throw new \LogicException('No command "c975l:genealogy:thumbnails".');
+            if (Command::SUCCESS !== $command->run(new ArrayInput([]), $output)) {
+                return Command::FAILURE;
             }
             $this->cache->delete(self::CACHE_KEY);
             $this->cache->get(self::CACHE_KEY, static fn (ItemInterface $item): int => $import);
 
             // A successful pass removes what a drawing stopped midway left aside, so that no step lingers nor is copied with the drawings
             $this->chartStore->sweep();
-            $this->previewStore->sweep();
+            $this->thumbnailStore->sweep();
         } finally {
             $lock->release();
         }

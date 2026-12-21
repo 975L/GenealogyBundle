@@ -124,8 +124,6 @@ class ChartStoreTest extends BookTestCase
 
         $this->assertSame($path, $store->ready('item-1', $this->uid('I1')));
         $this->assertArrayHasKey('item-1', $store->drawn($this->uid('I1')));
-        $this->assertSame('item-1', $store->preview('item-1', $this->uid('I1'))['fingerprint'] ?? null);
-        $this->assertNull($store->preview(ChartStore::WHEEL, $this->uid('I1')));
         $this->assertNull($store->ready(ChartStore::WHEEL, $this->uid('I1')));
     }
 

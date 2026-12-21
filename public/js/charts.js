@@ -1,0 +1,34 @@
+// The PDF of a person drawn on their first opening: a spinning ring on the button clicked, and for the zip each missing PDF drawn in turn under a progress bar before it is downloaded
+const list = document.querySelector('[data-genealogy-charts]');
+const archive = document.querySelector('[data-genealogy-archive]');
+
+// The ring shown while the browser waits for the PDF, cleared when the page comes back from the history
+list?.addEventListener('click', (event) => {
+    const link = event.target.closest('[data-genealogy-chart]');
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        link.setAttribute('aria-busy', 'true');
+    }
+});
+window.addEventListener('pageshow', () => list?.querySelectorAll('[aria-busy]').forEach((link) => link.removeAttribute('aria-busy')));
+
+// Each PDF of the list asked for without its body, which draws and keeps it, then the zip gathering them all at once
+archive?.querySelector('a').addEventListener('click', async (event) => {
+    const link = event.currentTarget;
+    const progress = archive.querySelector('progress');
+    const charts = [...(list?.querySelectorAll('[data-genealogy-chart]') ?? [])].map((chart) => chart.href);
+    if (link.getAttribute('aria-busy') || 0 === charts.length) {
+        return;
+    }
+    event.preventDefault();
+    link.setAttribute('aria-busy', 'true');
+    progress.max = charts.length;
+    progress.value = 0;
+    progress.hidden = false;
+    for (const chart of charts) {
+        await fetch(chart, {method: 'HEAD', credentials: 'same-origin'}).catch(() => null);
+        progress.value += 1;
+    }
+    progress.hidden = true;
+    link.removeAttribute('aria-busy');
+    window.location.assign(link.href);
+});

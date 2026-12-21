@@ -14,10 +14,9 @@ use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Contracts\Service\ResetInterface;
 
 // The unions of the tree whose spouses were already related by blood (implexes), found by the kinship of each couple, the closest ties first; the tree read once per request, a page drawing its unions one by one
-class Implexes implements ResetInterface
+class Implexes implements TreeStateInterface
 {
     private ?FamilyTree $tree = null;
 

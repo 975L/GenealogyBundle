@@ -1,18 +1,20 @@
-{# The documents drawn for a person, each a button showing its first page, in two groups: the PDF to download, those the application adds first, then the cover sheet, the wheel and the three trees with their A4 sheets when they need them and the implexes of the ancestors, each dated when drawn; then what is seen on the site, the interactive tree, the interactive wheel, the whole tree in 3D (a picture of its own), the map of the ancestors and the pages the application adds, these drawn whole #}
+{# The documents drawn for a person, each a button showing a picture of its kind, in two groups: the PDF to download, those the application adds first, then the cover sheet, the wheel and the three trees with their A4 sheets when they need them and the implexes of the ancestors, each dated when drawn; then what is seen on the site, the interactive tree, the interactive wheel, the whole tree in 3D (a picture of its own), the map of the ancestors and the pages the application adds, these drawn whole #}
 {% trans_default_domain 'genealogy' %}
-{# The version of the drawings in the address of their previews, so that the browser asks again for one drawn anew #}
-{% set chart_version = genealogy_chart_version() %}
-{% set dates = genealogy_pdf_dates(person, chart_version) %}
+{% set dates = genealogy_pdf_dates(person, genealogy_chart_version()) %}
 {% set ancestors = person.father or person.mother %}
 
 {# A tree only when it holds more than the person, its A4 sheets only when too large for one page, which then holds the whole of it; every PDF at once in one zip #}
 {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'chart.documents_pdf'|trans, eyebrow: ''}) }}
-<p><a class="btn btn-primary" href="{{ path('genealogy_chart_archive', {uid: person.uid}) }}" rel="nofollow" download>{{ 'chart.download_all'|trans }}</a></p>
-<ul class="genealogy-generated">
+{# Each PDF is drawn on its first opening, the zip drawing those missing one by one with a progress bar before gathering them (public/js/charts.js) #}
+<p data-genealogy-archive>
+    <a class="btn btn-primary" href="{{ path('genealogy_chart_archive', {uid: person.uid}) }}" rel="nofollow" download>{{ 'chart.download_all'|trans }}</a>
+    <progress class="genealogy-generated__progress" max="1" value="0" aria-label="{{ 'chart.drawing_progress'|trans }}" hidden></progress>
+</p>
+<ul class="genealogy-generated" data-genealogy-charts>
     {% for chart in genealogy_listed_charts() %}
         <li>
-            <a class="genealogy-generated__item" href="{{ path(chart.route, {uid: person.uid}) }}">
-                <img class="genealogy-generated__preview" src="{{ path('genealogy_chart_preview', {kind: chart.kind, uid: person.uid}) }}" alt="" loading="lazy">
+            <a class="genealogy-generated__item" href="{{ path(chart.route, {uid: person.uid}) }}" data-genealogy-chart>
+                {% if chart.image %}<img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ asset(chart.image) }}" alt="" loading="lazy">{% endif %}
                 <span class="btn btn-secondary">
                     {{ chart.label|trans({}, chart.domain) }}
                     {% if dates[chart.kind] is defined %}<small class="genealogy-generated__date">{{ 'chart.pdf_drawn'|trans({'%date%': dates[chart.kind]|format_datetime('short', 'short')}) }}</small>{% endif %}
@@ -33,8 +35,8 @@
         {kind: 'implexes', route: 'genealogy_ancestor_implexes', label: 'chart.implexes_open', ancestors: true},
     ]|filter(item => (item.params is not defined or genealogy_chart_shown(person, item.params.kind)) and (item.chart is not defined or genealogy_chart_needs_sheets(person, item.chart)) and (item.ancestors is not defined or ancestors)) %}
         <li>
-            <a class="genealogy-generated__item" href="{{ path(item.route, {uid: person.uid}|merge(item.params|default({}))) }}">
-                <img class="genealogy-generated__preview" src="{{ path('genealogy_chart_preview', {kind: item.kind, uid: person.uid, v: chart_version}) }}" alt="" loading="lazy">
+            <a class="genealogy-generated__item" href="{{ path(item.route, {uid: person.uid}|merge(item.params|default({}))) }}" data-genealogy-chart>
+                <img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ asset('bundles/c975lgenealogy/images/charts/' ~ item.kind ~ '.svg') }}" alt="" loading="lazy">
                 <span class="btn btn-secondary">
                     {{ item.label|trans }}
                     {% if dates[item.kind] is defined %}<small class="genealogy-generated__date">{{ 'chart.pdf_drawn'|trans({'%date%': dates[item.kind]|format_datetime('short', 'short')}) }}</small>{% endif %}
@@ -43,15 +45,16 @@
         </li>
     {% endfor %}
 </ul>
+<script type="module" src="{{ asset('bundles/c975lgenealogy/js/charts.js') }}"></script>
 
 {# What is seen on the site rather than downloaded #}
 {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'chart.documents_online'|trans, eyebrow: ''}) }}
 <ul class="genealogy-generated">
     {% for item in [
-        {route: 'genealogy_tree', label: 'label.genealogy_tree_open', preview: path('genealogy_tree_preview', {uid: person.uid})},
-        {route: 'genealogy_wheel', label: 'label.genealogy_wheel_open', preview: path('genealogy_chart_preview', {kind: 'roue', uid: person.uid, v: chart_version}), ancestors: true},
+        {route: 'genealogy_tree', label: 'label.genealogy_tree_open', preview: asset('bundles/c975lgenealogy/images/charts/arbre.svg')},
+        {route: 'genealogy_wheel', label: 'label.genealogy_wheel_open', preview: asset('bundles/c975lgenealogy/images/charts/roue.svg'), ancestors: true},
         {route: 'genealogy_tree_3d', label: 'label.genealogy_tree3d_open', preview: asset('bundles/c975lgenealogy/images/tree-3d.svg')},
-        {route: 'genealogy_ancestor_map', label: 'chart.ancestor_map_open', preview: path('genealogy_ancestor_map_preview', {uid: person.uid}), ancestors: true},
+        {route: 'genealogy_ancestor_map', label: 'chart.ancestor_map_open', preview: asset('bundles/c975lgenealogy/images/charts/carte.svg'), ancestors: true},
     ]|filter(item => item.ancestors is not defined or ancestors) %}
         <li>
             <a class="genealogy-generated__item" href="{{ path(item.route, {uid: person.uid}) }}">

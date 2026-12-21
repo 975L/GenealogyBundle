@@ -10,9 +10,9 @@
 
 namespace c975L\GenealogyBundle\Tests\Command;
 
+use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Chart\PersonChart;
-use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Command\BooksCommand;
 use c975L\GenealogyBundle\Entity\Account;
 use c975L\GenealogyBundle\Entity\ImportLog;
@@ -23,35 +23,47 @@ use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
+use Symfony\Component\Translation\LocaleSwitcher;
 
-// The charts of the application and the previews of every person are drawn, the members' people first, a failure told and left to the next run, a newer tree stopping the run
+// Every PDF of every person is drawn in one language of the site, the members' people first, a failure told and left to the next run, a newer tree stopping the run
 #[RequiresPhpExtension('pdo_sqlite')]
 class BooksCommandTest extends BookTestCase
 {
-    // Every person of the tree gets the charts of the application and the previews, a member exploring the sheets of the others too, the people tied to an account first
+    // Every person of the tree gets the bundle's charts and the application's, the people tied to an account first
     public function testTheChartsOfEveryPersonAreDrawnTheTiedPeopleFirst(): void
     {
         $uids = $this->entityManager->createQueryBuilder()->select('p.uid')->from(Person::class, 'p')->getQuery()->getSingleColumnResult();
         $tied = end($uids);
         $this->entityManager->persist(new Account()->setUserId(1)->setUid($tied));
         $this->entityManager->flush();
-        $asked = [];
-        $previewStore = $this->createStub(PreviewStore::class);
-        $previewStore->method('kinds')->willReturn([ChartStore::WHEEL]);
-        $previewStore->method('get')->willReturnCallback(static function (string $kind, string $uid) use (&$asked): null {
-            $asked[] = $uid;
+        $drawn = [];
+        $tester = $this->tester($this->createStub(GedcomStore::class), $this->chartStore($drawn));
+
+        $this->assertSame(Command::SUCCESS, $tester->execute([]));
+        $this->assertStringContainsString(\count($uids) . ' people ready in "fr"', $tester->getDisplay());
+        $this->assertEqualsCanonicalizing($uids, $drawn['item-1']);
+        $this->assertSame($tied, $drawn[ChartStore::COVER_SHEET][0]);
+        $this->assertCount(\count($uids), $drawn[ChartStore::WHEEL]);
+    }
+
+    // The language asked for is the only one drawn, that of the run restored after, one the site does not speak refused
+    public function testOnlyTheLanguageAskedForIsDrawn(): void
+    {
+        $uid = TestEntityManager::person($this->entityManager, 'I1')->getUid();
+        $localeSwitcher = new LocaleSwitcher('fr', []);
+        $languages = [];
+        $chartStore = $this->createStub(ChartStore::class);
+        $chartStore->method('get')->willReturnCallback(static function (string $kind, string $person) use (&$languages, $localeSwitcher): null {
+            $languages[$person . '-' . $localeSwitcher->getLocale()] = true;
 
             return null;
         });
-        $drawn = [];
-        $chartStore = $this->chartStore($drawn);
-        $tester = new CommandTester(new BooksCommand($this->entityManager, $previewStore, $this->createStub(GedcomStore::class), $chartStore));
+        $tester = $this->tester($this->createStub(GedcomStore::class), $chartStore, ['fr', 'en', 'es'], $localeSwitcher);
 
-        $this->assertSame(Command::SUCCESS, $tester->execute([]));
-        $this->assertStringContainsString(\count($uids) . ' people ready', $tester->getDisplay());
-        $this->assertEqualsCanonicalizing($uids, $drawn['item-1']);
-        $this->assertSame($tied, $asked[0]);
-        $this->assertCount(\count($uids), $asked);
+        $this->assertSame(Command::SUCCESS, $tester->execute(['--locale' => 'es']));
+        $this->assertSame([$uid . '-es'], array_values(array_filter(array_keys($languages), static fn (string $drawn): bool => str_starts_with($drawn, $uid . '-'))));
+        $this->assertSame('fr', $localeSwitcher->getLocale());
+        $this->assertSame(Command::INVALID, $tester->execute(['--locale' => 'de']));
     }
 
     // A chart failing ahead is told and left to the next run, an account tied to nobody skipped
@@ -64,7 +76,7 @@ class BooksCommandTest extends BookTestCase
         $chartStore = $this->createStub(ChartStore::class);
         $chartStore->method('added')->willReturn([new PersonChart('item-1', 'item', 'item_1', 'item_route', 'label.item_1')]);
         $chartStore->method('get')->willReturnCallback(static fn (string $kind, string $person): ?string => $uid === $person ? throw new \RuntimeException('item-1') : null);
-        $tester = new CommandTester(new BooksCommand($this->entityManager, $this->createStub(PreviewStore::class), $this->createStub(GedcomStore::class), $chartStore));
+        $tester = $this->tester($this->createStub(GedcomStore::class), $chartStore);
         $people = \count($this->entityManager->getRepository(Person::class)->findAll());
 
         $this->assertSame(Command::SUCCESS, $tester->execute([]));
@@ -82,7 +94,7 @@ class BooksCommandTest extends BookTestCase
                 $this->entityManager->flush();
             }
         });
-        $tester = new CommandTester(new BooksCommand($this->entityManager, $this->createStub(PreviewStore::class), $this->createStub(GedcomStore::class), $chartStore));
+        $tester = $this->tester($this->createStub(GedcomStore::class), $chartStore);
 
         $this->assertOvertaken($tester, $drawn);
     }
@@ -93,9 +105,16 @@ class BooksCommandTest extends BookTestCase
         $drawn = [];
         $gedcomStore = $this->createStub(GedcomStore::class);
         $gedcomStore->method('getDropped')->willReturnOnConsecutiveCalls(null, '/inbox/item-1.ged');
-        $tester = new CommandTester(new BooksCommand($this->entityManager, $this->createStub(PreviewStore::class), $gedcomStore, $this->chartStore($drawn)));
+        $tester = $this->tester($gedcomStore, $this->chartStore($drawn));
 
         $this->assertOvertaken($tester, $drawn);
+    }
+
+    // The command over the stores given, on a site speaking the languages given
+    /** @param list<string> $locales */
+    private function tester(GedcomStore $gedcomStore, ChartStore $chartStore, array $locales = ['fr'], ?LocaleSwitcher $localeSwitcher = null): CommandTester
+    {
+        return new CommandTester(new BooksCommand($this->entityManager, $gedcomStore, $chartStore, new SiteLocales(\array_slice($locales, 1), $locales[0]), $localeSwitcher ?? new LocaleSwitcher($locales[0], [])));
     }
 
     // A ChartStore adding one chart, noting who it is drawn for, a step run at each drawing

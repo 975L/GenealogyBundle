@@ -18,7 +18,6 @@ use c975L\GenealogyBundle\Repository\AccountRepository;
 use c975L\GenealogyBundle\Repository\FamilyRepository;
 use c975L\GenealogyBundle\Repository\PersonRepository;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
-use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\UiBundle\Service\PrivateFileResponseFactoryInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,8 +25,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Contracts\Cache\ItemInterface;
-use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 // What links a person to the others: their kinship with another person, the member by default, the unions of spouses already related by blood, and the places their ancestors came from
 #[IsGranted('ROLE_USER')]
@@ -113,25 +110,6 @@ class LineageController extends AbstractController
     public function ancestorPin(int $generation): Response
     {
         return $this->picture($this->renderView('@c975LGenealogy/lineage/pin.svg.twig', ['generation' => $generation, 'color' => AncestorPlaces::color($generation)]), 604800);
-    }
-
-    // ANCESTOR MAP PREVIEW - the birthplaces of the ancestors drawn small for the button of the sheet leading to the map, kept until the next import
-    #[Route(
-        path: '/carte/{uid}/apercu.svg',
-        name: 'genealogy_ancestor_map_preview',
-        requirements: ['uid' => Person::ID_REQUIREMENT],
-        methods: ['GET']
-    )]
-    public function ancestorMapPreview(AncestorPlaces $ancestorPlaces, TagAwareCacheInterface $cache, string $uid): Response
-    {
-        $svg = $cache->get('c975l_genealogy_map_preview_' . hash('xxh128', $uid), function (ItemInterface $item) use ($ancestorPlaces, $uid): string {
-            $item->tag(TreeCacheInvalidator::CACHE_TAG);
-            $ancestry = $ancestorPlaces->of($uid) ?? throw $this->createNotFoundException('Person not found');
-
-            return $this->renderView('@c975LGenealogy/lineage/map_preview.svg.twig', ['sketch' => AncestorPlaces::sketch($ancestry, 400)]);
-        });
-
-        return $this->picture($svg, 3600);
     }
 
     // An SVG picture kept by the member's browser, the session's own no-cache header left out

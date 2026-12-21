@@ -10,7 +10,7 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
-// A PDF the application draws for a person beside the bundle's charts: the kind naming it in the address of its preview, the sub-folder its files are kept in, the key the agents read it by, the route opening it given the uid, its label, and whether the sheet lists it with its preview among the PDF and the zip gathers it
+// A PDF the application draws for a person beside the bundle's charts: the kind naming it, the sub-folder its files are kept in, the key the agents read it by, the route opening it given the uid, its label, whether the sheet lists it among the PDF and the zip gathers it, and the asset path of the picture of its kind shown on its button
 final readonly class PersonChart
 {
     public function __construct(
@@ -21,6 +21,7 @@ final readonly class PersonChart
         public string $label,
         public string $domain = 'messages',
         public bool $listed = true,
+        public ?string $image = null,
     ) {
     }
 }

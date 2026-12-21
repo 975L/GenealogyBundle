@@ -42,6 +42,10 @@
                 <source>chart.download_all</source>
                 <target>Descargar todos los PDF (zip)</target>
             </trans-unit>
+            <trans-unit id="N3KWdbX">
+                <source>chart.drawing_progress</source>
+                <target>Preparando los PDF</target>
+            </trans-unit>
             <trans-unit id="y1rcWw7">
                 <source>chart.file_ancestors</source>
                 <target>Ascendientes</target>
@@ -856,7 +860,7 @@
             </trans-unit>
             <trans-unit id=".gcJbDg">
                 <source>description.guided_project_genealogy_prepare</source>
-                <target>Tras una actualización del bundle que cambia los dibujos, haga redibujar los libros, portadas, ruedas, árboles, implexos y vistas previas de cada persona.</target>
+                <target>Tras una actualización del bundle que cambia los dibujos, haga olvidar los documentos ya dibujados: cada uno se redibuja al abrirlo de nuevo.</target>
             </trans-unit>
             <trans-unit id="JFwwccI">
                 <source>description.guided_step_genealogy_account_open</source>
@@ -948,7 +952,7 @@
             </trans-unit>
             <trans-unit id="Nz8ftBC">
                 <source>description.guided_step_genealogy_prepare_done</source>
-                <target>Los documentos se redibujan en unas horas, sin nada más que hacer.</target>
+                <target>Los documentos se redibujan al abrirlos de nuevo, sin nada más que hacer.</target>
             </trans-unit>
             <trans-unit id="xEuRcJX">
                 <source>description.guided_step_genealogy_prepare_open</source>
@@ -1180,7 +1184,7 @@
             </trans-unit>
             <trans-unit id="AsYxNsv">
                 <source>flash.genealogy_prepare_asked</source>
-                <target>Preparación completa solicitada: la tarea programada la inicia en los diez minutos y vuelve a dibujar libros, fichas, ruedas, árboles y vistas previas en unas horas.</target>
+                <target>Preparación completa solicitada: la tarea programada la inicia en los diez minutos; cada documento se redibuja después al abrirlo de nuevo.</target>
             </trans-unit>
             <trans-unit id="bXRT6SQ">
                 <source>label.genealogy</source>

@@ -13,7 +13,6 @@ namespace c975L\GenealogyBundle\Controller;
 use c975L\GenealogyBundle\Chart\ChartArchive;
 use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Chart\DocumentName;
-use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\UiBundle\Service\PrivateFileResponseFactoryInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -25,17 +24,13 @@ use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// The ancestor wheel and the trees of a person as PDF to print, either as one poster or as A4 sheets to put together, the implexes of their ancestors, all of them at once in a zip, the previews of the documents drawn for a person, and how well these ancestors are proven
+// The ancestor wheel and the trees of a person as PDF to print, either as one poster or as A4 sheets to put together, the implexes of their ancestors, all of them at once in a zip, and how well these ancestors are proven
 #[IsGranted('ROLE_USER')]
 class ChartController extends AbstractController
 {
-    // A transparent picture of one pixel, standing for a preview not drawn yet
-    private const string EMPTY_GIF = "GIF89a\x01\x00\x01\x00\x80\x00\x00\x00\x00\x00\x00\x00\x00!\xf9\x04\x01\x00\x00\x00\x00,\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;";
-
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly ChartStore $chartStore,
-        private readonly PreviewStore $previewStore,
         private readonly PrivateFileResponseFactoryInterface $privateFileResponseFactory,
         private readonly ChartArchive $chartArchive,
         private readonly DocumentName $documentName,
@@ -144,28 +139,6 @@ class ChartController extends AbstractController
         $person = $this->entityManager->getRepository(Person::class)->findOneBy(['uid' => $uid]) ?? throw $this->createNotFoundException();
 
         return $this->render('@c975LGenealogy/reliability/reliability.html.twig', ['person' => $person]);
-    }
-
-    // PREVIEW - the first page of the wheel, of a tree, of their A4 plans, of the implexes or of the book, shown on the button leading to it; a book not drawn yet gives an empty picture, never kept, rather than a broken one
-    #[Route(
-        '/apercu/{kind}/{uid}',
-        name: 'genealogy_chart_preview',
-        requirements: ['kind' => '[a-z0-9-]+', 'uid' => Person::ID_REQUIREMENT],
-        methods: ['GET']
-    )]
-    public function preview(string $kind, string $uid): Response
-    {
-        $preview = $this->previewStore->get($kind, $uid);
-        if (null === $preview) {
-            return new Response(self::EMPTY_GIF, Response::HTTP_OK, ['Content-Type' => 'image/gif', 'Cache-Control' => 'no-store']);
-        }
-
-        $response = $this->privateFileResponseFactory->createInlineResponse($preview) ?? throw $this->createNotFoundException();
-        $response->setPrivate();
-        $response->setMaxAge(3600);
-        $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');
-
-        return $response;
     }
 
     // A chart kept as PDF, drawn the first time it is asked for after an import, opened in the browser under its file name

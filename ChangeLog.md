@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.26.0
+
+PDF drawn on demand in one language, a picture per kind, tree state reset
+
+- [BC-Break] Per-person previews removed (`PreviewStore`, route `genealogy_chart_preview`, `ChartStore::preview()`, `PersonChartProviderInterface::preview()`), as well as the previews of the tree and of the ancestor map (routes `genealogy_tree_preview`, `genealogy_ancestor_map_preview`, `AncestorPlaces::sketch()`), each button showing a picture of its kind (`public/images/charts/{kind}.svg`, `arbre.svg` and `carte.svg`), `PersonChart::$image` for a chart of the application (21/12/2026)
+- Previews once drawn per person removed from `thumbnails` by the next preparation (21/12/2026)
+- PDF drawn when first opened in the reader's language, a ring on its button meanwhile, the zip drawing those missing one by one under a progress bar (`public/js/charts.js`) (21/12/2026)
+- `c975l:genealogy:books` drawing every PDF of every person in the language of `--locale`, never run by the preparation (21/12/2026)
+- `ThumbnailStore::sweep()` removing the steps of thumbnails stopped midway, `PrepareCommand` taking `ThumbnailStore` (21/12/2026)
+- `TreeStateInterface` and `TreeStateResetter`: the services keeping what they read of the tree forget it between two requests of a worker and when a site reads another tree within the same process (21/12/2026)
+
 ## v1.25.0
 
 Lasting uids, lighter sheet, problem reports, charts of the application

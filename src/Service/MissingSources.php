@@ -19,11 +19,10 @@ use c975L\GenealogyBundle\Repository\UnfoundRecordRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
-use Symfony\Contracts\Service\ResetInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The civil records still missing among the ancestors of a person, generation after generation: a birth, a death or the marriage of two ancestors whose events no citation proves (see AncestorReliability::proves()), the records searched for in vain left out
-class MissingSources implements ResetInterface
+class MissingSources implements TreeStateInterface
 {
     // The events standing for each record, the first one given the date and place shown
     public const array EVENTS = ['birth' => ['BIRT', 'CHR', 'BAPM'], 'death' => ['DEAT', 'BURI'], 'marriage' => ['MARR']];

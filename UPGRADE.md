@@ -1,5 +1,11 @@
 # Upgrade
 
+## v1.26.0
+
+- [BC-Break] `PreviewStore`, the route `genealogy_chart_preview`, `ChartStore::preview()` and `PersonChartProviderInterface::preview()` are gone: a provider drops its `preview()` and may name the picture of its button by `PersonChart`'s last argument `image` (an asset path); a link to `genealogy_chart_preview` points to `bundles/c975lgenealogy/images/charts/{kind}.svg`. The routes `genealogy_tree_preview` and `genealogy_ancestor_map_preview` and `AncestorPlaces::sketch()` are gone too, their pictures being `charts/arbre.svg` and `charts/carte.svg`. The next preparation removes the previews kept in `thumbnails`.
+- `c975l:genealogy:books` takes `--locale` (the language of the command by default) and no longer runs in the preparation: a site wanting the PDF drawn ahead runs it by hand. `BooksCommand` no longer takes `PreviewStore`, `PrepareCommand` takes `ThumbnailStore` in its place, autowired.
+- A site reading several trees in one process (a command run for each tree, a worker) calls `TreeStateResetter::reset()` when it switches tree; a service of its own keeping tree data implements `TreeStateInterface`.
+
 ## v1.25.0
 
 - [BC-Break] The book leaves the bundle: `BookBuilder`, `BookCover`, `BookNarrator`, `BookStore`, `BookController`, the routes `genealogy_book`, `genealogy_book_retry` and `genealogy_person_pdf`, the template `book/book.html.twig`, the guided project « Compose the cover of the books » and the `book.*` sentences of the `genealogy_book` domain are gone. An application keeping a book brings it back as a chart of its own (`PersonChartProviderInterface`, its folder `book` then kept); otherwise the next preparation removes `prints/book/` and `thumbnails/book/`, and the shared block `genealogy-book-cover` may be deleted.

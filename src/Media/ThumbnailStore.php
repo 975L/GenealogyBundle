@@ -47,7 +47,13 @@ class ThumbnailStore
         return $thumbnail;
     }
 
-    // Removes the thumbnails no media of the list leads to any more, and returns how many went, the previews PreviewStore keeps in the same folder left alone
+    // Removes the steps of the thumbnails that never ended, at the end of a preparation
+    public function sweep(): void
+    {
+        new Filesystem()->remove(DrawingFolders::abandoned($this->treeFolders->get('thumbnails')));
+    }
+
+    // Removes the thumbnails no media of the list leads to any more, and returns how many went
     /** @param iterable<string> $paths */
     public function prune(iterable $paths): int
     {

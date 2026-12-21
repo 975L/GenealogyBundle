@@ -19,7 +19,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The records attesting the dates the trees show: an event is attested when one of its citations carries the scan of the record, which the tick beside its year leads to; the birth read in a christening or baptism, the death in a burial, when the life has no such event of its own
-class EventActs
+class EventActs implements TreeStateInterface
 {
     // The events each date is read in, in the order they are tried, as the life span is
     public const array KINDS = [
@@ -37,6 +37,12 @@ class EventActs
         private readonly EntityManagerInterface $entityManager,
         private readonly UrlGeneratorInterface $urlGenerator,
     ) {
+    }
+
+    // Forgets the media paths read, for another tree read within the same process
+    public function reset(): void
+    {
+        $this->paths = null;
     }
 
     // The first event of a record of one of these kinds holding a year, the one its date is read in

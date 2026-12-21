@@ -409,6 +409,32 @@
   object-position: center;
 }
 
+.genealogy-generated__item[aria-busy=true] .btn::after {
+  width: 1em;
+  height: 1em;
+  margin-top: 0.3em;
+  border: 2px solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: genealogy-spin 0.8s linear infinite;
+  content: "";
+}
+
+@keyframes genealogy-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.genealogy-generated__progress {
+  display: block;
+  width: 100%;
+  margin-top: 0.5em;
+}
+
+.genealogy-generated__progress[hidden] {
+  display: none;
+}
+
 .genealogy-chart__scroll {
   box-sizing: border-box;
   max-height: var(--genealogy-chart-height, calc(100dvh - 4em));

@@ -42,6 +42,10 @@
                 <source>chart.download_all</source>
                 <target>Download every PDF (zip)</target>
             </trans-unit>
+            <trans-unit id="N3KWdbX">
+                <source>chart.drawing_progress</source>
+                <target>Preparing the PDF</target>
+            </trans-unit>
             <trans-unit id="y1rcWw7">
                 <source>chart.file_ancestors</source>
                 <target>Ancestors</target>
@@ -856,7 +860,7 @@
             </trans-unit>
             <trans-unit id=".gcJbDg">
                 <source>description.guided_project_genealogy_prepare</source>
-                <target>After an update of the bundle changing the drawings, have the books, cover sheets, wheels, trees, implexes and previews of every person drawn again.</target>
+                <target>After an update of the bundle changing the drawings, have the documents already drawn forgotten: each is drawn again when next opened.</target>
             </trans-unit>
             <trans-unit id="JFwwccI">
                 <source>description.guided_step_genealogy_account_open</source>
@@ -948,7 +952,7 @@
             </trans-unit>
             <trans-unit id="Nz8ftBC">
                 <source>description.guided_step_genealogy_prepare_done</source>
-                <target>The documents are drawn again over a few hours, with nothing more to do.</target>
+                <target>The documents are drawn again when next opened, with nothing more to do.</target>
             </trans-unit>
             <trans-unit id="xEuRcJX">
                 <source>description.guided_step_genealogy_prepare_open</source>
@@ -1180,7 +1184,7 @@
             </trans-unit>
             <trans-unit id="AsYxNsv">
                 <source>flash.genealogy_prepare_asked</source>
-                <target>Whole preparation asked: the scheduled task starts it within ten minutes and draws the books, sheets, wheels, trees and previews again over a few hours.</target>
+                <target>Whole preparation asked: the scheduled task starts it within ten minutes; each document is then drawn again when next opened.</target>
             </trans-unit>
             <trans-unit id="bXRT6SQ">
                 <source>label.genealogy</source>

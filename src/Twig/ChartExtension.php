@@ -16,7 +16,7 @@ use c975L\GenealogyBundle\Chart\PersonChart;
 use c975L\GenealogyBundle\Entity\Person;
 use Twig\Attribute\AsTwigFunction;
 
-// Whether the wheel or a tree of a person is worth drawing and whether it needs A4 sheets, their buttons left out otherwise (see ChartCatalog), when each PDF was drawn, the charts the application lists, and the version of the drawings their previews are asked for under
+// Whether the wheel or a tree of a person is worth drawing and whether it needs A4 sheets, their buttons left out otherwise (see ChartCatalog), when each PDF was drawn, the charts the application lists, and the version of the drawings
 class ChartExtension
 {
     public function __construct(

@@ -18,7 +18,6 @@ use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Repository\AccountRepository;
 use c975L\GenealogyBundle\Repository\FamilyRepository;
 use c975L\GenealogyBundle\Repository\PersonRepository;
-use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
@@ -28,8 +27,6 @@ use Doctrine\ORM\EntityManager;
 use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Cache\Adapter\ArrayAdapter;
-use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -122,16 +119,6 @@ class LineageControllerTest extends TestCase
         $this->assertSame('image/svg+xml', $response->headers->get('Content-Type'));
         $this->assertSame(['generation' => 3, 'color' => '#b7950b'], $this->context);
         $this->assertStringContainsString('private', (string) $response->headers->get('Cache-Control'));
-    }
-
-    public function testThePreviewOfTheAncestorMap(): void
-    {
-        $response = $this->controller(1)->ancestorMapPreview(new AncestorPlaces($this->entityManager), new TagAwareAdapter(new ArrayAdapter()), TestEntityManager::uidOf($this->entityManager, 'I1'));
-
-        $this->assertSame('image/svg+xml', $response->headers->get('Content-Type'));
-        $this->assertCount(7, $this->context['sketch']['dots']);
-        $this->expectException(NotFoundHttpException::class);
-        $this->controller(1)->ancestorMapPreview(new AncestorPlaces($this->entityManager), new TagAwareAdapter(new ArrayAdapter()), 'I999');
     }
 
     // The id of the other person the page was drawn with

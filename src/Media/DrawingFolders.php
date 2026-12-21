@@ -94,7 +94,7 @@ final class DrawingFolders
         return array_values(array_filter(array_map(static fn (string $retired): string => $folder . '/' . $retired, array_diff(self::RETIRED_FOLDERS, $claimed)), is_dir(...)));
     }
 
-    // The files written aside by a drawing that never ended, a process stopped before removing them, in the folder and its sub-folders: the steps ".tmp" and the PDF a preview is drawn from, older than an hour
+    // The files written aside by a drawing that never ended, a process stopped before removing them, in the folder and its sub-folders: the steps ".tmp" and the PDF a preview was once drawn from, older than an hour
     /** @return list<\SplFileInfo> */
     public static function abandoned(string $folder): array
     {

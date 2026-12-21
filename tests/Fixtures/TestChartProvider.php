@@ -27,7 +27,7 @@ class TestChartProvider implements PersonChartProviderInterface
     // One chart, listed on the sheet
     public function charts(): array
     {
-        return [new PersonChart('item-1', 'item', 'item_1', 'item_route', 'label.item_1'), new PersonChart('item-2', 'item-2', 'item_2', 'item_route', 'label.item_2', listed: false)];
+        return [new PersonChart('item-1', 'item', 'item_1', 'item_route', 'label.item_1', image: 'images/item-1.svg'), new PersonChart('item-2', 'item-2', 'item_2', 'item_route', 'label.item_2', listed: false)];
     }
 
     // The PDF of the person, drawn when asked to
@@ -39,12 +39,6 @@ class TestChartProvider implements PersonChartProviderInterface
         }
 
         return $path;
-    }
-
-    // The preview drawn from the PDF
-    public function preview(string $kind, string $uid): ?array
-    {
-        return ['fingerprint' => 'item-1', 'pdf' => fn (): string => (string) $this->path($kind, $uid, true)];
     }
 
     // Counts the purges

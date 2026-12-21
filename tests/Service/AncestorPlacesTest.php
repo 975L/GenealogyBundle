@@ -31,20 +31,6 @@ class AncestorPlacesTest extends TestCase
         $this->assertSame(2, $ancestry['generations'][1]['tone']);
     }
 
-    // The preview of the map: a dot per located place, the closest generation drawn last, each ancestor joined to their child, all within the square
-    public function testTheSketchOfTheMap(): void
-    {
-        $sketch = AncestorPlaces::sketch(new AncestorPlaces(TestEntityManager::withDemoTree())->of('I1') ?? throw new \LogicException('Nobody found.'), 400);
-
-        $this->assertCount(7, $sketch['dots']);
-        $this->assertSame(AncestorPlaces::color(1), $sketch['dots'][6]['color']);
-        $this->assertCount(10, $sketch['lines']);
-        foreach ($sketch['dots'] as $dot) {
-            $this->assertTrue($dot['x'] >= 0 && $dot['x'] <= 400 && $dot['y'] >= 0 && $dot['y'] <= 400);
-        }
-        $this->assertSame([], AncestorPlaces::sketch(['generations' => [], 'places' => []], 400)['dots']);
-    }
-
     // The generations take the colours in turn, beyond the last one starting again
     public function testTheColourOfAGeneration(): void
     {

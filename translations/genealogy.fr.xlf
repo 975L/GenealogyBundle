@@ -42,6 +42,10 @@
                 <source>chart.download_all</source>
                 <target>Télécharger tous les PDF (zip)</target>
             </trans-unit>
+            <trans-unit id="N3KWdbX">
+                <source>chart.drawing_progress</source>
+                <target>Préparation des PDF</target>
+            </trans-unit>
             <trans-unit id="y1rcWw7">
                 <source>chart.file_ancestors</source>
                 <target>Ascendants</target>
@@ -856,7 +860,7 @@
             </trans-unit>
             <trans-unit id=".gcJbDg">
                 <source>description.guided_project_genealogy_prepare</source>
-                <target>Après une mise à jour du bundle qui change les dessins, faites redessiner les livres, pages de garde, roues, arbres, implexes et aperçus de chaque personne.</target>
+                <target>Après une mise à jour du bundle qui change les dessins, faites oublier les documents déjà dessinés : chacun est redessiné à sa prochaine ouverture.</target>
             </trans-unit>
             <trans-unit id="JFwwccI">
                 <source>description.guided_step_genealogy_account_open</source>
@@ -948,7 +952,7 @@
             </trans-unit>
             <trans-unit id="Nz8ftBC">
                 <source>description.guided_step_genealogy_prepare_done</source>
-                <target>Les documents sont redessinés en quelques heures, sans rien à faire de plus.</target>
+                <target>Les documents sont redessinés à leur prochaine ouverture, sans rien à faire de plus.</target>
             </trans-unit>
             <trans-unit id="xEuRcJX">
                 <source>description.guided_step_genealogy_prepare_open</source>
@@ -1180,7 +1184,7 @@
             </trans-unit>
             <trans-unit id="AsYxNsv">
                 <source>flash.genealogy_prepare_asked</source>
-                <target>Préparation complète demandée : la tâche planifiée la lance dans les dix minutes et redessine livres, fiches, roues, arbres et aperçus en quelques heures.</target>
+                <target>Préparation complète demandée : la tâche planifiée la lance dans les dix minutes ; chaque document est ensuite redessiné à sa prochaine ouverture.</target>
             </trans-unit>
             <trans-unit id="bXRT6SQ">
                 <source>label.genealogy</source>

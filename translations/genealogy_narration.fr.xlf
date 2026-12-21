@@ -112,7 +112,7 @@
             </trans-unit>
             <trans-unit id="2_M_lPv">
                 <source>narration.guided_step_genealogy_prepare_done</source>
-                <target>Les documents seront redessinés en quelques heures.</target>
+                <target>Les documents seront redessinés à leur prochaine ouverture.</target>
             </trans-unit>
             <trans-unit id=".4_nhfM">
                 <source>narration.guided_step_genealogy_prepare_open</source>

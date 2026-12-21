@@ -112,7 +112,7 @@
             </trans-unit>
             <trans-unit id="2_M_lPv">
                 <source>narration.guided_step_genealogy_prepare_done</source>
-                <target>Los documentos se redibujarán en unas horas.</target>
+                <target>Los documentos se redibujarán al abrirlos de nuevo.</target>
             </trans-unit>
             <trans-unit id=".4_nhfM">
                 <source>narration.guided_step_genealogy_prepare_open</source>

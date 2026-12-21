@@ -63,56 +63,6 @@ class AncestorPlaces
         return ['person' => $person, 'generations' => array_values($generations), 'places' => array_map(static fn (array $item): array => ['generations' => array_values($item['generations'])] + $item, array_values($places))];
     }
 
-    // The birthplaces of an ancestry drawn on a square of this side for the preview of the map: each place a dot of the colour of its closest generation, each ancestor joined to the birthplace of their child, the coordinates squeezed by the latitude so that the shape of the land holds
-    /**
-     * @param array{generations: list<array{generation: int, tone: int, ancestors: list<array{number: int, person: Person, place: ?Place, year: ?int}>}>, places: list<array{place: Place, generations: list<int>, ancestors: list<array{number: int, generation: int, person: Person, year: ?int}>}>} $ancestry
-     *
-     * @return array{size: int, dots: list<array{x: float, y: float, color: string}>, lines: list<array{x1: float, y1: float, x2: float, y2: float}>}
-     */
-    public static function sketch(array $ancestry, int $size): array
-    {
-        $located = [];
-        foreach ($ancestry['generations'] as $generation) {
-            foreach ($generation['ancestors'] as $ancestor) {
-                if (null !== $ancestor['place']?->getLatitude() && null !== $ancestor['place']->getLongitude()) {
-                    $located[$ancestor['number']] = [$ancestor['place']->getLongitude(), $ancestor['place']->getLatitude()];
-                }
-            }
-        }
-        if ([] === $located) {
-            return ['size' => $size, 'dots' => [], 'lines' => []];
-        }
-
-        $squeeze = cos(deg2rad(array_sum(array_column($located, 1)) / \count($located)));
-        $xs = array_map(static fn (array $point): float => $point[0] * $squeeze, $located);
-        $ys = array_map(static fn (array $point): float => -$point[1], $located);
-        $margin = $size * 0.1;
-        $scale = ($size - 2 * $margin) / max(max($xs) - min($xs), max($ys) - min($ys), 0.5);
-        $at = static fn (int $number): array => [
-            round($size / 2 + ($xs[$number] - (max($xs) + min($xs)) / 2) * $scale, 1),
-            round($size / 2 + ($ys[$number] - (max($ys) + min($ys)) / 2) * $scale, 1),
-        ];
-
-        $lines = [];
-        foreach (array_keys($located) as $number) {
-            if (isset($located[intdiv($number, 2)]) && $number > 1) {
-                [$x1, $y1] = $at($number);
-                [$x2, $y2] = $at(intdiv($number, 2));
-                $lines[] = ['x1' => $x1, 'y1' => $y1, 'x2' => $x2, 'y2' => $y2];
-            }
-        }
-        $dots = [];
-        foreach ($ancestry['places'] as $item) {
-            $number = $item['ancestors'][0]['number'];
-            if (isset($located[$number])) {
-                [$x, $y] = $at($number);
-                $dots[] = ['x' => $x, 'y' => $y, 'color' => self::color($item['generations'][0])];
-            }
-        }
-
-        return ['size' => $size, 'dots' => array_reverse($dots), 'lines' => $lines];
-    }
-
     // The rank of the colour of a generation, from 1, the person's being the first
     public static function tone(int $generation): int
     {

@@ -77,7 +77,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringNotContainsString('section-eyebrow', $html);
         $this->assertStringNotContainsString('genealogy_person_pdf', $html);
         $this->assertStringContainsString('href="/genealogy_tree/' . $this->uid('I8') . '"', $html);
-        $this->assertStringContainsString('src="/genealogy_tree_preview/' . $this->uid('I8') . '"', $html);
+        $this->assertStringContainsString('src="/bundles/c975lgenealogy/images/charts/arbre.svg"', $html);
         $this->assertStringContainsString('3 avril 1921', $html);
         // The day of a birth leads to the agenda, its year left beside it, and the life tells the marriage and the births of the children
         $this->assertStringContainsString('href="/genealogy_agenda/04-03/jour"', $html);
@@ -96,12 +96,13 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_chart_archive/' . $this->uid('I8') . '"', $html);
         $this->assertStringContainsString('href="/genealogy_chart_wheel/' . $this->uid('I8') . '"', $html);
         $this->assertStringContainsString('href="/genealogy_chart_tree/' . $this->uid('I8') . '/ascendants"', $html);
-        $this->assertStringContainsString('src="/genealogy_chart_preview/sablier/' . $this->uid('I8') . '/', $html);
+        $this->assertStringContainsString('src="/bundles/c975lgenealogy/images/charts/sablier.svg"', $html);
+        $this->assertStringContainsString('data-genealogy-archive', $html);
         $this->assertStringNotContainsString('genealogy_chart_tree_sheets', $html);
         $this->assertStringContainsString('Arbre interactif', $html);
         $this->assertStringContainsString('Petits-enfants', $html);
         $this->assertStringContainsString('href="/item_route/' . $this->uid('I8') . '"', $html);
-        $this->assertStringContainsString('src="/genealogy_chart_preview/item-1/' . $this->uid('I8'), $html);
+        $this->assertStringContainsString('src="/images/item-1.svg"', $html);
         $this->assertStringContainsString('href="/item-online/' . $this->uid('I8') . '"', $html);
         // A document opens on its page, which holds its transcription
         $this->assertStringContainsString('href="/genealogy_document/photos/item-1.jpg"', $html);
@@ -121,9 +122,9 @@ class MembersPagesTest extends TestCase
         // The kinship with anybody, and the map of the ancestors for a person who has some
         $this->assertStringNotContainsString('genealogy-person__kinship', $html);
         $this->assertStringContainsString('href="/genealogy_ancestor_map/' . $this->uid('I8') . '"', $html);
-        $this->assertStringContainsString('src="/genealogy_ancestor_map_preview/' . $this->uid('I8') . '"', $html);
+        $this->assertStringContainsString('src="/bundles/c975lgenealogy/images/charts/carte.svg"', $html);
         $this->assertStringContainsString('href="/genealogy_ancestor_implexes/' . $this->uid('I8') . '"', $html);
-        $this->assertStringContainsString('src="/genealogy_chart_preview/implexes/' . $this->uid('I8') . '/', $html);
+        $this->assertStringContainsString('src="/bundles/c975lgenealogy/images/charts/implexes.svg"', $html);
         $parentless = $this->person('I2');
         $this->assertStringNotContainsString('genealogy_ancestor_', $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $parentless, 'circle' => new FamilyCircle($this->entityManager)->of($parentless), 'facts' => []]));
 

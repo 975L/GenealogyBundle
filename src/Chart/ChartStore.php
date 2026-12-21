@@ -18,13 +18,14 @@ use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\TreeFoldersInterface;
 use c975L\GenealogyBundle\Service\Implexes;
+use c975L\GenealogyBundle\Service\TreeStateInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The charts of a person kept as PDF, the ancestor wheel and the three trees, each as one poster and as A4 sheets, the implexes of their ancestors and their cover sheet, and the drawing of a union of spouses related by blood: drawn once per language, named after the last import, the only other thing a chart changes with, the previous one of the same person and language removed; the charts an application adds (PersonChartProviderInterface) drawn, dated and purged by their provider
-class ChartStore
+class ChartStore implements TreeStateInterface
 {
     public const string WHEEL = 'roue';
 
@@ -67,6 +68,13 @@ class ChartStore
         #[AutowireIterator(PersonChartProviderInterface::TAG)]
         private readonly iterable $providers = [],
     ) {
+    }
+
+    // Forgets the tree loaded, for another tree read within the same process
+    public function reset(): void
+    {
+        $this->tree = null;
+        $this->treeFingerprint = '';
     }
 
     // The path of a chart of a person, drawn when it is missing; null when nobody has this uid, or for the implexes of someone without a parent
@@ -142,10 +150,20 @@ class ChartStore
                 $stale[] = $file;
             }
         }
-        new Filesystem()->remove($stale);
+        new Filesystem()->remove([...$stale, ...$this->previews()]);
         foreach ($this->providers as $provider) {
             $provider->purge();
         }
+    }
+
+    // The previews once drawn per person among the thumbnails, in the folder of their kind or right in it, a picture of each kind showing on the buttons since
+    /** @return list<string|\SplFileInfo> */
+    private function previews(): array
+    {
+        $folder = $this->treeFolders->get('thumbnails');
+        $kinds = array_filter(array_map(static fn (string $name): string => $folder . '/' . $name, array_unique([...array_map(DrawingFolders::of(...), self::KINDS), ...$this->folders()])), is_dir(...));
+
+        return [...DrawingFolders::leftovers($folder), ...DrawingFolders::retired($folder, []), ...array_values($kinds)];
     }
 
     // The charts the application adds, in the order of their providers
@@ -179,13 +197,6 @@ class ChartStore
         $path = $this->provider($kind)?->path($kind, $uid, false);
 
         return null !== $path && is_file($path) ? $path : null;
-    }
-
-    // What the preview of a chart of the application is drawn from, null for one of the bundle or when there is none
-    /** @return array{fingerprint: string, pdf: \Closure(): string}|null */
-    public function preview(string $kind, string $uid): ?array
-    {
-        return $this->provider($kind)?->preview($kind, $uid);
     }
 
     // Removes the steps of the drawings that never ended, at the end of a preparation
@@ -231,7 +242,7 @@ class ChartStore
         return null;
     }
 
-    // The last import and the drawing version, which names the charts and, in their address, their previews, so that a browser never keeps one drawn before
+    // The last import and the drawing version, which names the charts, so that a chart drawn before is never served again
     public function fingerprint(): string
     {
         $import = $this->entityManager->getRepository(ImportLog::class)->findOneBy([], ['id' => \SortDirection::Descending])?->getId();

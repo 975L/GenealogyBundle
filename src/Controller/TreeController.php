@@ -27,7 +27,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The tree of the family around a person, drawn on the server as an SVG: ancestors above, spouses beside, descendants below, each box opening the tree around its person, and its preview; their ancestor wheel drawn the same way; the whole tree in 3D around a person, drawn in the browser
+// The tree of the family around a person, drawn on the server as an SVG: ancestors above, spouses beside, descendants below, each box opening the tree around its person; their ancestor wheel drawn the same way; the whole tree in 3D around a person, drawn in the browser
 #[IsGranted('ROLE_USER')]
 class TreeController extends AbstractController
 {
@@ -48,24 +48,6 @@ class TreeController extends AbstractController
     public function tree(string $uid): Response
     {
         return $this->render('@c975LGenealogy/tree/tree.html.twig', $this->chart($uid));
-    }
-
-    // PREVIEW - the same tree drawn small, its boxes without names, shown on the button leading to it; coloured by attributes rather than by the page's stylesheet, which a picture does not read
-    #[Route(
-        path: '/arbre/{uid}/apercu.svg',
-        name: 'genealogy_tree_preview',
-        requirements: ['uid' => Person::ID_REQUIREMENT],
-        methods: ['GET']
-    )]
-    public function preview(string $uid): Response
-    {
-        $response = $this->render('@c975LGenealogy/tree/preview.svg.twig', $this->chart($uid));
-        $response->headers->set('Content-Type', 'image/svg+xml');
-        $response->setPrivate();
-        $response->setMaxAge(3600);
-        $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');
-
-        return $response;
     }
 
     // WHEEL - the ancestor wheel of the person asked for, the one printed drawn on the page, each ancestor opening their own

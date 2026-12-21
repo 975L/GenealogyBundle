@@ -14,7 +14,6 @@ use c975L\GenealogyBundle\Chart\ChartArchive;
 use c975L\GenealogyBundle\Chart\ChartCatalog;
 use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Chart\DocumentName;
-use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Controller\ChartController;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
@@ -59,26 +58,6 @@ class ChartControllerTest extends BookTestCase
     {
         $this->expectException(NotFoundHttpException::class);
         $this->controller()->reliability('I999');
-    }
-
-    // The wheel's first page drawn once and kept, a book not drawn yet an empty picture never kept
-    #[RequiresPhpExtension('imagick')]
-    public function testThePreviews(): void
-    {
-        $response = $this->controller()->preview('roue', $this->uid('I1'));
-        $this->assertInstanceOf(BinaryFileResponse::class, $response);
-        $this->assertSame('image/webp', mime_content_type($response->getFile()->getPathname()));
-        $this->assertCount(1, glob($this->folder . '/thumbnails/wheel/' . $this->uid('I1') . '-*.webp') ?: []);
-        $this->assertCount(1, glob($this->folder . '/prints/wheel/' . $this->uid('I1') . '-*.pdf') ?: []);
-
-        // The fingerprint read under the former name of the PDF, so that a preview moved to the folder of its kind is not drawn again
-        $pdf = basename((glob($this->folder . '/prints/wheel/' . $this->uid('I1') . '-*.pdf') ?: [''])[0]);
-        $this->assertSame($this->uid('I1') . '-fr-' . substr(hash('sha256', 'roue-' . $pdf . '|4'), 0, 16) . '.webp', $response->getFile()->getFilename());
-
-        $book = $this->controller()->preview('livre', $this->uid('I1'));
-        $this->assertSame('image/gif', $book->headers->get('Content-Type'));
-        $this->assertStringContainsString('no-store', (string) $book->headers->get('Cache-Control'));
-        $this->assertSame('image/gif', $this->controller()->preview('roue', 'I999')->headers->get('Content-Type'));
     }
 
     // The wheels kept as PDF beside the books, drawn once, and none for someone the tree does not hold
@@ -181,7 +160,7 @@ class ChartControllerTest extends BookTestCase
     private function controller(): ChartController
     {
         $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $this->folder . '/prints']));
-        $controller = new ChartController($this->entityManager, $chartStore, new PreviewStore($chartStore, new TestFolders(['thumbnails' => $this->folder . '/thumbnails'])), new PrivateFileResponseFactory(), $this->archive(), new DocumentName(TestTwig::translator()));
+        $controller = new ChartController($this->entityManager, $chartStore, new PrivateFileResponseFactory(), $this->archive(), new DocumentName(TestTwig::translator()));
         $container = new Container();
         $container->set('twig', TestTwig::create(null, $this->entityManager));
         $controller->setContainer($container);
