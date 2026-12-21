@@ -3,6 +3,11 @@
         "date": "2026-12-21",
         "description": [
             {
+                "en": "Genealogy: every PDF (wheel, trees, sheets, implexes, cover sheet) ends with a footer giving the file's name, the page and the page count, and the site that generated it.",
+                "fr": "Généalogie : chaque PDF (roue, arbres, feuilles A4, implexes, page de garde) se termine par un pied de page donnant le nom du fichier, la page et le nombre de pages, et le site qui l'a généré.",
+                "es": "Genealogía: cada PDF (rueda, árboles, hojas A4, implexos, portada) termina con un pie de página que da el nombre del archivo, la página y el número de páginas, y el sitio que lo generó."
+            },
+            {
                 "en": "Genealogy: each PDF of a sheet is drawn when first opened, in the reader's language, a spinning ring showing meanwhile; « Download every PDF » draws those missing one by one under a progress bar. The buttons show a picture of each kind of document, lighter than a preview of each person.",
                 "fr": "Généalogie : chaque PDF d'une fiche est dessiné à sa première ouverture, dans la langue du lecteur, un cercle tournant s'affichant pendant ce temps ; « Télécharger tous les PDF » dessine ceux qui manquent un à un sous une barre de progression. Les boutons montrent une image de chaque type de document, plus légère qu'un aperçu par personne.",
                 "es": "Genealogía: cada PDF de una ficha se dibuja al abrirlo por primera vez, en el idioma del lector, con un círculo girando mientras tanto; « Descargar todos los PDF » dibuja los que faltan uno a uno bajo una barra de progreso. Los botones muestran una imagen de cada tipo de documento, más ligera que una vista previa por persona."

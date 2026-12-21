@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Tests\Chart;
 
+use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Chart\PdfCanvas;
 use c975L\GenealogyBundle\Chart\SheetPrinter;
 use c975L\GenealogyBundle\Chart\WheelPdf;
@@ -27,7 +28,7 @@ class WheelPdfTest extends TestCase
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);
 
-        return new WheelPdf($translator, new SheetPrinter($translator), new EventActs(TestEntityManager::create(), TestTwig::urlGenerator()), TestTwig::urlGenerator());
+        return new WheelPdf($translator, new SheetPrinter($translator, TestTwig::pdfFooter()), new EventActs(TestEntityManager::create(), TestTwig::urlGenerator()), TestTwig::urlGenerator(), new DocumentName($translator));
     }
 
     // The poster is one page as large as the wheel and its title
@@ -64,7 +65,7 @@ class WheelPdfTest extends TestCase
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(static fn (string $key, array $parameters = []): string => 'chart.title' === $key ? 'Ascendance de ' . $parameters['%name%'] : $key);
         $person = ChartFixture::person('a')->setName(str_repeat('Given ', 8), 'Surname');
-        $pdf = new WheelPdf($translator, new SheetPrinter($translator), new EventActs(TestEntityManager::create(), TestTwig::urlGenerator()), TestTwig::urlGenerator())->poster($person);
+        $pdf = new WheelPdf($translator, new SheetPrinter($translator, TestTwig::pdfFooter()), new EventActs(TestEntityManager::create(), TestTwig::urlGenerator()), TestTwig::urlGenerator(), new DocumentName($translator))->poster($person);
 
         preg_match('/\/BBox \[([-\d.]+) [-\d.]+ ([-\d.]+) /', $pdf, $box);
         $this->assertGreaterThan(PdfCanvas::textWidth('Ascendance de ' . $person->getFullName(), 12, true), (float) $box[2] - (float) $box[1]);

@@ -109,5 +109,6 @@ class CoverSheetTest extends BookTestCase
         $this->assertStringContainsString('src="data:image/png;base64,', $html);
         $this->assertStringContainsString('<a href="https://example.test/genealogy_document/records/MartinLouis-ActeNaissance-I1.pdf">Acte de naissance', $html);
         $this->assertStringContainsString('Claire BERNARD', $html);
+        $this->assertStringContainsString('-I1.pdf · page {page} / {pages} · généré par', TestTwig::coverSheet($this->entityManager)->pdf($this->person($tree, 'I1'), $tree));
     }
 }

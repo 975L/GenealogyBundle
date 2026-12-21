@@ -38,6 +38,7 @@ class ImplexPdf
         private readonly TranslatorInterface $translator,
         private readonly SheetPrinter $sheetPrinter,
         private readonly ImplexDrawing $implexDrawing,
+        private readonly DocumentName $documentName,
     ) {
     }
 
@@ -68,7 +69,7 @@ class ImplexPdf
 
         [$bottom, $end] = $this->proofs($canvas, $this->implexDrawing->proofs($family, $kinship), $axis - $widest / 2, $bottom + self::GAP);
 
-        return $this->sheetPrinter->poster(new ChartDrawing($canvas, [$axis - $widest / 2 - self::PADDING, $head - self::PADDING, max($axis + $widest / 2, $end) + self::PADDING, $bottom + self::PADDING], ImplexLayout::DETAIL_SIZE));
+        return $this->sheetPrinter->poster(new ChartDrawing($canvas, [$axis - $widest / 2 - self::PADDING, $head - self::PADDING, max($axis + $widest / 2, $end) + self::PADDING, $bottom + self::PADDING], ImplexLayout::DETAIL_SIZE), $this->documentName->union($family));
     }
 
     // The boxes, lines and texts of a layout, each box leading to its person's sheet and each tick to its record

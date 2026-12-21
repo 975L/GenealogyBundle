@@ -16,8 +16,10 @@ use c975L\GenealogyBundle\Book\PersonRecords;
 use c975L\GenealogyBundle\Chart\AncestorImplexesPdf;
 use c975L\GenealogyBundle\Chart\ChartCatalog;
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Chart\ImplexDrawing;
 use c975L\GenealogyBundle\Chart\ImplexPdf;
+use c975L\GenealogyBundle\Chart\PdfFooter;
 use c975L\GenealogyBundle\Chart\SheetPrinter;
 use c975L\GenealogyBundle\Chart\TreePdf;
 use c975L\GenealogyBundle\Chart\WheelPdf;
@@ -82,25 +84,25 @@ final class TestTwig
     // The wheel drawn in French, the records attesting its dates read in the tree given
     public static function wheelPdf(?EntityManagerInterface $entityManager = null): WheelPdf
     {
-        return new WheelPdf(self::translator(), new SheetPrinter(self::translator()), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator());
+        return new WheelPdf(self::translator(), self::sheetPrinter(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator(), new DocumentName(self::translator()));
     }
 
     // The trees drawn in French, the records attesting their dates read in the tree given
     public static function treePdf(?EntityManagerInterface $entityManager = null): TreePdf
     {
-        return new TreePdf(self::translator(), new SheetPrinter(self::translator()), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator());
+        return new TreePdf(self::translator(), self::sheetPrinter(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator(), new DocumentName(self::translator()));
     }
 
     // A union of spouses related by blood drawn in French
     public static function implexPdf(?EntityManagerInterface $entityManager = null): ImplexPdf
     {
-        return new ImplexPdf(self::translator(), new SheetPrinter(self::translator()), self::implexDrawing($entityManager));
+        return new ImplexPdf(self::translator(), self::sheetPrinter(), self::implexDrawing($entityManager), new DocumentName(self::translator()));
     }
 
     // The implexes of the ancestors of a person, their PDF being the HTML it is drawn from behind a PDF header
     public static function ancestorImplexesPdf(?EntityManagerInterface $entityManager = null): AncestorImplexesPdf
     {
-        return new AncestorImplexesPdf(self::create(null, $entityManager), self::pdfGenerator());
+        return new AncestorImplexesPdf(self::create(null, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter());
     }
 
     // The cover sheet of a person, its PDF being the HTML it is drawn from behind a PDF header, its files read in the media given
@@ -108,7 +110,7 @@ final class TestTwig
     {
         $mediaFiles ??= new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
 
-        return new CoverSheet(self::personRecords($entityManager), new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter())), self::urlGenerator(), self::create($mediaFiles, $entityManager), self::pdfGenerator());
+        return new CoverSheet(self::personRecords($entityManager), new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter())), self::urlGenerator(), self::create($mediaFiles, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter());
     }
 
     // The records held of the people of the tree given
@@ -120,7 +122,19 @@ final class TestTwig
         return new PersonRecords($documents, new EventActs($entityManager, self::urlGenerator()));
     }
 
-    // A PDF being its HTML behind a PDF header
+    // The printer of the charts in French, its footer naming no site
+    public static function sheetPrinter(): SheetPrinter
+    {
+        return new SheetPrinter(self::translator(), self::pdfFooter());
+    }
+
+    // The footer of the PDFs in French, the site named when given
+    public static function pdfFooter(string $site = ''): PdfFooter
+    {
+        return new PdfFooter(self::translator(), new TestConfig(['site-name' => $site]));
+    }
+
+    // A generator handing back the footer asked for, then the HTML, after a PDF signature
     private static function pdfGenerator(): PdfGeneratorInterface
     {
         return new class implements PdfGeneratorInterface {
@@ -131,7 +145,7 @@ final class TestTwig
 
             public function renderHtml(string $html, array $options = []): string
             {
-                return "%PDF-1.4\n" . $html;
+                return "%PDF-1.4\n" . ($options['footer'] ?? '') . "\n" . $html;
             }
         };
     }

@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Chart\ChartDrawing;
 use c975L\GenealogyBundle\Chart\PdfCanvas;
 use c975L\GenealogyBundle\Chart\SheetPrinter;
 use c975L\GenealogyBundle\Tests\Fixtures\PdfText;
+use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -25,7 +26,7 @@ class SheetPrinterTest extends TestCase
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);
 
-        return new SheetPrinter($translator);
+        return new SheetPrinter($translator, TestTwig::pdfFooter('catalog.example'));
     }
 
     // A rectangle of a given size, its text as small as asked
@@ -44,19 +45,32 @@ class SheetPrinterTest extends TestCase
         $drawing = $this->drawing(150, 100);
 
         $this->assertFalse($this->printer()->needsSheets($drawing));
-        $this->assertSame(1, substr_count(PdfText::of($this->printer()->sheets($drawing)), '/Type /Page '));
-        $this->assertStringContainsString('/MediaBox [0 0 595.275591 841.889764]', PdfText::of($this->printer()->poster($drawing)));
+        $this->assertSame(1, substr_count(PdfText::of($this->printer()->sheets($drawing, 'catalog.pdf')), '/Type /Page '));
+        $this->assertStringContainsString('/MediaBox [0 0 595.275591 841.889764]', PdfText::of($this->printer()->poster($drawing, 'catalog.pdf')));
     }
 
     // Too wide for its text to be reduced: the plan, then every sheet, those past Z named AA and on
     public function testALargeChartIsPrintedOnSheets(): void
     {
         $drawing = $this->drawing(7000, 150);
-        $pdf = $this->printer()->sheets($drawing);
+        $pdf = $this->printer()->sheets($drawing, 'catalog.pdf');
 
         $this->assertTrue($this->printer()->needsSheets($drawing));
         $this->assertSame(1 + 27, substr_count(PdfText::of($pdf), '/Type /Page '));
         $this->assertStringContainsString('(AA1)', PdfText::of($pdf));
-        $this->assertSame(1, substr_count(PdfText::of($this->printer()->poster($drawing)), '/Type /Page '));
+        $this->assertSame(1, substr_count(PdfText::of($this->printer()->poster($drawing, 'catalog.pdf')), '/Type /Page '));
+    }
+
+    // Every page names the file, its number, the page count and the site, the sheets in their left margin as on the plan
+    public function testEveryPageCarriesTheFooter(): void
+    {
+        $sheets = PdfText::of($this->printer()->sheets($this->drawing(7000, 150), 'catalog.pdf'));
+        $poster = PdfText::of($this->printer()->poster($this->drawing(100, 100), 'catalog.pdf'));
+
+        $this->assertSame(28, substr_count($sheets, '(catalog.pdf'));
+        $this->assertStringContainsString('page 28 / 28', $sheets);
+        $this->assertStringContainsString('catalog.example)', $sheets);
+        $this->assertSame(1, substr_count($poster, '(catalog.pdf'));
+        $this->assertStringContainsString('page 1 / 1', $poster);
     }
 }

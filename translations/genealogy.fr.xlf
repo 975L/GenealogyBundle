@@ -78,6 +78,10 @@
                 <source>chart.file_wheel</source>
                 <target>Roue</target>
             </trans-unit>
+            <trans-unit id="Z2hUF5E">
+                <source>chart.footer</source>
+                <target>%name% · page %page% / %pages% · généré par %site%</target>
+            </trans-unit>
             <trans-unit id=".S.N4.m">
                 <source>chart.glue_under</source>
                 <target>colle — sous %sheet%</target>

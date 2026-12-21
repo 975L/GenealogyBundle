@@ -10,6 +10,9 @@
 
 namespace c975L\GenealogyBundle\Book;
 
+use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Chart\DocumentName;
+use c975L\GenealogyBundle\Chart\PdfFooter;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
@@ -27,13 +30,18 @@ class CoverSheet
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly Environment $twig,
         private readonly PdfGeneratorInterface $pdfGenerator,
+        private readonly DocumentName $documentName,
+        private readonly PdfFooter $pdfFooter,
     ) {
     }
 
-    // The sheet as an A4 PDF
+    // The sheet as an A4 PDF, its footer naming the file
     public function pdf(Person $person, FamilyTree $tree): string
     {
-        return $this->pdfGenerator->renderHtml($this->html($person, $tree), ['paper' => 'A4']);
+        return $this->pdfGenerator->renderHtml($this->html($person, $tree), [
+            'paper' => 'A4',
+            'footer' => $this->pdfFooter->text($this->documentName->of(ChartStore::COVER_SHEET, $person), '{page}', '{pages}'),
+        ]);
     }
 
     // The HTML the PDF is drawn from

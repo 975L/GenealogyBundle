@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.28.0
+
+Footer on every PDF: file name, page and generating site
+
+- [BC-Break] `SheetPrinter::poster()` and `sheets()` take the name of the file, printed with the page, the page count and the site in the footer of every page, a sheet's in its left margin (`PdfFooter`, `site-name`, `c975L/GenealogyBundle` when empty), charts drawn again (21/12/2026)
+- Same footer on the cover sheet and the implexes PDFs, through the `footer` option of the PDF generator, numbering their pages under Dompdf too (21/12/2026)
+
 ## v1.27.0
 
 Import and preparation locked by tree, calendar token by tree

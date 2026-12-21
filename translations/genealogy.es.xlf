@@ -78,6 +78,10 @@
                 <source>chart.file_wheel</source>
                 <target>Rueda</target>
             </trans-unit>
+            <trans-unit id="Z2hUF5E">
+                <source>chart.footer</source>
+                <target>%name% · página %page% / %pages% · generado por %site%</target>
+            </trans-unit>
             <trans-unit id=".S.N4.m">
                 <source>chart.glue_under</source>
                 <target>pegamento — bajo %sheet%</target>

@@ -32,13 +32,14 @@ class TreePdf
         private readonly SheetPrinter $sheetPrinter,
         private readonly EventActs $eventActs,
         private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly DocumentName $documentName,
     ) {
     }
 
     // One A4 page when the tree holds on it, reduced only as much as needed, one page as large as the tree otherwise
     public function poster(string $kind, Person $person, FamilyTree $tree): string
     {
-        return $this->sheetPrinter->poster($this->drawing($kind, $person, $tree));
+        return $this->sheetPrinter->poster($this->drawing($kind, $person, $tree), $this->documentName->of($kind, $person));
     }
 
     // Whether the tree needs several A4 sheets, holding on one page otherwise
@@ -50,7 +51,7 @@ class TreePdf
     // The assembly plan, then every sheet of the grid; the one A4 page of the poster for a tree holding on it
     public function sheets(string $kind, Person $person, FamilyTree $tree): string
     {
-        return $this->sheetPrinter->sheets($this->drawing($kind, $person, $tree));
+        return $this->sheetPrinter->sheets($this->drawing($kind, $person, $tree), $this->documentName->of($kind . ChartStore::SHEETS, $person));
     }
 
     // The boxes, their lines and the title, in the box holding them all, widened when the title is wider than the tree

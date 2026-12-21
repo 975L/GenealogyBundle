@@ -29,13 +29,14 @@ class WheelPdf
         private readonly SheetPrinter $sheetPrinter,
         private readonly EventActs $eventActs,
         private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly DocumentName $documentName,
     ) {
     }
 
     // One A4 page when the wheel holds on it, reduced only as much as needed, one page as large as the wheel otherwise
     public function poster(Person $person): string
     {
-        return $this->sheetPrinter->poster($this->wheel($person));
+        return $this->sheetPrinter->poster($this->wheel($person), $this->documentName->of(ChartStore::WHEEL, $person));
     }
 
     // Whether the wheel needs several A4 sheets, holding on one page otherwise
@@ -47,7 +48,7 @@ class WheelPdf
     // The assembly plan, then every sheet of the grid; the one A4 page of the poster for a wheel holding on it
     public function sheets(Person $person): string
     {
-        return $this->sheetPrinter->sheets($this->wheel($person));
+        return $this->sheetPrinter->sheets($this->wheel($person), $this->documentName->of(ChartStore::WHEEL_SHEETS, $person));
     }
 
     // The wheel drawn around its centre, its title and legend, in the box holding them all

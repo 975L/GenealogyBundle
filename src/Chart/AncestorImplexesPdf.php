@@ -21,13 +21,18 @@ class AncestorImplexesPdf
     public function __construct(
         private readonly Environment $twig,
         private readonly PdfGeneratorInterface $pdfGenerator,
+        private readonly DocumentName $documentName,
+        private readonly PdfFooter $pdfFooter,
     ) {
     }
 
-    // The PDF of a person read in a tree whose parents are loaded, its curve inlined as a picture
+    // The PDF of a person read in a tree whose parents are loaded, its curve inlined as a picture, its footer naming the file and numbering the pages
     public function pdf(Person $person): string
     {
-        return $this->pdfGenerator->renderHtml($this->html($person), ['paper' => 'A4']);
+        return $this->pdfGenerator->renderHtml($this->html($person), [
+            'paper' => 'A4',
+            'footer' => $this->pdfFooter->text($this->documentName->of(ChartStore::IMPLEXES, $person), '{page}', '{pages}'),
+        ]);
     }
 
     // The HTML the PDF is drawn from

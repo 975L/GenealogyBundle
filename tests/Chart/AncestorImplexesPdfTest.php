@@ -39,6 +39,7 @@ class AncestorImplexesPdfTest extends TestCase
         $this->assertStringContainsString('génération 3, numéros 5, 7', $html);
         $this->assertStringContainsString('<a href="https://example.test/genealogy_person/' . TestEntityManager::uidOf($tree, 'I2') . '">Item TWO</a>', $html);
         $this->assertStringStartsWith('%PDF', TestTwig::ancestorImplexesPdf($tree)->pdf($person));
+        $this->assertStringContainsString('-' . $person->getXref() . '.pdf · page {page} / {pages} · généré par c975L/GenealogyBundle', TestTwig::ancestorImplexesPdf($tree)->pdf($person));
     }
 
     public function testNoAncestorHoldingSeveralNumbers(): void
