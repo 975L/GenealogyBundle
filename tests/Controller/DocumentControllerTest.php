@@ -13,12 +13,14 @@ namespace c975L\GenealogyBundle\Tests\Controller;
 use c975L\GenealogyBundle\Controller\DocumentController;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\TranscriptionIndex;
 use c975L\GenealogyBundle\Service\MediaPeople;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use c975L\UiBundle\Service\Paginator;
 use c975L\UiBundle\Service\PrivateFileResponseFactory;
@@ -95,7 +97,7 @@ class DocumentControllerTest extends BookTestCase
 
         $first = (string) $this->controller()->document(new MediaPeople($this->entityManager), 'records', 'item-01.pdf')->getContent();
         $this->assertStringContainsString('Noted in the software', $first);
-        $this->assertStringContainsString('/genealogy_person/I1', $first);
+        $this->assertStringContainsString('/genealogy_person/' . TestEntityManager::uidOf($this->entityManager, 'I1'), $first);
         $this->assertStringNotContainsString('/genealogy_document/records/item-02.pdf', $first);
         $this->assertStringContainsString('class="genealogy-document__file" href="/genealogy_media_file/', $first);
         $this->assertStringNotContainsString('<span class="btn btn-primary">', $first);
@@ -112,11 +114,16 @@ class DocumentControllerTest extends BookTestCase
     {
         new Filesystem()->dumpFile($this->project . '/media/Records/item-40.jpg', 'scan');
         $this->entityManager->persist(new Media('O40')->setPath('Records/item-40.jpg'));
-        $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1'])?->setCitations([['source' => 'S1', 'page' => null, 'note' => 'Cited in the software', 'media' => 'O40']]);
+        $this->entityManager->persist(new Source('S1')->setTitle('Parish register'));
+        $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1'])?->setCitations([['source' => 'S1', 'page' => 'Act 9 https://records.example.org/act/9', 'note' => 'Cited in the software', 'media' => 'O40']]);
         $this->entityManager->flush();
 
         $picture = (string) $this->controller()->document(new MediaPeople($this->entityManager), 'records', 'item-40.jpg')->getContent();
         $this->assertStringContainsString('Cited in the software', $picture);
+        // The page of the act holds the whole reference of its citation, its addresses named by their website
+        $this->assertStringContainsString('<p class="genealogy-document__source">', $picture);
+        $this->assertStringContainsString('Parish register', $picture);
+        $this->assertStringContainsString('<a href="https://records.example.org/act/9" rel="noreferrer noopener" target="_blank">records.example.org</a>', $picture);
         $this->assertStringContainsString('data-controller="imageZoom"', $picture);
         $this->assertStringNotContainsString('imageZoom', (string) $this->controller()->document(new MediaPeople($this->entityManager), 'records', 'item-01.pdf')->getContent());
     }

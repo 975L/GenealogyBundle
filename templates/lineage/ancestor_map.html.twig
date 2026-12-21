@@ -7,12 +7,12 @@
     {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
     <div class="blocks blocks--tight">
         {# Depends on the tree alone: cached per person and language, dropped by the next import (see TreeCacheInvalidator) #}
-        {% cache 'genealogy_ancestor_map_' ~ person.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+        {% cache 'genealogy_ancestor_map_' ~ person.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
             {% set ancestry = genealogy_ancestor_places(person.xref) %}
             <section class="block-section genealogy-ancestor-map">
                 <div class="section-wrap">
                     <p>{{ 'chart.ancestor_map_intro'|trans({'%name%': person.fullName}) }}</p>
-                    <p><a class="btn btn-secondary" href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'chart.kinship_back'|trans({'%name%': person.fullName}) }}</a></p>
+                    <p><a class="btn btn-secondary" href="{{ path('genealogy_person', {uid: person.uid}) }}">{{ 'chart.kinship_back'|trans({'%name%': person.fullName}) }}</a></p>
                 </div>
             </section>
             {# One point per birthplace, telling how many ancestors were born there and in which generations, its marker of the colour and number of the closest of them #}

@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Enum\HistoryAction;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Writes the history of the tree as it is imported: what the file holds that the former one did not, what it changed and what it left out. The first time, everything already there is told as added the day the software created it, or before the day it was last changed when the file does not say
+// Writes the history of the tree as it is imported: what the file holds that the former one did not, what it changed and what it left out, a person or a family told by their uid whatever id each file numbers them with. The first time, everything already there is told as added the day the software created it, or before the day it was last changed when the file does not say
 class HistoryRecorder
 {
     // What is told of a record the day it arrives beside its arrival: its name, parents and notes come with it
@@ -31,65 +31,69 @@ class HistoryRecorder
         return 0 === $this->entityManager->getRepository(HistoryEntry::class)->count();
     }
 
-    // Persists what an import changes, flushed with it: $former being the records of the file imported before, null when it is gone, and $since the day it was
+    // Persists what an import changes, flushed with it: $former being the records of the file imported before, null when it is gone, and $since the day it was; $uids and $formerUids the uids of the people and families by their id in each file
     /**
      * @param array<string, array<string, GedcomNode>>      $records
      * @param array<string, array<string, GedcomNode>>|null $former
+     * @param array<string, string>                         $uids
+     * @param array<string, string>                         $formerUids
      */
-    public function record(array $records, ?array $former, ?\DateTimeImmutable $since): void
+    public function record(array $records, ?array $former, ?\DateTimeImmutable $since, array $uids = [], array $formerUids = []): void
     {
-        $entries = $this->isEmpty() ? self::initial($former ?? $records) : [];
+        $entries = $this->isEmpty() ? self::initial($former ?? $records, null !== $former ? $formerUids : $uids) : [];
         if (null !== $former) {
-            $entries = [...$entries, ...self::compare($former, $records, $since)];
+            $entries = [...$entries, ...self::compare($former, $records, $since, $uids, $formerUids)];
         }
         foreach ($entries as $entry) {
             $this->entityManager->persist($entry);
         }
-        $this->settle($records, $entries);
+        $this->settle($records, $entries, $uids);
     }
 
     // The history of a tree met for the first time: its people and families with their events, media and sources
     /**
      * @param array<string, array<string, GedcomNode>> $records
+     * @param array<string, string>                    $uids    the uids of its people and families by their id, the id kept when it has none
      *
      * @return list<HistoryEntry>
      */
-    public static function initial(array $records): array
+    public static function initial(array $records, array $uids = []): array
     {
         $entries = [];
-        foreach (['INDI', 'FAM'] as $type) {
-            foreach ($records[$type] ?? [] as $xref => $record) {
-                $arrived = DetailReader::created($record);
-                $changed = DetailReader::changed($record);
-                $latest = max($changed ?? new \DateTimeImmutable('today'), $arrived);
-                // A record never changed since the day it was created held everything that very day
-                $whole = null !== $arrived && null !== $changed && $changed <= $arrived;
-                foreach (self::arriving($record, $records) as $detail) {
-                    // A photo scanned before its person was written joined them that day at the earliest
-                    $day = null !== $detail->created ? max($detail->created, $arrived ?? $detail->created) : null;
-                    $entries[] = self::entry((string) $xref, HistoryAction::Added, null, $detail, $day ?? $latest, null !== $day || $whole);
-                }
+        foreach (self::created($records, $uids) as [$uid, $record, $arrived]) {
+            $changed = DetailReader::changed($record);
+            $latest = max($changed ?? new \DateTimeImmutable('today'), $arrived);
+            // A record never changed since the day it was created held everything that very day
+            $whole = null !== $arrived && null !== $changed && $changed <= $arrived;
+            foreach (self::arriving($record, $records) as $detail) {
+                // A photo scanned before its person was written joined them that day at the earliest
+                $day = null !== $detail->created ? max($detail->created, $arrived ?? $detail->created) : null;
+                $entries[] = self::entry($uid, HistoryAction::Added, null, $detail, $day ?? $latest, null !== $day || $whole);
             }
         }
 
         return $entries;
     }
 
-    // What changed from a file to the next, record after record
+    // What changed from a file to the next, record after record, a person or a family paired by their uid
     /**
      * @param array<string, array<string, GedcomNode>> $former
      * @param array<string, array<string, GedcomNode>> $records
+     * @param array<string, string>                    $uids       the uids by the ids of $records
+     * @param array<string, string>                    $formerUids the uids by the ids of $former
      *
      * @return list<HistoryEntry>
      */
-    public static function compare(array $former, array $records, ?\DateTimeImmutable $since): array
+    public static function compare(array $former, array $records, ?\DateTimeImmutable $since, array $uids = [], array $formerUids = []): array
     {
         $today = new \DateTimeImmutable('today');
         $since = $since?->setTime(0, 0);
         $entries = [];
         foreach (DetailReader::RECORDS as $type) {
-            foreach (($former[$type] ?? []) + ($records[$type] ?? []) as $xref => $unused) {
-                foreach (self::changes($former[$type][$xref] ?? null, $records[$type][$xref] ?? null, $former, $records) as [$old, $new]) {
+            $before = self::byUid($former[$type] ?? [], $formerUids);
+            $after = self::byUid($records[$type] ?? [], $uids);
+            foreach ($before + $after as $uid => $unused) {
+                foreach (self::changes($before[$uid] ?? null, $after[$uid] ?? null, $former, $records) as [$old, $new]) {
                     $action = match (null) {
                         $old => HistoryAction::Added,
                         $new => HistoryAction::Removed,
@@ -98,12 +102,29 @@ class HistoryRecorder
 
                     // Something created before the former import only joined the record since
                     $created = HistoryAction::Added === $action ? $new?->created : null;
-                    $entries[] = self::entry((string) $xref, $action, $old, $new, null !== $created && (null === $since || $created >= $since) ? $created : $today);
+                    $entries[] = self::entry((string) $uid, $action, $old, $new, null !== $created && (null === $since || $created >= $since) ? $created : $today);
                 }
             }
         }
 
         return $entries;
+    }
+
+    // The records of one type by their uid, a media keeping its id
+    /**
+     * @param array<string, GedcomNode> $nodes
+     * @param array<string, string>     $uids
+     *
+     * @return array<string, GedcomNode>
+     */
+    private static function byUid(array $nodes, array $uids): array
+    {
+        $keyed = [];
+        foreach ($nodes as $xref => $node) {
+            $keyed[$uids[$xref] ?? (string) $xref] = $node;
+        }
+
+        return $keyed;
     }
 
     // The pairs of details that differ between two versions of a record, one side null for what is added or removed
@@ -193,32 +214,46 @@ class HistoryRecorder
     }
 
     // The entry telling a detail added, changed or removed
-    private static function entry(string $xref, HistoryAction $action, ?RecordDetail $old, ?RecordDetail $new, \DateTimeImmutable $day, bool $exact = true): HistoryEntry
+    private static function entry(string $uid, HistoryAction $action, ?RecordDetail $old, ?RecordDetail $new, \DateTimeImmutable $day, bool $exact = true): HistoryEntry
     {
         $detail = $new ?? $old ?? throw new \LogicException('A history entry tells of something.');
 
-        return new HistoryEntry($xref, $detail->kind, $detail->detail, $action, $old?->value, $new?->value, $day, $exact);
+        return new HistoryEntry($uid, $detail->kind, $detail->detail, $action, $old?->value, $new?->value, $day, $exact);
+    }
+
+    // The people and families of the file, each with its uid, the id kept when it has none, and the day the file says it was created
+    /**
+     * @param array<string, array<string, GedcomNode>> $records
+     * @param array<string, string>                    $uids
+     *
+     * @return \Generator<int, array{string, GedcomNode, ?\DateTimeImmutable}>
+     */
+    private static function created(array $records, array $uids): \Generator
+    {
+        foreach (['INDI', 'FAM'] as $type) {
+            foreach ($records[$type] ?? [] as $xref => $record) {
+                yield [$uids[$xref] ?? (string) $xref, $record, DetailReader::created($record)];
+            }
+        }
     }
 
     // The days still unknown set to those this file tells, when it was exported with more than the former one, and the first arrival of a record moved back to the creation the file tells when it is earlier
     /**
      * @param array<string, array<string, GedcomNode>> $records
      * @param list<HistoryEntry>                       $entries the ones not flushed yet
+     * @param array<string, string>                    $uids    the uids by the ids of $records
      */
-    private function settle(array $records, array $entries): void
+    private function settle(array $records, array $entries, array $uids): void
     {
         $days = [];
         $arrivals = [];
-        foreach (['INDI', 'FAM'] as $type) {
-            foreach ($records[$type] ?? [] as $xref => $record) {
-                $arrived = DetailReader::created($record);
-                if (null !== $arrived) {
-                    $arrivals[(string) $xref] = $arrived;
-                }
-                foreach (self::arriving($record, $records) as $detail) {
-                    if (null !== $detail->created) {
-                        $days[RecordDetail::key((string) $xref, $detail->kind, $detail->detail, $detail->value)] = max($detail->created, $arrived ?? $detail->created);
-                    }
+        foreach (self::created($records, $uids) as [$uid, $record, $arrived]) {
+            if (null !== $arrived) {
+                $arrivals[$uid] = $arrived;
+            }
+            foreach (self::arriving($record, $records) as $detail) {
+                if (null !== $detail->created) {
+                    $days[RecordDetail::key($uid, $detail->kind, $detail->detail, $detail->value)] = max($detail->created, $arrived ?? $detail->created);
                 }
             }
         }
@@ -227,7 +262,7 @@ class HistoryRecorder
         }
 
         foreach ([...$entries, ...$this->entityManager->getRepository(HistoryEntry::class)->findBy(['exact' => false])] as $entry) {
-            $day = $entry->isExact() ? null : $days[RecordDetail::key($entry->getXref(), $entry->getKind(), $entry->getDetail(), $entry->getNewValue() ?? [])] ?? null;
+            $day = $entry->isExact() ? null : $days[RecordDetail::key($entry->getUid(), $entry->getKind(), $entry->getDetail(), $entry->getNewValue() ?? [])] ?? null;
             if (null !== $day) {
                 $entry->setExactDay($day);
             }
@@ -245,8 +280,8 @@ class HistoryRecorder
         $first = [];
         $entries = $this->entityManager->getRepository(HistoryEntry::class)->findBy(['action' => HistoryAction::Added, 'exact' => true], ['day' => \SortDirection::Ascending, 'id' => \SortDirection::Ascending]);
         foreach ($entries as $entry) {
-            $key = HistoryEntry::RECORD === $entry->getKind() ? $entry->getXref() : RecordDetail::key($entry->getXref(), $entry->getKind(), $entry->getDetail(), $entry->getNewValue() ?? []);
-            $first[$key] ??= [$entry, HistoryEntry::RECORD === $entry->getKind() ? $arrivals[$entry->getXref()] ?? null : $days[$key] ?? null];
+            $key = HistoryEntry::RECORD === $entry->getKind() ? $entry->getUid() : RecordDetail::key($entry->getUid(), $entry->getKind(), $entry->getDetail(), $entry->getNewValue() ?? []);
+            $first[$key] ??= [$entry, HistoryEntry::RECORD === $entry->getKind() ? $arrivals[$entry->getUid()] ?? null : $days[$key] ?? null];
         }
         foreach ($first as [$entry, $day]) {
             if (null !== $day && $day < $entry->getDay()) {

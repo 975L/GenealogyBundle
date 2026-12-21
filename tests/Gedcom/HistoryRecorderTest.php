@@ -12,19 +12,16 @@ namespace c975L\GenealogyBundle\Tests\Gedcom;
 
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\ImportLog;
-use c975L\GenealogyBundle\Gedcom\GedcomImporter;
-use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
+use c975L\GenealogyBundle\Tests\Fixtures\SuccessiveImportsTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
-use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Filesystem\Filesystem;
 
 // What each import adds to the history: the tree as it stands the first time, dated as far as the file tells, then what changed from a file to the next, and nothing when the tree is the same
 #[RequiresPhpExtension('pdo_sqlite')]
 class HistoryRecorderTest extends TestCase
 {
-    use KinshipTreeTrait;
+    use SuccessiveImportsTrait;
 
     // A person with a birth, a photo, a source and a note, their parent's family and a transcribed document
     private const string TREE = <<<'GED'
@@ -61,24 +58,9 @@ class HistoryRecorderTest extends TestCase
 
         GED;
 
-    private EntityManager $entityManager;
-
-    private GedcomImporter $importer;
-
-    private string $folder;
-
-    private ?string $former = null;
-
     protected function setUp(): void
     {
-        $this->entityManager = TestEntityManager::create();
-        $this->importer = $this->importer($this->entityManager);
-        $this->folder = sys_get_temp_dir() . '/genealogy-history-' . bin2hex(random_bytes(4));
-    }
-
-    protected function tearDown(): void
-    {
-        new Filesystem()->remove($this->folder);
+        $this->startImports();
     }
 
     // Imports a tree after the former one, and tells the entries it added: record, action, kind, detail, values, day, "~" before a day not known for sure
@@ -86,13 +68,9 @@ class HistoryRecorderTest extends TestCase
     private function import(string $tree, bool $force = false): array
     {
         $known = array_map(static fn (HistoryEntry $entry): ?int => $entry->getId(), $this->entries());
-        $path = $this->folder . '/' . bin2hex(random_bytes(4)) . '.ged';
-        new Filesystem()->dumpFile($path, $tree);
-        $this->importer->import($path, $force, $this->former);
-        $this->former = $path;
-        $this->entityManager->clear();
+        $this->importAfter($tree, $force);
 
-        return array_values(array_map(self::told(...), array_filter($this->entries(), static fn (HistoryEntry $entry): bool => !\in_array($entry->getId(), $known, true))));
+        return array_values(array_map($this->told(...), array_filter($this->entries(), static fn (HistoryEntry $entry): bool => !\in_array($entry->getId(), $known, true))));
     }
 
     /** @return list<HistoryEntry> */
@@ -101,11 +79,11 @@ class HistoryRecorderTest extends TestCase
         return $this->entityManager->getRepository(HistoryEntry::class)->findBy([], ['id' => \SortDirection::Ascending]);
     }
 
-    private static function told(HistoryEntry $entry): string
+    private function told(HistoryEntry $entry): string
     {
         $value = static fn (?array $value): string => implode('/', array_filter($value ?? [], static fn (string $part): bool => '' !== $part));
 
-        return implode(' ', [$entry->getXref(), $entry->getAction()->value, $entry->getKind(), $entry->getDetail() ?? '-', $value($entry->getOldValue()) . '>' . $value($entry->getNewValue()), ($entry->isExact() ? '' : '~') . $entry->getDay()->format('Y-m-d')]);
+        return implode(' ', [TestEntityManager::xrefOf($this->entityManager, $entry->getUid()), $entry->getAction()->value, $entry->getKind(), $entry->getDetail() ?? '-', $value($entry->getOldValue()) . '>' . $value($entry->getNewValue()), ($entry->isExact() ? '' : '~') . $entry->getDay()->format('Y-m-d')]);
     }
 
     private static function today(): string
@@ -227,7 +205,9 @@ class HistoryRecorderTest extends TestCase
             'I4 added event BIRT >1990 ' . self::today(),
         ], $this->import($tree));
 
-        $this->assertSame(['I3 removed record INDI Zoe ITEM> ' . self::today(), 'I4 removed record INDI Zoe ITEM> ' . self::today()], $this->import(self::TREE));
+        // Someone gone no longer holding their id in the tree, told under their uid
+        $gone = [TestEntityManager::uidOf($this->entityManager, 'I3'), TestEntityManager::uidOf($this->entityManager, 'I4')];
+        $this->assertSame([$gone[0] . ' removed record INDI Zoe ITEM> ' . self::today(), $gone[1] . ' removed record INDI Zoe ITEM> ' . self::today()], $this->import(self::TREE));
     }
 
     // The days unknown so far are set once a later file tells them, without any new entry
@@ -243,7 +223,7 @@ class HistoryRecorderTest extends TestCase
             'I1 added event DEAT >1980 2021-02-02',
             'I1 added media O1 >Item 1 ~2024-05-05',
             'I1 added source S1 >Register/p. 1 2022-02-03',
-        ], \array_slice(array_map(self::told(...), $this->entries()), 0, 5));
+        ], \array_slice(array_map($this->told(...), $this->entries()), 0, 5));
     }
 
     // A record told created earlier than the day it arrived, two records merged into the later one, moved back to that day with what came with it; a later creation changing nothing
@@ -253,11 +233,11 @@ class HistoryRecorderTest extends TestCase
         $told = $this->import(str_replace(["1 NAME Anna /Item/\n", "2 DATE 1980\n"], ["1 NAME Anna /Item/\n1 _CREA\n2 DATE 1 FEB 2020\n", "2 DATE 1980\n2 _CREA\n3 DATE 2 FEB 2019\n"], self::TREE));
 
         $this->assertSame([], $told);
-        $this->assertSame('I1 added record INDI >Anna ITEM 2020-02-01', self::told($this->entries()[0]));
-        $this->assertContains('I1 added event DEAT >1980 2020-02-01', array_map(self::told(...), $this->entries()));
+        $this->assertSame('I1 added record INDI >Anna ITEM 2020-02-01', $this->told($this->entries()[0]));
+        $this->assertContains('I1 added event DEAT >1980 2020-02-01', array_map($this->told(...), $this->entries()));
 
         $this->import(str_replace("1 NAME Anna /Item/\n", "1 NAME Anna /Item/\n1 _CREA\n2 DATE 1 MAR 2020\n", self::TREE));
-        $this->assertSame('I1 added record INDI >Anna ITEM 2020-02-01', self::told($this->entries()[0]));
+        $this->assertSame('I1 added record INDI >Anna ITEM 2020-02-01', $this->told($this->entries()[0]));
     }
 
     // A site updated with its tree already imported: the same file is read once more to start the history, and the former file gone starts it anew without comparing

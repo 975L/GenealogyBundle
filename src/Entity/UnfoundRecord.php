@@ -15,10 +15,10 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A civil record searched for in vain, marked on the site so that the missing sources no longer ask for it: kept by the id of its person or family in the genealogy software and the record's kind, a new import keeping it
+// A civil record searched for in vain, marked on the site so that the missing sources no longer ask for it: kept by the uid of its person or family and the record's kind, a new import keeping it
 #[ORM\Entity(repositoryClass: UnfoundRecordRepository::class)]
 #[ORM\Table(name: 'genealogy_unfound_record')]
-#[ORM\UniqueConstraint(name: 'genealogy_unfound_record_key', fields: ['xref', 'kind'])]
+#[ORM\UniqueConstraint(name: 'genealogy_unfound_record_key', fields: ['uid', 'kind'])]
 class UnfoundRecord implements \Stringable
 {
     // The records the missing sources ask for, a person's birth and death and a couple's marriage
@@ -36,10 +36,11 @@ class UnfoundRecord implements \Stringable
     private ?string $note = null;
 
     public function __construct(
-        #[ORM\Column(length: 20, options: ['collation' => Person::XREF_COLLATION])]
+        // The column keeps its former name so that UidBackfill turns the ids it held into uids where they are
+        #[ORM\Column(name: 'xref', length: 36, options: ['collation' => Person::XREF_COLLATION])]
         #[Assert\NotBlank]
-        #[Assert\Length(max: 20)]
-        private string $xref,
+        #[Assert\Length(max: 36)]
+        private string $uid,
         #[ORM\Column(length: 10)]
         #[Assert\Choice(choices: self::KINDS)]
         #[Assert\Length(max: 10)]
@@ -62,9 +63,9 @@ class UnfoundRecord implements \Stringable
         return $this->id;
     }
 
-    public function getXref(): string
+    public function getUid(): string
     {
-        return $this->xref;
+        return $this->uid;
     }
 
     public function getKind(): string
@@ -75,7 +76,7 @@ class UnfoundRecord implements \Stringable
     // The key the missing sources name the record by, "I0001:birth"
     public function getKey(): string
     {
-        return $this->xref . ':' . $this->kind;
+        return $this->uid . ':' . $this->kind;
     }
 
     public function getLabel(): string

@@ -94,8 +94,8 @@ class CoverSheetTest extends BookTestCase
         $this->assertStringEndsWith('item-1.jpg', $records['records'][0]['url']);
     }
 
-    // The sheet names the person, gives the address of their page and its QR code, and opens the book after its cover
-    public function testTheSheetAndTheBookOpeningWithIt(): void
+    // The sheet names the person, gives the address of their page and and its QR code
+    public function testTheSheet(): void
     {
         $this->attach('I1', 'Records/MartinLouis-ActeNaissance-I1.pdf', 'Photos/Portrait.jpg');
         $tree = FamilyTree::load($this->entityManager, true);
@@ -105,14 +105,9 @@ class CoverSheetTest extends BookTestCase
         $this->assertSame(1, substr_count(strstr((string) strstr($html, 'class="cover-sheet__head"'), '</table>', true) ?: '', '<img'));
 
         $this->assertStringContainsString('<div class="cover-sheet__surname">MARTIN</div>', $html);
-        $this->assertStringContainsString('https://example.test/genealogy_person/I1</a>', $html);
+        $this->assertStringContainsString('https://example.test/genealogy_person/' . $this->uid('I1') . '</a>', $html);
         $this->assertStringContainsString('src="data:image/png;base64,', $html);
         $this->assertStringContainsString('<a href="https://example.test/genealogy_document/records/MartinLouis-ActeNaissance-I1.pdf">Acte de naissance', $html);
         $this->assertStringContainsString('Claire BERNARD', $html);
-
-        $book = (string) $this->builder()->html('I1', $tree);
-        $this->assertGreaterThan(strpos($book, 'class="book-cover"'), strpos($book, 'class="cover-sheet"'));
-        $this->assertLessThan(strpos($book, 'Fiche individuelle'), strpos($book, 'class="cover-sheet"'));
-        $this->assertStringNotContainsString('class="cover-sheet"', (string) $this->builder()->cover('I1', $tree));
     }
 }

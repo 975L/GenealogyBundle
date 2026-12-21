@@ -10,23 +10,20 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
-use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\ThumbnailStore;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use c975L\GenealogyBundle\Media\TreeFoldersInterface;
 use Symfony\Component\Filesystem\Filesystem;
 
-// The first page of the documents the bundle draws for a person, shown on the buttons leading to them: the wheel and the trees as one poster, their A4 assembly plans, the cover of the book, drawn alone whether the book is or not. Drawn the first time it is asked for as a WebP, named after the file or the cover it shows, the previous one of the same person removed
+// The first page of the documents drawn for a person, shown on the buttons leading to them: the wheel and the trees as one poster, their A4 assembly plans, and the charts the application lists on the sheet, from what their provider gives. Drawn the first time it is asked for as a WebP, named after the file or the cover it shows, the previous one of the same person removed
 class PreviewStore
 {
     public const string WHEEL = ChartStore::WHEEL;
 
     public const string WHEEL_SHEETS = ChartStore::WHEEL_SHEETS;
 
-    public const string BOOK = ChartStore::BOOK;
-
-    public const array KINDS = [...ChartStore::KINDS, self::BOOK];
+    public const array KINDS = ChartStore::KINDS;
 
     // Raised whenever the way a preview is drawn changes
     private const int VERSION = 4;
@@ -36,37 +33,41 @@ class PreviewStore
 
     public function __construct(
         private readonly ChartStore $chartStore,
-        private readonly BookStore $bookStore,
-        #[Autowire('%kernel.project_dir%/private/medias/genealogy/thumbnails')]
-        private readonly string $folder,
+        private readonly TreeFoldersInterface $treeFolders,
     ) {
     }
 
-    // The preview of a document of a person, null when nobody has this id or Imagick is missing
-    public function get(string $kind, string $xref): ?string
+    // The kinds previewed: the bundle's, then those the application lists on the sheet
+    /** @return list<string> */
+    public function kinds(): array
     {
-        if (!\in_array($kind, self::KINDS, true) || !\extension_loaded('imagick')) {
+        return [...self::KINDS, ...array_map(static fn (PersonChart $chart): string => $chart->kind, array_values(array_filter($this->chartStore->added(), static fn (PersonChart $chart): bool => $chart->listed)))];
+    }
+
+    // The preview of a document of a person, null when nobody has this id, the kind is none previewed or Imagick is missing
+    public function get(string $kind, string $uid): ?string
+    {
+        $chart = $this->chartStore->chart($kind);
+        if (!\extension_loaded('imagick') || (null === $chart ? !\in_array($kind, self::KINDS, true) : !$chart->listed)) {
             return null;
         }
 
-        $source = match ($kind) {
-            self::BOOK => $this->bookStore->cover($xref),
-            default => $this->stored($kind, $this->chartStore->get($kind, $xref)),
-        };
+        $source = null === $chart ? $this->stored($kind, $this->chartStore->get($kind, $uid)) : $this->chartStore->preview($kind, $uid);
         if (null === $source) {
             return null;
         }
-        $stem = $source['stem'] ?? $xref;
-        $preview = $this->folder . '/' . DrawingFolders::of($kind) . '/' . $stem . '-' . $source['fingerprint'] . '.webp';
+        $stem = $source['stem'] ?? $uid;
+        $preview = $this->treeFolders->get('thumbnails') . '/' . ($chart->folder ?? DrawingFolders::of($kind)) . '/' . $stem . '-' . $source['fingerprint'] . '.webp';
 
         return is_file($preview) || $this->draw($source['pdf'], $preview, $stem) ? $preview : null;
     }
 
-    // Removes the previews of the charts named before they were kept per language and those of a kind no longer drawn, never served again, the covers of the books left alone
+    // Removes the previews of the charts named before they were kept per language, those of a kind no longer drawn and the folders of the documents the bundle no longer draws that no application claims, never served again, those of the application's charts left to it
     public function purge(): void
     {
-        $stale = DrawingFolders::leftovers($this->folder);
-        foreach (DrawingFolders::drawings($this->folder, ChartStore::KINDS) as $file) {
+        $folder = $this->treeFolders->get('thumbnails');
+        $stale = [...DrawingFolders::leftovers($folder), ...DrawingFolders::retired($folder, $this->chartStore->folders())];
+        foreach (DrawingFolders::drawings($folder, ChartStore::KINDS) as $file) {
             if (1 !== preg_match('/-[a-z]{2,3}(_[A-Za-z]{2,4})?-[0-9a-f]{16}\.webp$/', $file->getFilename())) {
                 $stale[] = $file;
             }
@@ -77,7 +78,7 @@ class PreviewStore
     // Removes the steps of the previews and thumbnails that never ended, at the end of a preparation
     public function sweep(): void
     {
-        new Filesystem()->remove(DrawingFolders::abandoned($this->folder));
+        new Filesystem()->remove(DrawingFolders::abandoned($this->treeFolders->get('thumbnails')));
     }
 
     // A PDF kept by the charts, its preview named after its person and language, the fingerprint telling the kind as the name of the PDF did, so that those drawn before are kept

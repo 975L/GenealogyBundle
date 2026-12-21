@@ -42,24 +42,25 @@ class PersonInvitationTarget implements InvitationTargetInterface
     // The person with their id, which tells two namesakes apart
     public function getInvitationSubject(string $reference): ?string
     {
-        $person = $this->personRepository->findOneByXref($reference);
+        $person = $this->personRepository->findOneByUidOrXref($reference);
 
-        return $person instanceof Person && $this->isInvitable($person) ? sprintf('%s (%s)', $person->getFullName(), $reference) : null;
+        return $person instanceof Person && $this->isInvitable($person) ? sprintf('%s (%s)', $person->getFullName(), $person->getXref()) : null;
     }
 
     // The sheet the administrator chose replaces the one the account was tied to; a person an import removed since, or another account tied to meanwhile, is left to « My sheet »
     public function acceptInvitation(string $reference, UserInterface $user): ?string
     {
         $userId = (int) $user->getId();
-        $holder = $this->accountRepository->findOneBy(['xref' => $reference]);
-        if (!$this->personRepository->findOneByXref($reference) instanceof Person || (null !== $holder && $holder->getUserId() !== $userId)) {
+        $uid = $this->personRepository->findOneByUidOrXref($reference)?->getUid();
+        $holder = null !== $uid ? $this->accountRepository->findOneBy(['uid' => $uid]) : null;
+        if (null === $uid || (null !== $holder && $holder->getUserId() !== $userId)) {
             return null;
         }
 
         $account = $this->accountRepository->findOneBy(['userId' => $userId]) ?? new Account()->setUserId($userId);
-        $this->entityManager->persist($account->setXref($reference));
+        $this->entityManager->persist($account->setUid($uid));
 
-        return $this->urlGenerator->generate('genealogy_person', ['xref' => $reference]);
+        return $this->urlGenerator->generate('genealogy_person', ['uid' => $uid]);
     }
 
     // Whether the person may still be there to read an email: no death recorded, nor a birth too old for it to be merely missing

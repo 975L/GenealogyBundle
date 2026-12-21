@@ -18,6 +18,7 @@ use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Gedcom\GedzipReader;
+use c975L\GenealogyBundle\Gedcom\ImportChecks;
 use c975L\GenealogyBundle\Mcp\GenealogyMcpProvider;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
@@ -30,19 +31,24 @@ use c975L\GenealogyBundle\Service\PlaceDirectory;
 use c975L\GenealogyBundle\Service\SurnameIndex;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\GenealogyBundle\Service\TreeCalendar;
+use c975L\GenealogyBundle\Service\TreeHistory;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\Entity\TestUser;
 use c975L\GenealogyBundle\Tests\Fixtures\RefusingGuardTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
 use c975L\GenealogyBundle\Tests\Fixtures\TestImporter;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use c975L\GenealogyBundle\Twig\GenealogyExtension;
+use Doctrine\Persistence\ManagerRegistry;
 use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 // The tree read as a member reads it, the ties between accounts and sheets written as on the back office, each behind the role of its screen
 #[RequiresPhpExtension('pdo_sqlite')]
@@ -62,15 +68,15 @@ class GenealogyMcpProviderTest extends BookTestCase
     {
         $tools = iterator_to_array($this->provider()->getMcpTools(), false);
 
-        $this->assertSame(['genealogy_person_search', 'genealogy_person_get', 'genealogy_reliability', 'genealogy_agenda', 'genealogy_surname_list', 'genealogy_place_list', 'genealogy_media_list', 'genealogy_import_status', 'genealogy_account_list', 'genealogy_import', 'genealogy_account_set'], array_map(static fn ($tool): string => $tool->name, $tools));
-        $this->assertSame(['genealogy_import', 'genealogy_account_set'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->writes))));
+        $this->assertSame(['genealogy_person_search', 'genealogy_person_get', 'genealogy_reliability', 'genealogy_agenda', 'genealogy_surname_list', 'genealogy_place_list', 'genealogy_media_list', 'genealogy_import_status', 'genealogy_account_list', 'genealogy_import', 'genealogy_import_checks', 'genealogy_import_check_resolve', 'genealogy_account_set'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame(['genealogy_import', 'genealogy_import_check_resolve', 'genealogy_account_set'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->writes))));
     }
 
     public function testAPersonIsFoundThenRead(): void
     {
         $provider = $this->provider();
 
-        $this->assertSame([['xref' => 'I8', 'name' => 'Henri MARTIN', 'years' => '03/04/1921 – 09/10/1999']], $provider->search('henri martin'));
+        $this->assertSame([['uid' => $this->uid('I8'), 'xref' => 'I8', 'name' => 'Henri MARTIN', 'years' => '03/04/1921 – 09/10/1999']], $provider->search('henri martin'));
         $person = $provider->get('I1');
         $this->assertSame('M', $person['sex']);
         $this->assertSame(['I6', 'I7'], array_column($person['parents'], 'xref'));
@@ -173,7 +179,7 @@ class GenealogyMcpProviderTest extends BookTestCase
         $provider->setAccount('member@example.test', 'I3');
 
         $this->assertCount(1, $this->entityManager->getRepository(Account::class)->findAll());
-        $this->assertSame([['account' => 1, 'identifier' => 'member@example.test', 'xref' => 'I3', 'name' => 'Hugo MARTIN']], $provider->accounts());
+        $this->assertSame([['account' => 1, 'identifier' => 'member@example.test', 'uid' => $this->uid('I3'), 'name' => 'Hugo MARTIN']], $provider->accounts());
     }
 
     public function testAnUnknownAccountIsRefused(): void
@@ -193,9 +199,11 @@ class GenealogyMcpProviderTest extends BookTestCase
 
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('Medias');
-        $store = new GedcomStore(TestImporter::create($this->entityManager, $configService), new LockFactory(new InMemoryStore()), new TreeCacheInvalidator($this->createStub(TagAwareCacheInterface::class)), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '/inbox');
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManager')->willReturn($this->entityManager);
+        $store = new GedcomStore(TestImporter::create($this->entityManager, $configService), new LockFactory(new InMemoryStore()), new TreeCacheInvalidator($this->createStub(TagAwareCacheInterface::class)), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), new TreeHistory($this->entityManager, $this->createStub(TagAwareCacheInterface::class)), $this->createStub(EventDispatcherInterface::class), new TestFolders(['gedcom' => $this->folder, 'inbox' => $this->folder . '/inbox']));
 
-        return new GenealogyMcpProvider($this->entityManager, new PersonSearch($this->entityManager), new SurnameIndex($this->entityManager), new PlaceDirectory($this->entityManager), new GenealogyExtension($translator), $guard ?? $this->createStub(McpGuard::class), new MediaPeople($this->entityManager), $store, new AncestorReliability($this->entityManager), new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator()), new DocumentLibrary(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TranscriptionIndex($this->entityManager)));
+        return new GenealogyMcpProvider($this->entityManager, new PersonSearch($this->entityManager), new SurnameIndex($this->entityManager), new PlaceDirectory($this->entityManager), new GenealogyExtension($translator), $guard ?? $this->createStub(McpGuard::class), new MediaPeople($this->entityManager), $store, new ImportChecks($this->entityManager, new TreeCacheInvalidator($this->createStub(TagAwareCacheInterface::class)), TestEntityManager::uidBackfill($this->entityManager)), new AncestorReliability($this->entityManager), new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator()), new DocumentLibrary(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TranscriptionIndex($this->entityManager)), $registry);
     }
 
     // A GEDCOM sent whole is imported as on the back office, a file holding nobody refused
@@ -209,6 +217,31 @@ class GenealogyMcpProviderTest extends BookTestCase
 
             $this->expectException(ToolCallException::class);
             $this->provider()->import("0 HEAD\n0 TRLR\n");
+        } finally {
+            new Filesystem()->remove($this->folder);
+        }
+    }
+
+    // A person whose names changed is listed to check, and answered as two people takes a uid of their own, a second answer refused
+    public function testAPairToCheckIsListedThenAnswered(): void
+    {
+        try {
+            $tree = (string) file_get_contents(\dirname(__DIR__) . '/Fixtures/tree.ged');
+            $this->provider()->import($tree);
+            $this->provider()->import(str_replace('1 NAME Mary /Example/', '1 NAME Item /Catalog/', $tree));
+            $this->entityManager->clear();
+
+            $checks = $this->provider()->checks();
+            $this->assertCount(1, $checks);
+            $this->assertSame(['kept', 'Item CATALOG', 'Mary EXAMPLE'], [$checks[0]['kind'], $checks[0]['name'], $checks[0]['formerName']]);
+            $this->assertIsString($checks[0]['importedAt']);
+
+            $uid = $this->provider()->resolveCheck((int) $checks[0]['log'], (int) $checks[0]['index'], 'different')['uid'];
+            $this->assertNotSame($checks[0]['uid'], $uid);
+            $this->assertSame([], $this->provider()->checks());
+
+            $this->expectException(ToolCallException::class);
+            $this->provider()->resolveCheck((int) $checks[0]['log'], (int) $checks[0]['index'], 'same');
         } finally {
             new Filesystem()->remove($this->folder);
         }

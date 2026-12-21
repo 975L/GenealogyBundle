@@ -11,7 +11,7 @@
             <dd class="genealogy-history__entry genealogy-history__entry--{{ entry.action.value }}">
                 <span class="genealogy-history__action">{{ ('label.genealogy_history_action_' ~ entry.action.value)|trans }}</span>
                 {% set label = ('event' == entry.kind ? 'event.' ~ entry.detail : 'label.genealogy_history_kind_' ~ ('record' == entry.kind and 'FAM' == entry.detail ? 'union' : entry.kind))|trans %}
-                {% set url = documents['media' == entry.kind ? entry.detail : entry.xref] ?? null %}
+                {% set url = documents['media' == entry.kind ? entry.detail : entry.uid] ?? null %}
                 <strong>{% if url and entry.kind in ['media', 'transcription'] %}<a href="{{ url }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</strong>
                 {%- if '' != old and not long %} · <del>{{ old }}</del>{% endif %}
                 {%- if '' != new %} {{ '' != old and not long ? '→' : '·' }} {{ new }}{% endif %}

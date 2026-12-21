@@ -165,15 +165,6 @@ class WheelLayoutTest extends TestCase
         }
     }
 
-    // Each grandparent's branch has its own hue, the person and the parents stay grey
-    public function testColorsFollowTheGrandparents(): void
-    {
-        $this->assertSame(WheelLayout::color(2, Sex::Male), WheelLayout::color(3, Sex::Female));
-        $this->assertNotSame(WheelLayout::color(4, Sex::Male), WheelLayout::color(5, Sex::Male));
-        $this->assertNotSame(WheelLayout::color(8, Sex::Male), WheelLayout::color(9, Sex::Female));
-        $this->assertEqualsWithDelta([1.0, 0.0, 0.0], WheelLayout::hsl(0, 1, 0.5), 1e-9);
-    }
-
     // The box reaches the farthest ring, and three borders run along each branch of the parents, grandparents and great-grandparents (two, four and one here)
     public function testExtentAndBorders(): void
     {

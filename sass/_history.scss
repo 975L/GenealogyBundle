@@ -1,21 +1,33 @@
 // The history of a person or of the tree, its days and what each brought, marked by what was done
-// A sheet's days, each date in a column beside its entries
+// A sheet's days, each date above its entries on a phone, in a column beside them on a wider screen
 .genealogy-history__days {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0 0.8em;
     margin: 0;
 }
 
 .genealogy-history__days dt {
-    grid-column: 1;
     margin-top: 0.8em;
     font-weight: bold;
     white-space: nowrap;
 }
 
 .genealogy-history__days dd {
-    grid-column: 2;
+    margin-inline-start: 0;
+}
+
+@media (min-width: 621px) {
+    .genealogy-history__days {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0 0.8em;
+    }
+
+    .genealogy-history__days dt {
+        grid-column: 1;
+    }
+
+    .genealogy-history__days dd {
+        grid-column: 2;
+    }
 }
 
 .genealogy-history__days dt + dd {
@@ -45,12 +57,17 @@
     cursor: pointer;
 }
 
-// The history of the whole tree, a day a collection item: its date in a column of its own, what it brought beside
+// The history of the whole tree, a day a collection item: its date above what it brought on a phone, in a column of its own on a wider screen
 .genealogy-history__day {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0 0.8em;
     margin-top: 0.8em;
+}
+
+@media (min-width: 621px) {
+    .genealogy-history__day {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0 0.8em;
+    }
 }
 
 .genealogy-history__date {

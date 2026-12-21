@@ -1,13 +1,20 @@
-// The tree around a person and the ancestor wheel, drawn on the server as SVGs in a frame bleeding over the whole width of the screen past the measure of the page, as the site's full-bleeds do, the half scrollbar it sticks out by clipped by the body and covered by its gutter; whole at first in a frame low enough to leave their tools in sight, brought nearer in it (zoom.js); the tree's boxes coloured by sex, the person's own outlined
+// The tree around a person and the ancestor wheel, drawn on the server as SVGs in a frame bleeding over the whole width of the screen past the measure of the page, as the site's full-bleeds do, the half scrollbar it sticks out by clipped by the body and covered by its gutter; on a short screen, a phone held in landscape, the frame fills the screen under its zoom buttons and opens near the person, elsewhere it is whole at first in a frame low enough to leave their tools in sight, brought nearer in it (zoom.js); the tree's boxes coloured by sex, the person's own outlined
 .genealogy-chart__scroll {
     box-sizing: border-box;
-    max-height: var(--genealogy-chart-height, 70vh);
+    max-height: var(--genealogy-chart-height, calc(100dvh - 4em));
     overflow: auto;
     margin: 1em calc(50% - 50vw) 0;
     padding-inline: clamp(8px, 2vw, 24px);
     cursor: grab;
     // One finger moves the drawing, two bring it nearer rather than the whole page
     touch-action: pan-x pan-y;
+}
+
+// From the height where the site's menu sticks again, the frame leaves room for the page around it
+@media (min-height: 500px) {
+    .genealogy-chart__scroll {
+        max-height: var(--genealogy-chart-height, 70vh);
+    }
 }
 
 // While the background is dragged, nothing is selected and the hand closes
@@ -31,18 +38,10 @@
     stroke-dasharray: 4 3;
 }
 
+// The fill comes from the colours shared by every chart, light enough for dark text in either theme
 .genealogy-chart__person rect {
-    fill: color-mix(in srgb, var(--text) 6%, var(--background));
-    stroke: color-mix(in srgb, var(--text) 30%, var(--background));
+    stroke: #666;
     stroke-width: 1;
-}
-
-.genealogy-chart__person--m rect {
-    fill: color-mix(in srgb, var(--genealogy-male) 14%, var(--background));
-}
-
-.genealogy-chart__person--f rect {
-    fill: color-mix(in srgb, var(--genealogy-female) 12%, var(--background));
 }
 
 .genealogy-chart__person--root rect {
@@ -57,7 +56,7 @@
 }
 
 .genealogy-chart__person text {
-    fill: var(--text);
+    fill: #222;
     font-size: 12px;
     text-anchor: middle;
 }
@@ -69,7 +68,7 @@
 // The years toned down by their colour rather than an opacity, which would fade their ticks too
 .genealogy-chart__person .genealogy-chart__years {
     font-size: 11px;
-    fill: color-mix(in srgb, var(--text) 75%, var(--background));
+    fill: #555;
 }
 
 // The arrow telling the tree goes on beyond a box, above or below

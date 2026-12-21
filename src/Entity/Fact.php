@@ -15,11 +15,11 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A notable fact or story about a person of the tree, written on the site or found by an import (FactDetector), never in the genealogy software: kept by the person's id there, so that a new import keeps it and the sheet it belongs to is found again. Its content is private, only its date ever meant for a public page
+// A notable fact or story about a person of the tree, written on the site or found by an import (FactDetector), never in the genealogy software: kept by the person's uid, so that a new import keeps it even when the software numbers them anew and the sheet it belongs to is found again. Its content is private, only its date ever meant for a public page
 #[ORM\Entity(repositoryClass: FactRepository::class)]
 #[ORM\Table(name: 'genealogy_fact')]
-#[ORM\Index(name: 'genealogy_fact_xref', fields: ['xref'])]
-#[ORM\Index(name: 'genealogy_fact_rule', fields: ['rule', 'xref'])]
+#[ORM\Index(name: 'genealogy_fact_xref', fields: ['uid'])]
+#[ORM\Index(name: 'genealogy_fact_rule', fields: ['rule', 'uid'])]
 class Fact implements \Stringable
 {
     #[ORM\Id]
@@ -37,9 +37,10 @@ class Fact implements \Stringable
     #[Assert\Length(max: 150)]
     private ?string $person = null;
 
-    #[ORM\Column(length: 20, nullable: true, options: ['collation' => Person::XREF_COLLATION])]
-    #[Assert\Length(max: 20)]
-    private ?string $xref = null;
+    // The column keeps its former name so that UidBackfill turns the ids it held into uids where they are
+    #[ORM\Column(name: 'xref', length: 36, nullable: true, options: ['collation' => Person::XREF_COLLATION])]
+    #[Assert\Length(max: 36)]
+    private ?string $uid = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
@@ -92,14 +93,14 @@ class Fact implements \Stringable
         return $this;
     }
 
-    public function getXref(): ?string
+    public function getUid(): ?string
     {
-        return $this->xref;
+        return $this->uid;
     }
 
-    public function setXref(?string $xref): static
+    public function setUid(?string $uid): static
     {
-        $this->xref = $xref;
+        $this->uid = $uid;
 
         return $this;
     }

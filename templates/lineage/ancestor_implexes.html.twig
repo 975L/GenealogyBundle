@@ -70,7 +70,7 @@
     {% else %}
         <ul class="implexes-repeats">
             {% for repeat in implexes.repeats %}
-                <li>{{ component('c975LGenealogy:Person:Name', {person: repeat.person, href: url('genealogy_person', {xref: repeat.person.xref})}) }} · {{ 'chart.implexes_numbers'|trans({'%generation%': repeat.generation, '%numbers%': repeat.numbers|join(', ')}) }}</li>
+                <li>{{ component('c975LGenealogy:Person:Name', {person: repeat.person, href: url('genealogy_person', {uid: repeat.person.uid})}) }} · {{ 'chart.implexes_numbers'|trans({'%generation%': repeat.generation, '%numbers%': repeat.numbers|join(', ')}) }}</li>
             {% endfor %}
         </ul>
     {% endif %}

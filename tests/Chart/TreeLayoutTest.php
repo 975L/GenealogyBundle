@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Tests\Chart;
 
 use c975L\GenealogyBundle\Book\FamilyTree;
+use c975L\GenealogyBundle\Chart\BranchPalette;
 use c975L\GenealogyBundle\Chart\TreeLayout;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
@@ -178,7 +179,7 @@ class TreeLayoutTest extends TestCase
         $this->assertLaidOut($layout);
     }
 
-    // A person with two couples drawn once per couple, each box naming its spouse and leading to its own children; joined by a bar on the ancestors' side of an hourglass
+    // A person with two couples drawn once per couple, each box naming its spouse and leading to its own children, each child in their hue; joined by a bar on the ancestors' side of an hourglass
     public function testABoxPerCouple(): void
     {
         $entityManager = TestEntityManager::create();
@@ -209,6 +210,12 @@ class TreeLayoutTest extends TestCase
         $this->assertLessThan($couples[1]['y'], $children[0]['y']);
         $this->assertGreaterThan($couples[0]['y'], $children[1]['y']);
         $this->assertLaidOut($layout);
+        // Each child in their own hue as everywhere, the person grey and their spouses palest
+        $colors = array_column($layout->boxes, 'rgb', 'uid');
+        $this->assertSame(BranchPalette::descendant(BranchPalette::HUES[8], 1, Sex::Unknown), $colors[$people['A']->getUid()]);
+        $this->assertSame(BranchPalette::descendant(BranchPalette::HUES[12], 1, Sex::Unknown), $colors[$people['B']->getUid()]);
+        $this->assertSame(BranchPalette::ancestor(1, Sex::Unknown), $colors[$people['P']->getUid()]);
+        $this->assertSame(BranchPalette::spouse(null), $colors[$people['S']->getUid()]);
 
         $hourglass = TreeLayout::of(TreeLayout::HOURGLASS, $person, $tree, self::trans());
         $this->assertCount(1, array_filter($hourglass->links, static fn (array $link): bool => 0.0 === $link[0] && 0.0 === $link[2]));

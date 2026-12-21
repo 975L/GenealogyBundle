@@ -17,17 +17,22 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A person of the tree as the last GEDCOM imported describes them, kept under the id of the genealogy software ("I0001") so that whatever points to them (a fact, an account) survives the next import
+// A person of the tree as the last GEDCOM imported describes them, kept under their uid so that whatever points to them (a fact, an account) survives the next import, the id of the genealogy software ("I0001") changing when it renumbers
 #[ORM\Entity(repositoryClass: PersonRepository::class)]
 #[ORM\Table(name: 'genealogy_person')]
 #[ORM\Index(name: 'genealogy_person_surname', fields: ['surname'])]
+#[ORM\Index(name: 'genealogy_person_xref', fields: ['xref'])]
 class Person implements \Stringable
 {
     use CitedTrait;
     use TreeRecordTrait;
+    use UidTrait;
 
     // What a route accepts as an id, any the import keeps but a slash or an at sign
     public const string XREF_REQUIREMENT = '[^/@]{1,20}';
+
+    // The id of an address: a uid, or an id of the file an older link still gives, redirected to its uid
+    public const string ID_REQUIREMENT = self::UID_PATTERN . '|' . self::XREF_REQUIREMENT;
 
     // The ids of the genealogy software tell case apart ("I1" and "i1" are two people), so do their columns
     public const string XREF_COLLATION = 'utf8mb4_bin';
@@ -96,11 +101,13 @@ class Person implements \Stringable
     #[ORM\JoinTable(name: 'genealogy_person_media')]
     private Collection $media;
 
+    // The id is not unique: two people swapping their numbers in one import would break the flush
     public function __construct(
-        #[ORM\Column(length: 20, unique: true, options: ['collation' => self::XREF_COLLATION])]
+        #[ORM\Column(length: 20, options: ['collation' => self::XREF_COLLATION])]
         #[Assert\Length(max: 20)]
         private string $xref,
     ) {
+        $this->uid = self::newUid();
         $this->events = new ArrayCollection();
         $this->media = new ArrayCollection();
     }

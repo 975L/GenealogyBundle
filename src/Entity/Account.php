@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Repository\AccountRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A member's account tied to the person they are in the tree, set by an administrator once the account is approved: keyed by the account's id and the person's id in the genealogy software, so that neither a new import nor the account's own table is touched
+// A member's account tied to the person they are in the tree, set by an administrator once the account is approved: keyed by the account's id and the person's uid, so that neither a new import nor the account's own table is touched
 #[ORM\Entity(repositoryClass: AccountRepository::class)]
 #[ORM\Table(name: 'genealogy_account')]
 class Account implements \Stringable
@@ -29,14 +29,15 @@ class Account implements \Stringable
     #[Assert\Positive]
     private ?int $userId = null;
 
-    #[ORM\Column(length: 20, options: ['collation' => Person::XREF_COLLATION])]
+    // The column keeps its former name so that UidBackfill turns the ids it held into uids where they are
+    #[ORM\Column(name: 'xref', length: 36, options: ['collation' => Person::XREF_COLLATION])]
     #[Assert\NotBlank]
-    #[Assert\Length(max: 20)]
-    private ?string $xref = null;
+    #[Assert\Length(max: 36)]
+    private ?string $uid = null;
 
     public function __toString(): string
     {
-        return (string) $this->xref;
+        return (string) $this->uid;
     }
 
     public function getId(): ?int
@@ -56,14 +57,14 @@ class Account implements \Stringable
         return $this;
     }
 
-    public function getXref(): ?string
+    public function getUid(): ?string
     {
-        return $this->xref;
+        return $this->uid;
     }
 
-    public function setXref(?string $xref): static
+    public function setUid(?string $uid): static
     {
-        $this->xref = $xref;
+        $this->uid = $uid;
 
         return $this;
     }

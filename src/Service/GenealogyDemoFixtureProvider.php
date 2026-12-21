@@ -58,9 +58,9 @@ class GenealogyDemoFixtureProvider implements DemoFixtureProviderInterface
         yield from array_values($families);
 
         // The history the import of this tree would have written, for the sheets and the cursor of the wheel and of the tree
-        yield from HistoryRecorder::initial($records);
+        yield from HistoryRecorder::initial($records, array_map(static fn (Person | Family $record): string => $record->getUid(), $people + $families));
 
         // A fact written on the site about the founder of the line, shown on his sheet
-        yield new Fact()->setDate(new \DateTimeImmutable('2026-01-15'))->setPerson('Émile MARTIN')->setXref('I12')->setContent('Ran the village forge for forty years and taught the trade to his son.');
+        yield new Fact()->setDate(new \DateTimeImmutable('2026-01-15'))->setPerson('Émile MARTIN')->setUid($people['I12']->getUid())->setContent('Ran the village forge for forty years and taught the trade to his son.');
     }
 }

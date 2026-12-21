@@ -34,10 +34,10 @@ class PersonRepositoryTest extends TestCase
     public function testEveryPersonIsAChoice(): void
     {
         $registry = $this->createStub(ManagerRegistry::class);
-        $registry->method('getManagerForClass')->willReturn(TestEntityManager::withDemoTree());
+        $registry->method('getManagerForClass')->willReturn($entityManager = TestEntityManager::withDemoTree());
 
         $choices = new PersonRepository($registry)->choices(EventActs::translator(TestTwig::translator()));
 
-        $this->assertSame('I8', $choices['Henri MARTIN (03/04/1921 – 09/10/1999 · I8)'] ?? null);
+        $this->assertSame(TestEntityManager::uidOf($entityManager, 'I8'), $choices['Henri MARTIN (03/04/1921 – 09/10/1999 · I8)'] ?? null);
     }
 }

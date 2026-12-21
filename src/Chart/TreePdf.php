@@ -65,7 +65,7 @@ class TreePdf
         foreach ($layout->boxes as $box) {
             $canvas->fillColor($box['rgb'])->strokeColor([0.4, 0.4, 0.4], 0.2)->rectangle($box['x'], $box['y'], $layout->boxWidth, $layout->boxHeight, 'B');
             // The name leading to the person's sheet, the ticks of the lines below leading to their records
-            $canvas->fillColor([0.0, 0.0, 0.0])->link($box['x'], $box['y'], $layout->boxWidth, TreeLayout::baseline(0) + TreeLayout::NAME_SIZE * 0.3, $this->urlGenerator->generate('genealogy_person', ['xref' => $box['xref']], UrlGeneratorInterface::ABSOLUTE_URL));
+            $canvas->fillColor([0.0, 0.0, 0.0])->link($box['x'], $box['y'], $layout->boxWidth, TreeLayout::baseline(0) + TreeLayout::NAME_SIZE * 0.3, $this->urlGenerator->generate('genealogy_person', ['uid' => $box['uid']], UrlGeneratorInterface::ABSOLUTE_URL));
             foreach ($box['lines'] as $index => $line) {
                 self::line($canvas, $line, $box['x'] + 2, $box['y'] + TreeLayout::baseline($index));
             }

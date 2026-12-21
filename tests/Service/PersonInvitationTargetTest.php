@@ -65,19 +65,19 @@ class PersonInvitationTargetTest extends TestCase
 
     public function testTheAccountIsTiedAndLandsOnTheSheet(): void
     {
-        $this->assertSame('/genealogy_person/I2', $this->target()->acceptInvitation('I2', $this->user(2)));
+        $this->assertSame('/genealogy_person/' . $this->uid('I2'), $this->target()->acceptInvitation($this->uid('I2'), $this->user(2)));
         $this->entityManager->flush();
 
-        $this->assertSame('I2', $this->account(2)?->getXref());
+        $this->assertSame($this->uid('I2'), $this->account(2)?->getUid());
     }
 
     // The one account of a member moves to the sheet the administrator chose
     public function testAnAccountAlreadyTiedIsMoved(): void
     {
-        $this->target()->acceptInvitation('I2', $this->user(1));
+        $this->target()->acceptInvitation($this->uid('I2'), $this->user(1));
         $this->entityManager->flush();
 
-        $this->assertSame('I2', $this->account(1)?->getXref());
+        $this->assertSame($this->uid('I2'), $this->account(1)?->getUid());
         $this->assertCount(1, $this->entityManager->getRepository(Account::class)->findAll());
     }
 
@@ -93,11 +93,17 @@ class PersonInvitationTargetTest extends TestCase
     // A sheet another account was tied to since the invitation left keeps its tie, the unique id never failing the holder's entry
     public function testASheetTiedMeanwhileTiesNothing(): void
     {
-        $this->assertNull($this->target()->acceptInvitation('I1', $this->user(2)));
+        $this->assertNull($this->target()->acceptInvitation($this->uid('I1'), $this->user(2)));
         $this->entityManager->flush();
 
         $this->assertNull($this->account(2));
-        $this->assertSame('I1', $this->account(1)?->getXref());
+        $this->assertSame($this->uid('I1'), $this->account(1)?->getUid());
+    }
+
+    // The uid of the person holding this id in the demo tree
+    private function uid(string $xref): string
+    {
+        return TestEntityManager::uidOf($this->entityManager, $xref);
     }
 
     private function account(int $userId): ?Account

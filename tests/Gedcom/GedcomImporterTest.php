@@ -223,8 +223,8 @@ class GedcomImporterTest extends TestCase
         $this->assertSame('Two', $this->person('i1')?->getSurname());
 
         // MariaDB compares as the file does on every column holding an id of the tree
-        foreach ([Person::class, Family::class, Media::class, Account::class, Fact::class] as $class) {
-            $this->assertSame(Person::XREF_COLLATION, $this->entityManager->getClassMetadata($class)->getFieldMapping('xref')->options['collation'] ?? null, $class);
+        foreach ([Person::class => 'xref', Family::class => 'xref', Media::class => 'xref', Account::class => 'uid', Fact::class => 'uid'] as $class => $field) {
+            $this->assertSame(Person::XREF_COLLATION, $this->entityManager->getClassMetadata($class)->getFieldMapping($field)->options['collation'] ?? null, $class);
         }
     }
 

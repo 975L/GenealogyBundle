@@ -44,86 +44,86 @@ class ChartController extends AbstractController
 
     // POSTER - the whole wheel on one page at its real size
     #[Route(
-        '/roue/{xref}',
+        '/roue/{uid}',
         name: 'genealogy_chart_wheel',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function wheel(string $xref): Response
+    public function wheel(string $uid): Response
     {
-        return $this->stored(ChartStore::WHEEL, $xref);
+        return $this->stored(ChartStore::WHEEL, $uid);
     }
 
     // SHEETS - an assembly plan, then the A4 sheets that overlap
     #[Route(
-        '/roue/{xref}/a4',
+        '/roue/{uid}/a4',
         name: 'genealogy_chart_wheel_sheets',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function wheelSheets(string $xref): Response
+    public function wheelSheets(string $uid): Response
     {
-        return $this->stored(ChartStore::WHEEL_SHEETS, $xref);
+        return $this->stored(ChartStore::WHEEL_SHEETS, $uid);
     }
 
     // TREE - all the ancestors, all the descendants or both of a person, drawn sideways on one page
     #[Route(
-        '/arbre-pdf/{kind}/{xref}',
+        '/arbre-pdf/{kind}/{uid}',
         name: 'genealogy_chart_tree',
-        requirements: ['kind' => 'ascendants|descendants|sablier', 'xref' => Person::XREF_REQUIREMENT],
+        requirements: ['kind' => 'ascendants|descendants|sablier', 'uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function tree(string $kind, string $xref): Response
+    public function tree(string $kind, string $uid): Response
     {
-        return $this->stored($kind, $xref);
+        return $this->stored($kind, $uid);
     }
 
     // TREE SHEETS - an assembly plan, then the A4 sheets that overlap
     #[Route(
-        '/arbre-pdf/{kind}/{xref}/a4',
+        '/arbre-pdf/{kind}/{uid}/a4',
         name: 'genealogy_chart_tree_sheets',
-        requirements: ['kind' => 'ascendants|descendants|sablier', 'xref' => Person::XREF_REQUIREMENT],
+        requirements: ['kind' => 'ascendants|descendants|sablier', 'uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function treeSheets(string $kind, string $xref): Response
+    public function treeSheets(string $kind, string $uid): Response
     {
-        return $this->stored($kind . ChartStore::SHEETS, $xref);
+        return $this->stored($kind . ChartStore::SHEETS, $uid);
     }
 
     // ANCESTOR IMPLEXES - how far the ancestors of a person fold onto themselves, generation after generation, and the ancestors holding several Sosa numbers, each leading to their sheet
     #[Route(
-        '/ancetres/{xref}/implexes',
+        '/ancetres/{uid}/implexes',
         name: 'genealogy_ancestor_implexes',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function ancestorImplexes(string $xref): Response
+    public function ancestorImplexes(string $uid): Response
     {
-        return $this->stored(ChartStore::IMPLEXES, $xref);
+        return $this->stored(ChartStore::IMPLEXES, $uid);
     }
 
     // COVER SHEET - who the person is, their family, the records held and those missing, to slip in front of their papers
     #[Route(
-        '/personne/{xref}/page-de-garde',
+        '/personne/{uid}/page-de-garde',
         name: 'genealogy_cover_sheet',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function coverSheet(string $xref): Response
+    public function coverSheet(string $uid): Response
     {
-        return $this->stored(ChartStore::COVER_SHEET, $xref);
+        return $this->stored(ChartStore::COVER_SHEET, $uid);
     }
 
     // ARCHIVE - the charts of the person with their A4 sheets and their book once drawn, in one zip removed once sent
     #[Route(
-        '/documents-pdf/{xref}',
+        '/documents-pdf/{uid}',
         name: 'genealogy_chart_archive',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function archive(string $xref): BinaryFileResponse
+    public function archive(string $uid): BinaryFileResponse
     {
-        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException();
+        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['uid' => $uid]) ?? throw $this->createNotFoundException();
         $response = new BinaryFileResponse($this->chartArchive->build($person) ?? throw $this->createNotFoundException());
         $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, $this->documentName->archive($person));
         $response->headers->set('Cache-Control', 'no-store');
@@ -134,28 +134,28 @@ class ChartController extends AbstractController
 
     // RELIABILITY - the ancestors generation after generation, each marked by how well the sources prove them, and the dates to check
     #[Route(
-        '/fiabilite/{xref}',
+        '/fiabilite/{uid}',
         name: 'genealogy_reliability',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function reliability(string $xref): Response
+    public function reliability(string $uid): Response
     {
-        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException();
+        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['uid' => $uid]) ?? throw $this->createNotFoundException();
 
         return $this->render('@c975LGenealogy/reliability/reliability.html.twig', ['person' => $person]);
     }
 
     // PREVIEW - the first page of the wheel, of a tree, of their A4 plans, of the implexes or of the book, shown on the button leading to it; a book not drawn yet gives an empty picture, never kept, rather than a broken one
     #[Route(
-        '/apercu/{kind}/{xref}',
+        '/apercu/{kind}/{uid}',
         name: 'genealogy_chart_preview',
-        requirements: ['kind' => 'roue|roue-a4|ascendants|ascendants-a4|descendants|descendants-a4|sablier|sablier-a4|implexes|garde|livre', 'xref' => Person::XREF_REQUIREMENT],
+        requirements: ['kind' => '[a-z0-9-]+', 'uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function preview(string $kind, string $xref): Response
+    public function preview(string $kind, string $uid): Response
     {
-        $preview = $this->previewStore->get($kind, $xref);
+        $preview = $this->previewStore->get($kind, $uid);
         if (null === $preview) {
             return new Response(self::EMPTY_GIF, Response::HTTP_OK, ['Content-Type' => 'image/gif', 'Cache-Control' => 'no-store']);
         }
@@ -169,10 +169,10 @@ class ChartController extends AbstractController
     }
 
     // A chart kept as PDF, drawn the first time it is asked for after an import, opened in the browser under its file name
-    private function stored(string $kind, string $xref): Response
+    private function stored(string $kind, string $uid): Response
     {
-        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException();
-        $chart = $this->chartStore->get($kind, $xref) ?? throw $this->createNotFoundException();
+        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['uid' => $uid]) ?? throw $this->createNotFoundException();
+        $chart = $this->chartStore->get($kind, $uid) ?? throw $this->createNotFoundException();
 
         return $this->privateFileResponseFactory->createInlineResponse($chart, $this->documentName->of($kind, $person)) ?? throw $this->createNotFoundException();
     }

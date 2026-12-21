@@ -42,14 +42,14 @@ class InvitationExtensionTest extends TestCase
     {
         $living = new Person('I100')->setLifeSpan(1990, null, false);
 
-        $this->assertSame(InvitationCrudController::class . '/new?target=genealogy_person&reference=I100', $this->extension('ROLE_ADMIN')->url($living));
+        $this->assertSame(InvitationCrudController::class . '/new?target=genealogy_person&reference=' . $living->getUid(), $this->extension('ROLE_ADMIN')->url($living));
         $this->assertNull($this->extension('ROLE_USER')->url($living));
         $this->assertNull($this->extension('ROLE_ADMIN')->url(new Person('I100')->setLifeSpan(1990, 2020, true)));
     }
 
     public function testAPersonAlreadyTiedIsNotInvited(): void
     {
-        $this->assertNull($this->extension('ROLE_ADMIN')->url(new Person('I1')->setLifeSpan(1990, null, false)));
+        $this->assertNull($this->extension('ROLE_ADMIN')->url(TestEntityManager::person($this->entityManager, 'I1')->setLifeSpan(1990, null, false)));
     }
 
     private function extension(string $role): InvitationExtension

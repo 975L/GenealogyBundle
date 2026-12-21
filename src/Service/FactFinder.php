@@ -36,7 +36,7 @@ class FactFinder
     /** @return list<Fact> */
     public function of(Person $person): array
     {
-        return $this->entityManager->getRepository(Fact::class)->findBy(['xref' => $person->getXref(), 'hidden' => false], ['date' => \SortDirection::Ascending, 'id' => \SortDirection::Ascending]);
+        return $this->entityManager->getRepository(Fact::class)->findBy(['uid' => $person->getUid(), 'hidden' => false], ['date' => \SortDirection::Ascending, 'id' => \SortDirection::Ascending]);
     }
 
     // The criteria of a list, the hidden facts kept only when asked

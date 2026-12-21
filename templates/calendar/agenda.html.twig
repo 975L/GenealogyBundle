@@ -82,7 +82,7 @@
 {% macro event(event, signs) %}
     <li class="genealogy-event genealogy-event--{{ event.group }} genealogy-event--{{ event.kind|lower|trim('_') }}">
         <span title="{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }}">{{ signs[event.kind] }}</span>
-        {% for person in genealogy_event_people(event) %}{% if not loop.first %} &amp; {% endif %}<a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ person }}</a>{% endfor %}
+        {% for person in genealogy_event_people(event) %}{% if not loop.first %} &amp; {% endif %}<a href="{{ path('genealogy_person', {uid: person.uid}) }}">{{ person }}</a>{% endfor %}
         <span class="genealogy-agenda__year">{{ event.year }}</span>
     </li>
 {% endmacro %}

@@ -16,10 +16,10 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// One thing an import added to a person or a family, changed or removed, and the day it was: kept by the id of its record in the genealogy software, its values as they were written, so that it outlives what it tells of
+// One thing an import added to a person or a family, changed or removed, and the day it was: kept by the uid of its record, its values as they were written, so that it outlives what it tells of
 #[ORM\Entity(repositoryClass: HistoryEntryRepository::class)]
 #[ORM\Table(name: 'genealogy_history')]
-#[ORM\Index(name: 'genealogy_history_xref', fields: ['xref'])]
+#[ORM\Index(name: 'genealogy_history_xref', fields: ['uid'])]
 #[ORM\Index(name: 'genealogy_history_kind', fields: ['kind', 'exact'])]
 class HistoryEntry
 {
@@ -47,9 +47,10 @@ class HistoryEntry
      * @param list<string>|null $newValue
      */
     public function __construct(
-        #[ORM\Column(length: 20, options: ['collation' => Person::XREF_COLLATION])]
-        #[Assert\Length(max: 20)]
-        private string $xref,
+        // The uid of the person or family, the id of a media in the genealogy software; the column keeps its former name so that UidBackfill turns the ids it held into uids where they are
+        #[ORM\Column(name: 'xref', length: 36, options: ['collation' => Person::XREF_COLLATION])]
+        #[Assert\Length(max: 36)]
+        private string $uid,
         #[ORM\Column(length: 15)]
         #[Assert\Choice(choices: self::KINDS)]
         #[Assert\Length(max: 15)]
@@ -77,9 +78,9 @@ class HistoryEntry
         return $this->id;
     }
 
-    public function getXref(): string
+    public function getUid(): string
     {
-        return $this->xref;
+        return $this->uid;
     }
 
     public function getKind(): string

@@ -48,7 +48,7 @@ final readonly class WheelCell
     // The colour of the sector as the pages write it
     public function color(): string
     {
-        return vsprintf('#%02x%02x%02x', array_map(static fn (float $value): int => (int) round(255 * $value), $this->rgb));
+        return BranchPalette::hex($this->rgb);
     }
 
     // A point at a radius and an angle, as a path writes it

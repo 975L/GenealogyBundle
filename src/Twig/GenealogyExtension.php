@@ -45,7 +45,7 @@ class GenealogyExtension
     ) {
     }
 
-    // An event's date in words, "about 1850", "26 December 1922", the text of the GEDCOM when it names no Gregorian year
+    // An event's date in words, "about 1850", "26 December 1922", "from 8 January 1851 to 1863", the text of the GEDCOM when it names no Gregorian year
     #[AsTwigFilter('genealogy_date')]
     public function date(Event $event, ?string $locale = null): string
     {
@@ -61,6 +61,10 @@ class GenealogyExtension
 
         $end = $event->getEndYear();
         $qualifier = EventActs::qualifier($event->getQualifier(), $end);
+        // A period opening on a known day is told with the article some languages join to it ("du 8 janvier 1851")
+        if (null !== $event->getDay() && \in_array($qualifier, ['from', 'from_open'], true)) {
+            $qualifier .= '_day';
+        }
 
         return null !== $qualifier ? $this->translator->trans('date.' . $qualifier, ['%date%' => $text, '%end%' => (string) $end], 'genealogy', $locale) : $text;
     }

@@ -47,7 +47,7 @@ class CoverSheet
     public function context(Person $person, FamilyTree $tree): array
     {
         $records = $this->personRecords->of($person, $tree);
-        $url = $this->urlGenerator->generate('genealogy_person', ['xref' => $person->getXref()], UrlGeneratorInterface::ABSOLUTE_URL);
+        $url = $this->urlGenerator->generate('genealogy_person', ['uid' => $person->getUid()], UrlGeneratorInterface::ABSOLUTE_URL);
 
         // Drawn without the cache, a tree of thousands of people leaving an entry for each otherwise
         $qrCode = $this->qrCodeGenerator->generate($url, new QrCodeOptions(size: 300, margin: 0), [], false);

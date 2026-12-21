@@ -1,5 +1,50 @@
 # Changelog
 
+## v1.25.0
+
+Lasting uids, lighter sheet, problem reports, charts of the application
+
+- Citation carrying its scan named by its act alone on the sheet, its whole reference and addresses moved to the page of the act (21/12/2026)
+- Legend of the life's events removed, their icon and text telling them (21/12/2026)
+- Union title reduced to « Union » and the spouse's name, their details and dates beneath (21/12/2026)
+- Period starting on a known day told « du 8 janvier 1851 à 1863 » (21/12/2026)
+- History of a sheet telling once a line read twice the same day, the scan and PDF of one act or a document of the person and their union (21/12/2026)
+- History dates above their entries on a phone, in a column from 621px (21/12/2026)
+- Interactive tree and wheel filling a screen lower than 500px, as a phone held in landscape, under their zoom buttons, opening near the person: the tree at its drawn size, its parents above and children below, the wheel across the width (21/12/2026)
+- Sheet of a person offered to visitor reports as `person`, a member reporting a problem from its foot, open by default (21/12/2026)
+- Folders of the tree's files asked for to `TreeFoldersInterface` at each use, overridable by a site holding several trees, whose folders are left out of the renaming of the former ones (21/12/2026)
+- Entity manager of the tree given to the services by the `c975l_genealogy.entity_manager` alias, which a site keeping each tree in a database of its own points to its entity manager, the accounts of the application still read in the default one (21/12/2026)
+- Figures of the tree worked out once per import, kept in the cache tagged `genealogy_tree`, `genealogy_statistics` included (21/12/2026)
+- Figures of the tree cached under a key of its database (21/12/2026)
+- Date bounded by « before » or « after » giving no age (21/12/2026)
+- Unions of one child left out of the children per union (21/12/2026)
+- [BC-Break] `TreeStatistics` taking `TagAwareCacheInterface`, its longest lives given as xref, name and age, `people()` reading their sheets back (21/12/2026)
+- `TreeStatistics::BIRTHS`, `DEATHS`, `dated()`, `life()`, `century()` and `ranks()` public, for an application adding figures of its own (21/12/2026)
+- `BranchPalette` colouring the wheel, the interactive and printed trees, and the 3D tree alike: a hue per great-grandparent, shaded by great-great-grandparent, and a hue per child for the descendants (21/12/2026)
+- PDF compressed, with object streams and a cross-reference stream (PDF 1.5), and a `UserUnit` for a page past 200 inches; every chart drawn again by the next preparation (21/12/2026)
+- `data-zoom-max` and `data-zoom-near` of `public/js/zoom.js` for a drawing wider than the page (21/12/2026)
+- Charts of the application (`PersonChartProviderInterface`, `PersonChart`) prepared, previewed, zipped first and listed on the sheet and by `genealogy_person_documents` (21/12/2026)
+- Links of the application on the sheet and « My sheet » (`PersonLinkProviderInterface`, `PersonLink`, `genealogy_person_links()`), given by `genealogy_person_documents` (21/12/2026)
+- `TreeImportedEvent` dispatched after each import (21/12/2026)
+- Sheet a member is tied to given in the export of their data (`AccountDataProvider`) (21/12/2026)
+- Folder of a document no longer drawn kept once an application claims it (`DrawingFolders::retired()`) (21/12/2026)
+- Document of the application named with its A4 sheets as the bundle's charts (`DocumentName::titled()` given a folder ending in `-a4`) (21/12/2026)
+- [BC-Break] Book removed: `BookBuilder`, `BookCover`, `BookNarrator`, `BookStore`, `BookController`, routes `genealogy_book`, `genealogy_book_retry` and `genealogy_person_pdf`, its guided project and `book.*` sentences, `prints/book/` purged unless claimed (21/12/2026)
+- [BC-Break] `ChartStore` taking the chart providers, `ChartArchive`, `PreviewStore` and `PrintMcpProvider` no longer taking `BookStore`, `BooksCommand` drawing the charts alone (21/12/2026)
+- Lasting `uid` (UUID v7) on `Person` and `Family`, given at the first import and never changed, the `_UID` of the file kept as `fileUid` (21/12/2026)
+- Records of the file paired with those known by `RecordMatcher`: `_UID`, id with fingerprint, fingerprint, names with birth or parents, a key kept only when unique on both sides, then id alone and nearest names (21/12/2026)
+- Pairs made by id alone or nearest names kept on `ImportLog` and listed « To check » on the GEDCOM screen, answered as the same person or two (`ImportChecks`, `genealogy_gedcom_check`) (21/12/2026)
+- MCP tools `genealogy_import_checks` and `genealogy_import_check_resolve` (21/12/2026)
+- Former xref address of a person or an implex redirected, never cached (302), to its uid for a member, a visitor left to the login (`LegacyXrefListener`) (21/12/2026)
+- Accounts, facts, history, records not found, reports, invitations and drawings moved to the uid by the next import or `c975l:genealogy:prepare` run (`UidBackfill`), or by the first visit of a former xref address, each table through the manager mapping it, `RecordMapper::VERSION` raised to 11 (21/12/2026)
+- Unique index on the xref of `Person` and `Family` dropped (21/12/2026)
+- [BC-Break] Routes of a person on `{uid}` (`Person::ID_REQUIREMENT`), `PersonRepository::findOneByUidOrXref()` (21/12/2026)
+- [BC-Break] `getXref()` of `Account`, `Fact`, `HistoryEntry` and `UnfoundRecord` replaced by `getUid()`, `AccountRepository::findXrefOf()` by `findUidOf()` (21/12/2026)
+- [BC-Break] Rows of `TreeGraph`, keys of `ChartStore` and `PreviewStore`, CRUD fields, MCP outputs (`uid` added) and the calendar's event UID on the uid (21/12/2026)
+- [BC-Break] `GedcomImporter` taking `RecordMatcher` and `UidBackfill`, `PrepareCommand` taking `UidBackfill`, `GedcomController` and `GenealogyMcpProvider` taking `ImportChecks` (21/12/2026)
+- Removed the README's "bundle under development" warning (21/12/2026)
+- Removed `minimum-stability: dev` and `prefer-stable` from `composer.json`, every dependency resolving to a stable release (21/12/2026)
+
 ## v1.24.0
 
 Invitation of a relative from their sheet

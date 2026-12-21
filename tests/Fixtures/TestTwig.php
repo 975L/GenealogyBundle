@@ -22,6 +22,7 @@ use c975L\GenealogyBundle\Chart\SheetPrinter;
 use c975L\GenealogyBundle\Chart\TreePdf;
 use c975L\GenealogyBundle\Chart\WheelPdf;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonLinks;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\ThumbnailStore;
@@ -114,7 +115,7 @@ final class TestTwig
     public static function personRecords(EntityManagerInterface $entityManager): PersonRecords
     {
         $mediaFiles = new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
-        $documents = new BookDocuments($entityManager, new ThumbnailStore($mediaFiles, sys_get_temp_dir() . '/genealogy-none/thumbnails'), new DocumentLibrary($mediaFiles, new TranscriptionIndex($entityManager)), new SheetReferences($entityManager));
+        $documents = new BookDocuments($entityManager, new ThumbnailStore($mediaFiles, new TestFolders()), new DocumentLibrary($mediaFiles, new TranscriptionIndex($entityManager)), new SheetReferences($entityManager));
 
         return new PersonRecords($documents, new EventActs($entityManager, self::urlGenerator()));
     }
@@ -196,16 +197,18 @@ final class TestTwig
         $twig->addExtension(new AttributeExtension(ActExtension::class));
         $twig->addExtension(new AttributeExtension(LineageExtension::class));
         $twig->addExtension(new AttributeExtension(HistoryExtension::class));
+        $twig->addExtension(new AttributeExtension(PersonLinks::class));
         $twig->addRuntimeLoader(new FactoryRuntimeLoader([
             CacheRuntime::class => static fn (): CacheRuntime => new CacheRuntime(new TagAwareAdapter(new ArrayAdapter())),
+            PersonLinks::class => static fn (): PersonLinks => new PersonLinks([new TestLinkProvider()]),
             GenealogyExtension::class => static fn (): GenealogyExtension => new GenealogyExtension($translator),
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
             DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles, null !== $entityManager ? new TranscriptionIndex($entityManager) : null)),
-            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(self::wheelPdf($entityManager), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), self::implexPdf(), self::ancestorImplexesPdf($entityManager), self::coverSheet($entityManager), $translator, new TagAwareAdapter(new ArrayAdapter()), sys_get_temp_dir() . '/c975l-genealogy-test-charts')),
+            ChartExtension::class => static fn (): ChartExtension => new ChartExtension(new ChartCatalog(self::wheelPdf($entityManager), self::treePdf($entityManager), $entityManager ?? throw new \LogicException('No tree given to draw the wheel of.'), new TagAwareAdapter(new ArrayAdapter())), new ChartStore($entityManager, self::wheelPdf(), self::treePdf($entityManager), self::implexPdf(), self::ancestorImplexesPdf($entityManager), self::coverSheet($entityManager), $translator, new TestFolders(['prints' => sys_get_temp_dir() . '/c975l-genealogy-test-charts']), [new TestChartProvider(sys_get_temp_dir() . '/c975l-genealogy-test-charts')])),
             HistoryExtension::class => static fn (): HistoryExtension => new HistoryExtension(new TreeHistory($entityManager ?? throw new \LogicException('No tree given to read the history from.'), new TagAwareAdapter(new ArrayAdapter())), new GenealogyExtension($translator), new EventActs($entityManager, $urlGenerator)),
             ReliabilityExtension::class => static fn (): ReliabilityExtension => new ReliabilityExtension(new AncestorReliability($entityManager ?? throw new \LogicException('No tree given to read the reliability from.'))),
             ActExtension::class => static fn (): ActExtension => new ActExtension(new EventActs($entityManager ?? throw new \LogicException('No tree given to read the records from.'), $urlGenerator), $translator),
-            LineageExtension::class => static fn (): LineageExtension => new LineageExtension(new Kinship($entityManager ?? throw new \LogicException('No tree given to read the kinship from.')), new AncestorPlaces($entityManager), new TreeStatistics($entityManager), new TagAwareAdapter(new ArrayAdapter()), new Implexes($entityManager), self::implexDrawing($entityManager)),
+            LineageExtension::class => static fn (): LineageExtension => new LineageExtension(new Kinship($entityManager ?? throw new \LogicException('No tree given to read the kinship from.')), new AncestorPlaces($entityManager), new TreeStatistics($entityManager, $cache = new TagAwareAdapter(new ArrayAdapter())), $cache, new Implexes($entityManager), self::implexDrawing($entityManager)),
         ]));
         // UiBundle's map reduced to its list of places: which provider draws it is the site's, not what these pages are tested for
         $twig->addFunction(new TwigFunction('ui_map_settings', static fn (): array => ['usable' => false, 'provider' => '', 'settings' => [], 'needsConsent' => false]));
@@ -259,6 +262,8 @@ final class TestTwig
         $twig->addFunction(new TwigFunction('genealogy_me', static fn (): ?Person => $twig->getGlobals()['test_me'] ?? null));
         // The invitation offered to an administrator, the address set as the global test_invitation_url, none otherwise
         $twig->addFunction(new TwigFunction('genealogy_invitation_url', static fn (Person $person): ?string => $twig->getGlobals()['test_invitation_url'] ?? null));
+        // The report fold of UiBundle, the type and key it was asked for when the global test_report_open is set, nothing otherwise as on a site keeping reports closed
+        $twig->addFunction(new TwigFunction('ui_report', static fn (string $type, string | int $key): string => ($twig->getGlobals()['test_report_open'] ?? false) ? '<details class="report-fold" data-report="' . $type . '/' . $key . '"></details>' : '', ['is_safe' => ['html']]));
         // The rich text of a block, sanitized by the site's HtmlSanitizer, stood for by the tags it keeps
         $twig->addFilter(new TwigFilter('sanitize_html', static fn (?string $html): string => strip_tags((string) $html, '<div><p><ul><li><strong><em><a><br>'), ['is_safe' => ['html']]));
         $twig->addFunction(new TwigFunction('csrf_token', static fn (string $id): string => 'token-' . $id));

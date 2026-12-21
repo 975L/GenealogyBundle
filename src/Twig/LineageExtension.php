@@ -46,7 +46,7 @@ class LineageExtension
     }
 
     // The unions of spouses related by blood, the closest ties first, by the ids and names of the union and its spouses, kept until the next import so that a page drawing each union in its own fragment reads the tree only for a fragment drawn again
-    /** @return list<array{union: string, spouses: list<array{xref: string, name: string}>}> */
+    /** @return list<array{union: string, spouses: list<array{xref: string, uid: string, name: string}>}> */
     #[AsTwigFunction('genealogy_implex_unions')]
     public function implexUnions(): array
     {
@@ -55,7 +55,7 @@ class LineageExtension
 
             return array_map(static fn (array $implex): array => [
                 'union' => $implex['family']->getXref(),
-                'spouses' => array_map(static fn (Person $spouse): array => ['xref' => $spouse->getXref(), 'name' => $spouse->getFullName()], [$implex['kinship']['person'], $implex['kinship']['other']]),
+                'spouses' => array_map(static fn (Person $spouse): array => ['xref' => $spouse->getXref(), 'uid' => $spouse->getUid(), 'name' => $spouse->getFullName()], [$implex['kinship']['person'], $implex['kinship']['other']]),
             ], $this->implexes->all());
         });
     }
@@ -111,10 +111,14 @@ class LineageExtension
         return $this->ancestorPlaces->of($xref);
     }
 
-    /** @return array{people: int, unions: int, surnames: int, firstYear: ?int, lastYear: ?int, longevity: list<array{century: int, average: float, count: int}>, marriage: list<array{century: int, men: ?float, women: ?float, count: int}>, children: list<array{century: int, average: float, count: int}>, firstNames: array{men: list<array{name: string, count: int}>, women: list<array{name: string, count: int}>}, surnameRanks: list<array{name: string, count: int}>, longestLives: list<array{person: Person, age: int}>} */
+    // The figures of the tree, computed once per import, the people of the longest lives read back for the page to name them with their dates
+    /** @return array<string, mixed> */
     #[AsTwigFunction('genealogy_statistics')]
     public function statistics(): array
     {
-        return $this->treeStatistics->compute();
+        $statistics = $this->treeStatistics->compute();
+        $statistics['longestLives'] = $this->treeStatistics->people($statistics['longestLives']);
+
+        return $statistics;
     }
 }

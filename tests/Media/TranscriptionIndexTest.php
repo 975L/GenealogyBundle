@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Tests\Media;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Media\TranscriptionIndex;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -38,5 +39,19 @@ class TranscriptionIndexTest extends BookTestCase
         $this->assertNull($index->of(TranscriptionIndex::base('')));
         $this->assertSame('Records/item-2', TranscriptionIndex::base('Records/item-2.pdf'));
         $this->assertSame('item-4', TranscriptionIndex::base('item-4.jpg'));
+    }
+
+    // The citation carrying the media of a record, with its source, for the page of the act to hold its whole reference
+    public function testTheCitationOfARecord(): void
+    {
+        $this->entityManager->persist(new Media('O1')->setPath('Records/item-1.jpg'));
+        $this->entityManager->persist(new Source('S1')->setTitle('Parish register'));
+        $this->entityManager->getRepository(Family::class)->findOneBy(['xref' => 'F1'])?->setCitations([['source' => 'S1', 'page' => 'Act 9, view 12', 'note' => null, 'media' => 'O1']]);
+        $this->entityManager->flush();
+        $cited = new TranscriptionIndex($this->entityManager)->citationOf('Records/item-1');
+
+        $this->assertSame('Act 9, view 12', $cited['citation']['page'] ?? null);
+        $this->assertSame('Parish register', $cited['source']?->getTitle());
+        $this->assertNull(new TranscriptionIndex($this->entityManager)->citationOf('Records/item-2'));
     }
 }

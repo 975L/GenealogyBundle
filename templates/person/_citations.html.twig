@@ -1,16 +1,19 @@
-{# The sources a record or an event cites, each named by its title and the page cited, that name leading to the page of the act when the citation carries its scan, and every address it holds linked beside it, named by its website, without telling it where the member came from; nothing at all for none. The note is written here only when there is no act to open, whose page holds the transcription #}
+{# The sources a record or an event cites: one carrying its scan by a short name leading to the page of the act, which holds its whole reference, its addresses and its transcription; any other by its title and the page cited, every address it holds linked beside it, named by its website, without telling it where the member came from, and its note; nothing at all for none #}
 {% trans_default_domain 'genealogy' %}
 {% if citations is not empty %}
     <ul class="genealogy-citations">
         {% for citation in citations %}
             {% set source = sources[citation.source] ?? null %}
             {% set act = genealogy_citation_act(citation) %}
-            {% set name = genealogy_citation_name(citation, source) %}
-            {% set name = name ?: (act ? 'label.genealogy_see_act'|trans : '') %}
             <li>
-                {% if act %}<a class="genealogy-citations__act" href="{{ act }}">{{ name }}</a>{% else %}{{ name }}{% endif %}
-                {% for url in genealogy_citation_urls(citation, source) %}{% if name or not loop.first %} · {% endif %}<a href="{{ url }}" rel="noreferrer noopener" target="_blank">{{ url|split('/')[2]|default(url) }}</a>{% endfor %}
-                {% if not act and citation.note %}<br><span class="genealogy-citations__note">{{ citation.note|linkify|nl2br }}</span>{% endif %}
+                {% if act %}
+                    <a class="genealogy-citations__act" href="{{ act }}">{{ genealogy_citation_short_name(citation, source) ?: 'label.genealogy_see_act'|trans }}</a>
+                {% else %}
+                    {% set name = genealogy_citation_name(citation, source) %}
+                    {{ name }}
+                    {% for url in genealogy_citation_urls(citation, source) %}{% if name or not loop.first %} · {% endif %}<a href="{{ url }}" rel="noreferrer noopener" target="_blank">{{ url|split('/')[2]|default(url) }}</a>{% endfor %}
+                    {% if citation.note %}<br><span class="genealogy-citations__note">{{ citation.note|linkify|nl2br }}</span>{% endif %}
+                {% endif %}
             </li>
         {% endfor %}
     </ul>

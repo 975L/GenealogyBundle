@@ -38,7 +38,7 @@ trait GenealogyCrudTrait
     {
         $current = $this->getContext()?->getEntity()->getInstance();
 
-        return PersonRepository::withCurrent($this->personRepository->choices(EventActs::translator($this->translator)), $current instanceof Account || $current instanceof Fact ? $current->getXref() : null);
+        return PersonRepository::withCurrent($this->personRepository->choices(EventActs::translator($this->translator)), $current instanceof Account || $current instanceof Fact ? $current->getUid() : null);
     }
 
     // The role the screen is behind

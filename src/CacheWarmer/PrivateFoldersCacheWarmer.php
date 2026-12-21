@@ -13,10 +13,11 @@ namespace c975L\GenealogyBundle\CacheWarmer;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Media\TreeFolders;
+use c975L\GenealogyBundle\Media\TreeFoldersInterface;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception as DbalException;
 use Psr\Log\LoggerInterface;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
 
 // Brings the private folders named in French before v1.16.0 to their English names, and the drawings kept side by side before v1.20.0 to the sub-folder of their kind, as soon as the container is built after the update, so that nothing is drawn again nor missing from a page; costs three is_dir() and the reading of two folders afterwards
@@ -24,8 +25,6 @@ class PrivateFoldersCacheWarmer implements CacheWarmerInterface
 {
     // The drawings, the previews first so that their folder is gone from the thumbnails' when those are moved
     private const array DRAWINGS = ['vignettes/apercus' => 'thumbnails', 'vignettes' => 'thumbnails', 'livres' => 'prints'];
-
-    private const string ROOT = 'private/medias/genealogy/';
 
     private const string FORMER_EXPORTS = 'sauvegardes';
 
@@ -35,8 +34,7 @@ class PrivateFoldersCacheWarmer implements CacheWarmerInterface
         private readonly Connection $connection,
         private readonly ConfigServiceInterface $configService,
         private readonly MediaFiles $mediaFiles,
-        #[Autowire(param: 'kernel.project_dir')]
-        private readonly string $projectDir,
+        private readonly TreeFoldersInterface $treeFolders,
         private readonly ?LoggerInterface $logger = null,
     ) {
     }
@@ -47,8 +45,13 @@ class PrivateFoldersCacheWarmer implements CacheWarmerInterface
         return false;
     }
 
+    // The former folders only exist on a site keeping its single tree in the bundle's folders, a site giving folders of its own having none to bring
     public function warmUp(string $cacheDir, ?string $buildDir = null): array
     {
+        if (!$this->treeFolders instanceof TreeFolders) {
+            return [];
+        }
+
         foreach (self::DRAWINGS as $former => $folder) {
             $this->move($former, $folder);
         }
@@ -68,7 +71,7 @@ class PrivateFoldersCacheWarmer implements CacheWarmerInterface
         }
 
         try {
-            $this->connection->executeStatement('UPDATE site_config SET value = ? WHERE slug = ? AND value = ?', [self::ROOT . self::EXPORTS, 'genealogy-exports-folder', self::ROOT . self::FORMER_EXPORTS]);
+            $this->connection->executeStatement('UPDATE site_config SET value = ? WHERE slug = ? AND value = ?', [TreeFolders::ROOT . '/' . self::EXPORTS, 'genealogy-exports-folder', TreeFolders::ROOT . '/' . self::FORMER_EXPORTS]);
         } catch (DbalException $exception) {
             $this->logger?->warning('Genealogy exports folder not renamed, the database could not be read', ['reason' => $exception->getMessage()]);
 
@@ -119,8 +122,9 @@ class PrivateFoldersCacheWarmer implements CacheWarmerInterface
         }
     }
 
+    // A folder of the tree's files
     private function path(string $folder): string
     {
-        return $this->projectDir . '/' . self::ROOT . $folder;
+        return $this->treeFolders->get($folder);
     }
 }

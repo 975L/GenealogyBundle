@@ -1,4 +1,4 @@
-{# The member's own sheet as a block: the link to it once their account is tied, otherwise, or once they asked to change it, the search proposing the people as they type, where they find themselves and say so; drawn for members only, never cached #}
+{# The member's own sheet as a block: the link to it once their account is tied, with their tree and the pages the application adds, otherwise, or once they asked to change it, the search proposing the people as they type, where they find themselves and say so; drawn for members only, never cached #}
 {% trans_default_domain 'genealogy' %}
 {% if is_granted('IS_AUTHENTICATED') %}
     {% set me = genealogy_me() %}
@@ -12,8 +12,9 @@
             {% if me and not changing %}
                 <p class="genealogy-me__tie">{{ 'label.genealogy_tied_to'|trans({'%name%': me.fullName}) }} <a href="?changer=1#{{ anchor }}" rel="nofollow">{{ 'label.genealogy_change_tie'|trans }}</a></p>
                 <p>
-                    <a class="btn btn-primary" href="{{ path('genealogy_person', {xref: me.xref}) }}">{{ 'label.genealogy_my_sheet'|trans }}</a>
-                    <a class="btn btn-secondary" href="{{ path('genealogy_tree', {xref: me.xref}) }}">{{ 'label.genealogy_tree_open'|trans }}</a>
+                    <a class="btn btn-primary" href="{{ path('genealogy_person', {uid: me.uid}) }}">{{ 'label.genealogy_my_sheet'|trans }}</a>
+                    <a class="btn btn-secondary" href="{{ path('genealogy_tree', {uid: me.uid}) }}">{{ 'label.genealogy_tree_open'|trans }}</a>
+                    {% for link in genealogy_person_links('me', me) %}<a class="btn btn-secondary" href="{{ link.url }}">{{ link.label|trans({}, link.domain) }}</a>{% endfor %}
                 </p>
             {% else %}
                 {% if me %}<p>{{ 'label.genealogy_tied_to'|trans({'%name%': me.fullName}) }} <a href="?#{{ anchor }}">{{ 'label.genealogy_keep_tie'|trans }}</a></p>{% endif %}

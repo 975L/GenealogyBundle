@@ -36,7 +36,7 @@ class InvitationExtension
     #[AsTwigFunction('genealogy_invitation_url')]
     public function url(Person $person): ?string
     {
-        if (!$this->security->isGranted((string) $this->configService->get('site-role-admin')) || !$this->invitationTarget->isInvitable($person) || null !== $this->accountRepository->findOneBy(['xref' => $person->getXref()])) {
+        if (!$this->security->isGranted((string) $this->configService->get('site-role-admin')) || !$this->invitationTarget->isInvitable($person) || null !== $this->accountRepository->findOneBy(['uid' => $person->getUid()])) {
             return null;
         }
 
@@ -45,7 +45,7 @@ class InvitationExtension
             ->setController(InvitationCrudController::class)
             ->setAction(Action::NEW)
             ->set('target', PersonInvitationTarget::KEY)
-            ->set('reference', $person->getXref())
+            ->set('reference', $person->getUid())
             ->generateUrl();
     }
 }

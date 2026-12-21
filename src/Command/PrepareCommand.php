@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
+use c975L\GenealogyBundle\Gedcom\UidBackfill;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\PreparationRequest;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
@@ -29,7 +30,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 
-// Imports the GEDCOM dropped in the inbox, then prepares what the members would otherwise wait for once a tree is imported, whichever way it came, or once a whole preparation is asked for (PreparationRequest): the thumbnails, then the books; run on a cadence, it does nothing until the next drop, import or request
+// Imports the GEDCOM dropped in the inbox, then prepares what the members would otherwise wait for once a tree is imported, whichever way it came, or once a whole preparation is asked for (PreparationRequest): the thumbnails, then the charts; run on a cadence, it does nothing until the next drop, import or request
 #[AsCommand(
     name: 'c975l:genealogy:prepare',
     description: 'Imports the GEDCOM dropped in the inbox, then draws the thumbnails and the books once a tree is imported'
@@ -47,6 +48,7 @@ class PrepareCommand extends Command
         private readonly TreeCacheInvalidator $treeCacheInvalidator,
         private readonly ChartStore $chartStore,
         private readonly PreviewStore $previewStore,
+        private readonly UidBackfill $uidBackfill,
     ) {
         parent::__construct();
     }
@@ -59,6 +61,11 @@ class PrepareCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+
+        // A tree stored before uids gets them without waiting for the next import
+        if ($this->uidBackfill->run()) {
+            $this->treeCacheInvalidator->invalidate();
+        }
         $dropped = $this->importDropped($io);
         $import = $this->entityManager->getRepository(ImportLog::class)->findOneBy([], ['id' => \SortDirection::Descending])?->getId();
         $prepared = $this->cache->get(self::CACHE_KEY, static fn (ItemInterface $item): int => 0);

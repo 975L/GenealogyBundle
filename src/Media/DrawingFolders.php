@@ -16,7 +16,11 @@ use c975L\GenealogyBundle\Chart\TreeLayout;
 // The sub-folder each PDF drawn for a person, and its preview, is kept in, one per kind of document, so that no folder holds those of every kind
 final class DrawingFolders
 {
+    // The folder the books were kept in, removed with their covers unless an application drawing them claims it
     public const string BOOKS = 'book';
+
+    // The folders of the documents the bundle no longer draws, whose files are only waiting to be removed
+    public const array RETIRED_FOLDERS = [self::BOOKS];
 
     // The sub-folder of each kind, in English: a file in it is named after the id of the person or of the union, then the language of a chart
     private const array FOLDERS = [
@@ -31,11 +35,10 @@ final class DrawingFolders
         ChartStore::IMPLEXES => 'implexes',
         ChartStore::IMPLEX => 'implex',
         ChartStore::COVER_SHEET => 'cover-sheet',
-        ChartStore::BOOK => self::BOOKS,
     ];
 
     // The kinds no longer drawn, whose files are only waiting to be removed
-    private const array RETIRED = ['fiche'];
+    private const array RETIRED = ['fiche', 'livre'];
 
     // How long a file written aside is left before being taken for abandoned, a drawing asked by a member running meanwhile
     private const int ABANDONED_AFTER = 3600;
@@ -78,6 +81,17 @@ final class DrawingFolders
     public static function leftovers(string $folder): array
     {
         return array_values(array_filter(MediaFiles::entries($folder), static fn (\SplFileInfo $file): bool => $file->isFile() && null !== self::kindOf($file->getFilename())));
+    }
+
+    // The folders of the documents no longer drawn, those an application claims for its own charts left out
+    /**
+     * @param list<string> $claimed
+     *
+     * @return list<string>
+     */
+    public static function retired(string $folder, array $claimed): array
+    {
+        return array_values(array_filter(array_map(static fn (string $retired): string => $folder . '/' . $retired, array_diff(self::RETIRED_FOLDERS, $claimed)), is_dir(...)));
     }
 
     // The files written aside by a drawing that never ended, a process stopped before removing them, in the folder and its sub-folders: the steps ".tmp" and the PDF a preview is drawn from, older than an hour

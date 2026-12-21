@@ -47,7 +47,7 @@ class LineageMcpProviderTest extends TestCase
 
     private function provider(?McpGuard $guard = null): LineageMcpProvider
     {
-        return new LineageMcpProvider(new Kinship($this->entityManager), new Implexes($this->entityManager), new AncestorPlaces($this->entityManager), new AncestorImplexes($this->entityManager), new TreeStatistics($this->entityManager), $guard ?? $this->createStub(McpGuard::class), $this->cache);
+        return new LineageMcpProvider(new Kinship($this->entityManager), new Implexes($this->entityManager), new AncestorPlaces($this->entityManager), new AncestorImplexes($this->entityManager), new TreeStatistics($this->entityManager, $this->cache), $guard ?? $this->createStub(McpGuard::class), $this->cache);
     }
 
     public function testTheKinshipOfTwoPeople(): void
@@ -55,7 +55,7 @@ class LineageMcpProviderTest extends TestCase
         $kinship = $this->provider()->kinshipOf('I5', 'I3');
 
         $this->assertSame('uncle', $kinship['relation']);
-        $this->assertSame(['xref' => 'I5', 'name' => 'Julie MARTIN'], $kinship['person']);
+        $this->assertSame(['uid' => TestEntityManager::uidOf($this->entityManager, 'I5'), 'xref' => 'I5', 'name' => 'Julie MARTIN'], $kinship['person']);
         $this->assertSame(3, $kinship['civil_degree']);
         $this->assertSame(['I6', 'I7'], array_column($kinship['common_ancestors'], 'xref'));
         $this->assertSame(['I3', 'I1'], array_column($kinship['other_line'], 'xref'));
@@ -74,7 +74,7 @@ class LineageMcpProviderTest extends TestCase
         $implexes = $this->provider()->implexesOf();
 
         $this->assertSame(['F6', 'F8'], array_column($implexes, 'union'));
-        $this->assertSame(['xref' => 'I15', 'name' => 'Item FIFTEEN'], $implexes[1]['other']);
+        $this->assertSame(['uid' => TestEntityManager::uidOf($this->entityManager, 'I15'), 'xref' => 'I15', 'name' => 'Item FIFTEEN'], $implexes[1]['other']);
         $this->assertTrue($implexes[1]['half']);
         $this->assertSame(['I1'], array_column($implexes[1]['common_ancestors'], 'xref'));
     }
@@ -95,7 +95,7 @@ class LineageMcpProviderTest extends TestCase
     {
         $ancestry = $this->provider()->placesOf('I1');
 
-        $this->assertSame(['sosa' => 2, 'xref' => 'I6', 'name' => 'Paul MARTIN', 'year' => 1952, 'place' => ['name' => 'Grenoble, France', 'latitude' => 45.1885, 'longitude' => 5.7245]], $ancestry['generations'][1]['ancestors'][0]);
+        $this->assertSame(['sosa' => 2, 'uid' => TestEntityManager::uidOf($this->entityManager, 'I6'), 'xref' => 'I6', 'name' => 'Paul MARTIN', 'year' => 1952, 'place' => ['name' => 'Grenoble, France', 'latitude' => 45.1885, 'longitude' => 5.7245]], $ancestry['generations'][1]['ancestors'][0]);
         $this->assertSame(['name' => 'Annecy, France', 'latitude' => 45.8992, 'longitude' => 6.1294, 'generations' => [2, 3, 4], 'ancestors' => 3], $ancestry['places'][2]);
     }
 
@@ -105,8 +105,8 @@ class LineageMcpProviderTest extends TestCase
         $this->entityManager = $this->kinshipTree('full-cousins.ged');
         $implexes = $this->provider()->implexesOfAncestors('I8');
 
-        $this->assertSame(['xref' => 'I8', 'name' => 'Item EIGHT'], $implexes['person']);
-        $this->assertSame(['xref' => 'I2', 'name' => 'Item TWO', 'generation' => 3, 'sosa' => [5, 7]], $implexes['repeats'][0]);
+        $this->assertSame(['uid' => TestEntityManager::uidOf($this->entityManager, 'I8'), 'xref' => 'I8', 'name' => 'Item EIGHT'], $implexes['person']);
+        $this->assertSame(['uid' => TestEntityManager::uidOf($this->entityManager, 'I2'), 'xref' => 'I2', 'name' => 'Item TWO', 'generation' => 3, 'sosa' => [5, 7]], $implexes['repeats'][0]);
         $this->assertSame(25.0, $implexes['generations'][2]['implex']);
         $this->assertSame(14.3, $implexes['implex']);
         $this->expectException(ToolCallException::class);

@@ -9,7 +9,7 @@
     <section class="block-section genealogy-chart">
         <div class="section-wrap">
             {{ include('@c975LUi/components/Section/_head.html.twig', {title: person.fullName, eyebrow: ''}) }}
-            <p>{{ 'label.genealogy_tree_chart_help'|trans }} <a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'label.genealogy_tree_open_sheet'|trans }}</a></p>
+            <p>{{ 'label.genealogy_tree_chart_help'|trans }} <a href="{{ path('genealogy_person', {uid: person.uid}) }}">{{ 'label.genealogy_tree_open_sheet'|trans }}</a></p>
             {{ include('@c975LGenealogy/tree/_cursor.html.twig') }}
             {{ include('@c975LGenealogy/tree/_zoom.html.twig', {whole: 'label.genealogy_tree_whole'}) }}
             <div class="genealogy-chart__scroll" data-cursor="chart">
@@ -28,10 +28,10 @@
                         {% set middle = box.x + chart.boxWidth / 2 %}
                         {% set details = box.person|genealogy_details %}
                         {% set years = box.person|genealogy_years %}
-                        <g class="genealogy-chart__person genealogy-chart__person--{{ box.role }} genealogy-chart__person--{{ box.person.sex.value|lower }}" data-added="{{ genealogy_arrival(box.line) }}" data-xref="{{ box.person.xref }}">
-                            <a href="{{ path('genealogy_tree', {xref: box.person.xref}) }}">
+                        <g class="genealogy-chart__person genealogy-chart__person--{{ box.role }} genealogy-chart__person--{{ box.person.sex.value|lower }}" data-added="{{ genealogy_arrival(box.line) }}" data-xref="{{ box.person.xref }}"{% if 'root' == box.role %} data-zoom="centre"{% endif %}>
+                            <a href="{{ path('genealogy_tree', {uid: box.person.uid}) }}">
                                 <title>{{ box.person.fullName }} ({{ details }})</title>
-                                <rect x="{{ box.x }}" y="{{ box.y }}" width="{{ chart.boxWidth }}" height="{{ chart.boxHeight }}" rx="6"/>
+                                <rect x="{{ box.x }}" y="{{ box.y }}" width="{{ chart.boxWidth }}" height="{{ chart.boxHeight }}" rx="6" fill="{{ box.fill }}"/>
                                 <text x="{{ middle }}" y="{{ box.y + 18 }}" class="genealogy-chart__given">{{ box.given }}</text>
                                 <text x="{{ middle }}" y="{{ box.y + 34 }}" class="genealogy-chart__name">{{ box.surname }}</text>
                             </a>

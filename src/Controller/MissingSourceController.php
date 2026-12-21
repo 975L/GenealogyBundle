@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Controller;
 
+use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\MissingSources;
 use c975L\UiBundle\Entity\FormField;
@@ -71,20 +72,22 @@ class MissingSourceController extends AbstractController
 
     // TELL - the form a member tells about a missing record with, the record and their address filled in
     #[Route(
-        path: '/sources-manquantes/{xref}/{kind}',
+        path: '/sources-manquantes/{uid}/{kind}',
         name: 'genealogy_missing_source_tell',
-        requirements: ['xref' => Person::XREF_REQUIREMENT, 'kind' => 'birth|death|marriage'],
+        requirements: ['uid' => Person::ID_REQUIREMENT, 'kind' => 'birth|death|marriage'],
         methods: ['GET']
     )]
-    public function tell(Request $request, FormSeeder $formSeeder, EntityManagerInterface $entityManager, FormPrefillHelper $formPrefillHelper, FormPageUrlRegistry $formPageUrlRegistry, string $xref, string $kind): RedirectResponse
+    public function tell(Request $request, FormSeeder $formSeeder, EntityManagerInterface $entityManager, FormPrefillHelper $formPrefillHelper, FormPageUrlRegistry $formPageUrlRegistry, string $uid, string $kind): RedirectResponse
     {
-        $label = $this->missingSources->label($xref, $kind) ?? throw $this->createNotFoundException('Record not found');
+        $label = $this->missingSources->label($uid, $kind) ?? throw $this->createNotFoundException('Record not found');
 
         // The form seeded the first time it is asked for, idempotent afterwards
         $formSeeder->ensureForm(self::FORM, self::FIELDS, 'send_email', ['senderEmailField' => 'email']);
         $entityManager->flush();
         $formSeeder->writeQueuedTranslations();
 
+        // The record named with the id the genealogy software shows, the uid meaning nothing to whoever reads the message
+        $xref = $entityManager->getRepository('marriage' === $kind ? Family::class : Person::class)->findOneBy(['uid' => $uid])?->getXref() ?? $uid;
         $formPrefillHelper->prefill($request, self::FORM, ['email' => (string) $this->getUser()?->getUserIdentifier(), 'subject' => $label . ' (' . $xref . ')']);
 
         return $this->redirect($formPageUrlRegistry->get(self::FORM) ?? $this->generateUrl('ui_form_submit', ['name' => self::FORM]));

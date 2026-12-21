@@ -29,10 +29,11 @@ class DocumentNameTest extends TestCase
         $this->assertSame('DArcLeGrandEmileJeanPaul-Roue-I1.pdf', $name->of(ChartStore::WHEEL, $person));
         $this->assertSame('DArcLeGrandEmileJeanPaul-Roue-A4-I1.pdf', $name->of(ChartStore::WHEEL_SHEETS, $person));
         $this->assertSame('DArcLeGrandEmileJeanPaul-Documents-I1.zip', $name->archive($person));
-        $this->assertSame('Livre-I2.pdf', $name->of(ChartStore::BOOK, $unknown));
+        $this->assertSame('Roue-I2.pdf', $name->titled('wheel', $unknown));
+        $this->assertSame('Roue-A4-I2.pdf', $name->titled('wheel-a4', $unknown));
         $this->assertSame('DArcLeGrandEmileJeanPaul-Implexe-F1.pdf', $name->union(new Family('F1')->setSpouses($person, null)));
         // An id may hold anything but "@" and "/"
-        $this->assertSame('Livre-I_2.pdf', $name->of(ChartStore::BOOK, new Person('I 2')->setName('', '')));
+        $this->assertSame('Roue-I_2.pdf', $name->of(ChartStore::WHEEL, new Person('I 2')->setName('', '')));
     }
 
     // What the document is told in the reader's language, every kind having its word in each
@@ -52,7 +53,7 @@ class DocumentNameTest extends TestCase
         $this->assertSame('Sample-Documentos-I1.zip', $name->archive($person));
         foreach (['fr', 'en', 'es'] as $locale) {
             $translator->setLocale($locale);
-            foreach ([...ChartStore::KINDS, ChartStore::BOOK] as $kind) {
+            foreach (ChartStore::KINDS as $kind) {
                 $this->assertStringNotContainsString('ChartFile', $name->of($kind, $person));
             }
             $this->assertStringNotContainsString('ChartFile', $name->union(new Family('F1')->setSpouses($person, null)));

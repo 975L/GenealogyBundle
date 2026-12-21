@@ -24,7 +24,7 @@ class FactFinderTest extends BookTestCase
     {
         parent::setUp();
         foreach ([['2026-01-01', 'I12', 'item-1'], ['2026-02-01', 'I8', 'item-2'], ['2026-03-01', 'I2', 'item-3'], ['2026-04-01', null, 'item-4']] as [$date, $xref, $content]) {
-            $this->entityManager->persist(new Fact()->setDate(new \DateTimeImmutable($date))->setPerson('Someone')->setXref($xref)->setContent($content));
+            $this->entityManager->persist(new Fact()->setDate(new \DateTimeImmutable($date))->setPerson('Someone')->setUid(null === $xref ? null : $this->uid($xref))->setContent($content));
         }
         $this->entityManager->flush();
     }
@@ -50,7 +50,7 @@ class FactFinderTest extends BookTestCase
     public function testAHiddenFactIsLeftOut(): void
     {
         $this->entityManager->getRepository(Fact::class)->findOneBy(['content' => 'item-4'])?->setHidden(true);
-        $this->entityManager->persist(new Fact()->setDate(new \DateTimeImmutable('2026-05-01'))->setPerson('Someone')->setXref('I8')->setContent('item-5')->setHidden(true));
+        $this->entityManager->persist(new Fact()->setDate(new \DateTimeImmutable('2026-05-01'))->setPerson('Someone')->setUid($this->uid('I8'))->setContent('item-5')->setHidden(true));
         $this->entityManager->flush();
         $finder = new FactFinder($this->entityManager);
 

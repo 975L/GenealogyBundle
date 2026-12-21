@@ -10,17 +10,18 @@
 
 namespace c975L\GenealogyBundle\Tests\Command;
 
-use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Chart\PreviewStore;
 use c975L\GenealogyBundle\Command\PrepareCommand;
 use c975L\GenealogyBundle\Entity\ImportLog;
+use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Gedcom\ImportReport;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\PreparationRequest;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -76,8 +77,8 @@ class PrepareCommandTest extends TestCase
         $this->preparationRequest = new PreparationRequest(new ArrayAdapter(), $this->lockFactory);
         $this->treeCache = new TagAwareAdapter(new ArrayAdapter());
         $this->folder = sys_get_temp_dir() . '/genealogy-prepare-' . bin2hex(random_bytes(4));
-        $this->chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder);
-        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest, new TreeCacheInvalidator($this->treeCache), $this->chartStore, new PreviewStore($this->chartStore, $this->createStub(BookStore::class), $this->folder . '/thumbnails')));
+        $this->chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $this->folder]));
+        $application->addCommand(new PrepareCommand($gedcomStore, $this->entityManager, new ArrayAdapter(), $this->preparationRequest, new TreeCacheInvalidator($this->treeCache), $this->chartStore, new PreviewStore($this->chartStore, new TestFolders(['thumbnails' => $this->folder . '/thumbnails'])), TestEntityManager::uidBackfill($this->entityManager)));
         $this->tester = new CommandTester($application->find('c975l:genealogy:prepare'));
     }
 
@@ -86,7 +87,7 @@ class PrepareCommandTest extends TestCase
         new Filesystem()->remove($this->folder);
     }
 
-    // The charts of every person, language and union drawn before the last import removed, left right in the folder or under an old name without its language, the books left alone
+    // The charts of every person, language and union drawn before the last import removed, left right in the folder or under an old name without its language, the drawings of the application left alone
     public function testTheChartsOfAFormerImportAreRemoved(): void
     {
         $this->import();
@@ -100,47 +101,33 @@ class PrepareCommandTest extends TestCase
             touch($this->folder . '/' . $file);
         }
 
-        $this->tester->execute([]);
-
-        foreach ($stale as $file) {
-            $this->assertFileDoesNotExist($this->folder . '/' . $file);
-        }
-        foreach ($kept as $file) {
-            $this->assertFileExists($this->folder . '/' . $file);
-        }
+        $this->assertPurged($stale, $kept);
     }
 
-    // The same in the sub-folder of each kind, and the drawings of a kind no longer drawn removed whenever they were, with their previews
+    // The same in the sub-folder of each kind, the drawings of a kind no longer drawn removed whenever they were, with their previews, as the book no application claims, the folders of the application left alone
     public function testTheSubFoldersAndTheRetiredKindsArePurged(): void
     {
         $this->import();
         $former = $this->chartStore->fingerprint();
         $this->import();
         $current = $this->chartStore->fingerprint();
-        $stale = ['wheel/I1-fr-' . $former . '.pdf', 'implex/F8-fr-' . $former . '.pdf', 'fiche-I1-fr-' . $current . '.pdf', 'thumbnails/fiche-I1-fr-' . $current . '.webp', 'thumbnails/wheel/I1-' . $current . '.webp'];
-        $kept = ['wheel/I1-fr-' . $current . '.pdf', 'book/I1-' . $former . '.pdf', 'thumbnails/wheel/I1-fr-' . $former . '.webp'];
+        $stale = ['wheel/I1-fr-' . $former . '.pdf', 'implex/F8-fr-' . $former . '.pdf', 'fiche-I1-fr-' . $current . '.pdf', 'thumbnails/fiche-I1-fr-' . $current . '.webp', 'thumbnails/wheel/I1-' . $current . '.webp', 'book/I1-' . $former . '.pdf', 'thumbnails/book/I1-' . $former . '.webp'];
+        $kept = ['wheel/I1-fr-' . $current . '.pdf', 'item/I1-' . $former . '.pdf', 'thumbnails/wheel/I1-fr-' . $former . '.webp'];
         foreach ([...$stale, ...$kept] as $file) {
             new Filesystem()->dumpFile($this->folder . '/' . $file, 'item-1');
         }
 
-        $this->tester->execute([]);
-
-        foreach ($stale as $file) {
-            $this->assertFileDoesNotExist($this->folder . '/' . $file);
-        }
-        foreach ($kept as $file) {
-            $this->assertFileExists($this->folder . '/' . $file);
-        }
+        $this->assertPurged($stale, $kept);
     }
 
-    // The previews of the charts named before the languages removed, those named after their language and the covers of the books left alone
+    // The previews of the charts named before the languages removed, those named after their language and the previews of the application left alone
     public function testThePreviewsNamedBeforeTheLanguagesAreRemoved(): void
     {
         $this->import();
         $hex = str_repeat('a', 16);
         $stale = ['roue-I1-' . $hex . '.webp', 'ascendants-a4-I2-' . $hex . '.webp', 'sablier-I3-' . $hex . '.jpg'];
-        $kept = ['wheel/I1-fr-' . $hex . '.webp', 'ancestors-a4/I2-en-' . $hex . '.webp', 'book/I1-' . $hex . '.webp'];
-        new Filesystem()->mkdir(array_map(fn (string $kind): string => $this->folder . '/thumbnails/' . $kind, ['wheel', 'ancestors-a4', 'book']));
+        $kept = ['wheel/I1-fr-' . $hex . '.webp', 'ancestors-a4/I2-en-' . $hex . '.webp', 'item/I1-' . $hex . '.webp'];
+        new Filesystem()->mkdir(array_map(fn (string $kind): string => $this->folder . '/thumbnails/' . $kind, ['wheel', 'ancestors-a4', 'item']));
         foreach ([...$stale, ...$kept] as $file) {
             touch($this->folder . '/thumbnails/' . $file);
         }
@@ -159,8 +146,8 @@ class PrepareCommandTest extends TestCase
     public function testTheAbandonedStepsAreRemovedAfterASuccessfulPass(): void
     {
         $this->import();
-        $abandoned = ['descendants-a4/chart-item-1.tmp', 'book/book-item-1.tmp', 'thumbnails/preview-item-1.tmp', 'thumbnails/book/preview-item-1.pdf', 'thumbnails/thumbnail-item-1.tmp'];
-        $kept = ['descendants-a4/chart-item-2.tmp', 'thumbnails/preview-item-2.pdf', 'book/I1-' . str_repeat('a', 16) . '.pdf'];
+        $abandoned = ['descendants-a4/chart-item-1.tmp', 'item/chart-item-1.tmp', 'thumbnails/preview-item-1.tmp', 'thumbnails/item/preview-item-1.pdf', 'thumbnails/thumbnail-item-1.tmp'];
+        $kept = ['descendants-a4/chart-item-2.tmp', 'thumbnails/preview-item-2.pdf', 'item/I1-' . str_repeat('a', 16) . '.pdf'];
         foreach ([...$abandoned, ...$kept] as $file) {
             new Filesystem()->dumpFile($this->folder . '/' . $file, 'item-1');
         }
@@ -279,6 +266,22 @@ class PrepareCommandTest extends TestCase
         $this->assertStringContainsString('already running', $this->tester->getDisplay());
     }
 
+    // A tree stored before uids gets them from the next run, without waiting for an import, its xref standing in until then
+    public function testARunGivesTheUidsAStoredTreeLacks(): void
+    {
+        TestEntityManager::withSiteTables($this->entityManager);
+        $this->entityManager->persist(new Person('I1'));
+        $this->entityManager->flush();
+        $this->entityManager->createQuery('UPDATE ' . Person::class . ' p SET p.uid = NULL')->execute();
+        $this->entityManager->clear();
+        $this->assertSame('I1', $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1'])?->getUid());
+        $this->entityManager->clear();
+
+        $this->tester->execute([]);
+
+        $this->assertTrue(Person::isUid((string) $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1'])?->getUid()));
+    }
+
     private function import(): void
     {
         $this->entityManager->persist(new ImportLog(bin2hex(random_bytes(8)), ['people' => 1]));
@@ -304,5 +307,22 @@ class PrepareCommandTest extends TestCase
                 return $this->failing ? Command::FAILURE : Command::SUCCESS;
             }
         };
+    }
+
+    // Runs the command, then checks the stale files are gone and the kept ones still there
+    /**
+     * @param list<string> $stale
+     * @param list<string> $kept
+     */
+    private function assertPurged(array $stale, array $kept): void
+    {
+        $this->tester->execute([]);
+
+        foreach ($stale as $file) {
+            $this->assertFileDoesNotExist($this->folder . '/' . $file);
+        }
+        foreach ($kept as $file) {
+            $this->assertFileExists($this->folder . '/' . $file);
+        }
     }
 }

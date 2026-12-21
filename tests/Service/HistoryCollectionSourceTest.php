@@ -48,12 +48,12 @@ class HistoryCollectionSourceTest extends TestCase
 
     public function testTheDaysAreOfferedWithTheirNews(): void
     {
-        $this->entityManager->persist(new HistoryEntry('I3', HistoryEntry::RECORD, 'INDI', HistoryAction::Added, null, ['item-1'], new \DateTimeImmutable('2030-01-01')));
+        $this->entityManager->persist(new HistoryEntry(TestEntityManager::uidOf($this->entityManager, 'I3'), HistoryEntry::RECORD, 'INDI', HistoryAction::Added, null, ['item-1'], new \DateTimeImmutable('2030-01-01')));
         $this->entityManager->persist(new HistoryEntry('I998', HistoryEntry::RECORD, 'INDI', HistoryAction::Removed, ['item-2'], null, new \DateTimeImmutable('2030-01-01')));
         // Someone added then gone from the tree, named without a link
         $this->entityManager->persist(new HistoryEntry('I997', HistoryEntry::RECORD, 'INDI', HistoryAction::Added, null, ['item-5'], new \DateTimeImmutable('2030-01-01')));
         // A day known only as an upper bound, told with the one known exactly
-        $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::RECORD, 'INDI', HistoryAction::Added, null, ['item-6'], new \DateTimeImmutable('2030-01-01'), false));
+        $this->entityManager->persist(new HistoryEntry(TestEntityManager::uidOf($this->entityManager, 'I8'), HistoryEntry::RECORD, 'INDI', HistoryAction::Added, null, ['item-6'], new \DateTimeImmutable('2030-01-01'), false));
         $this->entityManager->persist(new NewsItem()->setDate(new \DateTimeImmutable('2030-01-01'))->setContent('item-3')->setUrl('/catalog'));
         $this->entityManager->persist(new NewsItem()->setDate(new \DateTimeImmutable('2030-02-01'))->setContent('item-4'));
         $this->entityManager->flush();

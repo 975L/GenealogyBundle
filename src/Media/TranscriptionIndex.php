@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Entity\Source;
 use Doctrine\ORM\EntityManagerInterface;
 
 // The transcriptions written in the genealogy software, read once a request: the note of a media, else the note of a citation carrying it as its scan; kept by the path of the file without its extension, the scan and the PDF of one record sharing it, a media without file never kept
@@ -24,6 +25,12 @@ class TranscriptionIndex
 
     /** @var array<string, string>|null */
     private ?array $notes = null;
+
+    /** @var array<string, string> */
+    private array $paths = [];
+
+    /** @var array<string, list<array<string, mixed>>>|null */
+    private ?array $cited = null;
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -44,6 +51,21 @@ class TranscriptionIndex
         return $this->notes()[$base] ?? null;
     }
 
+    // The first citation carrying a file as its scan, by its path without extension, with the source it cites, null for none
+    /** @return array{citation: array<string, mixed>, source: ?Source}|null */
+    public function citationOf(string $base): ?array
+    {
+        $this->notes();
+        $xref = array_find_key($this->cited(), fn (array $citations, string $xref): bool => '' !== ($this->paths[$xref] ?? '') && $base === self::base($this->paths[$xref]));
+        $citation = null !== $xref ? $this->cited()[$xref][0] : null;
+        if (null === $citation) {
+            return null;
+        }
+        $source = \is_string($citation['source'] ?? null) ? $this->entityManager->getRepository(Source::class)->findOneBy(['xref' => $citation['source']]) : null;
+
+        return ['citation' => $citation, 'source' => $source];
+    }
+
     /** @return array<string, string> */
     private function notes(): array
     {
@@ -53,7 +75,7 @@ class TranscriptionIndex
 
         /** @var list<array{xref: string, path: string, note: ?string}> $media */
         $media = $this->entityManager->createQueryBuilder()->select('m.xref', 'm.path', 'm.note')->from(Media::class, 'm')->getQuery()->getArrayResult();
-        $paths = array_column($media, 'path', 'xref');
+        $paths = $this->paths = array_column($media, 'path', 'xref');
 
         // The note of the media itself first, then the first citation note naming it as its scan
         $notes = [];
@@ -77,19 +99,36 @@ class TranscriptionIndex
     private function citationNotes(): array
     {
         $notes = [];
+        foreach ($this->cited() as $xref => $citations) {
+            $note = array_find(array_map(static fn (array $citation): string => trim((string) ($citation['note'] ?? '')), $citations), static fn (string $note): bool => '' !== $note);
+            if (null !== $note) {
+                $notes[$xref] = $note;
+            }
+        }
+
+        return $notes;
+    }
+
+    // The citations carrying a scan, by the id of that scan, in the order they are read
+    /** @return array<string, list<array<string, mixed>>> */
+    private function cited(): array
+    {
+        if (null !== $this->cited) {
+            return $this->cited;
+        }
+        $cited = [];
         foreach (self::CITED as $class) {
             /** @var list<array{citations: ?list<array<string, mixed>>}> $rows */
-            $rows = $this->entityManager->createQueryBuilder()->select('r.citations')->from($class, 'r')->where('r.citations LIKE :note')->setParameter('note', '%"note":"%')->getQuery()->getArrayResult();
+            $rows = $this->entityManager->createQueryBuilder()->select('r.citations')->from($class, 'r')->where('r.citations LIKE :media')->setParameter('media', '%"media":"%')->getQuery()->getArrayResult();
             foreach ($rows as $row) {
                 foreach ($row['citations'] ?? [] as $citation) {
-                    $note = trim((string) ($citation['note'] ?? ''));
-                    if (\is_string($citation['media'] ?? null) && '' !== $note) {
-                        $notes[$citation['media']] ??= $note;
+                    if (\is_string($citation['media'] ?? null)) {
+                        $cited[$citation['media']][] = $citation;
                     }
                 }
             }
         }
 
-        return $notes;
+        return $this->cited = $cited;
     }
 }

@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Media;
 
+use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Service\SearchText;
 
 // The documents of the media folder as members browse them: each folder right under it holding documents is a shelf, whatever the GEDCOM says of them
@@ -109,6 +110,25 @@ class DocumentLibrary
             $text = $this->transcriptionIndex?->of($folder . '/' . $candidate) ?? $this->textBeside($folder, $candidate);
             if (null !== $text) {
                 return $text;
+            }
+        }
+
+        return null;
+    }
+
+    // The citation of the genealogy software carrying a document as its scan, with the source it cites, shared as its transcription is; null when none does
+    /** @return array{citation: array<string, mixed>, source: ?Source}|null */
+    public function citation(string $folder, string $name): ?array
+    {
+        $folder = $this->folder($folder);
+        if (null === $folder || null === $this->transcriptionIndex) {
+            return null;
+        }
+
+        foreach (self::sharing(pathinfo($name, PATHINFO_FILENAME)) as $candidate) {
+            $citation = $this->transcriptionIndex->citationOf($folder . '/' . $candidate);
+            if (null !== $citation) {
+                return $citation;
             }
         }
 

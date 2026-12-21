@@ -59,7 +59,7 @@ class GenealogyFactCrudController extends AbstractCrudController
             ->setEntityLabelInPlural(t('label.genealogy_facts', [], 'genealogy'))
             ->setEntityPermission($this->roleNeeded())
             ->setDefaultSort(['date' => 'DESC', 'id' => 'DESC'])
-            ->setSearchFields(['person', 'xref', 'content'])
+            ->setSearchFields(['person', 'uid', 'content'])
             ->setHelp(Crud::PAGE_INDEX, t('label.info_genealogy_facts', [], 'genealogy'))
             ->showEntityActionsInlined();
     }
@@ -72,7 +72,7 @@ class GenealogyFactCrudController extends AbstractCrudController
             ->setHelp(t('label.genealogy_fact_person_help', [], 'genealogy'));
 
         $people = $this->personChoices();
-        yield ChoiceField::new('xref', t('label.genealogy_fact_xref', [], 'genealogy'))
+        yield ChoiceField::new('uid', t('label.genealogy_fact_xref', [], 'genealogy'))
             ->setChoices($people)
             ->autocomplete()
             ->setRequired(false)

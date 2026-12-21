@@ -159,6 +159,15 @@ class PdfCanvas
         return $this->raw(\sprintf('%s %s m %s %s l S', self::number($x0), self::number($y0), self::number($x1), self::number($y1)));
     }
 
+    // A stroked line through several points, dashed when asked
+    /** @param list<array{float, float}> $points */
+    public function polyline(array $points, bool $dashed = false): static
+    {
+        $path = implode(' ', array_map(static fn (array $point, int $index): string => \sprintf('%s %s %s', self::number($point[0]), self::number($point[1]), 0 === $index ? 'm' : 'l'), $points, array_keys($points)));
+
+        return $this->raw($dashed ? '[1.5 1] 0 d ' . $path . ' S [] 0 d' : $path . ' S');
+    }
+
     // A ring sector around (cx, cy), filled then outlined, or only stroked along its arc when $arcOnly
     public function sector(float $cx, float $cy, float $r0, float $r1, float $a0, float $a1, bool $arcOnly = false): static
     {

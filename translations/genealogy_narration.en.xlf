@@ -38,26 +38,6 @@
                 <source>narration.guided_step_genealogy_account_user</source>
                 <target>Pick the member's account.</target>
             </trans-unit>
-            <trans-unit id="_rAg2AF">
-                <source>narration.guided_step_genealogy_book_cover_blocks</source>
-                <target>Add the text and pictures of the cover.</target>
-            </trans-unit>
-            <trans-unit id="rsQQm6D">
-                <source>narration.guided_step_genealogy_book_cover_done</source>
-                <target>Open the book of a person to see its cover.</target>
-            </trans-unit>
-            <trans-unit id="glh4AME">
-                <source>narration.guided_step_genealogy_book_cover_name</source>
-                <target>Name it genealogy book cover, exactly.</target>
-            </trans-unit>
-            <trans-unit id="K5YAozi">
-                <source>narration.guided_step_genealogy_book_cover_open</source>
-                <target>The screen creating a shared block opens.</target>
-            </trans-unit>
-            <trans-unit id="riiGgOa">
-                <source>narration.guided_step_genealogy_book_cover_save</source>
-                <target>Save.</target>
-            </trans-unit>
             <trans-unit id="QljHexw">
                 <source>narration.guided_step_genealogy_fact_content</source>
                 <target>Tell the fact.</target>
@@ -84,7 +64,7 @@
             </trans-unit>
             <trans-unit id="UEwPeUG">
                 <source>narration.guided_step_genealogy_gedcom_done</source>
-                <target>The table below shows what the file brought, and the history of each sheet what it changed there.</target>
+                <target>The table below shows what the file brought, and the history of each sheet what it changed there. When it appears, the “To check” table lists the people paired with a doubt: answer whether they are the same person or two.</target>
             </trans-unit>
             <trans-unit id="iLmQRYd">
                 <source>narration.guided_step_genealogy_gedcom_file</source>

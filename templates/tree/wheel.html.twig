@@ -9,7 +9,7 @@
     <section class="block-section genealogy-chart">
         <div class="section-wrap">
             {{ include('@c975LUi/components/Section/_head.html.twig', {title: person.fullName, eyebrow: ''}) }}
-            <p>{{ 'label.genealogy_wheel_help'|trans }} <a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'label.genealogy_tree_open_sheet'|trans }}</a></p>
+            <p>{{ 'label.genealogy_wheel_help'|trans }} <a href="{{ path('genealogy_person', {uid: person.uid}) }}">{{ 'label.genealogy_tree_open_sheet'|trans }}</a></p>
             {{ include('@c975LGenealogy/tree/_cursor.html.twig') }}
             {{ include('@c975LGenealogy/tree/_zoom.html.twig', {whole: 'label.genealogy_wheel_whole'}) }}
             {% set left = wheel.extent[0] - 4 %}
@@ -20,8 +20,8 @@
                 <svg class="genealogy-wheel" data-zoom="drawing" viewBox="{{ left|round(2) }} {{ top|round(2) }} {{ width|round(2) }} {{ height|round(2) }}" role="img" aria-label="{{ 'label.genealogy_wheel'|trans }} - {{ person.fullName }}">
                     {% for cell in wheel.cells %}
                         {% set ancestor = ancestors[cell.number] %}
-                        <g class="genealogy-wheel__cell" data-added="{{ genealogy_arrival(tree.line(cell.number)) }}" data-xref="{{ ancestor.xref }}">
-                            <a href="{{ path(1 == cell.number ? 'genealogy_person' : 'genealogy_wheel', {xref: ancestor.xref}) }}">
+                        <g class="genealogy-wheel__cell" data-added="{{ genealogy_arrival(tree.line(cell.number)) }}" data-xref="{{ ancestor.xref }}"{% if 1 == cell.number %} data-zoom="centre"{% endif %}>
+                            <a href="{{ path(1 == cell.number ? 'genealogy_person' : 'genealogy_wheel', {uid: ancestor.uid}) }}">
                                 <title>{{ ancestor.fullName }} ({{ ancestor|genealogy_details }})</title>
                                 <path d="{{ cell.path }}" fill="{{ cell.color }}" fill-rule="evenodd"/>
                                 {% for text in cell.texts|filter(text => '' != text.text) %}

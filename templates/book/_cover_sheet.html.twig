@@ -64,7 +64,7 @@
 {% macro event(event) %}{{ [event|genealogy_date, event.place ? event.place.name]|filter(part => part)|join(', ') ?: '?' }}{% endmacro %}
 
 {# A relative, leading to their sheet #}
-{% macro person(person) %}<a href="{{ url('genealogy_person', {xref: person.xref}) }}">{{ person.fullName }} ({{ person|genealogy_details }})</a>{% endmacro %}
+{% macro person(person) %}<a href="{{ url('genealogy_person', {uid: person.uid}) }}">{{ person.fullName }} ({{ person|genealogy_details }})</a>{% endmacro %}
 
 {# The others a record names #}
 {% macro with(people) %}{% if people is not empty %}{{ ' ' }}{{ 'book.with'|trans({name: people|map(person => person.fullName)|join(', ')}, 'genealogy_book') }}{% endif %}{% endmacro %}

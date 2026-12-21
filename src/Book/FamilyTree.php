@@ -21,6 +21,9 @@ final class FamilyTree
     /** @var array<string, Person> */
     private array $people = [];
 
+    /** @var array<string, Person> */
+    private array $uids = [];
+
     /** @var array<int, list<array{spouse: ?Person, family: Family}>> */
     private array $unions = [];
 
@@ -45,6 +48,7 @@ final class FamilyTree
         $people = $query->getQuery()->getResult();
         foreach ($people as $person) {
             $tree->people[$person->getXref()] = $person;
+            $tree->uids[$person->getUid()] = $person;
         }
 
         // The children read with their family, in the order the mapping gives them, the people being already in memory
@@ -102,9 +106,10 @@ final class FamilyTree
         }
     }
 
-    public function get(string $xref): ?Person
+    // The person of this uid, or of this id in the file for a caller still holding one
+    public function get(string $id): ?Person
     {
-        return $this->people[$xref] ?? null;
+        return $this->uids[$id] ?? $this->people[$id] ?? null;
     }
 
     // Every person of the tree

@@ -38,7 +38,7 @@ class GenealogyDemoFixtureProviderTest extends TestCase
         $this->assertCount(15, $entityManager->getRepository(Person::class)->findAll());
         $this->assertCount(6, $entityManager->getRepository(Family::class)->findAll());
         $this->assertCount(8, $entityManager->getRepository(Place::class)->findAll());
-        $this->assertSame('I12', $entityManager->getRepository(Fact::class)->findAll()[0]->getXref());
+        $this->assertSame('I12', TestEntityManager::xrefOf($entityManager, $entityManager->getRepository(Fact::class)->findAll()[0]->getUid()));
         $louis = $entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1']);
         $this->assertSame('Émile MARTIN', $louis?->getFather()?->getFather()?->getFather()?->getFullName());
         $this->assertSame(45.764, $louis->getEvent('BIRT')?->getPlace()?->getLatitude());

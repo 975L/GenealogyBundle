@@ -3,10 +3,17 @@ services:
         autowire: true
         autoconfigure: true
         public: true
+        # The bundle's services read the tree through this alias, which a site keeping each tree in a database of its own points to that database's entity manager
+        bind:
+            Doctrine\ORM\EntityManagerInterface: '@c975l_genealogy.entity_manager'
+
+    # The entity manager of the tree, the application's own unless a site aliases it elsewhere
+    c975l_genealogy.entity_manager:
+        alias: 'doctrine.orm.entity_manager'
 
     c975L\GenealogyBundle\:
         resource: '../src/'
-        exclude: '../src/{Entity,Enum,Gedcom/GedcomNode.php,Gedcom/GedcomDate.php,Gedcom/ImportReport.php,Gedcom/EventRecords.php,Gedcom/RecordDetail.php,Chart/AncestorTree.php,Chart/WheelLayout.php,Chart/WheelCell.php,Chart/WheelText.php,Chart/WheelTick.php,Chart/WheelBorder.php,Chart/PdfCanvas.php,Chart/PdfDocument.php,Chart/ChartDrawing.php,Chart/TreeLayout.php,Chart/ImplexLayout.php,Chart/ImplexProofs.php,Book/FamilyTree.php}'
+        exclude: '../src/{Entity,Enum,Gedcom/GedcomNode.php,Gedcom/GedcomDate.php,Gedcom/ImportReport.php,Gedcom/EventRecords.php,Gedcom/RecordDetail.php,Chart/AncestorTree.php,Chart/WheelLayout.php,Chart/WheelCell.php,Chart/WheelText.php,Chart/WheelTick.php,Chart/WheelBorder.php,Chart/PdfCanvas.php,Chart/PdfDocument.php,Chart/ChartDrawing.php,Chart/TreeLayout.php,Chart/ImplexLayout.php,Chart/ImplexProofs.php,Chart/PersonChart.php,Link/PersonLink.php,Event,Book/FamilyTree.php}'
 
     # The people search as a block a page places, sent to the search page. Not cached: drawn for members only
     genealogy.block.search:

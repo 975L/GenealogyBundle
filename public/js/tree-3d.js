@@ -16,9 +16,9 @@ const {BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, LineBasicMate
     throw error;
 });
 
-// The colours of the background, of the eight branches (Sosa 8 to 15), of the close family, of the unrelated and of a branch put aside
+// The colours of the background, of the eight branches (Sosa 8 to 15, the hues of BranchPalette), of the close family, of the unrelated and of a branch put aside
 const BACKGROUND = '#070b1a';
-const COLOURS = ['#4fc3f7', '#81c784', '#ff8a65', '#ba68c8', '#4db6ac', '#f06292', '#dce775', '#9575cd'];
+const COLOURS = ['#5f94dd', '#5fd3dd', '#5fdd9e', '#94dd5f', '#dda95f', '#dd6a5f', '#dd5f9e', '#a95fdd'];
 const CLOSE = '#f5c542';
 const UNRELATED = '#8a8fa3';
 const DIM = '#262c48';
@@ -43,7 +43,7 @@ let lastView = '';
 
 const escape = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const life = (p) => (p.birth || p.death ? `${p.birth ?? '?'} – ${p.death ?? ''}` : '');
-const label = (p) => `${p.name}${life(p) ? ` (${life(p)})` : ''} · ${p.id}`;
+const label = (p) => `${p.name}${life(p) ? ` (${life(p)})` : ''} · ${p.xref}`;
 const short = (p) => [p.given.split(' ')[0], p.surname].filter(Boolean).join(' ') || '?';
 const inView = (p) => 'all' === view || p.anc || p.desc;
 const lit = (p) => null === focus || p.branch === focus;
@@ -52,8 +52,8 @@ const personUrl = (id) => stage.dataset.personUrl.replace(/[^/]*$/, encodeURICom
 
 // People, their parents, spouses and children, from the families of the tree
 function build(data) {
-    for (const [id, given, surname, sex, birth, death, family] of data.people) {
-        people[id] = {id, given, surname, name: `${given} ${surname}`.trim() || '?', sex, birth, death, family, father: null, mother: null, parents: [], spouses: [], children: []};
+    for (const [id, given, surname, sex, birth, death, family, xref] of data.people) {
+        people[id] = {id, xref, given, surname, name: `${given} ${surname}`.trim() || '?', sex, birth, death, family, father: null, mother: null, parents: [], spouses: [], children: []};
     }
     const families = {};
     for (const [id, husband, wife] of data.families) {
@@ -290,7 +290,7 @@ function card(p) {
     const branch = branches.find((b) => b.key === p.branch);
     const box = part('card');
     box.innerHTML = `<button type="button" class="btn-close genealogy-tree3d__close" aria-label="${escape(labels.shut)}"></button><h2>${escape(p.name)}</h2>
-        <p>${escape(life(p))} · ${escape(p.id)}${p.anc ? ` · Sosa ${p.sosa}` : ''}${branch ? `<br>${escape(branch.name)}` : ''}</p>
+        <p>${escape(life(p))} · ${escape(p.xref)}${p.anc ? ` · Sosa ${p.sosa}` : ''}${branch ? `<br>${escape(branch.name)}` : ''}</p>
         <p><a href="${escape(personUrl(p.id))}">${escape(labels.sheet)}</a></p>
         ${p.id !== centre ? `<button type="button" class="btn btn-primary genealogy-tree3d__centre">${escape(labels.center)}</button>` : ''}
         ${relatives(labels.parents, p.parents)}${relatives(labels.spouses, [...new Set(p.spouses)])}${relatives(labels.children, p.children)}`;

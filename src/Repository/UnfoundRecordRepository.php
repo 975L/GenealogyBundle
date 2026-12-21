@@ -22,20 +22,21 @@ class UnfoundRecordRepository extends ServiceEntityRepository
         parent::__construct($registry, UnfoundRecord::class);
     }
 
-    // The keys of the records marked as not found, "I0001:birth", for a lookup
+    // The keys of the records marked as not found, "<uid>:birth", for a lookup
     /** @return array<string, true> */
     public function keys(): array
     {
         $keys = [];
-        foreach ($this->createQueryBuilder('u')->select('u.xref', 'u.kind')->getQuery()->getArrayResult() as $row) {
-            $keys[$row['xref'] . ':' . $row['kind']] = true;
+        foreach ($this->createQueryBuilder('u')->select('u.uid', 'u.kind')->getQuery()->getArrayResult() as $row) {
+            $keys[$row['uid'] . ':' . $row['kind']] = true;
         }
 
         return $keys;
     }
 
-    public function findOneByRecord(string $xref, string $kind): ?UnfoundRecord
+    // The mark of one record of a person, by its uid and kind
+    public function findOneByRecord(string $uid, string $kind): ?UnfoundRecord
     {
-        return $this->findOneBy(['xref' => $xref, 'kind' => $kind]);
+        return $this->findOneBy(['uid' => $uid, 'kind' => $kind]);
     }
 }

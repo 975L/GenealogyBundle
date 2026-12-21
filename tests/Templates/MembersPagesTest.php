@@ -25,6 +25,7 @@ use c975L\GenealogyBundle\Service\PersonSearch;
 use c975L\GenealogyBundle\Service\PlaceDirectory;
 use c975L\GenealogyBundle\Service\TreeCalendar;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
+use c975L\GenealogyBundle\Tests\Fixtures\TestChartProvider;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -58,52 +59,59 @@ class MembersPagesTest extends TestCase
         return TestEntityManager::person($this->entityManager, $xref);
     }
 
+    // The uid of the person or family holding this id in the demo tree
+    private function uid(string $xref): string
+    {
+        return TestEntityManager::uidOf($this->entityManager, $xref);
+    }
+
     public function testAPersonSheet(): void
     {
         $person = $this->person('I8');
         $person->replaceMedia([new Media('O1')->setPath('Photos/item-1.jpg')->setTitle('Item 1'), new Media('O2')->setPath('')->setTitle('Item 2')]);
-        $fact = new Fact()->setDate(new \DateTimeImmutable('2026-01-31'))->setPerson('Henri MARTIN')->setXref('I8')->setContent('Built the family table');
+        $fact = new Fact()->setDate(new \DateTimeImmutable('2026-01-31'))->setPerson('Henri MARTIN')->setUid($this->uid('I8'))->setContent('Built the family table');
         $person->getEvents()->first()?->setAddress('1 Main street, 00001');
         $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => [$fact]]);
 
         // The years read in the life, never repeated above the sheet
         $this->assertStringNotContainsString('section-eyebrow', $html);
         $this->assertStringNotContainsString('genealogy_person_pdf', $html);
-        $this->assertStringContainsString('href="/genealogy_tree/I8"', $html);
-        $this->assertStringContainsString('src="/genealogy_tree_preview/I8"', $html);
+        $this->assertStringContainsString('href="/genealogy_tree/' . $this->uid('I8') . '"', $html);
+        $this->assertStringContainsString('src="/genealogy_tree_preview/' . $this->uid('I8') . '"', $html);
         $this->assertStringContainsString('3 avril 1921', $html);
         // The day of a birth leads to the agenda, its year left beside it, and the life tells the marriage and the births of the children
         $this->assertStringContainsString('href="/genealogy_agenda/04-03/jour"', $html);
         $this->assertMatchesRegularExpression('#>3 avril</a> 1921#', $html);
-        $this->assertStringContainsString('<strong>Mariage</strong> avec <a href="/genealogy_person/I9">Marie ROUX</a>', $html);
-        $this->assertStringContainsString('<strong>Naissance</strong> de son fils <a href="/genealogy_person/I6">Paul MARTIN</a>', $html);
+        $this->assertStringContainsString('<strong>Mariage</strong> avec <a href="/genealogy_person/' . $this->uid('I9') . '">Marie ROUX</a>', $html);
+        $this->assertStringContainsString('<strong>Naissance</strong> de son fils <a href="/genealogy_person/' . $this->uid('I6') . '">Paul MARTIN</a>', $html);
         // A union told with its full date beside the spouse
         $this->assertStringContainsString('<span class="genealogy-people__years">× 20/10/1948</span>', $html);
         $this->assertStringContainsString('Grenoble, France', $html);
         // An event written by its component, its place linked and its address after it
         $this->assertMatchesRegularExpression('#<strong>[^<]+</strong> · <a class="genealogy-day"[^>]+>[^<]+</a> \d+ · <a href="/genealogy_place/\d+">[^<]+</a> · 1 Main street, 00001#', $html);
         $this->assertStringContainsString('Opened his own workshop after the war', $html);
-        $this->assertStringContainsString('href="/genealogy_person/I12"', $html);
+        $this->assertStringContainsString('href="/genealogy_person/' . $this->uid('I12') . '"', $html);
         // A relative written as everywhere else: name, life span and id
-        $this->assertMatchesRegularExpression('#<a href="/genealogy_person/I12">Émile MARTIN</a> <span class="genealogy-people__years">[^<]* · I12</span>#', $html);
-        $this->assertStringContainsString('href="/genealogy_chart_archive/I8"', $html);
-        $this->assertStringContainsString('href="/genealogy_chart_wheel/I8"', $html);
-        $this->assertStringContainsString('href="/genealogy_chart_tree/I8/ascendants"', $html);
-        $this->assertStringContainsString('src="/genealogy_chart_preview/sablier/I8/', $html);
+        $this->assertMatchesRegularExpression('#<a href="/genealogy_person/' . $this->uid('I12') . '">Émile MARTIN</a> <span class="genealogy-people__years">[^<]* · I12</span>#', $html);
+        $this->assertStringContainsString('href="/genealogy_chart_archive/' . $this->uid('I8') . '"', $html);
+        $this->assertStringContainsString('href="/genealogy_chart_wheel/' . $this->uid('I8') . '"', $html);
+        $this->assertStringContainsString('href="/genealogy_chart_tree/' . $this->uid('I8') . '/ascendants"', $html);
+        $this->assertStringContainsString('src="/genealogy_chart_preview/sablier/' . $this->uid('I8') . '/', $html);
         $this->assertStringNotContainsString('genealogy_chart_tree_sheets', $html);
         $this->assertStringContainsString('Arbre interactif', $html);
         $this->assertStringContainsString('Petits-enfants', $html);
-        $this->assertStringContainsString('href="/genealogy_book/I8"', $html);
+        $this->assertStringContainsString('href="/item_route/' . $this->uid('I8') . '"', $html);
+        $this->assertStringContainsString('src="/genealogy_chart_preview/item-1/' . $this->uid('I8'), $html);
+        $this->assertStringContainsString('href="/item-online/' . $this->uid('I8') . '"', $html);
         // A document opens on its page, which holds its transcription
         $this->assertStringContainsString('href="/genealogy_document/photos/item-1.jpg"', $html);
         $this->assertStringContainsString('Item 1', $html);
         $this->assertStringContainsString('Item 2', $html);
         $this->assertStringNotContainsString('href="/genealogy_media_file/"', $html);
         $this->assertStringContainsString('Built the family table', $html);
-        // The life's events each in its family, named in the legend
-        $this->assertStringContainsString('<ul class="genealogy-life__legend">', $html);
+        // The life's events each in its family, told by their icon and text without a legend
+        $this->assertStringNotContainsString('genealogy-life__legend', $html);
         $this->assertStringContainsString('genealogy-event genealogy-event--birth genealogy-event--birt', $html);
-        $this->assertStringContainsString('Naissance, baptême', $html);
         // The tie of an account to a sheet is changed on « My sheet », offered only on the member's own sheet
         $this->assertStringNotContainsString('genealogy_claim', $html);
         $this->assertStringNotContainsString('genealogy_my_sheet', $html);
@@ -112,26 +120,33 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('1 Main street, 00001', $html);
         // The kinship with anybody, and the map of the ancestors for a person who has some
         $this->assertStringNotContainsString('genealogy-person__kinship', $html);
-        $this->assertStringContainsString('href="/genealogy_ancestor_map/I8"', $html);
-        $this->assertStringContainsString('src="/genealogy_ancestor_map_preview/I8"', $html);
-        $this->assertStringContainsString('href="/genealogy_ancestor_implexes/I8"', $html);
-        $this->assertStringContainsString('src="/genealogy_chart_preview/implexes/I8/', $html);
+        $this->assertStringContainsString('href="/genealogy_ancestor_map/' . $this->uid('I8') . '"', $html);
+        $this->assertStringContainsString('src="/genealogy_ancestor_map_preview/' . $this->uid('I8') . '"', $html);
+        $this->assertStringContainsString('href="/genealogy_ancestor_implexes/' . $this->uid('I8') . '"', $html);
+        $this->assertStringContainsString('src="/genealogy_chart_preview/implexes/' . $this->uid('I8') . '/', $html);
         $parentless = $this->person('I2');
         $this->assertStringNotContainsString('genealogy_ancestor_', $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $parentless, 'circle' => new FamilyCircle($this->entityManager)->of($parentless), 'facts' => []]));
 
         $twig = TestTwig::create(null, $this->entityManager);
         $twig->addGlobal('test_me', $person);
         $twig->addGlobal('test_invitation_url', '/management/invitation/new?target=genealogy_person&reference=I8');
+        $twig->addGlobal('test_report_open', false);
         $own = $twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
         $this->assertStringContainsString('href="/genealogy_my_sheet/1"', $own);
         $this->assertStringContainsString('href="/management/invitation/new?target=genealogy_person&amp;reference=I8" rel="nofollow">Inviter par email</a>', $own);
         $this->assertStringNotContainsString('genealogy-person__kinship', $own);
 
+        // The report fold closing the sheet, in a section of its own once reports are open on it, and no empty section while they are closed
+        $this->assertStringNotContainsString('genealogy-report', $own);
+        $twig->addGlobal('test_report_open', true);
+        $reported = $twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
+        $this->assertMatchesRegularExpression('#<section class="block-section genealogy-report">\s*<div class="section-wrap"><details class="report-fold" data-report="person/' . $this->uid('I8') . '"></details></div>#', $reported);
+
         // On the sheet of a relative of the member, how they are related and the path between them
         $twig->addGlobal('test_me', $this->person('I3'));
         $relative = $twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
         $this->assertStringContainsString('Votre lien : l&#039;arrière-grand-père', $relative);
-        $this->assertStringContainsString('href="/genealogy_kinship/I8"', $relative);
+        $this->assertStringContainsString('href="/genealogy_kinship/' . $this->uid('I8') . '"', $relative);
     }
 
     // The others born, married or dead on the day and month the person was born, whatever the year, linked to their sheet and to the agenda
@@ -145,24 +160,24 @@ class MembersPagesTest extends TestCase
         $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
 
         $this->assertStringContainsString('Le même jour, un 3 avril', $html);
-        $this->assertStringContainsString('href="/genealogy_person/I777"', $html);
+        $this->assertStringContainsString('href="/genealogy_person/' . $other->getUid() . '"', $html);
         $this->assertStringContainsString('(1950)', $html);
         $this->assertSame(1, substr_count($html, 'id="meme-jour"'));
         // The other way round
         $theirs = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $other, 'circle' => new FamilyCircle($this->entityManager)->of($other), 'facts' => []]);
-        $this->assertStringContainsString('href="/genealogy_person/I8"', $theirs);
+        $this->assertStringContainsString('href="/genealogy_person/' . $this->uid('I8') . '"', $theirs);
     }
 
     // The history of a sheet: the latest days shown and the others unfolded, a change told from its former value to the new one, a long text by the new one alone and a removed one without its words, nothing for someone no import told of
     public function testTheHistoryOfASheet(): void
     {
         $person = $this->person('I8');
-        $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::EVENT, 'DEAT', HistoryAction::Changed, ['', '1999', '', ''], ['', '9 OCT 1999', '<Town-A>', ''], new \DateTimeImmutable('2026-01-31')));
-        $this->entityManager->persist(new HistoryEntry('I8', 'note', null, HistoryAction::Changed, ['Former note'], ['Latest note'], new \DateTimeImmutable('2026-02-01'), false));
-        $this->entityManager->persist(new HistoryEntry('I8', 'note', null, HistoryAction::Removed, ['Gone note'], null, new \DateTimeImmutable('2026-02-02')));
+        $this->entityManager->persist(new HistoryEntry($this->uid('I8'), HistoryEntry::EVENT, 'DEAT', HistoryAction::Changed, ['', '1999', '', ''], ['', '9 OCT 1999', '<Town-A>', ''], new \DateTimeImmutable('2026-01-31')));
+        $this->entityManager->persist(new HistoryEntry($this->uid('I8'), 'note', null, HistoryAction::Changed, ['Former note'], ['Latest note'], new \DateTimeImmutable('2026-02-01'), false));
+        $this->entityManager->persist(new HistoryEntry($this->uid('I8'), 'note', null, HistoryAction::Removed, ['Gone note'], null, new \DateTimeImmutable('2026-02-02')));
         // A document added, leading to its page
         $this->entityManager->persist(new Media('O5')->setPath('Photos/item-5.jpg'));
-        $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::MEDIA, 'O5', HistoryAction::Added, null, ['Item 5'], new \DateTimeImmutable('2026-02-02')));
+        $this->entityManager->persist(new HistoryEntry($this->uid('I8'), HistoryEntry::MEDIA, 'O5', HistoryAction::Added, null, ['Item 5'], new \DateTimeImmutable('2026-02-02')));
         $this->entityManager->flush();
         $render = fn (Person $person): string => $this->twig->render('@c975LGenealogy/person/_history.html.twig', ['person' => $person]);
         $html = $render($person);
@@ -180,7 +195,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringNotContainsString('<details', $html);
 
         foreach (['2026-03-01', '2026-03-02'] as $day) {
-            $this->entityManager->persist(new HistoryEntry('I8', 'name', null, HistoryAction::Changed, ['A'], ['B'], new \DateTimeImmutable($day)));
+            $this->entityManager->persist(new HistoryEntry($this->uid('I8'), 'name', null, HistoryAction::Changed, ['A'], ['B'], new \DateTimeImmutable($day)));
         }
         $this->entityManager->flush();
         $this->assertStringContainsString('<details', $render($person));
@@ -196,19 +211,18 @@ class MembersPagesTest extends TestCase
         $childless = $this->twig->render('@c975LGenealogy/person/_documents.html.twig', ['person' => $this->person('I3')]);
         $parentless = $this->twig->render('@c975LGenealogy/person/_documents.html.twig', ['person' => $this->person('I11')]);
 
-        $this->assertStringContainsString('href="/genealogy_chart_tree/I3/ascendants"', $childless);
-        $this->assertStringNotContainsString('/I3/descendants"', $childless);
-        $this->assertStringNotContainsString('/I3/sablier"', $childless);
-        $this->assertStringContainsString('href="/genealogy_chart_tree/I11/descendants"', $parentless);
-        $this->assertStringNotContainsString('/I11/ascendants"', $parentless);
-        $this->assertStringNotContainsString('/I11/sablier"', $parentless);
+        $this->assertStringContainsString('href="/genealogy_chart_tree/' . $this->uid('I3') . '/ascendants"', $childless);
+        $this->assertStringNotContainsString('/' . $this->uid('I3') . '/descendants"', $childless);
+        $this->assertStringNotContainsString('/' . $this->uid('I3') . '/sablier"', $childless);
+        $this->assertStringContainsString('href="/genealogy_chart_tree/' . $this->uid('I11') . '/descendants"', $parentless);
+        $this->assertStringNotContainsString('/' . $this->uid('I11') . '/ascendants"', $parentless);
+        $this->assertStringNotContainsString('/' . $this->uid('I11') . '/sablier"', $parentless);
     }
 
-    // The PDF to download first, the book leading and each dated once drawn, then what is seen on the site
+    // The PDF to download first, those of the application leading and each dated once drawn, then what is seen on the site, the pages of the application last
     public function testTheDocumentsOfASheetInTwoGroups(): void
     {
-        $book = sys_get_temp_dir() . '/c975l-genealogy-test-charts/book/I3-0123456789abcdef.pdf';
-        new Filesystem()->dumpFile($book, '%PDF');
+        $book = (string) new TestChartProvider(sys_get_temp_dir() . '/c975l-genealogy-test-charts')->path('item-1', $this->uid('I3'), true);
         new Filesystem()->touch($book, (int) mktime(20, 58, 0, 12, 8, 2026));
         try {
             $html = $this->twig->render('@c975LGenealogy/person/_documents.html.twig', ['person' => $this->person('I3')]);
@@ -216,7 +230,7 @@ class MembersPagesTest extends TestCase
             new Filesystem()->remove($book);
         }
 
-        $order = array_map(static fn (string $part): int | false => strpos($html, $part), ['PDF à télécharger', 'href="/genealogy_book/I3"', 'href="/genealogy_chart_wheel/I3"', 'href="/genealogy_ancestor_implexes/I3"', 'À voir sur le site', 'href="/genealogy_tree/I3"', 'href="/genealogy_wheel/I3"', 'href="/genealogy_tree_3d/I3"', 'href="/genealogy_ancestor_map/I3"']);
+        $order = array_map(static fn (string $part): int | false => strpos($html, $part), ['PDF à télécharger', 'href="/item_route/' . $this->uid('I3') . '"', 'href="/genealogy_chart_wheel/' . $this->uid('I3') . '"', 'href="/genealogy_ancestor_implexes/' . $this->uid('I3') . '"', 'À voir sur le site', 'href="/genealogy_tree/' . $this->uid('I3') . '"', 'href="/genealogy_wheel/' . $this->uid('I3') . '"', 'href="/genealogy_tree_3d/' . $this->uid('I3') . '"', 'href="/genealogy_ancestor_map/' . $this->uid('I3') . '"', 'href="/item-online/' . $this->uid('I3') . '"']);
         $this->assertNotContains(false, $order);
         $sorted = $order;
         sort($sorted);
@@ -248,11 +262,12 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('See <a href="https://example.org/help"', $html);
         $this->assertStringContainsString('<strong>Autres sources</strong>', $html);
         $this->assertStringNotContainsString('id="sources"', $html);
-        $this->assertStringContainsString('<a class="genealogy-citations__act" href="/genealogy_document/records/item-50.jpg">Parish register, Town archives · Act 9</a>', $html);
+        $this->assertStringContainsString('<a class="genealogy-citations__act" href="/genealogy_document/records/item-50.jpg">Act 9</a>', $html);
+        $this->assertStringNotContainsString('Parish register, Town archives · Act 9', $html);
         $this->assertStringNotContainsString('Transcribed on the act', $html);
         // A scan out of the folders has no page to hold its transcription, which stays on the sheet
         $this->assertStringContainsString('Kept on the sheet', $html);
-        $this->assertStringContainsString('Godfather : <a href="/genealogy_person/I12"', $html);
+        $this->assertStringContainsString('Godfather : <a href="/genealogy_person/' . $this->uid('I12') . '"', $html);
         $this->assertStringNotContainsString('Witness', $html);
         $this->assertStringContainsString('>example.com</a>', $html);
     }
@@ -271,9 +286,10 @@ class MembersPagesTest extends TestCase
 
         $tied = $render('I1', []);
         $this->assertStringContainsString('rattaché à la fiche de Louis MARTIN', $tied);
-        $this->assertStringContainsString('href="/genealogy_person/I1"', $tied);
-        $this->assertStringContainsString('href="/genealogy_tree/I1"', $tied);
+        $this->assertStringContainsString('href="/genealogy_person/' . $this->uid('I1') . '"', $tied);
+        $this->assertStringContainsString('href="/genealogy_tree/' . $this->uid('I1') . '"', $tied);
         $this->assertStringContainsString('href="?changer=1#ma-fiche"', $tied);
+        $this->assertStringContainsString('href="/item-me/' . $this->uid('I1') . '"', $tied);
         $this->assertStringContainsString('section-head', $tied);
         // Headless on its own page, whose title already names it
         $this->assertStringNotContainsString('section-head', $render('I1', [], true, true));
@@ -282,7 +298,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('data-model="debounce(300)|query"', $unlinked);
         $this->assertStringContainsString('name="qui"', $unlinked);
         $this->assertStringContainsString('action="/genealogy_claim/"', $unlinked);
-        $this->assertStringContainsString('value="I8"', $unlinked);
+        $this->assertStringContainsString('value="' . $this->uid('I8') . '"', $unlinked);
         $this->assertStringContainsString('value="token-genealogy_claim"', $unlinked);
         $this->assertStringContainsString('administrateur', $unlinked);
         $this->assertStringContainsString('<a href="/contact">', $unlinked);
@@ -300,7 +316,7 @@ class MembersPagesTest extends TestCase
         $html = TestTwig::create(null, $this->entityManager)->render('@c975LGenealogy/reliability/reliability.html.twig', ['person' => $this->person('I1')]);
 
         $this->assertStringContainsString('id="generation-2"', $html);
-        $this->assertStringContainsString('/genealogy_person/I6', $html);
+        $this->assertStringContainsString('/genealogy_person/' . $this->uid('I6'), $html);
         $this->assertStringContainsString('Dates à vérifier', $html);
     }
 
@@ -312,28 +328,29 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('Julie MARTIN est la tante de Hugo MARTIN.', $html);
         $this->assertStringContainsString('Degré de parenté en droit civil : 3', $html);
         $this->assertStringContainsString('La lignée de Hugo MARTIN', $html);
-        $this->assertStringContainsString('href="/genealogy_person/I6"', $html);
-        $this->assertStringContainsString('action="/genealogy_kinship/I5"', $html);
+        $this->assertStringContainsString('href="/genealogy_person/' . $this->uid('I6') . '"', $html);
+        $this->assertStringContainsString('action="/genealogy_kinship/' . $this->uid('I5') . '"', $html);
 
         $unrelated = $this->twig->render('@c975LGenealogy/lineage/kinship.html.twig', ['person' => $this->person('I2'), 'other' => $this->person('I7'), 'query' => '']);
         $this->assertStringContainsString('aucun lien de sang entre Claire BERNARD et Anne PETIT', $unrelated);
 
         $choosing = $this->twig->render('@c975LGenealogy/lineage/kinship.html.twig', ['person' => $this->person('I5'), 'other' => null, 'query' => 'petit']);
         $this->assertStringNotContainsString('genealogy-kinship__tie', $choosing);
-        $this->assertStringContainsString('href="/genealogy_kinship/I5/I7"', $choosing);
+        $this->assertStringContainsString('href="/genealogy_kinship/' . $this->uid('I5') . '/' . $this->uid('I7') . '"', $choosing);
     }
 
     // The unions of relatives: a section per union with its tie, half when it goes through one ancestor only, its drawing with the PDF to download and the records proving each link; a sentence when there is none
     public function testTheUnionsOfRelatives(): void
     {
-        $html = TestTwig::create(null, $this->kinshipTree())->render('@c975LGenealogy/lineage/implexes.html.twig');
+        $tree = $this->kinshipTree();
+        $html = TestTwig::create(null, $tree)->render('@c975LGenealogy/lineage/implexes.html.twig');
 
         $this->assertSame(2, substr_count($html, 'Item EIGHT est le cousin germain de'));
         $this->assertSame(1, substr_count($html, 'Demi-parenté'));
         $this->assertStringContainsString('01/01/1900', $html);
         $this->assertSame(2, substr_count($html, '<svg class="genealogy-implex__drawing"'));
-        $this->assertStringContainsString('href="/genealogy_implex_pdf/F8" target="_blank"', $html);
-        $this->assertStringContainsString('href="https://example.test/genealogy_person/I1"', $html);
+        $this->assertStringContainsString('href="/genealogy_implex_pdf/' . TestEntityManager::uidOf($tree, 'F8') . '" target="_blank"', $html);
+        $this->assertStringContainsString('href="https://example.test/genealogy_person/' . TestEntityManager::uidOf($tree, 'I1') . '"', $html);
         $this->assertStringContainsString('Naissance de Item FIFTEEN, fille de Item SIX et de Item SIXTEEN', $html);
         $this->assertStringContainsString('Mariage de Item EIGHT et de Item FIFTEEN, 01/01/1900 :', $html);
         $this->assertStringContainsString('acte à trouver', $html);
@@ -354,7 +371,7 @@ class MembersPagesTest extends TestCase
         $twig->addGlobal('test_me', $people->findOneBy(['xref' => 'I1']));
         $ancestor = $twig->render('@c975LGenealogy/lineage/implexes.html.twig');
         $this->assertStringContainsString('Votre lien avec Item FIFTEEN : ', $ancestor);
-        $this->assertStringContainsString('<a href="/genealogy_kinship/I15">voir le chemin</a>', $ancestor);
+        $this->assertStringContainsString('<a href="/genealogy_kinship/' . TestEntityManager::uidOf($tree, 'I15') . '">voir le chemin</a>', $ancestor);
         $this->assertSame(2, substr_count($ancestor, 'Votre lien avec Item EIGHT : '));
 
         $twig->addGlobal('test_me', $people->findOneBy(['xref' => 'I8']));
@@ -386,12 +403,11 @@ class MembersPagesTest extends TestCase
     {
         $this->twig->addGlobal('test_me', $this->person('I1'));
 
-        $this->assertStringContainsString('href="/genealogy_ancestor_implexes/I1"', $this->twig->render('@c975LGenealogy/lineage/implexes.html.twig'));
+        $this->assertStringContainsString('href="/genealogy_ancestor_implexes/' . $this->uid('I1') . '"', $this->twig->render('@c975LGenealogy/lineage/implexes.html.twig'));
         $this->twig->addGlobal('test_me', $this->person('I2'));
         $this->assertStringNotContainsString('genealogy_ancestor_implexes', $this->twig->render('@c975LGenealogy/lineage/implexes.html.twig'));
     }
 
-    // The statistics under their title on « Explore »: the figures, the tables by century and the names most borne
     public function testTheStatistics(): void
     {
         $html = $this->twig->render('@c975LGenealogy/directory/explore.html.twig', ['letters' => ['M'], 'places' => [], 'placeLetters' => []]);
@@ -442,7 +458,7 @@ class MembersPagesTest extends TestCase
         $month = $render();
         $this->assertStringContainsString('avril 2026', $month);
         $this->assertStringContainsString('genealogy-agenda__day--today', $month);
-        $this->assertStringContainsString('<a href="/genealogy_person/I8">', $month);
+        $this->assertStringContainsString('<a href="/genealogy_person/' . $this->uid('I8') . '">', $month);
         $this->assertStringContainsString('value="https://example.test/agenda/token-1.ics"', $month);
         $this->assertStringNotContainsString('vue=', $month);
         $this->assertStringContainsString('genealogy-agenda__legend', $month);
@@ -475,8 +491,8 @@ class MembersPagesTest extends TestCase
     {
         $person = $this->person('I8');
         $records = [
-            ['key' => 'I8:birth', 'kind' => 'birth', 'number' => 4, 'xref' => 'I8', 'people' => [$person], 'event' => $person->getEvents()->first() ?: null, 'generation' => 3, 'tie' => ['relation' => 'grandparent', 'parameters' => []]],
-            ['key' => 'F1:marriage', 'kind' => 'marriage', 'number' => 4, 'xref' => 'F1', 'people' => [$person, $this->person('I9')], 'event' => null, 'generation' => 3, 'tie' => ['relation' => 'grandparent', 'parameters' => []]],
+            ['key' => $this->uid('I8') . ':birth', 'kind' => 'birth', 'number' => 4, 'uid' => $this->uid('I8'), 'people' => [$person], 'event' => $person->getEvents()->first() ?: null, 'generation' => 3, 'tie' => ['relation' => 'grandparent', 'parameters' => []]],
+            ['key' => $this->uid('F1') . ':marriage', 'kind' => 'marriage', 'number' => 4, 'uid' => $this->uid('F1'), 'people' => [$person, $this->person('I9')], 'event' => null, 'generation' => 3, 'tie' => ['relation' => 'grandparent', 'parameters' => []]],
         ];
         $granted = ['IS_AUTHENTICATED' => true, 'ROLE_EDITOR' => true];
         $this->twig->addFunction(new TwigFunction('is_granted', static function (string $role) use (&$granted): bool {
@@ -492,8 +508,8 @@ class MembersPagesTest extends TestCase
         $this->assertStringNotContainsString('Génération', $block);
         $this->assertStringContainsString('<article class="card box-shadow genealogy-missing__record">', $block);
         $this->assertStringNotContainsString('Archives', $block);
-        $this->assertStringContainsString('href="/genealogy_missing_source_tell/I8/birth"', $block);
-        $this->assertSame(2, substr_count($block, 'href="/genealogy_kinship/I8"'));
+        $this->assertStringContainsString('href="/genealogy_missing_source_tell/' . $this->uid('I8') . '/birth"', $block);
+        $this->assertSame(2, substr_count($block, 'href="/genealogy_kinship/' . $this->uid('I8') . '"'));
         $this->assertStringContainsString('<p class="genealogy-missing__tie">Votre lien :', $block);
         $this->assertStringContainsString('<a class="genealogy-missing__all" href="/genealogy_missing_sources/">', $block);
         $this->assertStringContainsString('<span class="card-header__title">' . htmlspecialchars($person->getFullName() . ' & ' . $this->person('I9')->getFullName()) . '</span>', $block);

@@ -63,8 +63,7 @@
   --genealogy-sign: "\2726";
 }
 
-.genealogy-life__events,
-.genealogy-life__legend {
+.genealogy-life__events {
   padding: 0;
   list-style: none;
 }
@@ -76,21 +75,7 @@
   padding-inline-start: 2em;
 }
 
-.genealogy-life__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4em 1.2em;
-  margin: 0 0 1em;
-  font-size: 0.9em;
-}
-
-.genealogy-life__legend .genealogy-event {
-  border-inline-start: 0;
-  padding-inline-start: 0;
-}
-
-.genealogy-life__events .genealogy-event::before,
-.genealogy-life__legend .genealogy-event::before {
+.genealogy-life__events .genealogy-event::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -102,37 +87,38 @@
   font-size: 0.85em;
   line-height: 1;
   content: var(--genealogy-sign, none);
-}
-
-.genealogy-life__events .genealogy-event::before {
   position: absolute;
   inset-inline-start: 0;
   top: 0.1em;
 }
 
-.genealogy-life__legend .genealogy-event::before {
-  margin-inline-end: 0.35em;
-  vertical-align: middle;
-}
-
 .genealogy-history__days {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0 0.8em;
   margin: 0;
 }
 
 .genealogy-history__days dt {
-  grid-column: 1;
   margin-top: 0.8em;
   font-weight: bold;
   white-space: nowrap;
 }
 
 .genealogy-history__days dd {
-  grid-column: 2;
+  margin-inline-start: 0;
 }
 
+@media (min-width: 621px) {
+  .genealogy-history__days {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 0.8em;
+  }
+  .genealogy-history__days dt {
+    grid-column: 1;
+  }
+  .genealogy-history__days dd {
+    grid-column: 2;
+  }
+}
 .genealogy-history__days dt + dd {
   margin-top: 0.8em;
 }
@@ -161,12 +147,16 @@
 }
 
 .genealogy-history__day {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0 0.8em;
   margin-top: 0.8em;
 }
 
+@media (min-width: 621px) {
+  .genealogy-history__day {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 0.8em;
+  }
+}
 .genealogy-history__date {
   margin: 0.2em 0 0;
   white-space: nowrap;
@@ -280,6 +270,10 @@
 
 .genealogy-people__title {
   text-align: start;
+}
+
+.genealogy-people__union {
+  margin: 0 0 0.6em;
 }
 
 .genealogy-people__years {
@@ -417,7 +411,7 @@
 
 .genealogy-chart__scroll {
   box-sizing: border-box;
-  max-height: var(--genealogy-chart-height, 70vh);
+  max-height: var(--genealogy-chart-height, calc(100dvh - 4em));
   overflow: auto;
   margin: 1em calc(50% - 50vw) 0;
   padding-inline: clamp(8px, 2vw, 24px);
@@ -425,6 +419,11 @@
   touch-action: pan-x pan-y;
 }
 
+@media (min-height: 500px) {
+  .genealogy-chart__scroll {
+    max-height: var(--genealogy-chart-height, 70vh);
+  }
+}
 .genealogy-chart__scroll--dragging {
   cursor: grabbing;
   user-select: none;
@@ -446,17 +445,8 @@
 }
 
 .genealogy-chart__person rect {
-  fill: color-mix(in srgb, var(--text) 6%, var(--background));
-  stroke: color-mix(in srgb, var(--text) 30%, var(--background));
+  stroke: #666;
   stroke-width: 1;
-}
-
-.genealogy-chart__person--m rect {
-  fill: color-mix(in srgb, var(--genealogy-male) 14%, var(--background));
-}
-
-.genealogy-chart__person--f rect {
-  fill: color-mix(in srgb, var(--genealogy-female) 12%, var(--background));
 }
 
 .genealogy-chart__person--root rect {
@@ -471,7 +461,7 @@
 }
 
 .genealogy-chart__person text {
-  fill: var(--text);
+  fill: #222;
   font-size: 12px;
   text-anchor: middle;
 }
@@ -482,7 +472,7 @@
 
 .genealogy-chart__person .genealogy-chart__years {
   font-size: 11px;
-  fill: color-mix(in srgb, var(--text) 75%, var(--background));
+  fill: #555;
 }
 
 .genealogy-chart__arrow {

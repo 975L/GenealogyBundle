@@ -8,11 +8,12 @@
         {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_siblings'|trans, people: circle.siblings}) }}
         {% for union in circle.unions %}
             <div class="genealogy-people">
-                <h3 class="genealogy-people__title">
-                    {{ 'label.genealogy_union'|trans }}
-                    {% if union.spouse %}{{ component('c975LGenealogy:Person:Name', {person: union.spouse}) }}{% endif %}
+                {# The spouse named alone in the title, their dates and those of the union on a line of their own, a title being read in the display font #}
+                <h3 class="genealogy-people__title">{{ 'label.genealogy_union'|trans }}{% if union.spouse %} <a href="{{ path('genealogy_person', {uid: union.spouse.uid}) }}">{{ union.spouse.fullName }}</a>{% endif %}</h3>
+                <p class="genealogy-people__union">
+                    {% if union.spouse %}<span class="genealogy-people__years">{{ union.spouse|genealogy_details }}</span>{% endif %}
                     {{ component('c975LGenealogy:Union:Dates', {family: union.family}) }}
-                </h3>
+                </p>
                 {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_children'|trans, people: union.family.children}) }}
             </div>
         {% endfor %}

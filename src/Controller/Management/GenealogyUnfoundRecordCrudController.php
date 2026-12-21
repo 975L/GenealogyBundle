@@ -47,7 +47,7 @@ class GenealogyUnfoundRecordCrudController extends AbstractCrudController
             ->setEntityLabelInPlural(t('label.genealogy_unfound_records', [], 'genealogy'))
             ->setEntityPermission($this->roleNeeded())
             ->setDefaultSort(['createdAt' => 'DESC', 'id' => 'DESC'])
-            ->setSearchFields(['label', 'xref', 'note'])
+            ->setSearchFields(['label', 'uid', 'note'])
             ->setHelp(Crud::PAGE_INDEX, t('label.info_genealogy_unfound_records', [], 'genealogy'))
             ->showEntityActionsInlined();
     }
@@ -69,7 +69,7 @@ class GenealogyUnfoundRecordCrudController extends AbstractCrudController
     {
         yield TextField::new('label', t('label.genealogy_unfound_record', [], 'genealogy'))
             ->setFormTypeOption('disabled', true);
-        yield TextField::new('xref', t('label.genealogy_fact_xref', [], 'genealogy'))
+        yield TextField::new('uid', t('label.genealogy_fact_xref', [], 'genealogy'))
             ->setFormTypeOption('disabled', true);
         yield DateTimeField::new('createdAt', t('label.genealogy_unfound_record_date', [], 'genealogy'))
             ->hideOnForm();

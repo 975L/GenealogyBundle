@@ -39,6 +39,8 @@ class GenealogyExtensionTest extends TestCase
         yield 'range' => ['BET 1895 AND 1900', 'entre 1895 et 1900'];
         yield 'open range' => ['FROM 1949', 'à partir de 1949'];
         yield 'period' => ['FROM 1949 TO 1951', 'de 1949 à 1951'];
+        yield 'period from a day' => ['FROM 8 JAN 1851 TO 1863', 'du 8 janvier 1851 à 1863'];
+        yield 'open period from a day' => ['FROM 8 JAN 1851', 'à partir du 8 janvier 1851'];
         yield 'before the Gregorian reform' => ['1 JAN 1500', '1 janvier 1500'];
         yield 'within the ten days skipped' => ['10 OCT 1582', '10 octobre 1582'];
         yield 'french calendar' => ['@#DFRENCH R@ 3 BRUM 12', '@#DFRENCH R@ 3 BRUM 12'];

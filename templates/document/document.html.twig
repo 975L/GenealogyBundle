@@ -23,6 +23,11 @@
                 {% endif %}
                 <p>{{ file.extension|upper }} · {{ file.size|genealogy_file_size }}</p>
                 {{ include('@c975LGenealogy/person/_people.html.twig', {title: 'label.genealogy_document_people'|trans, people: people}) }}
+                {# The source citing the act, whole, and the addresses it holds, the sheets naming it by a short link to this page #}
+                {% if cited %}
+                    {% set name = genealogy_citation_name(cited.citation, cited.source) %}
+                    <p class="genealogy-document__source">{{ name }}{% for url in genealogy_citation_urls(cited.citation, cited.source) %}{% if name or not loop.first %} · {% endif %}<a href="{{ url }}" rel="noreferrer noopener" target="_blank">{{ url|split('/')[2]|default(url) }}</a>{% endfor %}</p>
+                {% endif %}
                 {% if transcription %}
                     <h3>{{ 'label.genealogy_transcription'|trans }}</h3>
                     <p class="genealogy-document__transcription">{{ transcription|linkify|nl2br }}</p>

@@ -1,5 +1,30 @@
 [
     {
+        "date": "2026-12-21",
+        "description": [
+            {
+                "en": "Genealogy: lighter sheets. A source with its scan is named by its act alone, its full reference and links being on the page of the act; the events legend is gone; the union title reads better; the history tells each document once and puts its dates above on a phone. On a phone held in landscape, the interactive tree and wheel fill the screen and open on the person, their parents above and their children below.",
+                "fr": "Généalogie : fiches allégées. Une source avec son scan est nommée par son seul acte, sa référence complète et ses liens étant sur la page de l'acte ; la légende des événements disparaît ; le titre d'union se lit mieux ; l'historique ne cite plus deux fois un même document et place ses dates au-dessus sur téléphone. Sur un téléphone en paysage, l'arbre interactif et la roue occupent l'écran et s'ouvrent sur la personne, ses parents au-dessus et ses enfants en dessous.",
+                "es": "Genealogía: fichas más ligeras. Una fuente con su escaneo se nombra solo por su acta, con su referencia completa y sus enlaces en la página del acta; la leyenda de los eventos desaparece; el título de unión se lee mejor; el historial ya no cita dos veces un mismo documento y pone sus fechas encima en el móvil. En un móvil en horizontal, el árbol interactivo y la rueda ocupan la pantalla y se abren sobre la persona, sus padres encima y sus hijos debajo."
+            },
+            {
+                "en": "Genealogy: members can report a problem at the foot of a sheet (a wrong date, a mixed-up relative). With the site's reports switched on, their messages arrive in « Reports »; close the « Sheet of a person in the tree » kind on « Report settings » to remove it.",
+                "fr": "Généalogie : les membres peuvent signaler un problème au pied d'une fiche (date erronée, parent confondu). Les signalements du site étant activés, leurs messages arrivent dans « Signalements » ; fermez le type « Fiche d'une personne de l'arbre » dans « Réglages des signalements » pour le retirer.",
+                "es": "Genealogía: los miembros pueden informar de un problema al pie de una ficha (una fecha errónea, un pariente confundido). Con los avisos del sitio activados, sus mensajes llegan a «Avisos de problemas»; cierre el tipo « Ficha de una persona del árbol » en «Ajustes de los avisos» para quitarlo."
+            },
+            {
+                "en": "Genealogy: the wheel, the interactive and printed trees and the 3D tree share the same colours: one per great-grandparent for the ancestors, one per child for the descendants, and every PDF is lighter.",
+                "fr": "Généalogie : la roue, les arbres interactifs et imprimés et l'arbre en 3D partagent les mêmes couleurs : une par arrière-grand-parent pour les ancêtres, une par enfant pour les descendants, et chaque PDF est plus léger.",
+                "es": "Genealogía: la rueda, los árboles interactivos e impresos y el árbol en 3D comparten los mismos colores: uno por bisabuelo para los antepasados, uno por hijo para los descendientes, y cada PDF es más ligero."
+            },
+            {
+                "en": "Genealogy: everyone keeps the same address from one import to the next, even when the genealogy software numbers the tree again; former links still lead to them. When an import is unsure two records are the same person, it lists them under « To check » on the GEDCOM screen, where you answer same person or two different people (also through the AI assistant).",
+                "fr": "Généalogie : chacun garde la même adresse d'un import à l'autre, même quand le logiciel de généalogie renumérote l'arbre ; les anciens liens y mènent toujours. Quand un import n'est pas sûr que deux fiches soient la même personne, il les liste sous « À vérifier » sur l'écran GEDCOM, où vous répondez même personne ou deux personnes (aussi par l'assistant IA).",
+                "es": "Genealogía: cada persona conserva la misma dirección de una importación a otra, incluso cuando el programa de genealogía renumera el árbol; los enlaces antiguos siguen llevando a ella. Cuando una importación no está segura de que dos fichas sean la misma persona, las lista en « Por verificar » en la pantalla GEDCOM, donde responde misma persona o dos personas (también con el asistente IA)."
+            }
+        ]
+    },
+    {
         "date": "2026-12-19",
         "description": [
             {

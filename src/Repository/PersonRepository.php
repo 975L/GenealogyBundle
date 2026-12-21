@@ -29,7 +29,13 @@ class PersonRepository extends ServiceEntityRepository
         return $this->findOneBy(['xref' => $xref]);
     }
 
-    // Every person as a choice, written as everywhere else, "Louis MARTIN (31/01/1970 – 2044 · I0001)" => "I0001", $trans writing the qualifiers of the dates, by surname then given names
+    // The person of this uid, or of this id in the file for a link or an agent still giving one
+    public function findOneByUidOrXref(string $id): ?Person
+    {
+        return $this->findOneBy([Person::isUid($id) ? 'uid' : 'xref' => $id]);
+    }
+
+    // Every person as a choice, written as everywhere else, "Louis MARTIN (31/01/1970 – 2044 · I0001)" => its uid, $trans writing the qualifiers of the dates, by surname then given names
     /**
      * @param \Closure(string, array<string, int|string>): string $trans
      *
@@ -39,7 +45,7 @@ class PersonRepository extends ServiceEntityRepository
     {
         $choices = [];
         foreach ($this->findBy([], ['surname' => \SortDirection::Ascending, 'givenNames' => \SortDirection::Ascending]) as $person) {
-            $choices[sprintf('%s (%s)', $person->getFullName(), EventActs::details($person, $trans))] = $person->getXref();
+            $choices[sprintf('%s (%s)', $person->getFullName(), EventActs::details($person, $trans))] = $person->getUid();
         }
 
         return $choices;

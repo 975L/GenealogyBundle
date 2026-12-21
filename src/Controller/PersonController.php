@@ -39,14 +39,14 @@ class PersonController extends AbstractController
 
     // A person's sheet: their life, their notes, the sources they are read in, their links and associations, and their close family
     #[Route(
-        path: '/personne/{xref}',
+        path: '/personne/{uid}',
         name: 'genealogy_person',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function person(SheetReferences $sheetReferences, string $xref): Response
+    public function person(SheetReferences $sheetReferences, string $uid): Response
     {
-        $person = $this->personRepository->findOneByXref($xref);
+        $person = $this->personRepository->findOneBy(['uid' => $uid]);
         if (!$person instanceof Person) {
             throw $this->createNotFoundException('Person not found');
         }
@@ -70,9 +70,9 @@ class PersonController extends AbstractController
     public function mySheet(Request $request, AccountRepository $accountRepository): Response
     {
         $user = $this->getUser();
-        $xref = $user instanceof UserInterface && null !== $user->getId() ? $accountRepository->findXrefOf((int) $user->getId()) : null;
-        if (null !== $xref && !$request->query->getBoolean('changer')) {
-            return $this->redirectToRoute('genealogy_person', ['xref' => $xref]);
+        $uid = $user instanceof UserInterface && null !== $user->getId() ? $accountRepository->findUidOf((int) $user->getId()) : null;
+        if (null !== $uid && !$request->query->getBoolean('changer')) {
+            return $this->redirectToRoute('genealogy_person', ['uid' => $uid]);
         }
 
         return $this->render('@c975LGenealogy/person/my_sheet.html.twig');
@@ -87,15 +87,15 @@ class PersonController extends AbstractController
     public function claim(Request $request): Response
     {
         $user = $this->getUser();
-        $xref = $request->request->getString('xref');
-        if (!$this->isCsrfTokenValid('genealogy_claim', $request->request->getString('_token')) || !$user instanceof UserInterface || null === $user->getId() || !$this->personRepository->findOneByXref($xref) instanceof Person) {
+        $uid = $request->request->getString('uid');
+        if (!$this->isCsrfTokenValid('genealogy_claim', $request->request->getString('_token')) || !$user instanceof UserInterface || null === $user->getId() || !$this->personRepository->findOneBy(['uid' => $uid]) instanceof Person) {
             return $this->redirectToRoute('genealogy_my_sheet');
         }
 
         $account = $this->entityManager->getRepository(Account::class)->findOneBy(['userId' => $user->getId()]) ?? new Account()->setUserId((int) $user->getId());
-        $this->entityManager->persist($account->setXref($xref));
+        $this->entityManager->persist($account->setUid($uid));
         $this->entityManager->flush();
 
-        return $this->redirectToRoute('genealogy_person', ['xref' => $xref]);
+        return $this->redirectToRoute('genealogy_person', ['uid' => $uid]);
     }
 }

@@ -17,7 +17,6 @@ use c975L\GenealogyBundle\Controller\Management\GedcomController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyAccountCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyFactCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyNewsCrudController;
-use c975L\UiBundle\Controller\Management\SharedBlockCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -42,7 +41,6 @@ class GenealogyGuidedProjectProvider extends AbstractGuidedProjectProvider
             $this->inviteProject(),
             $this->factProject(),
             $this->newsProject(),
-            $this->bookCoverProject(),
             $this->prepareProject(),
         ];
     }
@@ -66,7 +64,7 @@ class GenealogyGuidedProjectProvider extends AbstractGuidedProjectProvider
         return self::project('genealogy_account', 13020, (string) $this->configService->get('site-role-admin'), [
             ['key' => 'open', 'url' => $url],
             ['key' => 'user', 'highlight' => '#Account_userId + .ts-wrapper'],
-            ['key' => 'person', 'highlight' => '#Account_xref + .ts-wrapper'],
+            ['key' => 'person', 'highlight' => '#Account_uid + .ts-wrapper'],
             ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
         ]);
     }
@@ -92,7 +90,7 @@ class GenealogyGuidedProjectProvider extends AbstractGuidedProjectProvider
         return self::project('genealogy_fact', 13030, (string) $this->configService->get('site-role-editor'), [
             ['key' => 'open', 'url' => $url],
             ['key' => 'person', 'highlight' => '#Fact_person'],
-            ['key' => 'xref', 'highlight' => '#Fact_xref + .ts-wrapper'],
+            ['key' => 'xref', 'highlight' => '#Fact_uid + .ts-wrapper'],
             ['key' => 'content', 'highlight' => '#Fact_content'],
             ['key' => 'hidden', 'highlight' => '#Fact_hidden'],
             ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
@@ -109,21 +107,6 @@ class GenealogyGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'content', 'highlight' => '#NewsItem_content'],
             ['key' => 'url', 'highlight' => '#NewsItem_url'],
             ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
-        ]);
-    }
-
-    // Composing the cover of the books as the shared block they read, whose name sets its slug once and for all
-    private function bookCoverProject(): array
-    {
-        $url = $this->adminUrlGenerator->unsetAll()->setController(SharedBlockCrudController::class)->setAction(Action::NEW)->generateUrl();
-
-        return self::project('genealogy_book_cover', 13050, (string) $this->configService->get('site-role-editor'), [
-            ['key' => 'open', 'url' => $url],
-            ['key' => 'name', 'highlight' => '#SharedBlock_name'],
-            // The shared block's own collection, as UiBundle's shared block project points it
-            ['key' => 'blocks', 'highlight' => '[data-ui-sort-group="block"]:not([data-ui-move-target])'],
-            ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
-            ['key' => 'done'],
         ]);
     }
 

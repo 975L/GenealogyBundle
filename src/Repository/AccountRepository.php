@@ -22,9 +22,9 @@ class AccountRepository extends ServiceEntityRepository
         parent::__construct($registry, Account::class);
     }
 
-    // The id in the tree of the person an account is, null for an account not tied yet
-    public function findXrefOf(int $userId): ?string
+    // The uid of the person an account is, null for an account not tied yet
+    public function findUidOf(int $userId): ?string
     {
-        return $this->findOneBy(['userId' => $userId])?->getXref();
+        return $this->findOneBy(['userId' => $userId])?->getUid();
     }
 }

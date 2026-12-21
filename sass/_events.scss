@@ -58,9 +58,8 @@
     --genealogy-sign: "\2726";
 }
 
-// The life on a sheet: each event behind its sign in a disc of its colour, the legend naming the families shown
-.genealogy-life__events,
-.genealogy-life__legend {
+// The life on a sheet: each event behind its sign in a disc of its colour
+.genealogy-life__events {
     padding: 0;
     list-style: none;
 }
@@ -72,21 +71,7 @@
     padding-inline-start: 2em;
 }
 
-.genealogy-life__legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4em 1.2em;
-    margin: 0 0 1em;
-    font-size: 0.9em;
-}
-
-.genealogy-life__legend .genealogy-event {
-    border-inline-start: 0;
-    padding-inline-start: 0;
-}
-
-.genealogy-life__events .genealogy-event::before,
-.genealogy-life__legend .genealogy-event::before {
+.genealogy-life__events .genealogy-event::before {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -98,15 +83,8 @@
     font-size: 0.85em;
     line-height: 1;
     content: var(--genealogy-sign, none);
-}
-
-.genealogy-life__events .genealogy-event::before {
     position: absolute;
     inset-inline-start: 0;
     top: 0.1em;
 }
 
-.genealogy-life__legend .genealogy-event::before {
-    margin-inline-end: 0.35em;
-    vertical-align: middle;
-}

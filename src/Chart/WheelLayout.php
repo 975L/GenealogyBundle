@@ -12,7 +12,6 @@ namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
-use c975L\GenealogyBundle\Enum\Sex;
 use c975L\GenealogyBundle\Service\EventActs;
 
 // The ancestor wheel at print size, in millimetres around its centre: each ancestor's angle follows the branches known above them, the farther ones counting less so that thin early branches keep room for their names, and each grandparent's branch has its hue
@@ -32,9 +31,6 @@ final readonly class WheelLayout
     // What stands in a line for the tick of the birth and of the death until it is placed, counted one size wide
     private const string BIRTH_TICK = "\x01";
     private const string DEATH_TICK = "\x02";
-
-    // The hue of each grandparent's branch, by Sosa number
-    public const array HUES = [4 => 205, 5 => 140, 6 => 30, 7 => 330];
 
     // Width of the borders between the parents', the grandparents' and the great-grandparents' branches
     private const array BORDER_WIDTHS = [2 => 1.6, 3 => 1.0, 4 => 0.5];
@@ -69,38 +65,6 @@ final readonly class WheelLayout
         }
 
         return new self($cells, self::borders($tree, $radii, $spans), self::extent($cells));
-    }
-
-    // The color of an ancestor: grey for the person and the parents, then their grandparent's hue, lighter outwards, a shade apart for men and women
-    /** @return list<float> */
-    public static function color(int $number, Sex $sex): array
-    {
-        $generation = AncestorTree::generation($number);
-        if ($generation < 3) {
-            return 1 === $generation ? [0.933, 0.933, 0.933] : [0.863, 0.863, 0.863];
-        }
-
-        return self::hsl(self::HUES[$number >> ($generation - 3)], Sex::Male === $sex ? 0.45 : 0.30, min(0.92, 0.70 + 0.02 * $generation));
-    }
-
-    // Red, green and blue between 0 and 1 from a hue in degrees, a saturation and a lightness
-    /** @return list<float> */
-    public static function hsl(float $hue, float $saturation, float $lightness): array
-    {
-        $chroma = (1 - abs(2 * $lightness - 1)) * $saturation;
-        $sector = $hue / 60;
-        $second = $chroma * (1 - abs(fmod($sector, 2) - 1));
-        $rgb = match ((int) $sector % 6) {
-            0 => [$chroma, $second, 0.0],
-            1 => [$second, $chroma, 0.0],
-            2 => [0.0, $chroma, $second],
-            3 => [0.0, $second, $chroma],
-            4 => [$second, 0.0, $chroma],
-            default => [$chroma, 0.0, $second],
-        };
-        $light = $lightness - $chroma / 2;
-
-        return array_map(static fn (float $value): float => round($value + $light, 3), $rgb);
     }
 
     // Each ancestor counts for one, plus their parents' weight lessened by the decay
@@ -154,7 +118,7 @@ final readonly class WheelLayout
         [$from, $to] = $span;
         $inner = $radii[$generation - 1];
         $outer = $radii[$generation];
-        $rgb = self::color($number, $person->getSex());
+        $rgb = BranchPalette::ancestor($number, $person->getSex());
         $texts = match (true) {
             1 === $generation => self::centreTexts($person, $outer, $xref, $dates),
             ($outer + $inner) / 2 * ($to - $from) > ($outer - $inner) * 1.3 => self::acrossTexts($number, $person, $inner, $outer, [$from, $to], $xref, $dates),

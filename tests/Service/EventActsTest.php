@@ -22,6 +22,8 @@ use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Gedcom\GedcomDate;
 use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
+use c975L\GenealogyBundle\Tests\Fixtures\PdfText;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -94,9 +96,9 @@ class EventActsTest extends TestCase
         $this->assertSame(['act' => 'https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg'], $john['lines'][1]['parts'][0]);
         $this->assertSame('× 01/07/2000 – 22/10/2005', $john['lines'][2]['text']);
 
-        $pdf = TestTwig::treePdf($this->entityManager)->poster(TreeLayout::ANCESTORS, $this->person('I0003'), $this->tree);
+        $pdf = PdfText::of(TestTwig::treePdf($this->entityManager)->poster(TreeLayout::ANCESTORS, $this->person('I0003'), $this->tree));
         $this->assertStringContainsString('/URI (https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg)', $pdf);
-        $this->assertStringContainsString('/URI (https://example.test/genealogy_person/I0001)', $pdf);
+        $this->assertStringContainsString('/URI (https://example.test/genealogy_person/' . TestEntityManager::uidOf($this->entityManager, 'I0001') . ')', $pdf);
     }
 
     // The wheel ticks the same dates, on the page as in print, the tick beside its date in a line turned like it
@@ -117,7 +119,7 @@ class EventActsTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/[\x00-\x1f]/', implode('', array_map(static fn ($cell): string => implode('', array_column($cell->texts, 'text')), $cells)));
         $this->assertSame([], array_merge([], ...array_column(WheelLayout::of(AncestorTree::of($lucy), self::trans())->cells, 'ticks')));
 
-        $this->assertStringContainsString('/URI (https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg)', TestTwig::wheelPdf($this->entityManager)->poster($lucy));
+        $this->assertStringContainsString('/URI (https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg)', PdfText::of(TestTwig::wheelPdf($this->entityManager)->poster($lucy)));
         $html = TestTwig::create(null, $this->entityManager)->render('@c975LGenealogy/tree/wheel.html.twig', ['person' => $lucy, 'ancestors' => AncestorTree::of($lucy)->people, 'tree' => AncestorTree::of($lucy), 'wheel' => WheelLayout::of(AncestorTree::of($lucy), self::trans(), $this->acts()->url(...))]);
         $this->assertStringContainsString('<a href="/genealogy_document/records/Sample-Birth-Copy.jpg" class="genealogy-wheel__act"', $html);
     }

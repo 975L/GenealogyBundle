@@ -14,14 +14,17 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\HistoryAction;
+use c975L\GenealogyBundle\Event\TreeImportedEvent;
 use c975L\GenealogyBundle\Gedcom\GedzipReader;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
+use c975L\GenealogyBundle\Service\TreeHistory;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
 use c975L\GenealogyBundle\Tests\Fixtures\TestImporter;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -30,6 +33,7 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 #[RequiresPhpExtension('pdo_sqlite')]
 class GedcomStoreTest extends TestCase
@@ -42,6 +46,8 @@ class GedcomStoreTest extends TestCase
 
     private GedcomStore $store;
 
+    private TagAwareCacheInterface $cache;
+
     /** @var list<list<string>> */
     private array $invalidated = [];
 
@@ -49,8 +55,6 @@ class GedcomStoreTest extends TestCase
     {
         $this->folder = sys_get_temp_dir() . '/genealogy-' . bin2hex(random_bytes(4));
         $this->entityManager = TestEntityManager::create();
-        $configService = $this->createStub(ConfigServiceInterface::class);
-        $configService->method('get')->willReturn('Medias');
         $this->lockFactory = new LockFactory(new InMemoryStore());
         $cache = $this->createStub(TagAwareCacheInterface::class);
         $cache->method('invalidateTags')->willReturnCallback(function (array $tags): bool {
@@ -58,7 +62,27 @@ class GedcomStoreTest extends TestCase
 
             return true;
         });
-        $this->store = new GedcomStore(TestImporter::create($this->entityManager, $configService), $this->lockFactory, new TreeCacheInvalidator($cache), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), $this->folder, $this->folder . '-inbox');
+        $this->cache = $cache;
+        $this->store = $this->store($this->createStub(EventDispatcherInterface::class));
+    }
+
+    private function store(EventDispatcherInterface $eventDispatcher): GedcomStore
+    {
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturn('Medias');
+
+        return new GedcomStore(TestImporter::create($this->entityManager, $configService), $this->lockFactory, new TreeCacheInvalidator($this->cache), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), new TreeHistory($this->entityManager, $this->cache), $eventDispatcher, new TestFolders(['gedcom' => $this->folder, 'inbox' => $this->folder . '-inbox']));
+    }
+
+    // The application told of an import changing the tree, with the history as it was before it, an unchanged file telling nothing
+    public function testAChangedTreeIsDispatched(): void
+    {
+        $eventDispatcher = $this->createMock(EventDispatcherInterface::class);
+        $eventDispatcher->expects($this->once())->method('dispatch')->with($this->callback(static fn (TreeImportedEvent $event): bool => 0 === $event->mark && !$event->report->unchanged))->willReturnArgument(0);
+        $store = $this->store($eventDispatcher);
+
+        $store->replace($this->fixture());
+        $store->replace($this->fixture());
     }
 
     protected function tearDown(): void
@@ -112,7 +136,7 @@ class GedcomStoreTest extends TestCase
         }
         $changes = $this->entityManager->getRepository(HistoryEntry::class)->findBy(['action' => HistoryAction::Changed]);
         $this->assertCount(1, $changes);
-        $this->assertSame(['I0004', '2 OCT 1944', '3 OCT 1944'], [$changes[0]->getXref(), $changes[0]->getOldValue()[1] ?? null, $changes[0]->getNewValue()[1] ?? null]);
+        $this->assertSame(['I0004', '2 OCT 1944', '3 OCT 1944'], [TestEntityManager::xrefOf($this->entityManager, $changes[0]->getUid()), $changes[0]->getOldValue()[1] ?? null, $changes[0]->getNewValue()[1] ?? null]);
     }
 
     // A refused file leaves the file kept and the database as they were

@@ -30,7 +30,7 @@ class ImplexDrawing
     /** @param array{person: Person, other: Person, half: bool, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>} $kinship */
     public function layout(Family $family, array $kinship): ImplexLayout
     {
-        return ImplexLayout::of($family, $kinship, EventActs::translator($this->translator), $this->act(...), fn (Person $person): string => $this->urlGenerator->generate('genealogy_person', ['xref' => $person->getXref()], UrlGeneratorInterface::ABSOLUTE_URL));
+        return ImplexLayout::of($family, $kinship, EventActs::translator($this->translator), $this->act(...), fn (Person $person): string => $this->urlGenerator->generate('genealogy_person', ['uid' => $person->getUid()], UrlGeneratorInterface::ABSOLUTE_URL));
     }
 
     // The records proving each link of the union

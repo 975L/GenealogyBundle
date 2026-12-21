@@ -47,13 +47,10 @@ final readonly class TreeLayout
 
     public const array TICK_COLOR = [0.13, 0.55, 0.3];
 
-    // Light tints of the descendants, who have no branch of their own: men, women, and the unknown
-    private const array TINTS = ['M' => [0.85, 0.9, 0.97], 'F' => [0.97, 0.88, 0.92], 'U' => [0.9, 0.9, 0.9]];
-
     /**
-     * @param list<array{x: float, y: float, xref: string, rgb: list<float>, lines: list<array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>}>}> $boxes
-     * @param list<array{float, float, float, float}>                                                                                                                                     $links
-     * @param array{float, float, float, float}                                                                                                                                           $extent
+     * @param list<array{x: float, y: float, uid: string, rgb: list<float>, lines: list<array{text: string, size: float, bold: bool, parts: list<array{text?: string, act?: string}>}>}> $boxes
+     * @param list<array{float, float, float, float}>                                                                                                                                    $links
+     * @param array{float, float, float, float}                                                                                                                                          $extent
      */
     private function __construct(
         public array $boxes,
@@ -119,24 +116,25 @@ final readonly class TreeLayout
     /**
      * @param array<int, true> $seen
      *
-     * @return list<array{person: Person, number: ?int, same: ?int, spouses: bool, union?: ?Family, couple?: array{spouse: ?Person, family: Family}, children: list<array<string, mixed>>}>
+     * @return list<array{person: Person, number: ?int, hue: ?float, generation: int, same: ?int, spouses: bool, union?: ?Family, couple?: array{spouse: ?Person, family: Family}, children: list<array<string, mixed>>}>
      */
-    private static function descendantNodes(FamilyTree $tree, Person $person, array &$seen, ?int $number = null): array
+    private static function descendantNodes(FamilyTree $tree, Person $person, array &$seen, ?int $number = null, ?float $hue = null, int $generation = 0): array
     {
         if (isset($seen[spl_object_id($person)])) {
-            return [['person' => $person, 'number' => $number, 'same' => 0, 'spouses' => true, 'children' => []]];
+            return [['person' => $person, 'number' => $number, 'hue' => $hue, 'generation' => $generation, 'same' => 0, 'spouses' => true, 'children' => []]];
         }
 
         // Loops and not array_map: an arrow function would mark the people seen in a copy of the list
         $seen[spl_object_id($person)] = true;
         $unions = $tree->unions($person);
+        $hues = 0 === $generation ? BranchPalette::childHuesOf($tree->children($person)) : [];
         $nodes = [];
         foreach ([] === $unions ? [null] : $unions as $couple) {
             $children = [];
             foreach (null === $couple ? [] : FamilyTree::childrenOf([$couple]) as $child) {
-                $children = [...$children, ...self::descendantNodes($tree, $child, $seen)];
+                $children = [...$children, ...self::descendantNodes($tree, $child, $seen, null, $hues[$child->getXref()] ?? $hue, $generation + 1)];
             }
-            $nodes[] = ['person' => $person, 'number' => $number, 'same' => null, 'spouses' => true, 'children' => $children] + (null === $couple ? [] : ['couple' => $couple]);
+            $nodes[] = ['person' => $person, 'number' => $number, 'hue' => $hue, 'generation' => $generation, 'same' => null, 'spouses' => true, 'children' => $children] + (null === $couple ? [] : ['couple' => $couple]);
         }
 
         return $nodes;
@@ -251,11 +249,11 @@ final readonly class TreeLayout
         $links = [];
         foreach ($placed as $index => $entry) {
             if ($entry['box']) {
-                $boxes[] = ['x' => $x($entry['column']), 'y' => $y($entry['row']), 'xref' => $entry['node']['person']->getXref(), 'rgb' => self::color($entry['node']), 'lines' => array_map(static fn (array $line): array => self::fitted($line, $width - 2 * self::PADDING), $texts[$index])];
+                $boxes[] = ['x' => $x($entry['column']), 'y' => $y($entry['row']), 'uid' => $entry['node']['person']->getUid(), 'rgb' => self::color($entry['node']), 'lines' => array_map(static fn (array $line): array => self::fitted($line, $width - 2 * self::PADDING), $texts[$index])];
             }
             if ($entry['box'] && [] !== $partners[$index]) {
                 $spouse = $entry['node']['couple']['spouse'];
-                $boxes[] = ['x' => $x($entry['column']), 'y' => $y($entry['row'] + 1), 'xref' => $spouse->getXref(), 'rgb' => self::TINTS[$spouse->getSex()->value], 'lines' => array_map(static fn (array $line): array => self::fitted($line, $width - 2 * self::PADDING), $partners[$index])];
+                $boxes[] = ['x' => $x($entry['column']), 'y' => $y($entry['row'] + 1), 'uid' => $spouse->getUid(), 'rgb' => BranchPalette::spouse($entry['node']['hue'] ?? null), 'lines' => array_map(static fn (array $line): array => self::fitted($line, $width - 2 * self::PADDING), $partners[$index])];
             }
             $links = [...$links, ...self::links($entry, $x, $y, $width, $height)];
         }
@@ -400,15 +398,19 @@ final readonly class TreeLayout
         return $lines;
     }
 
-    // An ancestor in their branch's hue as on the wheel, a descendant in a light tint of their sex
+    // An ancestor in their branch's hue as on the wheel, a descendant in the hue of the child they come from, the person grey
     /**
-     * @param array{person: Person, number: ?int, same: ?int, spouses: bool, union?: ?Family, couple?: array{spouse: ?Person, family: Family}, children: list<array<string, mixed>>} $node
+     * @param array{person: Person, number: ?int, hue?: ?float, generation?: int, same: ?int, spouses: bool, union?: ?Family, couple?: array{spouse: ?Person, family: Family}, children: list<array<string, mixed>>} $node
      *
      * @return list<float>
      */
     private static function color(array $node): array
     {
-        return null !== $node['number'] ? WheelLayout::color($node['number'], $node['person']->getSex()) : self::TINTS[$node['person']->getSex()->value];
+        return match (true) {
+            null !== $node['number'] => BranchPalette::ancestor($node['number'], $node['person']->getSex()),
+            null !== ($node['hue'] ?? null) => BranchPalette::descendant($node['hue'], $node['generation'] ?? 1, $node['person']->getSex()),
+            default => BranchPalette::ancestor(1, $node['person']->getSex()),
+        };
     }
 
     // The elbowed lines from a box to each of the boxes of the next column it leads to, turning halfway between the columns
@@ -449,7 +451,7 @@ final readonly class TreeLayout
     }
 
     // A text ending with « … » when wider than the room given
-    private static function cut(string $text, float $size, bool $bold, float $room): string
+    public static function cut(string $text, float $size, bool $bold, float $room): string
     {
         if (PdfCanvas::textWidth($text, $size, $bold) <= $room) {
             return $text;

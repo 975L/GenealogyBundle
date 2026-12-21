@@ -22,6 +22,7 @@ use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
+use c975L\GenealogyBundle\Gedcom\ImportChecks;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Service\AncestorReliability;
@@ -33,6 +34,7 @@ use c975L\GenealogyBundle\Service\SurnameIndex;
 use c975L\GenealogyBundle\Service\TreeCalendar;
 use c975L\GenealogyBundle\Twig\GenealogyExtension;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ManagerRegistry;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -57,9 +59,11 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         private readonly McpGuard $guard,
         private readonly MediaPeople $mediaPeople,
         private readonly GedcomStore $gedcomStore,
+        private readonly ImportChecks $importChecks,
         private readonly AncestorReliability $ancestorReliability,
         private readonly TreeCalendar $treeCalendar,
         private readonly DocumentLibrary $documentLibrary,
+        private readonly ManagerRegistry $registry,
     ) {
     }
 
@@ -70,25 +74,27 @@ class GenealogyMcpProvider implements McpToolProviderInterface
 
     public function getMcpInstructions(): string
     {
-        return 'The tree is a read-only copy of the GEDCOM the genealogy software exports: an agent reads its people by their id in that software ("I0001"), a correction going into the software then a new import, from the back office, the inbox folder or genealogy_import. An account of the site is tied to the person it is in the tree by the member on « Who are you? » or by an administrator, which an agent may also do, the member then finding their own family on the site. A relative without an account is invited by email with config_invitation_send, its target "genealogy_person" and its reference the id of the person: the account they open is tied to that sheet. The media (scans, photos) are listed with their transcription, the note written on them or on the citation carrying them in the genealogy software, else the text file written beside them, and the people they are attached to.';
+        return 'The tree is a read-only copy of the GEDCOM the genealogy software exports: an agent reads its people by their uid, fixed on the site whatever id the next file gives them, or by their id in that software ("I0001"), a correction going into the software then a new import, from the back office, the inbox folder or genealogy_import. An account of the site is tied to the person it is in the tree by the member on « Who are you? » or by an administrator, which an agent may also do, the member then finding their own family on the site. A relative without an account is invited by email with config_invitation_send, its target "genealogy_person" and its reference the uid of the person: the account they open is tied to that sheet. The media (scans, photos) are listed with their transcription, the note written on them or on the citation carrying them in the genealogy software, else the text file written beside them, and the people they are attached to.';
     }
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('genealogy_person_search', 'Find people', 'The people whose names or id hold every word given, whatever the accents or case, 100 at most: id, name and life span of each.', $this->search(...));
-        yield new McpTool('genealogy_person_get', 'Person', 'A person by their id: name, sex, life span, events with their dates, places, addresses and sources, parents, unions with their children and sources, notes, the sources cited, links, associations (godparents, witnesses) by id, and media with their transcription.', $this->get(...));
+        yield new McpTool('genealogy_person_search', 'Find people', 'The people whose names or id hold every word given, whatever the accents or case, 100 at most: uid (the lasting id, which survives a renumbering of the file), id in the file, name and life span of each.', $this->search(...));
+        yield new McpTool('genealogy_person_get', 'Person', 'A person by their uid or their id in the file: name, sex, life span, events with their dates, places, addresses and sources, parents, unions with their children and sources, notes, the sources cited, links, associations (godparents, witnesses) by id, and media with their transcription.', $this->get(...));
         yield new McpTool('genealogy_reliability', 'Reliability of the ancestors', 'How well the ancestors of a person are proven, generation after generation, each by Sosa number with its level: "proven" (a citation carries a scan or the highest certainty, QUAY 3), "sourced" (other citations) or "unsourced"; how many are known and proven per generation; and the dates to check (death_before_birth, too_old, parent_too_young, mother_too_old, born_after_death) with the age or year they give.', $this->reliability(...));
         yield new McpTool('genealogy_agenda', 'Agenda', 'The births, marriages and deaths that happened on a month (1-12) of any year, or on one day of it, as the agenda of the site shows them: month, day, kind (BIRT, MARR, DEAT), year, place and the people concerned, the couple for a marriage.', $this->agenda(...));
         yield new McpTool('genealogy_surname_list', 'Surnames', 'Every surname of the tree with how many people bear it, in alphabetical order.', $this->surnames(...));
         yield new McpTool('genealogy_place_list', 'Places', 'Every place of the tree with its coordinates when known and how many events happened there.', $this->places(...));
         yield new McpTool('genealogy_media_list', 'Media', 'The media of the tree (scans, photos), 50 a page in the order of their path: id in the tree, path, title, transcription and the people each is attached to, those of a family being its couple; only the media with no transcription yet when asked.', $this->media(...));
         yield new McpTool('genealogy_import_status', 'Last import', 'When the tree was last imported and what it holds: people, families, media and places.', $this->importStatus(...));
-        yield new McpTool('genealogy_account_list', 'Accounts and sheets', 'The accounts tied to a person of the tree: account id, its identifier, the person\'s id and name.', $this->accounts(...));
+        yield new McpTool('genealogy_account_list', 'Accounts and sheets', 'The accounts tied to a person of the tree: account id, its identifier, the person\'s uid and name.', $this->accounts(...));
         yield new McpTool('genealogy_import', 'Import the tree', 'Imports a GEDCOM 5.5.1 given whole as text, exported by any genealogy software, as the tree of the site, exactly as the back-office screen does: a file identical to the last one changes nothing, one holding nobody is refused, the people and media it no longer holds are removed. Returns what was imported.', $this->import(...), true);
-        yield new McpTool('genealogy_account_set', 'Tie an account', 'Ties an account, given by its identifier, to the person of the tree given by their id, replacing the person it was tied to.', $this->setAccount(...), true);
+        yield new McpTool('genealogy_import_checks', 'People to check', 'The people an import paired with doubt, still waiting for an answer, the latest import first: log and index naming the pair, importedAt, kind ("kept": someone kept on their id in the file whose names, birth or parents changed; "replaced": someone created beside someone removed who looks alike), the person now (uid, xref, name) and the one before (formerUid, formerXref, formerName).', $this->checks(...));
+        yield new McpTool('genealogy_import_check_resolve', 'Answer a pair to check', 'Answers a pair genealogy_import_checks lists, as the back-office screen does: "same" for one person, who gets back the uid of the one removed with what was tied to it (account, facts, records searched for in vain), the history no longer telling one gone and one come; "different" for two people, the one kept on their id taking a uid of their own while the former uid stays with what was tied to it. Returns the uid the person holds then.', $this->resolveCheck(...), true);
+        yield new McpTool('genealogy_account_set', 'Tie an account', 'Ties an account, given by its identifier, to the person of the tree given by their uid or their id in the file, replacing the person it was tied to.', $this->setAccount(...), true);
     }
 
-    /** @return list<array{xref: string, name: string, years: string}> */
+    /** @return list<array{uid: string, xref: string, name: string, years: string}> */
     public function search(string $query): array
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
@@ -149,7 +155,26 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         return ['unchanged' => $report->unchanged, 'counts' => $report->counts, 'removed' => $report->removed];
     }
 
-    /** @return array{generations: list<array{generation: int, possible: int, known: int, proven: int, ancestors: list<array{number: int, xref: string, name: string, years: string, level: string}>}>, issues: list<array{number: int, xref: string, name: string, issue: string, age: ?int, year: ?int}>} */
+    /** @return list<array<string, int|string>> */
+    public function checks(): array
+    {
+        $this->guard->role('site-role-admin', 'This account may not read the imports.');
+
+        return array_map(static fn (array $check): array => ['importedAt' => $check['importedAt']->format(\DATE_ATOM)] + $check, $this->importChecks->open());
+    }
+
+    /** @return array{uid: string} */
+    public function resolveCheck(int $log, int $index, string $answer): array
+    {
+        $this->guard->role('site-role-admin', 'This account may not import the tree.');
+        try {
+            return ['uid' => $this->importChecks->resolve($log, $index, $answer)];
+        } catch (\InvalidArgumentException $exception) {
+            throw new ToolCallException($exception->getMessage());
+        }
+    }
+
+    /** @return array{generations: list<array{generation: int, possible: int, known: int, proven: int, ancestors: list<array{number: int, uid: string, xref: string, name: string, years: string, level: string}>}>, issues: list<array{number: int, uid: string, xref: string, name: string, issue: string, age: ?int, year: ?int}>} */
     public function reliability(string $xref): array
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
@@ -162,6 +187,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
             ], $reliability['generations']),
             'issues' => array_map(fn (array $issue): array => [
                 'number' => $issue['number'],
+                'uid' => $issue['person']->getUid(),
                 'xref' => $issue['person']->getXref(),
                 'name' => $issue['person']->getFullName(),
                 'issue' => $issue['issue'],
@@ -171,7 +197,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         ];
     }
 
-    /** @return list<array{month: ?int, day: ?int, kind: string, year: ?int, place: ?string, people: list<array{xref: string, name: string, years: string}>}> */
+    /** @return list<array{month: ?int, day: ?int, kind: string, year: ?int, place: ?string, people: list<array{uid: string, xref: string, name: string, years: string}>}> */
     public function agenda(int $month, ?int $day = null): array
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
@@ -259,29 +285,29 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         return ['importedAt' => $log?->getImportedAt()->format(\DATE_ATOM), 'counts' => $log?->getCounts() ?? []];
     }
 
-    /** @return list<array{account: ?int, identifier: ?string, xref: ?string, name: ?string}> */
+    /** @return list<array{account: ?int, identifier: ?string, uid: ?string, name: ?string}> */
     public function accounts(): array
     {
         $this->guard->role('site-role-admin', 'This account may not manage the accounts.');
         $identifiers = [];
-        foreach ($this->entityManager->getRepository(UserInterface::class)->findAll() as $user) {
+        foreach ($this->registry->getManager()->getRepository(UserInterface::class)->findAll() as $user) {
             $identifiers[(int) $user->getId()] = $user->getUserIdentifier();
         }
 
         return array_map(fn (Account $account): array => [
             'account' => $account->getUserId(),
             'identifier' => $identifiers[(int) $account->getUserId()] ?? null,
-            'xref' => $account->getXref(),
-            'name' => null !== $account->getXref() ? $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $account->getXref()])?->getFullName() : null,
+            'uid' => $account->getUid(),
+            'name' => null !== $account->getUid() ? $this->entityManager->getRepository(Person::class)->findOneBy(['uid' => $account->getUid()])?->getFullName() : null,
         ], $this->entityManager->getRepository(Account::class)->findBy([], ['id' => \SortDirection::Ascending]));
     }
 
-    /** @return array{account: int, identifier: string, xref: string, name: string} */
+    /** @return array{account: int, identifier: string, uid: string, name: string} */
     public function setAccount(string $identifier, string $xref): array
     {
         $this->guard->role('site-role-admin', 'This account may not manage the accounts.');
         $user = null;
-        foreach ($this->entityManager->getRepository(UserInterface::class)->findAll() as $candidate) {
+        foreach ($this->registry->getManager()->getRepository(UserInterface::class)->findAll() as $candidate) {
             if ($identifier === $candidate->getUserIdentifier()) {
                 $user = $candidate;
             }
@@ -292,18 +318,18 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         $person = $this->person($xref);
 
         $account = $this->entityManager->getRepository(Account::class)->findOneBy(['userId' => $user->getId()]) ?? new Account()->setUserId((int) $user->getId());
-        $account->setXref($xref);
+        $account->setUid($person->getUid());
         $this->guard->valid($account);
         $this->entityManager->persist($account);
         $this->entityManager->flush();
 
-        return ['account' => (int) $user->getId(), 'identifier' => $identifier, 'xref' => $xref, 'name' => $person->getFullName()];
+        return ['account' => (int) $user->getId(), 'identifier' => $identifier, 'uid' => $person->getUid(), 'name' => $person->getFullName()];
     }
 
-    /** @return array{xref: string, name: string, years: string} */
+    /** @return array{uid: string, xref: string, name: string, years: string} */
     private function summary(Person $person): array
     {
-        return ['xref' => $person->getXref(), 'name' => $person->getFullName(), 'years' => $this->genealogyExtension->years($person)];
+        return ['uid' => $person->getUid(), 'xref' => $person->getXref(), 'name' => $person->getFullName(), 'years' => $this->genealogyExtension->years($person)];
     }
 
     // The transcription of a media as its document page gives it, the note written on it for a media without file

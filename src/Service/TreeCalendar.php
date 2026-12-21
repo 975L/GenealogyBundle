@@ -98,13 +98,13 @@ class TreeCalendar
         }
 
         $names = implode(' & ', array_map(static fn ($person): string => $person->getFullName(), $people));
-        $links = array_map(fn ($person): string => $this->urlGenerator->generate('genealogy_person', ['xref' => $person->getXref()], UrlGeneratorInterface::ABSOLUTE_URL), $people);
+        $links = array_map(fn ($person): string => $this->urlGenerator->generate('genealogy_person', ['uid' => $person->getUid()], UrlGeneratorInterface::ABSOLUTE_URL), $people);
         // Anchored in a fixed leap year rather than the year it happened: an agenda expanding a yearly rule from 1595 on is slow or refuses it, and the 29th of February still exists there
         $day = sprintf('%04d%02d%02d', self::ANCHOR_YEAR, $event->getMonth(), $event->getDay());
         $next = new \DateTimeImmutable($day)->modify('+1 day')->format('Ymd');
         $lines = [
             'BEGIN:VEVENT',
-            'UID:' . strtolower(implode('-', array_map(static fn ($person): string => $person->getXref(), $people))) . '-' . strtolower($event->getKind()) . '-' . $event->getPosition() . '@genealogy',
+            'UID:' . strtolower(implode('-', array_map(static fn ($person): string => $person->getUid(), $people))) . '-' . strtolower($event->getKind()) . '-' . $event->getPosition() . '@genealogy',
             'DTSTAMP:' . $day . 'T000000Z',
             'SUMMARY:' . self::escape($this->translator->trans('event.' . $event->getKind(), [], 'genealogy') . ' ' . $names . ' (' . $event->getYear() . ')'),
             'DTSTART;VALUE=DATE:' . $day,

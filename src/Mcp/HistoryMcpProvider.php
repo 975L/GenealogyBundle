@@ -41,7 +41,7 @@ class HistoryMcpProvider implements McpToolProviderInterface
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('genealogy_history', 'History of a person', 'What the imports added to a person and to the unions they founded, changed or removed, the latest day first: the day, whether it is that very day or some unknown time up to it (exact), and for each entry the id of its record, the action (added, changed, removed), the kind (' . implode(', ', HistoryEntry::KINDS) . '), its detail (the GEDCOM tag of an event, the id of a media or a source) and the values before and after, as the genealogy software wrote them (an event as its value, date, place and address, a source as its title and page).', $this->historyOf(...));
+        yield new McpTool('genealogy_history', 'History of a person', 'What the imports added to a person and to the unions they founded, changed or removed, the latest day first: the day, whether it is that very day or some unknown time up to it (exact), and for each entry the uid of its record, the action (added, changed, removed), the kind (' . implode(', ', HistoryEntry::KINDS) . '), its detail (the GEDCOM tag of an event, the id of a media or a source) and the values before and after, as the genealogy software wrote them (an event as its value, date, place and address, a source as its title and page).', $this->historyOf(...));
         yield new McpTool('genealogy_history_days', 'History of the tree', 'What the imports did to the whole tree, the latest day first, 30 days unless told: the day, whether it is that very day or some unknown time up to it (exact), the people added (present: those still in the tree), those whose sheet or unions changed and those removed, each by id and name, and the count of photos and documents added.', $this->days(...));
     }
 
@@ -69,7 +69,7 @@ class HistoryMcpProvider implements McpToolProviderInterface
             'day' => $day['day']->format('Y-m-d'),
             'exact' => $day['exact'],
             'entries' => array_map(static fn (HistoryEntry $entry): array => [
-                'record' => $entry->getXref(),
+                'record' => $entry->getUid(),
                 'action' => $entry->getAction()->value,
                 'kind' => $entry->getKind(),
                 'detail' => $entry->getDetail(),

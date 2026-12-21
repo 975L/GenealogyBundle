@@ -26,10 +26,6 @@
                 <source>chart.ancestor_map_unknown</source>
                 <target>place unknown</target>
             </trans-unit>
-            <trans-unit id="G.I6M9G">
-                <source>chart.book</source>
-                <target>Book (PDF)</target>
-            </trans-unit>
             <trans-unit id=".OlrQHo">
                 <source>chart.cover_sheet</source>
                 <target>Cover sheet (PDF)</target>
@@ -49,10 +45,6 @@
             <trans-unit id="y1rcWw7">
                 <source>chart.file_ancestors</source>
                 <target>Ancestors</target>
-            </trans-unit>
-            <trans-unit id="MppDeQ9">
-                <source>chart.file_book</source>
-                <target>Book</target>
             </trans-unit>
             <trans-unit id="r0v5sSx">
                 <source>chart.file_cover_sheet</source>
@@ -628,7 +620,7 @@
             </trans-unit>
             <trans-unit id="XL.5zOd">
                 <source>chart.statistics_children</source>
-                <target>Children per union by century</target>
+                <target>Children per union by century, unions of more than one child</target>
             </trans-unit>
             <trans-unit id="EFpHIMe">
                 <source>chart.statistics_children_average</source>
@@ -778,8 +770,16 @@
                 <source>date.from</source>
                 <target>from %date% to %end%</target>
             </trans-unit>
+            <trans-unit id="uskPBDw">
+                <source>date.from_day</source>
+                <target>from %date% to %end%</target>
+            </trans-unit>
             <trans-unit id="k3LnLqK">
                 <source>date.from_open</source>
+                <target>from %date%</target>
+            </trans-unit>
+            <trans-unit id="9z5UY55">
+                <source>date.from_open_day</source>
                 <target>from %date%</target>
             </trans-unit>
             <trans-unit id="_qsfALG">
@@ -838,10 +838,6 @@
                 <source>description.guided_project_genealogy_account</source>
                 <target>Tie a member's approved account to the person they are in the tree.</target>
             </trans-unit>
-            <trans-unit id="PYeDLqQ">
-                <source>description.guided_project_genealogy_book_cover</source>
-                <target>Write the first page of the family books: its text and pictures open every printed book.</target>
-            </trans-unit>
             <trans-unit id="XgW2Lfj">
                 <source>description.guided_project_genealogy_fact</source>
                 <target>Tell a fact or a story of a person of the tree: it shows on their sheet.</target>
@@ -878,26 +874,6 @@
                 <source>description.guided_step_genealogy_account_user</source>
                 <target>Pick the member's account.</target>
             </trans-unit>
-            <trans-unit id="7.1.zgt">
-                <source>description.guided_step_genealogy_book_cover_blocks</source>
-                <target>Add the title, text and pictures of the cover: they are printed at the head of every book.</target>
-            </trans-unit>
-            <trans-unit id="NYE9yL2">
-                <source>description.guided_step_genealogy_book_cover_done</source>
-                <target>Open the book of a person to see its cover.</target>
-            </trans-unit>
-            <trans-unit id="kU3__5Q">
-                <source>description.guided_step_genealogy_book_cover_name</source>
-                <target>Name it “genealogy book cover”: its id becomes genealogy-book-cover, the only one the books read, and never changes afterwards.</target>
-            </trans-unit>
-            <trans-unit id="yUGEVgT">
-                <source>description.guided_step_genealogy_book_cover_open</source>
-                <target>The cover of the books is a shared block, created once.</target>
-            </trans-unit>
-            <trans-unit id="Xb4FygJ">
-                <source>description.guided_step_genealogy_book_cover_save</source>
-                <target>Save: every book is drawn again with its new cover the next time it is opened.</target>
-            </trans-unit>
             <trans-unit id="n7rrGZW">
                 <source>description.guided_step_genealogy_fact_content</source>
                 <target>Tell it in a sentence or two.</target>
@@ -924,7 +900,7 @@
             </trans-unit>
             <trans-unit id=".4XHcSA">
                 <source>description.guided_step_genealogy_gedcom_done</source>
-                <target>The table of the last imports shows what the file brought, and the history of each sheet what it added, corrected or removed.</target>
+                <target>The table of the last imports shows what the file brought, and the history of each sheet what it added, corrected or removed. If the import paired people with doubt, the “To check” table asks whether they are the same person or two.</target>
             </trans-unit>
             <trans-unit id="EeJKBTn">
                 <source>description.guided_step_genealogy_gedcom_file</source>
@@ -932,7 +908,7 @@
             </trans-unit>
             <trans-unit id="S9UJGT8">
                 <source>description.guided_step_genealogy_gedcom_import</source>
-                <target>Import: the records are updated under their id, nothing pointing to them is lost.</target>
+                <target>Import: each record keeps its lasting id even when the software renumbers it, nothing pointing to it is lost.</target>
             </trans-unit>
             <trans-unit id="PeRwSKW">
                 <source>description.guided_step_genealogy_gedcom_open</source>
@@ -1170,6 +1146,14 @@
                 <source>event_type.religion</source>
                 <target>Religion</target>
             </trans-unit>
+            <trans-unit id="uGaVavl">
+                <source>flash.genealogy_check_answered</source>
+                <target>Answer saved: the tree now follows it.</target>
+            </trans-unit>
+            <trans-unit id="OhvGPbU">
+                <source>flash.genealogy_check_refused</source>
+                <target>This pair can no longer take this answer: already settled, person removed from the tree or id taken again.</target>
+            </trans-unit>
             <trans-unit id="WKEbx79">
                 <source>flash.genealogy_gedcom_ansel</source>
                 <target>This file is encoded in ANSEL: export it again in UTF-8 from your genealogy software. The tree was not touched.</target>
@@ -1362,34 +1346,6 @@
                 <source>label.genealogy_block_today_description</source>
                 <target>The births, marriages and deaths that happened on today's date, shown to members only.</target>
             </trans-unit>
-            <trans-unit id="Pkk6UkM">
-                <source>label.genealogy_book_failed</source>
-                <target>The book could not be prepared.</target>
-            </trans-unit>
-            <trans-unit id="pkqTji9">
-                <source>label.genealogy_book_retry</source>
-                <target>Try again</target>
-            </trans-unit>
-            <trans-unit id="iCnEYwB">
-                <source>label.genealogy_book_step_pdf</source>
-                <target>Laying out the PDF</target>
-            </trans-unit>
-            <trans-unit id="rVc5vaB">
-                <source>label.genealogy_book_step_text</source>
-                <target>Writing the texts</target>
-            </trans-unit>
-            <trans-unit id="pmfaz9y">
-                <source>label.genealogy_book_step_tree</source>
-                <target>Reading the tree</target>
-            </trans-unit>
-            <trans-unit id="4w7YgaQ">
-                <source>label.genealogy_book_waiting</source>
-                <target>Preparing the book</target>
-            </trans-unit>
-            <trans-unit id="06PClR0">
-                <source>label.genealogy_book_waiting_help</source>
-                <target>The book of %name% is being prepared: it will open by itself in a few seconds.</target>
-            </trans-unit>
             <trans-unit id="DVQF3RK">
                 <source>label.genealogy_breadcrumb</source>
                 <target>Breadcrumb</target>
@@ -1401,6 +1357,42 @@
             <trans-unit id="xBUw.rq">
                 <source>label.genealogy_change_tie</source>
                 <target>Not you? Change</target>
+            </trans-unit>
+            <trans-unit id=".rO0xLs">
+                <source>label.genealogy_check_answer</source>
+                <target>Answer</target>
+            </trans-unit>
+            <trans-unit id="K7PX72X">
+                <source>label.genealogy_check_different</source>
+                <target>Two people</target>
+            </trans-unit>
+            <trans-unit id="JGFfScu">
+                <source>label.genealogy_check_former</source>
+                <target>Before</target>
+            </trans-unit>
+            <trans-unit id="UzO2__z">
+                <source>label.genealogy_check_kept</source>
+                <target>Kept on its id, record changed</target>
+            </trans-unit>
+            <trans-unit id="r12JoGx">
+                <source>label.genealogy_check_kind</source>
+                <target>Doubt</target>
+            </trans-unit>
+            <trans-unit id="dWgTbyA">
+                <source>label.genealogy_check_now</source>
+                <target>Now</target>
+            </trans-unit>
+            <trans-unit id="4pwvMcO">
+                <source>label.genealogy_check_replaced</source>
+                <target>Removed, a similar record created</target>
+            </trans-unit>
+            <trans-unit id="DpeB1Qr">
+                <source>label.genealogy_check_same</source>
+                <target>Same person</target>
+            </trans-unit>
+            <trans-unit id="Td4.tWk">
+                <source>label.genealogy_checks</source>
+                <target>To check</target>
             </trans-unit>
             <trans-unit id="7HhXKYA">
                 <source>label.genealogy_children</source>
@@ -1449,38 +1441,6 @@
             <trans-unit id="jUatqcX">
                 <source>label.genealogy_documents_search_help</source>
                 <target>Part of the document's name or transcription</target>
-            </trans-unit>
-            <trans-unit id="kK0qpAp">
-                <source>label.genealogy_event_group_birth</source>
-                <target>Birth, baptism</target>
-            </trans-unit>
-            <trans-unit id="jLNnOg5">
-                <source>label.genealogy_event_group_death</source>
-                <target>Death, burial</target>
-            </trans-unit>
-            <trans-unit id="5trGzB4">
-                <source>label.genealogy_event_group_health</source>
-                <target>Health</target>
-            </trans-unit>
-            <trans-unit id="4murSHU">
-                <source>label.genealogy_event_group_home</source>
-                <target>Home, nationality</target>
-            </trans-unit>
-            <trans-unit id="bhJm5s.">
-                <source>label.genealogy_event_group_military</source>
-                <target>Military service</target>
-            </trans-unit>
-            <trans-unit id="TDUdnbF">
-                <source>label.genealogy_event_group_other</source>
-                <target>Other event</target>
-            </trans-unit>
-            <trans-unit id="LXKsFc5">
-                <source>label.genealogy_event_group_union</source>
-                <target>Union, separation</target>
-            </trans-unit>
-            <trans-unit id="KtTzs_W">
-                <source>label.genealogy_event_group_work</source>
-                <target>Work, studies</target>
             </trans-unit>
             <trans-unit id="uXyY.Ex">
                 <source>label.genealogy_explore</source>
@@ -1902,6 +1862,10 @@
                 <source>label.genealogy_prepare_asked</source>
                 <target>Preparation asked</target>
             </trans-unit>
+            <trans-unit id="y8djPr7">
+                <source>label.genealogy_report_person</source>
+                <target>Sheet of a person in the tree</target>
+            </trans-unit>
             <trans-unit id="OAQU8kd">
                 <source>label.genealogy_same_day</source>
                 <target>The same day, on %day%</target>
@@ -2194,10 +2158,6 @@
                 <source>label.guided_project_genealogy_account</source>
                 <target>Tie an account to its sheet</target>
             </trans-unit>
-            <trans-unit id="joxmkMn">
-                <source>label.guided_project_genealogy_book_cover</source>
-                <target>Compose the cover of the books</target>
-            </trans-unit>
             <trans-unit id="iZAJfIF">
                 <source>label.guided_project_genealogy_fact</source>
                 <target>Write a fact</target>
@@ -2233,26 +2193,6 @@
             <trans-unit id="BEHzSdB">
                 <source>label.guided_step_genealogy_account_user</source>
                 <target>The account</target>
-            </trans-unit>
-            <trans-unit id="bmUpnep">
-                <source>label.guided_step_genealogy_book_cover_blocks</source>
-                <target>The text and pictures</target>
-            </trans-unit>
-            <trans-unit id="HKHeHGV">
-                <source>label.guided_step_genealogy_book_cover_done</source>
-                <target>Done</target>
-            </trans-unit>
-            <trans-unit id="Afw9KcJ">
-                <source>label.guided_step_genealogy_book_cover_name</source>
-                <target>Its name</target>
-            </trans-unit>
-            <trans-unit id="B1GfYr8">
-                <source>label.guided_step_genealogy_book_cover_open</source>
-                <target>A shared block</target>
-            </trans-unit>
-            <trans-unit id="nABItm5">
-                <source>label.guided_step_genealogy_book_cover_save</source>
-                <target>Save</target>
             </trans-unit>
             <trans-unit id="reSacdz">
                 <source>label.guided_step_genealogy_fact_content</source>
@@ -2342,13 +2282,17 @@
                 <source>label.info_genealogy_accounts</source>
                 <target>Tie an approved member's account to their sheet in the tree: the block My sheet then leads them to their own sheet. The tie stays from one import to the next and goes with the account.</target>
             </trans-unit>
+            <trans-unit id="y9usSsW">
+                <source>label.info_genealogy_checks</source>
+                <target>These people were paired with doubt by an import. Say whether they are the same person or two people: the lasting id, the linked account and the history follow your answer.</target>
+            </trans-unit>
             <trans-unit id="fKerM00">
                 <source>label.info_genealogy_facts</source>
                 <target>The facts and stories of the people of the tree, written here or found by each import (very short life, father unknown, twins, centenarian...): they show on their sheet. Hide a fact found that is not worth telling.</target>
             </trans-unit>
             <trans-unit id="vV9ypzW">
                 <source>label.info_genealogy_gedcom</source>
-                <target>Send the GEDCOM file exported by your genealogy software: it becomes the tree of the site, the people the file no longer holds being removed. The tree is edited in the software, never here. A GEDZIP .zip brings its media too; a file dropped by FTP in private/medias/genealogy/inbox is imported by itself within a quarter of an hour.</target>
+                <target>Send the GEDCOM file exported by your genealogy software: it becomes the tree of the site, the people the file no longer holds being removed. The tree is edited in the software, never here. A GEDZIP .zip brings its media too; a file dropped by FTP in private/medias/genealogy/inbox is imported by itself within a quarter of an hour. Each person keeps their lasting id from one import to the next; doubtful pairings are listed to check.</target>
             </trans-unit>
             <trans-unit id="VkWnSUZ">
                 <source>label.info_genealogy_news</source>

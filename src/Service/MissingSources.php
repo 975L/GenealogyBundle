@@ -34,7 +34,7 @@ class MissingSources implements ResetInterface
     /** @var array<string, list<array{generation: int, records: list<array<string, mixed>>}>> */
     private array $generations = [];
 
-    /** @var array<string, list<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<string>, event: ?int}>> */
+    /** @var array<string, list<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<string>, event: ?int}>> */
     private array $missing = [];
 
     /** @var array<string, true>|null */
@@ -57,27 +57,27 @@ class MissingSources implements ResetInterface
     }
 
     // Every generation of the ancestors of a person still missing records, the nearest first, each with the records it misses; empty when nothing is missing or nobody has this id
-    /** @return list<array{generation: int, records: list<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<Person>, event: ?Event, tie: array{relation: string, parameters: array<string, int>}|null}>}> */
-    public function generations(string $xref): array
+    /** @return list<array{generation: int, records: list<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<Person>, event: ?Event, tie: array{relation: string, parameters: array<string, int>}|null}>}> */
+    public function generations(string $uid): array
     {
-        if (\array_key_exists($xref, $this->generations)) {
-            return $this->generations[$xref];
+        if (\array_key_exists($uid, $this->generations)) {
+            return $this->generations[$uid];
         }
 
         $generations = [];
-        foreach ($this->hydrate($this->sorted($this->missing($xref))) as $record) {
+        foreach ($this->hydrate($this->sorted($this->missing($uid))) as $record) {
             $generations[$record['generation']] ??= ['generation' => $record['generation'], 'records' => []];
             $generations[$record['generation']]['records'][] = $record;
         }
 
-        return $this->generations[$xref] = array_values($generations);
+        return $this->generations[$uid] = array_values($generations);
     }
 
     // The nearest generation of the ancestors of a person still missing records, only its own records read, null when nothing is missing or nobody has this id
-    /** @return array{generation: int, records: list<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<Person>, event: ?Event, tie: array{relation: string, parameters: array<string, int>}|null}>}|null */
-    public function nextGeneration(string $xref): ?array
+    /** @return array{generation: int, records: list<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<Person>, event: ?Event, tie: array{relation: string, parameters: array<string, int>}|null}>}|null */
+    public function nextGeneration(string $uid): ?array
     {
-        $records = $this->missing($xref);
+        $records = $this->missing($uid);
         if ([] === $records) {
             return null;
         }
@@ -88,20 +88,20 @@ class MissingSources implements ResetInterface
     }
 
     // The records of one person or couple the ancestors of the root miss, whatever their generation
-    /** @return list<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<Person>, event: ?Event, tie: array{relation: string, parameters: array<string, int>}|null}> */
-    public function ofPerson(string $rootXref, string $xref): array
+    /** @return list<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<Person>, event: ?Event, tie: array{relation: string, parameters: array<string, int>}|null}> */
+    public function ofPerson(string $rootUid, string $uid): array
     {
-        return $this->hydrate($this->sorted(array_filter($this->missing($rootXref), static fn (array $record): bool => \in_array($xref, $record['people'], true))));
+        return $this->hydrate($this->sorted(array_filter($this->missing($rootUid), static fn (array $record): bool => \in_array($uid, $record['people'], true))));
     }
 
     // The record named in words, "Birth of Jean Martin", null when its person or family is not in the tree or the kind is unknown
-    public function label(string $xref, string $kind): ?string
+    public function label(string $uid, string $kind): ?string
     {
         if (!isset(self::EVENTS[$kind])) {
             return null;
         }
 
-        $record = 'marriage' === $kind ? $this->entityManager->getRepository(Family::class)->findOneBy(['xref' => $xref]) : $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]);
+        $record = 'marriage' === $kind ? $this->entityManager->getRepository(Family::class)->findOneBy(['uid' => $uid]) : $this->entityManager->getRepository(Person::class)->findOneBy(['uid' => $uid]);
         $people = $record instanceof Family ? array_values(array_filter([$record->getHusband(), $record->getWife()])) : array_filter([$record]);
         if ([] === $people) {
             return null;
@@ -112,9 +112,9 @@ class MissingSources implements ResetInterface
 
     // Generation after generation, branch after branch, each ancestor's birth before the marriage and the death
     /**
-     * @param array<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<string>, event: ?int}> $records
+     * @param array<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<string>, event: ?int}> $records
      *
-     * @return list<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<string>, event: ?int}>
+     * @return list<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<string>, event: ?int}>
      */
     private function sorted(array $records): array
     {
@@ -125,33 +125,33 @@ class MissingSources implements ResetInterface
     }
 
     // The records missing among the ancestors of a person, those searched for in vain left out, kept for the request
-    /** @return list<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<string>, event: ?int}> */
-    private function missing(string $xref): array
+    /** @return list<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<string>, event: ?int}> */
+    private function missing(string $uid): array
     {
-        if (\array_key_exists($xref, $this->missing)) {
-            return $this->missing[$xref];
+        if (\array_key_exists($uid, $this->missing)) {
+            return $this->missing[$uid];
         }
         $this->unfound ??= $this->unfoundRecordRepository->keys();
 
-        return $this->missing[$xref] = array_values(array_filter($this->all($xref), fn (array $record): bool => !isset($this->unfound[$record['key']])));
+        return $this->missing[$uid] = array_values(array_filter($this->all($uid), fn (array $record): bool => !isset($this->unfound[$record['key']])));
     }
 
     // Every record missing among the ancestors of a person, kept until the next import: plain values, the people and events read again for the generation shown
-    /** @return list<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<string>, event: ?int}> */
-    private function all(string $xref): array
+    /** @return list<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<string>, event: ?int}> */
+    private function all(string $uid): array
     {
-        return $this->cache->get('c975l_genealogy_missing_' . hash('xxh128', $xref), function (ItemInterface $item) use ($xref): array {
+        return $this->cache->get('c975l_genealogy_missing_' . hash('xxh128', $uid), function (ItemInterface $item) use ($uid): array {
             $item->tag(TreeCacheInvalidator::CACHE_TAG);
 
-            return $this->compute($xref);
+            return $this->compute($uid);
         });
     }
 
-    /** @return list<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<string>, event: ?int}> */
-    private function compute(string $xref): array
+    /** @return list<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<string>, event: ?int}> */
+    private function compute(string $uid): array
     {
         $tree = FamilyTree::load($this->entityManager, true);
-        $root = $tree->get($xref);
+        $root = $tree->get($uid);
         if (null === $root) {
             return [];
         }
@@ -160,17 +160,17 @@ class MissingSources implements ResetInterface
         $records = [];
         foreach ($ancestors as $number => $person) {
             $generation = AncestorTree::generation($number);
-            $people = [$person->getXref()];
-            $records[] = $this->record('birth', [...$person->getEvents()], $generation, $number, $person->getXref(), $people);
+            $people = [$person->getUid()];
+            $records[] = $this->record('birth', [...$person->getEvents()], $generation, $number, $person->getUid(), $people);
             if ($person->isDeceased() || null !== $person->getDeathYear()) {
-                $records[] = $this->record('death', [...$person->getEvents()], $generation, $number, $person->getXref(), $people);
+                $records[] = $this->record('death', [...$person->getEvents()], $generation, $number, $person->getUid(), $people);
             }
 
             // The marriage of the parents, listed with them
             $family = $person->getParentFamily();
             if (null !== $family && (isset($ancestors[2 * $number]) || isset($ancestors[2 * $number + 1]))) {
-                $spouses = array_values(array_map(static fn (Person $spouse): string => $spouse->getXref(), array_filter([$family->getHusband(), $family->getWife()])));
-                $records[] = $this->record('marriage', [...$family->getEvents()], $generation + 1, 2 * $number, $family->getXref(), $spouses);
+                $spouses = array_values(array_map(static fn (Person $spouse): string => $spouse->getUid(), array_filter([$family->getHusband(), $family->getWife()])));
+                $records[] = $this->record('marriage', [...$family->getEvents()], $generation + 1, 2 * $number, $family->getUid(), $spouses);
             }
         }
 
@@ -188,9 +188,9 @@ class MissingSources implements ResetInterface
      * @param list<Event>  $events
      * @param list<string> $people
      *
-     * @return array{key: string, kind: string, generation: int, number: int, xref: string, people: list<string>, event: ?int}|null
+     * @return array{key: string, kind: string, generation: int, number: int, uid: string, people: list<string>, event: ?int}|null
      */
-    private function record(string $kind, array $events, int $generation, int $number, string $xref, array $people): ?array
+    private function record(string $kind, array $events, int $generation, int $number, string $uid, array $people): ?array
     {
         $shown = null;
         foreach (self::EVENTS[$kind] as $eventKind) {
@@ -206,11 +206,11 @@ class MissingSources implements ResetInterface
         }
 
         return [
-            'key' => $xref . ':' . $kind,
+            'key' => $uid . ':' . $kind,
             'kind' => $kind,
             'generation' => $generation,
             'number' => $number,
-            'xref' => $xref,
+            'uid' => $uid,
             'people' => $people,
             'event' => $shown?->getId(),
         ];
@@ -230,9 +230,9 @@ class MissingSources implements ResetInterface
 
     // The records with their people and events read again, in the queries of the generation shown
     /**
-     * @param list<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<string>, event: ?int}> $records
+     * @param list<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<string>, event: ?int}> $records
      *
-     * @return list<array{key: string, kind: string, generation: int, number: int, xref: string, people: list<Person>, event: ?Event, tie: array{relation: string, parameters: array<string, int>}|null}>
+     * @return list<array{key: string, kind: string, generation: int, number: int, uid: string, people: list<Person>, event: ?Event, tie: array{relation: string, parameters: array<string, int>}|null}>
      */
     private function hydrate(array $records): array
     {
@@ -241,9 +241,9 @@ class MissingSources implements ResetInterface
         }
 
         $people = [];
-        $xrefs = array_values(array_unique(array_merge([], ...array_column($records, 'people'))));
-        foreach ($this->entityManager->getRepository(Person::class)->findBy(['xref' => $xrefs]) as $person) {
-            $people[$person->getXref()] = $person;
+        $uids = array_values(array_unique(array_merge([], ...array_column($records, 'people'))));
+        foreach ($this->entityManager->getRepository(Person::class)->findBy(['uid' => $uids]) as $person) {
+            $people[$person->getUid()] = $person;
         }
 
         $events = [];
@@ -263,8 +263,8 @@ class MissingSources implements ResetInterface
                 'kind' => $record['kind'],
                 'generation' => $record['generation'],
                 'number' => $record['number'],
-                'xref' => $record['xref'],
-                'people' => array_values(array_filter(array_map(static fn (string $xref): ?Person => $people[$xref] ?? null, $record['people']))),
+                'uid' => $record['uid'],
+                'people' => array_values(array_filter(array_map(static fn (string $uid): ?Person => $people[$uid] ?? null, $record['people']))),
                 'event' => null !== $record['event'] ? $events[$record['event']] ?? null : null,
                 'tie' => self::tie($record['generation']),
             ];

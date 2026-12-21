@@ -24,7 +24,7 @@ class FactCollectionSourceTest extends BookTestCase
 {
     public function testTheFactsAreOfferedToTheCollectionBlock(): void
     {
-        $this->entityManager->persist(new Fact()->setDate(new \DateTimeImmutable('2026-06-01'))->setPerson('Henri MARTIN')->setXref('I8')->setContent('item-1')->setRelationship('item-2'));
+        $this->entityManager->persist(new Fact()->setDate(new \DateTimeImmutable('2026-06-01'))->setPerson('Henri MARTIN')->setUid($this->uid('I8'))->setContent('item-1')->setRelationship('item-2'));
         $this->entityManager->flush();
         $sources = new FactCollectionSource(new FactFinder($this->entityManager), TestTwig::urlGenerator())->getSources();
 
@@ -32,7 +32,7 @@ class FactCollectionSourceTest extends BookTestCase
         $this->assertSame([FactCacheListener::CACHE_TAG], $sources['genealogy.facts_latest']['cacheTags'] ?? null);
         $item = [...$sources['genealogy.facts']['items'](1)][0];
         $this->assertSame('Henri MARTIN', $item->title);
-        $this->assertSame('/genealogy_person/I8', $item->url);
+        $this->assertSame('/genealogy_person/' . $this->uid('I8'), $item->url);
         $this->assertSame('item-2', $item->data['relationship']);
         $this->assertSame(2, $sources['genealogy.facts']['count']());
     }

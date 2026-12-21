@@ -38,26 +38,6 @@
                 <source>narration.guided_step_genealogy_account_user</source>
                 <target>Choisissez le compte du membre.</target>
             </trans-unit>
-            <trans-unit id="_rAg2AF">
-                <source>narration.guided_step_genealogy_book_cover_blocks</source>
-                <target>Ajoutez le texte et les images de la couverture.</target>
-            </trans-unit>
-            <trans-unit id="rsQQm6D">
-                <source>narration.guided_step_genealogy_book_cover_done</source>
-                <target>Ouvrez le livre d'une personne pour voir sa couverture.</target>
-            </trans-unit>
-            <trans-unit id="glh4AME">
-                <source>narration.guided_step_genealogy_book_cover_name</source>
-                <target>Nommez-le genealogy book cover, exactement.</target>
-            </trans-unit>
-            <trans-unit id="K5YAozi">
-                <source>narration.guided_step_genealogy_book_cover_open</source>
-                <target>L'écran de création d'un bloc partagé s'ouvre.</target>
-            </trans-unit>
-            <trans-unit id="riiGgOa">
-                <source>narration.guided_step_genealogy_book_cover_save</source>
-                <target>Enregistrez.</target>
-            </trans-unit>
             <trans-unit id="QljHexw">
                 <source>narration.guided_step_genealogy_fact_content</source>
                 <target>Racontez le fait.</target>
@@ -84,7 +64,7 @@
             </trans-unit>
             <trans-unit id="UEwPeUG">
                 <source>narration.guided_step_genealogy_gedcom_done</source>
-                <target>Le tableau en dessous montre ce que le fichier a apporté, et l'historique de chaque fiche ce qu'il y a changé.</target>
+                <target>Le tableau en dessous montre ce que le fichier a apporté, et l'historique de chaque fiche ce qu'il y a changé. S'il apparaît, le tableau « À vérifier » liste les personnes appariées avec un doute : répondez si c'est la même personne ou deux.</target>
             </trans-unit>
             <trans-unit id="iLmQRYd">
                 <source>narration.guided_step_genealogy_gedcom_file</source>

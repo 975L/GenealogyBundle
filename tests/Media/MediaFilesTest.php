@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Tests\Media;
 
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
+use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -51,6 +52,15 @@ class MediaFilesTest extends TestCase
     public function testTheDefaultFolderIsUnderPrivate(): void
     {
         $this->assertSame('/project/private/medias/genealogy/medias', new MediaFiles(new TestConfig(), '/project')->getFolder());
+    }
+
+    public function testTheFoldersLeftAtTheirDefaultFollowTheFoldersOfTheTree(): void
+    {
+        $folders = new TestFolders(['medias' => '/trees/family-1/medias', 'exports' => '/trees/family-1/exports']);
+
+        $this->assertSame('/trees/family-1/medias', new MediaFiles(new TestConfig(['genealogy-media-folder' => 'private/medias/genealogy/medias']), '/project', $folders)->getFolder());
+        $this->assertSame('/trees/family-1/exports', new MediaFiles(new TestConfig(), '/project', $folders)->getExportsFolder());
+        $this->assertSame('/project/files/media', new MediaFiles(new TestConfig(['genealogy-media-folder' => 'files/media']), '/project', $folders)->getFolder());
     }
 
     public function testNothingOutsideTheFolderNorMissingIsResolved(): void

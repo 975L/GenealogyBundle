@@ -4,7 +4,7 @@
 {% set place = place ?? true %}
 {% set day = link ? event|genealogy_agenda_day : null %}
 <strong>{{ event|genealogy_event_label }}</strong>
-{%- if tie ?? null %} {{ ('life.' ~ tie)|trans }} {% for person in people %}{% if not loop.first %} &amp; {% endif %}{% if link %}<a href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ person.fullName }}</a>{% else %}{{ person.fullName }}{% endif %}{% endfor %}{% endif %}
+{%- if tie ?? null %} {{ ('life.' ~ tie)|trans }} {% for person in people %}{% if not loop.first %} &amp; {% endif %}{% if link %}<a href="{{ path('genealogy_person', {uid: person.uid}) }}">{{ person.fullName }}</a>{% else %}{{ person.fullName }}{% endif %}{% endfor %}{% endif %}
 {%- if day %} · <a class="genealogy-day" href="{{ path('genealogy_agenda', {jour: '%02d-%02d'|format(event.month, event.day), _fragment: 'jour'}) }}" rel="nofollow" title="{{ 'label.genealogy_agenda_day'|trans }}">{{ day }}</a> {{ event.year }}{% elseif event.year or event.dateRaw %} · {{ event|genealogy_date }}{% endif %}
 {%- if place and event.place %} · {% if link %}<a href="{{ path('genealogy_place', {id: event.place.id}) }}">{{ event.place.name }}</a>{% else %}{{ event.place.name }}{% endif %}{% endif %}
 {%- if event.address %} · {{ event.address }}{% endif %}

@@ -40,20 +40,21 @@ class LineageController extends AbstractController
 
     // KINSHIP - how a person is related to another, the member themselves when tied to someone else in the tree, the other being chosen by the search otherwise
     #[Route(
-        path: '/parente/{xref}',
+        path: '/parente/{uid}',
         name: 'genealogy_kinship',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function kinship(Request $request, AccountRepository $accountRepository, string $xref): Response
+    public function kinship(Request $request, AccountRepository $accountRepository, string $uid): Response
     {
-        $person = $this->personRepository->findOneByXref($xref) ?? throw $this->createNotFoundException('Person not found');
-        $otherXref = $request->query->getString('avec');
-        if ('' === $otherXref) {
+        $person = $this->personRepository->findOneBy(['uid' => $uid]) ?? throw $this->createNotFoundException('Person not found');
+        $otherUid = $request->query->getString('avec');
+        if ('' === $otherUid) {
             $user = $this->getUser();
-            $otherXref = $user instanceof UserInterface && null !== $user->getId() ? (string) $accountRepository->findXrefOf((int) $user->getId()) : '';
+            $otherUid = $user instanceof UserInterface && null !== $user->getId() ? (string) $accountRepository->findUidOf((int) $user->getId()) : '';
         }
-        $other = '' === $otherXref || $otherXref === $xref ? null : $this->personRepository->findOneByXref($otherXref);
+        $other = '' === $otherUid ? null : $this->personRepository->findOneByUidOrXref($otherUid);
+        $other = $other === $person ? null : $other;
 
         return $this->render('@c975LGenealogy/lineage/kinship.html.twig', [
             'person' => $person,
@@ -75,30 +76,30 @@ class LineageController extends AbstractController
 
     // IMPLEX PDF - the drawing of a union of spouses related by blood, drawn the first time it is asked for after an import
     #[Route(
-        path: '/implexes/{xref}.pdf',
+        path: '/implexes/{uid}.pdf',
         name: 'genealogy_implex_pdf',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function implexPdf(ChartStore $chartStore, FamilyRepository $familyRepository, PrivateFileResponseFactoryInterface $privateFileResponseFactory, DocumentName $documentName, string $xref): Response
+    public function implexPdf(ChartStore $chartStore, FamilyRepository $familyRepository, PrivateFileResponseFactoryInterface $privateFileResponseFactory, DocumentName $documentName, string $uid): Response
     {
-        $family = $familyRepository->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException('Union not found');
-        $chart = $chartStore->implex($xref) ?? throw $this->createNotFoundException('Union not found');
+        $family = $familyRepository->findOneBy(['uid' => $uid]) ?? throw $this->createNotFoundException('Union not found');
+        $chart = $chartStore->implex($family->getXref()) ?? throw $this->createNotFoundException('Union not found');
 
         return $privateFileResponseFactory->createInlineResponse($chart, $documentName->union($family)) ?? throw $this->createNotFoundException();
     }
 
     // ANCESTOR MAP - the birthplaces of the ancestors of a person on a map, then generation after generation
     #[Route(
-        path: '/carte/{xref}',
+        path: '/carte/{uid}',
         name: 'genealogy_ancestor_map',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function ancestorMap(string $xref): Response
+    public function ancestorMap(string $uid): Response
     {
         return $this->render('@c975LGenealogy/lineage/ancestor_map.html.twig', [
-            'person' => $this->personRepository->findOneByXref($xref) ?? throw $this->createNotFoundException('Person not found'),
+            'person' => $this->personRepository->findOneBy(['uid' => $uid]) ?? throw $this->createNotFoundException('Person not found'),
         ]);
     }
 
@@ -116,16 +117,16 @@ class LineageController extends AbstractController
 
     // ANCESTOR MAP PREVIEW - the birthplaces of the ancestors drawn small for the button of the sheet leading to the map, kept until the next import
     #[Route(
-        path: '/carte/{xref}/apercu.svg',
+        path: '/carte/{uid}/apercu.svg',
         name: 'genealogy_ancestor_map_preview',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function ancestorMapPreview(AncestorPlaces $ancestorPlaces, TagAwareCacheInterface $cache, string $xref): Response
+    public function ancestorMapPreview(AncestorPlaces $ancestorPlaces, TagAwareCacheInterface $cache, string $uid): Response
     {
-        $svg = $cache->get('c975l_genealogy_map_preview_' . hash('xxh128', $xref), function (ItemInterface $item) use ($ancestorPlaces, $xref): string {
+        $svg = $cache->get('c975l_genealogy_map_preview_' . hash('xxh128', $uid), function (ItemInterface $item) use ($ancestorPlaces, $uid): string {
             $item->tag(TreeCacheInvalidator::CACHE_TAG);
-            $ancestry = $ancestorPlaces->of($xref) ?? throw $this->createNotFoundException('Person not found');
+            $ancestry = $ancestorPlaces->of($uid) ?? throw $this->createNotFoundException('Person not found');
 
             return $this->renderView('@c975LGenealogy/lineage/map_preview.svg.twig', ['sketch' => AncestorPlaces::sketch($ancestry, 400)]);
         });

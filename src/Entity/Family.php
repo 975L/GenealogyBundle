@@ -19,10 +19,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 // A couple and their children as the GEDCOM groups them, with the events of the union (marriage, divorce)
 #[ORM\Entity(repositoryClass: FamilyRepository::class)]
 #[ORM\Table(name: 'genealogy_family')]
+#[ORM\Index(name: 'genealogy_family_xref', fields: ['xref'])]
 class Family
 {
     use CitedTrait;
     use TreeRecordTrait;
+    use UidTrait;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -52,11 +54,13 @@ class Family
     #[ORM\JoinTable(name: 'genealogy_family_media')]
     private Collection $media;
 
+    // The id is not unique: two families swapping their numbers in one import would break the flush
     public function __construct(
-        #[ORM\Column(length: 20, unique: true, options: ['collation' => Person::XREF_COLLATION])]
+        #[ORM\Column(length: 20, options: ['collation' => Person::XREF_COLLATION])]
         #[Assert\Length(max: 20)]
         private string $xref,
     ) {
+        $this->uid = self::newUid();
         $this->children = new ArrayCollection();
         $this->events = new ArrayCollection();
         $this->media = new ArrayCollection();

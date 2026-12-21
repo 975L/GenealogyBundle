@@ -32,10 +32,10 @@ trait McpInputTrait
         $this->entityManager->flush();
     }
 
-    // The person of an id, refused when nobody has it
-    private function person(string $xref): Person
+    // The person of a uid, or of an id in the file, refused when nobody has it
+    private function person(string $id): Person
     {
-        return $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
+        return $this->entityManager->getRepository(Person::class)->findOneBy([Person::isUid($id) ? 'uid' : 'xref' => $id]) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $id));
     }
 
     // A "Y-m-d" day, null for an empty one, refused when it is no real day

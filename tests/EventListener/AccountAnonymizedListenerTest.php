@@ -23,7 +23,7 @@ class AccountAnonymizedListenerTest extends TestCase
     // The tie of an anonymized account is removed, with the flush of the anonymization itself
     public function testTheTieGoesWithTheAccount(): void
     {
-        $account = new Account()->setUserId(7)->setXref('I1');
+        $account = new Account()->setUserId(7)->setUid('0193f2c1-0000-7000-8000-000000000001');
         $accountRepository = $this->createStub(AccountRepository::class);
         $accountRepository->method('findOneBy')->willReturnCallback(static fn (array $criteria): ?Account => 7 === $criteria['userId'] ? $account : null);
         $entityManager = $this->createMock(EntityManagerInterface::class);

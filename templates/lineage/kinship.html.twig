@@ -8,7 +8,7 @@
     <div class="blocks blocks--tight">
         {% if other %}
             {# Depends on the tree alone: cached per pair and language, dropped by the next import (see TreeCacheInvalidator) #}
-            {% cache 'genealogy_kinship_' ~ person.xref ~ '_' ~ other.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+            {% cache 'genealogy_kinship_' ~ person.uid ~ '_' ~ other.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
                 {% set kinship = genealogy_kinship(person.xref, other.xref) %}
                 {% set names = {'%person%': person.fullName, '%other%': other.fullName} %}
                 <section class="block-section genealogy-kinship">
@@ -37,8 +37,8 @@
         <section class="block-section genealogy-kinship__choice">
             <div class="section-wrap">
                 {{ include('@c975LUi/components/Section/_head.html.twig', {title: (other ? 'chart.kinship_choose_other' : 'chart.kinship_choose')|trans({'%name%': person.fullName}), eyebrow: ''}) }}
-                {{ component('c975LGenealogy:PersonSearch', {kinshipOf: person.xref, query: query}) }}
-                <p><a class="btn btn-secondary" href="{{ path('genealogy_person', {xref: person.xref}) }}">{{ 'chart.kinship_back'|trans({'%name%': person.fullName}) }}</a></p>
+                {{ component('c975LGenealogy:PersonSearch', {kinshipOf: person.uid, query: query}) }}
+                <p><a class="btn btn-secondary" href="{{ path('genealogy_person', {uid: person.uid}) }}">{{ 'chart.kinship_back'|trans({'%name%': person.fullName}) }}</a></p>
             </div>
         </section>
     </div>

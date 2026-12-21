@@ -41,7 +41,7 @@ class PersonControllerTest extends TestCase
 
     public function testTheSheetOfATiedMember(): void
     {
-        $this->assertSame('/genealogy_person/I1', $this->mySheet(1));
+        $this->assertSame('/genealogy_person/' . TestEntityManager::uidOf($this->entityManager, 'I1'), $this->mySheet(1));
     }
 
     public function testTheSearchForAMemberNotTiedOrChanging(): void
@@ -52,6 +52,15 @@ class PersonControllerTest extends TestCase
 
     /** @param array<string, string> $query */
     private function mySheet(int $userId, array $query = []): ?string
+    {
+        $registry = $this->createStub(ManagerRegistry::class);
+        $registry->method('getManagerForClass')->willReturn($this->entityManager);
+
+        return $this->controller($userId)->mySheet(new Request($query), new AccountRepository($registry))->headers->get('Location');
+    }
+
+    // The controller seen by a member
+    private function controller(int $userId): PersonController
     {
         $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManagerForClass')->willReturn($this->entityManager);
@@ -71,6 +80,6 @@ class PersonControllerTest extends TestCase
         $container->set('twig', $twig);
         $controller->setContainer($container);
 
-        return $controller->mySheet(new Request($query), new AccountRepository($registry))->headers->get('Location');
+        return $controller;
     }
 }

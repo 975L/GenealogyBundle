@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Controller\MissingSourceController;
 use c975L\GenealogyBundle\Repository\UnfoundRecordRepository;
 use c975L\GenealogyBundle\Service\MissingSources;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use c975L\UiBundle\Registry\FormPageUrlRegistry;
 use c975L\UiBundle\Service\FormPrefillHelper;
@@ -51,7 +52,7 @@ class MissingSourceControllerTest extends BookTestCase
         $seeder = $this->createMock(FormSeeder::class);
         $seeder->expects($this->once())->method('ensureForm')->with(MissingSourceController::FORM);
         $prefill = new FormPrefillHelper();
-        $response = $this->controller()->tell($this->request, $seeder, $this->entityManager, $prefill, new FormPageUrlRegistry(), 'I8', 'birth');
+        $response = $this->controller()->tell($this->request, $seeder, $this->entityManager, $prefill, new FormPageUrlRegistry(), TestEntityManager::uidOf($this->entityManager, 'I8'), 'birth');
 
         $this->assertSame('/ui_form_submit/genealogy_missing_source', $response->getTargetUrl());
         $this->assertSame(['email' => 'member@example.com', 'subject' => 'Naissance de Henri MARTIN (I8)'], $prefill->consume($this->request, MissingSourceController::FORM));

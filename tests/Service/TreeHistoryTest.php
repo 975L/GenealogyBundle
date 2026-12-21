@@ -47,9 +47,26 @@ class TreeHistoryTest extends TestCase
         return TestEntityManager::person($this->entityManager, $xref);
     }
 
+    // The uid of the person or union holding this id in the demo tree, the id itself for a document or someone gone
+    private function uid(string $xref): string
+    {
+        return TestEntityManager::uidOf($this->entityManager, $xref);
+    }
+
+    // The ids in the genealogy software of the people these uids name
+    /**
+     * @param list<string> $uids
+     *
+     * @return list<string>
+     */
+    private function xrefs(array $uids): array
+    {
+        return array_map(fn (string $uid): string => (string) TestEntityManager::xrefOf($this->entityManager, $uid), $uids);
+    }
+
     private function entry(string $xref, string $kind, string $day, bool $exact = true, HistoryAction $action = HistoryAction::Changed): HistoryEntry
     {
-        $entry = new HistoryEntry($xref, $kind, null, $action, ['before'], ['after'], new \DateTimeImmutable($day), $exact);
+        $entry = new HistoryEntry($this->uid($xref), $kind, null, $action, ['before'], ['after'], new \DateTimeImmutable($day), $exact);
         $this->entityManager->persist($entry);
 
         return $entry;
@@ -71,15 +88,32 @@ class TreeHistoryTest extends TestCase
         // A day known exactly and one known as an upper bound told under their date alone
         $days = $this->history()->of($person);
         $this->assertSame(['2026-02-01', '2025-06-07', '2024-05-18'], array_map(static fn (array $day): string => $day['day']->format('Y-m-d'), $days));
-        $this->assertSame(['O1', 'I8'], array_map(static fn (HistoryEntry $entry): string => $entry->getXref(), $days[0]['entries']));
+        $this->assertSame(['O1', 'I8'], $this->xrefs(array_map(static fn (HistoryEntry $entry): string => $entry->getUid(), $days[0]['entries'])));
         // The union of the person with its wedding, then the person with their life
         $this->assertSame(['FAM', 'MARR'], array_map(static fn (HistoryEntry $entry): ?string => $entry->getDetail(), $days[1]['entries']));
         $this->assertSame(['INDI', 'BIRT', 'OCCU', 'DEAT'], array_map(static fn (HistoryEntry $entry): ?string => $entry->getDetail(), $days[2]['entries']));
         // The documents of these days by their id, one no longer in the tree left out
-        $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::MEDIA, 'O9', HistoryAction::Added, null, ['Item 9'], new \DateTimeImmutable('2026-02-01')));
+        $this->entityManager->persist(new HistoryEntry($this->uid('I8'), HistoryEntry::MEDIA, 'O9', HistoryAction::Added, null, ['Item 9'], new \DateTimeImmutable('2026-02-01')));
         $this->entityManager->flush();
         $this->assertSame(['O1' => 'item-1.jpg'], $this->history()->documents($this->history()->of($person)));
         $this->assertSame([], $this->history()->documents([]));
+    }
+
+    // The scan and the PDF of one act, added to the person and to their union, told once a day; two events with the same value but of another kind each told
+    public function testALineReadTwiceTheSameDayToldOnce(): void
+    {
+        $person = $this->person('I8');
+        foreach (['I8' => 'O1', 'F3' => 'O2'] as $xref => $media) {
+            $this->entityManager->persist(new HistoryEntry($this->uid($xref), HistoryEntry::MEDIA, $media, HistoryAction::Added, null, ['Item 1'], new \DateTimeImmutable('2026-02-01')));
+            $this->entityManager->persist(new HistoryEntry($this->uid($xref), HistoryEntry::MEDIA, 'O3', HistoryAction::Added, null, ['Item 3'], new \DateTimeImmutable('2026-02-01')));
+        }
+        foreach (['RESI', 'OCCU'] as $tag) {
+            $this->entityManager->persist(new HistoryEntry($this->uid('I8'), 'event', $tag, HistoryAction::Added, null, ['', '1851', 'Town', ''], new \DateTimeImmutable('2026-02-01')));
+        }
+        $this->entityManager->flush();
+
+        $entries = $this->history()->of($person)[0]['entries'];
+        $this->assertSame(['O1', 'O3', 'RESI', 'OCCU'], array_map(static fn (HistoryEntry $entry): ?string => $entry->getDetail(), $entries));
     }
 
     // What joins several people is there once the last of them is, someone back in the tree being so since their return
@@ -108,8 +142,8 @@ class TreeHistoryTest extends TestCase
         $this->entry('I3', 'name', '2030-01-01');
         $this->entry('I8', 'name', '2030-01-01');
         $this->entry('F1', HistoryEntry::EVENT, '2030-01-01');
-        $this->entityManager->persist(new HistoryEntry('I9', HistoryEntry::MEDIA, 'O5', HistoryAction::Added, null, ['item-1'], new \DateTimeImmutable('2030-01-01')));
-        $this->entityManager->persist(new HistoryEntry('I8', HistoryEntry::MEDIA, 'O5', HistoryAction::Added, null, ['item-1'], new \DateTimeImmutable('2030-01-01')));
+        $this->entityManager->persist(new HistoryEntry($this->uid('I9'), HistoryEntry::MEDIA, 'O5', HistoryAction::Added, null, ['item-1'], new \DateTimeImmutable('2030-01-01')));
+        $this->entityManager->persist(new HistoryEntry($this->uid('I8'), HistoryEntry::MEDIA, 'O5', HistoryAction::Added, null, ['item-1'], new \DateTimeImmutable('2030-01-01')));
         $this->entry('I8', 'name', '2030-01-01', false);
         // A media record arriving is no person, a day bringing nothing else told by none
         $this->entityManager->persist(new HistoryEntry('O5', HistoryEntry::RECORD, 'OBJE', HistoryAction::Added, null, ['item-1'], new \DateTimeImmutable('2030-01-01')));
@@ -119,14 +153,34 @@ class TreeHistoryTest extends TestCase
         $days = $this->history()->days(2);
         $this->assertCount(2, $days);
         $this->assertSame(['2030-01-01', true], [$days[0]['day']->format('Y-m-d'), $days[0]['exact']]);
-        $this->assertSame(['I3' => 'after'], $days[0]['added']);
-        $this->assertSame(['I3'], $days[0]['present']);
+        $this->assertSame([$this->uid('I3') => 'after'], $days[0]['added']);
+        $this->assertSame([$this->uid('I3')], $days[0]['present']);
         $this->assertSame(['I998' => 'before'], $days[0]['removed']);
-        $this->assertEqualsCanonicalizing(['I6', 'I7', 'I8', 'I9'], array_keys($days[0]['changed']));
-        $this->assertSame($this->person('I8')->getFullName(), $days[0]['changed']['I8']);
+        $this->assertEqualsCanonicalizing(['I6', 'I7', 'I8', 'I9'], $this->xrefs(array_keys($days[0]['changed'])));
+        $this->assertSame($this->person('I8')->getFullName(), $days[0]['changed'][$this->uid('I8')]);
         $this->assertSame(1, $days[0]['media']);
         $this->assertSame(['2030-01-01', false], [$days[1]['day']->format('Y-m-d'), $days[1]['exact']]);
         $this->assertNotEmpty($this->history()->days());
+    }
+
+    // The people an import added or changed after the last entry noted before it: a union for both spouses, those removed and a transcription alone left out
+    public function testThePeopleChangedAfterAnEntry(): void
+    {
+        $before = $this->history()->lastEntry();
+        $this->entry('I4', 'name', '2030-01-01');
+        $this->entityManager->flush();
+        $mark = $this->history()->lastEntry();
+        $this->assertGreaterThan($before, $mark);
+
+        $this->entry('I3', HistoryEntry::RECORD, '2030-01-02', true, HistoryAction::Added);
+        $this->entry('I8', 'name', '2030-01-02');
+        $this->entry('F1', HistoryEntry::EVENT, '2030-01-02');
+        $this->entry('I998', HistoryEntry::RECORD, '2030-01-02', true, HistoryAction::Removed);
+        $this->entry('I5', HistoryEntry::TRANSCRIPTION, '2030-01-02');
+        $this->entityManager->flush();
+
+        $this->assertEqualsCanonicalizing(['I3', 'I6', 'I7', 'I8'], $this->xrefs($this->history()->changedAfter($mark)));
+        $this->assertSame([], $this->history()->changedAfter($this->history()->lastEntry()));
     }
 
     // The unions told before the days read change no sheet of them, and a person named by neither part of their name is written "?"
@@ -137,8 +191,8 @@ class TreeHistoryTest extends TestCase
         $this->entityManager->flush();
 
         $days = $this->history()->days(1);
-        $this->assertSame(['I8'], array_keys($days[0]['changed']));
-        $this->assertEqualsCanonicalizing(['I6', 'I7'], array_keys($this->history()->days(2)[1]['changed']));
+        $this->assertSame(['I8'], $this->xrefs(array_keys($days[0]['changed'])));
+        $this->assertEqualsCanonicalizing(['I6', 'I7'], $this->xrefs(array_keys($this->history()->days(2)[1]['changed'])));
         $this->assertSame('?', Person::writtenName('', ''));
         $this->assertSame('Item MARTIN', Person::writtenName('Item', 'Martin'));
     }
@@ -146,8 +200,8 @@ class TreeHistoryTest extends TestCase
     public function testTheValuesInWords(): void
     {
         $extension = new HistoryExtension($this->history(), new GenealogyExtension(TestTwig::translator()), new EventActs($this->entityManager, TestTwig::urlGenerator()));
-        $event = new HistoryEntry('I1', HistoryEntry::EVENT, 'BIRT', HistoryAction::Added, null, [], new \DateTimeImmutable());
-        $source = new HistoryEntry('I1', HistoryEntry::SOURCE, 'S1', HistoryAction::Added, null, [], new \DateTimeImmutable());
+        $event = new HistoryEntry($this->uid('I1'), HistoryEntry::EVENT, 'BIRT', HistoryAction::Added, null, [], new \DateTimeImmutable());
+        $source = new HistoryEntry($this->uid('I1'), HistoryEntry::SOURCE, 'S1', HistoryAction::Added, null, [], new \DateTimeImmutable());
 
         $this->assertSame('3 avril 1921 · Town-A', $extension->value(['', '3 APR 1921', 'Town-A', ''], $event));
         $this->assertSame('Baker', $extension->value(['Baker', '', '', ''], $event));

@@ -21,6 +21,7 @@ use c975L\GenealogyBundle\Repository\PersonRepository;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use c975L\UiBundle\Service\PrivateFileResponseFactoryInterface;
 use Doctrine\ORM\EntityManager;
@@ -89,17 +90,17 @@ class LineageControllerTest extends TestCase
     {
         $folder = sys_get_temp_dir() . '/genealogy-implexes-' . bin2hex(random_bytes(4));
         $this->entityManager = $this->kinshipTree();
-        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $folder);
+        $chartStore = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $folder]));
         $files = $this->createStub(PrivateFileResponseFactoryInterface::class);
         $files->method('createInlineResponse')->willReturnCallback(static fn (string $path, ?string $name): BinaryFileResponse => new BinaryFileResponse($path, headers: ['X-Name' => (string) $name]));
         $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManagerForClass')->willReturn($this->entityManager);
         $families = new FamilyRepository($registry);
         try {
-            $response = $this->controller(1)->implexPdf($chartStore, $families, $files, new DocumentName(TestTwig::translator()), 'F8');
+            $response = $this->controller(1)->implexPdf($chartStore, $families, $files, new DocumentName(TestTwig::translator()), TestEntityManager::uidOf($this->entityManager, 'F8'));
             $this->assertMatchesRegularExpression('/^[A-Z][a-z]+Item-[A-Z][a-z]+Item-Implexe-F8\.pdf$/', (string) $response->headers->get('X-Name'));
             $this->expectException(NotFoundHttpException::class);
-            $this->controller(1)->implexPdf($chartStore, $families, $files, new DocumentName(TestTwig::translator()), 'F5');
+            $this->controller(1)->implexPdf($chartStore, $families, $files, new DocumentName(TestTwig::translator()), TestEntityManager::uidOf($this->entityManager, 'F5'));
         } finally {
             new Filesystem()->remove($folder);
         }
@@ -107,7 +108,7 @@ class LineageControllerTest extends TestCase
 
     public function testTheAncestorMap(): void
     {
-        $this->controller(1)->ancestorMap('I3');
+        $this->controller(1)->ancestorMap(TestEntityManager::uidOf($this->entityManager, 'I3'));
 
         $this->assertSame('I3', $this->context['person']->getXref());
         $this->expectException(NotFoundHttpException::class);
@@ -125,7 +126,7 @@ class LineageControllerTest extends TestCase
 
     public function testThePreviewOfTheAncestorMap(): void
     {
-        $response = $this->controller(1)->ancestorMapPreview(new AncestorPlaces($this->entityManager), new TagAwareAdapter(new ArrayAdapter()), 'I1');
+        $response = $this->controller(1)->ancestorMapPreview(new AncestorPlaces($this->entityManager), new TagAwareAdapter(new ArrayAdapter()), TestEntityManager::uidOf($this->entityManager, 'I1'));
 
         $this->assertSame('image/svg+xml', $response->headers->get('Content-Type'));
         $this->assertCount(7, $this->context['sketch']['dots']);
@@ -137,7 +138,8 @@ class LineageControllerTest extends TestCase
     /** @param array<string, string> $query */
     private function kinship(int $userId, string $xref, array $query = []): ?string
     {
-        $this->controller($userId)->kinship(new Request($query + ['qui' => 'martin']), new AccountRepository($this->registry()), $xref);
+        $query = array_map(fn (string $other): string => TestEntityManager::uidOf($this->entityManager, $other), $query);
+        $this->controller($userId)->kinship(new Request($query + ['qui' => 'martin']), new AccountRepository($this->registry()), TestEntityManager::uidOf($this->entityManager, $xref));
         $other = $this->context['other'] ?? null;
 
         return $other instanceof Person ? $other->getXref() : null;

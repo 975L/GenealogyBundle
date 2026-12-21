@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\Account;
 use c975L\GenealogyBundle\Repository\PersonRepository;
-use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ManagerRegistry;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
@@ -31,8 +31,8 @@ class GenealogyAccountCrudController extends AbstractCrudController
     public function __construct(
         private readonly ConfigServiceInterface $configService,
         private readonly TranslatorInterface $translator,
-        private readonly EntityManagerInterface $entityManager,
         private readonly PersonRepository $personRepository,
+        private readonly ManagerRegistry $registry,
     ) {
     }
 
@@ -63,7 +63,7 @@ class GenealogyAccountCrudController extends AbstractCrudController
             ->formatValue(static fn (?int $value): string => (string) array_search($value, $users, true));
 
         $people = $this->personChoices();
-        yield ChoiceField::new('xref', t('label.genealogy_account_person', [], 'genealogy'))
+        yield ChoiceField::new('uid', t('label.genealogy_account_person', [], 'genealogy'))
             ->setChoices($people)
             ->autocomplete()
             ->setHelp(t('label.genealogy_account_person_help', [], 'genealogy'))
@@ -81,7 +81,7 @@ class GenealogyAccountCrudController extends AbstractCrudController
     private function users(): array
     {
         $users = [];
-        foreach ($this->entityManager->getRepository(UserInterface::class)->findAll() as $user) {
+        foreach ($this->registry->getManager()->getRepository(UserInterface::class)->findAll() as $user) {
             if (null !== $user->getId()) {
                 $users[$user->getUserIdentifier()] = (int) $user->getId();
             }

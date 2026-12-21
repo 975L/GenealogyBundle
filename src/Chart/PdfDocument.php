@@ -15,6 +15,9 @@ class PdfDocument
 {
     private const float POINTS_PER_MM = 72 / 25.4;
 
+    // The largest side of a page readers accept in points, a larger page counting its points this many times larger (UserUnit)
+    private const float MAX_POINTS = 14400.0;
+
     // Fixed objects: catalog, page tree, the two fonts and the translucent graphic state
     private const int FIRST_FREE_OBJECT = 6;
 
@@ -31,16 +34,9 @@ class PdfDocument
     public function addForm(PdfCanvas $canvas, float $x0, float $y0, float $x1, float $y1): string
     {
         $name = 'Fm' . (\count($this->forms) + 1);
-        $content = $canvas->getContent();
-        $this->forms[$name] = $this->addObject(\sprintf(
-            "<< /Type /XObject /Subtype /Form /BBox [%F %F %F %F] /Resources %s /Length %d >>\nstream\n%s\nendstream",
-            $x0,
-            $y0,
-            $x1,
-            $y1,
-            $this->resources(false),
-            \strlen($content),
-            $content
+        $this->forms[$name] = $this->addObject($this->stream(
+            \sprintf('/Type /XObject /Subtype /Form /BBox [%F %F %F %F] /Resources %s ', $x0, $y0, $x1, $y1, $this->resources(false)),
+            $canvas->getContent()
         ));
 
         return $name;
@@ -50,27 +46,30 @@ class PdfDocument
     /** @param list<array{x: float, y: float, width: float, height: float, url: string}> $links */
     public function addPage(PdfCanvas $canvas, float $width, float $height, array $links = []): void
     {
-        $content = \sprintf("%F 0 0 %F 0 %F cm\n", self::POINTS_PER_MM, -self::POINTS_PER_MM, $height * self::POINTS_PER_MM) . $canvas->getContent();
-        $contentId = $this->addObject(\sprintf("<< /Length %d >>\nstream\n%s\nendstream", \strlen($content), $content));
+        $unit = max(1, (int) ceil(max($width, $height) * self::POINTS_PER_MM / self::MAX_POINTS));
+        $scale = self::POINTS_PER_MM / $unit;
+        $content = \sprintf("%F 0 0 %F 0 %F cm\n", $scale, -$scale, $height * $scale) . $canvas->getContent();
+        $contentId = $this->addObject($this->stream('', $content));
         $annotations = array_map(fn (array $link): string => $this->addObject(\sprintf(
             '<< /Type /Annot /Subtype /Link /Rect [%F %F %F %F] /Border [0 0 0] /A << /S /URI /URI (%s) >> >>',
-            $link['x'] * self::POINTS_PER_MM,
-            ($height - $link['y'] - $link['height']) * self::POINTS_PER_MM,
-            ($link['x'] + $link['width']) * self::POINTS_PER_MM,
-            ($height - $link['y']) * self::POINTS_PER_MM,
+            $link['x'] * $scale,
+            ($height - $link['y'] - $link['height']) * $scale,
+            ($link['x'] + $link['width']) * $scale,
+            ($height - $link['y']) * $scale,
             strtr($link['url'], ['\\' => '\\\\', '(' => '\(', ')' => '\)'])
         )) . ' 0 R', $links);
         $this->pages[] = $this->addObject(\sprintf(
-            '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %F %F] /Resources %s /Contents %d 0 R%s >>',
-            $width * self::POINTS_PER_MM,
-            $height * self::POINTS_PER_MM,
+            '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %F %F]%s /Resources %s /Contents %d 0 R%s >>',
+            $width * $scale,
+            $height * $scale,
+            1 === $unit ? '' : ' /UserUnit ' . $unit,
             $this->resources(true),
             $contentId,
             [] === $annotations ? '' : ' /Annots [' . implode(' ', $annotations) . ']'
         ));
     }
 
-    // The whole file: header, objects, cross-reference table and trailer
+    // The whole file: header, the streams, every other object packed into one compressed object stream, then a compressed cross-reference stream
     public function output(): string
     {
         $objects = [
@@ -81,20 +80,39 @@ class PdfDocument
             5 => '<< /Type /ExtGState /ca 0.14 >>',
         ] + $this->objects;
         ksort($objects);
+        $packed = array_filter($objects, static fn (string $body): bool => !str_contains($body, "\nstream\n"));
+        $packId = array_key_last($objects) + 1;
+        $header = '';
+        $bodies = '';
+        foreach ($packed as $id => $body) {
+            $header .= $id . ' ' . \strlen($bodies) . ' ';
+            $bodies .= $body . "\n";
+        }
+        $written = array_diff_key($objects, $packed) + [$packId => $this->stream(\sprintf('/Type /ObjStm /N %d /First %d ', \count($packed), \strlen($header)), $header . $bodies)];
 
-        $pdf = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
+        $pdf = "%PDF-1.5\n%\xE2\xE3\xCF\xD3\n";
         $offsets = [];
-        foreach ($objects as $id => $body) {
+        foreach ($written as $id => $body) {
             $offsets[$id] = \strlen($pdf);
             $pdf .= $id . " 0 obj\n" . $body . "\nendobj\n";
         }
-        $xref = \strlen($pdf);
-        $pdf .= 'xref' . "\n0 " . (\count($objects) + 1) . "\n0000000000 65535 f \n";
-        foreach ($offsets as $offset) {
-            $pdf .= \sprintf("%010d 00000 n \n", $offset);
+        $xrefId = $packId + 1;
+        $offsets[$xrefId] = \strlen($pdf);
+        $indexes = array_flip(array_keys($packed));
+        $rows = pack('CNn', 0, 0, 65535);
+        for ($id = 1; $id <= $xrefId; ++$id) {
+            $rows .= isset($offsets[$id]) ? pack('CNn', 1, $offsets[$id], 0) : pack('CNn', 2, $packId, $indexes[$id]);
         }
 
-        return $pdf . \sprintf("trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", \count($objects) + 1, $xref);
+        return $pdf . $xrefId . " 0 obj\n" . $this->stream(\sprintf('/Type /XRef /Size %d /W [1 4 2] /Root 1 0 R ', $xrefId + 1), $rows) . \sprintf("\nendobj\nstartxref\n%d\n%%%%EOF\n", $offsets[$xrefId]);
+    }
+
+    // A stream object of the given dictionary entries, its content compressed by zlib to keep large charts light
+    private function stream(string $entries, string $content): string
+    {
+        $compressed = (string) gzcompress($content, 9);
+
+        return \sprintf("<< %s/Filter /FlateDecode /Length %d >>\nstream\n%s\nendstream", $entries, \strlen($compressed), $compressed);
     }
 
     // Adds an object to the document, returning its number

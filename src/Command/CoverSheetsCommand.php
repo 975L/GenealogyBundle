@@ -43,7 +43,7 @@ class CoverSheetsCommand extends Command
     protected function configure(): void
     {
         $this->addArgument('folder', InputArgument::REQUIRED, 'Folder the PDF are written in, created when missing')
-            ->addArgument('xrefs', InputArgument::IS_ARRAY, 'Ids of the people in the genealogy software');
+            ->addArgument('xrefs', InputArgument::IS_ARRAY, 'Uids of the people, or their ids in the genealogy software');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -65,7 +65,7 @@ class CoverSheetsCommand extends Command
         $filesystem = new Filesystem();
         $filesystem->mkdir($folder);
         foreach ($io->progressIterate($people) as $person) {
-            $sheet = $this->chartStore->get(ChartStore::COVER_SHEET, $person->getXref()) ?? throw new \RuntimeException(sprintf('No cover sheet for "%s".', $person->getXref()));
+            $sheet = $this->chartStore->get(ChartStore::COVER_SHEET, $person->getUid()) ?? throw new \RuntimeException(sprintf('No cover sheet for "%s".', $person->getXref()));
             $filesystem->copy($sheet, $folder . '/' . $this->documentName->of(ChartStore::COVER_SHEET, $person), true);
         }
         $io->success(sprintf('%d cover sheets in "%s".', \count($people), $folder));

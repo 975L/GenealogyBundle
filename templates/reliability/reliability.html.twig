@@ -7,7 +7,7 @@
     {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
     <div class="blocks blocks--tight">
         {# Depends on the tree alone: cached per person and language, dropped by the next import (see TreeCacheInvalidator) #}
-        {% cache 'genealogy_reliability_' ~ person.xref ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+        {% cache 'genealogy_reliability_' ~ person.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
             {% set reliability = genealogy_reliability(person.xref) %}
             {% set marks = {proven: '🟢', sourced: '🟡', unsourced: '🔴'} %}
             <section class="block-section genealogy-reliability">

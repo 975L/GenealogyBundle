@@ -30,7 +30,7 @@ class MissingSourceExtension
     {
         $me = $this->memberExtension->me();
 
-        return null !== $me ? $this->missingSources->nextGeneration($me->getXref()) : null;
+        return null !== $me ? $this->missingSources->nextGeneration($me->getUid()) : null;
     }
 
     // Every generation of the member's ancestors still missing records, the nearest first, none for a member not tied to the tree
@@ -40,7 +40,7 @@ class MissingSourceExtension
     {
         $me = $this->memberExtension->me();
 
-        return null !== $me ? $this->missingSources->generations($me->getXref()) : [];
+        return null !== $me ? $this->missingSources->generations($me->getUid()) : [];
     }
 
     // The records of a person among those the member's ancestors miss, whatever their generation, none for anybody else
@@ -50,6 +50,6 @@ class MissingSourceExtension
     {
         $me = $this->memberExtension->me();
 
-        return null !== $me ? $this->missingSources->ofPerson($me->getXref(), $person->getXref()) : [];
+        return null !== $me ? $this->missingSources->ofPerson($me->getUid(), $person->getUid()) : [];
     }
 }

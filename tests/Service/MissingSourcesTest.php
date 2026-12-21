@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Entity\UnfoundRecord;
 use c975L\GenealogyBundle\Repository\UnfoundRecordRepository;
 use c975L\GenealogyBundle\Service\MissingSources;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use Doctrine\Persistence\ManagerRegistry;
@@ -39,7 +40,7 @@ class MissingSourcesTest extends TestCase
     {
         $this->assertSame([1, ['I1:birth']], $this->generation($this->missingSources()));
 
-        $this->entityManager->persist(new UnfoundRecord('I1', 'birth', 'Birth of Item One'));
+        $this->entityManager->persist(new UnfoundRecord($this->uid('I1'), 'birth', 'Birth of Item One'));
         $this->entityManager->flush();
 
         // The marriage of the parents with the father, a death read for the deceased only, the citation of a person's sheet proving none of their records
@@ -52,10 +53,10 @@ class MissingSourcesTest extends TestCase
         $missingSources = $this->missingSources();
         $this->assertSame([1, ['I1:birth']], $this->generation($missingSources));
 
-        $this->entityManager->persist(new UnfoundRecord('I1', 'birth', 'Birth of Item One'));
+        $this->entityManager->persist(new UnfoundRecord($this->uid('I1'), 'birth', 'Birth of Item One'));
         $this->entityManager->flush();
         $this->assertSame([1, ['I1:birth']], $this->generation($missingSources));
-        $this->assertSame(['I1:birth'], array_column($missingSources->ofPerson('I1', 'I1'), 'key'));
+        $this->assertSame(['I1:birth'], $this->keys($missingSources->ofPerson($this->uid('I1'), $this->uid('I1'))));
 
         $missingSources->reset();
         $this->assertSame([2, ['I2:birth', 'F1:marriage', 'I2:death', 'I3:birth']], $this->generation($missingSources));
@@ -66,7 +67,7 @@ class MissingSourcesTest extends TestCase
         $missingSources = $this->missingSources();
         foreach (['I1:birth', 'I2:birth', 'F1:marriage', 'I2:death', 'I3:birth'] as $key) {
             [$xref, $kind] = explode(':', $key);
-            $this->entityManager->persist(new UnfoundRecord($xref, $kind, $key));
+            $this->entityManager->persist(new UnfoundRecord($this->uid($xref), $kind, $key));
         }
         $this->entityManager->flush();
 
@@ -77,25 +78,25 @@ class MissingSourcesTest extends TestCase
     public function testTheRecordsOfAPersonAndTheirNames(): void
     {
         $missingSources = $this->missingSources();
-        $this->entityManager->persist(new UnfoundRecord('I1', 'birth', 'Birth of Item One'));
+        $this->entityManager->persist(new UnfoundRecord($this->uid('I1'), 'birth', 'Birth of Item One'));
         $this->entityManager->flush();
 
         // Whatever their generation, the nearest or a further one
-        $this->assertSame(['F1:marriage', 'I3:birth'], array_column($missingSources->ofPerson('I1', 'I3'), 'key'));
-        $this->assertSame(['F2:marriage', 'I5:death'], array_column($missingSources->ofPerson('I1', 'I5'), 'key'));
-        $this->assertSame([], $missingSources->ofPerson('I1', 'I999'));
-        $this->assertSame('Mariage de Item TWO & Item THREE', $missingSources->label('F1', 'marriage'));
-        $this->assertNull($missingSources->label('I1', 'marriage'));
+        $this->assertSame(['F1:marriage', 'I3:birth'], $this->keys($missingSources->ofPerson($this->uid('I1'), $this->uid('I3'))));
+        $this->assertSame(['F2:marriage', 'I5:death'], $this->keys($missingSources->ofPerson($this->uid('I1'), $this->uid('I5'))));
+        $this->assertSame([], $missingSources->ofPerson($this->uid('I1'), 'I999'));
+        $this->assertSame('Mariage de Item TWO & Item THREE', $missingSources->label($this->uid('F1'), 'marriage'));
+        $this->assertNull($missingSources->label($this->uid('I1'), 'marriage'));
         $this->assertNull($missingSources->label('I999', 'birth'));
         $this->assertNull($missingSources->nextGeneration('I999'));
     }
 
     public function testEveryGenerationWithTheTieOfItsPeople(): void
     {
-        $generations = $this->missingSources()->generations('I1');
+        $generations = $this->missingSources()->generations($this->uid('I1'));
 
         $this->assertSame([1, 2, 3], array_column($generations, 'generation'));
-        $this->assertSame(['I4:birth', 'F2:marriage', 'I4:death', 'I5:death'], array_column($generations[2]['records'], 'key'));
+        $this->assertSame(['I4:birth', 'F2:marriage', 'I4:death', 'I5:death'], $this->keys($generations[2]['records']));
         $this->assertNull($generations[0]['records'][0]['tie']);
         $this->assertSame(['relation' => 'parent', 'parameters' => []], $generations[1]['records'][0]['tie']);
         $this->assertSame(['relation' => 'grandparent', 'parameters' => []], $generations[2]['records'][0]['tie']);
@@ -115,8 +116,29 @@ class MissingSourcesTest extends TestCase
     /** @return array{0: ?int, 1: list<string>} */
     private function generation(MissingSources $missingSources): array
     {
-        $generation = $missingSources->nextGeneration('I1');
+        $generation = $missingSources->nextGeneration($this->uid('I1'));
 
-        return [$generation['generation'] ?? null, array_column($generation['records'] ?? [], 'key')];
+        return [$generation['generation'] ?? null, $this->keys($generation['records'] ?? [])];
+    }
+
+    // The uid of the person or family holding this id in the test tree
+    private function uid(string $xref): string
+    {
+        return TestEntityManager::uidOf($this->entityManager, $xref);
+    }
+
+    // The keys of the records, written with the ids of the fixtures
+    /**
+     * @param list<array{key: string}> $records
+     *
+     * @return list<string>
+     */
+    private function keys(array $records): array
+    {
+        return array_map(function (array $record): string {
+            [$uid, $kind] = explode(':', $record['key']);
+
+            return TestEntityManager::xrefOf($this->entityManager, $uid) . ':' . $kind;
+        }, $records);
     }
 }

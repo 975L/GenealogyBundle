@@ -17,6 +17,7 @@ use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\ThumbnailStore;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
@@ -54,7 +55,7 @@ class ThumbnailsCommandTest extends TestCase
         $entityManager->persist(new Media('O2')->setPath('Divers/notes.txt'));
         $entityManager->flush();
         $mediaFiles = new MediaFiles(new TestConfig(), $this->project);
-        $thumbnailStore = new ThumbnailStore($mediaFiles, $this->project . '/thumbnails');
+        $thumbnailStore = new ThumbnailStore($mediaFiles, new TestFolders(['thumbnails' => $this->project . '/thumbnails']));
         $tester = new CommandTester(new ThumbnailsCommand($entityManager, $thumbnailStore, new DocumentLibrary($mediaFiles)));
 
         $this->assertSame(Command::SUCCESS, $tester->execute([]));

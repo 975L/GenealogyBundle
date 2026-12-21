@@ -10,15 +10,17 @@
 
 namespace c975L\GenealogyBundle\Service;
 
+use c975L\GenealogyBundle\Event\TreeImportedEvent;
 use c975L\GenealogyBundle\Gedcom\GedcomImporter;
 use c975L\GenealogyBundle\Gedcom\GedzipReader;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\ImportReport;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Media\MediaFiles;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use c975L\GenealogyBundle\Media\TreeFoldersInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Lock\LockFactory;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 // Keeps the last GEDCOM imported, outside the public folder: the file stays the reference, the database a copy for the pages, and a copy without addresses nor submitter the one the tree viewers read. A GEDCOM, or a GEDZIP carrying its media, dropped in the inbox (by FTP, whatever the software that wrote it) is imported from there
 class GedcomStore
@@ -37,17 +39,16 @@ class GedcomStore
         private readonly LockFactory $lockFactory,
         private readonly TreeCacheInvalidator $treeCacheInvalidator,
         private readonly GedzipReader $gedzipReader,
-        #[Autowire('%kernel.project_dir%/private/medias/genealogy/gedcom')]
-        private readonly string $folder,
-        #[Autowire('%kernel.project_dir%/private/medias/genealogy/inbox')]
-        private readonly string $inbox,
+        private readonly TreeHistory $treeHistory,
+        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly TreeFoldersInterface $treeFolders,
     ) {
     }
 
     // The folder a GEDCOM is dropped in to be imported
     public function getInbox(): string
     {
-        return $this->inbox;
+        return $this->treeFolders->get('inbox');
     }
 
     // The latest GEDCOM or GEDZIP dropped in the inbox and left untouched for a while, null when it holds none
@@ -93,16 +94,16 @@ class GedcomStore
     /** @return list<\SplFileInfo> */
     private function droppedFiles(): array
     {
-        return MediaFiles::filesOf($this->inbox, self::DROPPED);
+        return MediaFiles::filesOf($this->treeFolders->get('inbox'), self::DROPPED);
     }
 
     // The path of the GEDCOM kept, whether it exists yet or not
     public function getPath(): string
     {
-        return $this->folder . '/tree.ged';
+        return $this->treeFolders->get('gedcom') . '/tree.ged';
     }
 
-    // Imports a new GEDCOM, or the one of a GEDZIP whose media are written into the media folder once the import succeeded, from a copy of its own, then puts it in place of the one kept, the cached pages dropped once the tree or a media changed: a file the import refuses or fails on leaves the database, the file and the media as they were, and a reader never meets half a file
+    // Imports a new GEDCOM, or the one of a GEDZIP whose media are written into the media folder once the import succeeded, from a copy of its own, then puts it in place of the one kept, the cached pages dropped once the tree or a media changed and TreeImportedEvent dispatched once the tree changed: a file the import refuses or fails on leaves the database, the file and the media as they were, and a reader never meets half a file
     public function replace(string $source, bool $force = false): ImportReport
     {
         $lock = $this->lockFactory->createLock(self::LOCK, 3600);
@@ -112,9 +113,11 @@ class GedcomStore
 
         $filesystem = new Filesystem();
         try {
-            $filesystem->mkdir($this->folder);
-            $copy = $filesystem->tempnam($this->folder, 'tree-', '.ged');
+            $folder = $this->treeFolders->get('gedcom');
+            $filesystem->mkdir($folder);
+            $copy = $filesystem->tempnam($folder, 'tree-', '.ged');
             $zip = GedzipReader::isZip($source);
+            $mark = $this->treeHistory->lastEntry();
             try {
                 if ($zip) {
                     $this->gedzipReader->gedcom($source, $copy);
@@ -132,6 +135,10 @@ class GedcomStore
             $written = $zip ? $this->gedzipReader->media($source) : 0;
             if (!$report->unchanged || $written > 0) {
                 $this->treeCacheInvalidator->invalidate();
+            }
+            // The application told once the tree is committed, with the history as it was before this import
+            if (!$report->unchanged) {
+                $this->eventDispatcher->dispatch(new TreeImportedEvent($report, $mark));
             }
 
             return $report;

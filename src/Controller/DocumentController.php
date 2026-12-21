@@ -73,7 +73,7 @@ class DocumentController extends AbstractController
         ]));
     }
 
-    // DOCUMENT - its thumbnail and file, its transcription, and the people of the tree it is attached to
+    // DOCUMENT - its thumbnail and file, the source citing it with the addresses it holds, its transcription, and the people of the tree it is attached to
     #[Route(
         path: '/documents/{folder}/{name}',
         name: 'genealogy_document',
@@ -95,6 +95,7 @@ class DocumentController extends AbstractController
             'file' => $file,
             'path' => $folder . '/' . $name,
             'transcription' => $this->documentLibrary->transcription($folder, $name),
+            'cited' => $this->documentLibrary->citation($folder, $name),
             'people' => $tree['people'],
         ]));
     }

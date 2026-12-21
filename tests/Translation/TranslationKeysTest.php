@@ -11,10 +11,8 @@
 namespace c975L\GenealogyBundle\Tests\Translation;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
-use c975L\GenealogyBundle\Book\BookStore;
 use c975L\GenealogyBundle\Book\PersonRecords;
 use c975L\GenealogyBundle\Chart\ChartStore;
-use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\UnfoundRecord;
 use c975L\GenealogyBundle\Enum\HistoryAction;
@@ -109,7 +107,7 @@ class TranslationKeysTest extends TestCase
         return array_values(array_unique(array_filter($keys, static fn (string $key): bool => '' !== $key && !str_ends_with($key, '_'))));
     }
 
-    // The keys the pages build from the bundle's constants: events, date qualifiers, reliability, kinship, the births proving a union of relatives, saves, book steps, the records of a cover sheet, history and missing records
+    // The keys the pages build from the bundle's constants: events, date qualifiers, reliability, kinship, the births proving a union of relatives, saves, the records of a cover sheet, history and missing records
     /** @return list<string> */
     private static function builtKeys(): array
     {
@@ -117,7 +115,7 @@ class TranslationKeysTest extends TestCase
         $keys = array_map(static fn (string $kind): string => 'book.record_' . $kind, array_keys(PersonRecords::EVENTS));
 
         // What the PDF and the zip are named after (see DocumentName), the A4 sheets under the word of their poster
-        foreach ([...ChartStore::CHARTS, ChartStore::IMPLEXES, ChartStore::IMPLEX, ChartStore::COVER_SHEET, ChartStore::BOOK] as $kind) {
+        foreach ([...ChartStore::CHARTS, ChartStore::IMPLEXES, ChartStore::IMPLEX, ChartStore::COVER_SHEET] as $kind) {
             $keys[] = 'chart.file_' . str_replace('-', '_', DrawingFolders::of($kind));
         }
         $keys[] = 'chart.file_documents';
@@ -130,6 +128,32 @@ class TranslationKeysTest extends TestCase
             $keys[] = 'date.' . $qualifier;
             $keys[] = 'date_short.' . $qualifier;
         }
+        $keys[] = 'date.from_day';
+        $keys[] = 'date.from_open_day';
+
+        $keys = [...$keys, ...self::pageKeys()];
+
+        // The rules of the facts an import finds, named on their screen (see GenealogyFactCrudController), and the groups of a day of the whole tree's history (see collection/history.html.twig)
+        foreach (FactDetector::RULES as $rule) {
+            $keys[] = 'label.genealogy_fact_rule_name_' . $rule;
+        }
+        foreach (['added', 'changed', 'removed'] as $group) {
+            $keys[] = 'label.genealogy_history_people_' . $group;
+        }
+
+        // The kinds of event Gramps types in English (see GenealogyExtension::label())
+        foreach (GenealogyExtension::GRAMPS_TYPES as $type) {
+            $keys[] = 'event_type.' . $type;
+        }
+
+        return $keys;
+    }
+
+    // The keys of the pages built from the bundle's constants: lives, reliability, kinship, saves, history and missing records
+    /** @return list<string> */
+    private static function pageKeys(): array
+    {
+        $keys = [];
         // Whose an event of a life is (see LifeLine)
         foreach (['father', 'mother', 'spouse_m', 'spouse_f', 'spouse_u', 'child_m', 'child_f', 'child_u', 'with'] as $tie) {
             $keys[] = 'life.' . $tie;
@@ -155,10 +179,6 @@ class TranslationKeysTest extends TestCase
         foreach (DocumentExtension::FORMATS as $format) {
             $keys[] = 'label.genealogy_export_' . $format;
         }
-        // The steps the book's waiting page names (see BookStore)
-        foreach (BookStore::STEPS as $step) {
-            $keys[] = 'label.genealogy_book_step_' . $step;
-        }
         // What the history of a sheet names, an event by its own tag (see HistoryEntry)
         foreach (HistoryAction::cases() as $action) {
             $keys[] = 'label.genealogy_history_action_' . $action->value;
@@ -169,22 +189,6 @@ class TranslationKeysTest extends TestCase
         // The records the missing sources name by their kind (see MissingSources)
         foreach (UnfoundRecord::KINDS as $kind) {
             array_push($keys, 'missing_source.' . $kind, 'missing_source.kind_' . $kind);
-        }
-
-        // The rules of the facts an import finds, named on their screen (see GenealogyFactCrudController), and the groups of a day of the whole tree's history (see collection/history.html.twig)
-        foreach (FactDetector::RULES as $rule) {
-            $keys[] = 'label.genealogy_fact_rule_name_' . $rule;
-        }
-        foreach (['added', 'changed', 'removed'] as $group) {
-            $keys[] = 'label.genealogy_history_people_' . $group;
-        }
-
-        // The families of events of the life's legend (see Event::GROUPS) and the kinds of event Gramps types in English (see GenealogyExtension::label())
-        foreach ([...array_keys(Event::GROUPS), 'other'] as $group) {
-            $keys[] = 'label.genealogy_event_group_' . $group;
-        }
-        foreach (GenealogyExtension::GRAMPS_TYPES as $type) {
-            $keys[] = 'event_type.' . $type;
         }
 
         return $keys;

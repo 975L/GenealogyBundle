@@ -23,13 +23,16 @@ use Symfony\Component\String\UnicodeString;
 class RecordMapper
 {
     // Raised when the mapper reads more of a file, or the import draws more from it (FactDetector), so that the last file imported again is read anew rather than taken as unchanged
-    public const int VERSION = 10;
+    public const int VERSION = 11;
 
     // The events of a life the import keeps
     public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT', 'PROP', '_MILT', '_MDCL'];
 
     // The events of a family the import keeps
     public const array FAMILY_EVENTS = ['ENGA', 'MARB', 'MARC', 'MARL', 'MARS', 'MARR', 'EVEN', 'CENS', 'DIVF', 'DIV', 'ANUL'];
+
+    // The events a birth is read from, the first dated
+    private const array BIRTH = ['BIRT', 'CHR', 'BAPM'];
 
     // The events whose TYPE names what they are, the software writing a mere caption there for the others ("Birth of ..."); Gramps writes its military service and medical events that way
     private const array TYPED_EVENTS = ['EVEN', 'FACT', '_MILT', '_MDCL'];
@@ -122,9 +125,10 @@ class RecordMapper
     {
         [$givenNames, $surname] = self::name($node->first('NAME'));
         $events = $this->events($node, self::PERSON_EVENTS, $media, [$person->getXref()]);
-        $birth = $this->dated($events, ['BIRT', 'CHR', 'BAPM']);
+        $birth = $this->dated($events, self::BIRTH);
         $death = $this->dated($events, ['DEAT', 'BURI', 'CREM']);
         $person->setName($givenNames, $surname)
+            ->setFileUid($node->valueOf('_UID'))
             ->setSex(Sex::fromGedcom($node->valueOf('SEX')))
             ->replaceEvents($events)
             ->setLifeSpan($birth?->getYear(), $death?->getYear(), null !== ($node->first('DEAT') ?? $node->first('BURI') ?? $node->first('CREM')))
@@ -147,9 +151,25 @@ class RecordMapper
         $husband = self::pointed($node, 'HUSB', $people)[0] ?? null;
         $wife = self::pointed($node, 'WIFE', $people)[0] ?? null;
         $family->setSpouses($husband, $wife)
+            ->setFileUid($node->valueOf('_UID'))
             ->replaceEvents($this->events($node, self::FAMILY_EVENTS, $media, null !== $husband && null !== $wife ? [$husband->getXref(), $wife->getXref()] : []))
             ->setCitations($this->citations($node))
             ->replaceMedia(self::pointed($node, 'OBJE', $media));
+    }
+
+    // The birth date a person is kept by (Person::getBirthDate()) read from their record alone, as mapPerson() finds it: the first birth, christening or baptism dated
+    public static function birthDate(GedcomNode $node): ?string
+    {
+        foreach (self::BIRTH as $kind) {
+            foreach ($node->all($kind) as $child) {
+                $event = self::typed($child)->setDate(GedcomDate::parse($child->valueOf('DATE')));
+                if (null !== $event->getYear() && self::isKept($child, self::PERSON_EVENTS)) {
+                    return $event->getDateKey();
+                }
+            }
+        }
+
+        return null;
     }
 
     // Given names and surname, each from GIVN and SURN when the file writes it, from "Given /Surname/" otherwise

@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Tests\Chart;
 use c975L\GenealogyBundle\Chart\ChartDrawing;
 use c975L\GenealogyBundle\Chart\PdfCanvas;
 use c975L\GenealogyBundle\Chart\SheetPrinter;
+use c975L\GenealogyBundle\Tests\Fixtures\PdfText;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -43,8 +44,8 @@ class SheetPrinterTest extends TestCase
         $drawing = $this->drawing(150, 100);
 
         $this->assertFalse($this->printer()->needsSheets($drawing));
-        $this->assertSame(1, substr_count($this->printer()->sheets($drawing), '/Type /Page '));
-        $this->assertStringContainsString('/MediaBox [0 0 595.275591 841.889764]', $this->printer()->poster($drawing));
+        $this->assertSame(1, substr_count(PdfText::of($this->printer()->sheets($drawing)), '/Type /Page '));
+        $this->assertStringContainsString('/MediaBox [0 0 595.275591 841.889764]', PdfText::of($this->printer()->poster($drawing)));
     }
 
     // Too wide for its text to be reduced: the plan, then every sheet, those past Z named AA and on
@@ -54,8 +55,8 @@ class SheetPrinterTest extends TestCase
         $pdf = $this->printer()->sheets($drawing);
 
         $this->assertTrue($this->printer()->needsSheets($drawing));
-        $this->assertSame(1 + 27, substr_count($pdf, '/Type /Page '));
-        $this->assertStringContainsString('(AA1)', $pdf);
-        $this->assertSame(1, substr_count($this->printer()->poster($drawing), '/Type /Page '));
+        $this->assertSame(1 + 27, substr_count(PdfText::of($pdf), '/Type /Page '));
+        $this->assertStringContainsString('(AA1)', PdfText::of($pdf));
+        $this->assertSame(1, substr_count(PdfText::of($this->printer()->poster($drawing)), '/Type /Page '));
     }
 }

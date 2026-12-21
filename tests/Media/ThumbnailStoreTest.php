@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Tests\Media;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\ThumbnailStore;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
+use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
@@ -30,7 +31,7 @@ class ThumbnailStoreTest extends TestCase
         $this->project = sys_get_temp_dir() . '/genealogy-thumbnails-' . bin2hex(random_bytes(4));
         new Filesystem()->mkdir($this->project . '/media/Photos');
         $this->picture('item-1.png', 1200);
-        $this->thumbnailStore = new ThumbnailStore(new MediaFiles(new TestConfig(['genealogy-media-folder' => 'media']), $this->project), $this->project . '/thumbnails');
+        $this->thumbnailStore = new ThumbnailStore(new MediaFiles(new TestConfig(['genealogy-media-folder' => 'media']), $this->project), new TestFolders(['thumbnails' => $this->project . '/thumbnails']));
     }
 
     protected function tearDown(): void

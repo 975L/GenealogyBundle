@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Repository\ImportLogRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// One import of a GEDCOM: when, from which file (its sha256 telling whether anything changed since) and how many records it brought
+// One import of a GEDCOM: when, from which file (its sha256 telling whether anything changed since), how many records it brought and the people it paired with doubt, to check
 #[ORM\Entity(repositoryClass: ImportLogRepository::class)]
 #[ORM\Table(name: 'genealogy_import_log')]
 class ImportLog
@@ -26,6 +26,11 @@ class ImportLog
 
     #[ORM\Column]
     private \DateTimeImmutable $importedAt;
+
+    // The people paired with doubt (ImportChecks), each with its answer once given; nullable so that the column joins a filled table
+    /** @var list<array{since: int, until: int, kind: string, uid: string, formerUid: string, xref: string, formerXref: string, name: string, formerName: string, answer: ?string}>|null */
+    #[ORM\Column(nullable: true)]
+    private ?array $checks = null;
 
     /** @param array<string, int> $counts */
     public function __construct(
@@ -57,5 +62,19 @@ class ImportLog
     public function getCounts(): array
     {
         return $this->counts;
+    }
+
+    /** @return list<array{since: int, until: int, kind: string, uid: string, formerUid: string, xref: string, formerXref: string, name: string, formerName: string, answer: ?string}> */
+    public function getChecks(): array
+    {
+        return $this->checks ?? [];
+    }
+
+    /** @param list<array{since: int, until: int, kind: string, uid: string, formerUid: string, xref: string, formerXref: string, name: string, formerName: string, answer: ?string}> $checks */
+    public function setChecks(array $checks): static
+    {
+        $this->checks = [] !== $checks ? $checks : null;
+
+        return $this;
     }
 }

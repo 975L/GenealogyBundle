@@ -143,7 +143,7 @@ class FactDetectorTest extends TestCase
         $facts = [];
         foreach ($this->entityManager->getRepository(Fact::class)->findAll() as $fact) {
             if (null !== $fact->getRule()) {
-                $facts[$fact->getRule() . '|' . $fact->getXref()] = $fact->getContent();
+                $facts[$fact->getRule() . '|' . TestEntityManager::xrefOf($this->entityManager, $fact->getUid())] = $fact->getContent();
             }
         }
         ksort($facts);
@@ -186,7 +186,7 @@ class FactDetectorTest extends TestCase
     // A fact found is dated the day its person joined the tree, written once, kept hidden, and a fact written on the site is never touched
     public function testAFactFoundIsNeverWrittenAgain(): void
     {
-        $this->entityManager->persist(new Fact()->setDate(new \DateTimeImmutable('2020-01-01'))->setPerson('Someone')->setXref('I6')->setContent('item-1'));
+        $this->entityManager->persist(new Fact()->setDate(new \DateTimeImmutable('2020-01-01'))->setPerson('Someone')->setUid('0193f2c1-0000-7000-8000-000000000006')->setContent('item-1'));
         $this->entityManager->flush();
         $this->import(self::TREE);
 

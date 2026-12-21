@@ -37,7 +37,7 @@ class AncestorImplexesPdfTest extends TestCase
         $this->assertStringContainsString('<td>25,0 %</td>', $html);
         $this->assertStringContainsString('Ancêtres présents plusieurs fois (1)', $html);
         $this->assertStringContainsString('génération 3, numéros 5, 7', $html);
-        $this->assertStringContainsString('<a href="https://example.test/genealogy_person/I2">Item TWO</a>', $html);
+        $this->assertStringContainsString('<a href="https://example.test/genealogy_person/' . TestEntityManager::uidOf($tree, 'I2') . '">Item TWO</a>', $html);
         $this->assertStringStartsWith('%PDF', TestTwig::ancestorImplexesPdf($tree)->pdf($person));
     }
 

@@ -11,26 +11,68 @@
 namespace c975L\GenealogyBundle\Service;
 
 use c975L\GenealogyBundle\Book\FamilyTree;
+use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\Sex;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Contracts\Cache\ItemInterface;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// The figures of the whole tree, worked out in PHP from the tree in memory: its size, how long its people lived, how old they married and how many children their unions had century after century, the first names and surnames most borne and the longest lives; a figure only counts the people whose years make it plausible
+// The figures of the whole tree, worked out in PHP from the tree in memory once per import: its size, how long its people lived, how old they married and how many children their unions had century after century, the first names and surnames most borne and the longest lives; a figure only counts the people whose dates make it plausible
 class TreeStatistics
 {
     // The names and lives listed at most
     public const int TOP = 10;
 
+    // The longest lives listed
     public const int LONGEST = 5;
+
+    // The events dating a birth and a death, in the order the import reads a life span
+    public const array BIRTHS = ['BIRT', 'CHR', 'BAPM'];
+    public const array DEATHS = ['DEAT', 'BURI', 'CREM'];
+
+    // The qualifiers of a date bounding it on one side only, an age read from them telling nothing ("before 1961")
+    private const array BOUNDS = ['before', 'after'];
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
+        private readonly TagAwareCacheInterface $cache,
     ) {
     }
 
-    /** @return array{people: int, unions: int, surnames: int, firstYear: ?int, lastYear: ?int, longevity: list<array{century: int, average: float, count: int}>, marriage: list<array{century: int, men: ?float, women: ?float, count: int}>, children: list<array{century: int, average: float, count: int}>, firstNames: array{men: list<array{name: string, count: int}>, women: list<array{name: string, count: int}>}, surnameRanks: list<array{name: string, count: int}>, longestLives: list<array{person: Person, age: int}>} */
+    // The figures of the tree, kept until the next import (see TreeCacheInvalidator) under a key of its database, a site holding several trees, the people of the longest lives by their id and name
+    /** @return array{people: int, unions: int, surnames: int, firstYear: ?int, lastYear: ?int, longevity: list<array{century: int, average: float, count: int}>, marriage: list<array{century: int, men: ?float, women: ?float, count: int}>, children: list<array{century: int, average: float, count: int}>, firstNames: array{men: list<array{name: string, count: int}>, women: list<array{name: string, count: int}>}, surnameRanks: list<array{name: string, count: int}>, longestLives: list<array{xref: string, name: string, age: int}>} */
     public function compute(): array
+    {
+        $database = $this->entityManager->getConnection()->getParams();
+
+        return $this->cache->get('c975l_genealogy_statistics_' . md5(($database['host'] ?? '') . '/' . ($database['dbname'] ?? $database['path'] ?? '')), function (ItemInterface $item): array {
+            $item->tag(TreeCacheInvalidator::CACHE_TAG);
+
+            return $this->figures();
+        });
+    }
+
+    // The people of the longest lives read back from their ids, for a page naming them with their dates
+    /**
+     * @param list<array{xref: string, name: string, age: int}> $lives
+     *
+     * @return list<array{person: Person, age: int}>
+     */
+    public function people(array $lives): array
+    {
+        $people = [];
+        foreach ($this->entityManager->getRepository(Person::class)->findBy(['xref' => array_column($lives, 'xref')]) as $person) {
+            $people[$person->getXref()] = $person;
+        }
+
+        return array_values(array_filter(array_map(static fn (array $life): ?array => isset($people[$life['xref']]) ? ['person' => $people[$life['xref']], 'age' => $life['age']] : null, $lives)));
+    }
+
+    // The figures read from the whole tree
+    /** @return array<string, mixed> */
+    private function figures(): array
     {
         $tree = FamilyTree::load($this->entityManager, true);
         $people = $tree->people();
@@ -55,16 +97,41 @@ class TreeStatistics
         ];
     }
 
-    // The age at death of the people with both years, the life over the longest plausible one left out
-    private static function age(Person $person): ?int
+    // The first event of these kinds giving a year, as the import dates a birth or a death
+    /** @param list<string> $kinds */
+    public static function dated(Person $person, array $kinds): ?Event
     {
-        $birth = $person->getBirthYear();
-        $death = $person->getDeathYear();
-        if (null === $birth || null === $death || $death < $birth || $death - $birth > AncestorReliability::LONGEST_LIFE) {
-            return null;
+        foreach ($kinds as $kind) {
+            foreach ($person->getEvents() as $event) {
+                if ($kind === $event->getKind() && null !== $event->getYear()) {
+                    return $event;
+                }
+            }
         }
 
-        return $death - $birth;
+        return null;
+    }
+
+    // The birth and death of a person when both are dated, neither bounded on one side only, and make a plausible life
+    /** @return array{birth: Event, death: Event}|null */
+    public static function life(Person $person): ?array
+    {
+        $birth = self::dated($person, self::BIRTHS);
+        $death = self::dated($person, self::DEATHS);
+        if (null === $birth || null === $death || \in_array($birth->getQualifier(), self::BOUNDS, true) || \in_array($death->getQualifier(), self::BOUNDS, true)) {
+            return null;
+        }
+        $age = (int) $death->getYear() - (int) $birth->getYear();
+
+        return $age < 0 || $age > AncestorReliability::LONGEST_LIFE ? null : ['birth' => $birth, 'death' => $death];
+    }
+
+    // The age at death in years of a plausible life
+    private static function age(Person $person): ?int
+    {
+        $life = self::life($person);
+
+        return null === $life ? null : (int) $life['death']->getYear() - (int) $life['birth']->getYear();
     }
 
     // The average age at death by century of birth
@@ -117,7 +184,7 @@ class TreeStatistics
         ], array_keys($ages), $ages);
     }
 
-    // The average number of children of the unions by century, of the marriage or else of the first child born
+    // The average number of children by century, of the marriage or else of the first child born, of the unions whose siblings were searched for: a union holding one child only is most often a link of a line, whose brothers and sisters were never looked for
     /**
      * @param list<Family> $families
      *
@@ -130,7 +197,7 @@ class TreeStatistics
             $children = $family->getChildren()->toArray();
             $births = array_filter(array_map(static fn (Person $child): ?int => $child->getBirthYear(), $children));
             $year = $family->getEvent('MARR')?->getYear() ?? ([] === $births ? null : min($births));
-            if (null !== $year) {
+            if (null !== $year && \count($children) > 1) {
                 $counts[self::century($year)][] = \count($children);
             }
         }
@@ -157,7 +224,7 @@ class TreeStatistics
      *
      * @return list<array{name: string, count: int}>
      */
-    private static function ranks(array $names): array
+    public static function ranks(array $names): array
     {
         $counts = array_count_values(array_filter($names, static fn (string $name): bool => '' !== $name));
         arsort($counts);
@@ -166,11 +233,11 @@ class TreeStatistics
         return array_map(static fn (string | int $name, int $count): array => ['name' => (string) $name, 'count' => $count], array_keys($top), $top);
     }
 
-    // The longest lives, the longest first
+    // The longest lives, the longest first, each person by their id and name
     /**
      * @param list<Person> $people
      *
-     * @return list<array{person: Person, age: int}>
+     * @return list<array{xref: string, name: string, age: int}>
      */
     private static function longestLives(array $people): array
     {
@@ -178,7 +245,7 @@ class TreeStatistics
         foreach ($people as $person) {
             $age = self::age($person);
             if (null !== $age) {
-                $lives[] = ['person' => $person, 'age' => $age];
+                $lives[] = ['xref' => $person->getXref(), 'name' => $person->getFullName(), 'age' => $age];
             }
         }
         usort($lives, static fn (array $a, array $b): int => $b['age'] <=> $a['age']);
@@ -187,7 +254,7 @@ class TreeStatistics
     }
 
     // The first year of the century of a year, 1800 for 1850
-    private static function century(int $year): int
+    public static function century(int $year): int
     {
         return intdiv($year, 100) * 100;
     }

@@ -34,9 +34,9 @@ class MemberExtension
     public function me(): ?Person
     {
         $user = $this->security->getUser();
-        $xref = $user instanceof UserInterface && null !== $user->getId() ? $this->accountRepository->findXrefOf((int) $user->getId()) : null;
+        $uid = $user instanceof UserInterface && null !== $user->getId() ? $this->accountRepository->findUidOf((int) $user->getId()) : null;
 
-        return null !== $xref ? $this->personRepository->findOneByXref($xref) : null;
+        return null !== $uid ? $this->personRepository->findOneBy(['uid' => $uid]) : null;
     }
 
     // The site's contact page offered to a member who does not find themselves, null when none is set

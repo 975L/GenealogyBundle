@@ -31,11 +31,11 @@ class FactMcpProviderTest extends BookTestCase
     {
         $provider = $this->provider();
         $fact = $provider->create('Henri MARTIN', ' item-1 ', '2026-01-31', 'I8');
-        $this->assertSame(['id' => 2, 'date' => '2026-01-31', 'person' => 'Henri MARTIN', 'xref' => 'I8', 'relationship' => null, 'content' => 'item-1', 'rule' => null, 'hidden' => false], $fact);
+        $this->assertSame(['id' => 2, 'date' => '2026-01-31', 'person' => 'Henri MARTIN', 'uid' => $this->uid('I8'), 'relationship' => null, 'content' => 'item-1', 'rule' => null, 'hidden' => false], $fact);
 
         $edited = $provider->edit(2, content: 'item-2', xref: '');
         $this->assertSame('item-2', $edited['content']);
-        $this->assertNull($edited['xref']);
+        $this->assertNull($edited['uid']);
         $this->assertSame(2, $provider->list()['total']);
         $this->assertSame('item-2', $provider->get(2)['content']);
     }

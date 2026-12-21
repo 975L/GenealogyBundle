@@ -77,7 +77,7 @@ class HistoryCollectionSource implements CollectionSourceProviderInterface
     // People named, linked to their sheet when they are still in the tree
     /**
      * @param array<string, string> $names
-     * @param list<int|string>      $present the ids of those still in the tree
+     * @param list<int|string>      $present the uids of those still in the tree
      *
      * @return list<array{name: string, url: ?string}>
      */
@@ -85,8 +85,8 @@ class HistoryCollectionSource implements CollectionSourceProviderInterface
     {
         $present = array_flip(array_map(strval(...), $present));
         $people = [];
-        foreach ($names as $xref => $name) {
-            $people[] = ['name' => $name, 'url' => isset($present[(string) $xref]) ? $this->urlGenerator->generate('genealogy_person', ['xref' => (string) $xref]) : null];
+        foreach ($names as $uid => $name) {
+            $people[] = ['name' => $name, 'url' => isset($present[(string) $uid]) ? $this->urlGenerator->generate('genealogy_person', ['uid' => (string) $uid]) : null];
         }
 
         return $people;

@@ -15,6 +15,39 @@
         <twig:ea:Button color="primary" type="submit">{{ 'label.genealogy_gedcom_import'|trans }}</twig:ea:Button>
     {{ form_end(form) }}
 
+    {% if checks is not empty %}
+        <h2 class="mt-5">{{ 'label.genealogy_checks'|trans }}</h2>
+        <p>{{ 'label.info_genealogy_checks'|trans }}</p>
+        <table class="table datagrid">
+            <thead>
+                <tr>
+                    <th>{{ 'label.genealogy_imported_at'|trans }}</th>
+                    <th>{{ 'label.genealogy_check_former'|trans }}</th>
+                    <th>{{ 'label.genealogy_check_now'|trans }}</th>
+                    <th>{{ 'label.genealogy_check_kind'|trans }}</th>
+                    <th>{{ 'label.genealogy_check_answer'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for check in checks %}
+                    <tr>
+                        <td>{{ check.importedAt|format_datetime('medium', 'short') }}</td>
+                        <td>{{ check.formerName }} ({{ check.formerXref }})</td>
+                        <td><a href="{{ path('genealogy_person', {uid: check.uid}) }}">{{ check.name }}</a> ({{ check.xref }})</td>
+                        <td>{{ (check.kind == 'kept' ? 'label.genealogy_check_kept' : 'label.genealogy_check_replaced')|trans }}</td>
+                        <td class="actions">
+                            <form method="post" action="{{ path('management_genealogy_gedcom_check', {log: check.log, index: check.index}) }}" class="d-inline-flex gap-1">
+                                <input type="hidden" name="_token" value="{{ csrf_token(constant('c975L\\GenealogyBundle\\Controller\\Management\\GedcomController::CHECK_TOKEN')) }}">
+                                <button type="submit" name="answer" value="same" class="btn btn-link p-0" title="{{ 'label.genealogy_check_same'|trans }}" aria-label="{{ 'label.genealogy_check_same'|trans }}"><i class="fa fa-equals" aria-hidden="true"></i></button>
+                                <button type="submit" name="answer" value="different" class="btn btn-link p-0" title="{{ 'label.genealogy_check_different'|trans }}" aria-label="{{ 'label.genealogy_check_different'|trans }}"><i class="fa fa-not-equal" aria-hidden="true"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
     <h2 class="mt-5">{{ 'label.genealogy_imports'|trans }}</h2>
     {% if logs is empty %}
         <p>{{ 'label.genealogy_imports_none'|trans }}</p>

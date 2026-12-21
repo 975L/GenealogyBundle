@@ -27,8 +27,14 @@ class DocumentName
     // "SampleJohn-Wheel-I1.pdf" in English, "SampleJohn-Roue-I1.pdf" in French, its A4 sheets "SampleJohn-Wheel-A4-I1.pdf"
     public function of(string $kind, Person $person): string
     {
-        $sheets = str_ends_with($kind, ChartStore::SHEETS);
-        $title = $this->title(DrawingFolders::of($sheets ? substr($kind, 0, -\strlen(ChartStore::SHEETS)) : $kind));
+        return $this->titled(DrawingFolders::of($kind), $person);
+    }
+
+    // A document kept in a sub-folder of its own, "SampleJohn-Book-I1.pdf" for the folder "book", its A4 sheets "SampleJohn-Book-A4-I1.pdf" for the folder "book-a4"
+    public function titled(string $folder, Person $person): string
+    {
+        $sheets = str_ends_with($folder, ChartStore::SHEETS);
+        $title = $this->title($sheets ? substr($folder, 0, -\strlen(ChartStore::SHEETS)) : $folder);
 
         return self::join([self::person($person), $title . ($sheets ? '-A4' : ''), $person->getXref()]) . '.pdf';
     }

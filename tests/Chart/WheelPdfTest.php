@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Chart\PdfCanvas;
 use c975L\GenealogyBundle\Chart\SheetPrinter;
 use c975L\GenealogyBundle\Chart\WheelPdf;
 use c975L\GenealogyBundle\Service\EventActs;
+use c975L\GenealogyBundle\Tests\Fixtures\PdfText;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\TestCase;
@@ -29,30 +30,17 @@ class WheelPdfTest extends TestCase
         return new WheelPdf($translator, new SheetPrinter($translator), new EventActs(TestEntityManager::create(), TestTwig::urlGenerator()), TestTwig::urlGenerator());
     }
 
-    // The cross-reference table points at every object, as a reader expects
-    private function assertReadablePdf(string $pdf): void
-    {
-        $this->assertStringStartsWith('%PDF-1.4', $pdf);
-        $this->assertStringEndsWith("%%EOF\n", $pdf);
-        $this->assertMatchesRegularExpression('/startxref\n(\d+)\n/', $pdf);
-        preg_match('/startxref\n(\d+)\n/', $pdf, $match);
-        $this->assertSame('xref', substr($pdf, (int) $match[1], 4));
-        preg_match_all('/^(\d{10}) 00000 n $/m', $pdf, $offsets);
-        foreach ($offsets[1] as $index => $offset) {
-            $this->assertStringStartsWith(($index + 1) . ' 0 obj', substr($pdf, (int) $offset, 12));
-        }
-    }
-
     // The poster is one page as large as the wheel and its title
     public function testPosterIsOnePage(): void
     {
-        $pdf = $this->wheelPdf()->poster(ChartFixture::tree());
+        $pdf = $this->wheelPdf()->poster($root = ChartFixture::tree());
 
-        $this->assertReadablePdf($pdf);
-        $this->assertStringContainsString('/Count 1 ', $pdf);
-        $this->assertStringContainsString('(chart.title) Tj', $pdf);
-        $this->assertStringContainsString('(SURNAME-FF) Tj', $pdf);
-        $this->assertStringContainsString('/URI (https://example.test/genealogy_person/' . ChartFixture::tree()->getXref() . ')', $pdf);
+        PdfText::assertReadable($pdf);
+        $this->assertStringContainsString('/Count 1 ', PdfText::of($pdf));
+        $this->assertStringContainsString('/Filter /FlateDecode', $pdf);
+        $this->assertStringContainsString('(chart.title) Tj', PdfText::of($pdf));
+        $this->assertStringContainsString('(SURNAME-FF) Tj', PdfText::of($pdf));
+        $this->assertStringContainsString('/URI (https://example.test/genealogy_person/' . $root->getUid() . ')', PdfText::of($pdf));
     }
 
     // The sheets are the plan then a full grid of A4 pages, the first one left uncut
@@ -60,7 +48,8 @@ class WheelPdfTest extends TestCase
     {
         $pdf = $this->wheelPdf()->sheets(ChartFixture::tree());
 
-        $this->assertReadablePdf($pdf);
+        PdfText::assertReadable($pdf);
+        $pdf = PdfText::of($pdf);
         preg_match('/\/Count (\d+) /', $pdf, $count);
         preg_match_all('/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/', $pdf, $boxes);
         $this->assertGreaterThan(1, (int) $count[1]);

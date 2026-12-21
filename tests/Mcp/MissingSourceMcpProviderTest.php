@@ -40,7 +40,7 @@ class MissingSourceMcpProviderTest extends BookTestCase
         $provider = $this->provider();
         $list = $provider->list('I8');
         $first = $list['records'][0];
-        $this->assertSame(['I8', 'birth'], [$first['xref'], $first['kind']]);
+        $this->assertSame([$this->uid('I8'), 'birth'], [$first['uid'], $first['kind']]);
         $this->assertSame(1, $list['generation']);
         $this->assertCount($list['generations'][1], $list['records']);
         $this->assertNull($first['people'][0]['tie']);
@@ -50,10 +50,10 @@ class MissingSourceMcpProviderTest extends BookTestCase
         $this->assertSame([], $provider->list('I8', 99)['records']);
 
         $marked = $provider->mark('I8', 'birth', ' Looked for in item-1 ');
-        $this->assertSame(['I8', 'birth', 'Looked for in item-1'], [$marked['xref'], $marked['kind'], $marked['note']]);
+        $this->assertSame([$this->uid('I8'), 'birth', 'Looked for in item-1'], [$marked['uid'], $marked['kind'], $marked['note']]);
         $this->assertSame('Looked again', $provider->mark('I8', 'birth', 'Looked again')['note']);
         $this->assertCount(1, $provider->unfound());
-        $this->assertNotContains('I8:birth', array_map(static fn (array $record): string => $record['xref'] . ':' . $record['kind'], $this->provider()->list('I8')['records']));
+        $this->assertNotContains($this->uid('I8') . ':birth', array_map(static fn (array $record): string => $record['uid'] . ':' . $record['kind'], $this->provider()->list('I8')['records']));
 
         $this->assertSame(['removed' => true], $provider->remove('I8', 'birth'));
         $this->assertSame([], $provider->unfound());

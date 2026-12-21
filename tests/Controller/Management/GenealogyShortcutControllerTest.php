@@ -10,27 +10,23 @@
 
 namespace c975L\GenealogyBundle\Tests\Controller\Management;
 
-use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Controller\Management\GenealogyShortcutController;
 use c975L\GenealogyBundle\Service\PreparationRequest;
+use c975L\GenealogyBundle\Tests\Fixtures\ManagementControllerTrait;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
-use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The dashboard tile asks the whole preparation of the next run for an administrator holding a valid token, nothing otherwise
 class GenealogyShortcutControllerTest extends TestCase
 {
+    use ManagementControllerTrait;
+
     private PreparationRequest $preparationRequest;
 
     private Session $session;
@@ -43,27 +39,10 @@ class GenealogyShortcutControllerTest extends TestCase
 
     private function controller(bool $admin = true, bool $validToken = true): GenealogyShortcutController
     {
-        $configService = $this->createStub(ConfigServiceInterface::class);
-        $configService->method('get')->willReturn('ROLE_ADMIN');
-        $translator = $this->createStub(TranslatorInterface::class);
-        $translator->method('trans')->willReturnArgument(0);
-        $authorizationChecker = $this->createStub(AuthorizationCheckerInterface::class);
-        $authorizationChecker->method('isGranted')->willReturn($admin);
-        $csrfTokenManager = $this->createStub(CsrfTokenManagerInterface::class);
-        $csrfTokenManager->method('isTokenValid')->willReturn($validToken);
-        $router = $this->createStub(UrlGeneratorInterface::class);
-        $router->method('generate')->willReturnCallback(static fn (string $route): string => '/' . $route);
         $request = $this->post();
         $request->setSession($this->session);
-        $requestStack = new RequestStack([$request]);
-
-        $container = new Container();
-        $container->set('security.authorization_checker', $authorizationChecker);
-        $container->set('security.csrf.token_manager', $csrfTokenManager);
-        $container->set('router', $router);
-        $container->set('request_stack', $requestStack);
-        $controller = new GenealogyShortcutController($this->preparationRequest, $configService, $translator);
-        $controller->setContainer($container);
+        $controller = new GenealogyShortcutController($this->preparationRequest, $this->adminConfig(), $this->keyTranslator());
+        $controller->setContainer($this->managementContainer($request, $admin, $validToken));
 
         return $controller;
     }

@@ -26,4 +26,18 @@ class CodeRulesTest extends CodeRulesTestCase
     {
         return 'c975L\GenealogyBundle';
     }
+
+    // The legitimate exceptions, each with its reason
+    protected function allowed(): array
+    {
+        $resolve = 'Called by ImportChecks::resolve() alone, which invalidates the tree cache once the answer is flushed';
+
+        return [
+            self::BULK_QUERY => [
+                'c975L\GenealogyBundle\Gedcom\ImportChecks::join' => $resolve,
+                'c975L\GenealogyBundle\Gedcom\ImportChecks::split' => $resolve,
+                'c975L\GenealogyBundle\Gedcom\ImportChecks::dropHistory' => $resolve,
+            ],
+        ];
+    }
 }

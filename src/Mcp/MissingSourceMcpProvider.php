@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Mcp;
 use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\ConfigBundle\Mcp\McpTool;
 use c975L\ConfigBundle\Mcp\McpToolProviderInterface;
+use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\UnfoundRecord;
 use c975L\GenealogyBundle\Repository\UnfoundRecordRepository;
@@ -48,8 +49,8 @@ class MissingSourceMcpProvider implements McpToolProviderInterface
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('missing_source_list', 'Missing sources', 'A generation of the ancestors of a person (id "I0001") still missing records, the nearest unless one is given, and each of them: kind (birth, death, marriage), id of the person or family, Sosa number, the people, how they are tied to the person, the date and place known; with how many records every generation misses.', $this->list(...));
-        yield new McpTool('missing_source_unfound_list', 'Records searched for in vain', 'The records marked as searched for in vain, the latest first: id of the person or family, kind, name, day and note.', $this->unfound(...));
+        yield new McpTool('missing_source_list', 'Missing sources', 'A generation of the ancestors of a person (uid, or id "I0001") still missing records, the nearest unless one is given, and each of them: kind (birth, death, marriage), uid of the person or family, Sosa number, the people, how they are tied to the person, the date and place known; with how many records every generation misses.', $this->list(...));
+        yield new McpTool('missing_source_unfound_list', 'Records searched for in vain', 'The records marked as searched for in vain, the latest first: uid of the person or family, kind, name, day and note.', $this->unfound(...));
         yield new McpTool('missing_source_unfound_mark', 'Mark a record searched for in vain', 'Marks a record as searched for in vain, with a note on where it was looked for, so that the missing sources no longer ask for it.', $this->mark(...), true);
         yield new McpTool('missing_source_unfound_remove', 'Ask for a record again', 'Removes the mark of a record searched for in vain, the missing sources asking for it again.', $this->remove(...), true);
     }
@@ -63,10 +64,8 @@ class MissingSourceMcpProvider implements McpToolProviderInterface
     public function list(string $xref, ?int $generation = null): array
     {
         $this->guard();
-        if (null === $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref])) {
-            throw new ToolCallException(sprintf('Nobody has the id "%s": find it with genealogy_person_search.', $xref));
-        }
-        $generations = array_column($this->missingSources->generations($xref), null, 'generation');
+        $uid = $this->entityManager->getRepository(Person::class)->findOneBy([Person::isUid($xref) ? 'uid' : 'xref' => $xref])?->getUid() ?? throw new ToolCallException(sprintf('Nobody has the id "%s": find it with genealogy_person_search.', $xref));
+        $generations = array_column($this->missingSources->generations($uid), null, 'generation');
         $missing = null !== $generation ? $generations[$generation] ?? null : (array_values($generations)[0] ?? null);
 
         return [
@@ -74,9 +73,9 @@ class MissingSourceMcpProvider implements McpToolProviderInterface
             'generations' => array_map(static fn (array $each): int => \count($each['records']), $generations),
             'records' => array_map(fn (array $record): array => [
                 'kind' => $record['kind'],
-                'xref' => $record['xref'],
+                'uid' => $record['uid'],
                 'number' => $record['number'],
-                'people' => array_map(fn (Person $person): array => ['xref' => $person->getXref(), 'name' => $person->getFullName(), 'tie' => null !== $record['tie'] ? $this->translator->trans(LineageExtension::key($record['tie']['relation'], $person), $record['tie']['parameters'], 'genealogy') : null], $record['people']),
+                'people' => array_map(fn (Person $person): array => ['uid' => $person->getUid(), 'xref' => $person->getXref(), 'name' => $person->getFullName(), 'tie' => null !== $record['tie'] ? $this->translator->trans(LineageExtension::key($record['tie']['relation'], $person), $record['tie']['parameters'], 'genealogy') : null], $record['people']),
                 'date' => $record['event']?->getDateRaw(),
                 'place' => $record['event']?->getPlace()?->getName(),
             ], $missing['records'] ?? []),
@@ -93,7 +92,7 @@ class MissingSourceMcpProvider implements McpToolProviderInterface
 
     // A record marked as the button of the missing sources marks it, its note written again when already marked
     /**
-     * @param string  $xref id of the person, or of the family for a marriage, as "I0001"
+     * @param string  $xref uid of the person, or of the family for a marriage, or its id in the genealogy software, as "I0001"
      * @param string  $kind birth, death or marriage
      * @param ?string $note where it was looked for
      *
@@ -102,6 +101,7 @@ class MissingSourceMcpProvider implements McpToolProviderInterface
     public function mark(string $xref, string $kind, ?string $note = null): array
     {
         $this->guard();
+        $xref = $this->uid($xref, $kind);
         $label = $this->missingSources->label($xref, $kind) ?? throw new ToolCallException(sprintf('No %s record for the id "%s": a kind is birth, death or marriage, a marriage named by the id of its family.', $kind, $xref));
         $record = $this->unfoundRecordRepository->findOneByRecord($xref, $kind);
         $managed = null !== $record;
@@ -116,7 +116,7 @@ class MissingSourceMcpProvider implements McpToolProviderInterface
     public function remove(string $xref, string $kind): array
     {
         $this->guard();
-        $record = $this->unfoundRecordRepository->findOneByRecord($xref, $kind) ?? throw new ToolCallException(sprintf('The %s record of "%s" is not marked.', $kind, $xref));
+        $record = $this->unfoundRecordRepository->findOneByRecord($this->uid($xref, $kind), $kind) ?? throw new ToolCallException(sprintf('The %s record of "%s" is not marked.', $kind, $xref));
         $this->entityManager->remove($record);
         $this->entityManager->flush();
         $this->missingSources->reset();
@@ -130,11 +130,21 @@ class MissingSourceMcpProvider implements McpToolProviderInterface
         $this->guard->role('site-role-editor', 'This account may not work on the missing sources.');
     }
 
+    // The uid of a record given by uid or by its id in the file, the family's for a marriage, the id itself when nobody has it
+    private function uid(string $id, string $kind): string
+    {
+        if (Person::isUid($id)) {
+            return $id;
+        }
+
+        return $this->entityManager->getRepository('marriage' === $kind ? Family::class : Person::class)->findOneBy(['xref' => $id])?->getUid() ?? $id;
+    }
+
     /** @return array<string, string|null> */
     private static function item(UnfoundRecord $record): array
     {
         return [
-            'xref' => $record->getXref(),
+            'uid' => $record->getUid(),
             'kind' => $record->getKind(),
             'label' => $record->getLabel(),
             'date' => $record->getCreatedAt()->format('Y-m-d'),

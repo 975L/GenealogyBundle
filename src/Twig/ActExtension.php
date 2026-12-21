@@ -54,6 +54,14 @@ class ActExtension
         return implode(' · ', array_filter([$title, self::withoutUrls($citation['page'] ?? null)]));
     }
 
+    // The short name of a citation whose act opens on its own page, which gives it whole: the page cited up to its first comma, else the title of its source
+    /** @param array<string, mixed> $citation */
+    #[AsTwigFunction('genealogy_citation_short_name')]
+    public function citationShortName(array $citation, ?Source $source): string
+    {
+        return trim(explode(',', self::withoutUrls($citation['page'] ?? null))[0]) ?: self::withoutUrls($source?->getTitle());
+    }
+
     // The http(s) addresses a citation holds in its source and its page, each once
     /**
      * @param array<string, mixed> $citation
@@ -71,7 +79,7 @@ class ActExtension
     // A text without its addresses nor the punctuation that led to them
     private static function withoutUrls(?string $text): string
     {
-        return trim((string) preg_replace([self::URL, '/(?<=\s)\.+/'], '', (string) $text), " \n\r\t,;:·-–()");
+        return mb_trim((string) preg_replace([self::URL, '/(?<=\s)\.+/'], '', (string) $text), " \n\r\t,;:·-–—()");
     }
 
     // The page a media of the tree opens on: its document page when it stands in a folder of the media folder, the file itself otherwise

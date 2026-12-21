@@ -12,6 +12,8 @@ namespace c975L\GenealogyBundle\Tests\CacheWarmer;
 
 use c975L\GenealogyBundle\CacheWarmer\PrivateFoldersCacheWarmer;
 use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Media\TreeFolders;
+use c975L\GenealogyBundle\Media\TreeFoldersInterface;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
@@ -58,6 +60,16 @@ class PrivateFoldersCacheWarmerTest extends TestCase
         $this->assertSame(self::ROOT . 'exports', $this->connection->fetchOne('SELECT value FROM site_config'));
     }
 
+    // A site giving folders of its own, as one holding a tree per family, has no former folder and no tree to ask them of while the container is built
+    public function testASiteGivingFoldersOfItsOwnIsLeftAlone(): void
+    {
+        $treeFolders = $this->createStub(TreeFoldersInterface::class);
+        $treeFolders->method('get')->willThrowException(new \LogicException('No tree is being read.'));
+        $config = new TestConfig([]);
+
+        $this->assertSame([], new PrivateFoldersCacheWarmer($this->connection, $config, new MediaFiles($config, $this->project), $treeFolders)->warmUp(''));
+    }
+
     // A folder already there under its new name takes the missing files and keeps its own
     public function testAFileAlreadyThereIsNeverOverwritten(): void
     {
@@ -83,9 +95,8 @@ class PrivateFoldersCacheWarmerTest extends TestCase
             'prints/implexes-I1-fr' . $hex . '.pdf' => 'prints/implexes/I1-fr' . $hex . '.pdf',
             'livres/I1' . $hex . '.pdf' => 'prints/book/I1' . $hex . '.pdf',
             'prints/I2.step' => 'prints/book/I2.step',
-            'thumbnails/livre-I1' . $hex . '.webp' => 'thumbnails/book/I1' . $hex . '.webp',
         ];
-        $left = ['prints/fiche-I1-fr' . $hex . '.pdf', 'thumbnails/' . str_repeat('a', 32) . '.webp', 'prints/garde-I1-fr' . $hex . '.pdf'];
+        $left = ['prints/fiche-I1-fr' . $hex . '.pdf', 'thumbnails/livre-I1' . $hex . '.webp', 'thumbnails/' . str_repeat('a', 32) . '.webp', 'prints/garde-I1-fr' . $hex . '.pdf'];
         foreach ([...array_keys($moved), ...$left] as $file) {
             $this->write($file, 'former');
         }
@@ -137,7 +148,7 @@ class PrivateFoldersCacheWarmerTest extends TestCase
     private function warmUp(string $exportsFolder): void
     {
         $config = new TestConfig(['genealogy-exports-folder' => $exportsFolder]);
-        new PrivateFoldersCacheWarmer($this->connection, $config, new MediaFiles($config, $this->project), $this->project)->warmUp('');
+        new PrivateFoldersCacheWarmer($this->connection, $config, new MediaFiles($config, $this->project), new TreeFolders($this->project . '/' . TreeFolders::ROOT))->warmUp('');
     }
 
     private function write(string $file, string $content): void

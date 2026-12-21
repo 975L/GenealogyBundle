@@ -1,5 +1,17 @@
 # Upgrade
 
+## v1.25.0
+
+- [BC-Break] The book leaves the bundle: `BookBuilder`, `BookCover`, `BookNarrator`, `BookStore`, `BookController`, the routes `genealogy_book`, `genealogy_book_retry` and `genealogy_person_pdf`, the template `book/book.html.twig`, the guided project « Compose the cover of the books » and the `book.*` sentences of the `genealogy_book` domain are gone. An application keeping a book brings it back as a chart of its own (`PersonChartProviderInterface`, its folder `book` then kept); otherwise the next preparation removes `prints/book/` and `thumbnails/book/`, and the shared block `genealogy-book-cover` may be deleted.
+- `c975l:genealogy:books` draws the charts of the bundle and those of the application, no longer a book; `ChartStore` and `PrintMcpProvider` take the providers and `PersonLinks`, `ChartArchive` and `PreviewStore` no longer take `BookStore`, all autowired.
+- `GedcomStore` dispatches `TreeImportedEvent` after each import, takes the event dispatcher, autowired.
+- `GedcomStore`, `ChartStore`, `PreviewStore`, `ThumbnailStore` and `PrivateFoldersCacheWarmer` take `TreeFoldersInterface`, autowired, in place of their folder paths: a class extending one of them, or a definition giving these paths, passes it instead.
+- The columns `uid` and `file_uid` are added to `genealogy_person` and `genealogy_family`, and the unique index on their xref dropped: generate and run the migration.
+- The next scheduled `c975l:genealogy:prepare` (or the next import) gives everyone a uid and moves to it the accounts, facts, history, records not found, reports, invitations and drawings kept under an xref (`UidBackfill`), or else the first visit of a former xref address of the tree; then ask the whole preparation (`genealogy_prepare` or the dashboard tile) so that the charts are drawn again under the uids.
+- Routes of a person take `{uid}`: a link built with `person.xref` passes `person.uid`; a former xref address answers 302, never cached, to the uid while that xref is in the tree.
+- `getXref()` of `Account`, `Fact`, `HistoryEntry` and `UnfoundRecord` becomes `getUid()`, `AccountRepository::findXrefOf()` becomes `findUidOf()`.
+- `GedcomImporter` and `PrepareCommand` take `UidBackfill`, `GedcomImporter` takes `RecordMatcher` too, `GedcomController` and `GenealogyMcpProvider` take `ImportChecks`, `UidBackfill` takes `ManagerRegistry` (each table written through the manager mapping it), `ImportChecks` and `LegacyXrefListener` take `UidBackfill`, all autowired.
+
 ## v1.24.0
 
 - `c975l/core-bundle` `^1.123` is required, whose own upgrade adds the table `site_invitation`: generate and run the migration.

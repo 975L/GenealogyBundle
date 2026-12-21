@@ -10,7 +10,6 @@
 
 namespace c975L\GenealogyBundle\Media;
 
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 
 // The thumbnails of the media, each named after the fingerprint of its source: made the first time it is asked for, served as it is afterwards, made again only once the file changes
@@ -28,8 +27,7 @@ class ThumbnailStore
 
     public function __construct(
         private readonly MediaFiles $mediaFiles,
-        #[Autowire('%kernel.project_dir%/private/medias/genealogy/thumbnails')]
-        private readonly string $folder,
+        private readonly TreeFoldersInterface $treeFolders,
     ) {
     }
 
@@ -41,7 +39,7 @@ class ThumbnailStore
             return null;
         }
 
-        $thumbnail = $this->folder . '/' . $this->fingerprint($path, $source) . '.' . (self::FOR_BOOK === $extension ? self::FOR_BOOK : 'webp');
+        $thumbnail = $this->treeFolders->get('thumbnails') . '/' . $this->fingerprint($path, $source) . '.' . (self::FOR_BOOK === $extension ? self::FOR_BOOK : 'webp');
         if (!is_file($thumbnail) && !$this->draw($source, $thumbnail)) {
             return null;
         }
@@ -64,7 +62,7 @@ class ThumbnailStore
         }
 
         $removed = 0;
-        foreach (glob($this->folder . '/*.{jpg,webp}', \GLOB_BRACE) ?: [] as $file) {
+        foreach (glob($this->treeFolders->get('thumbnails') . '/*.{jpg,webp}', \GLOB_BRACE) ?: [] as $file) {
             if (!isset($kept[basename($file)]) && !MediaFiles::isVersion(basename($file))) {
                 unlink($file);
                 ++$removed;
@@ -127,8 +125,9 @@ class ThumbnailStore
         try {
             $image = str_ends_with($thumbnail, '.webp') ? self::webp($source, self::WIDTH) : self::jpeg($source, self::WIDTH);
 
-            $filesystem->mkdir($this->folder);
-            $temporary = $filesystem->tempnam($this->folder, 'thumbnail-', '.tmp');
+            $folder = $this->treeFolders->get('thumbnails');
+            $filesystem->mkdir($folder);
+            $temporary = $filesystem->tempnam($folder, 'thumbnail-', '.tmp');
             $image->writeImage($temporary);
             $filesystem->rename($temporary, $thumbnail, true);
         } catch (\ImagickException) {

@@ -47,8 +47,8 @@ class FactMcpProvider implements McpToolProviderInterface
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('fact_list', 'Facts', 'The facts, hidden ones included, the latest dated first, 50 a page: date, person, their id in the tree, relationship, content, the rule of the import that found it (null when written on the site) and whether it is hidden.', $this->list(...));
-        yield new McpTool('fact_get', 'Fact', 'A fact: date, person, their id in the tree, relationship, content, the rule of the import that found it and whether it is hidden.', $this->get(...));
+        yield new McpTool('fact_list', 'Facts', 'The facts, hidden ones included, the latest dated first, 50 a page: date, person, their uid in the tree, relationship, content, the rule of the import that found it (null when written on the site) and whether it is hidden.', $this->list(...));
+        yield new McpTool('fact_get', 'Fact', 'A fact: date, person, their uid in the tree, relationship, content, the rule of the import that found it and whether it is hidden.', $this->get(...));
         yield new McpTool('fact_create', 'Add a fact', 'Adds a fact, dated today unless a day is given. Facts have no draft state: it shows at once to the members.', $this->create(...), true);
         yield new McpTool('fact_edit', 'Write a fact', 'Changes only the fields given of a fact, an empty one clearing it, or hides it from the pages and the sheet; the change shows at once to the members.', $this->edit(...), true);
     }
@@ -81,7 +81,7 @@ class FactMcpProvider implements McpToolProviderInterface
      * @param string  $person       person or persons the fact is about, as they are to be shown
      * @param string  $content      the fact or story
      * @param ?string $date         day the fact is added on the site, as "2026-01-31", today when none
-     * @param ?string $xref         id of the person in the genealogy software, as "I0001"
+     * @param ?string $xref         uid of the person, or their id in the genealogy software, as "I0001"
      * @param ?string $relationship how the person relates to the root of the tree
      *
      * @return array<string, bool|int|string|null>
@@ -93,7 +93,7 @@ class FactMcpProvider implements McpToolProviderInterface
             ->setDate(self::date($date) ?? new \DateTimeImmutable('today'))
             ->setPerson(self::text($person))
             ->setContent(self::text($content))
-            ->setXref($this->xref($xref, null))
+            ->setUid($this->uid($xref, null))
             ->setRelationship(self::text($relationship));
         $this->save($fact, false);
 
@@ -106,7 +106,7 @@ class FactMcpProvider implements McpToolProviderInterface
      * @param ?string $date         new day, as "2026-01-31"
      * @param ?string $person       new person or persons
      * @param ?string $content      new fact or story
-     * @param ?string $xref         new id in the genealogy software, empty to clear it
+     * @param ?string $xref         new uid of the person, or their id in the genealogy software, empty to clear it
      * @param ?string $relationship new relationship, empty to clear it
      * @param ?bool   $hidden       true to keep it out of the pages and the sheet, false to show it again
      *
@@ -126,7 +126,7 @@ class FactMcpProvider implements McpToolProviderInterface
             $found->setContent(self::text($content));
         }
         if (null !== $xref) {
-            $found->setXref($this->xref($xref, $found->getXref()));
+            $found->setUid($this->uid($xref, $found->getUid()));
         }
         if (null !== $relationship) {
             $found->setRelationship(self::text($relationship));
@@ -150,15 +150,15 @@ class FactMcpProvider implements McpToolProviderInterface
         return $this->entityManager->find(Fact::class, $id) ?? throw new ToolCallException(sprintf('No fact %d.', $id));
     }
 
-    // An id of the tree, refused when nobody has it, unless it is the one the fact already holds: a person gone from the last import keeps their facts
-    private function xref(?string $xref, ?string $current): ?string
+    // The uid of a person given by uid or id, refused when nobody has it, unless it is the one the fact already holds: a person gone from the last import keeps their facts
+    private function uid(?string $id, ?string $current): ?string
     {
-        $xref = self::text($xref);
-        if (null === $xref || $current === $xref || null !== $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref])) {
-            return $xref;
+        $id = self::text($id);
+        if (null === $id || $current === $id) {
+            return $id;
         }
 
-        throw new ToolCallException(sprintf('Nobody has the id "%s": find it with genealogy_person_search.', $xref));
+        return $this->entityManager->getRepository(Person::class)->findOneBy([Person::isUid($id) ? 'uid' : 'xref' => $id])?->getUid() ?? throw new ToolCallException(sprintf('Nobody has the id "%s": find it with genealogy_person_search.', $id));
     }
 
     /** @return array<string, bool|int|string|null> */
@@ -168,7 +168,7 @@ class FactMcpProvider implements McpToolProviderInterface
             'id' => $fact->getId(),
             'date' => $fact->getDate()?->format('Y-m-d'),
             'person' => $fact->getPerson(),
-            'xref' => $fact->getXref(),
+            'uid' => $fact->getUid(),
             'relationship' => $fact->getRelationship(),
             'content' => $fact->getContent(),
             'rule' => $fact->getRule(),

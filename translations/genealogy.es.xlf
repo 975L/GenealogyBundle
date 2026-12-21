@@ -26,10 +26,6 @@
                 <source>chart.ancestor_map_unknown</source>
                 <target>lugar desconocido</target>
             </trans-unit>
-            <trans-unit id="G.I6M9G">
-                <source>chart.book</source>
-                <target>Libro (PDF)</target>
-            </trans-unit>
             <trans-unit id=".OlrQHo">
                 <source>chart.cover_sheet</source>
                 <target>Portada (PDF)</target>
@@ -49,10 +45,6 @@
             <trans-unit id="y1rcWw7">
                 <source>chart.file_ancestors</source>
                 <target>Ascendientes</target>
-            </trans-unit>
-            <trans-unit id="MppDeQ9">
-                <source>chart.file_book</source>
-                <target>Libro</target>
             </trans-unit>
             <trans-unit id="r0v5sSx">
                 <source>chart.file_cover_sheet</source>
@@ -628,7 +620,7 @@
             </trans-unit>
             <trans-unit id="XL.5zOd">
                 <source>chart.statistics_children</source>
-                <target>Hijos por unión y por siglo</target>
+                <target>Hijos por unión y por siglo, uniones de más de un hijo</target>
             </trans-unit>
             <trans-unit id="EFpHIMe">
                 <source>chart.statistics_children_average</source>
@@ -778,9 +770,17 @@
                 <source>date.from</source>
                 <target>de %date% a %end%</target>
             </trans-unit>
+            <trans-unit id="uskPBDw">
+                <source>date.from_day</source>
+                <target>del %date% a %end%</target>
+            </trans-unit>
             <trans-unit id="k3LnLqK">
                 <source>date.from_open</source>
                 <target>desde %date%</target>
+            </trans-unit>
+            <trans-unit id="9z5UY55">
+                <source>date.from_open_day</source>
+                <target>desde el %date%</target>
             </trans-unit>
             <trans-unit id="_qsfALG">
                 <source>date.interpreted</source>
@@ -838,10 +838,6 @@
                 <source>description.guided_project_genealogy_account</source>
                 <target>Vincule la cuenta aprobada de un miembro a la persona que es en el árbol.</target>
             </trans-unit>
-            <trans-unit id="PYeDLqQ">
-                <source>description.guided_project_genealogy_book_cover</source>
-                <target>Escriba la portada de los libros de la familia: su texto y sus imágenes abren cada libro impreso.</target>
-            </trans-unit>
             <trans-unit id="XgW2Lfj">
                 <source>description.guided_project_genealogy_fact</source>
                 <target>Cuente un hecho o una historia de una persona del árbol: se muestra en su ficha.</target>
@@ -878,26 +874,6 @@
                 <source>description.guided_step_genealogy_account_user</source>
                 <target>Elija la cuenta del miembro.</target>
             </trans-unit>
-            <trans-unit id="7.1.zgt">
-                <source>description.guided_step_genealogy_book_cover_blocks</source>
-                <target>Añada el título, el texto y las imágenes de la portada: se imprimen al principio de cada libro.</target>
-            </trans-unit>
-            <trans-unit id="NYE9yL2">
-                <source>description.guided_step_genealogy_book_cover_done</source>
-                <target>Abra el libro de una persona para ver su portada.</target>
-            </trans-unit>
-            <trans-unit id="kU3__5Q">
-                <source>description.guided_step_genealogy_book_cover_name</source>
-                <target>Llámelo «genealogy book cover»: su identificador pasa a ser genealogy-book-cover, el único que leen los libros, y ya no cambia después.</target>
-            </trans-unit>
-            <trans-unit id="yUGEVgT">
-                <source>description.guided_step_genealogy_book_cover_open</source>
-                <target>La portada de los libros es un bloque compartido, creado una sola vez.</target>
-            </trans-unit>
-            <trans-unit id="Xb4FygJ">
-                <source>description.guided_step_genealogy_book_cover_save</source>
-                <target>Guarde: cada libro se vuelve a dibujar con su nueva portada la próxima vez que se abre.</target>
-            </trans-unit>
             <trans-unit id="n7rrGZW">
                 <source>description.guided_step_genealogy_fact_content</source>
                 <target>Cuéntelo en una o dos frases.</target>
@@ -924,7 +900,7 @@
             </trans-unit>
             <trans-unit id=".4XHcSA">
                 <source>description.guided_step_genealogy_gedcom_done</source>
-                <target>La tabla de las últimas importaciones muestra lo que aportó el archivo, y el historial de cada ficha lo que añadió, corrigió o retiró.</target>
+                <target>La tabla de las últimas importaciones muestra lo que aportó el archivo, y el historial de cada ficha lo que añadió, corrigió o retiró. Si la importación emparejó personas con dudas, la tabla «Por verificar» le pregunta si se trata de la misma persona o de dos.</target>
             </trans-unit>
             <trans-unit id="EeJKBTn">
                 <source>description.guided_step_genealogy_gedcom_file</source>
@@ -932,7 +908,7 @@
             </trans-unit>
             <trans-unit id="S9UJGT8">
                 <source>description.guided_step_genealogy_gedcom_import</source>
-                <target>Importe: las fichas se actualizan bajo su identificador, no se pierde nada de lo que remite a ellas.</target>
+                <target>Importe: cada ficha conserva su identificador fijo aunque el programa la renumere, no se pierde nada de lo que remite a ella.</target>
             </trans-unit>
             <trans-unit id="PeRwSKW">
                 <source>description.guided_step_genealogy_gedcom_open</source>
@@ -1170,6 +1146,14 @@
                 <source>event_type.religion</source>
                 <target>Religión</target>
             </trans-unit>
+            <trans-unit id="uGaVavl">
+                <source>flash.genealogy_check_answered</source>
+                <target>Respuesta guardada: el árbol ya la tiene en cuenta.</target>
+            </trans-unit>
+            <trans-unit id="OhvGPbU">
+                <source>flash.genealogy_check_refused</source>
+                <target>Este par ya no admite esta respuesta: ya resuelto, persona retirada del árbol o identificador reutilizado.</target>
+            </trans-unit>
             <trans-unit id="WKEbx79">
                 <source>flash.genealogy_gedcom_ansel</source>
                 <target>Este archivo está codificado en ANSEL: vuelva a exportarlo en UTF-8 desde su programa de genealogía. El árbol no se ha modificado.</target>
@@ -1362,34 +1346,6 @@
                 <source>label.genealogy_block_today_description</source>
                 <target>Los nacimientos, matrimonios y defunciones ocurridos en la fecha de hoy, mostrados solo a los miembros.</target>
             </trans-unit>
-            <trans-unit id="Pkk6UkM">
-                <source>label.genealogy_book_failed</source>
-                <target>No se pudo preparar el libro.</target>
-            </trans-unit>
-            <trans-unit id="pkqTji9">
-                <source>label.genealogy_book_retry</source>
-                <target>Reintentar</target>
-            </trans-unit>
-            <trans-unit id="iCnEYwB">
-                <source>label.genealogy_book_step_pdf</source>
-                <target>Maquetación del PDF</target>
-            </trans-unit>
-            <trans-unit id="rVc5vaB">
-                <source>label.genealogy_book_step_text</source>
-                <target>Redacción de los textos</target>
-            </trans-unit>
-            <trans-unit id="pmfaz9y">
-                <source>label.genealogy_book_step_tree</source>
-                <target>Lectura del árbol</target>
-            </trans-unit>
-            <trans-unit id="4w7YgaQ">
-                <source>label.genealogy_book_waiting</source>
-                <target>Preparación del libro</target>
-            </trans-unit>
-            <trans-unit id="06PClR0">
-                <source>label.genealogy_book_waiting_help</source>
-                <target>El libro de %name% se está preparando: se abrirá solo en unos segundos.</target>
-            </trans-unit>
             <trans-unit id="DVQF3RK">
                 <source>label.genealogy_breadcrumb</source>
                 <target>Ruta de navegación</target>
@@ -1401,6 +1357,42 @@
             <trans-unit id="xBUw.rq">
                 <source>label.genealogy_change_tie</source>
                 <target>¿No es usted? Cambiar</target>
+            </trans-unit>
+            <trans-unit id=".rO0xLs">
+                <source>label.genealogy_check_answer</source>
+                <target>Respuesta</target>
+            </trans-unit>
+            <trans-unit id="K7PX72X">
+                <source>label.genealogy_check_different</source>
+                <target>Dos personas</target>
+            </trans-unit>
+            <trans-unit id="JGFfScu">
+                <source>label.genealogy_check_former</source>
+                <target>Antes</target>
+            </trans-unit>
+            <trans-unit id="UzO2__z">
+                <source>label.genealogy_check_kept</source>
+                <target>Conservada por su número, ficha modificada</target>
+            </trans-unit>
+            <trans-unit id="r12JoGx">
+                <source>label.genealogy_check_kind</source>
+                <target>Duda</target>
+            </trans-unit>
+            <trans-unit id="dWgTbyA">
+                <source>label.genealogy_check_now</source>
+                <target>Ahora</target>
+            </trans-unit>
+            <trans-unit id="4pwvMcO">
+                <source>label.genealogy_check_replaced</source>
+                <target>Eliminada, creada una ficha parecida</target>
+            </trans-unit>
+            <trans-unit id="DpeB1Qr">
+                <source>label.genealogy_check_same</source>
+                <target>Misma persona</target>
+            </trans-unit>
+            <trans-unit id="Td4.tWk">
+                <source>label.genealogy_checks</source>
+                <target>Por verificar</target>
             </trans-unit>
             <trans-unit id="7HhXKYA">
                 <source>label.genealogy_children</source>
@@ -1449,38 +1441,6 @@
             <trans-unit id="jUatqcX">
                 <source>label.genealogy_documents_search_help</source>
                 <target>Parte del nombre o de la transcripción del documento</target>
-            </trans-unit>
-            <trans-unit id="kK0qpAp">
-                <source>label.genealogy_event_group_birth</source>
-                <target>Nacimiento, bautismo</target>
-            </trans-unit>
-            <trans-unit id="jLNnOg5">
-                <source>label.genealogy_event_group_death</source>
-                <target>Fallecimiento, sepultura</target>
-            </trans-unit>
-            <trans-unit id="5trGzB4">
-                <source>label.genealogy_event_group_health</source>
-                <target>Salud</target>
-            </trans-unit>
-            <trans-unit id="4murSHU">
-                <source>label.genealogy_event_group_home</source>
-                <target>Domicilio, nacionalidad</target>
-            </trans-unit>
-            <trans-unit id="bhJm5s.">
-                <source>label.genealogy_event_group_military</source>
-                <target>Servicio militar</target>
-            </trans-unit>
-            <trans-unit id="TDUdnbF">
-                <source>label.genealogy_event_group_other</source>
-                <target>Otro evento</target>
-            </trans-unit>
-            <trans-unit id="LXKsFc5">
-                <source>label.genealogy_event_group_union</source>
-                <target>Unión, separación</target>
-            </trans-unit>
-            <trans-unit id="KtTzs_W">
-                <source>label.genealogy_event_group_work</source>
-                <target>Oficio, estudios</target>
             </trans-unit>
             <trans-unit id="uXyY.Ex">
                 <source>label.genealogy_explore</source>
@@ -1902,6 +1862,10 @@
                 <source>label.genealogy_prepare_asked</source>
                 <target>Preparación solicitada</target>
             </trans-unit>
+            <trans-unit id="y8djPr7">
+                <source>label.genealogy_report_person</source>
+                <target>Ficha de una persona del árbol</target>
+            </trans-unit>
             <trans-unit id="OAQU8kd">
                 <source>label.genealogy_same_day</source>
                 <target>El mismo día, un %day%</target>
@@ -2194,10 +2158,6 @@
                 <source>label.guided_project_genealogy_account</source>
                 <target>Vincular una cuenta a su ficha</target>
             </trans-unit>
-            <trans-unit id="joxmkMn">
-                <source>label.guided_project_genealogy_book_cover</source>
-                <target>Componer la portada de los libros</target>
-            </trans-unit>
             <trans-unit id="iZAJfIF">
                 <source>label.guided_project_genealogy_fact</source>
                 <target>Escribir un hecho</target>
@@ -2233,26 +2193,6 @@
             <trans-unit id="BEHzSdB">
                 <source>label.guided_step_genealogy_account_user</source>
                 <target>La cuenta</target>
-            </trans-unit>
-            <trans-unit id="bmUpnep">
-                <source>label.guided_step_genealogy_book_cover_blocks</source>
-                <target>El texto y las imágenes</target>
-            </trans-unit>
-            <trans-unit id="HKHeHGV">
-                <source>label.guided_step_genealogy_book_cover_done</source>
-                <target>Hecho</target>
-            </trans-unit>
-            <trans-unit id="Afw9KcJ">
-                <source>label.guided_step_genealogy_book_cover_name</source>
-                <target>Su nombre</target>
-            </trans-unit>
-            <trans-unit id="B1GfYr8">
-                <source>label.guided_step_genealogy_book_cover_open</source>
-                <target>Un bloque compartido</target>
-            </trans-unit>
-            <trans-unit id="nABItm5">
-                <source>label.guided_step_genealogy_book_cover_save</source>
-                <target>Guardar</target>
             </trans-unit>
             <trans-unit id="reSacdz">
                 <source>label.guided_step_genealogy_fact_content</source>
@@ -2342,13 +2282,17 @@
                 <source>label.info_genealogy_accounts</source>
                 <target>Vincule la cuenta de un miembro aprobado a su ficha en el árbol: el bloque Mi ficha le lleva entonces a su propia ficha. El vínculo se mantiene de una importación a otra y desaparece con la cuenta.</target>
             </trans-unit>
+            <trans-unit id="y9usSsW">
+                <source>label.info_genealogy_checks</source>
+                <target>Estas personas se emparejaron con dudas durante una importación. Indique si se trata de la misma persona o de dos personas: el identificador fijo, la cuenta vinculada y el historial siguen su respuesta.</target>
+            </trans-unit>
             <trans-unit id="fKerM00">
                 <source>label.info_genealogy_facts</source>
                 <target>Los hechos e historias de las personas del árbol, escritos aquí o encontrados por cada importación (vida muy corta, padre desconocido, gemelos, centenario...): se muestran en su ficha. Oculte un hecho encontrado que no merezca contarse.</target>
             </trans-unit>
             <trans-unit id="vV9ypzW">
                 <source>label.info_genealogy_gedcom</source>
-                <target>Envíe el archivo GEDCOM exportado por su programa de genealogía: se convierte en el árbol del sitio, y se retiran las personas que el archivo ya no contiene. El árbol se modifica en el programa, nunca aquí. Un .zip GEDZIP también aporta sus medios; un archivo depositado por FTP en private/medias/genealogy/inbox se importa solo en un cuarto de hora.</target>
+                <target>Envíe el archivo GEDCOM exportado por su programa de genealogía: se convierte en el árbol del sitio, y se retiran las personas que el archivo ya no contiene. El árbol se modifica en el programa, nunca aquí. Un .zip GEDZIP también aporta sus medios; un archivo depositado por FTP en private/medias/genealogy/inbox se importa solo en un cuarto de hora. Cada persona conserva su identificador fijo de una importación a otra; los emparejamientos dudosos se listan por verificar.</target>
             </trans-unit>
             <trans-unit id="VkWnSUZ">
                 <source>label.info_genealogy_news</source>

@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Mcp\HistoryMcpProvider;
 use c975L\GenealogyBundle\Service\TreeHistory;
 use c975L\GenealogyBundle\Tests\Fixtures\RefusingGuardTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use Doctrine\ORM\EntityManager;
 use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
@@ -27,11 +28,16 @@ class HistoryMcpProviderTest extends TestCase
 {
     use RefusingGuardTrait;
 
+    private EntityManager $entityManager;
+
+    protected function setUp(): void
+    {
+        $this->entityManager = TestEntityManager::withDemoTree();
+    }
+
     private function provider(?McpGuard $guard = null): HistoryMcpProvider
     {
-        $entityManager = TestEntityManager::withDemoTree();
-
-        return new HistoryMcpProvider($entityManager, new TreeHistory($entityManager, new TagAwareAdapter(new ArrayAdapter())), $guard ?? $this->createStub(McpGuard::class));
+        return new HistoryMcpProvider($this->entityManager, new TreeHistory($this->entityManager, new TagAwareAdapter(new ArrayAdapter())), $guard ?? $this->createStub(McpGuard::class));
     }
 
     public function testTheHistoryOfAPerson(): void
@@ -40,7 +46,7 @@ class HistoryMcpProviderTest extends TestCase
 
         $this->assertSame(['2025-06-07', '2024-05-18'], array_column($days, 'day'));
         $this->assertTrue($days[0]['exact']);
-        $this->assertSame(['record' => 'I8', 'action' => 'added', 'kind' => 'record', 'detail' => 'INDI', 'before' => null, 'after' => ['Henri MARTIN']], $days[1]['entries'][0]);
+        $this->assertSame(['record' => TestEntityManager::uidOf($this->entityManager, 'I8'), 'action' => 'added', 'kind' => 'record', 'detail' => 'INDI', 'before' => null, 'after' => ['Henri MARTIN']], $days[1]['entries'][0]);
         $this->assertSame(['genealogy_history', 'genealogy_history_days'], array_column(iterator_to_array($this->provider()->getMcpTools(), false), 'name'));
     }
 

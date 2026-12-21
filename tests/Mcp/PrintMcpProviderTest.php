@@ -13,10 +13,14 @@ namespace c975L\GenealogyBundle\Tests\Mcp;
 use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\GenealogyBundle\Chart\ChartCatalog;
 use c975L\GenealogyBundle\Chart\ChartStore;
+use c975L\GenealogyBundle\Link\PersonLinks;
 use c975L\GenealogyBundle\Mcp\PrintMcpProvider;
 use c975L\GenealogyBundle\Service\PreparationRequest;
 use c975L\GenealogyBundle\Tests\Fixtures\RefusingGuardTrait;
+use c975L\GenealogyBundle\Tests\Fixtures\TestChartProvider;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
+use c975L\GenealogyBundle\Tests\Fixtures\TestLinkProvider;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use Mcp\Server\Exception\ToolCallException;
@@ -56,26 +60,28 @@ class PrintMcpProviderTest extends TestCase
     {
         $catalog = new ChartCatalog(TestTwig::wheelPdf(), TestTwig::treePdf(), $this->entityManager, new TagAwareAdapter(new ArrayAdapter()));
 
-        return new PrintMcpProvider($this->entityManager, $catalog, new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TagAwareAdapter(new ArrayAdapter()), $this->folder), $this->preparationRequest, TestTwig::urlGenerator(), $guard ?? $this->createStub(McpGuard::class));
+        return new PrintMcpProvider($this->entityManager, $catalog, new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $this->folder]), [new TestChartProvider($this->folder)]), new PersonLinks([new TestLinkProvider()]), $this->preparationRequest, TestTwig::urlGenerator(), $guard ?? $this->createStub(McpGuard::class));
     }
 
     public function testTheDocumentsOfAPerson(): void
     {
         $documents = $this->provider()->documents('I3')['documents'];
 
-        $this->assertSame('https://example.test/genealogy_book/I3', $documents['book']);
-        $this->assertSame('https://example.test/genealogy_cover_sheet/I3', $documents['cover_sheet']);
-        $this->assertSame('https://example.test/genealogy_chart_tree/I3/ascendants', $documents['ascendants']);
-        $this->assertSame('https://example.test/genealogy_chart_wheel/I3', $documents['wheel']);
-        $this->assertSame('https://example.test/genealogy_tree/I3', $documents['tree']);
-        $this->assertSame('https://example.test/genealogy_chart_archive/I3', $documents['zip']);
+        $this->assertSame('https://example.test/item_route/' . TestEntityManager::uidOf($this->entityManager, 'I3'), $documents['item_1']);
+        $this->assertArrayHasKey('item_2', $documents);
+        $this->assertSame('https://example.test/genealogy_cover_sheet/' . TestEntityManager::uidOf($this->entityManager, 'I3'), $documents['cover_sheet']);
+        $this->assertSame('https://example.test/genealogy_chart_tree/' . TestEntityManager::uidOf($this->entityManager, 'I3') . '/ascendants', $documents['ascendants']);
+        $this->assertSame('https://example.test/genealogy_chart_wheel/' . TestEntityManager::uidOf($this->entityManager, 'I3'), $documents['wheel']);
+        $this->assertSame('https://example.test/genealogy_tree/' . TestEntityManager::uidOf($this->entityManager, 'I3'), $documents['tree']);
+        $this->assertSame('/item-online/' . TestEntityManager::uidOf($this->entityManager, 'I3'), $documents['item_online']);
+        $this->assertSame('https://example.test/genealogy_chart_archive/' . TestEntityManager::uidOf($this->entityManager, 'I3'), $documents['zip']);
         $this->assertArrayNotHasKey('descendants', $documents);
         $this->assertArrayNotHasKey('wheel_a4', $documents);
         // The implexes and the map of the ancestors for someone with a parent only
-        $this->assertSame('https://example.test/genealogy_ancestor_implexes/I3', $documents['implexes']);
-        $this->assertSame('https://example.test/genealogy_ancestor_map/I3', $documents['ancestor_map']);
+        $this->assertSame('https://example.test/genealogy_ancestor_implexes/' . TestEntityManager::uidOf($this->entityManager, 'I3'), $documents['implexes']);
+        $this->assertSame('https://example.test/genealogy_ancestor_map/' . TestEntityManager::uidOf($this->entityManager, 'I3'), $documents['ancestor_map']);
         $this->assertArrayNotHasKey('implexes', $this->provider()->documents('I11')['documents']);
-        $this->assertSame('https://example.test/genealogy_wheel/I3', $documents['wheel_online']);
+        $this->assertSame('https://example.test/genealogy_wheel/' . TestEntityManager::uidOf($this->entityManager, 'I3'), $documents['wheel_online']);
         $this->assertArrayNotHasKey('wheel_online', $this->provider()->documents('I11')['documents']);
         $this->assertArrayNotHasKey('ancestor_map', $this->provider()->documents('I11')['documents']);
     }
@@ -84,10 +90,10 @@ class PrintMcpProviderTest extends TestCase
     public function testWhenThePdfWereDrawn(): void
     {
         $this->assertSame([], $this->provider()->documents('I3')['drawn']);
-        new Filesystem()->dumpFile($this->folder . '/book/I3-0123456789abcdef.pdf', '%PDF');
-        new Filesystem()->touch($this->folder . '/book/I3-0123456789abcdef.pdf', 1765222200);
+        $pdf = (string) new TestChartProvider($this->folder)->path('item-1', TestEntityManager::uidOf($this->entityManager, 'I3'), true);
+        new Filesystem()->touch($pdf, 1765222200);
 
-        $this->assertSame(['book' => date(\DateTimeInterface::ATOM, 1765222200)], $this->provider()->documents('I3')['drawn']);
+        $this->assertSame(['item_1' => date(\DateTimeInterface::ATOM, 1765222200), 'item_2' => date(\DateTimeInterface::ATOM, 1765222200)], $this->provider()->documents('I3')['drawn']);
     }
 
     public function testSomeoneUnknownHasNoDocuments(): void

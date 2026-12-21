@@ -24,8 +24,6 @@ class WheelPdf
 
     private const float TITLE = 26.0;
 
-    private const float LEGEND = 36.0;
-
     public function __construct(
         private readonly TranslatorInterface $translator,
         private readonly SheetPrinter $sheetPrinter,
@@ -73,7 +71,7 @@ class WheelPdf
             // The first line, the name, leading to the person's sheet
             $name = $cell->texts[0] ?? null;
             if (null !== $name) {
-                $canvas->turnedLink($name->x, $name->y, PdfCanvas::textWidth($name->text, $name->size, $name->bold), $name->size, $name->degrees, $this->urlGenerator->generate('genealogy_person', ['xref' => $tree->people[$cell->number]->getXref()], UrlGeneratorInterface::ABSOLUTE_URL));
+                $canvas->turnedLink($name->x, $name->y, PdfCanvas::textWidth($name->text, $name->size, $name->bold), $name->size, $name->degrees, $this->urlGenerator->generate('genealogy_person', ['uid' => $tree->people[$cell->number]->getUid()], UrlGeneratorInterface::ABSOLUTE_URL));
             }
         }
         foreach ($layout->borders as $border) {
@@ -88,24 +86,25 @@ class WheelPdf
         [$left, $top, $right, $bottom] = $layout->extent;
         $title = $this->trans('chart.title', ['%name%' => $person->getFullName()]);
         $half = PdfCanvas::textWidth($title, 12, true) / 2 + self::PADDING;
-        $bounds = [min($left - self::PADDING, -$half), $top - self::PADDING - self::TITLE, max($right + self::PADDING, $half), $bottom + self::PADDING + self::LEGEND];
+        $bounds = [min($left - self::PADDING, -$half), $top - self::PADDING - self::TITLE, max($right + self::PADDING, $half), $bottom + self::PADDING + BranchPalette::LEGEND_HEIGHT];
         $canvas->fillColor([0.0, 0.0, 0.0])->text($title, 0, $bounds[1] + 18, 12, 0, true);
-        $this->legend($canvas, $tree, $bounds[0] + 12, $bounds[3] - self::LEGEND);
+        $bounds[2] = max($bounds[2], $this->legend($canvas, $tree, $bounds[0] + 12, $bounds[3] - BranchPalette::LEGEND_HEIGHT, $bounds[2] - $bounds[0] - 24) + self::PADDING);
 
         return new ChartDrawing($canvas, $bounds, $smallest);
     }
 
-    // One line per grandparent's branch, with its hue
-    private function legend(PdfCanvas $canvas, AncestorTree $tree, float $x, float $y): void
+    // One line per great-grandparent's branch with its hue, returning where the legend ends on the right
+    private function legend(PdfCanvas $canvas, AncestorTree $tree, float $x, float $y, float $width): float
     {
-        foreach (array_keys(WheelLayout::HUES) as $index => $number) {
-            if (!$tree->has($number)) {
-                continue;
+        $lines = [];
+        foreach (array_keys(BranchPalette::HUES) as $index => $number) {
+            if ($tree->has($number)) {
+                $person = $tree->people[$number];
+                $lines[$index] = [BranchPalette::ancestor($number, $person->getSex()), $this->trans('chart.legend', ['%name%' => $person->getFullName(), '%xref%' => $person->getXref()])];
             }
-            $person = $tree->people[$number];
-            $canvas->fillColor(WheelLayout::hsl(WheelLayout::HUES[$number], 0.45, 0.76))->strokeColor([0.27, 0.27, 0.27], 0.3)->rectangle($x, $y + $index * 8, 10, 6, 'B');
-            $canvas->fillColor([0.0, 0.0, 0.0])->text($this->trans('chart.legend', ['%name%' => $person->getFullName(), '%xref%' => $person->getXref()]), $x + 13, $y + $index * 8 + 4.8, 4.5, 0, false, 'start');
         }
+
+        return BranchPalette::legend($canvas, $lines, $x, $y, $width);
     }
 
     private function trans(string $key, array $parameters = []): string

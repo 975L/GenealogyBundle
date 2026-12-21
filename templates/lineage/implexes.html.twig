@@ -12,7 +12,7 @@
         {% if me and (me.father or me.mother) %}
             <section class="block-section genealogy-implexes">
                 <div class="section-wrap">
-                    <p><a class="btn btn-secondary" href="{{ path('genealogy_ancestor_implexes', {xref: me.xref}) }}">{{ 'chart.implexes_mine'|trans }}</a></p>
+                    <p><a class="btn btn-secondary" href="{{ path('genealogy_ancestor_implexes', {uid: me.uid}) }}">{{ 'chart.implexes_mine'|trans }}</a></p>
                 </div>
             </section>
         {% endif %}
@@ -29,7 +29,7 @@
                             {{ include('@c975LGenealogy/lineage/_tie.html.twig') }}
                             {% set drawing = genealogy_implex_drawing(implex) %}
                             {{ include('@c975LGenealogy/lineage/_implex.svg.twig', {layout: drawing.layout, label: kinship.person.fullName ~ ' × ' ~ kinship.other.fullName}) }}
-                            <p><a class="btn btn-primary" href="{{ path('genealogy_implex_pdf', {xref: implex.family.xref}) }}" target="_blank" rel="noopener">{{ 'label.genealogy_implex_pdf'|trans }}</a></p>
+                            <p><a class="btn btn-primary" href="{{ path('genealogy_implex_pdf', {uid: implex.family.uid}) }}" target="_blank" rel="noopener">{{ 'label.genealogy_implex_pdf'|trans }}</a></p>
                             {# Each link proven by its record, the scan opening on its document page, a record not found yet told so #}
                             <h3 class="genealogy-people__title">{{ 'chart.implex_proofs'|trans }}</h3>
                             <ul class="genealogy-implex__proofs">
@@ -45,7 +45,7 @@
                     {# Out of the cache: how each spouse is related to the member reading, none to a visitor or to the spouse themselves #}
                     {% for spouse in me ? union.spouses|filter(spouse => spouse.xref != me.xref) : [] %}
                         {% set tie = genealogy_kinship_with(spouse.xref, me.xref) %}
-                        {% if tie and tie.relation not in ['none', 'self'] %}{{ include('@c975LGenealogy/lineage/_yours.html.twig', {key: tie.key, parameters: tie.parameters, xref: spouse.xref, name: spouse.name, class: 'genealogy-person__kinship'}) }}{% endif %}
+                        {% if tie and tie.relation not in ['none', 'self'] %}{{ include('@c975LGenealogy/lineage/_yours.html.twig', {key: tie.key, parameters: tie.parameters, uid: spouse.uid, name: spouse.name, class: 'genealogy-person__kinship'}) }}{% endif %}
                     {% endfor %}
                 </div>
             </section>

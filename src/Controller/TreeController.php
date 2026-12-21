@@ -40,26 +40,26 @@ class TreeController extends AbstractController
 
     // TREE - the hourglass around the person asked for
     #[Route(
-        path: '/arbre/{xref}',
+        path: '/arbre/{uid}',
         name: 'genealogy_tree',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function tree(string $xref): Response
+    public function tree(string $uid): Response
     {
-        return $this->render('@c975LGenealogy/tree/tree.html.twig', $this->chart($xref));
+        return $this->render('@c975LGenealogy/tree/tree.html.twig', $this->chart($uid));
     }
 
     // PREVIEW - the same tree drawn small, its boxes without names, shown on the button leading to it; coloured by attributes rather than by the page's stylesheet, which a picture does not read
     #[Route(
-        path: '/arbre/{xref}/apercu.svg',
+        path: '/arbre/{uid}/apercu.svg',
         name: 'genealogy_tree_preview',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function preview(string $xref): Response
+    public function preview(string $uid): Response
     {
-        $response = $this->render('@c975LGenealogy/tree/preview.svg.twig', $this->chart($xref));
+        $response = $this->render('@c975LGenealogy/tree/preview.svg.twig', $this->chart($uid));
         $response->headers->set('Content-Type', 'image/svg+xml');
         $response->setPrivate();
         $response->setMaxAge(3600);
@@ -70,14 +70,14 @@ class TreeController extends AbstractController
 
     // WHEEL - the ancestor wheel of the person asked for, the one printed drawn on the page, each ancestor opening their own
     #[Route(
-        path: '/roue-interactive/{xref}',
+        path: '/roue-interactive/{uid}',
         name: 'genealogy_wheel',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function wheel(string $xref): Response
+    public function wheel(string $uid): Response
     {
-        $person = FamilyTree::load($this->entityManager, true)->get($xref) ?? throw $this->createNotFoundException();
+        $person = FamilyTree::load($this->entityManager, true)->get($uid) ?? throw $this->createNotFoundException();
         $ancestors = AncestorTree::of($person);
 
         return $this->render('@c975LGenealogy/tree/wheel.html.twig', ['person' => $person, 'ancestors' => $ancestors->people, 'tree' => $ancestors, 'wheel' => WheelLayout::of($ancestors, EventActs::translator($this->translator), $this->eventActs->url(...))]);
@@ -85,14 +85,14 @@ class TreeController extends AbstractController
 
     // TREE 3D - the whole tree in 3D around the person asked for, their ancestors on a cone above them and their descendants below, drawn in the browser from the data below
     #[Route(
-        path: '/arbre-3d/{xref}',
+        path: '/arbre-3d/{uid}',
         name: 'genealogy_tree_3d',
-        requirements: ['xref' => Person::XREF_REQUIREMENT],
+        requirements: ['uid' => Person::ID_REQUIREMENT],
         methods: ['GET']
     )]
-    public function tree3d(string $xref): Response
+    public function tree3d(string $uid): Response
     {
-        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => $xref]) ?? throw $this->createNotFoundException();
+        $person = $this->entityManager->getRepository(Person::class)->findOneBy(['uid' => $uid]) ?? throw $this->createNotFoundException();
 
         return $this->render('@c975LGenealogy/tree/tree_3d.html.twig', ['person' => $person]);
     }
@@ -116,10 +116,10 @@ class TreeController extends AbstractController
 
     // The person asked for and the hourglass around them, a 404 for someone unknown
     /** @return array{person: Person, chart: array<string, mixed>} */
-    private function chart(string $xref): array
+    private function chart(string $uid): array
     {
         $tree = FamilyTree::load($this->entityManager, true);
-        $person = $tree->get($xref) ?? throw $this->createNotFoundException();
+        $person = $tree->get($uid) ?? throw $this->createNotFoundException();
 
         return ['person' => $person, 'chart' => HourglassLayout::of($person, $tree, EventActs::translator($this->translator))];
     }

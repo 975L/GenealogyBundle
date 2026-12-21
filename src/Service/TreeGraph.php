@@ -25,8 +25,8 @@ class TreeGraph
     ) {
     }
 
-    // The people as [xref, given names, surname in capitals, sex, birth year, death year, parent family], the families as [xref, husband, wife]
-    /** @return array{people: list<array{string, string, string, string, ?int, ?int, ?string}>, families: list<array{string, ?string, ?string}>} */
+    // The people as [uid, given names, surname in capitals, sex, birth year, death year, parent family, id in the file], the families as [uid, husband, wife]
+    /** @return array{people: list<array{string, string, string, string, ?int, ?int, ?string, string}>, families: list<array{string, ?string, ?string}>} */
     public function data(): array
     {
         return $this->cache->get('c975l_genealogy_tree_graph', function (ItemInterface $item): array {
@@ -37,25 +37,26 @@ class TreeGraph
     }
 
     // Every person in one query, with the family of their parents
-    /** @return list<array{string, string, string, string, ?int, ?int, ?string}> */
+    /** @return list<array{string, string, string, string, ?int, ?int, ?string, string}> */
     private function people(): array
     {
-        /** @var list<array{xref: string, givenNames: string, surname: string, sex: \c975L\GenealogyBundle\Enum\Sex, birthYear: ?int, deathYear: ?int, family: ?string}> $rows */
+        /** @var list<array{uid: string, xref: string, givenNames: string, surname: string, sex: \c975L\GenealogyBundle\Enum\Sex, birthYear: ?int, deathYear: ?int, family: ?string}> $rows */
         $rows = $this->entityManager->createQueryBuilder()
-            ->select('p.xref', 'p.givenNames', 'p.surname', 'p.sex', 'p.birthYear', 'p.deathYear', 'f.xref AS family')
+            ->select('p.uid', 'p.xref', 'p.givenNames', 'p.surname', 'p.sex', 'p.birthYear', 'p.deathYear', 'f.uid AS family')
             ->from(Person::class, 'p')
             ->leftJoin('p.parentFamily', 'f')
             ->orderBy('p.xref')
             ->getQuery()->getArrayResult();
 
         return array_map(static fn (array $row): array => [
-            $row['xref'],
+            $row['uid'],
             $row['givenNames'],
             mb_strtoupper($row['surname']),
             $row['sex']->value,
             $row['birthYear'],
             $row['deathYear'],
             $row['family'],
+            $row['xref'],
         ], $rows);
     }
 
@@ -63,15 +64,15 @@ class TreeGraph
     /** @return list<array{string, ?string, ?string}> */
     private function families(): array
     {
-        /** @var list<array{xref: string, husband: ?string, wife: ?string}> $rows */
+        /** @var list<array{uid: string, husband: ?string, wife: ?string}> $rows */
         $rows = $this->entityManager->createQueryBuilder()
-            ->select('f.xref', 'h.xref AS husband', 'w.xref AS wife')
+            ->select('f.uid', 'h.uid AS husband', 'w.uid AS wife')
             ->from(Family::class, 'f')
             ->leftJoin('f.husband', 'h')
             ->leftJoin('f.wife', 'w')
             ->orderBy('f.xref')
             ->getQuery()->getArrayResult();
 
-        return array_map(static fn (array $row): array => [$row['xref'], $row['husband'], $row['wife']], $rows);
+        return array_map(static fn (array $row): array => [$row['uid'], $row['husband'], $row['wife']], $rows);
     }
 }

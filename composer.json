@@ -43,6 +43,7 @@
         "symfony/string": "^8.0",
         "symfony/translation": "^8.0",
         "symfony/twig-bridge": "^8.0",
+        "symfony/uid": "^8.0",
         "symfony/ux-live-component": "^3.8",
         "symfony/ux-twig-component": "^3.8",
         "symfony/validator": "^8.0",
@@ -53,8 +54,6 @@
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpunit/phpunit": "^13.2"
     },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
     "autoload": {
         "psr-4": {
             "c975L\\GenealogyBundle\\": "src/"

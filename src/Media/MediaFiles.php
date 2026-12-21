@@ -19,23 +19,27 @@ class MediaFiles
     // What the exports folder hands out: the saves and exports of a genealogy software and their reports, never another file left there (a database copy, a script)
     public const array EXPORT_EXTENSIONS = ['csv', 'ged', 'gpkg', 'gramps', 'ics', 'pdf', 'vcs', 'zip'];
 
+    private readonly TreeFoldersInterface $treeFolders;
+
     public function __construct(
         private readonly ConfigServiceInterface $configService,
         #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir,
+        ?TreeFoldersInterface $treeFolders = null,
     ) {
+        $this->treeFolders = $treeFolders ?? new TreeFolders($projectDir . '/' . TreeFolders::ROOT);
     }
 
     // The folder holding the media, relative to the project unless written as an absolute path
     public function getFolder(): string
     {
-        return $this->absolute(trim((string) $this->configService->get('genealogy-media-folder')) ?: 'private/medias/genealogy/medias');
+        return $this->setting('genealogy-media-folder', 'medias');
     }
 
     // The folder holding the saves and exports of the genealogy software offered to the members, whatever it put there
     public function getExportsFolder(): string
     {
-        return $this->absolute(trim((string) $this->configService->get('genealogy-exports-folder')) ?: 'private/medias/genealogy/exports');
+        return $this->setting('genealogy-exports-folder', 'exports');
     }
 
     // The absolute path of a media file, null when it is missing or would leave the media folder; a path in sub-folders falls back on its file name, for a media folder kept flat, and one without the ids its file now ends with falls back on that file, so that an address or a block written before still opens it
@@ -148,9 +152,14 @@ class MediaFiles
         return is_dir($folder) ? iterator_to_array(new \FilesystemIterator($folder, \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::CURRENT_AS_FILEINFO), false) : [];
     }
 
-    // A configured folder made absolute, relative to the project unless written from the root
-    private function absolute(string $folder): string
+    // The folder a setting names, relative to the project unless written from the root; the one of the tree's files while it is left empty or at its default
+    private function setting(string $slug, string $default): string
     {
+        $folder = trim((string) $this->configService->get($slug));
+        if ('' === $folder || TreeFolders::ROOT . '/' . $default === trim($folder, '/')) {
+            return $this->treeFolders->get($default);
+        }
+
         return str_starts_with($folder, '/') ? rtrim($folder, '/') : $this->projectDir . '/' . trim($folder, '/');
     }
 }

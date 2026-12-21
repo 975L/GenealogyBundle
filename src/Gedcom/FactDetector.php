@@ -73,7 +73,7 @@ class FactDetector
             if (null === $fact->getRule()) {
                 continue;
             }
-            $key = $fact->getRule() . '|' . $fact->getXref();
+            $key = $fact->getRule() . '|' . $fact->getUid();
             if (!isset($found[$key])) {
                 $this->entityManager->remove($fact);
 
@@ -83,18 +83,18 @@ class FactDetector
         }
 
         foreach (array_diff_key($found, $kept) as $case) {
-            $day = max(array_map(static fn (string $xref): string => $arrivals[$xref] ?? '', $case['xrefs']));
+            $day = max(array_map(static fn (string $uid): string => $arrivals[$uid] ?? '', $case['uids']));
             $this->entityManager->persist(new Fact()
                 ->setRule($case['rule'])
-                ->setXref($case['xrefs'][0])
+                ->setUid($case['uids'][0])
                 ->setPerson(mb_substr($case['person'], 0, 150))
                 ->setContent($case['content'])
                 ->setDate('' !== $day ? new \DateTimeImmutable($day) : $today));
         }
     }
 
-    // The cases of a tree, keyed by rule and id of their person: the people they are about, the first being the one the fact is kept by, as named and what is told
-    /** @return array<string, array{rule: string, xrefs: non-empty-list<string>, person: string, content: string}> */
+    // The cases of a tree, keyed by rule and uid of their person: the people they are about, the first being the one the fact is kept by, as named and what is told
+    /** @return array<string, array{rule: string, uids: non-empty-list<string>, person: string, content: string}> */
     public function find(FamilyTree $tree): array
     {
         // The children of each family by the family each names, its own collection being stale while an import is writing it
@@ -108,16 +108,16 @@ class FactDetector
         $found = [];
         foreach ($tree->people() as $person) {
             foreach ($this->cases($person, $tree, $siblings[spl_object_id($person->getParentFamily() ?? $person)] ?? []) as $rule => $content) {
-                $found[$rule . '|' . $person->getXref()] = ['rule' => $rule, 'xrefs' => [$person->getXref()], 'person' => $person->getFullName(), 'content' => $content];
+                $found[$rule . '|' . $person->getUid()] = ['rule' => $rule, 'uids' => [$person->getUid()], 'person' => $person->getFullName(), 'content' => $content];
             }
         }
 
         foreach (Implexes::within($tree) as $implex) {
             $kinship = $implex['kinship'];
             if (null !== $kinship['degree'] && self::IMPLEX_DEGREE >= $kinship['degree']) {
-                $found['implex|' . $kinship['person']->getXref()] = [
+                $found['implex|' . $kinship['person']->getUid()] = [
                     'rule' => 'implex',
-                    'xrefs' => [$kinship['person']->getXref(), $kinship['other']->getXref()],
+                    'uids' => [$kinship['person']->getUid(), $kinship['other']->getUid()],
                     'person' => $kinship['person']->getFullName() . ' & ' . $kinship['other']->getFullName(),
                     'content' => $this->implex($kinship['person'], $kinship['other'], $kinship['relation'], $kinship['parameters'], $kinship['half']),
                 ];

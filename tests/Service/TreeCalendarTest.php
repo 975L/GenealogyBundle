@@ -30,7 +30,9 @@ class TreeCalendarTest extends BookTestCase
         $this->assertStringContainsString('SUMMARY:Naissance Henri MARTIN (1921)', $unfolded);
         $this->assertStringContainsString("DTSTART;VALUE=DATE:20000403\r\nDTEND;VALUE=DATE:20000404\r\nRRULE:FREQ=YEARLY", $unfolded);
         $this->assertStringContainsString('SUMMARY:Mariage Paul MARTIN & Anne PETIT (1978)', $unfolded);
-        $this->assertStringContainsString('DESCRIPTION:https://example.test/genealogy_person/I6\\nhttps://example.test/genealogy_person/I7', $unfolded);
+        // Each event known to the calendars subscribed under the uid of its people, kept whatever id the next file gives them
+        $this->assertStringContainsString('UID:' . $this->uid('I8') . '-birt-', $unfolded);
+        $this->assertStringContainsString('DESCRIPTION:https://example.test/genealogy_person/' . $this->uid('I6') . '\\nhttps://example.test/genealogy_person/' . $this->uid('I7'), $unfolded);
         $this->assertStringContainsString('LOCATION:Grenoble\\, France', $unfolded);
         foreach (explode("\r\n", $ics) as $line) {
             $this->assertLessThanOrEqual(75, \strlen($line));

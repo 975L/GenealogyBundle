@@ -35,20 +35,20 @@ class TreeHistory
     ) {
     }
 
-    // The history of a person and of the unions they founded, with the transcriptions of their documents, the latest day first, a day known exactly and one known as an upper bound told under their date alone
+    // The history of a person and of the unions they founded, with the transcriptions of their documents, the latest day first, a line read twice the same day told once, a day known exactly and one known as an upper bound told under their date alone
     /** @return list<array{day: \DateTimeImmutable, exact: bool, entries: list<HistoryEntry>}> */
     public function of(Person $person): array
     {
         $families = $this->entityManager->createQueryBuilder()
-            ->select('f.xref')->from(Family::class, 'f')->where('f.husband = :person OR f.wife = :person')
+            ->select('f.uid')->from(Family::class, 'f')->where('f.husband = :person OR f.wife = :person')
             ->setParameter('person', $person)
             ->getQuery()->getSingleColumnResult();
 
         /** @var list<HistoryEntry> $entries */
         $entries = $this->entityManager->createQueryBuilder()
             ->select('h')->from(HistoryEntry::class, 'h')
-            ->where('h.xref IN (:records) OR (h.kind = :transcription AND h.xref IN (:media))')
-            ->setParameter('records', [$person->getXref(), ...$families])
+            ->where('h.uid IN (:records) OR (h.kind = :transcription AND h.uid IN (:media))')
+            ->setParameter('records', [$person->getUid(), ...$families])
             ->setParameter('transcription', HistoryEntry::TRANSCRIPTION)
             ->setParameter('media', $person->getMedia()->map(static fn (Media $media): string => $media->getXref())->toArray())
             ->orderBy('h.day', \SortDirection::Descending)->addOrderBy('h.exact', \SortDirection::Descending)->addOrderBy('h.id')
@@ -58,10 +58,11 @@ class TreeHistory
         foreach ($entries as $entry) {
             $key = $entry->getDay()->format('Y-m-d');
             $days[$key] ??= ['day' => $entry->getDay(), 'exact' => $entry->isExact(), 'entries' => []];
-            $days[$key]['entries'][] = $entry;
+            // A line read twice the same day, the scan and the PDF of one act or a document of the person and of their union, told once
+            $days[$key]['entries'][json_encode([$entry->getAction()->value, $entry->getKind(), 'event' === $entry->getKind() ? $entry->getDetail() : null, $entry->getOldValue(), $entry->getNewValue()])] ??= $entry;
         }
 
-        return array_values($days);
+        return array_values(array_map(static fn (array $day): array => [...$day, 'entries' => array_values($day['entries'])], $days));
     }
 
     // The paths of the documents these days of a history added, changed or transcribed, by their id, those still in the tree
@@ -76,7 +77,7 @@ class TreeHistory
         foreach ($days as $day) {
             foreach ($day['entries'] as $entry) {
                 if (HistoryEntry::MEDIA === $entry->getKind() || HistoryEntry::TRANSCRIPTION === $entry->getKind()) {
-                    $xrefs[] = HistoryEntry::MEDIA === $entry->getKind() ? (string) $entry->getDetail() : $entry->getXref();
+                    $xrefs[] = HistoryEntry::MEDIA === $entry->getKind() ? (string) $entry->getDetail() : $entry->getUid();
                 }
             }
         }
@@ -153,68 +154,97 @@ class TreeHistory
      */
     private static function count(array &$day, HistoryEntry $entry, array $spouses): void
     {
-        $xref = $entry->getXref();
-        $person = !isset($spouses[$xref]) && !(HistoryEntry::RECORD === $entry->getKind() && \in_array($entry->getDetail(), ['FAM', 'OBJE'], true));
+        $uid = $entry->getUid();
+        $person = !isset($spouses[$uid]) && !(HistoryEntry::RECORD === $entry->getKind() && \in_array($entry->getDetail(), ['FAM', 'OBJE'], true));
         if ($person && HistoryEntry::RECORD === $entry->getKind() && HistoryAction::Changed !== $entry->getAction()) {
             $added = HistoryAction::Added === $entry->getAction();
-            $day[$added ? 'added' : 'removed'][$xref] = (string) (($added ? $entry->getNewValue() : $entry->getOldValue())[0] ?? $xref);
+            $day[$added ? 'added' : 'removed'][$uid] = (string) (($added ? $entry->getNewValue() : $entry->getOldValue())[0] ?? $uid);
 
             return;
         }
         if (HistoryEntry::MEDIA === $entry->getKind() && HistoryAction::Added === $entry->getAction()) {
             $day['media'][(string) $entry->getDetail()] = true;
         }
-        foreach ($person ? [$xref] : $spouses[$xref] ?? [] as $changed) {
+        foreach ($person ? [$uid] : $spouses[$uid] ?? [] as $changed) {
             $day['changed'][$changed] = true;
         }
     }
 
-    // The spouses of the unions the history tells of since that day, by the union's id
+    // The spouses of the unions the history tells of since that day and after that entry, by the union's id
     /** @return array<string, list<string>> */
-    private function spouses(?\DateTimeImmutable $since): array
+    private function spouses(?\DateTimeImmutable $since, int $after = 0): array
     {
         $told = $this->entityManager->createQueryBuilder()
-            ->select('t.xref')->from(HistoryEntry::class, 't')->where('t.kind != :transcription');
+            ->select('t.uid')->from(HistoryEntry::class, 't')->where('t.kind != :transcription AND t.id > :after');
         if (null !== $since) {
             $told->andWhere('t.day >= :since');
         }
         $query = $this->entityManager->createQueryBuilder()
-            ->select('f.xref', 'h.xref AS husband', 'w.xref AS wife')->from(Family::class, 'f')
+            ->select('f.uid', 'h.uid AS husband', 'w.uid AS wife')->from(Family::class, 'f')
             ->leftJoin('f.husband', 'h')->leftJoin('f.wife', 'w')
-            ->where('f.xref IN (' . $told->getDQL() . ')')
-            ->setParameter('transcription', HistoryEntry::TRANSCRIPTION);
+            ->where('f.uid IN (' . $told->getDQL() . ')')
+            ->setParameter('transcription', HistoryEntry::TRANSCRIPTION)
+            ->setParameter('after', $after);
         if (null !== $since) {
             $query->setParameter('since', $since, Types::DATE_IMMUTABLE);
         }
 
         $spouses = [];
         foreach ($query->getQuery()->getArrayResult() as $row) {
-            $spouses[$row['xref']] = array_values(array_filter([$row['husband'], $row['wife']]));
+            $spouses[$row['uid']] = array_values(array_filter([$row['husband'], $row['wife']]));
         }
 
         return $spouses;
     }
 
-    // The names of the people of these ids still in the tree, those gone left out, read by batches so that no list of ids grows with the tree
+    // The names of the people of these uids still in the tree, those gone left out, read by batches so that no list of ids grows with the tree
     /**
-     * @param list<string> $xrefs
+     * @param list<string> $uids
      *
      * @return array<string, string>
      */
-    private function names(array $xrefs): array
+    private function names(array $uids): array
     {
         $names = [];
-        foreach (array_chunk(array_values(array_unique(array_map(strval(...), $xrefs))), self::NAMES_BATCH) as $batch) {
+        foreach (array_chunk(array_values(array_unique(array_map(strval(...), $uids))), self::NAMES_BATCH) as $batch) {
             $rows = $this->entityManager->createQueryBuilder()
-                ->select('p.xref', 'p.givenNames', 'p.surname')->from(Person::class, 'p')->where('p.xref IN (:xrefs)')
-                ->setParameter('xrefs', $batch)
+                ->select('p.uid', 'p.givenNames', 'p.surname')->from(Person::class, 'p')->where('p.uid IN (:uids)')
+                ->setParameter('uids', $batch)
                 ->getQuery()->getArrayResult();
             foreach ($rows as $row) {
-                $names[$row['xref']] = Person::writtenName($row['givenNames'], $row['surname']);
+                $names[$row['uid']] = Person::writtenName($row['givenNames'], $row['surname']);
             }
         }
 
         return $names;
+    }
+
+    // The id of the latest entry of the history, 0 while it is empty: what an import about to run is compared to by changedAfter()
+    public function lastEntry(): int
+    {
+        return (int) $this->entityManager->createQueryBuilder()
+            ->select('MAX(h.id)')->from(HistoryEntry::class, 'h')
+            ->getQuery()->getSingleScalarResult();
+    }
+
+    // The people added to the tree, or whose sheet or unions changed, by the entries written after that one, by their uid: those removed left out, a spouse told of by a change of their union
+    /** @return list<string> */
+    public function changedAfter(int $after): array
+    {
+        /** @var list<HistoryEntry> $entries */
+        $entries = $this->entityManager->createQueryBuilder()
+            ->select('h')->from(HistoryEntry::class, 'h')
+            ->where('h.id > :after AND h.kind != :transcription')
+            ->setParameter('after', $after)->setParameter('transcription', HistoryEntry::TRANSCRIPTION)
+            ->getQuery()->getResult();
+        $spouses = $this->spouses(null, $after);
+
+        $day = ['day' => new \DateTimeImmutable('today'), 'exact' => true, 'added' => [], 'changed' => [], 'removed' => [], 'media' => []];
+        foreach ($entries as $entry) {
+            self::count($day, $entry, $spouses);
+        }
+
+        return array_map(strval(...), array_keys($day['added'] + array_diff_key($day['changed'], $day['removed'])));
     }
 
     // The day the last of these people joined the tree, "2026-01-31", what joins them being then seen; null when the history knows the day of none of them, someone there at some unknown time being shown all along rather than at the last change of their record
@@ -229,7 +259,7 @@ class TreeHistory
 
         $latest = null;
         foreach ($people as $person) {
-            $latest = max($latest, $this->arrivals[$person?->getXref() ?? ''] ?? null);
+            $latest = max($latest, $this->arrivals[$person?->getUid() ?? ''] ?? null);
         }
 
         return $latest;
@@ -240,13 +270,13 @@ class TreeHistory
     public function arrivalDays(): array
     {
         $rows = $this->entityManager->createQueryBuilder()
-            ->select('h.xref', 'MAX(h.day) AS day')->from(HistoryEntry::class, 'h')
+            ->select('h.uid', 'MAX(h.day) AS day')->from(HistoryEntry::class, 'h')
             ->where('h.kind = :kind AND h.action = :action AND h.exact = true')
             ->setParameter('kind', HistoryEntry::RECORD)->setParameter('action', HistoryAction::Added)
-            ->groupBy('h.xref')
+            ->groupBy('h.uid')
             ->getQuery()->getArrayResult();
 
-        return array_column($rows, 'day', 'xref');
+        return array_column($rows, 'day', 'uid');
     }
 
     // The key of a day of a history, "2026-01-31", followed by "-" when it is only the latest it may have been

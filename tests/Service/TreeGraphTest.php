@@ -27,14 +27,14 @@ class TreeGraphTest extends TestCase
     {
         $entityManager = TestEntityManager::withDemoTree();
         $data = new TreeGraph($entityManager, new TagAwareAdapter(new ArrayAdapter()))->data();
-        $people = array_column($data['people'], null, 0);
+        $people = array_column($data['people'], null, 7);
         $families = array_column($data['families'], null, 0);
 
-        $this->assertSame(['I1', 'Louis', 'MARTIN', 'M'], \array_slice($people['I1'], 0, 4));
+        $this->assertSame([TestEntityManager::uidOf($entityManager, 'I1'), 'Louis', 'MARTIN', 'M'], \array_slice($people['I1'], 0, 4));
         $this->assertNotNull($people['I1'][6]);
         $family = $families[$people['I1'][6]];
-        $this->assertContains($family[1], array_keys($people));
-        $this->assertContains($family[2], array_keys($people));
+        $this->assertContains($family[1], array_column($data['people'], 0));
+        $this->assertContains($family[2], array_column($data['people'], 0));
         $this->assertCount(\count($people), $data['people']);
     }
 
@@ -50,7 +50,7 @@ class TreeGraphTest extends TestCase
 
         $this->assertSame($first, $graph->data());
         $cache->invalidateTags([TreeCacheInvalidator::CACHE_TAG]);
-        $this->assertSame('Changed', array_column($graph->data()['people'], 1, 0)['I1']);
-        $this->assertSame('MARTIN', array_column($graph->data()['people'], 2, 0)['I1']);
+        $this->assertSame('Changed', array_column($graph->data()['people'], 1, 7)['I1']);
+        $this->assertSame('MARTIN', array_column($graph->data()['people'], 2, 7)['I1']);
     }
 }

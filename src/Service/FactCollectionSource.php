@@ -51,9 +51,9 @@ class FactCollectionSource implements CollectionSourceProviderInterface
         return array_map(fn (Fact $fact): CollectionItem => new CollectionItem(
             title: (string) $fact->getPerson(),
             description: $fact->getContent(),
-            url: null !== $fact->getXref() ? $this->urlGenerator->generate('genealogy_person', ['xref' => $fact->getXref()]) : null,
+            url: null !== $fact->getUid() ? $this->urlGenerator->generate('genealogy_person', ['uid' => $fact->getUid()]) : null,
             slug: (string) $fact->getId(),
-            data: ['date' => $fact->getDate(), 'xref' => $fact->getXref(), 'relationship' => $fact->getRelationship()],
+            data: ['date' => $fact->getDate(), 'uid' => $fact->getUid(), 'relationship' => $fact->getRelationship()],
         ), $this->factFinder->latest($limit));
     }
 }
