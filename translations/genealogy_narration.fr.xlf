@@ -18,6 +18,10 @@
                 <source>narration.genealogy_news</source>
                 <target>Ici, vous annoncez ce qui a été ajouté à la généalogie.</target>
             </trans-unit>
+            <trans-unit id="NlCcPP6">
+                <source>narration.genealogy_tree_checks</source>
+                <target>Ici, vous répondez aux personnes peut-être en double et relevez les dates impossibles de l'arbre.</target>
+            </trans-unit>
             <trans-unit id="NnNYrrw">
                 <source>narration.genealogy_unfound_records</source>
                 <target>Ici, vous retrouvez les actes cherchés en vain, avec où ils ont été cherchés.</target>
@@ -121,6 +125,22 @@
             <trans-unit id="cAS72vV">
                 <source>narration.guided_step_genealogy_prepare_run</source>
                 <target>Cliquez sur Tout préparer à nouveau.</target>
+            </trans-unit>
+            <trans-unit id="bhjtnGG">
+                <source>narration.guided_step_genealogy_tree_checks_dates</source>
+                <target>Relevez les dates impossibles, à corriger dans votre logiciel.</target>
+            </trans-unit>
+            <trans-unit id="V0j07tk">
+                <source>narration.guided_step_genealogy_tree_checks_done</source>
+                <target>Le prochain envoi du GEDCOM apporte vos corrections.</target>
+            </trans-unit>
+            <trans-unit id="hVDCHLV">
+                <source>narration.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Pour chaque paire, dites s'il s'agit de la même personne ou de deux.</target>
+            </trans-unit>
+            <trans-unit id="lT1RogX">
+                <source>narration.guided_step_genealogy_tree_checks_open</source>
+                <target>Ouvrez Contrôles de l'arbre, dans la section Généalogie.</target>
             </trans-unit>
         </body>
     </file>

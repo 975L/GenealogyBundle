@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Gedcom;
 
 use c975L\ConfigBundle\Entity\Invitation;
 use c975L\GenealogyBundle\Entity\Account;
+use c975L\GenealogyBundle\Entity\Duplicate;
 use c975L\GenealogyBundle\Entity\Fact;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
@@ -31,6 +32,8 @@ class UidBackfill
         [Account::class, 'uid', null, null],
         [Fact::class, 'uid', null, null],
         [UnfoundRecord::class, 'uid', null, null],
+        [Duplicate::class, 'uid', null, null],
+        [Duplicate::class, 'otherUid', null, null],
         [HistoryEntry::class, 'uid', null, null],
         [Invitation::class, 'reference', 'target', PersonInvitationTarget::KEY],
         [Report::class, 'ownerKey', 'ownerType', PersonReportTargetProvider::TYPE],

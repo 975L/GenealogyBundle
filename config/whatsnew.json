@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-22",
+        "description": [
+            {
+                "en": "Genealogy: a new « Tree checks » screen lists the people who may be one, found after each import whatever their accents or case: say whether they are the same person, to merge in your genealogy software, or two people, never proposed again.",
+                "fr": "Généalogie : un nouvel écran « Contrôles de l'arbre » liste les personnes peut-être en double, trouvées après chaque import quels que soient leurs accents ou majuscules : dites s'il s'agit de la même personne, à fusionner dans votre logiciel de généalogie, ou de deux personnes, qui ne seront plus proposées.",
+                "es": "Genealogía: una nueva pantalla « Controles del árbol » lista las personas quizás duplicadas, encontradas tras cada importación sean cuales sean sus acentos o mayúsculas: indique si es la misma persona, por fusionar en su programa de genealogía, o dos personas, que no se volverán a proponer."
+            },
+            {
+                "en": "Genealogy: the same screen lists the dates that cannot be (death before birth, parent too young, child born after a parent's death, union before birth or after death), to correct in your genealogy software.",
+                "fr": "Généalogie : le même écran liste les dates impossibles (décès avant la naissance, parent trop jeune, enfant né après le décès d'un parent, union avant la naissance ou après le décès), à corriger dans votre logiciel de généalogie.",
+                "es": "Genealogía: la misma pantalla lista las fechas imposibles (muerte antes del nacimiento, padre demasiado joven, hijo nacido tras la muerte de un padre, unión antes del nacimiento o después de la muerte), por corregir en su programa de genealogía."
+            }
+        ]
+    },
+    {
         "date": "2026-12-21",
         "description": [
             {

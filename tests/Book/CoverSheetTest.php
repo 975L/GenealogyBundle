@@ -12,6 +12,8 @@ namespace c975L\GenealogyBundle\Tests\Book;
 
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Media;
+use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -94,7 +96,7 @@ class CoverSheetTest extends BookTestCase
         $this->assertStringEndsWith('item-1.jpg', $records['records'][0]['url']);
     }
 
-    // The sheet names the person, gives the address of their page and and its QR code
+    // The sheet names the person, gives the address of their page and its QR code
     public function testTheSheet(): void
     {
         $this->attach('I1', 'Records/MartinLouis-ActeNaissance-I1.pdf', 'Photos/Portrait.jpg');
@@ -110,5 +112,20 @@ class CoverSheetTest extends BookTestCase
         $this->assertStringContainsString('<a href="https://example.test/genealogy_document/records/MartinLouis-ActeNaissance-I1.pdf">Acte de naissance', $html);
         $this->assertStringContainsString('Claire BERNARD', $html);
         $this->assertStringContainsString('-I1.pdf · page {page} / {pages} · généré par', TestTwig::coverSheet($this->entityManager)->pdf($this->person($tree, 'I1'), $tree));
+    }
+
+    // A site serving the tree under addresses of its own gives the one printed and drawn as a QR code
+    public function testTheAddressComesFromTheProvider(): void
+    {
+        $tree = FamilyTree::load($this->entityManager, true);
+        $provider = new class implements PersonUrlProviderInterface {
+            public function url(Person $person): string
+            {
+                return 'https://site.test/catalog/' . $person->getUid();
+            }
+        };
+        $context = TestTwig::coverSheet($this->entityManager, null, $provider)->context($this->person($tree, 'I1'), $tree);
+
+        $this->assertSame('https://site.test/catalog/' . $this->uid('I1'), $context['url']);
     }
 }

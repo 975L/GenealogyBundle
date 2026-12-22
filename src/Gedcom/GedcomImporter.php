@@ -32,6 +32,7 @@ class GedcomImporter
         private readonly FactDetector $factDetector,
         private readonly RecordMatcher $recordMatcher,
         private readonly UidBackfill $uidBackfill,
+        private readonly Duplicates $duplicates,
     ) {
     }
 
@@ -98,8 +99,9 @@ class GedcomImporter
             $until = $this->lastHistoryId();
             $log->setChecks(array_map(static fn (array $check): array => ['since' => $since, 'until' => $until] + $check, $checks));
 
-            // The facts found on the tree as flushed, dated by the history just written
+            // The facts found on the tree as flushed, dated by the history just written, and the people who may be one
             $this->factDetector->detect();
+            $this->duplicates->detect();
             $this->entityManager->flush();
 
             return new ImportReport($counts, $removed, false);

@@ -17,8 +17,9 @@ use c975L\GenealogyBundle\Controller\Management\GenealogyAccountCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyFactCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyNewsCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyUnfoundRecordCrudController;
+use c975L\GenealogyBundle\Controller\Management\TreeCheckController;
 
-// The screen taking the GEDCOM, the facts written about the people, the news of what was added, the records searched for in vain, and the screen tying members' accounts to who they are in the tree: the tree itself is edited in the genealogy software, never here
+// The screen taking the GEDCOM, the facts written about the people, the news of what was added, the records searched for in vain, the checks of the tree, and the screen tying members' accounts to who they are in the tree: the tree itself is edited in the genealogy software, never here
 class MenuProvider implements MenuProviderInterface
 {
     public function __construct(
@@ -73,6 +74,15 @@ class MenuProvider implements MenuProviderInterface
                 'translation_domain' => 'genealogy',
                 'icon' => 'fas fa-magnifying-glass-minus',
                 'description' => 'label.info_genealogy_unfound_records',
+                'role' => (string) $this->configService->get('site-role-editor'),
+            ],
+            'genealogy_tree_checks' => [
+                'controller' => TreeCheckController::class,
+                'label' => 'label.genealogy_tree_checks',
+                'narration' => 'narration.genealogy_tree_checks',
+                'translation_domain' => 'genealogy',
+                'icon' => 'fas fa-list-check',
+                'description' => 'label.info_genealogy_tree_checks',
                 'role' => (string) $this->configService->get('site-role-editor'),
             ],
             'genealogy_account' => [

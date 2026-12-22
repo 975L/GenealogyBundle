@@ -49,7 +49,7 @@ Then follow the full [installation](#installation) section below.
 ### Contents
 
 - **Setup** — [requirements](#requirements) · [installation](#installation)
-- **Using it** — [importing the tree](#importing-the-tree) · [what is read](#what-is-read) · [history](#history) · [members' pages](#members-pages) · [ancestor wheel](#ancestor-wheel) · [printed trees](#printed-trees) · [kinship, ancestor map and statistics](#kinship-ancestor-map-and-statistics) · [facts](#facts) · [news](#news) · [home page blocks](#home-page-blocks) · [calendar](#calendar) · [MCP tools](#mcp-tools) · [media and thumbnails](#media-and-thumbnails) · [documents](#documents) · [charts and links of the application](#charts-and-links-of-the-application) · [cover sheet](#cover-sheet) · [translations](#translations) · [guided projects](#guided-projects) · [what it does not contribute](#what-this-bundle-deliberately-does-not-contribute) · [AI agent skills](#ai-agent-skills)
+- **Using it** — [importing the tree](#importing-the-tree) · [checks of the tree](#checks-of-the-tree) · [what is read](#what-is-read) · [history](#history) · [members' pages](#members-pages) · [ancestor wheel](#ancestor-wheel) · [printed trees](#printed-trees) · [kinship, ancestor map and statistics](#kinship-ancestor-map-and-statistics) · [facts](#facts) · [news](#news) · [home page blocks](#home-page-blocks) · [calendar](#calendar) · [MCP tools](#mcp-tools) · [media and thumbnails](#media-and-thumbnails) · [documents](#documents) · [charts and links of the application](#charts-and-links-of-the-application) · [cover sheet](#cover-sheet) · [translations](#translations) · [guided projects](#guided-projects) · [what it does not contribute](#what-this-bundle-deliberately-does-not-contribute) · [AI agent skills](#ai-agent-skills)
 
 ---
 
@@ -107,8 +107,9 @@ Add GenealogyBundle on top of the shared [CoreBundle](https://github.com/975L/Co
 - The documents of the media folder browsed by folder and searched by name or transcription, with their transcription and people, and the saves of the genealogy software downloaded, see [documents](#documents)
 - A demo dataset (UiBundle's `DemoFixtureProviderInterface`): a fictional family over four generations, read from `config/demo/tree.ged` the way a real GEDCOM is imported
 - Block « Missing sources » (`genealogy_missing_sources`): the civil records the member's own ancestors still miss, the nearest generation at a time, as cards and a form to tell what one knows, see [missing sources](#missing-sources)
-- Five back-office screens contributed to the EasyAdmin dashboard (`MenuProviderInterface`): the GEDCOM sent with the last imports beside it, the facts, the news, the records searched for in vain, and the accounts tied to their sheets
-- Guided projects (`GuidedProjectProviderInterface`): importing the tree, tying an account to its sheet, writing a fact, announcing a news, preparing everything again after an update
+- Six back-office screens contributed to the EasyAdmin dashboard (`MenuProviderInterface`): the GEDCOM sent with the last imports beside it, the facts, the news, the records searched for in vain, the checks of the tree, and the accounts tied to their sheets
+- The checks of the tree, see [checks of the tree](#checks-of-the-tree): the people who may be one, found after each import and answered one person or two, and the dates that cannot be
+- Guided projects (`GuidedProjectProviderInterface`): importing the tree, tying an account to its sheet, writing a fact, announcing a news, checking the tree, preparing everything again after an update
 - Its own `genealogy` translation catalogue, in English, French and Spanish
 - **A skill for coding agents**, shipped in the package and read straight from `vendor/` — see [AI agent skills](#ai-agent-skills)
 
@@ -178,6 +179,13 @@ The file is imported from a copy of its own, then kept in `private/medias/geneal
 A person keeps its lasting id (`uid`) from one import to the next, even when the software numbers the tree again (a person deleted shifting every id after them, as Geneanet does): each record of the file is paired with one already known (`RecordMatcher`), by the `_UID` the software writes, then by its id with the same names, birth and parents, then by those alone, then by its names with its birth or its parents, a pairing kept only when it is the only one on both sides. What is left is paired by the id alone, then by the nearest names and dates: these pairs are listed under « To check » on the GEDCOM screen (`ImportChecks`, kept on `ImportLog`), each answered as the same person or two different ones, by an administrator there or by the MCP tool `genealogy_import_check_resolve`; two different ones give the person of the file an id of their own, the same one joins back the one the import had replaced. A family is paired by the uids of its spouses. A person the file no longer holds is removed.
 
 Whatever pointed to an id of the software (accounts, facts, history, records not found, reports, invitations, drawings) is moved to the uid by the first import or scheduled `c975l:genealogy:prepare` after the update (`UidBackfill`), a person's id answering for their uid until then, and a former address such as `/personne/I0001` answers 301 to the uid while that id is still in the tree.
+
+### Checks of the tree
+
+The screen « Tree checks » (`management_genealogy_tree_checks`, `site-role-editor`, `TreeCheckController`) and the MCP tools `genealogy_duplicate_list`, `genealogy_duplicate_resolve` and `genealogy_date_issues` (`TreeCheckMcpProvider`) list what the tree may hold wrong, to correct in the genealogy software, the site correcting nothing:
+
+- The people who may be one, found after each import (`Duplicates`, `Duplicate`, table `genealogy_duplicate`, kept by the uids of the pair): the same given names and surname whatever their case, accents and spaces, a compatible sex, births and deaths at most two years apart when both are known, never a parent and their child, nor two children of different couples. Each pair is answered once, « Same person », listed then until it is merged in the software and the next import removes it, or « Two people », never asked again. A pair unanswered that is no longer alike, or whose person left the tree, is removed by the next import. Read in DQL alone, it runs on any database Doctrine reads.
+- The dates that cannot be, read from the tree each time (`DateChecks`): death before birth, a life over 110 years, a parent under 14 or a mother over 55 at the birth of a child, a child born after the death of their mother or more than a year after their father's, a union before the birth or after the death of a spouse, each with the child or the spouse it is read against. The reliability page uses the same rules (`AncestorReliability`).
 
 ### Where the files are kept
 
@@ -372,6 +380,7 @@ The events are coloured by their family, on the sheets, the places, the agenda a
 | `genealogy_import_status` | when the tree was last imported and what it holds | `site-role-editor` |
 | `genealogy_account_list`, `genealogy_account_set` | the accounts tied to their sheets, and a tie set | `site-role-admin` |
 | `genealogy_import` | a GEDCOM given as text imported as on the back office | `site-role-admin` |
+| `genealogy_duplicate_list`, `genealogy_duplicate_resolve`, `genealogy_date_issues` | the people who may be one, those waiting for an answer first, one pair answered as the same person or two, and the dates that cannot be with the child or spouse they are read against (`TreeCheckMcpProvider`) | `site-role-editor` |
 | `genealogy_import_checks`, `genealogy_import_check_resolve` | the pairs the imports made by the id alone or the nearest names, still to check, and one answered as the same person or two different ones | `site-role-admin` |
 | `genealogy_kinship`, `genealogy_implexes`, `genealogy_ancestor_implexes`, `genealogy_ancestor_places`, `genealogy_statistics` | the kinship of two people with its common ancestors and lines, the unions of spouses already related by blood, how far a person's ancestors fold onto themselves by generation with the ancestors holding several Sosa numbers, the birthplaces of a person's ancestors by generation, the figures of the tree (`LineageMcpProvider`) | `site-role-editor` |
 | `genealogy_person_documents` | the addresses of a person's page, charts of the application, wheel, trees and their A4 sheets when needed, implexes of their ancestors, interactive tree and wheel, 3D tree, map of their ancestors, links of the application, and zip of all their PDF, as the buttons of the sheet, with when each PDF already drawn was (`PrintMcpProvider`, `ChartCatalog`, `ChartStore::drawn()`) | `site-role-editor` |
@@ -419,9 +428,11 @@ An application adds charts of its own to every person by a service implementing 
 
 Links of its own go to the sheet, among what is seen on the site, and to « My sheet » by a service implementing `PersonLinkProviderInterface` (tag `c975l.genealogy.person_link`, places `ONLINE` and `ME`), each `PersonLink` read by `genealogy_person_links(place, person)` and over MCP.
 
+An introduction of its own goes to the head of the sheet, after the person's header and out of the sheet's cache, by a service implementing `PersonIntroProviderInterface` (tag `c975l.genealogy.person_intro`): `intro()` returns the HTML the application rendered, sanitized as rich text (`c975l.rich`) when shown, or null, each one read by `genealogy_person_intros(person)` and put in its own section.
+
 ## Cover sheet
 
-`/personne/{uid}/page-de-garde` (`genealogy_cover_sheet`, `ROLE_USER`) hands over an A4 page to slip in front of someone's papers (`CoverSheet`, `book/_cover_sheet.html.twig`, which an application may slip into its own documents): their name, dates and id, the address of their page written and as a QR code, their parents, unions, children and trades, then their civil records, ticked when a file proves them and left to tick otherwise, and their other documents, each leading to its page. It opens the book after its cover, is in the zip and kept by `ChartStore` (kind `garde`) until the next import.
+`/personne/{uid}/page-de-garde` (`genealogy_cover_sheet`, `ROLE_USER`) hands over an A4 page to slip in front of someone's papers (`CoverSheet`, `book/_cover_sheet.html.twig`, which an application may slip into its own documents): their name, dates and id, the address of their page written and as a QR code (given by `PersonUrlProviderInterface`, the sheet `genealogy_person` by default, which an application aliases to a service of its own to print another address), their parents, unions, children and trades, then their civil records, ticked when a file proves them and left to tick otherwise, and their other documents, each leading to its page. It opens the book after its cover, is in the zip and kept by `ChartStore` (kind `garde`) until the next import.
 
 `PersonRecords` sorts the files of a person through their names (`RecordName`): a name ending with ids (`SampleJohn-BirthRecord-I1.pdf`) belongs to the people it names alone, whoever else the tree attaches it to, and the record of a couple is kept with the first one named, the other's sheet saying so; the scans page after page and the PDF of one record are one entry. Which civil record a file is comes from its title or name, in English, French or Spanish (`MarriageRecord`, `Acte de naissance`, `PartidaBautismo`…), or from the only event citing it when the name says nothing (`scan-12.jpg`).
 
@@ -440,6 +451,7 @@ The bundle speaks English, French and Spanish in its `genealogy` domain, the nar
 | Invite a relative | open the invitations, go to the relative's sheet, type their address, send |
 | Write a fact | add a fact, name the person, pick their sheet, tell the fact, hide it if not worth telling, save |
 | Announce a news | add a news, say what was added, link where it is seen, save |
+| Check the tree | open the checks, answer each pair of people, note the dates that cannot be, send the corrected GEDCOM |
 | Prepare everything again after an update | open the dashboard, click « Prepare everything again », let the scheduled run draw |
 
 ## What this bundle deliberately does not contribute

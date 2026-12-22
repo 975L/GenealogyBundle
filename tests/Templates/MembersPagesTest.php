@@ -28,6 +28,7 @@ use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
 use c975L\GenealogyBundle\Tests\Fixtures\TestChartProvider;
 use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
+use c975L\GenealogyBundle\Tests\Fixtures\TestIntroProvider;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -148,6 +149,22 @@ class MembersPagesTest extends TestCase
         $relative = $twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
         $this->assertStringContainsString('Votre lien : l&#039;arrière-grand-père', $relative);
         $this->assertStringContainsString('href="/genealogy_kinship/' . $this->uid('I8') . '"', $relative);
+    }
+
+    // The introduction of the application at the head of the sheet, sanitized as rich text
+    public function testTheIntroductionOfASheetIsSanitized(): void
+    {
+        $person = $this->person('I8');
+        TestIntroProvider::$intro = '<p>item-1</p><script>alert(1)</script>';
+        try {
+            $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
+        } finally {
+            TestIntroProvider::$intro = null;
+        }
+
+        $this->assertStringContainsString('<section class="block-section genealogy-intro">', $html);
+        $this->assertStringContainsString('<div class="section-wrap"><p>item-1</p>alert(1)</div>', $html);
+        $this->assertStringNotContainsString('<script>', $html);
     }
 
     // The others born, married or dead on the day and month the person was born, whatever the year, linked to their sheet and to the agenda

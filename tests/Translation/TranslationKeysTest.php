@@ -23,6 +23,7 @@ use c975L\GenealogyBundle\Management\GenealogyGuidedProjectProvider;
 use c975L\GenealogyBundle\Management\MenuProvider;
 use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Service\AncestorReliability;
+use c975L\GenealogyBundle\Service\DateChecks;
 use c975L\GenealogyBundle\Service\Kinship;
 use c975L\GenealogyBundle\Twig\DocumentExtension;
 use c975L\GenealogyBundle\Twig\GenealogyExtension;
@@ -158,11 +159,11 @@ class TranslationKeysTest extends TestCase
         foreach (['father', 'mother', 'spouse_m', 'spouse_f', 'spouse_u', 'child_m', 'child_f', 'child_u', 'with'] as $tie) {
             $keys[] = 'life.' . $tie;
         }
-        // The levels and dates to check the reliability page names (see AncestorReliability)
+        // The levels and dates to check the reliability page names (see AncestorReliability), with those of the tree checks (see DateChecks)
         foreach (AncestorReliability::LEVELS as $level) {
             $keys[] = 'chart.reliability_level_' . $level;
         }
-        foreach (AncestorReliability::ISSUES as $issue) {
+        foreach (DateChecks::ISSUES as $issue) {
             $keys[] = 'chart.reliability_issue_' . $issue;
         }
         // The ties the kinship page names for the sex of the person (see Kinship)

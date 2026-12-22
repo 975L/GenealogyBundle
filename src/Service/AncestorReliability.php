@@ -29,14 +29,10 @@ class AncestorReliability
 
     public const array ISSUES = ['death_before_birth', 'too_old', 'parent_too_young', 'mother_too_old', 'born_after_death'];
 
-    // The youngest a parent may be at a child's birth before the dates are doubted
-    public const int YOUNGEST_PARENT = 14;
+    // The bounds of DateChecks, kept here for the callers reading them from this class
+    public const int YOUNGEST_PARENT = DateChecks::YOUNGEST_PARENT;
 
-    // The oldest a mother may be at a child's birth
-    private const int OLDEST_MOTHER = 55;
-
-    // The longest life before the dates are doubted
-    public const int LONGEST_LIFE = 110;
+    public const int LONGEST_LIFE = DateChecks::LONGEST_LIFE;
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -99,39 +95,13 @@ class AncestorReliability
         return true === ($citation['scan'] ?? false) || 3 === ($citation['quality'] ?? null);
     }
 
-    // The dates of an ancestor that cannot be right, alone or beside the child the line goes through, each with the age or year it gives
+    // The dates of an ancestor that cannot be right, alone or beside the child the line goes through (DateChecks), each with the age or year it gives
     /** @return array<string, array<string, int>> */
     private function issues(int $number, Person $person, ?Person $child): array
     {
-        $birth = $person->getBirthYear();
-        $death = $person->getDeathYear();
-        $issues = [];
-        if (null !== $birth && null !== $death && $death < $birth) {
-            $issues['death_before_birth'] = [];
-        } elseif (null !== $birth && null !== $death && $death - $birth > self::LONGEST_LIFE) {
-            $issues['too_old'] = ['%age%' => $death - $birth];
-        }
-
         $childBirth = 1 !== $number ? $child?->getBirthYear() : null;
+        $issues = DateChecks::ofPerson($person);
 
-        return null !== $childBirth ? [...$issues, ...$this->parentIssues($number, $birth, $death, $childBirth)] : $issues;
-    }
-
-    // The dates of a parent that cannot be right beside the birth of their child, a father being allowed to die up to a year before it
-    /** @return array<string, array<string, int>> */
-    private function parentIssues(int $number, ?int $birth, ?int $death, int $childBirth): array
-    {
-        $mother = 1 === $number % 2;
-        $issues = [];
-        if (null !== $birth && $childBirth - $birth < self::YOUNGEST_PARENT) {
-            $issues['parent_too_young'] = ['%age%' => $childBirth - $birth];
-        } elseif (null !== $birth && $mother && $childBirth - $birth > self::OLDEST_MOTHER) {
-            $issues['mother_too_old'] = ['%age%' => $childBirth - $birth];
-        }
-        if (null !== $death && $childBirth > $death + ($mother ? 0 : 1)) {
-            $issues['born_after_death'] = ['%year%' => $death];
-        }
-
-        return $issues;
+        return null !== $childBirth ? [...$issues, ...DateChecks::ofParent($person, 1 === $number % 2, $childBirth)] : $issues;
     }
 }

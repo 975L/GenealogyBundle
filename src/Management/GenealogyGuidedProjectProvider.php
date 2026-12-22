@@ -17,6 +17,7 @@ use c975L\GenealogyBundle\Controller\Management\GedcomController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyAccountCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyFactCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyNewsCrudController;
+use c975L\GenealogyBundle\Controller\Management\TreeCheckController;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -41,6 +42,7 @@ class GenealogyGuidedProjectProvider extends AbstractGuidedProjectProvider
             $this->inviteProject(),
             $this->factProject(),
             $this->newsProject(),
+            $this->treeChecksProject(),
             $this->prepareProject(),
         ];
     }
@@ -107,6 +109,17 @@ class GenealogyGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'content', 'highlight' => '#NewsItem_content'],
             ['key' => 'url', 'highlight' => '#NewsItem_url'],
             ['key' => 'save', 'highlight' => 'button.action-saveAndReturn'],
+        ]);
+    }
+
+    // Answering the people who may be one and reading the dates that cannot be, both corrected in the genealogy software
+    private function treeChecksProject(): array
+    {
+        return self::project('genealogy_tree_checks', 13050, (string) $this->configService->get('site-role-editor'), [
+            ['key' => 'open', 'url' => $this->urlGenerator->generate(TreeCheckController::ROUTE)],
+            ['key' => 'duplicates', 'highlight' => '#genealogy-duplicates'],
+            ['key' => 'dates', 'highlight' => '#genealogy-date-issues'],
+            ['key' => 'done'],
         ]);
     }
 

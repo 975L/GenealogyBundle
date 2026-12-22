@@ -276,6 +276,25 @@ class GedcomStoreTest extends TestCase
         $this->assertFileDoesNotExist($this->folder . '/media/Records/item-1.jpg');
     }
 
+    // An entry unpacking to more than it declares, as a zip bomb does, is not written, nor left half written
+    #[RequiresPhpExtension('zip')]
+    public function testAMediaLargerThanItDeclaresIsNotWritten(): void
+    {
+        $this->gedzip(['gedcom.ged' => (string) file_get_contents($this->fixture()), 'Records/item-1.jpg' => str_repeat('x', 1024 ** 2)]);
+        $zipPath = $this->folder . '-inbox/item-1.zip';
+        $zip = (string) file_get_contents($zipPath);
+        $declared = pack('V', 1000);
+        // The size declared in the local header, 30 bytes before the name, then in the central one, 46 bytes before it
+        $zip = substr_replace($zip, $declared, (int) strpos($zip, 'Records/item-1.jpg') - 30 + 22, 4);
+        $zip = substr_replace($zip, $declared, (int) strrpos($zip, 'Records/item-1.jpg') - 46 + 24, 4);
+        file_put_contents($zipPath, $zip);
+
+        $this->store->replace($zipPath);
+
+        $this->assertFileDoesNotExist($this->folder . '/media/Records/item-1.jpg');
+        $this->assertSame([], glob($this->folder . '/media/Records/*.tmp'));
+    }
+
     // A media changed at the same size is written again, one unchanged left as it is
     #[RequiresPhpExtension('zip')]
     public function testAMediaChangedAtTheSameSizeIsWrittenAgain(): void

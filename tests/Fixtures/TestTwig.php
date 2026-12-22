@@ -24,7 +24,10 @@ use c975L\GenealogyBundle\Chart\SheetPrinter;
 use c975L\GenealogyBundle\Chart\TreePdf;
 use c975L\GenealogyBundle\Chart\WheelPdf;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonIntros;
 use c975L\GenealogyBundle\Link\PersonLinks;
+use c975L\GenealogyBundle\Link\PersonUrlProvider;
+use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\ThumbnailStore;
@@ -105,12 +108,12 @@ final class TestTwig
         return new AncestorImplexesPdf(self::create(null, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter());
     }
 
-    // The cover sheet of a person, its PDF being the HTML it is drawn from behind a PDF header, its files read in the media given
-    public static function coverSheet(EntityManagerInterface $entityManager, ?MediaFiles $mediaFiles = null): CoverSheet
+    // The cover sheet of a person, its PDF being the HTML it is drawn from behind a PDF header, its files read in the media given, the address of a sheet given by the provider of the bundle unless another is
+    public static function coverSheet(EntityManagerInterface $entityManager, ?MediaFiles $mediaFiles = null, ?PersonUrlProviderInterface $personUrlProvider = null): CoverSheet
     {
         $mediaFiles ??= new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
 
-        return new CoverSheet(self::personRecords($entityManager), new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter())), self::urlGenerator(), self::create($mediaFiles, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter());
+        return new CoverSheet(self::personRecords($entityManager), new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter())), $personUrlProvider ?? new PersonUrlProvider(self::urlGenerator()), self::create($mediaFiles, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter());
     }
 
     // The records held of the people of the tree given
@@ -194,7 +197,7 @@ final class TestTwig
         $files = new FilesystemLoader();
         $files->addPath($root . '/templates', 'c975LGenealogy');
         $files->addPath($root . '/vendor/c975l/core-bundle/UiBundle/templates', 'c975LUi');
-        $twig = new Environment(new ChainLoader([new ArrayLoader(['layout.html.twig' => '{% block content %}{% endblock %}']), $files]), ['strict_variables' => true]);
+        $twig = new Environment(new ChainLoader([new ArrayLoader(['layout.html.twig' => '{% block content %}{% endblock %}', '@EasyAdmin/layout.html.twig' => '{% block content_title %}{% endblock %}{% block main %}{% endblock %}']), $files]), ['strict_variables' => true]);
 
         $translator = self::translator();
         $urlGenerator = self::urlGenerator();
@@ -212,9 +215,11 @@ final class TestTwig
         $twig->addExtension(new AttributeExtension(LineageExtension::class));
         $twig->addExtension(new AttributeExtension(HistoryExtension::class));
         $twig->addExtension(new AttributeExtension(PersonLinks::class));
+        $twig->addExtension(new AttributeExtension(PersonIntros::class));
         $twig->addRuntimeLoader(new FactoryRuntimeLoader([
             CacheRuntime::class => static fn (): CacheRuntime => new CacheRuntime(new TagAwareAdapter(new ArrayAdapter())),
             PersonLinks::class => static fn (): PersonLinks => new PersonLinks([new TestLinkProvider()]),
+            PersonIntros::class => static fn (): PersonIntros => new PersonIntros([new TestIntroProvider()]),
             GenealogyExtension::class => static fn (): GenealogyExtension => new GenealogyExtension($translator),
             MediaExtension::class => static fn (): MediaExtension => new MediaExtension($urlGenerator, new UriSigner('test-secret')),
             DocumentExtension::class => static fn (): DocumentExtension => new DocumentExtension($mediaFiles, $translator, new DocumentLibrary($mediaFiles, null !== $entityManager ? new TranscriptionIndex($entityManager) : null)),

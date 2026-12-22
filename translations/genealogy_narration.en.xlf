@@ -18,6 +18,10 @@
                 <source>narration.genealogy_news</source>
                 <target>Here, you announce what was added to the genealogy.</target>
             </trans-unit>
+            <trans-unit id="NlCcPP6">
+                <source>narration.genealogy_tree_checks</source>
+                <target>Here, you answer the people who may be one and note the dates of the tree that cannot be.</target>
+            </trans-unit>
             <trans-unit id="NnNYrrw">
                 <source>narration.genealogy_unfound_records</source>
                 <target>Here, you find the records searched for in vain, with where they were looked for.</target>
@@ -121,6 +125,22 @@
             <trans-unit id="cAS72vV">
                 <source>narration.guided_step_genealogy_prepare_run</source>
                 <target>Click Prepare everything again.</target>
+            </trans-unit>
+            <trans-unit id="bhjtnGG">
+                <source>narration.guided_step_genealogy_tree_checks_dates</source>
+                <target>Note the dates that cannot be, to correct in your software.</target>
+            </trans-unit>
+            <trans-unit id="V0j07tk">
+                <source>narration.guided_step_genealogy_tree_checks_done</source>
+                <target>The next GEDCOM sent brings your corrections.</target>
+            </trans-unit>
+            <trans-unit id="hVDCHLV">
+                <source>narration.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>For each pair, say whether it is one person or two.</target>
+            </trans-unit>
+            <trans-unit id="lT1RogX">
+                <source>narration.guided_step_genealogy_tree_checks_open</source>
+                <target>Open Tree checks, in the Genealogy section.</target>
             </trans-unit>
         </body>
     </file>

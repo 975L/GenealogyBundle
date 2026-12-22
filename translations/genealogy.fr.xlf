@@ -554,6 +554,14 @@
                 <source>chart.reliability_issue_death_before_birth</source>
                 <target>décès avant la naissance</target>
             </trans-unit>
+            <trans-unit id="5vxC4qX">
+                <source>chart.reliability_issue_married_after_death</source>
+                <target>union en %year%, après le décès</target>
+            </trans-unit>
+            <trans-unit id="izhKLb_">
+                <source>chart.reliability_issue_married_before_birth</source>
+                <target>union en %year%, avant la naissance</target>
+            </trans-unit>
             <trans-unit id="gj8OF1M">
                 <source>chart.reliability_issue_mother_too_old</source>
                 <target>mère à %age% ans</target>
@@ -866,6 +874,10 @@
                 <source>description.guided_project_genealogy_prepare</source>
                 <target>Après une mise à jour du bundle qui change les dessins, faites oublier les documents déjà dessinés : chacun est redessiné à sa prochaine ouverture.</target>
             </trans-unit>
+            <trans-unit id="VCCs485">
+                <source>description.guided_project_genealogy_tree_checks</source>
+                <target>Répondez aux personnes peut-être en double et relevez les dates impossibles, à corriger dans votre logiciel de généalogie.</target>
+            </trans-unit>
             <trans-unit id="JFwwccI">
                 <source>description.guided_step_genealogy_account_open</source>
                 <target>Approuvez d'abord le compte du membre dans la liste des utilisateurs.</target>
@@ -965,6 +977,22 @@
             <trans-unit id="HuwQxqh">
                 <source>description.guided_step_genealogy_prepare_run</source>
                 <target>Cliquez : la tâche planifiée lance la préparation dans les dix minutes, la tuile restant en alerte jusque-là.</target>
+            </trans-unit>
+            <trans-unit id="E0Ah7CK">
+                <source>description.guided_step_genealogy_tree_checks_dates</source>
+                <target>Relevez les dates impossibles et corrigez-les dans votre logiciel de généalogie.</target>
+            </trans-unit>
+            <trans-unit id="tLa9YrS">
+                <source>description.guided_step_genealogy_tree_checks_done</source>
+                <target>Le prochain envoi du GEDCOM apporte vos corrections et retire les doublons fusionnés.</target>
+            </trans-unit>
+            <trans-unit id=".zUVqtX">
+                <source>description.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Pour chaque paire, cliquez sur Même personne ou Deux personnes. Une même personne reste listée jusqu'à sa fusion dans votre logiciel.</target>
+            </trans-unit>
+            <trans-unit id="FQhEo.K">
+                <source>description.guided_step_genealogy_tree_checks_open</source>
+                <target>Ouvrez Contrôles de l'arbre, dans la section Généalogie.</target>
             </trans-unit>
             <trans-unit id="oHHZjEG">
                 <source>event.ADOP</source>
@@ -1161,6 +1189,14 @@
             <trans-unit id="OhvGPbU">
                 <source>flash.genealogy_check_refused</source>
                 <target>Cette paire ne peut plus recevoir cette réponse : déjà traitée, personne retirée de l'arbre ou identifiant repris.</target>
+            </trans-unit>
+            <trans-unit id="KH31o3k">
+                <source>flash.genealogy_duplicate_answered</source>
+                <target>Réponse enregistrée.</target>
+            </trans-unit>
+            <trans-unit id="DPLG4_2">
+                <source>flash.genealogy_duplicate_refused</source>
+                <target>Cette paire ne peut plus recevoir de réponse : déjà traitée, ou une des deux personnes a quitté l'arbre.</target>
             </trans-unit>
             <trans-unit id="WKEbx79">
                 <source>flash.genealogy_gedcom_ansel</source>
@@ -1422,6 +1458,22 @@
                 <source>label.genealogy_cursor_play</source>
                 <target>Voir l'arbre se remplir</target>
             </trans-unit>
+            <trans-unit id="IcHxtFJ">
+                <source>label.genealogy_date_issue</source>
+                <target>Date à vérifier</target>
+            </trans-unit>
+            <trans-unit id="oS1TjHS">
+                <source>label.genealogy_date_issue_other</source>
+                <target>Par rapport à</target>
+            </trans-unit>
+            <trans-unit id="_TEMZn1">
+                <source>label.genealogy_date_issues</source>
+                <target>Dates impossibles</target>
+            </trans-unit>
+            <trans-unit id="D8lSe_e">
+                <source>label.genealogy_date_issues_none</source>
+                <target>Aucune date impossible dans l'arbre.</target>
+            </trans-unit>
             <trans-unit id="qcFz0KG">
                 <source>label.genealogy_document_open</source>
                 <target>Voir le fichier</target>
@@ -1449,6 +1501,26 @@
             <trans-unit id="jUatqcX">
                 <source>label.genealogy_documents_search_help</source>
                 <target>Une partie du nom ou de la transcription du document</target>
+            </trans-unit>
+            <trans-unit id="IS2IMMM">
+                <source>label.genealogy_duplicate_other</source>
+                <target>Peut-être la même que</target>
+            </trans-unit>
+            <trans-unit id="FWhC5Zn">
+                <source>label.genealogy_duplicate_person</source>
+                <target>Personne</target>
+            </trans-unit>
+            <trans-unit id="Dde.wCJ">
+                <source>label.genealogy_duplicate_to_merge</source>
+                <target>À fusionner dans le logiciel de généalogie</target>
+            </trans-unit>
+            <trans-unit id="2w0rX_i">
+                <source>label.genealogy_duplicates</source>
+                <target>Personnes peut-être en double</target>
+            </trans-unit>
+            <trans-unit id="7uK.Ejg">
+                <source>label.genealogy_duplicates_none</source>
+                <target>Aucune personne en double trouvée au dernier import.</target>
             </trans-unit>
             <trans-unit id="uXyY.Ex">
                 <source>label.genealogy_explore</source>
@@ -2086,6 +2158,10 @@
                 <source>label.genealogy_tree_chart_help</source>
                 <target>Zoomez avec la molette, deux doigts ou les boutons, puis faites glisser l'arbre. Cliquez sur une personne pour centrer l'arbre sur elle.</target>
             </trans-unit>
+            <trans-unit id="U6pRAWb">
+                <source>label.genealogy_tree_checks</source>
+                <target>Contrôles de l'arbre</target>
+            </trans-unit>
             <trans-unit id="SgOAfYd">
                 <source>label.genealogy_tree_open</source>
                 <target>Arbre interactif</target>
@@ -2185,6 +2261,10 @@
             <trans-unit id="TMNHAmy">
                 <source>label.guided_project_genealogy_prepare</source>
                 <target>Tout préparer à nouveau après une mise à jour</target>
+            </trans-unit>
+            <trans-unit id="46cDJx2">
+                <source>label.guided_project_genealogy_tree_checks</source>
+                <target>Contrôler l'arbre</target>
             </trans-unit>
             <trans-unit id="NGA_E5X">
                 <source>label.guided_step_genealogy_account_open</source>
@@ -2286,6 +2366,22 @@
                 <source>label.guided_step_genealogy_prepare_run</source>
                 <target>Tout préparer à nouveau</target>
             </trans-unit>
+            <trans-unit id="0Y.AD7n">
+                <source>label.guided_step_genealogy_tree_checks_dates</source>
+                <target>Relever les dates</target>
+            </trans-unit>
+            <trans-unit id="BNzrGDf">
+                <source>label.guided_step_genealogy_tree_checks_done</source>
+                <target>C'est fait</target>
+            </trans-unit>
+            <trans-unit id="DfPD5br">
+                <source>label.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Répondre aux doublons</target>
+            </trans-unit>
+            <trans-unit id="jh9dt9Z">
+                <source>label.guided_step_genealogy_tree_checks_open</source>
+                <target>Ouvrir les contrôles</target>
+            </trans-unit>
             <trans-unit id="Du_M_yq">
                 <source>label.info_genealogy_accounts</source>
                 <target>Reliez le compte d'un membre approuvé à sa fiche dans l'arbre : le bloc Ma fiche le mène alors à sa propre fiche. Le lien reste d'un import à l'autre et disparaît avec le compte.</target>
@@ -2293,6 +2389,14 @@
             <trans-unit id="y9usSsW">
                 <source>label.info_genealogy_checks</source>
                 <target>Ces personnes ont été rapprochées avec un doute lors d'un import. Dites s'il s'agit de la même personne ou de deux personnes : l'identifiant fixe, le compte lié et l'historique suivent votre réponse.</target>
+            </trans-unit>
+            <trans-unit id="Ru8_n5o">
+                <source>label.info_genealogy_date_issues</source>
+                <target>Ces dates ne peuvent pas être justes. Corrigez-les dans votre logiciel de généalogie, puis envoyez à nouveau le GEDCOM.</target>
+            </trans-unit>
+            <trans-unit id="vMPPZiF">
+                <source>label.info_genealogy_duplicates</source>
+                <target>Même nom, sexe compatible, années proches. Dites s'il s'agit de la même personne, à fusionner dans votre logiciel de généalogie, ou de deux personnes, qui ne seront plus proposées.</target>
             </trans-unit>
             <trans-unit id="fKerM00">
                 <source>label.info_genealogy_facts</source>
@@ -2305,6 +2409,10 @@
             <trans-unit id="VkWnSUZ">
                 <source>label.info_genealogy_news</source>
                 <target>Vos annonces sur la généalogie, une ligne datée chacune : la page de l'historique les intercale avec ce que les imports ont ajouté, modifié ou retiré.</target>
+            </trans-unit>
+            <trans-unit id="VM1wQTW">
+                <source>label.info_genealogy_tree_checks</source>
+                <target>Les personnes peut-être en double, trouvées à chaque import, et les dates impossibles de l'arbre, à corriger dans le logiciel de généalogie.</target>
             </trans-unit>
             <trans-unit id="0z7LYEW">
                 <source>label.info_genealogy_unfound_records</source>

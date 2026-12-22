@@ -1,0 +1,69 @@
+{% extends '@EasyAdmin/layout.html.twig' %}
+{% trans_default_domain 'genealogy' %}
+
+{% block content_title %}{{ 'label.genealogy_tree_checks'|trans }}{% endblock %}
+
+{% block main %}
+    <p>{{ 'label.info_genealogy_tree_checks'|trans }}</p>
+
+    <h2 class="mt-5" id="genealogy-duplicates">{{ 'label.genealogy_duplicates'|trans }}</h2>
+    {% if duplicates is empty %}
+        <p>{{ 'label.genealogy_duplicates_none'|trans }}</p>
+    {% else %}
+        <p>{{ 'label.info_genealogy_duplicates'|trans }}</p>
+        <table class="table datagrid">
+            <thead>
+                <tr>
+                    <th>{{ 'label.genealogy_duplicate_person'|trans }}</th>
+                    <th>{{ 'label.genealogy_duplicate_other'|trans }}</th>
+                    <th>{{ 'label.genealogy_check_answer'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for duplicate in duplicates %}
+                    <tr>
+                        {% for person in [duplicate.person, duplicate.other] %}
+                            <td><a href="{{ path('genealogy_person', {uid: person.uid}) }}">{{ person.fullName }}</a> ({{ person.xref }}{{ person.birthYear or person.deathYear ? ', ' ~ person.birthYear ~ '-' ~ person.deathYear }})</td>
+                        {% endfor %}
+                        <td class="actions">
+                            {% if duplicate.answer is null %}
+                                <form method="post" action="{{ path('management_genealogy_duplicate', {id: duplicate.id}) }}" class="d-inline-flex gap-1">
+                                    <input type="hidden" name="_token" value="{{ csrf_token(constant('c975L\\GenealogyBundle\\Controller\\Management\\TreeCheckController::DUPLICATE_TOKEN')) }}">
+                                    <button type="submit" name="answer" value="same" class="btn btn-link p-0" title="{{ 'label.genealogy_check_same'|trans }}" aria-label="{{ 'label.genealogy_check_same'|trans }}"><i class="fa fa-equals" aria-hidden="true"></i></button>
+                                    <button type="submit" name="answer" value="different" class="btn btn-link p-0" title="{{ 'label.genealogy_check_different'|trans }}" aria-label="{{ 'label.genealogy_check_different'|trans }}"><i class="fa fa-not-equal" aria-hidden="true"></i></button>
+                                </form>
+                            {% else %}
+                                {{ 'label.genealogy_duplicate_to_merge'|trans }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <h2 class="mt-5" id="genealogy-date-issues">{{ 'label.genealogy_date_issues'|trans }}</h2>
+    {% if dateIssues is empty %}
+        <p>{{ 'label.genealogy_date_issues_none'|trans }}</p>
+    {% else %}
+        <p>{{ 'label.info_genealogy_date_issues'|trans }}</p>
+        <table class="table datagrid">
+            <thead>
+                <tr>
+                    <th>{{ 'label.genealogy_duplicate_person'|trans }}</th>
+                    <th>{{ 'label.genealogy_date_issue'|trans }}</th>
+                    <th>{{ 'label.genealogy_date_issue_other'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for issue in dateIssues %}
+                    <tr>
+                        <td><a href="{{ path('genealogy_person', {uid: issue.person.uid}) }}">{{ issue.person.fullName }}</a> ({{ issue.person.xref }})</td>
+                        <td>{{ ('chart.reliability_issue_' ~ issue.issue)|trans(issue.parameters) }}</td>
+                        <td>{% if issue.other %}<a href="{{ path('genealogy_person', {uid: issue.other.uid}) }}">{{ issue.other.fullName }}</a> ({{ issue.other.xref }}){% endif %}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock main %}

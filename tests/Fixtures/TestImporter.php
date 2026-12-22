@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Tests\Fixtures;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\GenealogyBundle\Gedcom\Duplicates;
 use c975L\GenealogyBundle\Gedcom\FactDetector;
 use c975L\GenealogyBundle\Gedcom\GedcomImporter;
 use c975L\GenealogyBundle\Gedcom\GedcomParser;
@@ -28,7 +29,7 @@ final class TestImporter
     // The importer over this entity manager
     public static function create(EntityManager $entityManager, ConfigServiceInterface $configService): GedcomImporter
     {
-        return new GedcomImporter(new GedcomParser(), new RecordMapper(), $entityManager, $configService, new HistoryRecorder($entityManager), self::factDetector($entityManager), new RecordMatcher(), TestEntityManager::uidBackfill($entityManager));
+        return new GedcomImporter(new GedcomParser(), new RecordMapper(), $entityManager, $configService, new HistoryRecorder($entityManager), self::factDetector($entityManager), new RecordMatcher(), TestEntityManager::uidBackfill($entityManager), new Duplicates($entityManager));
     }
 
     // The facts found as the bundle wires them

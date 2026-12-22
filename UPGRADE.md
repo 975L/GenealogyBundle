@@ -1,5 +1,11 @@
 # Upgrade
 
+## v1.29.0
+
+- The table `genealogy_duplicate` is added: generate and run the migration.
+- `RecordMapper::VERSION` is 12: the next import, even of an unchanged file, looks for the people who may be one.
+- `GedcomImporter` takes `Duplicates`, `CoverSheet` takes `PersonUrlProviderInterface` in place of `UrlGeneratorInterface`, all autowired: a class extending them, or a definition giving their arguments, passes them instead.
+
 ## v1.26.0
 
 - [BC-Break] `PreviewStore`, the route `genealogy_chart_preview`, `ChartStore::preview()` and `PersonChartProviderInterface::preview()` are gone: a provider drops its `preview()` and may name the picture of its button by `PersonChart`'s last argument `image` (an asset path); a link to `genealogy_chart_preview` points to `bundles/c975lgenealogy/images/charts/{kind}.svg`. The routes `genealogy_tree_preview` and `genealogy_ancestor_map_preview` and `AncestorPlaces::sketch()` are gone too, their pictures being `charts/arbre.svg` and `charts/carte.svg`. The next preparation removes the previews kept in `thumbnails`.

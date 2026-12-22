@@ -18,6 +18,10 @@
                 <source>narration.genealogy_news</source>
                 <target>Aquí anuncia lo que se añadió a la genealogía.</target>
             </trans-unit>
+            <trans-unit id="NlCcPP6">
+                <source>narration.genealogy_tree_checks</source>
+                <target>Aquí, responde a las personas quizás duplicadas y anota las fechas imposibles del árbol.</target>
+            </trans-unit>
             <trans-unit id="NnNYrrw">
                 <source>narration.genealogy_unfound_records</source>
                 <target>Aquí encuentra las actas buscadas en vano, con dónde se buscaron.</target>
@@ -121,6 +125,22 @@
             <trans-unit id="cAS72vV">
                 <source>narration.guided_step_genealogy_prepare_run</source>
                 <target>Haga clic en Prepararlo todo de nuevo.</target>
+            </trans-unit>
+            <trans-unit id="bhjtnGG">
+                <source>narration.guided_step_genealogy_tree_checks_dates</source>
+                <target>Anote las fechas imposibles, por corregir en su programa.</target>
+            </trans-unit>
+            <trans-unit id="V0j07tk">
+                <source>narration.guided_step_genealogy_tree_checks_done</source>
+                <target>El próximo envío del GEDCOM trae sus correcciones.</target>
+            </trans-unit>
+            <trans-unit id="hVDCHLV">
+                <source>narration.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Para cada par, indique si es la misma persona o dos.</target>
+            </trans-unit>
+            <trans-unit id="lT1RogX">
+                <source>narration.guided_step_genealogy_tree_checks_open</source>
+                <target>Abra Controles del árbol, en la sección Genealogía.</target>
             </trans-unit>
         </body>
     </file>

@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.29.0
+
+Tree checks: duplicates and impossible dates, person address provider
+
+- `GedzipReader` stops an entry at the size it declares and does not write it when it yields more, as a zip bomb does, the GEDCOM entry refused, a media entry skipped (22/12/2026)
+- `PersonIntroProviderInterface` (tag `c975l.genealogy.person_intro`) and `genealogy_person_intros()`: the introduction an application puts at the head of a person's sheet, out of the sheet's cache, sanitized as rich text (22/12/2026)
+- Duplicates found after each import in DQL alone (`Duplicates`, `Duplicate`, table `genealogy_duplicate`): same names whatever case and accents, compatible sex, years at most two apart, never a parent and child; each pair answered same person or two (22/12/2026)
+- `DateChecks`: dates that cannot be, union before birth or after death added to those of `AncestorReliability`, which reads them from there (22/12/2026)
+- Back-office screen « Tree checks » (`TreeCheckController`), guided project `genealogy-tree-checks` and MCP tools `genealogy_duplicate_list`, `genealogy_duplicate_resolve`, `genealogy_date_issues` (22/12/2026)
+- `PersonUrlProviderInterface` (`PersonUrlProvider` by default): the address of the cover sheet's QR code, which an application gives by an alias (22/12/2026)
+- `RecordMapper::VERSION` 12, so that the next import of an unchanged file looks for duplicates (22/12/2026)
+
 ## v1.28.0
 
 Footer on every PDF: file name, page and generating site

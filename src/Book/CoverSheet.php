@@ -15,19 +15,19 @@ use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Chart\PdfFooter;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 use c975L\UiBundle\Model\QrCodeOptions;
 use c975L\UiBundle\Service\QrCodeGenerator;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
 
-// The cover sheet of a person, to slip in front of their papers: who they are, their family, the records held and those still missing, each leading to its page on the site, the address of their sheet as a QR code. Opens their book and is a PDF of its own, kept by ChartStore
+// The cover sheet of a person, to slip in front of their papers: who they are, their family, the records held and those still missing, each leading to its page on the site, the address of their sheet as a QR code, given by PersonUrlProviderInterface. Opens their book and is a PDF of its own, kept by ChartStore
 class CoverSheet
 {
     public function __construct(
         private readonly PersonRecords $personRecords,
         private readonly QrCodeGenerator $qrCodeGenerator,
-        private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly PersonUrlProviderInterface $personUrlProvider,
         private readonly Environment $twig,
         private readonly PdfGeneratorInterface $pdfGenerator,
         private readonly DocumentName $documentName,
@@ -55,7 +55,7 @@ class CoverSheet
     public function context(Person $person, FamilyTree $tree): array
     {
         $records = $this->personRecords->of($person, $tree);
-        $url = $this->urlGenerator->generate('genealogy_person', ['uid' => $person->getUid()], UrlGeneratorInterface::ABSOLUTE_URL);
+        $url = $this->personUrlProvider->url($person);
 
         // Drawn without the cache, a tree of thousands of people leaving an entry for each otherwise
         $qrCode = $this->qrCodeGenerator->generate($url, new QrCodeOptions(size: 300, margin: 0), [], false);

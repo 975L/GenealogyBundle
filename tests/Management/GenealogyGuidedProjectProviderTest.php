@@ -42,19 +42,20 @@ class GenealogyGuidedProjectProviderTest extends TestCase
         $projects = new GenealogyGuidedProjectProvider($configService, $urlGenerator, $adminUrlGenerator)->getGuidedProjects();
 
         // Slugs, order and highlights fixed: a project renamed, moved or pointing elsewhere is a decision, not a drift
-        $this->assertSame(['genealogy-gedcom' => 13010, 'genealogy-account' => 13020, 'genealogy-invite' => 13025, 'genealogy-fact' => 13030, 'genealogy-news' => 13040, 'genealogy-prepare' => 13060], array_column($projects, 'order', 'slug'));
+        $this->assertSame(['genealogy-gedcom' => 13010, 'genealogy-account' => 13020, 'genealogy-invite' => 13025, 'genealogy-fact' => 13030, 'genealogy-news' => 13040, 'genealogy-tree-checks' => 13050, 'genealogy-prepare' => 13060], array_column($projects, 'order', 'slug'));
         $this->assertSame([
             'genealogy-gedcom' => ['#gedcom_import_file', 'form[name="gedcom_import"] button[type="submit"]'],
             'genealogy-account' => ['#Account_userId + .ts-wrapper', '#Account_uid + .ts-wrapper', 'button.action-saveAndReturn'],
             'genealogy-invite' => ['#Invitation_email'],
             'genealogy-fact' => ['#Fact_person', '#Fact_uid + .ts-wrapper', '#Fact_content', '#Fact_hidden', 'button.action-saveAndReturn'],
             'genealogy-news' => ['#NewsItem_content', '#NewsItem_url', 'button.action-saveAndReturn'],
+            'genealogy-tree-checks' => ['#genealogy-duplicates', '#genealogy-date-issues'],
             'genealogy-prepare' => ['form[action$="/genealogy/prepare"] button'],
         ], array_combine(array_column($projects, 'slug'), array_map(static fn (array $project): array => array_values(array_filter(array_column($project['steps'], 'highlight'))), $projects)));
         foreach ($projects as $project) {
             $this->assertGreaterThanOrEqual(13000, $project['order']);
             $this->assertLessThan(14000, $project['order']);
-            $this->assertSame(\in_array($project['slug'], ['genealogy-fact', 'genealogy-news'], true) ? 'ROLE_EDITOR' : 'ROLE_ADMIN', $project['role']);
+            $this->assertSame(\in_array($project['slug'], ['genealogy-fact', 'genealogy-news', 'genealogy-tree-checks'], true) ? 'ROLE_EDITOR' : 'ROLE_ADMIN', $project['role']);
             foreach (\array_slice($project['steps'], 1) as $step) {
                 $this->assertArrayNotHasKey('url', $step);
             }

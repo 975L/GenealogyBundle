@@ -111,10 +111,11 @@ class GedzipReader
         return 1 === \count($found) ? $found[0] : null;
     }
 
-    // An entry streamed to its file, written aside then moved in place so that a reader never meets half a file
+    // An entry streamed to its file, written aside then moved in place so that a reader never meets half a file, refused when it unpacks to more than it declares: a zip bomb lies about its size, which the room left was checked on
     private function copy(\ZipArchive $zip, string $name, string $target): void
     {
-        $source = $zip->getStream($name);
+        $size = $zip->statName($name)['size'] ?? null;
+        $source = null === $size ? false : $zip->getStream($name);
         if (false === $source) {
             throw new InvalidGedcomException(\sprintf('The entry "%s" of this GEDZIP cannot be read.', $name));
         }
@@ -122,8 +123,17 @@ class GedzipReader
         $filesystem = new Filesystem();
         $filesystem->mkdir(\dirname($target));
         $temporary = $filesystem->tempnam(\dirname($target), 'gedzip-', '.tmp');
-        $filesystem->dumpFile($temporary, $source);
+        $handle = fopen($temporary, 'w');
+        $copied = false === $handle ? false : stream_copy_to_stream($source, $handle, $size + 1);
         fclose($source);
+        if (false !== $handle) {
+            fclose($handle);
+        }
+        if (false === $copied || $copied > $size) {
+            $filesystem->remove($temporary);
+
+            throw new InvalidGedcomException(\sprintf('The entry "%s" of this GEDZIP unpacks to more than it declares.', $name));
+        }
         $filesystem->rename($temporary, $target, true);
     }
 }
