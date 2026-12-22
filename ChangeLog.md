@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.29.1
+
+Vendored 3D tree libraries updated
+
+- 3d-force-graph 1.81.6 and three 0.188.0 (22/12/2026)
+
 ## v1.29.0
 
 Tree checks: duplicates and impossible dates, person address provider
