@@ -36,13 +36,13 @@ class DocumentName
         $sheets = str_ends_with($folder, ChartStore::SHEETS);
         $title = $this->title($sheets ? substr($folder, 0, -\strlen(ChartStore::SHEETS)) : $folder);
 
-        return self::join([self::person($person), $title . ($sheets ? '-A4' : ''), $person->getXref()]) . '.pdf';
+        return self::join([self::person($person), $title . ($sheets ? '-A4' : ''), $person->getReference()]) . '.pdf';
     }
 
     // The zip of every document of a person, "SampleJohn-Documents-I1.zip"
     public function archive(Person $person): string
     {
-        return self::join([self::person($person), $this->title('documents'), $person->getXref()]) . '.zip';
+        return self::join([self::person($person), $this->title('documents'), $person->getReference()]) . '.zip';
     }
 
     // The drawing of a union, "SampleJohn-ExampleMary-Implex-F1.pdf"

@@ -94,7 +94,7 @@ class PrintMcpProvider implements McpToolProviderInterface
         }
         $documents['zip'] = $this->url('genealogy_chart_archive', $uid);
 
-        return ['uid' => $uid, 'xref' => $person->getXref(), 'name' => $person->getFullName(), 'documents' => $documents, 'drawn' => $this->drawn($uid)];
+        return ['uid' => $uid, 'xref' => $person->getReference(), 'name' => $person->getFullName(), 'documents' => $documents, 'drawn' => $this->drawn($uid)];
     }
 
     // When each PDF already drawn was, by the keys of the documents: the charts with their A4 sheets as wheel_a4..., those of the application by their own key

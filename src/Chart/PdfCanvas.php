@@ -35,6 +35,12 @@ class PdfCanvas
     /** @var list<array{x: float, y: float, width: float, height: float, url: string}> */
     private array $links = [];
 
+    // Drawn in the style of the application when one is given, in the colours asked for otherwise
+    public function __construct(
+        private readonly ?PrintStyleInterface $printStyle = null,
+    ) {
+    }
+
     // The width of a text at a font size, in the unit of that size
     public static function textWidth(string $text, float $size, bool $bold = false): float
     {
@@ -145,13 +151,24 @@ class PdfCanvas
     // Colors as red, green and blue between 0 and 1, an opacity going through a graphic state the document declares
     public function fillColor(array $rgb, bool $translucent = false): static
     {
-        return $this->raw(\sprintf('%s %s %s rg%s', ...[...array_map(self::number(...), $rgb), $translucent ? ' /GS1 gs' : '']));
+        return $this->raw(\sprintf('%s %s %s rg%s', ...[...$this->color($rgb), $translucent ? ' /GS1 gs' : '']));
     }
 
     // The color and width of the lines drawn next, their ends rounded
     public function strokeColor(array $rgb, float $width): static
     {
-        return $this->raw(\sprintf('%s %s %s RG %s w 1 J', ...[...array_map(self::number(...), $rgb), self::number($width)]));
+        return $this->raw(\sprintf('%s %s %s RG %s w 1 J', ...[...$this->color($rgb), self::number($width)]));
+    }
+
+    // A colour as the style prints it, written for the content stream
+    /**
+     * @param list<float> $rgb
+     *
+     * @return list<string>
+     */
+    private function color(array $rgb): array
+    {
+        return array_map(self::number(...), $this->printStyle?->color($rgb) ?? $rgb);
     }
 
     // A rectangle, filled by default, or stroked or both as the PDF painting operator given says

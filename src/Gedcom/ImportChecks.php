@@ -79,7 +79,7 @@ class ImportChecks
     }
 
     // The person created given back the uid of the one removed: what holds that uid finds them again, the history of the import no longer telling one gone and one come
-    /** @param array{since: int, until: int, uid: string, formerUid: string} $check */
+    /** @param array{since: int, until: int, uid: string, formerUid: string, formerXref: string} $check */
     private function join(Person $person, array $check): void
     {
         $former = $check['formerUid'];
@@ -94,7 +94,7 @@ class ImportChecks
         $kinds = array_column($this->entityManager->createQuery('SELECT u.kind FROM ' . UnfoundRecord::class . ' u WHERE u.uid = :former')->setParameter('former', $former)->getScalarResult(), 'kind');
         $this->entityManager->createQuery('DELETE FROM ' . UnfoundRecord::class . ' u WHERE u.uid = :uid AND u.kind IN (:kinds)')->setParameters(['uid' => $person->getUid(), 'kinds' => $kinds ?: ['']])->execute();
         $this->uidBackfill->move([$person->getUid() => $former]);
-        $person->setUid($former);
+        $person->setUid($former)->setReference($check['formerXref']);
     }
 
     // The person kept given a uid of their own: the one they held stays with what was tied to it, told gone on the day of the import, and they are told come
@@ -108,7 +108,7 @@ class ImportChecks
         $day = $importedAt->setTime(0, 0);
         $this->entityManager->persist(new HistoryEntry($check['uid'], HistoryEntry::RECORD, 'INDI', HistoryAction::Removed, [$check['formerName']], null, $day));
         $this->entityManager->persist(new HistoryEntry($uid, HistoryEntry::RECORD, 'INDI', HistoryAction::Added, null, [$check['name']], $day));
-        $person->setUid($uid);
+        $person->setUid($uid)->setReference(null);
     }
 
     // The other open pairs of the import naming either person answered as two people, the one just paired settling them

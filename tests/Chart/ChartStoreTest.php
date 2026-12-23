@@ -19,6 +19,7 @@ use c975L\GenealogyBundle\Tests\Fixtures\PdfText;
 use c975L\GenealogyBundle\Tests\Fixtures\TestChartProvider;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
+use c975L\GenealogyBundle\Tests\Fixtures\TestPrintStyle;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use Symfony\Component\Filesystem\Filesystem;
@@ -60,6 +61,20 @@ class ChartStoreTest extends BookTestCase
         $this->assertNotSame($first, $second);
         $this->assertFileDoesNotExist($first);
         $this->assertCount(1, glob($this->folder . '/wheel/' . $this->uid('I1') . '-*.pdf') ?: []);
+    }
+
+    // A style of the application draws the charts again, one without a name leaves those already drawn
+    public function testAChartIsDrawnAgainInAnotherStyle(): void
+    {
+        $store = fn (?TestPrintStyle $style): ChartStore => new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $this->folder]), printStyle: $style);
+        $uid = $this->uid('I1');
+        $first = (string) $store(null)->get(ChartStore::WHEEL, $uid);
+
+        $this->assertSame($first, $store(new TestPrintStyle(''))->get(ChartStore::WHEEL, $uid));
+        $styled = (string) $store(new TestPrintStyle('item-1'))->get(ChartStore::WHEEL, $uid);
+        $this->assertNotSame($first, $styled);
+        $this->assertFileDoesNotExist($first);
+        $this->assertNotSame($styled, $store(new TestPrintStyle('item-2'))->get(ChartStore::WHEEL, $uid));
     }
 
     // Each tree kept apart, as one poster and as A4 sheets

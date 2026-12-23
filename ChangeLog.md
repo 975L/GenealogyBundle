@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.32.0
+
+Lasting id under the QR codes, look and address of the PDFs open
+
+- Id of the person in the genealogy software written under the QR code of every PDF, the PDFs already drawn being drawn again when next opened (`ChartDrawing::$reference`) (23/12/2026)
+- First id of a person kept for their papers when a later import numbers them otherwise (`Person::getReference()`, column `reference`, migration to run), found by the addresses, the search, the MCP tools and `c975l:genealogy:cover-sheets` (`PersonRepository::named()`) (23/12/2026)
+- `PrintStyleInterface`, aliased by an application to print the wheel, the trees and the charts of the unions in its own colours, the PDFs kept being drawn again when the style changes (23/12/2026)
+- `DocumentUrlProviderInterface`, aliased by an application to lead each QR code to the document itself instead of the page of the person (23/12/2026)
+- Blocks `head`, `style` and `decoration` in the templates of the cover sheet and of the implexes, to restyle them without copying them (23/12/2026)
+- Pictures of the charts and of the ancestor map redrawn after what they open: colours of the branches, trees drawn sideways, assembly plan of the A4 sheets, chart of the implexes, cover sheet, QR code on each PDF (23/12/2026)
+- Buttons of the documents on a person's sheet in two parts, an icon then the label: an eye for a page seen on the site, a PDF sign instead of « (PDF) » with shorter labels, and « Created on click » until the PDF is drawn, that of the zip of every PDF like them with a zip sign (23/12/2026)
+
 ## v1.31.0
 
 QR code of the person on every PDF

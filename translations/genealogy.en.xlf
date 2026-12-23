@@ -28,7 +28,7 @@
             </trans-unit>
             <trans-unit id=".OlrQHo">
                 <source>chart.cover_sheet</source>
-                <target>Cover sheet (PDF)</target>
+                <target>Cover sheet</target>
             </trans-unit>
             <trans-unit id="mDVHQZ9">
                 <source>chart.documents_online</source>
@@ -40,7 +40,7 @@
             </trans-unit>
             <trans-unit id="WfxAJ.L">
                 <source>chart.download_all</source>
-                <target>Download every PDF (zip)</target>
+                <target>Download every PDF</target>
             </trans-unit>
             <trans-unit id="N3KWdbX">
                 <source>chart.drawing_progress</source>
@@ -164,7 +164,7 @@
             </trans-unit>
             <trans-unit id="Iax3EIm">
                 <source>chart.implexes_open</source>
-                <target>Implexes of the ancestors (PDF)</target>
+                <target>Implexes</target>
             </trans-unit>
             <trans-unit id="h89BYSS">
                 <source>chart.implexes_possible</source>
@@ -522,6 +522,10 @@
                 <source>chart.pdf_drawn</source>
                 <target>Created on %date%</target>
             </trans-unit>
+            <trans-unit id="XV3Drmg">
+                <source>chart.pdf_undrawn</source>
+                <target>Created on click</target>
+            </trans-unit>
             <trans-unit id="VnKkyDc">
                 <source>chart.plan_help_1</source>
                 <target>Print at actual size (100%, no "fit to page"). Trim only the top and left edges of each sheet</target>
@@ -712,27 +716,27 @@
             </trans-unit>
             <trans-unit id="aoMAsqh">
                 <source>chart.tree_ascendants</source>
-                <target>Ancestor tree (PDF)</target>
+                <target>Ancestor tree</target>
             </trans-unit>
             <trans-unit id="IVATwyp">
                 <source>chart.tree_ascendants_sheets</source>
-                <target>Ancestor tree on A4 sheets (PDF)</target>
+                <target>Ancestor tree A4</target>
             </trans-unit>
             <trans-unit id="1Wwp2rD">
                 <source>chart.tree_descendants</source>
-                <target>Descendant tree (PDF)</target>
+                <target>Descendant tree</target>
             </trans-unit>
             <trans-unit id="zBBzDPD">
                 <source>chart.tree_descendants_sheets</source>
-                <target>Descendant tree on A4 sheets (PDF)</target>
+                <target>Descendant tree A4</target>
             </trans-unit>
             <trans-unit id="VJMiee2">
                 <source>chart.tree_sablier</source>
-                <target>Hourglass tree (PDF)</target>
+                <target>Hourglass tree</target>
             </trans-unit>
             <trans-unit id="ZIwdWRY">
                 <source>chart.tree_sablier_sheets</source>
-                <target>Hourglass tree on A4 sheets (PDF)</target>
+                <target>Hourglass tree A4</target>
             </trans-unit>
             <trans-unit id="0ftHc2I">
                 <source>chart.tree_same_as</source>
@@ -756,11 +760,11 @@
             </trans-unit>
             <trans-unit id="17WxCeT">
                 <source>chart.wheel</source>
-                <target>Ancestor wheel (PDF)</target>
+                <target>Ancestor wheel</target>
             </trans-unit>
             <trans-unit id="7NjJFWh">
                 <source>chart.wheel_sheets</source>
-                <target>Ancestor wheel on A4 sheets (PDF)</target>
+                <target>Ancestor wheel A4</target>
             </trans-unit>
             <trans-unit id="VfrYtTp">
                 <source>date.about</source>

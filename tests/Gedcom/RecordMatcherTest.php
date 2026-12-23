@@ -148,6 +148,22 @@ class RecordMatcherTest extends TestCase
         $this->assertSame([], $this->checks());
     }
 
+    // The first id of each person stays the one written on their papers, however many times the software numbers them again
+    public function testTheFirstIdStaysOnThePapers(): void
+    {
+        $this->import(self::TREE);
+        $this->import(self::renumbered(self::TREE, ['@I1@' => '@I4@', '@I2@' => '@I3@', '@I3@' => '@I1@', '@I4@' => '@I2@']));
+        $this->import(self::renumbered(self::TREE, ['@I1@' => '@I5@', '@I2@' => '@I6@', '@I3@' => '@I7@', '@I4@' => '@I8@']));
+
+        $references = [];
+        foreach ($this->entityManager->getRepository(Person::class)->findAll() as $person) {
+            $references[$person->getFullName()] = $person->getReference();
+        }
+        ksort($references);
+        $this->assertSame(['Anna CATALOG' => 'I2', 'Louis ITEM' => 'I3', 'Louise ITEM' => 'I4', 'Paul ITEM' => 'I1'], $references);
+        $this->assertSame('I7', $this->xrefs()['Louis ITEM']);
+    }
+
     // The _UID of the file pairs a person whatever their id and names became
     public function testTheUidOfTheFileComesFirst(): void
     {

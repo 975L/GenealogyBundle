@@ -28,7 +28,7 @@
             </trans-unit>
             <trans-unit id=".OlrQHo">
                 <source>chart.cover_sheet</source>
-                <target>Page de garde (PDF)</target>
+                <target>Page de garde</target>
             </trans-unit>
             <trans-unit id="mDVHQZ9">
                 <source>chart.documents_online</source>
@@ -40,7 +40,7 @@
             </trans-unit>
             <trans-unit id="WfxAJ.L">
                 <source>chart.download_all</source>
-                <target>Télécharger tous les PDF (zip)</target>
+                <target>Télécharger tous les PDF</target>
             </trans-unit>
             <trans-unit id="N3KWdbX">
                 <source>chart.drawing_progress</source>
@@ -164,7 +164,7 @@
             </trans-unit>
             <trans-unit id="Iax3EIm">
                 <source>chart.implexes_open</source>
-                <target>Implexes des ancêtres (PDF)</target>
+                <target>Implexes</target>
             </trans-unit>
             <trans-unit id="h89BYSS">
                 <source>chart.implexes_possible</source>
@@ -522,6 +522,10 @@
                 <source>chart.pdf_drawn</source>
                 <target>Créé le %date%</target>
             </trans-unit>
+            <trans-unit id="XV3Drmg">
+                <source>chart.pdf_undrawn</source>
+                <target>Sera créé au clic</target>
+            </trans-unit>
             <trans-unit id="VnKkyDc">
                 <source>chart.plan_help_1</source>
                 <target>Imprimer à taille réelle (100 %, sans « ajuster à la page »). Couper seulement le haut et la gauche de chaque feuille,</target>
@@ -712,27 +716,27 @@
             </trans-unit>
             <trans-unit id="aoMAsqh">
                 <source>chart.tree_ascendants</source>
-                <target>Arbre des ascendants (PDF)</target>
+                <target>Arbre ascendants</target>
             </trans-unit>
             <trans-unit id="IVATwyp">
                 <source>chart.tree_ascendants_sheets</source>
-                <target>Arbre des ascendants en feuilles A4 (PDF)</target>
+                <target>Arbre ascendants A4</target>
             </trans-unit>
             <trans-unit id="1Wwp2rD">
                 <source>chart.tree_descendants</source>
-                <target>Arbre des descendants (PDF)</target>
+                <target>Arbre descendants</target>
             </trans-unit>
             <trans-unit id="zBBzDPD">
                 <source>chart.tree_descendants_sheets</source>
-                <target>Arbre des descendants en feuilles A4 (PDF)</target>
+                <target>Arbre descendants A4</target>
             </trans-unit>
             <trans-unit id="VJMiee2">
                 <source>chart.tree_sablier</source>
-                <target>Arbre en sablier (PDF)</target>
+                <target>Arbre sablier</target>
             </trans-unit>
             <trans-unit id="ZIwdWRY">
                 <source>chart.tree_sablier_sheets</source>
-                <target>Arbre en sablier en feuilles A4 (PDF)</target>
+                <target>Arbre sablier A4</target>
             </trans-unit>
             <trans-unit id="0ftHc2I">
                 <source>chart.tree_same_as</source>
@@ -756,11 +760,11 @@
             </trans-unit>
             <trans-unit id="17WxCeT">
                 <source>chart.wheel</source>
-                <target>Roue d'ascendance (PDF)</target>
+                <target>Roue ascendants</target>
             </trans-unit>
             <trans-unit id="7NjJFWh">
                 <source>chart.wheel_sheets</source>
-                <target>Roue en feuilles A4 (PDF)</target>
+                <target>Roue ascendants A4</target>
             </trans-unit>
             <trans-unit id="VfrYtTp">
                 <source>date.about</source>

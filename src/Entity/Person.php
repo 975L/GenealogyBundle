@@ -42,6 +42,11 @@ class Person implements \Stringable
     #[ORM\Column]
     private ?int $id = null;
 
+    // The first id the genealogy software gave the person, written on their papers, kept once an import numbers them otherwise; null while it is still theirs
+    #[ORM\Column(length: 20, nullable: true, options: ['collation' => self::XREF_COLLATION])]
+    #[Assert\Length(max: 20)]
+    private ?string $reference = null;
+
     #[ORM\Column(length: 255)]
     #[Assert\Length(max: 255)]
     private string $givenNames = '';
@@ -130,6 +135,29 @@ class Person implements \Stringable
     public function getXref(): string
     {
         return $this->xref;
+    }
+
+    // The id this import numbers the person with, the first one they had being kept for their papers
+    public function setXref(string $xref): static
+    {
+        $this->reference ??= $xref !== $this->xref ? $this->xref : null;
+        $this->xref = $xref;
+
+        return $this;
+    }
+
+    // The id written for a reader, on the pages, the documents and their names: the first one given, whatever the software numbers the person with since
+    public function getReference(): string
+    {
+        return $this->reference ?? $this->xref;
+    }
+
+    // Only for an id handed back to the person it was taken from, or taken from someone else (ImportChecks)
+    public function setReference(?string $reference): static
+    {
+        $this->reference = $reference;
+
+        return $this;
     }
 
     public function getGivenNames(): string

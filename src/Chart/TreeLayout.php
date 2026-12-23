@@ -354,7 +354,7 @@ final readonly class TreeLayout
             default => $trans('chart.tree_same_as', []),
         };
         $dates = EventActs::lifeSpan($person, $trans);
-        $rest = implode(' · ', array_filter([$person->getXref(), $same]));
+        $rest = implode(' · ', array_filter([$person->getReference(), $same]));
         $lines = [
             self::line([['text' => $person->getFullName()]], self::NAME_SIZE, true),
             self::line([...self::dated($dates, $act($person, 'birth'), $act($person, 'death')), ['text' => ('' !== $dates && '' !== $rest ? ' · ' : '') . $rest]], self::DETAIL_SIZE),
@@ -389,7 +389,7 @@ final readonly class TreeLayout
         $union = EventActs::unionDates($couple['family'], $trans);
         $lines = [
             self::line([['text' => '× ' . $spouse->getFullName()]], self::NAME_SIZE, true),
-            self::line([...self::dated($dates, $act($spouse, 'birth'), $act($spouse, 'death')), ['text' => ('' !== $dates ? ' · ' : '') . $spouse->getXref()]], self::DETAIL_SIZE),
+            self::line([...self::dated($dates, $act($spouse, 'birth'), $act($spouse, 'death')), ['text' => ('' !== $dates ? ' · ' : '') . $spouse->getReference()]], self::DETAIL_SIZE),
         ];
         if ('' !== $union) {
             $lines[] = self::line([['text' => '× '], ...self::dated($union, $act($couple['family'], 'marriage'), $act($couple['family'], 'divorce'))], self::DETAIL_SIZE);

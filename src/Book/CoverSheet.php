@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Chart\PdfFooter;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\DocumentUrlProviderInterface;
 use c975L\GenealogyBundle\Link\PersonQrCode;
 use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
@@ -31,6 +32,7 @@ class CoverSheet
         private readonly PdfGeneratorInterface $pdfGenerator,
         private readonly DocumentName $documentName,
         private readonly PdfFooter $pdfFooter,
+        private readonly ?DocumentUrlProviderInterface $documentUrlProvider = null,
     ) {
     }
 
@@ -59,7 +61,7 @@ class CoverSheet
         return [
             'person' => $person,
             'url' => $url,
-            'qrCode' => $this->personQrCode->dataUri($url),
+            'qrCode' => $this->personQrCode->dataUri($this->documentUrlProvider?->of(ChartStore::COVER_SHEET, $person) ?? $url),
             'unions' => self::unions($person, $tree),
             'trades' => self::trades($person),
             ...$records,

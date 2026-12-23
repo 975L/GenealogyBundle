@@ -87,8 +87,8 @@ class MissingSourceController extends AbstractController
         $formSeeder->writeQueuedTranslations();
 
         // The record named with the id the genealogy software shows, the uid meaning nothing to whoever reads the message
-        $xref = $entityManager->getRepository('marriage' === $kind ? Family::class : Person::class)->findOneBy(['uid' => $uid])?->getXref() ?? $uid;
-        $formPrefillHelper->prefill($request, self::FORM, ['email' => (string) $this->getUser()?->getUserIdentifier(), 'subject' => $label . ' (' . $xref . ')']);
+        $xref = 'marriage' === $kind ? $entityManager->getRepository(Family::class)->findOneBy(['uid' => $uid])?->getXref() : $entityManager->getRepository(Person::class)->findOneBy(['uid' => $uid])?->getReference();
+        $formPrefillHelper->prefill($request, self::FORM, ['email' => (string) $this->getUser()?->getUserIdentifier(), 'subject' => $label . ' (' . ($xref ?? $uid) . ')']);
 
         return $this->redirect($formPageUrlRegistry->get(self::FORM) ?? $this->generateUrl('ui_form_submit', ['name' => self::FORM]));
     }

@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\DocumentUrlProviderInterface;
 use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Twig\LineageExtension;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -41,6 +42,8 @@ class ImplexPdf
         private readonly ImplexDrawing $implexDrawing,
         private readonly DocumentName $documentName,
         private readonly PersonUrlProviderInterface $personUrlProvider,
+        private readonly ?DocumentUrlProviderInterface $documentUrlProvider = null,
+        private readonly ?PrintStyleInterface $printStyle = null,
     ) {
     }
 
@@ -49,7 +52,7 @@ class ImplexPdf
     public function poster(Family $family, array $kinship): string
     {
         $layout = $this->implexDrawing->layout($family, $kinship);
-        $canvas = new PdfCanvas();
+        $canvas = new PdfCanvas($this->printStyle);
         self::draw($canvas, $layout);
         [$left, $top, $right, $bottom] = $layout->bounds;
         $axis = ($left + $right) / 2;
@@ -71,7 +74,10 @@ class ImplexPdf
 
         [$bottom, $end] = $this->proofs($canvas, $this->implexDrawing->proofs($family, $kinship), $axis - $widest / 2, $bottom + self::GAP);
 
-        return $this->sheetPrinter->poster(new ChartDrawing($canvas, [$axis - $widest / 2 - self::PADDING, $head - self::PADDING, max($axis + $widest / 2, $end) + self::PADDING, $bottom + self::PADDING], ImplexLayout::DETAIL_SIZE, $this->personUrlProvider->url($kinship['person'])), $this->documentName->union($family));
+        $person = $kinship['person'];
+        $url = $this->documentUrlProvider?->union($family, $person) ?? $this->personUrlProvider->url($person);
+
+        return $this->sheetPrinter->poster(new ChartDrawing($canvas, [$axis - $widest / 2 - self::PADDING, $head - self::PADDING, max($axis + $widest / 2, $end) + self::PADDING, $bottom + self::PADDING], ImplexLayout::DETAIL_SIZE, $url, $person->getReference()), $this->documentName->union($family));
     }
 
     // The boxes, lines and texts of a layout, each box leading to its person's sheet and each tick to its record

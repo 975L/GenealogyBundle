@@ -2,6 +2,9 @@
 const list = document.querySelector('[data-genealogy-charts]');
 const archive = document.querySelector('[data-genealogy-archive]');
 
+// A PDF drawn since the page was rendered no longer says that a click draws it
+const drawn = (link) => link.querySelector('[data-genealogy-undrawn]')?.remove();
+
 // The ring shown while the browser waits for the PDF, cleared when the page comes back from the history
 list?.addEventListener('click', (event) => {
     const link = event.target.closest('[data-genealogy-chart]');
@@ -9,13 +12,16 @@ list?.addEventListener('click', (event) => {
         link.setAttribute('aria-busy', 'true');
     }
 });
-window.addEventListener('pageshow', () => list?.querySelectorAll('[aria-busy]').forEach((link) => link.removeAttribute('aria-busy')));
+window.addEventListener('pageshow', () => list?.querySelectorAll('[aria-busy]').forEach((link) => {
+    link.removeAttribute('aria-busy');
+    drawn(link);
+}));
 
 // Each PDF of the list asked for without its body, which draws and keeps it, then the zip gathering them all at once
 archive?.querySelector('a').addEventListener('click', async (event) => {
     const link = event.currentTarget;
     const progress = archive.querySelector('progress');
-    const charts = [...(list?.querySelectorAll('[data-genealogy-chart]') ?? [])].map((chart) => chart.href);
+    const charts = [...(list?.querySelectorAll('[data-genealogy-chart]') ?? [])];
     if (link.getAttribute('aria-busy') || 0 === charts.length) {
         return;
     }
@@ -25,7 +31,10 @@ archive?.querySelector('a').addEventListener('click', async (event) => {
     progress.value = 0;
     progress.hidden = false;
     for (const chart of charts) {
-        await fetch(chart, {method: 'HEAD', credentials: 'same-origin'}).catch(() => null);
+        const response = await fetch(chart.href, {method: 'HEAD', credentials: 'same-origin'}).catch(() => null);
+        if (response?.ok) {
+            drawn(chart);
+        }
         progress.value += 1;
     }
     progress.hidden = true;

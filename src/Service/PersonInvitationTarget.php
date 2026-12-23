@@ -44,7 +44,7 @@ class PersonInvitationTarget implements InvitationTargetInterface
     {
         $person = $this->personRepository->findOneByUidOrXref($reference);
 
-        return $person instanceof Person && $this->isInvitable($person) ? sprintf('%s (%s)', $person->getFullName(), $person->getXref()) : null;
+        return $person instanceof Person && $this->isInvitable($person) ? sprintf('%s (%s)', $person->getFullName(), $person->getReference()) : null;
     }
 
     // The sheet the administrator chose replaces the one the account was tied to; a person an import removed since, or another account tied to meanwhile, is left to « My sheet »

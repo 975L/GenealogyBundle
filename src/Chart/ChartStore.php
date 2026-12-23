@@ -24,7 +24,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The charts of a person kept as PDF, the ancestor wheel and the three trees, each as one poster and as A4 sheets, the implexes of their ancestors and their cover sheet, and the drawing of a union of spouses related by blood: drawn once per language, named after the last import, the only other thing a chart changes with, the previous one of the same person and language removed; the charts an application adds (PersonChartProviderInterface) drawn, dated and purged by their provider
+// The charts of a person kept as PDF, the ancestor wheel and the three trees, each as one poster and as A4 sheets, the implexes of their ancestors and their cover sheet, and the drawing of a union of spouses related by blood: drawn once per language, named after the last import and the style of the application (PrintStyleInterface), the only other things a chart changes with, the previous one of the same person and language removed; the charts an application adds (PersonChartProviderInterface) drawn, dated and purged by their provider
 class ChartStore implements TreeStateInterface
 {
     public const string WHEEL = 'roue';
@@ -48,7 +48,7 @@ class ChartStore implements TreeStateInterface
     public const array KINDS = [self::WHEEL, self::WHEEL_SHEETS, TreeLayout::ANCESTORS, TreeLayout::ANCESTORS . self::SHEETS, TreeLayout::DESCENDANTS, TreeLayout::DESCENDANTS . self::SHEETS, TreeLayout::HOURGLASS, TreeLayout::HOURGLASS . self::SHEETS, self::IMPLEXES, self::COVER_SHEET];
 
     // Raised whenever the way a chart is drawn changes
-    public const int VERSION = 13;
+    public const int VERSION = 14;
 
     // The tree loaded for the last drawing and the import it was read after, kept while the charts of every person are drawn in a row
     private ?FamilyTree $tree = null;
@@ -67,6 +67,7 @@ class ChartStore implements TreeStateInterface
         private readonly TreeFoldersInterface $treeFolders,
         #[AutowireIterator(PersonChartProviderInterface::TAG)]
         private readonly iterable $providers = [],
+        private readonly ?PrintStyleInterface $printStyle = null,
     ) {
     }
 
@@ -242,12 +243,12 @@ class ChartStore implements TreeStateInterface
         return null;
     }
 
-    // The last import and the drawing version, which names the charts, so that a chart drawn before is never served again
+    // The last import, the drawing version and the style of the application, if any, which name the charts, so that a chart drawn before is never served again
     public function fingerprint(): string
     {
         $import = $this->entityManager->getRepository(ImportLog::class)->findOneBy([], ['id' => \SortDirection::Descending])?->getId();
 
-        return substr(hash('sha256', $import . '|' . self::VERSION), 0, 16);
+        return substr(hash('sha256', $import . '|' . self::VERSION . $this->printStyle?->name()), 0, 16);
     }
 
     // The chart of a person drawn from the tree read once per import

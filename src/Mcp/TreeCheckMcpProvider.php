@@ -101,6 +101,6 @@ class TreeCheckMcpProvider implements McpToolProviderInterface
     /** @return array{uid: string, xref: string, name: string, birth: ?int, death: ?int} */
     private static function person(Person $person): array
     {
-        return ['uid' => $person->getUid(), 'xref' => $person->getXref(), 'name' => $person->getFullName(), 'birth' => $person->getBirthYear(), 'death' => $person->getDeathYear()];
+        return ['uid' => $person->getUid(), 'xref' => $person->getReference(), 'name' => $person->getFullName(), 'birth' => $person->getBirthYear(), 'death' => $person->getDeathYear()];
     }
 }

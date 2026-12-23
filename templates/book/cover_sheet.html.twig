@@ -9,9 +9,11 @@
         body { margin: 0; }
         {{ include('@c975LGenealogy/book/_cover_sheet.css.twig') }}
         .cover-sheet { page-break-before: auto; }
+        {% block style %}{% endblock %}
     </style>
 </head>
 <body>
+    {% block decoration %}{% endblock %}
     {{ include('@c975LGenealogy/book/_cover_sheet.html.twig') }}
 </body>
 </html>

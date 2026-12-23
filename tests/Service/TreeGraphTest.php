@@ -38,6 +38,18 @@ class TreeGraphTest extends TestCase
         $this->assertCount(\count($people), $data['people']);
     }
 
+    // Someone numbered otherwise is shown with the id written on their papers
+    public function testTheIdOnThePapersIsShown(): void
+    {
+        $entityManager = TestEntityManager::withDemoTree();
+        TestEntityManager::person($entityManager, 'I1')->setXref('I101');
+        $entityManager->flush();
+
+        $ids = array_column(new TreeGraph($entityManager, new TagAwareAdapter(new ArrayAdapter()))->data()['people'], 7);
+        $this->assertContains('I1', $ids);
+        $this->assertNotContains('I101', $ids);
+    }
+
     // Read once, then kept until an import invalidates the tree tag
     public function testKeptUntilTheNextImport(): void
     {

@@ -20,10 +20,12 @@ use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Chart\ImplexDrawing;
 use c975L\GenealogyBundle\Chart\ImplexPdf;
 use c975L\GenealogyBundle\Chart\PdfFooter;
+use c975L\GenealogyBundle\Chart\PrintStyleInterface;
 use c975L\GenealogyBundle\Chart\SheetPrinter;
 use c975L\GenealogyBundle\Chart\TreePdf;
 use c975L\GenealogyBundle\Chart\WheelPdf;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\DocumentUrlProviderInterface;
 use c975L\GenealogyBundle\Link\PersonIntros;
 use c975L\GenealogyBundle\Link\PersonLinks;
 use c975L\GenealogyBundle\Link\PersonQrCode;
@@ -87,35 +89,35 @@ use Twig\TwigFunction;
 final class TestTwig
 {
     // The wheel drawn in French, the records attesting its dates read in the tree given
-    public static function wheelPdf(?EntityManagerInterface $entityManager = null, ?PersonUrlProviderInterface $personUrlProvider = null): WheelPdf
+    public static function wheelPdf(?EntityManagerInterface $entityManager = null, ?PersonUrlProviderInterface $personUrlProvider = null, ?DocumentUrlProviderInterface $documentUrlProvider = null, ?PrintStyleInterface $printStyle = null): WheelPdf
     {
-        return new WheelPdf(self::translator(), self::sheetPrinter(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator(), new DocumentName(self::translator()), $personUrlProvider ?? self::personUrls());
+        return new WheelPdf(self::translator(), self::sheetPrinter(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator(), new DocumentName(self::translator()), $personUrlProvider ?? self::personUrls(), $documentUrlProvider, $printStyle);
     }
 
     // The trees drawn in French, the records attesting their dates read in the tree given
-    public static function treePdf(?EntityManagerInterface $entityManager = null, ?PersonUrlProviderInterface $personUrlProvider = null): TreePdf
+    public static function treePdf(?EntityManagerInterface $entityManager = null, ?PersonUrlProviderInterface $personUrlProvider = null, ?DocumentUrlProviderInterface $documentUrlProvider = null, ?PrintStyleInterface $printStyle = null): TreePdf
     {
-        return new TreePdf(self::translator(), self::sheetPrinter(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator(), new DocumentName(self::translator()), $personUrlProvider ?? self::personUrls());
+        return new TreePdf(self::translator(), self::sheetPrinter(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator(), new DocumentName(self::translator()), $personUrlProvider ?? self::personUrls(), $documentUrlProvider, $printStyle);
     }
 
     // A union of spouses related by blood drawn in French
-    public static function implexPdf(?EntityManagerInterface $entityManager = null, ?PersonUrlProviderInterface $personUrlProvider = null): ImplexPdf
+    public static function implexPdf(?EntityManagerInterface $entityManager = null, ?PersonUrlProviderInterface $personUrlProvider = null, ?DocumentUrlProviderInterface $documentUrlProvider = null, ?PrintStyleInterface $printStyle = null): ImplexPdf
     {
-        return new ImplexPdf(self::translator(), self::sheetPrinter(), self::implexDrawing($entityManager), new DocumentName(self::translator()), $personUrlProvider ?? self::personUrls());
+        return new ImplexPdf(self::translator(), self::sheetPrinter(), self::implexDrawing($entityManager), new DocumentName(self::translator()), $personUrlProvider ?? self::personUrls(), $documentUrlProvider, $printStyle);
     }
 
     // The implexes of the ancestors of a person, their PDF being the HTML it is drawn from behind a PDF header
-    public static function ancestorImplexesPdf(?EntityManagerInterface $entityManager = null): AncestorImplexesPdf
+    public static function ancestorImplexesPdf(?EntityManagerInterface $entityManager = null, ?DocumentUrlProviderInterface $documentUrlProvider = null): AncestorImplexesPdf
     {
-        return new AncestorImplexesPdf(self::create(null, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter(), self::personUrls(), self::personQrCode());
+        return new AncestorImplexesPdf(self::create(null, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter(), self::personUrls(), self::personQrCode(), $documentUrlProvider);
     }
 
     // The cover sheet of a person, its PDF being the HTML it is drawn from behind a PDF header, its files read in the media given, the address of a sheet given by the provider of the bundle unless another is
-    public static function coverSheet(EntityManagerInterface $entityManager, ?MediaFiles $mediaFiles = null, ?PersonUrlProviderInterface $personUrlProvider = null): CoverSheet
+    public static function coverSheet(EntityManagerInterface $entityManager, ?MediaFiles $mediaFiles = null, ?PersonUrlProviderInterface $personUrlProvider = null, ?DocumentUrlProviderInterface $documentUrlProvider = null): CoverSheet
     {
         $mediaFiles ??= new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
 
-        return new CoverSheet(self::personRecords($entityManager), self::personQrCode(), $personUrlProvider ?? self::personUrls(), self::create($mediaFiles, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter());
+        return new CoverSheet(self::personRecords($entityManager), self::personQrCode(), $personUrlProvider ?? self::personUrls(), self::create($mediaFiles, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter(), $documentUrlProvider);
     }
 
     // The records held of the people of the tree given

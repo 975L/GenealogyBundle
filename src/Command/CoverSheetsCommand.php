@@ -53,19 +53,19 @@ class CoverSheetsCommand extends Command
         $xrefs = array_values(array_unique($input->getArgument('xrefs')));
 
         // Nothing written for a list naming someone the tree does not hold, rather than a pile missing a sheet
-        $unknown = array_filter($xrefs, static fn (string $xref): bool => null === $tree->get($xref));
+        $unknown = array_filter($xrefs, static fn (string $xref): bool => null === $tree->named($xref));
         if ([] !== $unknown) {
             $io->error(sprintf('Nobody has the id "%s".', implode('", "', $unknown)));
 
             return Command::FAILURE;
         }
 
-        $people = [] !== $xrefs ? array_filter(array_map($tree->get(...), $xrefs)) : array_filter($tree->people(), fn (Person $person): bool => [] !== $this->personRecords->of($person, $tree)['records']);
+        $people = [] !== $xrefs ? array_filter(array_map($tree->named(...), $xrefs)) : array_filter($tree->people(), fn (Person $person): bool => [] !== $this->personRecords->of($person, $tree)['records']);
         $folder = rtrim((string) $input->getArgument('folder'), '/');
         $filesystem = new Filesystem();
         $filesystem->mkdir($folder);
         foreach ($io->progressIterate($people) as $person) {
-            $sheet = $this->chartStore->get(ChartStore::COVER_SHEET, $person->getUid()) ?? throw new \RuntimeException(sprintf('No cover sheet for "%s".', $person->getXref()));
+            $sheet = $this->chartStore->get(ChartStore::COVER_SHEET, $person->getUid()) ?? throw new \RuntimeException(sprintf('No cover sheet for "%s".', $person->getReference()));
             $filesystem->copy($sheet, $folder . '/' . $this->documentName->of(ChartStore::COVER_SHEET, $person), true);
         }
         $io->success(sprintf('%d cover sheets in "%s".', \count($people), $folder));

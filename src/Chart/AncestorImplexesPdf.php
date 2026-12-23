@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\DocumentUrlProviderInterface;
 use c975L\GenealogyBundle\Link\PersonQrCode;
 use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Service\AncestorImplexes;
@@ -27,6 +28,7 @@ class AncestorImplexesPdf
         private readonly PdfFooter $pdfFooter,
         private readonly PersonUrlProviderInterface $personUrlProvider,
         private readonly PersonQrCode $personQrCode,
+        private readonly ?DocumentUrlProviderInterface $documentUrlProvider = null,
     ) {
     }
 
@@ -47,7 +49,7 @@ class AncestorImplexesPdf
 
         return $this->twig->render('@c975LGenealogy/lineage/ancestor_implexes.html.twig', [
             'person' => $person,
-            'qrCode' => $this->personQrCode->dataUri($this->personUrlProvider->url($person)),
+            'qrCode' => $this->personQrCode->dataUri($this->documentUrlProvider?->of(ChartStore::IMPLEXES, $person) ?? $this->personUrlProvider->url($person)),
             'implexes' => $implexes,
             'curve' => 'data:image/svg+xml;base64,' . base64_encode($curve),
         ]);

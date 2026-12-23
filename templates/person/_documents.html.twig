@@ -1,4 +1,4 @@
-{# The documents drawn for a person, each a button showing a picture of its kind, in two groups: the PDF to download, those the application adds first, then the cover sheet, the wheel and the three trees with their A4 sheets when they need them and the implexes of the ancestors, each dated when drawn; then what is seen on the site, the interactive tree, the interactive wheel, the whole tree in 3D (a picture of its own), the map of the ancestors and the pages the application adds, these drawn whole #}
+{# The documents drawn for a person, each a button showing a picture of its kind, in two groups: the PDF to download, those the application adds first, then the cover sheet, the wheel and the three trees with their A4 sheets when they need them and the implexes of the ancestors, each dated when drawn, the others saying that a click draws them; then what is seen on the site, the interactive tree, the interactive wheel, the whole tree in 3D (a picture of its own), the map of the ancestors and the pages the application adds, these drawn whole #}
 {% trans_default_domain 'genealogy' %}
 {% set dates = genealogy_pdf_dates(person, genealogy_chart_version()) %}
 {% set ancestors = person.father or person.mother %}
@@ -7,7 +7,9 @@
 {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'chart.documents_pdf'|trans, eyebrow: ''}) }}
 {# Each PDF is drawn on its first opening, the zip drawing those missing one by one with a progress bar before gathering them (public/js/charts.js) #}
 <p data-genealogy-archive>
-    <a class="btn btn-primary" href="{{ path('genealogy_chart_archive', {uid: person.uid}) }}" rel="nofollow" download>{{ 'chart.download_all'|trans }}</a>
+    <a class="genealogy-generated__item genealogy-generated__item--archive" href="{{ path('genealogy_chart_archive', {uid: person.uid}) }}" rel="nofollow" download>
+        {{ include('@c975LGenealogy/person/_tile_button.html.twig', {zip: true, label: 'chart.download_all'|trans}, with_context: false) }}
+    </a>
     <progress class="genealogy-generated__progress" max="1" value="0" aria-label="{{ 'chart.drawing_progress'|trans }}" hidden></progress>
 </p>
 <ul class="genealogy-generated" data-genealogy-charts>
@@ -15,10 +17,7 @@
         <li>
             <a class="genealogy-generated__item" href="{{ path(chart.route, {uid: person.uid}) }}" data-genealogy-chart>
                 {% if chart.image %}<img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ asset(chart.image) }}" alt="" loading="lazy">{% endif %}
-                <span class="btn btn-secondary">
-                    {{ chart.label|trans({}, chart.domain) }}
-                    {% if dates[chart.kind] is defined %}<small class="genealogy-generated__date">{{ 'chart.pdf_drawn'|trans({'%date%': dates[chart.kind]|format_datetime('short', 'short')}) }}</small>{% endif %}
-                </span>
+                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {pdf: true, label: chart.label|trans({}, chart.domain), date: dates[chart.kind]|default}, with_context: false) }}
             </a>
         </li>
     {% endfor %}
@@ -37,10 +36,7 @@
         <li>
             <a class="genealogy-generated__item" href="{{ path(item.route, {uid: person.uid}|merge(item.params|default({}))) }}" data-genealogy-chart>
                 <img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ asset('bundles/c975lgenealogy/images/charts/' ~ item.kind ~ '.svg') }}" alt="" loading="lazy">
-                <span class="btn btn-secondary">
-                    {{ item.label|trans }}
-                    {% if dates[item.kind] is defined %}<small class="genealogy-generated__date">{{ 'chart.pdf_drawn'|trans({'%date%': dates[item.kind]|format_datetime('short', 'short')}) }}</small>{% endif %}
-                </span>
+                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {pdf: true, label: item.label|trans, date: dates[item.kind]|default}, with_context: false) }}
             </a>
         </li>
     {% endfor %}
@@ -59,7 +55,7 @@
         <li>
             <a class="genealogy-generated__item" href="{{ path(item.route, {uid: person.uid}) }}">
                 <img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ item.preview }}" alt="" loading="lazy">
-                <span class="btn btn-secondary">{{ item.label|trans }}</span>
+                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {label: item.label|trans}, with_context: false) }}
             </a>
         </li>
     {% endfor %}
@@ -67,7 +63,7 @@
         <li>
             <a class="genealogy-generated__item" href="{{ link.url }}">
                 {% if link.preview %}<img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ link.preview }}" alt="" loading="lazy">{% endif %}
-                <span class="btn btn-secondary">{{ link.label|trans({}, link.domain) }}</span>
+                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {label: link.label|trans({}, link.domain)}, with_context: false) }}
             </a>
         </li>
     {% endfor %}

@@ -21,6 +21,7 @@ use c975L\GenealogyBundle\Service\Implexes;
 use c975L\GenealogyBundle\Service\Kinship;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\GenealogyBundle\Service\TreeStatistics;
+use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
@@ -28,7 +29,10 @@ use Symfony\Contracts\Cache\TagAwareCacheInterface;
 // What the tree tells beyond a sheet, read as members read it on the kinship, unions between relatives, ancestor implexes and ancestor map pages and on « Explore »: how two people are related, which spouses were already related by blood, how far the ancestors of a person fold onto themselves, where they were born, and the figures of the whole tree
 class LineageMcpProvider implements McpToolProviderInterface
 {
+    use McpInputTrait;
+
     public function __construct(
+        private readonly EntityManagerInterface $entityManager,
         private readonly Kinship $kinship,
         private readonly Implexes $implexes,
         private readonly AncestorPlaces $ancestorPlaces,
@@ -63,7 +67,7 @@ class LineageMcpProvider implements McpToolProviderInterface
     public function kinshipOf(string $xref, string $other): array
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
-        $kinship = $this->kinship->of($xref, $other) ?? throw new ToolCallException(sprintf('Nobody has the id "%s" or "%s".', $xref, $other));
+        $kinship = $this->kinship->of($this->person($xref)->getUid(), $this->person($other)->getUid()) ?? throw new ToolCallException(sprintf('Nobody has the id "%s" or "%s".', $xref, $other));
 
         return self::tie($kinship);
     }
@@ -89,12 +93,12 @@ class LineageMcpProvider implements McpToolProviderInterface
     public function implexesOfAncestors(string $xref): array
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
-        $implexes = $this->ancestorImplexes->of($xref) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
+        $implexes = $this->ancestorImplexes->of($this->person($xref)->getUid()) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
 
         return [
             ...$implexes,
-            'person' => self::person($implexes['person']),
-            'repeats' => array_map(static fn (array $repeat): array => [...self::person($repeat['person']), 'generation' => $repeat['generation'], 'sosa' => $repeat['numbers']], $implexes['repeats']),
+            'person' => self::identity($implexes['person']),
+            'repeats' => array_map(static fn (array $repeat): array => [...self::identity($repeat['person']), 'generation' => $repeat['generation'], 'sosa' => $repeat['numbers']], $implexes['repeats']),
         ];
     }
 
@@ -103,13 +107,13 @@ class LineageMcpProvider implements McpToolProviderInterface
     public function placesOf(string $xref): array
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
-        $ancestry = $this->ancestorPlaces->of($xref) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
+        $ancestry = $this->ancestorPlaces->of($this->person($xref)->getUid()) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
 
         return [
-            'person' => self::person($ancestry['person']),
+            'person' => self::identity($ancestry['person']),
             'generations' => array_map(static fn (array $generation): array => [
                 'generation' => $generation['generation'],
-                'ancestors' => array_map(static fn (array $ancestor): array => ['sosa' => $ancestor['number'], ...self::person($ancestor['person']), 'year' => $ancestor['year'], 'place' => null === $ancestor['place'] ? null : self::place($ancestor['place'])], $generation['ancestors']),
+                'ancestors' => array_map(static fn (array $ancestor): array => ['sosa' => $ancestor['number'], ...self::identity($ancestor['person']), 'year' => $ancestor['year'], 'place' => null === $ancestor['place'] ? null : self::place($ancestor['place'])], $generation['ancestors']),
             ], $ancestry['generations']),
             'places' => array_map(static fn (array $item): array => [...self::place($item['place']), 'generations' => $item['generations'], 'ancestors' => \count($item['ancestors'])], $ancestry['places']),
         ];
@@ -121,7 +125,10 @@ class LineageMcpProvider implements McpToolProviderInterface
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
 
-        return $this->treeStatistics->compute();
+        $statistics = $this->treeStatistics->compute();
+        $statistics['longestLives'] = array_map(static fn (array $life): array => [...self::identity($life['person']), 'age' => $life['age']], $this->treeStatistics->people($statistics['longestLives']));
+
+        return $statistics;
     }
 
     // A kinship told over MCP, its people by id and name
@@ -133,23 +140,23 @@ class LineageMcpProvider implements McpToolProviderInterface
     private static function tie(array $kinship): array
     {
         return [
-            'person' => self::person($kinship['person']),
-            'other' => self::person($kinship['other']),
+            'person' => self::identity($kinship['person']),
+            'other' => self::identity($kinship['other']),
             'relation' => $kinship['relation'],
             ...array_combine(array_map(static fn (string $name): string => trim($name, '%'), array_keys($kinship['parameters'])), $kinship['parameters']),
             'half' => $kinship['half'],
             'civil_degree' => $kinship['degree'],
             'removed' => $kinship['removed'],
-            'common_ancestors' => array_map(self::person(...), $kinship['ancestors']),
-            'person_line' => array_map(self::person(...), $kinship['personLine']),
-            'other_line' => array_map(self::person(...), $kinship['otherLine']),
+            'common_ancestors' => array_map(self::identity(...), $kinship['ancestors']),
+            'person_line' => array_map(self::identity(...), $kinship['personLine']),
+            'other_line' => array_map(self::identity(...), $kinship['otherLine']),
         ];
     }
 
     /** @return array{uid: string, xref: string, name: string} */
-    private static function person(Person $person): array
+    private static function identity(Person $person): array
     {
-        return ['uid' => $person->getUid(), 'xref' => $person->getXref(), 'name' => $person->getFullName()];
+        return ['uid' => $person->getUid(), 'xref' => $person->getReference(), 'name' => $person->getFullName()];
     }
 
     /** @return array{name: string, latitude: ?float, longitude: ?float} */

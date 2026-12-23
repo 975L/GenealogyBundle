@@ -45,7 +45,7 @@ class PersonSearch
         $found = [];
         foreach ($people as $person) {
             $others = array_map(static fn (array $name): string => $name['surname'] . ' ' . $name['givenNames'], $person->getOtherNames());
-            if (SearchText::matches(implode(' ', [$person->getSurname(), $person->getGivenNames(), $person->getXref(), ...$others]), $terms)) {
+            if (SearchText::matches(implode(' ', [$person->getSurname(), $person->getGivenNames(), $person->getXref(), $person->getReference(), ...$others]), $terms)) {
                 $found[] = $person;
                 if (\count($found) >= $limit) {
                     break;

@@ -23,7 +23,7 @@
                 {% for duplicate in duplicates %}
                     <tr>
                         {% for person in [duplicate.person, duplicate.other] %}
-                            <td><a href="{{ path('genealogy_person', {uid: person.uid}) }}">{{ person.fullName }}</a> ({{ person.xref }}{{ person.birthYear or person.deathYear ? ', ' ~ person.birthYear ~ '-' ~ person.deathYear }})</td>
+                            <td><a href="{{ path('genealogy_person', {uid: person.uid}) }}">{{ person.fullName }}</a> ({{ person.reference }}{{ person.birthYear or person.deathYear ? ', ' ~ person.birthYear ~ '-' ~ person.deathYear }})</td>
                         {% endfor %}
                         <td class="actions">
                             {% if duplicate.answer is null %}
@@ -58,9 +58,9 @@
             <tbody>
                 {% for issue in dateIssues %}
                     <tr>
-                        <td><a href="{{ path('genealogy_person', {uid: issue.person.uid}) }}">{{ issue.person.fullName }}</a> ({{ issue.person.xref }})</td>
+                        <td><a href="{{ path('genealogy_person', {uid: issue.person.uid}) }}">{{ issue.person.fullName }}</a> ({{ issue.person.reference }})</td>
                         <td>{{ ('chart.reliability_issue_' ~ issue.issue)|trans(issue.parameters) }}</td>
-                        <td>{% if issue.other %}<a href="{{ path('genealogy_person', {uid: issue.other.uid}) }}">{{ issue.other.fullName }}</a> ({{ issue.other.xref }}){% endif %}</td>
+                        <td>{% if issue.other %}<a href="{{ path('genealogy_person', {uid: issue.other.uid}) }}">{{ issue.other.fullName }}</a> ({{ issue.other.reference }}){% endif %}</td>
                     </tr>
                 {% endfor %}
             </tbody>

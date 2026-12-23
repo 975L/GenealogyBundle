@@ -10,13 +10,17 @@
 
 namespace c975L\GenealogyBundle\Tests\Repository;
 
+use c975L\GenealogyBundle\Book\FamilyTree;
+use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Repository\PersonRepository;
 use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use Doctrine\Persistence\ManagerRegistry;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
+#[RequiresPhpExtension('pdo_sqlite')]
 class PersonRepositoryTest extends TestCase
 {
     // An id the tree no longer holds stays a choice, so that saving the form keeps it; one already there or none adds nothing
@@ -28,6 +32,23 @@ class PersonRepositoryTest extends TestCase
         $this->assertSame($choices, PersonRepository::withCurrent($choices, 'I1'));
         $this->assertSame($choices, PersonRepository::withCurrent($choices, null));
         $this->assertSame($choices, PersonRepository::withCurrent($choices, ''));
+    }
+
+    // An id printed on a paper leads to who it was printed for, though the last import gave it to someone else; the new id of either and a uid lead to them too
+    public function testAPrintedIdLeadsToItsPerson(): void
+    {
+        $entityManager = TestEntityManager::withDemoTree();
+        [$first, $second] = [TestEntityManager::person($entityManager, 'I1'), TestEntityManager::person($entityManager, 'I8')];
+        $first->setXref('I808');
+        $second->setXref('I1');
+        $entityManager->flush();
+        $people = $entityManager->getRepository(Person::class);
+        $tree = FamilyTree::load($entityManager, true);
+
+        foreach (['I1' => $first, 'I808' => $first, $first->getUid() => $first, 'I8' => $second, 'I9999' => null] as $id => $person) {
+            $this->assertSame($person?->getUid(), PersonRepository::named($people, $id)?->getUid());
+            $this->assertSame($person?->getUid(), $tree->named($id)?->getUid());
+        }
     }
 
     // Every person a choice under their name, their birth as far as it is known and their id

@@ -47,7 +47,7 @@ class LineageMcpProviderTest extends TestCase
 
     private function provider(?McpGuard $guard = null): LineageMcpProvider
     {
-        return new LineageMcpProvider(new Kinship($this->entityManager), new Implexes($this->entityManager), new AncestorPlaces($this->entityManager), new AncestorImplexes($this->entityManager), new TreeStatistics($this->entityManager, $this->cache), $guard ?? $this->createStub(McpGuard::class), $this->cache);
+        return new LineageMcpProvider($this->entityManager, new Kinship($this->entityManager), new Implexes($this->entityManager), new AncestorPlaces($this->entityManager), new AncestorImplexes($this->entityManager), new TreeStatistics($this->entityManager, $this->cache), $guard ?? $this->createStub(McpGuard::class), $this->cache);
     }
 
     public function testTheKinshipOfTwoPeople(): void
@@ -118,7 +118,21 @@ class LineageMcpProviderTest extends TestCase
         $statistics = $this->provider()->statistics();
 
         $this->assertSame(15, $statistics['people']);
-        $this->assertSame(['xref' => 'I9', 'name' => 'Marie ROUX', 'age' => 85], $statistics['longestLives'][0]);
+        $this->assertSame(['uid' => TestEntityManager::uidOf($this->entityManager, 'I9'), 'xref' => 'I9', 'name' => 'Marie ROUX', 'age' => 85], $statistics['longestLives'][0]);
+    }
+
+    // The id a tool answers with leads back to the same person after an import that renumbered the file and gave that id to someone else
+    public function testAnIdAnsweredLeadsBackToItsPersonOnceRenumbered(): void
+    {
+        [$first, $second] = [TestEntityManager::person($this->entityManager, 'I1'), TestEntityManager::person($this->entityManager, 'I8')];
+        $first->setXref('I808');
+        $second->setXref('I1');
+        $this->entityManager->flush();
+
+        $identity = ['uid' => $first->getUid(), 'xref' => 'I1', 'name' => $first->getFullName()];
+        $this->assertSame($identity, $this->provider()->placesOf('I1')['person']);
+        $this->assertSame($identity, $this->provider()->implexesOfAncestors('I1')['person']);
+        $this->assertSame($identity, $this->provider()->kinshipOf('I1', 'I3')['person']);
     }
 
     public function testOnlyAnEditorReadsThem(): void

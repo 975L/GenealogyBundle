@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Mcp;
 
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Repository\PersonRepository;
 use Mcp\Server\Exception\ToolCallException;
 
 // What the tools share: a person found by their id, a day and a text read the same way, and an entity checked as its screen's form checks it before being written
@@ -32,10 +33,10 @@ trait McpInputTrait
         $this->entityManager->flush();
     }
 
-    // The person of a uid, or of an id in the file, refused when nobody has it
+    // The person of a uid, or of an id in the genealogy software, refused when nobody has it
     private function person(string $id): Person
     {
-        return $this->entityManager->getRepository(Person::class)->findOneBy([Person::isUid($id) ? 'uid' : 'xref' => $id]) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $id));
+        return PersonRepository::named($this->entityManager->getRepository(Person::class), $id) ?? throw new ToolCallException(sprintf('Nobody has the id "%s": find it with genealogy_person_search.', $id));
     }
 
     // A "Y-m-d" day, null for an empty one, refused when it is no real day

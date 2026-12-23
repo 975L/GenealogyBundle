@@ -141,9 +141,9 @@ class SheetPrinterTest extends TestCase
     }
 
     // The drawing of a rectangle leading to an address
-    private function coded(float $width, float $height): ChartDrawing
+    private function coded(float $width, float $height, string $reference = ''): ChartDrawing
     {
-        return new ChartDrawing(new PdfCanvas(), [0.0, 0.0, $width, $height], 2.4, 'https://catalog.example/item-1');
+        return new ChartDrawing(new PdfCanvas(), [0.0, 0.0, $width, $height], 2.4, 'https://catalog.example/item-1', $reference);
     }
 
     // The areas of a file leading to the address of the drawing, in millimetres: left, bottom, width, height
@@ -180,6 +180,28 @@ class SheetPrinterTest extends TestCase
         $this->assertSame([189, 5, 16, 16], $this->codes($sheets)[0]);
         $this->assertSame(1, substr_count(PdfText::of($sheets), '/Subtype /Image'));
         $this->assertSame(2, substr_count(PdfText::of($sheets), '/Im1 Do'));
+    }
+
+    // The reference stands under the code, which rises by its line: on a reduced page, a large poster, the plan and the last sheet
+    public function testTheReferenceStandsUnderTheQrCode(): void
+    {
+        $poster = $this->printer()->poster($this->coded(280, 200, 'I27'), 'catalog.pdf');
+        $sheets = $this->printer()->sheets($this->coded(1000, 800, 'I27'), 'catalog.pdf');
+
+        $this->assertSame([[276, 10, 16, 16]], $this->codes($poster));
+        $this->assertSame(1, substr_count(PdfText::of($poster), '(I27) Tj'));
+        $this->assertSame([[979, 10, 16, 16]], $this->codes($this->printer()->poster($this->coded(1000, 800, 'I27'), 'catalog.pdf')));
+        $this->assertSame([189, 10, 16, 16], $this->codes($sheets)[0]);
+        $this->assertSame(2, substr_count(PdfText::of($sheets), '(I27) Tj'));
+    }
+
+    // An id wider than the code is written smaller, never over the chart nor the edge of the page
+    public function testALongReferenceIsReducedToTheCode(): void
+    {
+        $text = PdfText::of($this->printer()->poster($this->coded(280, 200, 'INDIVIDUAL-0000027'), 'catalog.pdf'));
+
+        $this->assertSame(1, preg_match('#/F2 (\S+) Tf [^(]*\(INDIVIDUAL-0000027\) Tj#', $text, $match));
+        $this->assertLessThanOrEqual(16.01, PdfCanvas::textWidth('INDIVIDUAL-0000027', (float) $match[1], true));
     }
 
     // A drawing without an address keeps its page whole

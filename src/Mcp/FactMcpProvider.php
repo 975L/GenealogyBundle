@@ -158,7 +158,7 @@ class FactMcpProvider implements McpToolProviderInterface
             return $id;
         }
 
-        return $this->entityManager->getRepository(Person::class)->findOneBy([Person::isUid($id) ? 'uid' : 'xref' => $id])?->getUid() ?? throw new ToolCallException(sprintf('Nobody has the id "%s": find it with genealogy_person_search.', $id));
+        return $this->person($id)->getUid();
     }
 
     /** @return array<string, bool|int|string|null> */

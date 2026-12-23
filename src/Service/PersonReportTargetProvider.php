@@ -53,7 +53,7 @@ class PersonReportTargetProvider implements ReportTargetProviderInterface
         $person = $this->personRepository->findOneByUidOrXref($key);
 
         return $person instanceof Person ? new ReportTarget(
-            sprintf('%s (%s)', $person->getFullName(), $person->getXref()),
+            sprintf('%s (%s)', $person->getFullName(), $person->getReference()),
             $this->urlGenerator->generate('genealogy_person', ['uid' => $person->getUid()]),
         ) : null;
     }

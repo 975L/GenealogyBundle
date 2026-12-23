@@ -40,9 +40,9 @@ class TreeGraph
     /** @return list<array{string, string, string, string, ?int, ?int, ?string, string}> */
     private function people(): array
     {
-        /** @var list<array{uid: string, xref: string, givenNames: string, surname: string, sex: \c975L\GenealogyBundle\Enum\Sex, birthYear: ?int, deathYear: ?int, family: ?string}> $rows */
+        /** @var list<array{uid: string, xref: string, reference: ?string, givenNames: string, surname: string, sex: \c975L\GenealogyBundle\Enum\Sex, birthYear: ?int, deathYear: ?int, family: ?string}> $rows */
         $rows = $this->entityManager->createQueryBuilder()
-            ->select('p.uid', 'p.xref', 'p.givenNames', 'p.surname', 'p.sex', 'p.birthYear', 'p.deathYear', 'f.uid AS family')
+            ->select('p.uid', 'p.xref', 'p.reference', 'p.givenNames', 'p.surname', 'p.sex', 'p.birthYear', 'p.deathYear', 'f.uid AS family')
             ->from(Person::class, 'p')
             ->leftJoin('p.parentFamily', 'f')
             ->orderBy('p.xref')
@@ -56,7 +56,7 @@ class TreeGraph
             $row['birthYear'],
             $row['deathYear'],
             $row['family'],
-            $row['xref'],
+            $row['reference'] ?? $row['xref'],
         ], $rows);
     }
 

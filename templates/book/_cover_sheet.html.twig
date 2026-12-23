@@ -2,17 +2,19 @@
 {% trans_default_domain 'genealogy_book' %}
 {% import _self as macros %}
 <section class="cover-sheet">
+    {% block head %}
     <table class="cover-sheet__head">
         <tr>
             <td>
                 <div class="cover-sheet__surname">{{ sheet.person.surname|upper ?: '?' }}</div>
                 <div class="cover-sheet__given">{{ sheet.person.givenNames ?: '?' }}</div>
-                <div class="cover-sheet__details">{{ sheet.person|genealogy_details }}</div>
+                <div class="cover-sheet__details">{{ sheet.person|genealogy_years }}</div>
                 <div class="cover-sheet__url"><a href="{{ sheet.url }}">{{ sheet.url }}</a></div>
             </td>
-            <td class="cover-sheet__code"><img src="{{ sheet.qrCode }}" alt=""></td>
+            <td class="cover-sheet__code"><img src="{{ sheet.qrCode }}" alt=""><div class="cover-sheet__reference">{{ sheet.person.reference }}</div></td>
         </tr>
     </table>
+    {% endblock %}
 
     <div class="cover-sheet__life">
         <table>

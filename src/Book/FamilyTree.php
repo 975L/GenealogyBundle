@@ -112,6 +112,12 @@ final class FamilyTree
         return $this->uids[$id] ?? $this->people[$id] ?? null;
     }
 
+    // The person of this uid, or of an id printed on a paper, the one of the last import otherwise
+    public function named(string $id): ?Person
+    {
+        return array_find($this->people, static fn (Person $person): bool => $id === $person->getReference()) ?? $this->get($id);
+    }
+
     // Every person of the tree
     /** @return list<Person> */
     public function people(): array

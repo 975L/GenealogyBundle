@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\DocumentUrlProviderInterface;
 use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Service\EventActs;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -32,33 +33,35 @@ class WheelPdf
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly DocumentName $documentName,
         private readonly PersonUrlProviderInterface $personUrlProvider,
+        private readonly ?DocumentUrlProviderInterface $documentUrlProvider = null,
+        private readonly ?PrintStyleInterface $printStyle = null,
     ) {
     }
 
     // One A4 page when the wheel holds on it, reduced only as much as needed, one page as large as the wheel otherwise
     public function poster(Person $person): string
     {
-        return $this->sheetPrinter->poster($this->wheel($person), $this->documentName->of(ChartStore::WHEEL, $person));
+        return $this->sheetPrinter->poster($this->wheel(ChartStore::WHEEL, $person), $this->documentName->of(ChartStore::WHEEL, $person));
     }
 
     // Whether the wheel needs several A4 sheets, holding on one page otherwise
     public function needsSheets(Person $person): bool
     {
-        return $this->sheetPrinter->needsSheets($this->wheel($person));
+        return $this->sheetPrinter->needsSheets($this->wheel(ChartStore::WHEEL, $person));
     }
 
     // The assembly plan, then every sheet of the grid; the one A4 page of the poster for a wheel holding on it
     public function sheets(Person $person): string
     {
-        return $this->sheetPrinter->sheets($this->wheel($person), $this->documentName->of(ChartStore::WHEEL_SHEETS, $person));
+        return $this->sheetPrinter->sheets($this->wheel(ChartStore::WHEEL_SHEETS, $person), $this->documentName->of(ChartStore::WHEEL_SHEETS, $person));
     }
 
-    // The wheel drawn around its centre, its title and legend, in the box holding them all
-    private function wheel(Person $person): ChartDrawing
+    // The wheel drawn around its centre, its title and legend, in the box holding them all, its code leading to the document of the kind given
+    private function wheel(string $kind, Person $person): ChartDrawing
     {
         $tree = AncestorTree::of($person);
         $layout = WheelLayout::of($tree, $this->trans(...), fn (Person | Family $record, string $date): ?string => $this->eventActs->url($record, $date, true));
-        $canvas = new PdfCanvas();
+        $canvas = new PdfCanvas($this->printStyle);
         $smallest = PHP_FLOAT_MAX;
         foreach ($layout->cells as $cell) {
             $canvas->fillColor($cell->rgb)->strokeColor([0.4, 0.4, 0.4], 0.15)->sector(0, 0, $cell->innerRadius, $cell->outerRadius, $cell->fromAngle, $cell->toAngle);
@@ -93,7 +96,7 @@ class WheelPdf
         $canvas->fillColor([0.0, 0.0, 0.0])->text($title, 0, $bounds[1] + 18, 12, 0, true);
         $bounds[2] = max($bounds[2], $this->legend($canvas, $tree, $bounds[0] + 12, $bounds[3] - BranchPalette::LEGEND_HEIGHT, $bounds[2] - $bounds[0] - 24) + self::PADDING);
 
-        return new ChartDrawing($canvas, $bounds, $smallest, $this->personUrlProvider->url($person));
+        return new ChartDrawing($canvas, $bounds, $smallest, $this->documentUrlProvider?->of($kind, $person) ?? $this->personUrlProvider->url($person), $person->getReference());
     }
 
     // One line per great-grandparent's branch with its hue, returning where the legend ends on the right
@@ -103,7 +106,7 @@ class WheelPdf
         foreach (array_keys(BranchPalette::HUES) as $index => $number) {
             if ($tree->has($number)) {
                 $person = $tree->people[$number];
-                $lines[$index] = [BranchPalette::ancestor($number, $person->getSex()), $this->trans('chart.legend', ['%name%' => $person->getFullName(), '%xref%' => $person->getXref()])];
+                $lines[$index] = [BranchPalette::ancestor($number, $person->getSex()), $this->trans('chart.legend', ['%name%' => $person->getFullName(), '%xref%' => $person->getReference()])];
             }
         }
 

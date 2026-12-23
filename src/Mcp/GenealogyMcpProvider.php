@@ -107,7 +107,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
         $tree = FamilyTree::load($this->entityManager);
-        $person = $tree->get($xref) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
+        $person = $tree->named($xref) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
         $this->sources = [];
         foreach ($this->entityManager->getRepository(Source::class)->findAll() as $source) {
             $this->sources[$source->getXref()] = $source->getTitle();
@@ -179,7 +179,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
     public function reliability(string $xref): array
     {
         $this->guard->role('site-role-editor', 'This account may not read the tree.');
-        $reliability = $this->ancestorReliability->of($xref) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
+        $reliability = $this->ancestorReliability->of($this->person($xref)->getUid()) ?? throw new ToolCallException(sprintf('Nobody has the id "%s".', $xref));
 
         return [
             'generations' => array_map(fn (array $generation): array => [
@@ -189,7 +189,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
             'issues' => array_map(fn (array $issue): array => [
                 'number' => $issue['number'],
                 'uid' => $issue['person']->getUid(),
-                'xref' => $issue['person']->getXref(),
+                'xref' => $issue['person']->getReference(),
                 'name' => $issue['person']->getFullName(),
                 'issue' => $issue['issue'],
                 'age' => $issue['parameters']['%age%'] ?? null,
@@ -330,7 +330,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
     /** @return array{uid: string, xref: string, name: string, years: string} */
     private function summary(Person $person): array
     {
-        return ['uid' => $person->getUid(), 'xref' => $person->getXref(), 'name' => $person->getFullName(), 'years' => $this->genealogyExtension->years($person)];
+        return ['uid' => $person->getUid(), 'xref' => $person->getReference(), 'name' => $person->getFullName(), 'years' => $this->genealogyExtension->years($person)];
     }
 
     // The transcription of a media as its document page gives it, the note written on it for a media without file

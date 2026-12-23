@@ -61,7 +61,7 @@ final readonly class WheelLayout
         foreach ($tree->people as $number => $person) {
             $acts = array_filter([self::BIRTH_TICK => $act($person, 'birth'), self::DEATH_TICK => $act($person, 'death')], static fn (?string $url): bool => null !== $url);
             $dates = [self::dated(EventActs::lifeSpan($person, $trans), $acts), self::dated(EventActs::lifeSpan($person, $trans, false), $acts)];
-            $cells[] = self::cell($number, $person, $radii, $spans[$number], $person->getXref(), $dates, $acts);
+            $cells[] = self::cell($number, $person, $radii, $spans[$number], $person->getReference(), $dates, $acts);
         }
 
         return new self($cells, self::borders($tree, $radii, $spans), self::extent($cells));

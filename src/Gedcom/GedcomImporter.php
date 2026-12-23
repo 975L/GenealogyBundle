@@ -209,7 +209,7 @@ class GedcomImporter
             'uid' => $person->getUid(),
             'formerUid' => $person->getUid(),
             'xref' => $xref,
-            'formerXref' => $person->getXref(),
+            'formerXref' => $person->getReference(),
             'name' => Person::writtenName(...RecordMapper::name($node->first('NAME'))),
             'formerName' => $person->getFullName(),
             'answer' => null,

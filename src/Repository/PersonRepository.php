@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Repository;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\EventActs;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\EntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /** @extends ServiceEntityRepository<Person> */
@@ -32,7 +33,14 @@ class PersonRepository extends ServiceEntityRepository
     // The person of this uid, or of this id in the file for a link or an agent still giving one
     public function findOneByUidOrXref(string $id): ?Person
     {
-        return $this->findOneBy([Person::isUid($id) ? 'uid' : 'xref' => $id]);
+        return self::named($this, $id);
+    }
+
+    // The same from any repository of people: an id printed on a paper first (Person::getReference()), the one of the last import otherwise
+    /** @param EntityRepository<Person> $people */
+    public static function named(EntityRepository $people, string $id): ?Person
+    {
+        return Person::isUid($id) ? $people->findOneBy(['uid' => $id]) : $people->findOneBy(['reference' => $id]) ?? $people->findOneBy(['xref' => $id]);
     }
 
     // Every person as a choice, written as everywhere else, "Louis MARTIN (31/01/1970 – 2044 · I0001)" => its uid, $trans writing the qualifiers of the dates, by surname then given names

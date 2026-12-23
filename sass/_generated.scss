@@ -23,24 +23,65 @@
     text-decoration: none;
 }
 
+// The zip of every PDF above the list, as wide as its label
+.genealogy-generated__item--archive {
+    width: fit-content;
+}
+
 // No underline on hovering, the site's own a:hover outweighing the class alone, which the label inside would inherit
 .genealogy-generated__item:hover,
 .genealogy-generated__item:focus-visible {
     text-decoration: none;
 }
 
-// The buttons of a row as high as one another, their label wrapping inside above the day the PDF was drawn
+// The buttons of a row as high as one another, in two parts: the icon, then the label wrapping above the day the PDF was drawn
 .genealogy-generated__item .btn {
     display: flex;
     flex: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: stretch;
     width: 100%;
+    padding: 0;
+    text-align: center;
     white-space: normal;
 }
 
-// The day and hour a PDF was drawn, under its label
+// The icon in the middle of its part, a line between it and the label, in the colour of the button
+.genealogy-generated__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2em;
+    border-inline-end: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+}
+
+.genealogy-generated__icon svg {
+    width: 1.5em;
+    height: 1.5em;
+    fill: currentcolor;
+}
+
+// The label beside the icon, its lines centred above the day the PDF was drawn
+.genealogy-generated__label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 0.7rem 0.25rem;
+}
+
+// Wider parts where the tile leaves the room for the longest word
+@media (min-width: 621px) {
+    .genealogy-generated__icon {
+        width: 2.6em;
+    }
+
+    .genealogy-generated__label {
+        padding-inline: 0.5rem;
+    }
+}
+
+// The day and hour a PDF was drawn, or that a click draws it, under its label
 .genealogy-generated__date {
     font-weight: normal;
     opacity: 0.8;
@@ -65,9 +106,11 @@
 
 // A PDF being drawn, a spinning ring beside its label until the browser opens it
 .genealogy-generated__item[aria-busy="true"] .btn::after {
+    flex: none;
+    align-self: center;
     width: 1em;
     height: 1em;
-    margin-top: 0.3em;
+    margin-inline-end: 0.5rem;
     border: 2px solid currentcolor;
     border-inline-end-color: transparent;
     border-radius: 50%;

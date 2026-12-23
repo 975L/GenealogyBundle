@@ -82,7 +82,7 @@ final readonly class ImplexLayout
             $size = min(self::NAME_SIZE, self::NAME_SIZE * (self::BOX_WIDTH - 4) / max(1.0, PdfCanvas::textWidth($name, self::NAME_SIZE, true)));
             self::text($drawing, TreeLayout::line([['text' => $name]], $size, true), $x + self::BOX_WIDTH / 2, $y + 4.6, self::INK, $sheet($person));
             $dates = EventActs::lifeSpan($person, $trans);
-            self::text($drawing, TreeLayout::line([...TreeLayout::dated($dates, $act($person, 'birth'), $act($person, 'death')), ['text' => ('' !== $dates ? ' · ' : '') . $person->getXref()]], self::DETAIL_SIZE), $x + self::BOX_WIDTH / 2, $y + 8.8, self::INK);
+            self::text($drawing, TreeLayout::line([...TreeLayout::dated($dates, $act($person, 'birth'), $act($person, 'death')), ['text' => ('' !== $dates ? ' · ' : '') . $person->getReference()]], self::DETAIL_SIZE), $x + self::BOX_WIDTH / 2, $y + 8.8, self::INK);
         };
         $stroke = static function (float $x0, float $y0, float $x1, float $y1, array $rgb = self::STROKE, float $width = 0.3) use (&$drawing): void {
             $drawing['strokes'][] = ['x0' => $x0, 'y0' => $y0, 'x1' => $x1, 'y1' => $y1, 'rgb' => $rgb, 'width' => $width];

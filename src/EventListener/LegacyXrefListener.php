@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\EventListener;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Gedcom\UidBackfill;
+use c975L\GenealogyBundle\Repository\PersonRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -49,8 +50,8 @@ class LegacyXrefListener
             return;
         }
 
-        $record = $this->entityManager->getRepository(self::FAMILY_ROUTE === $route ? Family::class : Person::class)->findOneBy(['xref' => $xref]);
-        if (!$record instanceof Person && !$record instanceof Family) {
+        $record = self::FAMILY_ROUTE === $route ? $this->entityManager->getRepository(Family::class)->findOneBy(['xref' => $xref]) : PersonRepository::named($this->entityManager->getRepository(Person::class), $xref);
+        if (null === $record) {
             throw new NotFoundHttpException('Nobody has this id.');
         }
         // A tree stored before uids is given them by the first address naming one of its rows

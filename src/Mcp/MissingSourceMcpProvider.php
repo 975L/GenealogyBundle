@@ -16,6 +16,7 @@ use c975L\ConfigBundle\Mcp\McpToolProviderInterface;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Entity\UnfoundRecord;
+use c975L\GenealogyBundle\Repository\PersonRepository;
 use c975L\GenealogyBundle\Repository\UnfoundRecordRepository;
 use c975L\GenealogyBundle\Service\MissingSources;
 use c975L\GenealogyBundle\Twig\LineageExtension;
@@ -64,7 +65,7 @@ class MissingSourceMcpProvider implements McpToolProviderInterface
     public function list(string $xref, ?int $generation = null): array
     {
         $this->guard();
-        $uid = $this->entityManager->getRepository(Person::class)->findOneBy([Person::isUid($xref) ? 'uid' : 'xref' => $xref])?->getUid() ?? throw new ToolCallException(sprintf('Nobody has the id "%s": find it with genealogy_person_search.', $xref));
+        $uid = $this->person($xref)->getUid();
         $generations = array_column($this->missingSources->generations($uid), null, 'generation');
         $missing = null !== $generation ? $generations[$generation] ?? null : (array_values($generations)[0] ?? null);
 
@@ -75,7 +76,7 @@ class MissingSourceMcpProvider implements McpToolProviderInterface
                 'kind' => $record['kind'],
                 'uid' => $record['uid'],
                 'number' => $record['number'],
-                'people' => array_map(fn (Person $person): array => ['uid' => $person->getUid(), 'xref' => $person->getXref(), 'name' => $person->getFullName(), 'tie' => null !== $record['tie'] ? $this->translator->trans(LineageExtension::key($record['tie']['relation'], $person), $record['tie']['parameters'], 'genealogy') : null], $record['people']),
+                'people' => array_map(fn (Person $person): array => ['uid' => $person->getUid(), 'xref' => $person->getReference(), 'name' => $person->getFullName(), 'tie' => null !== $record['tie'] ? $this->translator->trans(LineageExtension::key($record['tie']['relation'], $person), $record['tie']['parameters'], 'genealogy') : null], $record['people']),
                 'date' => $record['event']?->getDateRaw(),
                 'place' => $record['event']?->getPlace()?->getName(),
             ], $missing['records'] ?? []),
@@ -137,7 +138,9 @@ class MissingSourceMcpProvider implements McpToolProviderInterface
             return $id;
         }
 
-        return $this->entityManager->getRepository('marriage' === $kind ? Family::class : Person::class)->findOneBy(['xref' => $id])?->getUid() ?? $id;
+        $record = 'marriage' === $kind ? $this->entityManager->getRepository(Family::class)->findOneBy(['xref' => $id]) : PersonRepository::named($this->entityManager->getRepository(Person::class), $id);
+
+        return $record?->getUid() ?? $id;
     }
 
     /** @return array<string, string|null> */

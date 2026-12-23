@@ -37,6 +37,11 @@ class SheetPrinter
 
     private const float CODE_BAND = self::CODE + 2.0;
 
+    // The reference written under the QR code (mm): its line, and its text, reduced for an id wider than the code
+    private const float REFERENCE = 4.5;
+
+    private const float REFERENCE_SIZE = 4.0;
+
     private const string LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
     // The smallest text a chart reduced to hold on one A4 page may keep (mm, about 4.5 pt once printed), beyond which it is printed at its real size on several
@@ -201,7 +206,7 @@ class SheetPrinter
     // The whole chart in miniature on an A4 portrait page, the grid of sheets over it and how to put them together
     /**
      * @param array{name: string, ratio: float}|null                                                                                                   $logo
-     * @param array{name: string, url: string}|null                                                                                                    $code
+     * @param array{name: string, url: string, reference: string}|null                                                                                 $code
      * @param array{float, float, float, float}                                                                                                        $bounds
      * @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid
      */
@@ -209,7 +214,7 @@ class SheetPrinter
     {
         $gridWidth = $grid['columns'] * $grid['tileWidth'];
         $gridHeight = $grid['rows'] * $grid['tileHeight'];
-        $scale = min(190 / $gridWidth, (null === $code ? 240 : 240 - self::CODE) / $gridHeight);
+        $scale = min(190 / $gridWidth, (null === $code ? 240 : 240 - self::CODE - self::referenceLine($code['reference'])) / $gridHeight);
         $left = (210 - $gridWidth * $scale) / 2;
         $top = 44.0;
         $canvas = new PdfCanvas();
@@ -237,7 +242,7 @@ class SheetPrinter
     // One sheet: its share of the chart with the glue strips beyond it, the cut lines on top and left, and where it goes
     /**
      * @param array{name: string, ratio: float}|null                                                                                                   $logo
-     * @param array{name: string, url: string}|null                                                                                                    $code
+     * @param array{name: string, url: string, reference: string}|null                                                                                 $code
      * @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid
      */
     private function sheetPage(PdfDocument $document, ?array $logo, ?array $code, string $form, ChartDrawing $drawing, array $grid, int $column, int $row, string $name): void
@@ -303,25 +308,36 @@ class SheetPrinter
     // The band kept below a drawing, taller when a QR code stands in it
     private static function band(ChartDrawing $drawing): float
     {
-        return '' === $drawing->url ? self::FOOTER : self::CODE_BAND;
+        return '' === $drawing->url ? self::FOOTER : self::CODE_BAND + self::referenceLine($drawing->reference);
+    }
+
+    // The height kept under the QR code for its reference, none without one
+    private static function referenceLine(string $reference): float
+    {
+        return '' === $reference ? 0.0 : self::REFERENCE;
     }
 
     // The QR code leading to the address of the drawing, held by the document, null when the drawing has none
-    /** @return array{name: string, url: string}|null */
+    /** @return array{name: string, url: string, reference: string}|null */
     private function code(PdfDocument $document, ChartDrawing $drawing): ?array
     {
-        return '' === $drawing->url ? null : ['name' => $document->addImage($this->personQrCode->pixels($drawing->url)), 'url' => $drawing->url];
+        return '' === $drawing->url ? null : ['name' => $document->addImage($this->personQrCode->pixels($drawing->url)), 'url' => $drawing->url, 'reference' => $drawing->reference];
     }
 
-    // Draws the QR code at the right end of a page of this width, its foot at the height given, leading to its address when clicked too; the width left to the footer
-    /** @param array{name: string, url: string}|null $code */
+    // Draws the QR code at the right end of a page of this width, its reference centred under it, the foot of both at the height given, leading to its address when clicked too; the width left to the footer
+    /** @param array{name: string, url: string, reference: string}|null $code */
     private static function drawCode(PdfCanvas $canvas, ?array $code, float $width, float $foot): float
     {
         if (null === $code) {
             return $width;
         }
         $left = $width - self::BORDER - self::CODE;
-        $canvas->image($code['name'], $left, $foot - self::CODE, self::CODE, self::CODE)->link($left, $foot - self::CODE, self::CODE, self::CODE, $code['url']);
+        $top = $foot - self::CODE - self::referenceLine($code['reference']);
+        $canvas->image($code['name'], $left, $top, self::CODE, self::CODE)->link($left, $top, self::CODE, self::CODE, $code['url']);
+        if ('' !== $code['reference']) {
+            $size = self::REFERENCE_SIZE * min(1.0, self::CODE / PdfCanvas::textWidth($code['reference'], self::REFERENCE_SIZE, true));
+            $canvas->fillColor([0.0, 0.0, 0.0])->text($code['reference'], $left + self::CODE / 2, $foot, $size, 0, true);
+        }
 
         return $left;
     }

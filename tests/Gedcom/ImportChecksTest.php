@@ -132,6 +132,8 @@ class ImportChecksTest extends TestCase
         $this->entityManager->clear();
 
         $this->assertSame($former, TestEntityManager::uidOf($this->entityManager, 'I3'));
+        // The id on their papers comes back with it
+        $this->assertSame('I1', TestEntityManager::person($this->entityManager, 'I3')->getReference());
         $this->assertSame([$former . ' added', TestEntityManager::uidOf($this->entityManager, 'I2') . ' added'], $this->records());
         $this->assertSame(1, $this->entityManager->getRepository(UnfoundRecord::class)->count(['uid' => $former]));
         $this->assertSame([], $this->importChecks->open());
@@ -159,6 +161,21 @@ class ImportChecksTest extends TestCase
         $this->assertSame([$former . ' added', TestEntityManager::uidOf($this->entityManager, 'I2') . ' added', $former . ' removed', $uid . ' added'], $this->records());
         $this->assertSame(1, $this->entityManager->getRepository(UnfoundRecord::class)->count(['uid' => $former]));
         $this->assertSame(0, $this->entityManager->getRepository(UnfoundRecord::class)->count(['uid' => $uid]));
+    }
+
+    // Someone taken for another numbered before them no longer carries the id on the papers of that other
+    public function testTwoPeoplePartTheirIdOnThePapers(): void
+    {
+        $this->importAfter(str_replace('@I1@', '@I9@', self::TREE));
+        $this->importAfter(self::TREE);
+        $this->importAfter(self::OTHER);
+        $this->assertSame('I9', TestEntityManager::person($this->entityManager, 'I1')->getReference());
+
+        $open = $this->importChecks->open()[0];
+        $this->importChecks->resolve($open['log'], $open['index'], ImportChecks::DIFFERENT);
+        $this->entityManager->clear();
+
+        $this->assertSame('I1', TestEntityManager::person($this->entityManager, 'I1')->getReference());
     }
 
     // An answer that pairs nothing anew leaves the uids as the import gave them

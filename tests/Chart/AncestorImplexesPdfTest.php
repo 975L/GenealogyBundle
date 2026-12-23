@@ -33,7 +33,7 @@ class AncestorImplexesPdfTest extends TestCase
         preg_match('/data:image\/svg\+xml;base64,([^"]+)"/', $html, $curve);
         $this->assertNotFalse(simplexml_load_string(base64_decode($curve[1] ?? '', true) ?: ''));
         $this->assertStringContainsString('implexes-legend--rate', $html);
-        $this->assertStringContainsString('<img class="implexes-code" src="' . TestTwig::personQrCode()->dataUri(TestTwig::personUrls()->url($person)) . '"', $html);
+        $this->assertStringContainsString('<div class="implexes-code"><img src="' . TestTwig::personQrCode()->dataUri(TestTwig::personUrls()->url($person)) . '" alt="">I8</div>', $html);
         $this->assertStringContainsString('6 ancêtres différents pour 7 numéros Sosa connus, soit 14,3 % d&#039;implexe.', $html);
         $this->assertStringContainsString('<td>25,0 %</td>', $html);
         $this->assertStringContainsString('Ancêtres présents plusieurs fois (1)', $html);

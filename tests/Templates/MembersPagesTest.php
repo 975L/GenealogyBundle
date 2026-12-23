@@ -99,6 +99,14 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_chart_tree/' . $this->uid('I8') . '/ascendants"', $html);
         $this->assertStringContainsString('src="/bundles/c975lgenealogy/images/charts/sablier.svg"', $html);
         $this->assertStringContainsString('data-genealogy-archive', $html);
+        // The zip of every PDF told by its icon, in a button like theirs
+        $this->assertMatchesRegularExpression('#aria-label="ZIP">.*?</svg>\s*</span>\s*<span class="genealogy-generated__label">\s*Télécharger tous les PDF\s*</span>#', $html);
+        // A PDF told by its icon and not by its label, saying that a click draws it as long as none is
+        $this->assertMatchesRegularExpression('#aria-label="PDF">.*?</svg>\s*</span>\s*<span class="genealogy-generated__label">\s*Arbre ascendants\s*<small[^>]+data-genealogy-undrawn>Sera créé au clic<#', $html);
+        $this->assertStringNotContainsString('(PDF)', $html);
+        // A page seen on the site told by an icon of its own
+        $this->assertMatchesRegularExpression('#<svg[^>]+aria-hidden="true">(?:(?!</svg>).)*</svg>\s*</span>\s*<span class="genealogy-generated__label">\s*Arbre interactif\s*</span>#', $html);
+        $this->assertStringNotContainsString('data-genealogy-undrawn', $this->twig->render('@c975LGenealogy/person/_tile_button.html.twig', ['label' => 'Item 1', 'pdf' => true, 'date' => new \DateTimeImmutable('2026-01-31 10:00')]));
         $this->assertStringNotContainsString('genealogy_chart_tree_sheets', $html);
         $this->assertStringContainsString('Arbre interactif', $html);
         $this->assertStringContainsString('Petits-enfants', $html);

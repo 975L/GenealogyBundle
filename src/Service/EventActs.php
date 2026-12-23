@@ -112,7 +112,7 @@ class EventActs implements TreeStateInterface
     /** @param \Closure(string, array<string, int|string>): string $trans */
     public static function details(Person $person, \Closure $trans, bool $full = true): string
     {
-        return implode(' · ', array_filter([self::lifeSpan($person, $trans, $full), $person->getXref()], static fn (string $part): bool => '' !== $part));
+        return implode(' · ', array_filter([self::lifeSpan($person, $trans, $full), $person->getReference()], static fn (string $part): bool => '' !== $part));
     }
 
     // The life span of the charts, "?" for an unknown birth when the death is known; the years alone when $full is false, for the room a narrow sector leaves
