@@ -28,7 +28,7 @@ class PdfFooter
     ) {
     }
 
-    // "SampleJohn-Wheel-I1.pdf · page 1 / 3 · generated on 1/31/26, 2:05 PM by {logo} catalog.example", the page and count given as numbers or as placeholders an HTML engine fills, the logo always a placeholder left to who draws the page
+    // "SampleJohn-Wheel-I1.pdf · page 1 / 3 · generated on 1/31/26, 2:05 PM (Paris time) by {logo} catalog.example", the page and count given as numbers or as placeholders an HTML engine fills, the logo always a placeholder left to who draws the page
     public function text(string $name, int | string $page, int | string $pages): string
     {
         return $this->translator->trans('chart.footer', [
@@ -40,11 +40,24 @@ class PdfFooter
         ], 'genealogy');
     }
 
-    // The day and time in the language read, the narrow space English puts before AM and PM missing from the standard fonts of a PDF
+    // The day and time in the language read, at the hour of the site's "site-timezone" and naming it, PHP's standing in for an unknown one, the narrow space English puts before AM and PM missing from the standard fonts of a PDF
     private function now(): string
     {
-        $formatter = new \IntlDateFormatter($this->translator->getLocale(), \IntlDateFormatter::SHORT, \IntlDateFormatter::SHORT);
+        $timezone = $this->configService->get('site-timezone');
+        $timezone = \in_array($timezone, \DateTimeZone::listIdentifiers(), true) ? $timezone : date_default_timezone_get();
+        $now = $this->clock->now();
+        $formatter = new \IntlDateFormatter($this->translator->getLocale(), \IntlDateFormatter::SHORT, \IntlDateFormatter::SHORT, $timezone);
+        $date = str_replace("\u{202F}", ' ', (string) $formatter->format($now));
 
-        return str_replace("\u{202F}", ' ', (string) $formatter->format($this->clock->now()));
+        // UTC and its like are named after no city
+        if (!str_contains($timezone, '/')) {
+            return $date . ' ' . $timezone;
+        }
+
+        $formatter->setPattern('VVV');
+        $city = (string) $formatter->format($now);
+        $key = 1 === preg_match('/^[AEIOUÉÎ]/u', $city) ? 'chart.footer_zone_vowel' : 'chart.footer_zone';
+
+        return $date . ' (' . $this->translator->trans($key, ['%city%' => $city], 'genealogy') . ')';
     }
 }

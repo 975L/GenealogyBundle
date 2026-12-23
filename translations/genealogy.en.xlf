@@ -82,6 +82,14 @@
                 <source>chart.footer</source>
                 <target>%name% · page %page% / %pages% · generated on %date% by %site%</target>
             </trans-unit>
+            <trans-unit id="vyNVKc1">
+                <source>chart.footer_zone</source>
+                <target>%city% time</target>
+            </trans-unit>
+            <trans-unit id="RHv9Cz4">
+                <source>chart.footer_zone_vowel</source>
+                <target>%city% time</target>
+            </trans-unit>
             <trans-unit id=".S.N4.m">
                 <source>chart.glue_under</source>
                 <target>glue — under %sheet%</target>

@@ -133,9 +133,9 @@ final class TestTwig
     }
 
     // The footer of the PDFs in French, the site named when given
-    public static function pdfFooter(string $site = '', string $locale = 'fr'): PdfFooter
+    public static function pdfFooter(string $site = '', string $locale = 'fr', string $timezone = 'UTC'): PdfFooter
     {
-        return new PdfFooter(self::translator($locale), new TestConfig(['site-name' => $site]), new MockClock('2026-01-31 14:05'));
+        return new PdfFooter(self::translator($locale), new TestConfig(['site-name' => $site, 'site-timezone' => $timezone]), new MockClock('2026-01-31 14:05', 'UTC'));
     }
 
     // A generator handing back the footer asked for, then the HTML, after a PDF signature

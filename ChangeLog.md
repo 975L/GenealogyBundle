@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.30.1
+
+PDF footer time in the site's timezone
+
+- Day and time of the PDF footers in the `site-timezone` of the configuration, PHP's own for an unknown one, named after its city (`chart.footer_zone`, `chart.footer_zone_vowel`) or as `UTC` (23/12/2026)
+
 ## v1.30.0
 
 Event notes and other names from the GEDCOM, logo in the PDF footers

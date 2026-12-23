@@ -16,6 +16,11 @@
                 "en": "Genealogy: your site's logo now stands before its name at the foot of every PDF, along with the day and time it was drawn, those already drawn being drawn again when next opened. It is the logo uploaded in the site's graphics; without one the footer keeps its text alone.",
                 "fr": "Généalogie : le logo de votre site figure désormais devant son nom au pied de chaque PDF, avec la date et l'heure de sa création, ceux déjà dessinés étant redessinés à leur prochaine ouverture. C'est le logo téléversé dans les graphismes du site ; sans logo, le pied de page garde son seul texte.",
                 "es": "Genealogía: el logotipo de su sitio aparece ahora delante de su nombre al pie de cada PDF, con la fecha y la hora de su creación, los ya dibujados se dibujan de nuevo la próxima vez que se abran. Es el logotipo subido en los gráficos del sitio; sin logotipo, el pie de página conserva solo su texto."
+            },
+            {
+                "en": "Genealogy: the time at the foot of every PDF is now that of your site's timezone, set in the general configuration, and says so (\"Paris time\").",
+                "fr": "Généalogie : l'heure au pied de chaque PDF est désormais celle du fuseau horaire de votre site, réglé dans la configuration générale, et le précise (« heure de Paris »).",
+                "es": "Genealogía: la hora al pie de cada PDF es ahora la de la zona horaria de su sitio, definida en la configuración general, y lo indica («hora de Paris»)."
             }
         ]
     },
