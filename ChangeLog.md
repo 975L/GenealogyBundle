@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.30.2
+
+3d-force-graph 1.81.7
+
+- 3d-force-graph 1.81.7 (23/12/2026)
+
 ## v1.30.1
 
 PDF footer time in the site's timezone
