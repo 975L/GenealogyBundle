@@ -10,7 +10,7 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
-// A vector PDF written by hand, with what a chart needs and nothing more: pages of any size in millimetres, forms drawn once and placed on several pages, Helvetica and a translucent fill
+// A vector PDF written by hand, with what a chart needs and nothing more: pages of any size in millimetres, forms and images held once and placed on several pages, Helvetica and a translucent fill
 class PdfDocument
 {
     private const float POINTS_PER_MM = 72 / 25.4;
@@ -30,6 +30,9 @@ class PdfDocument
     /** @var array<string, int> */
     private array $forms = [];
 
+    /** @var array<string, int> */
+    private array $images = [];
+
     // A form drawn once in its own millimetre space (y down), placed later by its name with PdfCanvas::form()
     public function addForm(PdfCanvas $canvas, float $x0, float $y0, float $x1, float $y1): string
     {
@@ -38,6 +41,26 @@ class PdfDocument
             \sprintf('/Type /XObject /Subtype /Form /BBox [%F %F %F %F] /Resources %s ', $x0, $y0, $x1, $y1, $this->resources(false)),
             $canvas->getContent()
         ));
+
+        return $name;
+    }
+
+    // An image flattened on the white of the paper, placed later by its name with PdfCanvas::image()
+    public function addImage(\GdImage $image): string
+    {
+        [$width, $height] = [imagesx($image), imagesy($image)];
+        $flat = imagecreatetruecolor($width, $height);
+        imagefill($flat, 0, 0, 0xFFFFFF);
+        imagecopy($flat, $image, 0, 0, 0, 0, $width, $height);
+        $pixels = '';
+        for ($y = 0; $y < $height; ++$y) {
+            for ($x = 0; $x < $width; ++$x) {
+                $pixels .= substr(pack('N', imagecolorat($flat, $x, $y)), 1);
+            }
+        }
+
+        $name = 'Im' . (\count($this->images) + 1);
+        $this->images[$name] = $this->addObject($this->stream(\sprintf('/Type /XObject /Subtype /Image /Width %d /Height %d /ColorSpace /DeviceRGB /BitsPerComponent 8 ', $width, $height), $pixels));
 
         return $name;
     }
@@ -124,11 +147,12 @@ class PdfDocument
         return $id;
     }
 
-    // Fonts and graphic state everywhere, the forms only on pages since a form never draws another
-    private function resources(bool $withForms): string
+    // Fonts and graphic state everywhere, the forms and images only on pages since a form never draws another
+    private function resources(bool $onPage): string
     {
-        $forms = $withForms && [] !== $this->forms
-            ? ' /XObject << ' . implode(' ', array_map(static fn (string $name, int $id): string => '/' . $name . ' ' . $id . ' 0 R', array_keys($this->forms), $this->forms)) . ' >>'
+        $drawn = $this->forms + $this->images;
+        $forms = $onPage && [] !== $drawn
+            ? ' /XObject << ' . implode(' ', array_map(static fn (string $name, int $id): string => '/' . $name . ' ' . $id . ' 0 R', array_keys($drawn), $drawn)) . ' >>'
             : '';
 
         return '<< /Font << /F1 3 0 R /F2 4 0 R >> /ExtGState << /GS1 5 0 R >>' . $forms . ' >>';

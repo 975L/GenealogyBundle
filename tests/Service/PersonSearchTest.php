@@ -27,6 +27,8 @@ class PersonSearchTest extends BookTestCase
         $this->assertSame(['I12'], $xrefs($search->search('emile martin')));
         $this->assertSame(['I12'], $xrefs($search->search('MARTIN Émile')));
         $this->assertSame(['I8'], $xrefs($search->search('i8')));
+        // By another name of theirs, a word of each name found together
+        $this->assertSame(['I9'], $xrefs($search->search('mariette marie')));
         $this->assertCount(2, $search->search('martin', 2));
         $this->assertSame([], $search->search(' , '));
         $this->assertSame([], $search->search('nobody'));

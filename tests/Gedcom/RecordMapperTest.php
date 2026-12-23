@@ -47,6 +47,7 @@ class RecordMapperTest extends TestCase
             ["1 BIRT Y\n2 TYPE Birth of someone", null, null],
             ["1 RESI\n2 TYPE 1 Main street\n2 PLAC Town-A", null, '1 Main street'],
             ["1 RESI\n2 TYPE Home\n2 ADDR 2 Side street", null, '2 Side street'],
+            ["1 RESI\n2 NOTE Lodged with a cousin", null, null],
         ];
     }
 
@@ -84,6 +85,23 @@ class RecordMapperTest extends TestCase
     public static function leftOut(): array
     {
         return [["1 FACT I0015\n2 TYPE Merged id"], ["1 RESI\n2 DATE 1900"], ['1 RESI'], ['1 MARR']];
+    }
+
+    // The names beside the first one with their kind, one repeating it or another left out whatever its case, as an empty one
+    public function testTheOtherNamesOfAPerson(): void
+    {
+        $names = static fn (string $record): array => array_map(static fn (array $name): string => ($name['type'] ?? '-') . ' ' . $name['givenNames'] . '/' . $name['surname'], RecordMapper::otherNames(new GedcomParser()->parse("0 HEAD\n1 CHAR UTF-8\n0 @I1@ INDI\n" . $record . "\n0 TRLR\n")['INDI']['I1']));
+
+        $this->assertSame(['nickname Annie/', 'usual Rose/', 'maiden Anna/Former', '- /Alone', 'Stage name Star/'], $names(implode("\n", [
+            "1 NAME Anna Rose /Item/\n2 TYPE birth\n2 NICK Annie\n2 _RUFNAME Rose",
+            "1 NAME Anna /Former/\n2 TYPE MAIDEN\n2 NICK annie",
+            "1 NAME ANNA ROSE /ITEM/\n2 TYPE aka",
+            "1 NAME /Alone/\n2 TYPE Unknown",
+            "1 NAME Star\n2 TYPE Stage name",
+            '1 NAME',
+        ])));
+        $this->assertSame([], $names('1 NAME Anna /Item/'));
+        $this->assertSame([], $names('1 SEX F'));
     }
 
     private function event(string $record): GedcomNode

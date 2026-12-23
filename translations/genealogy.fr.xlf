@@ -80,7 +80,7 @@
             </trans-unit>
             <trans-unit id="Z2hUF5E">
                 <source>chart.footer</source>
-                <target>%name% · page %page% / %pages% · généré par %site%</target>
+                <target>%name% · page %page% / %pages% · généré le %date% par %site%</target>
             </trans-unit>
             <trans-unit id=".S.N4.m">
                 <source>chart.glue_under</source>
@@ -1754,6 +1754,10 @@
                 <source>label.genealogy_history_action_removed</source>
                 <target>Retrait</target>
             </trans-unit>
+            <trans-unit id="WFGjK1L">
+                <source>label.genealogy_history_kind_event_note</source>
+                <target>%event% (note)</target>
+            </trans-unit>
             <trans-unit id="p_dPUFQ">
                 <source>label.genealogy_history_kind_media</source>
                 <target>Document</target>
@@ -1765,6 +1769,10 @@
             <trans-unit id="Is4sEt6">
                 <source>label.genealogy_history_kind_note</source>
                 <target>Notes</target>
+            </trans-unit>
+            <trans-unit id="kTEo5_a">
+                <source>label.genealogy_history_kind_other_name</source>
+                <target>Autre nom</target>
             </trans-unit>
             <trans-unit id="SuMBUCG">
                 <source>label.genealogy_history_kind_parents</source>
@@ -1909,6 +1917,10 @@
             <trans-unit id="GqETOW1">
                 <source>label.genealogy_notes</source>
                 <target>Notes</target>
+            </trans-unit>
+            <trans-unit id="66z1fgk">
+                <source>label.genealogy_other_name</source>
+                <target>%kind% : %name%</target>
             </trans-unit>
             <trans-unit id="_wQryDW">
                 <source>label.genealogy_other_sources</source>
@@ -2477,6 +2489,42 @@
             <trans-unit id="EsCLRYX">
                 <source>missing_source.marriage</source>
                 <target>Mariage de %name%</target>
+            </trans-unit>
+            <trans-unit id="KNZ8URM">
+                <source>name_type.aka</source>
+                <target>Dit aussi</target>
+            </trans-unit>
+            <trans-unit id="Nv9aYnz">
+                <source>name_type.birth</source>
+                <target>Nom de naissance</target>
+            </trans-unit>
+            <trans-unit id="LIKmVxI">
+                <source>name_type.immigrant</source>
+                <target>Nom d'immigration</target>
+            </trans-unit>
+            <trans-unit id="_Wzy10C">
+                <source>name_type.maiden</source>
+                <target>Nom de jeune fille</target>
+            </trans-unit>
+            <trans-unit id="WGd4TlM">
+                <source>name_type.married</source>
+                <target>Nom marital</target>
+            </trans-unit>
+            <trans-unit id="wHhS.b0">
+                <source>name_type.nickname</source>
+                <target>Surnom</target>
+            </trans-unit>
+            <trans-unit id="MiIyYgq">
+                <source>name_type.other</source>
+                <target>Autre nom</target>
+            </trans-unit>
+            <trans-unit id="13Wes9C">
+                <source>name_type.professional</source>
+                <target>Nom professionnel</target>
+            </trans-unit>
+            <trans-unit id="fDzDWAm">
+                <source>name_type.usual</source>
+                <target>Prénom usuel</target>
             </trans-unit>
         </body>
     </file>

@@ -26,6 +26,9 @@ class PdfCanvas
     // Width of the characters past ASCII (accented letters, dash), close to a lower case letter's
     private const int DEFAULT_WIDTH = 580;
 
+    // Width of the middle dot between two parts of a line
+    private const int DOT_WIDTH = 278;
+
     private string $content = '';
 
     // The areas leading to an address, in the millimetres of the drawing, laid on the pages by SheetPrinter
@@ -38,7 +41,11 @@ class PdfCanvas
         $total = 0;
         foreach (mb_str_split($text) as $char) {
             $code = mb_ord($char);
-            $total += $code >= 32 && $code <= 126 ? self::WIDTHS[$code - 32] : self::DEFAULT_WIDTH;
+            $total += match (true) {
+                $code >= 32 && $code <= 126 => self::WIDTHS[$code - 32],
+                '·' === $char => self::DOT_WIDTH,
+                default => self::DEFAULT_WIDTH,
+            };
         }
 
         return $total / 1000 * $size * ($bold ? 1.06 : 1.0);
@@ -209,6 +216,12 @@ class PdfCanvas
     public function form(string $name): static
     {
         return $this->raw('/' . $name . ' Do');
+    }
+
+    // Draws an image the document holds, by its name, from its top left corner
+    public function image(string $name, float $x, float $y, float $width, float $height): static
+    {
+        return $this->save()->transform($width, 0, 0, -$height, $x, $y + $height)->form($name)->restore();
     }
 
     // Starts a path at a point of a circle around (cx, cy)

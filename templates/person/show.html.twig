@@ -22,6 +22,7 @@
                 {% if invitation_url %}<p><a class="btn btn-secondary btn-sm" href="{{ invitation_url }}" rel="nofollow">{{ 'label.genealogy_invite'|trans }}</a></p>{% endif %}
                 {% set occupations = person.events|filter(event => 'OCCU' == event.kind and event.value)|map(event => event.value) %}
                 {% if occupations is not empty %}<p class="genealogy-person__occupations">{{ occupations|join(', ') }}</p>{% endif %}
+                {{ include('@c975LGenealogy/person/_other_names.html.twig') }}
                 {{ include('@c975LGenealogy/person/_documents.html.twig') }}
             </div>
         </section>
@@ -45,6 +46,8 @@
                             {% for line in life.lines %}
                                 <li class="genealogy-event genealogy-event--{{ line.event.group }} genealogy-event--{{ line.event.kind|lower|trim('_') }}">
                                     {{ component('c975LGenealogy:Event:Line', {event: line.event, tie: line.tie, people: line.people}) }}
+                                    {# The notes of the person's own events and unions, those of a relative being on their own sheet #}
+                                    {% if line.tie is null or 'with' == line.tie %}{{ include('@c975LGenealogy/person/_event_notes.html.twig', {event: line.event}) }}{% endif %}
                                     {{ include('@c975LGenealogy/person/_citations.html.twig', {citations: line.citations}) }}
                                 </li>
                             {% endfor %}

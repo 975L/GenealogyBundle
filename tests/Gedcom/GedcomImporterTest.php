@@ -111,6 +111,31 @@ class GedcomImporterTest extends TestCase
         $this->assertSame('between 1999 2000', $this->person('I0003')?->getBirthDate());
     }
 
+    // The notes on the events of a person and of a union, inline or shared, and the other names, each kept, then gone with the file
+    public function testEventNotesAndOtherNames(): void
+    {
+        $tree = "0 HEAD\n0 @I1@ INDI\n1 NAME Anna /Item/\n%s1 BIRT\n2 DATE 1901\n%s0 @F1@ FAM\n1 WIFE @I1@\n1 MARR\n%s0 @N1@ NOTE Shared words\n0 TRLR\n";
+        $import = function (string ...$parts) use ($tree): ?Person {
+            $path = $this->temporary(sprintf($tree, ...$parts));
+            $this->importer->import($path);
+            unlink($path);
+            $this->entityManager->clear();
+
+            return $this->person('I1');
+        };
+
+        $person = $import("1 NAME Annie /Other/\n2 TYPE aka\n", "2 NOTE First words\n2 NOTE @N1@\n", "2 NOTE At noon\n");
+        $this->assertSame(['First words', 'Shared words'], $person?->getEvent('BIRT')?->getNotes());
+        $this->assertSame(['At noon'], $this->entityManager->getRepository(Family::class)->findOneBy(['xref' => 'F1'])?->getEvent('MARR')?->getNotes());
+        $this->assertSame([], $person->getNotes());
+        $this->assertSame([['type' => 'aka', 'givenNames' => 'Annie', 'surname' => 'Other']], $person->getOtherNames());
+        $this->assertSame('Anna ITEM', $person->getFullName());
+
+        $person = $import('', '', '');
+        $this->assertSame([], $person?->getEvent('BIRT')?->getNotes());
+        $this->assertSame([], $person->getOtherNames());
+    }
+
     // A media path is kept from the media folder on, its note being the transcription
     public function testMedia(): void
     {

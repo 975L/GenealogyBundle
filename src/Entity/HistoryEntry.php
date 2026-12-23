@@ -28,14 +28,18 @@ class HistoryEntry
 
     public const string EVENT = 'event';
 
+    public const string EVENT_NOTE = 'event_note';
+
+    public const string OTHER_NAME = 'other_name';
+
     public const string MEDIA = 'media';
 
     public const string SOURCE = 'source';
 
     public const string TRANSCRIPTION = 'transcription';
 
-    // Every kind a detail has, an event told by its own GEDCOM tag
-    public const array KINDS = [self::RECORD, 'name', 'parents', 'spouses', self::EVENT, self::MEDIA, self::SOURCE, 'note', self::TRANSCRIPTION];
+    // Every kind a detail has, an event and its notes told by its own GEDCOM tag
+    public const array KINDS = [self::RECORD, 'name', self::OTHER_NAME, 'parents', 'spouses', self::EVENT, self::EVENT_NOTE, self::MEDIA, self::SOURCE, 'note', self::TRANSCRIPTION];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -55,7 +59,7 @@ class HistoryEntry
         #[Assert\Choice(choices: self::KINDS)]
         #[Assert\Length(max: 15)]
         private string $kind,
-        // What the kind leaves to tell: the GEDCOM tag of an event, the id of a media or a source
+        // What the kind leaves to tell: the GEDCOM tag of an event or of the event a note is on, the id of a media or a source
         #[ORM\Column(length: 20, nullable: true, options: ['collation' => Person::XREF_COLLATION])]
         #[Assert\Length(max: 20)]
         private ?string $detail,

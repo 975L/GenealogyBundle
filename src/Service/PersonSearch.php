@@ -13,7 +13,7 @@ namespace c975L\GenealogyBundle\Service;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Finds people by their names or id: every word has to be found, in any order and whatever its accents or case, "jeanne duhil" finding "DUHIL Jeanne"
+// Finds people by their names, the other ones included, or id: every word has to be found, in any order and whatever its accents or case, "jeanne duhil" finding "DUHIL Jeanne"
 class PersonSearch
 {
     public const int LIMIT = 100;
@@ -44,7 +44,8 @@ class PersonSearch
 
         $found = [];
         foreach ($people as $person) {
-            if (SearchText::matches($person->getSurname() . ' ' . $person->getGivenNames() . ' ' . $person->getXref(), $terms)) {
+            $others = array_map(static fn (array $name): string => $name['surname'] . ' ' . $name['givenNames'], $person->getOtherNames());
+            if (SearchText::matches(implode(' ', [$person->getSurname(), $person->getGivenNames(), $person->getXref(), ...$others]), $terms)) {
                 $found[] = $person;
                 if (\count($found) >= $limit) {
                     break;

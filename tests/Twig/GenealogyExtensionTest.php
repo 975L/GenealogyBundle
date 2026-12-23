@@ -64,6 +64,16 @@ class GenealogyExtensionTest extends TestCase
         $this->assertSame(['birth', 'union', 'death', 'work', 'home', 'military', 'other'], array_map(Event::groupOf(...), ['BAPM', 'DIV', 'BURI', 'OCCU', 'RESI', '_MILT', 'EVEN']));
     }
 
+    // The kind of another name translated, one the software names in its own words as written, and the name written as the first one
+    public function testAnotherName(): void
+    {
+        $extension = self::extension();
+        $name = static fn (?string $type): array => ['type' => $type, 'givenNames' => 'Anna', 'surname' => 'Item'];
+
+        $this->assertSame(['Nom de naissance', 'Autre nom', 'Stage name'], array_map(static fn (?string $type): string => $extension->nameLabel($name($type)), ['birth', null, 'Stage name']));
+        $this->assertSame('Anna ITEM', $extension->otherName($name(null)));
+    }
+
     // The day and month of an event the agenda holds, none for a date partly known or qualified, nor for a kind the agenda leaves out
     public function testTheDayAnAgendaHolds(): void
     {

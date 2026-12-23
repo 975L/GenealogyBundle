@@ -1,5 +1,25 @@
 [
     {
+        "date": "2026-12-23",
+        "description": [
+            {
+                "en": "Genealogy: the notes your genealogy software keeps on an event (birth, marriage, occupation...) are now shown under that event on the person's sheet, once the tree is imported again.",
+                "fr": "Généalogie : les notes que votre logiciel de généalogie garde sur un événement (naissance, mariage, profession...) s'affichent désormais sous cet événement sur la fiche de la personne, après un nouvel import de l'arbre.",
+                "es": "Genealogía: las notas que su programa de genealogía guarda en un evento (nacimiento, matrimonio, profesión...) se muestran ahora bajo ese evento en la ficha de la persona, tras una nueva importación del árbol."
+            },
+            {
+                "en": "Genealogy: the other names of a person (birth name, nickname, usual given name...) are shown on their sheet, and the search finds the person by any of them.",
+                "fr": "Généalogie : les autres noms d'une personne (nom de naissance, surnom, prénom usuel...) s'affichent sur sa fiche, et la recherche retrouve la personne par chacun d'eux.",
+                "es": "Genealogía: los otros nombres de una persona (nombre de nacimiento, apodo, nombre habitual...) se muestran en su ficha, y la búsqueda encuentra a la persona por cualquiera de ellos."
+            },
+            {
+                "en": "Genealogy: your site's logo now stands before its name at the foot of every PDF, along with the day and time it was drawn, those already drawn being drawn again when next opened. It is the logo uploaded in the site's graphics; without one the footer keeps its text alone.",
+                "fr": "Généalogie : le logo de votre site figure désormais devant son nom au pied de chaque PDF, avec la date et l'heure de sa création, ceux déjà dessinés étant redessinés à leur prochaine ouverture. C'est le logo téléversé dans les graphismes du site ; sans logo, le pied de page garde son seul texte.",
+                "es": "Genealogía: el logotipo de su sitio aparece ahora delante de su nombre al pie de cada PDF, con la fecha y la hora de su creación, los ya dibujados se dibujan de nuevo la próxima vez que se abran. Es el logotipo subido en los gráficos del sitio; sin logotipo, el pie de página conserva solo su texto."
+            }
+        ]
+    },
+    {
         "date": "2026-12-22",
         "description": [
             {

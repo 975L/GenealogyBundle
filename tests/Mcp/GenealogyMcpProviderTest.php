@@ -83,6 +83,9 @@ class GenealogyMcpProviderTest extends BookTestCase
         $this->assertSame('I2', $person['unions'][0]['spouse']['xref'] ?? null);
         $this->assertSame(['I3', 'I4'], array_column($person['unions'][0]['children'], 'xref'));
         $this->assertContains('BIRT', array_column($person['events'], 'kind'));
+        $this->assertSame([], $person['otherNames']);
+        $this->assertSame([['type' => 'aka', 'name' => 'Mariette ROUX']], $provider->get('I9')['otherNames']);
+        $this->assertSame(['Apprenticed at fourteen in the workshop of a neighbour.'], array_column($provider->get('I8')['events'], 'notes', 'kind')['OCCU']);
         $this->assertContains(['surname' => 'MARTIN', 'count' => 7], $provider->surnames());
         $this->assertContains('Grenoble, France', array_column($provider->places(), 'name'));
     }

@@ -61,6 +61,7 @@ use Symfony\Bridge\Twig\Extension\RoutingExtension;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
+use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\UriSigner;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -132,9 +133,9 @@ final class TestTwig
     }
 
     // The footer of the PDFs in French, the site named when given
-    public static function pdfFooter(string $site = ''): PdfFooter
+    public static function pdfFooter(string $site = '', string $locale = 'fr'): PdfFooter
     {
-        return new PdfFooter(self::translator(), new TestConfig(['site-name' => $site]));
+        return new PdfFooter(self::translator($locale), new TestConfig(['site-name' => $site]), new MockClock('2026-01-31 14:05'));
     }
 
     // A generator handing back the footer asked for, then the HTML, after a PDF signature
@@ -159,13 +160,13 @@ final class TestTwig
         return new ImplexDrawing(self::translator(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator());
     }
 
-    public static function translator(): Translator
+    public static function translator(string $locale = 'fr'): Translator
     {
         $root = \dirname(__DIR__, 2);
-        $translator = new Translator('fr');
+        $translator = new Translator($locale);
         $translator->addLoader('xlf', new XliffFileLoader());
-        $translator->addResource('xlf', $root . '/translations/genealogy.fr.xlf', 'fr', 'genealogy');
-        $translator->addResource('xlf', $root . '/translations/genealogy_book+intl-icu.fr.xlf', 'fr', 'genealogy_book+intl-icu');
+        $translator->addResource('xlf', $root . '/translations/genealogy.' . $locale . '.xlf', $locale, 'genealogy');
+        $translator->addResource('xlf', $root . '/translations/genealogy_book+intl-icu.' . $locale . '.xlf', $locale, 'genealogy_book+intl-icu');
 
         return $translator;
     }

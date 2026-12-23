@@ -147,6 +147,11 @@ class TranslationKeysTest extends TestCase
             $keys[] = 'event_type.' . $type;
         }
 
+        // The kinds of another name (see GenealogyExtension::nameLabel())
+        foreach ([...RecordMapper::NAME_TYPES, 'other'] as $type) {
+            $keys[] = 'name_type.' . $type;
+        }
+
         return $keys;
     }
 

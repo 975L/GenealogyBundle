@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Twig;
 use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\GenealogyBundle\Service\EventActs;
 use c975L\GenealogyBundle\Service\LifeLine;
 use c975L\GenealogyBundle\Service\TreeCalendar;
@@ -80,6 +81,24 @@ class GenealogyExtension
         $key = self::GRAMPS_TYPES[$type] ?? null;
 
         return null !== $key ? $this->translator->trans('event_type.' . $key, [], 'genealogy') : $type;
+    }
+
+    // What another name of a person is, a kind the software names in its own words shown as written
+    /** @param array{type: ?string, givenNames: string, surname: string} $name */
+    #[AsTwigFilter('genealogy_name_label')]
+    public function nameLabel(array $name): string
+    {
+        $type = $name['type'] ?? 'other';
+
+        return 'other' === $type || \in_array($type, RecordMapper::NAME_TYPES, true) ? $this->translator->trans('name_type.' . $type, [], 'genealogy') : $type;
+    }
+
+    // Another name of a person written as their first one, the surname in capitals
+    /** @param array{type: ?string, givenNames: string, surname: string} $name */
+    #[AsTwigFilter('genealogy_written_name')]
+    public function otherName(array $name): string
+    {
+        return Person::writtenName($name['givenNames'], $name['surname']);
     }
 
     // The day and month of an event the agenda holds, "26 December", null for any other, whose date leads nowhere

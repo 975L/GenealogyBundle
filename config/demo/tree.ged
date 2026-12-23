@@ -139,6 +139,7 @@
 4 LATI N45.1885
 4 LONG E5.7245
 1 OCCU Carpenter
+2 NOTE Apprenticed at fourteen in the workshop of a neighbour.
 1 DEAT
 2 DATE 9 OCT 1999
 2 PLAC Grenoble, France
@@ -155,6 +156,10 @@
 2 DATE 21 SEP 2024
 1 NAME Marie /ROUX/
 2 GIVN Marie
+2 SURN ROUX
+1 NAME Mariette /ROUX/
+2 TYPE aka
+2 GIVN Mariette
 2 SURN ROUX
 1 SEX F
 1 BIRT

@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.30.0
+
+Event notes and other names from the GEDCOM, logo in the PDF footers
+
+- Notes of the events of people and families kept (`Event::getNotes()`), shown under the person's own events and unions on their sheet (`person/_event_notes.html.twig`) (23/12/2026)
+- Residence telling nothing but a note kept (23/12/2026)
+- Other names of a person kept with their kind (`Person::getOtherNames()`: second `NAME`, `NICK`, `_RUFNAME`), shown on their sheet, found by `PersonSearch`, filters `genealogy_name_label` and `genealogy_written_name` (23/12/2026)
+- History kinds `event_note` and `other_name` (23/12/2026)
+- MCP: `genealogy_person_get` gives `otherNames` and the `notes` of the events (23/12/2026)
+- `RecordMapper::VERSION` 13, so that the next import of an unchanged file reads them (23/12/2026)
+- Day and time of the drawing in the footer of every PDF, `chart.footer` taking `%date%`, a key overridden without it keeping no date (23/12/2026)
+- Site logo before its name in the footer of every PDF, `{logo}` in `PdfFooter::text()`; `PdfDocument::addImage()` and `PdfCanvas::image()`, a logo taller than 64 pixels scaled down (23/12/2026)
+- `ChartStore::VERSION` 11, so that the PDFs are drawn again (23/12/2026)
+- `c975l/core-bundle` required at `^1.125.0` (23/12/2026)
+
 ## v1.29.1
 
 Vendored 3D tree libraries updated

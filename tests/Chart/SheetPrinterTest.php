@@ -72,5 +72,45 @@ class SheetPrinterTest extends TestCase
         $this->assertStringContainsString('catalog.example)', $sheets);
         $this->assertSame(1, substr_count($poster, '(catalog.pdf'));
         $this->assertStringContainsString('page 1 / 1', $poster);
+        $this->assertStringNotContainsString('{logo}', $sheets . $poster);
+        $this->assertStringNotContainsString('/Image', $sheets . $poster);
+    }
+
+    // The site's logo is held once by the file and drawn on every page, before the name of the site
+    public function testTheLogoStandsBeforeTheSiteOnEveryPage(): void
+    {
+        $projectDir = sys_get_temp_dir() . uniqid('/sheet-logo-');
+        mkdir($projectDir . '/public', 0o755, true);
+        imagepng(imagecreatetruecolor(4, 2), $projectDir . '/public/logo.png');
+
+        try {
+            $sheets = PdfText::of(new SheetPrinter(TestTwig::translator(), TestTwig::pdfFooter('catalog.example'), $projectDir)->sheets($this->drawing(7000, 150), 'catalog.pdf'));
+        } finally {
+            unlink($projectDir . '/public/logo.png');
+            rmdir($projectDir . '/public');
+            rmdir($projectDir);
+        }
+
+        $this->assertSame(1, substr_count($sheets, '/Subtype /Image /Width 4 /Height 2'));
+        $this->assertSame(28, substr_count($sheets, '/Im1 Do'));
+        $this->assertSame(28, substr_count($sheets, '( catalog.example)'));
+    }
+
+    // A tall logo is brought down to a footer's needs before the PDF holds it
+    public function testALargeLogoIsScaledDown(): void
+    {
+        $projectDir = sys_get_temp_dir() . uniqid('/sheet-logo-');
+        mkdir($projectDir . '/public', 0o755, true);
+        imagepng(imagecreatetruecolor(800, 400), $projectDir . '/public/logo.png');
+
+        try {
+            $poster = PdfText::of(new SheetPrinter(TestTwig::translator(), TestTwig::pdfFooter('catalog.example'), $projectDir)->poster($this->drawing(100, 100), 'catalog.pdf'));
+        } finally {
+            unlink($projectDir . '/public/logo.png');
+            rmdir($projectDir . '/public');
+            rmdir($projectDir);
+        }
+
+        $this->assertStringContainsString('/Subtype /Image /Width 128 /Height 64', $poster);
     }
 }

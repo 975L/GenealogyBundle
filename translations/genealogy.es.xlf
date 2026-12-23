@@ -80,7 +80,7 @@
             </trans-unit>
             <trans-unit id="Z2hUF5E">
                 <source>chart.footer</source>
-                <target>%name% · página %page% / %pages% · generado por %site%</target>
+                <target>%name% · página %page% / %pages% · generado el %date% por %site%</target>
             </trans-unit>
             <trans-unit id=".S.N4.m">
                 <source>chart.glue_under</source>
@@ -1754,6 +1754,10 @@
                 <source>label.genealogy_history_action_removed</source>
                 <target>Retirado</target>
             </trans-unit>
+            <trans-unit id="WFGjK1L">
+                <source>label.genealogy_history_kind_event_note</source>
+                <target>%event% (nota)</target>
+            </trans-unit>
             <trans-unit id="p_dPUFQ">
                 <source>label.genealogy_history_kind_media</source>
                 <target>Documento</target>
@@ -1765,6 +1769,10 @@
             <trans-unit id="Is4sEt6">
                 <source>label.genealogy_history_kind_note</source>
                 <target>Notas</target>
+            </trans-unit>
+            <trans-unit id="kTEo5_a">
+                <source>label.genealogy_history_kind_other_name</source>
+                <target>Otro nombre</target>
             </trans-unit>
             <trans-unit id="SuMBUCG">
                 <source>label.genealogy_history_kind_parents</source>
@@ -1909,6 +1917,10 @@
             <trans-unit id="GqETOW1">
                 <source>label.genealogy_notes</source>
                 <target>Notas</target>
+            </trans-unit>
+            <trans-unit id="66z1fgk">
+                <source>label.genealogy_other_name</source>
+                <target>%kind%: %name%</target>
             </trans-unit>
             <trans-unit id="_wQryDW">
                 <source>label.genealogy_other_sources</source>
@@ -2477,6 +2489,42 @@
             <trans-unit id="EsCLRYX">
                 <source>missing_source.marriage</source>
                 <target>Matrimonio de %name%</target>
+            </trans-unit>
+            <trans-unit id="KNZ8URM">
+                <source>name_type.aka</source>
+                <target>También conocido como</target>
+            </trans-unit>
+            <trans-unit id="Nv9aYnz">
+                <source>name_type.birth</source>
+                <target>Nombre de nacimiento</target>
+            </trans-unit>
+            <trans-unit id="LIKmVxI">
+                <source>name_type.immigrant</source>
+                <target>Nombre de inmigrante</target>
+            </trans-unit>
+            <trans-unit id="_Wzy10C">
+                <source>name_type.maiden</source>
+                <target>Apellido de soltera</target>
+            </trans-unit>
+            <trans-unit id="WGd4TlM">
+                <source>name_type.married</source>
+                <target>Apellido de casada</target>
+            </trans-unit>
+            <trans-unit id="wHhS.b0">
+                <source>name_type.nickname</source>
+                <target>Apodo</target>
+            </trans-unit>
+            <trans-unit id="MiIyYgq">
+                <source>name_type.other</source>
+                <target>Otro nombre</target>
+            </trans-unit>
+            <trans-unit id="13Wes9C">
+                <source>name_type.professional</source>
+                <target>Nombre profesional</target>
+            </trans-unit>
+            <trans-unit id="fDzDWAm">
+                <source>name_type.usual</source>
+                <target>Nombre habitual</target>
             </trans-unit>
         </body>
     </file>

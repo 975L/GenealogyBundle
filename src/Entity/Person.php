@@ -50,6 +50,11 @@ class Person implements \Stringable
     #[Assert\Length(max: 120)]
     private string $surname = '';
 
+    // The names beside the one above, each with its kind (RecordMapper::NAME_TYPES or the software's own words, null when unknown); nullable so that the column joins a filled table on any database
+    /** @var list<array{type: ?string, givenNames: string, surname: string}>|null */
+    #[ORM\Column(nullable: true)]
+    private ?array $otherNames = null;
+
     #[ORM\Column(enumType: Sex::class)]
     private Sex $sex = Sex::Unknown;
 
@@ -163,6 +168,20 @@ class Person implements \Stringable
         $name = trim($givenNames . ' ' . mb_strtoupper($surname));
 
         return '' !== $name ? $name : '?';
+    }
+
+    /** @return list<array{type: ?string, givenNames: string, surname: string}> */
+    public function getOtherNames(): array
+    {
+        return $this->otherNames ?? [];
+    }
+
+    /** @param list<array{type: ?string, givenNames: string, surname: string}> $otherNames */
+    public function setOtherNames(array $otherNames): static
+    {
+        $this->otherNames = [] !== $otherNames ? $otherNames : null;
+
+        return $this;
     }
 
     public function getSex(): Sex

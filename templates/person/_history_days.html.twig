@@ -7,10 +7,11 @@
         {% for entry in day.entries %}
             {% set old = entry.oldValue|genealogy_history_value(entry) %}
             {% set new = entry.newValue|genealogy_history_value(entry) %}
-            {% set long = entry.kind in ['note', 'transcription'] %}
+            {% set long = entry.kind in ['note', 'event_note', 'transcription'] %}
             <dd class="genealogy-history__entry genealogy-history__entry--{{ entry.action.value }}">
                 <span class="genealogy-history__action">{{ ('label.genealogy_history_action_' ~ entry.action.value)|trans }}</span>
-                {% set label = ('event' == entry.kind ? 'event.' ~ entry.detail : 'label.genealogy_history_kind_' ~ ('record' == entry.kind and 'FAM' == entry.detail ? 'union' : entry.kind))|trans %}
+                {% set event = entry.kind in ['event', 'event_note'] ? ('event.' ~ entry.detail)|trans : '' %}
+                {% set label = 'event' == entry.kind ? event : ('label.genealogy_history_kind_' ~ ('record' == entry.kind and 'FAM' == entry.detail ? 'union' : entry.kind))|trans({'%event%': event}) %}
                 {% set url = documents['media' == entry.kind ? entry.detail : entry.uid] ?? null %}
                 <strong>{% if url and entry.kind in ['media', 'transcription'] %}<a href="{{ url }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</strong>
                 {%- if '' != old and not long %} · <del>{{ old }}</del>{% endif %}

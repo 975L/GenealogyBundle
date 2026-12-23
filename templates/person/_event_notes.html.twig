@@ -1,0 +1,4 @@
+{# The notes the genealogy software keeps on an event, under its line; nothing at all for none #}
+{% for note in event.notes %}
+    <p class="genealogy-event__note">{{ note|linkify|nl2br }}</p>
+{% endfor %}

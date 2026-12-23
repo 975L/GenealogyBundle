@@ -87,6 +87,11 @@ class Event
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?Place $place = null;
 
+    // The notes the software keeps on the event itself; nullable so that the column joins a filled table on any database
+    /** @var list<string>|null */
+    #[ORM\Column(nullable: true)]
+    private ?array $notes = null;
+
     // Its rank in the record, the order the genealogy software wrote the events in, an undated one included
     #[ORM\Column]
     private int $position = 0;
@@ -255,6 +260,20 @@ class Event
     public function setPlace(?Place $place): static
     {
         $this->place = $place;
+
+        return $this;
+    }
+
+    /** @return list<string> */
+    public function getNotes(): array
+    {
+        return $this->notes ?? [];
+    }
+
+    /** @param list<string> $notes */
+    public function setNotes(array $notes): static
+    {
+        $this->notes = [] !== $notes ? $notes : null;
 
         return $this;
     }

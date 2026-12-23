@@ -151,6 +151,26 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_kinship/' . $this->uid('I8') . '"', $relative);
     }
 
+    // The notes under the person's own events and unions, escaped, not under those of a relative, and the other names above the life
+    public function testTheEventNotesAndOtherNamesOfASheet(): void
+    {
+        $person = $this->person('I8');
+        $this->person('I12')->getEvent('DEAT')?->setNotes(['Note of a relative']);
+        $circle = new FamilyCircle($this->entityManager)->of($person);
+        $circle['unions'][0]['family']->getEvent('MARR')?->setNotes(["At noon\n<b>in the rain</b>"]);
+        $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => $circle, 'facts' => []]);
+
+        $this->assertStringContainsString('<p class="genealogy-event__note">Apprenticed at fourteen in the workshop of a neighbour.</p>', $html);
+        $this->assertStringContainsString('&lt;b&gt;in the rain&lt;/b&gt;</p>', $html);
+        $this->assertStringContainsString('de son père <a href="/genealogy_person/' . $this->uid('I12') . '">', $html);
+        $this->assertStringNotContainsString('Note of a relative', $html);
+        $this->assertStringNotContainsString('genealogy-person__names', $html);
+
+        $wife = $this->person('I9');
+        $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $wife, 'circle' => new FamilyCircle($this->entityManager)->of($wife), 'facts' => []]);
+        $this->assertStringContainsString('<p class="genealogy-person__names">Dit aussi : Mariette ROUX</p>', $html);
+    }
+
     // The introduction of the application at the head of the sheet, sanitized as rich text
     public function testTheIntroductionOfASheetIsSanitized(): void
     {
@@ -193,6 +213,9 @@ class MembersPagesTest extends TestCase
         $this->entityManager->persist(new HistoryEntry($this->uid('I8'), HistoryEntry::EVENT, 'DEAT', HistoryAction::Changed, ['', '1999', '', ''], ['', '9 OCT 1999', '<Town-A>', ''], new \DateTimeImmutable('2026-01-31')));
         $this->entityManager->persist(new HistoryEntry($this->uid('I8'), 'note', null, HistoryAction::Changed, ['Former note'], ['Latest note'], new \DateTimeImmutable('2026-02-01'), false));
         $this->entityManager->persist(new HistoryEntry($this->uid('I8'), 'note', null, HistoryAction::Removed, ['Gone note'], null, new \DateTimeImmutable('2026-02-02')));
+        // A note of an event under the name of that event, by its latest version alone, and another name
+        $this->entityManager->persist(new HistoryEntry($this->uid('I8'), HistoryEntry::EVENT_NOTE, 'DEAT', HistoryAction::Changed, ['Former words'], ['Latest words'], new \DateTimeImmutable('2026-02-01')));
+        $this->entityManager->persist(new HistoryEntry($this->uid('I8'), HistoryEntry::OTHER_NAME, null, HistoryAction::Added, null, ['Riton MARTIN'], new \DateTimeImmutable('2026-02-01')));
         // A document added, leading to its page
         $this->entityManager->persist(new Media('O5')->setPath('Photos/item-5.jpg'));
         $this->entityManager->persist(new HistoryEntry($this->uid('I8'), HistoryEntry::MEDIA, 'O5', HistoryAction::Added, null, ['Item 5'], new \DateTimeImmutable('2026-02-02')));
@@ -206,6 +229,9 @@ class MembersPagesTest extends TestCase
         $this->assertStringNotContainsString('Au plus tard', $html);
         $this->assertStringContainsString('<strong>Notes</strong> · Latest note', $html);
         $this->assertMatchesRegularExpression('#<strong><a href="/genealogy_document/photos/item-5.jpg">[^<]+</a></strong> · Item 5#', $html);
+        $this->assertStringContainsString('<strong>Décès (note)</strong> · Latest words', $html);
+        $this->assertStringNotContainsString('Former words', $html);
+        $this->assertStringContainsString('<strong>Autre nom</strong> · Riton MARTIN', $html);
         $this->assertStringNotContainsString('Former note', $html);
         $this->assertStringNotContainsString('Gone note', $html);
         $this->assertStringContainsString('genealogy-history__entry--removed', $html);

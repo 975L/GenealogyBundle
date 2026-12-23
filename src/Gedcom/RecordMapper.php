@@ -19,11 +19,11 @@ use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Enum\Sex;
 use Symfony\Component\String\UnicodeString;
 
-// Writes one GEDCOM record onto its entity: names, events with their place and address, notes, the sources it cites, its links and associations, and the media it points to, the civil records among them tied to the event they tell (EventRecords). Only the tags below are read
+// Writes one GEDCOM record onto its entity: names, the other names of a person among them, events with their place, address and notes, notes, the sources it cites, its links and associations, and the media it points to, the civil records among them tied to the event they tell (EventRecords). Only the tags below are read
 class RecordMapper
 {
     // Raised when the mapper reads more of a file, or the import draws more from it (FactDetector), so that the last file imported again is read anew rather than taken as unchanged
-    public const int VERSION = 12;
+    public const int VERSION = 13;
 
     // The events of a life the import keeps
     public const array PERSON_EVENTS = ['BIRT', 'CHR', 'BAPM', 'CONF', 'ADOP', 'EDUC', 'GRAD', 'OCCU', 'RESI', 'CENS', 'EMIG', 'IMMI', 'NATU', 'NATI', 'RETI', 'WILL', 'PROB', 'DEAT', 'BURI', 'CREM', 'EVEN', 'FACT', 'PROP', '_MILT', '_MDCL'];
@@ -42,6 +42,16 @@ class RecordMapper
 
     // The TYPE Gramps gives the residence of a couple, written as a custom event
     private const string RESIDENCE = 'Residence';
+
+    // The kinds of name the pages translate, those of GEDCOM then the two written inside a name: its nickname (NICK) and the given name used every day (_RUFNAME)
+    public const array NAME_TYPES = ['aka', 'birth', 'immigrant', 'maiden', 'married', 'professional', self::NICKNAME, self::USUAL];
+
+    private const string NICKNAME = 'nickname';
+
+    private const string USUAL = 'usual';
+
+    // What the software writes for a name whose kind it does not know
+    private const array UNTYPED = ['', 'unknown', 'other'];
 
     /** @var array<string, GedcomNode> */
     private array $notes = [];
@@ -128,6 +138,7 @@ class RecordMapper
         $birth = $this->dated($events, self::BIRTH);
         $death = $this->dated($events, ['DEAT', 'BURI', 'CREM']);
         $person->setName($givenNames, $surname)
+            ->setOtherNames(self::otherNames($node))
             ->setFileUid($node->valueOf('_UID'))
             ->setSex(Sex::fromGedcom($node->valueOf('SEX')))
             ->replaceEvents($events)
@@ -185,7 +196,50 @@ class RecordMapper
         return [$name->valueOf('GIVN') ?? trim($parts[0] . ' ' . ($parts[2] ?? '')), $name->valueOf('SURN') ?? trim($parts[1] ?? '')];
     }
 
-    // The events of a record among the kinds kept, each with its date, place and value, and the civil records of these people telling it
+    // The names of a person beside their first one, each once: the other NAME with their kind (null when the software knows none), the nickname and the everyday name of any of them; one that only repeats the first name is left out
+    /** @return list<array{type: ?string, givenNames: string, surname: string}> */
+    public static function otherNames(GedcomNode $person): array
+    {
+        $names = [];
+        $known = [];
+        foreach ($person->all('NAME') as $rank => $name) {
+            [$givenNames, $surname] = self::name($name);
+            if (0 === $rank) {
+                $known[mb_strtolower(Person::writtenName($givenNames, $surname))] = true;
+            } else {
+                $names[] = ['type' => self::nameType($name->valueOf('TYPE')), 'givenNames' => trim($givenNames), 'surname' => trim($surname)];
+            }
+            foreach (['NICK' => self::NICKNAME, '_RUFNAME' => self::USUAL] as $tag => $type) {
+                $names[] = ['type' => $type, 'givenNames' => trim((string) $name->valueOf($tag)), 'surname' => ''];
+            }
+        }
+
+        $others = [];
+        foreach ($names as $name) {
+            $key = mb_strtolower(Person::writtenName($name['givenNames'], $name['surname']));
+            if ('' !== $name['givenNames'] . $name['surname'] && !isset($known[$key])) {
+                $known[$key] = true;
+                $others[] = $name;
+            }
+        }
+
+        return $others;
+    }
+
+    // The kind of a name: one of NAME_TYPES whatever its case, any other as written, null for none
+    private static function nameType(?string $type): ?string
+    {
+        $type = trim((string) $type);
+        $lower = mb_strtolower($type);
+
+        return match (true) {
+            \in_array($lower, self::UNTYPED, true) => null,
+            \in_array($lower, self::NAME_TYPES, true) => $lower,
+            default => $type,
+        };
+    }
+
+    // The events of a record among the kinds kept, each with its date, place, value and notes, and the civil records of these people telling it
     /**
      * @param list<string>         $kinds
      * @param array<string, Media> $media
@@ -205,7 +259,8 @@ class RecordMapper
             $events[] = self::typed($child)
                 ->setDate(GedcomDate::parse($child->valueOf('DATE')))
                 ->setPlace($this->place($child->first('PLAC')) ?? $this->cityPlace($child->first('ADDR')))
-                ->setCitations($this->citations($child));
+                ->setCitations($this->citations($child))
+                ->setNotes($this->notes($child));
             $attached[] = array_values(array_filter(array_map(static fn (GedcomNode $object): ?Media => $media[$object->pointer() ?? ''] ?? null, $child->all('OBJE'))));
         }
         $this->eventRecords ??= new EventRecords($media);
@@ -214,7 +269,7 @@ class RecordMapper
         return $events;
     }
 
-    // Whether an event is one of the kinds kept and tells something: a residence naming neither place, address nor source is left out, as is the fact whose value is the id of a person, the trace of a merge the software keeps for itself
+    // Whether an event is one of the kinds kept and tells something: a residence naming neither place, address, source nor note is left out, as is the fact whose value is the id of a person, the trace of a merge the software keeps for itself
     /** @param list<string> $kinds */
     public static function isKept(GedcomNode $event, array $kinds): bool
     {
@@ -224,7 +279,7 @@ class RecordMapper
 
         return match ($event->tag) {
             'FACT' => 1 !== preg_match('/^@?I\d+@?$/', trim($event->value)),
-            'RESI' => null !== ($event->first('PLAC') ?? $event->first('ADDR') ?? $event->first('SOUR')) || null !== self::eventAddress($event),
+            'RESI' => null !== ($event->first('PLAC') ?? $event->first('ADDR') ?? $event->first('SOUR') ?? $event->first('NOTE')) || null !== self::eventAddress($event),
             default => true,
         };
     }
@@ -371,7 +426,7 @@ class RecordMapper
         return \in_array(strtoupper($matches[1]), ['S', 'W'], true) ? -$number : $number;
     }
 
-    // The notes of a record, written inline or shared and pointed to
+    // The notes of a record or an event, written inline or shared and pointed to
     /** @return list<string> */
     private function notes(GedcomNode $node): array
     {

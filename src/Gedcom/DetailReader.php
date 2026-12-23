@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Gedcom;
 
 use c975L\GenealogyBundle\Entity\HistoryEntry;
+use c975L\GenealogyBundle\Entity\Person;
 
 // Reads what a person, a family or a media of a GEDCOM holds into details the history compares, from the file alone and not from the database, so that a bundle reading more of the same file never passes for a change of the tree
 class DetailReader
@@ -21,7 +22,7 @@ class DetailReader
     // What a long note is cut to, the history telling that it changed rather than keeping every version of it
     private const int NOTE_LENGTH = 300;
 
-    // The details of a record: its name or couple, parents, events, media, sources and notes, the transcription alone for a media
+    // The details of a record: its names or couple, parents, events with their notes, media, sources and notes, the transcription alone for a media
     /**
      * @param array<string, array<string, GedcomNode>> $records
      *
@@ -40,7 +41,8 @@ class DetailReader
         return [
             ...($family ? self::couple('spouses', $record, $records) : self::text('name', self::name($record))),
             ...(null !== $parents ? self::couple('parents', $parents, $records) : []),
-            ...self::events($record, $family ? RecordMapper::FAMILY_EVENTS : RecordMapper::PERSON_EVENTS),
+            ...($family ? [] : self::otherNames($record)),
+            ...self::events($record, $family ? RecordMapper::FAMILY_EVENTS : RecordMapper::PERSON_EVENTS, $records),
             ...self::media($record, $records),
             ...self::sources($record, $records),
             ...self::text('note', $notes),
@@ -82,11 +84,11 @@ class DetailReader
         return $day <= new \DateTimeImmutable('today') ? $day : null;
     }
 
-    // A text on its own, nothing when it is empty
+    // A text on its own or that of an event, told by its tag, nothing when it is empty
     /** @return list<RecordDetail> */
-    private static function text(string $kind, string $text): array
+    private static function text(string $kind, string $text, ?string $detail = null): array
     {
-        return '' !== $text ? [new RecordDetail($kind, null, [mb_strimwidth($text, 0, self::NOTE_LENGTH, '…')], $text)] : [];
+        return '' !== $text ? [new RecordDetail($kind, $detail, [mb_strimwidth($text, 0, self::NOTE_LENGTH, '…')], $text)] : [];
     }
 
     // The given names then the surname in capitals
@@ -95,6 +97,13 @@ class DetailReader
         [$givenNames, $surname] = RecordMapper::name($person->first('NAME'));
 
         return trim($givenNames . ' ' . mb_strtoupper($surname));
+    }
+
+    // The other names of a person, written as the first one
+    /** @return list<RecordDetail> */
+    private static function otherNames(GedcomNode $person): array
+    {
+        return array_merge(...array_map(static fn (array $name): array => self::text(HistoryEntry::OTHER_NAME, Person::writtenName($name['givenNames'], $name['surname'])), RecordMapper::otherNames($person)));
     }
 
     // The couple of a family, told apart by the ids of its spouses: a name corrected is the history of that person alone
@@ -129,13 +138,14 @@ class DetailReader
         return $spouses;
     }
 
-    // The events the import keeps, each with its value, date, place and address as written
+    // The events the import keeps, each with its value, date, place and address as written, its notes told apart
     /**
-     * @param list<string> $kinds
+     * @param list<string>                             $kinds
+     * @param array<string, array<string, GedcomNode>> $records
      *
      * @return list<RecordDetail>
      */
-    private static function events(GedcomNode $record, array $kinds): array
+    private static function events(GedcomNode $record, array $kinds, array $records): array
     {
         $details = [];
         foreach ($record->children as $event) {
@@ -143,6 +153,7 @@ class DetailReader
                 $address = $event->first('ADDR');
                 $value = [(string) RecordMapper::eventValue($event), (string) $event->valueOf('DATE'), $event->valueOf('PLAC') ?? (string) $address?->valueOf('CITY'), (string) RecordMapper::eventAddress($event)];
                 $details[] = new RecordDetail(HistoryEntry::EVENT, $event->tag, $value, implode('|', $value), self::created($event));
+                array_push($details, ...self::text(HistoryEntry::EVENT_NOTE, self::notes($event, $records), $event->tag));
             }
         }
 
@@ -189,7 +200,7 @@ class DetailReader
         return array_values($details);
     }
 
-    // The notes of a record joined, written inline or shared
+    // The notes of a record or an event joined, written inline or shared
     /** @param array<string, array<string, GedcomNode>> $records */
     private static function notes(GedcomNode $record, array $records): string
     {

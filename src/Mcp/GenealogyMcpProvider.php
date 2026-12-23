@@ -79,8 +79,8 @@ class GenealogyMcpProvider implements McpToolProviderInterface
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('genealogy_person_search', 'Find people', 'The people whose names or id hold every word given, whatever the accents or case, 100 at most: uid (the lasting id, which survives a renumbering of the file), id in the file, name and life span of each.', $this->search(...));
-        yield new McpTool('genealogy_person_get', 'Person', 'A person by their uid or their id in the file: name, sex, life span, events with their dates, places, addresses and sources, parents, unions with their children and sources, notes, the sources cited, links, associations (godparents, witnesses) by id, and media with their transcription.', $this->get(...));
+        yield new McpTool('genealogy_person_search', 'Find people', 'The people whose names, the other ones included (maiden name, nickname), or id hold every word given, whatever the accents or case, 100 at most: uid (the lasting id, which survives a renumbering of the file), id in the file, name and life span of each.', $this->search(...));
+        yield new McpTool('genealogy_person_get', 'Person', 'A person by their uid or their id in the file: name, sex, life span, other names with their kind (null when unknown), events with their dates, places, addresses, notes and sources, parents, unions with their children and sources, notes, the sources cited, links, associations (godparents, witnesses) by id, and media with their transcription.', $this->get(...));
         yield new McpTool('genealogy_reliability', 'Reliability of the ancestors', 'How well the ancestors of a person are proven, generation after generation, each by Sosa number with its level: "proven" (a citation carries a scan or the highest certainty, QUAY 3), "sourced" (other citations) or "unsourced"; how many are known and proven per generation; and the dates to check (death_before_birth, too_old, parent_too_young, mother_too_old, born_after_death) with the age or year they give.', $this->reliability(...));
         yield new McpTool('genealogy_agenda', 'Agenda', 'The births, marriages and deaths that happened on a month (1-12) of any year, or on one day of it, as the agenda of the site shows them: month, day, kind (BIRT, MARR, DEAT), year, place and the people concerned, the couple for a marriage.', $this->agenda(...));
         yield new McpTool('genealogy_surname_list', 'Surnames', 'Every surname of the tree with how many people bear it, in alphabetical order.', $this->surnames(...));
@@ -116,6 +116,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         return [
             ...$this->summary($person),
             'sex' => $person->getSex()->value,
+            'otherNames' => array_map(static fn (array $name): array => ['type' => $name['type'], 'name' => Person::writtenName($name['givenNames'], $name['surname'])], $person->getOtherNames()),
             'events' => array_map($this->event(...), $person->getEvents()->toArray()),
             'parents' => array_map($this->summary(...), array_values(array_filter([$person->getFather(), $person->getMother()]))),
             'unions' => array_map(fn (array $union): array => [
@@ -338,7 +339,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         return $this->documentLibrary->transcriptionOf($media->getPath()) ?? (trim((string) $media->getNote()) ?: null);
     }
 
-    /** @return array{kind: string, date: ?string, place: ?string, address: ?string, type: ?string, value: ?string, sources: list<array{source: string, title: ?string, page: ?string, note: ?string}>} */
+    /** @return array{kind: string, date: ?string, place: ?string, address: ?string, type: ?string, value: ?string, notes: list<string>, sources: list<array{source: string, title: ?string, page: ?string, note: ?string}>} */
     private function event(Event $event): array
     {
         return [
@@ -348,6 +349,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
             'address' => $event->getAddress(),
             'type' => $event->getType(),
             'value' => $event->getValue(),
+            'notes' => $event->getNotes(),
             'sources' => $this->citations($event->getCitations()),
         ];
     }

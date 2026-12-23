@@ -10,6 +10,8 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
+use c975L\UiBundle\Service\PdfFooterLogo;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // A chart printed as a PDF, every page naming the file in its footer: one A4 page when it holds on it, reduced only as much as needed, otherwise either one poster at its real size, or A4 sheets meant to overlap, each trimmed on its top and left edges only and laid over the glue strips of the sheets before it, after an assembly plan
@@ -34,9 +36,17 @@ class SheetPrinter
     // The smallest text a chart reduced to hold on one A4 page may keep (mm, about 4.5 pt once printed), beyond which it is printed at its real size on several
     public const float MIN_A4_TEXT = 1.6;
 
+    // The tallest logo kept in pixels, about 460 dpi on a footer line, so that a large picture does not weigh on every PDF
+    private const int LOGO_HEIGHT = 64;
+
+    // The logo's pixels, a vector one being drawn once for all the PDFs of a run
+    private ?\GdImage $logoPixels = null;
+
     public function __construct(
         private readonly TranslatorInterface $translator,
         private readonly PdfFooter $pdfFooter,
+        #[Autowire(param: 'kernel.project_dir')]
+        private readonly string $projectDir = '',
     ) {
     }
 
@@ -45,12 +55,13 @@ class SheetPrinter
     {
         $bounds = $drawing->bounds;
         $document = new PdfDocument();
+        $logo = $this->logo($document);
         $form = $document->addForm($drawing->canvas, ...$bounds);
         $a4 = self::a4($drawing);
         if (null === $a4) {
             $height = $drawing->height() + self::FOOTER;
             $canvas = new PdfCanvas()->save()->transform(1, 0, 0, 1, -$bounds[0], -$bounds[1])->form($form)->restore();
-            $this->footer($canvas, $name, 1, 1, $drawing->width() / 2, $height - 2);
+            $this->footer($canvas, $logo, $name, 1, 1, $drawing->width() / 2, $height - 2);
             $document->addPage($canvas, $drawing->width(), $height, self::placed($drawing->canvas->getLinks(), 1, -$bounds[0], -$bounds[1]));
 
             return $document->output();
@@ -60,7 +71,7 @@ class SheetPrinter
         $left = ($a4['width'] - $drawing->width() * $a4['scale']) / 2;
         $top = ($a4['height'] - self::FOOTER - $drawing->height() * $a4['scale']) / 2;
         $canvas = new PdfCanvas()->save()->transform($a4['scale'], 0, 0, $a4['scale'], $left - $bounds[0] * $a4['scale'], $top - $bounds[1] * $a4['scale'])->form($form)->restore();
-        $this->footer($canvas, $name, 1, 1, $a4['width'] / 2, $a4['height'] - self::BORDER - 1.5);
+        $this->footer($canvas, $logo, $name, 1, 1, $a4['width'] / 2, $a4['height'] - self::BORDER - 1.5);
         $document->addPage($canvas, $a4['width'], $a4['height'], self::placed($drawing->canvas->getLinks(), $a4['scale'], $left - $bounds[0] * $a4['scale'], $top - $bounds[1] * $a4['scale']));
 
         return $document->output();
@@ -80,12 +91,13 @@ class SheetPrinter
         }
 
         $document = new PdfDocument();
+        $logo = $this->logo($document);
         $form = $document->addForm($drawing->canvas, ...$drawing->bounds);
         $grid = self::grid($drawing->width(), $drawing->height());
-        $this->planPage($document, $form, $drawing->bounds, $grid, $name);
+        $this->planPage($document, $logo, $form, $drawing->bounds, $grid, $name);
         for ($row = 0; $row < $grid['rows']; ++$row) {
             for ($column = 0; $column < $grid['columns']; ++$column) {
-                $this->sheetPage($document, $form, $drawing, $grid, $column, $row, $name);
+                $this->sheetPage($document, $logo, $form, $drawing, $grid, $column, $row, $name);
             }
         }
 
@@ -176,10 +188,11 @@ class SheetPrinter
 
     // The whole chart in miniature on an A4 portrait page, the grid of sheets over it and how to put them together
     /**
+     * @param array{name: string, ratio: float}|null                                                                                                   $logo
      * @param array{float, float, float, float}                                                                                                        $bounds
      * @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid
      */
-    private function planPage(PdfDocument $document, string $form, array $bounds, array $grid, string $name): void
+    private function planPage(PdfDocument $document, ?array $logo, string $form, array $bounds, array $grid, string $name): void
     {
         $gridWidth = $grid['columns'] * $grid['tileWidth'];
         $gridHeight = $grid['rows'] * $grid['tileHeight'];
@@ -204,15 +217,16 @@ class SheetPrinter
                 $canvas->text(self::column($column) . ($row + 1), $x + $label / 2, $y + $label * 1.25, $label, 0, true, 'start');
             }
         }
-        $this->footer($canvas, $name, 1, 1 + $grid['columns'] * $grid['rows'], 105, 292);
+        $this->footer($canvas, $logo, $name, 1, 1 + $grid['columns'] * $grid['rows'], 105, 292);
         $document->addPage($canvas, 210, 297);
     }
 
     // One sheet: its share of the chart with the glue strips beyond it, the cut lines on top and left, and where it goes
     /**
+     * @param array{name: string, ratio: float}|null                                                                                                   $logo
      * @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid
      */
-    private function sheetPage(PdfDocument $document, string $form, ChartDrawing $drawing, array $grid, int $column, int $row, string $name): void
+    private function sheetPage(PdfDocument $document, ?array $logo, string $form, ChartDrawing $drawing, array $grid, int $column, int $row, string $name): void
     {
         $tileWidth = $grid['tileWidth'];
         $tileHeight = $grid['tileHeight'];
@@ -248,7 +262,7 @@ class SheetPrinter
         ]), self::CUT + 4 + PdfCanvas::textWidth($sheet, 5, true), self::CUT - 4, 3, 0, false, 'start');
 
         // The footer reads upwards in the left margin, the only one neither glued over nor holding the sheet's position
-        $this->footer($canvas, $name, 2 + $row * $grid['columns'] + $column, 1 + $grid['columns'] * $grid['rows'], self::CUT / 2 + 1.25, $grid['pageHeight'] / 2, -90);
+        $this->footer($canvas, $logo, $name, 2 + $row * $grid['columns'] + $column, 1 + $grid['columns'] * $grid['rows'], self::CUT / 2 + 1.25, $grid['pageHeight'] / 2, -90);
         $document->addPage($canvas, $grid['pageWidth'], $grid['pageHeight'], self::placed($drawing->canvas->getLinks(), 1, $dx, $dy, [self::CUT, self::CUT, self::CUT + $tileWidth + self::GLUE, self::CUT + $tileHeight + self::GLUE]));
     }
 
@@ -269,10 +283,51 @@ class SheetPrinter
         }
     }
 
-    // The footer line, small and grey, centred on the point given
-    private function footer(PdfCanvas $canvas, string $name, int $page, int $pages, float $x, float $y, float $degrees = 0.0): void
+    // The site's logo held by the document for its footers, null when the site has none this server can read
+    /** @return array{name: string, ratio: float}|null */
+    private function logo(PdfDocument $document): ?array
     {
-        $canvas->fillColor(self::FOOTER_INK)->text($this->pdfFooter->text($name, $page, $pages), $x, $y, self::FOOTER_SIZE, $degrees);
+        $logo = PdfFooterLogo::find($this->projectDir);
+        $this->logoPixels ??= self::scaled($logo?->pixels());
+
+        return null === $logo || null === $this->logoPixels ? null : ['name' => $document->addImage($this->logoPixels), 'ratio' => $logo->ratio];
+    }
+
+    // The logo's pixels brought down to LOGO_HEIGHT when taller
+    private static function scaled(?\GdImage $pixels): ?\GdImage
+    {
+        if (null === $pixels || imagesy($pixels) <= self::LOGO_HEIGHT) {
+            return $pixels;
+        }
+
+        return imagescale($pixels, max(1, (int) round(imagesx($pixels) * self::LOGO_HEIGHT / imagesy($pixels))), self::LOGO_HEIGHT) ?: $pixels;
+    }
+
+    // The footer line, small and grey, centred on the point given, the logo standing before the name of the site
+    /** @param array{name: string, ratio: float}|null $logo */
+    private function footer(PdfCanvas $canvas, ?array $logo, string $name, int $page, int $pages, float $x, float $y, float $degrees = 0.0): void
+    {
+        $text = $this->pdfFooter->text($name, $page, $pages);
+        $parts = PdfFooterLogo::split($text);
+        $canvas->fillColor(self::FOOTER_INK);
+        if (null === $logo || null === $parts) {
+            $canvas->text(PdfFooterLogo::strip($text), $x, $y, self::FOOTER_SIZE, $degrees);
+
+            return;
+        }
+
+        // Drawn flat from the middle of the line, the whole of it being turned
+        [$before, $after] = $parts;
+        $height = self::FOOTER_SIZE * PdfFooterLogo::HEIGHT;
+        $width = $height * $logo['ratio'];
+        $beforeWidth = PdfCanvas::textWidth($before, self::FOOTER_SIZE);
+        $left = -($beforeWidth + $width + PdfCanvas::textWidth($after, self::FOOTER_SIZE)) / 2;
+        [$cos, $sin] = [cos(deg2rad($degrees)), sin(deg2rad($degrees))];
+        $canvas->save()->transform($cos, $sin, -$sin, $cos, $x, $y)
+            ->text($before, $left, 0, self::FOOTER_SIZE, 0, false, 'start')
+            ->image($logo['name'], $left + $beforeWidth, -$height / 2 - self::FOOTER_SIZE * 0.36, $width, $height)
+            ->text($after, $left + $beforeWidth + $width, 0, self::FOOTER_SIZE, 0, false, 'start')
+            ->restore();
     }
 
     // A text of the bundle's domain

@@ -173,6 +173,26 @@ class HistoryRecorderTest extends TestCase
         ], $this->import(str_replace('2 CONT End', '2 CONT Finish', $tree)));
     }
 
+    // The notes of an event and the other names told apart, the event itself unchanged by its note
+    public function testEventNotesAndOtherNames(): void
+    {
+        $this->import(self::TREE);
+        $noted = str_replace(["1 NAME Anna /Item/\n", "2 DATE 1980\n"], ["1 NAME Anna /Item/\n1 NAME Annie /Other/\n", "2 DATE 1980\n2 NOTE In her sleep\n"], self::TREE);
+
+        $this->assertSame(['I1 added other_name - >Annie OTHER ' . self::today(), 'I1 added event_note DEAT >In her sleep ' . self::today()], $this->import($noted));
+        $this->assertSame(['I1 changed event_note DEAT In her sleep>At home ' . self::today()], $this->import(str_replace('In her sleep', 'At home', $noted)));
+    }
+
+    // Among several details of a same group, only the one that differs is told
+    public function testOneOfSeveralNamesOrNotesChanging(): void
+    {
+        $tree = str_replace(["1 NAME Anna /Item/\n", "2 DATE 1980\n"], ["1 NAME Anna /Item/\n1 NAME Annie /Other/\n1 NAME Nan /Third/\n", "2 DATE 1980\n1 RESI\n2 DATE 1950\n2 NOTE By the river\n1 RESI\n2 DATE 1960\n2 NOTE On the hill\n"], self::TREE);
+        $this->import($tree);
+
+        $this->assertSame(['I1 removed other_name - Annie OTHER> ' . self::today()], $this->import($tree = str_replace("1 NAME Annie /Other/\n", '', $tree)));
+        $this->assertSame(['I1 changed event_note RESI On the hill>Near the hill ' . self::today()], $this->import(str_replace('On the hill', 'Near the hill', $tree)));
+    }
+
     // What joins a record and what leaves it, a second event of a kind leaving the first one alone
     public function testWhatIsAddedAndRemoved(): void
     {

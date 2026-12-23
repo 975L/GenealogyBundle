@@ -1,5 +1,11 @@
 # Upgrade
 
+## v1.30.0
+
+- The columns `notes` of `genealogy_event` and `other_names` of `genealogy_person` are added: generate and run the migration.
+- `RecordMapper::VERSION` is 13: the next import, even of an unchanged file, reads the notes on the events and the other names of the people; `php bin/console c975l:genealogy:import` reads the file kept from the last import again.
+- A site overriding `person/show.html.twig` includes `person/_other_names.html.twig` and, under the line of an event, `person/_event_notes.html.twig` itself; one overriding `person/_history_days.html.twig` adds the kinds `other_name` and `event_note`.
+
 ## v1.29.0
 
 - The table `genealogy_duplicate` is added: generate and run the migration.

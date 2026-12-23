@@ -1,0 +1,5 @@
+{# The names a person bears beside the first one, each after its kind (birth name, nickname...), joined by « · »; nothing at all for none #}
+{% trans_default_domain 'genealogy' %}
+{% if person.otherNames is not empty %}
+    <p class="genealogy-person__names">{% for name in person.otherNames %}{% if not loop.first %} · {% endif %}{{ 'label.genealogy_other_name'|trans({'%kind%': name|genealogy_name_label, '%name%': name|genealogy_written_name}) }}{% endfor %}</p>
+{% endif %}
