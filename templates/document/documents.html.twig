@@ -8,8 +8,8 @@
     <div class="blocks blocks--tight">
         <section class="block-section genealogy-documents">
             <div class="section-wrap">
-                {{ include('@c975LGenealogy/document/_folders.html.twig') }}
                 {{ component('c975LGenealogy:DocumentSearch', {action: path('genealogy_documents'), query: query}) }}
+                {{ include('@c975LGenealogy/document/_folders.html.twig') }}
             </div>
         </section>
     </div>

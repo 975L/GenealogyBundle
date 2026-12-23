@@ -60,6 +60,7 @@ class DocumentControllerTest extends BookTestCase
         new Filesystem()->remove($this->project);
     }
 
+    // The search first, then the folders under it as in the block « Documents », whose margin is set above them
     public function testTheFoldersAndTheSearch(): void
     {
         $html = (string) $this->controller()->documents('ITEM-1')->getContent();
@@ -67,6 +68,7 @@ class DocumentControllerTest extends BookTestCase
         $this->assertStringContainsString('/genealogy_document_folder/records', $html);
         $this->assertStringContainsString('item-10.pdf', $html);
         $this->assertStringNotContainsString('item-02.pdf', $html);
+        $this->assertGreaterThan(strpos($html, 'role="search"'), strpos($html, 'genealogy-document-folders'));
     }
 
     // A folder is drawn a page at a time, read in any case, and an unknown one has no page

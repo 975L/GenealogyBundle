@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.32.1
+
+Folders under the search on the documents page
+
+- Folders of `/documents` under the search, spaced as in the block « Documents », instead of stuck above it (23/12/2026)
+
 ## v1.32.0
 
 Lasting id under the QR codes, look and address of the PDFs open

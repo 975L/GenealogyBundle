@@ -413,7 +413,7 @@ Members browse the media folder itself, whether or not the GEDCOM names its file
 
 | Route | Path | What |
 | --- | --- | --- |
-| `genealogy_documents` | `/documents` | the folders and the search by a part of the name or of the transcription across all of them, 60 found at most |
+| `genealogy_documents` | `/documents` | the search by a part of the name or of the transcription across all the folders, 60 found at most, then the folders |
 | `genealogy_document_folder` | `/documents/{folder}` | the documents of a folder, written in any case, 30 a page growing as the member scrolls, under the breadcrumb « Documents › folder », and the search inside it |
 | `genealogy_document` | `/documents/{folder}/{name}` | a document: a picture read on the page and opening over it (UiBundle's `c975LUi:Image:Zoom`, as GalleryBundle's photos), a PDF its thumbnail opening the file, the breadcrumb « Documents › folder › document » whatever page led to it, the people of the tree it is attached to, its transcription |
 | `genealogy_export` | `/sauvegarde/{name}` | a save of the exports folder, downloaded, a PDF report opened in place |
