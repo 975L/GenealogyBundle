@@ -65,7 +65,7 @@ class PdfDocument
         return $name;
     }
 
-    // A page in millimetres, the canvas drawn on it in millimetres with y going down from its top left corner, and the areas of the page leading to an address
+    // A page in millimetres, the canvas drawn on it in millimetres with y going down from its top left corner, and the areas of the page leading to an address, those of the canvas added to the ones given
     /** @param list<array{x: float, y: float, width: float, height: float, url: string}> $links */
     public function addPage(PdfCanvas $canvas, float $width, float $height, array $links = []): void
     {
@@ -80,7 +80,7 @@ class PdfDocument
             ($link['x'] + $link['width']) * $scale,
             ($height - $link['y']) * $scale,
             strtr($link['url'], ['\\' => '\\\\', '(' => '\(', ')' => '\)'])
-        )) . ' 0 R', $links);
+        )) . ' 0 R', [...$links, ...$canvas->getLinks()]);
         $this->pages[] = $this->addObject(\sprintf(
             '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %F %F]%s /Resources %s /Contents %d 0 R%s >>',
             $width * $scale,

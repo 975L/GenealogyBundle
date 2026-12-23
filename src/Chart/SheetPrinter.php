@@ -303,26 +303,33 @@ class SheetPrinter
         return imagescale($pixels, max(1, (int) round(imagesx($pixels) * self::LOGO_HEIGHT / imagesy($pixels))), self::LOGO_HEIGHT) ?: $pixels;
     }
 
-    // The footer line, small and grey, centred on the point given, the logo standing before the name of the site
+    // The footer line, small and grey, centred on the point given, the logo standing before the name of the site, both leading to it
     /** @param array{name: string, ratio: float}|null $logo */
     private function footer(PdfCanvas $canvas, ?array $logo, string $name, int $page, int $pages, float $x, float $y, float $degrees = 0.0): void
     {
         $text = $this->pdfFooter->text($name, $page, $pages);
-        $parts = PdfFooterLogo::split($text);
+        [$before, $after] = PdfFooterLogo::split($text) ?? [$text, ''];
+        $after = null === $logo ? ltrim($after) : $after;
+        $height = self::FOOTER_SIZE * PdfFooterLogo::HEIGHT;
+        $width = $height * ($logo['ratio'] ?? 0);
+        $beforeWidth = PdfCanvas::textWidth($before, self::FOOTER_SIZE);
+        $signatureWidth = $width + PdfCanvas::textWidth($after, self::FOOTER_SIZE);
+        $left = -($beforeWidth + $signatureWidth) / 2;
+        [$cos, $sin] = [cos(deg2rad($degrees)), sin(deg2rad($degrees))];
+        $url = $this->pdfFooter->url();
+        if ('' !== $url && '' !== $after) {
+            $middle = $left + $beforeWidth + $signatureWidth / 2;
+            $canvas->turnedLink($x + $cos * $middle, $y + $sin * $middle, $signatureWidth, self::FOOTER_SIZE, $degrees, $url);
+        }
+
         $canvas->fillColor(self::FOOTER_INK);
-        if (null === $logo || null === $parts) {
-            $canvas->text(PdfFooterLogo::strip($text), $x, $y, self::FOOTER_SIZE, $degrees);
+        if (null === $logo || '' === $after) {
+            $canvas->text($before . $after, $x, $y, self::FOOTER_SIZE, $degrees);
 
             return;
         }
 
         // Drawn flat from the middle of the line, the whole of it being turned
-        [$before, $after] = $parts;
-        $height = self::FOOTER_SIZE * PdfFooterLogo::HEIGHT;
-        $width = $height * $logo['ratio'];
-        $beforeWidth = PdfCanvas::textWidth($before, self::FOOTER_SIZE);
-        $left = -($beforeWidth + $width + PdfCanvas::textWidth($after, self::FOOTER_SIZE)) / 2;
-        [$cos, $sin] = [cos(deg2rad($degrees)), sin(deg2rad($degrees))];
         $canvas->save()->transform($cos, $sin, -$sin, $cos, $x, $y)
             ->text($before, $left, 0, self::FOOTER_SIZE, 0, false, 'start')
             ->image($logo['name'], $left + $beforeWidth, -$height / 2 - self::FOOTER_SIZE * 0.36, $width, $height)

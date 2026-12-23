@@ -40,6 +40,12 @@ class PdfFooter
         ], 'genealogy');
     }
 
+    // The address the site's name leads to, empty when the site states none
+    public function url(): string
+    {
+        return trim((string) $this->configService->get('site-url'));
+    }
+
     // The day and time in the language read, at the hour of the site's "site-timezone" and naming it, PHP's standing in for an unknown one, the narrow space English puts before AM and PM missing from the standard fonts of a PDF
     private function now(): string
     {

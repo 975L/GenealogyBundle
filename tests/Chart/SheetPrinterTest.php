@@ -76,6 +76,32 @@ class SheetPrinterTest extends TestCase
         $this->assertStringNotContainsString('/Image', $sheets . $poster);
     }
 
+    // The name of the site leads to it on every page, along the left margin of the sheets, and nowhere when the site states no address
+    public function testTheNameOfTheSiteLeadsToItOnEveryPage(): void
+    {
+        $sheets = PdfText::of($this->printer()->sheets($this->drawing(7000, 150), 'catalog.pdf'));
+        $poster = PdfText::of($this->printer()->poster($this->drawing(100, 100), 'catalog.pdf'));
+
+        $this->assertSame(28, substr_count($sheets, '/URI (https://catalog.example)'));
+        $this->assertSame(1, substr_count($poster, '/URI (https://catalog.example)'));
+
+        // Wider than high at the bottom of the poster, higher than wide in the margin of a sheet
+        $this->assertGreaterThan(1, $this->lastLinkRatio($poster));
+        $this->assertLessThan(1, $this->lastLinkRatio($sheets));
+
+        $nameless = new SheetPrinter(TestTwig::translator(), TestTwig::pdfFooter())->poster($this->drawing(100, 100), 'catalog.pdf');
+        $this->assertStringNotContainsString('/URI (', PdfText::of($nameless));
+    }
+
+    // The width of the last link of a file for a height of 1
+    private function lastLinkRatio(string $text): float
+    {
+        preg_match_all('#/Rect \[(\S+) (\S+) (\S+) (\S+)\]#', $text, $matches, \PREG_SET_ORDER);
+        [, $left, $bottom, $right, $top] = array_map(floatval(...), end($matches));
+
+        return ($right - $left) / ($top - $bottom);
+    }
+
     // The site's logo is held once by the file and drawn on every page, before the name of the site
     public function testTheLogoStandsBeforeTheSiteOnEveryPage(): void
     {

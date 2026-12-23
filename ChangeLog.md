@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.30.3
+
+Site name of the PDF footers leading to the site
+
+- Logo and name of the site in the footer of every PDF lead to `site-url` (`PdfFooter::url()`), the PDFs already drawn being drawn again when next opened (23/12/2026)
+- `c975l/core-bundle` `^1.126.2` (23/12/2026)
+
 ## v1.30.2
 
 3d-force-graph 1.81.7
