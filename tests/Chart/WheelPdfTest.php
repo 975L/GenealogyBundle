@@ -28,7 +28,7 @@ class WheelPdfTest extends TestCase
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);
 
-        return new WheelPdf($translator, new SheetPrinter($translator, TestTwig::pdfFooter()), new EventActs(TestEntityManager::create(), TestTwig::urlGenerator()), TestTwig::urlGenerator(), new DocumentName($translator));
+        return new WheelPdf($translator, new SheetPrinter($translator, TestTwig::pdfFooter(), TestTwig::personQrCode()), new EventActs(TestEntityManager::create(), TestTwig::urlGenerator()), TestTwig::urlGenerator(), new DocumentName($translator), TestTwig::personUrls());
     }
 
     // The poster is one page as large as the wheel and its title
@@ -65,7 +65,7 @@ class WheelPdfTest extends TestCase
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(static fn (string $key, array $parameters = []): string => 'chart.title' === $key ? 'Ascendance de ' . $parameters['%name%'] : $key);
         $person = ChartFixture::person('a')->setName(str_repeat('Given ', 8), 'Surname');
-        $pdf = new WheelPdf($translator, new SheetPrinter($translator, TestTwig::pdfFooter()), new EventActs(TestEntityManager::create(), TestTwig::urlGenerator()), TestTwig::urlGenerator(), new DocumentName($translator))->poster($person);
+        $pdf = new WheelPdf($translator, new SheetPrinter($translator, TestTwig::pdfFooter(), TestTwig::personQrCode()), new EventActs(TestEntityManager::create(), TestTwig::urlGenerator()), TestTwig::urlGenerator(), new DocumentName($translator), TestTwig::personUrls())->poster($person);
 
         preg_match('/\/BBox \[([-\d.]+) [-\d.]+ ([-\d.]+) /', $pdf, $box);
         $this->assertGreaterThan(PdfCanvas::textWidth('Ascendance de ' . $person->getFullName(), 12, true), (float) $box[2] - (float) $box[1]);

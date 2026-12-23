@@ -26,7 +26,7 @@ class SheetPrinterTest extends TestCase
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);
 
-        return new SheetPrinter($translator, TestTwig::pdfFooter('catalog.example'));
+        return new SheetPrinter($translator, TestTwig::pdfFooter('catalog.example'), TestTwig::personQrCode());
     }
 
     // A rectangle of a given size, its text as small as asked
@@ -89,7 +89,7 @@ class SheetPrinterTest extends TestCase
         $this->assertGreaterThan(1, $this->lastLinkRatio($poster));
         $this->assertLessThan(1, $this->lastLinkRatio($sheets));
 
-        $nameless = new SheetPrinter(TestTwig::translator(), TestTwig::pdfFooter())->poster($this->drawing(100, 100), 'catalog.pdf');
+        $nameless = new SheetPrinter(TestTwig::translator(), TestTwig::pdfFooter(), TestTwig::personQrCode())->poster($this->drawing(100, 100), 'catalog.pdf');
         $this->assertStringNotContainsString('/URI (', PdfText::of($nameless));
     }
 
@@ -110,7 +110,7 @@ class SheetPrinterTest extends TestCase
         imagepng(imagecreatetruecolor(4, 2), $projectDir . '/public/logo.png');
 
         try {
-            $sheets = PdfText::of(new SheetPrinter(TestTwig::translator(), TestTwig::pdfFooter('catalog.example'), $projectDir)->sheets($this->drawing(7000, 150), 'catalog.pdf'));
+            $sheets = PdfText::of(new SheetPrinter(TestTwig::translator(), TestTwig::pdfFooter('catalog.example'), TestTwig::personQrCode(), $projectDir)->sheets($this->drawing(7000, 150), 'catalog.pdf'));
         } finally {
             unlink($projectDir . '/public/logo.png');
             rmdir($projectDir . '/public');
@@ -130,7 +130,7 @@ class SheetPrinterTest extends TestCase
         imagepng(imagecreatetruecolor(800, 400), $projectDir . '/public/logo.png');
 
         try {
-            $poster = PdfText::of(new SheetPrinter(TestTwig::translator(), TestTwig::pdfFooter('catalog.example'), $projectDir)->poster($this->drawing(100, 100), 'catalog.pdf'));
+            $poster = PdfText::of(new SheetPrinter(TestTwig::translator(), TestTwig::pdfFooter('catalog.example'), TestTwig::personQrCode(), $projectDir)->poster($this->drawing(100, 100), 'catalog.pdf'));
         } finally {
             unlink($projectDir . '/public/logo.png');
             rmdir($projectDir . '/public');
@@ -138,5 +138,56 @@ class SheetPrinterTest extends TestCase
         }
 
         $this->assertStringContainsString('/Subtype /Image /Width 128 /Height 64', $poster);
+    }
+
+    // The drawing of a rectangle leading to an address
+    private function coded(float $width, float $height): ChartDrawing
+    {
+        return new ChartDrawing(new PdfCanvas(), [0.0, 0.0, $width, $height], 2.4, 'https://catalog.example/item-1');
+    }
+
+    // The areas of a file leading to the address of the drawing, in millimetres: left, bottom, width, height
+    /** @return list<array{int, int, int, int}> */
+    private function codes(string $pdf): array
+    {
+        preg_match_all('#/Rect \[(\S+) (\S+) (\S+) (\S+)\][^(]*\(https://catalog\.example/item-1\)#', PdfText::of($pdf), $matches, \PREG_SET_ORDER);
+        $mm = static fn (string $points): float => (float) $points * 25.4 / 72;
+
+        return array_map(static fn (array $rect): array => [(int) round($mm($rect[1])), (int) round($mm($rect[2])), (int) round($mm($rect[3]) - $mm($rect[1])), (int) round($mm($rect[4]) - $mm($rect[2]))], $matches);
+    }
+
+    // The code keeps its size on a page the chart is reduced on, at the bottom right within the printer's border
+    public function testTheQrCodeKeepsItsSizeOnAReducedPage(): void
+    {
+        $poster = $this->printer()->poster($this->coded(280, 200), 'catalog.pdf');
+
+        $this->assertSame([[276, 5, 16, 16]], $this->codes($poster));
+        $this->assertSame(1, substr_count(PdfText::of($poster), '/Subtype /Image /Width 300 /Height 300'));
+    }
+
+    // On a poster as large as its chart, the code stands below the chart, as far from the edge of the page as on A4
+    public function testTheQrCodeStandsBelowALargePoster(): void
+    {
+        $this->assertSame([[979, 5, 16, 16]], $this->codes($this->printer()->poster($this->coded(1000, 800), 'catalog.pdf')));
+    }
+
+    // On sheets, the plan and the corner of the last sheet carry the code, held once by the file
+    public function testTheQrCodeIsOnThePlanAndOnTheLastSheet(): void
+    {
+        $sheets = $this->printer()->sheets($this->coded(1000, 800), 'catalog.pdf');
+
+        $this->assertCount(2, $this->codes($sheets));
+        $this->assertSame([189, 5, 16, 16], $this->codes($sheets)[0]);
+        $this->assertSame(1, substr_count(PdfText::of($sheets), '/Subtype /Image'));
+        $this->assertSame(2, substr_count(PdfText::of($sheets), '/Im1 Do'));
+    }
+
+    // A drawing without an address keeps its page whole
+    public function testNoQrCodeWithoutAnAddress(): void
+    {
+        $poster = $this->printer()->poster($this->drawing(280, 200), 'catalog.pdf');
+
+        $this->assertSame([], $this->codes($poster));
+        $this->assertStringNotContainsString('/Image', PdfText::of($poster));
     }
 }

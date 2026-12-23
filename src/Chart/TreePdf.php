@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Chart;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Service\EventActs;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -33,6 +34,7 @@ class TreePdf
         private readonly EventActs $eventActs,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly DocumentName $documentName,
+        private readonly PersonUrlProviderInterface $personUrlProvider,
     ) {
     }
 
@@ -82,7 +84,7 @@ class TreePdf
         $bounds = [$left - self::PADDING, $top - self::PADDING - self::TITLE, $left + $width + self::PADDING, $bottom + self::PADDING];
         $canvas->text($title, $left, $top - self::TITLE / 2, self::TITLE_SIZE, 0, true, 'start');
 
-        return new ChartDrawing($canvas, $bounds, TreeLayout::DETAIL_SIZE);
+        return new ChartDrawing($canvas, $bounds, TreeLayout::DETAIL_SIZE, $this->personUrlProvider->url($person));
     }
 
     // A line of texts from its left end, one after the other, and a tick leading to its record where a record attests a date; its texts in $rgb when given, in the current colour otherwise

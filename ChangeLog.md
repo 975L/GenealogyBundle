@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.31.0
+
+QR code of the person on every PDF
+
+- QR code leading to the page of the person on the wheel, the trees, the charts of the implexes and their A4 sheets, clickable too, at the address given by `PersonUrlProviderInterface`, the PDFs already drawn being drawn again when next opened (23/12/2026)
+- `PersonQrCode` draws the QR codes of the PDFs, `ChartDrawing` takes the address to print (`url`) (23/12/2026)
+- [BC-Break] Constructors of `SheetPrinter`, `CoverSheet`, `AncestorImplexesPdf` (`PersonQrCode`), `TreePdf`, `WheelPdf` and `ImplexPdf` (`PersonUrlProviderInterface`) changed, for an application building them itself (23/12/2026)
+- `ext-gd` required, the QR codes of the charts being drawn with it (23/12/2026)
+- Pictures of the charts marked `aria-hidden`, the name of each being written beside it (23/12/2026)
+
 ## v1.30.3
 
 Site name of the PDF footers leading to the site

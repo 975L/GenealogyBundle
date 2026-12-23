@@ -10,11 +10,12 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
+use c975L\GenealogyBundle\Link\PersonQrCode;
 use c975L\UiBundle\Service\PdfFooterLogo;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// A chart printed as a PDF, every page naming the file in its footer: one A4 page when it holds on it, reduced only as much as needed, otherwise either one poster at its real size, or A4 sheets meant to overlap, each trimmed on its top and left edges only and laid over the glue strips of the sheets before it, after an assembly plan
+// A chart printed as a PDF, every page naming the file in its footer, a QR code beside it leading to the address of the drawing: one A4 page when it holds on it, reduced only as much as needed, otherwise either one poster at its real size, or A4 sheets meant to overlap, each trimmed on its top and left edges only and laid over the glue strips of the sheets before it, after an assembly plan
 class SheetPrinter
 {
     // Sheet layout (mm): a margin cut off on top and left, the glue strip right and bottom, the printer's own border
@@ -31,6 +32,11 @@ class SheetPrinter
 
     private const array FOOTER_INK = [0.33, 0.33, 0.33];
 
+    // The side of the QR code (mm), kept whatever the scale of the chart so that a phone reads it, and the band a page keeps for it
+    private const float CODE = 16.0;
+
+    private const float CODE_BAND = self::CODE + 2.0;
+
     private const string LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
     // The smallest text a chart reduced to hold on one A4 page may keep (mm, about 4.5 pt once printed), beyond which it is printed at its real size on several
@@ -45,6 +51,7 @@ class SheetPrinter
     public function __construct(
         private readonly TranslatorInterface $translator,
         private readonly PdfFooter $pdfFooter,
+        private readonly PersonQrCode $personQrCode,
         #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir = '',
     ) {
@@ -57,11 +64,14 @@ class SheetPrinter
         $document = new PdfDocument();
         $logo = $this->logo($document);
         $form = $document->addForm($drawing->canvas, ...$bounds);
+        $code = $this->code($document, $drawing);
+        $band = self::band($drawing);
         $a4 = self::a4($drawing);
         if (null === $a4) {
-            $height = $drawing->height() + self::FOOTER;
+            $border = null === $code ? 1.0 : self::BORDER;
+            $height = $drawing->height() + $band + $border - 1;
             $canvas = new PdfCanvas()->save()->transform(1, 0, 0, 1, -$bounds[0], -$bounds[1])->form($form)->restore();
-            $this->footer($canvas, $logo, $name, 1, 1, $drawing->width() / 2, $height - 2);
+            $this->footer($canvas, $logo, $name, 1, 1, self::drawCode($canvas, $code, $drawing->width(), $height - $border) / 2, $height - $border - 1);
             $document->addPage($canvas, $drawing->width(), $height, self::placed($drawing->canvas->getLinks(), 1, -$bounds[0], -$bounds[1]));
 
             return $document->output();
@@ -69,9 +79,9 @@ class SheetPrinter
 
         // Centred above the footer band at the scale found
         $left = ($a4['width'] - $drawing->width() * $a4['scale']) / 2;
-        $top = ($a4['height'] - self::FOOTER - $drawing->height() * $a4['scale']) / 2;
+        $top = ($a4['height'] - $band - $drawing->height() * $a4['scale']) / 2;
         $canvas = new PdfCanvas()->save()->transform($a4['scale'], 0, 0, $a4['scale'], $left - $bounds[0] * $a4['scale'], $top - $bounds[1] * $a4['scale'])->form($form)->restore();
-        $this->footer($canvas, $logo, $name, 1, 1, $a4['width'] / 2, $a4['height'] - self::BORDER - 1.5);
+        $this->footer($canvas, $logo, $name, 1, 1, self::drawCode($canvas, $code, $a4['width'], $a4['height'] - self::BORDER) / 2, $a4['height'] - self::BORDER - 1.5);
         $document->addPage($canvas, $a4['width'], $a4['height'], self::placed($drawing->canvas->getLinks(), $a4['scale'], $left - $bounds[0] * $a4['scale'], $top - $bounds[1] * $a4['scale']));
 
         return $document->output();
@@ -93,11 +103,13 @@ class SheetPrinter
         $document = new PdfDocument();
         $logo = $this->logo($document);
         $form = $document->addForm($drawing->canvas, ...$drawing->bounds);
+        $code = $this->code($document, $drawing);
         $grid = self::grid($drawing->width(), $drawing->height());
-        $this->planPage($document, $logo, $form, $drawing->bounds, $grid, $name);
+        $this->planPage($document, $logo, $code, $form, $drawing->bounds, $grid, $name);
         for ($row = 0; $row < $grid['rows']; ++$row) {
             for ($column = 0; $column < $grid['columns']; ++$column) {
-                $this->sheetPage($document, $logo, $form, $drawing, $grid, $column, $row, $name);
+                $last = $grid['rows'] - 1 === $row && $grid['columns'] - 1 === $column;
+                $this->sheetPage($document, $logo, $last ? $code : null, $form, $drawing, $grid, $column, $row, $name);
             }
         }
 
@@ -147,7 +159,7 @@ class SheetPrinter
     {
         $best = null;
         foreach ([[210.0, 297.0], [297.0, 210.0]] as [$pageWidth, $pageHeight]) {
-            $scale = min(1.0, ($pageWidth - 2 * self::BORDER) / $drawing->width(), ($pageHeight - 2 * self::BORDER - self::FOOTER) / $drawing->height());
+            $scale = min(1.0, ($pageWidth - 2 * self::BORDER) / $drawing->width(), ($pageHeight - 2 * self::BORDER - self::band($drawing)) / $drawing->height());
             if ($drawing->smallest * $scale >= self::MIN_A4_TEXT && (null === $best || $scale > $best['scale'])) {
                 $best = ['width' => $pageWidth, 'height' => $pageHeight, 'scale' => $scale];
             }
@@ -189,14 +201,15 @@ class SheetPrinter
     // The whole chart in miniature on an A4 portrait page, the grid of sheets over it and how to put them together
     /**
      * @param array{name: string, ratio: float}|null                                                                                                   $logo
+     * @param array{name: string, url: string}|null                                                                                                    $code
      * @param array{float, float, float, float}                                                                                                        $bounds
      * @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid
      */
-    private function planPage(PdfDocument $document, ?array $logo, string $form, array $bounds, array $grid, string $name): void
+    private function planPage(PdfDocument $document, ?array $logo, ?array $code, string $form, array $bounds, array $grid, string $name): void
     {
         $gridWidth = $grid['columns'] * $grid['tileWidth'];
         $gridHeight = $grid['rows'] * $grid['tileHeight'];
-        $scale = min(190 / $gridWidth, 240 / $gridHeight);
+        $scale = min(190 / $gridWidth, (null === $code ? 240 : 240 - self::CODE) / $gridHeight);
         $left = (210 - $gridWidth * $scale) / 2;
         $top = 44.0;
         $canvas = new PdfCanvas();
@@ -217,16 +230,17 @@ class SheetPrinter
                 $canvas->text(self::column($column) . ($row + 1), $x + $label / 2, $y + $label * 1.25, $label, 0, true, 'start');
             }
         }
-        $this->footer($canvas, $logo, $name, 1, 1 + $grid['columns'] * $grid['rows'], 105, 292);
+        $this->footer($canvas, $logo, $name, 1, 1 + $grid['columns'] * $grid['rows'], self::drawCode($canvas, $code, 210, 297 - self::BORDER) / 2, 292);
         $document->addPage($canvas, 210, 297);
     }
 
     // One sheet: its share of the chart with the glue strips beyond it, the cut lines on top and left, and where it goes
     /**
      * @param array{name: string, ratio: float}|null                                                                                                   $logo
+     * @param array{name: string, url: string}|null                                                                                                    $code
      * @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid
      */
-    private function sheetPage(PdfDocument $document, ?array $logo, string $form, ChartDrawing $drawing, array $grid, int $column, int $row, string $name): void
+    private function sheetPage(PdfDocument $document, ?array $logo, ?array $code, string $form, ChartDrawing $drawing, array $grid, int $column, int $row, string $name): void
     {
         $tileWidth = $grid['tileWidth'];
         $tileHeight = $grid['tileHeight'];
@@ -261,6 +275,9 @@ class SheetPrinter
             '%total%' => $grid['columns'] * $grid['rows'],
         ]), self::CUT + 4 + PdfCanvas::textWidth($sheet, 5, true), self::CUT - 4, 3, 0, false, 'start');
 
+        // On the last sheet alone, in the corner nothing is glued over
+        self::drawCode($canvas, $code, $grid['pageWidth'], $grid['pageHeight'] - self::BORDER);
+
         // The footer reads upwards in the left margin, the only one neither glued over nor holding the sheet's position
         $this->footer($canvas, $logo, $name, 2 + $row * $grid['columns'] + $column, 1 + $grid['columns'] * $grid['rows'], self::CUT / 2 + 1.25, $grid['pageHeight'] / 2, -90);
         $document->addPage($canvas, $grid['pageWidth'], $grid['pageHeight'], self::placed($drawing->canvas->getLinks(), 1, $dx, $dy, [self::CUT, self::CUT, self::CUT + $tileWidth + self::GLUE, self::CUT + $tileHeight + self::GLUE]));
@@ -281,6 +298,32 @@ class SheetPrinter
             $canvas->save()->fillColor([0.0, 0.0, 0.0], true)->rectangle(self::CUT, self::CUT + $tileHeight, $tileWidth + ($lastColumn ? 0 : self::GLUE), self::GLUE)->restore();
             $canvas->fillColor([0.33, 0.33, 0.33])->text($this->trans('chart.glue_under', ['%sheet%' => self::column($column) . ($row + 2)]), self::CUT + $tileWidth / 2, self::CUT + $tileHeight + self::GLUE / 2 + 1, 3);
         }
+    }
+
+    // The band kept below a drawing, taller when a QR code stands in it
+    private static function band(ChartDrawing $drawing): float
+    {
+        return '' === $drawing->url ? self::FOOTER : self::CODE_BAND;
+    }
+
+    // The QR code leading to the address of the drawing, held by the document, null when the drawing has none
+    /** @return array{name: string, url: string}|null */
+    private function code(PdfDocument $document, ChartDrawing $drawing): ?array
+    {
+        return '' === $drawing->url ? null : ['name' => $document->addImage($this->personQrCode->pixels($drawing->url)), 'url' => $drawing->url];
+    }
+
+    // Draws the QR code at the right end of a page of this width, its foot at the height given, leading to its address when clicked too; the width left to the footer
+    /** @param array{name: string, url: string}|null $code */
+    private static function drawCode(PdfCanvas $canvas, ?array $code, float $width, float $foot): float
+    {
+        if (null === $code) {
+            return $width;
+        }
+        $left = $width - self::BORDER - self::CODE;
+        $canvas->image($code['name'], $left, $foot - self::CODE, self::CODE, self::CODE)->link($left, $foot - self::CODE, self::CODE, self::CODE, $code['url']);
+
+        return $left;
     }
 
     // The site's logo held by the document for its footers, null when the site has none this server can read

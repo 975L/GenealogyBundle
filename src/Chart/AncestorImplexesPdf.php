@@ -11,11 +11,13 @@
 namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonQrCode;
+use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Service\AncestorImplexes;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 use Twig\Environment;
 
-// How far the ancestors of a person fold onto themselves as an A4 PDF, kept by ChartStore: the curve, the table of the generations and the ancestors holding several Sosa numbers, each leading to their sheet on the site
+// How far the ancestors of a person fold onto themselves as an A4 PDF, kept by ChartStore: the curve, the table of the generations and the ancestors holding several Sosa numbers, each leading to their sheet on the site, that of the person as a QR code
 class AncestorImplexesPdf
 {
     public function __construct(
@@ -23,6 +25,8 @@ class AncestorImplexesPdf
         private readonly PdfGeneratorInterface $pdfGenerator,
         private readonly DocumentName $documentName,
         private readonly PdfFooter $pdfFooter,
+        private readonly PersonUrlProviderInterface $personUrlProvider,
+        private readonly PersonQrCode $personQrCode,
     ) {
     }
 
@@ -43,6 +47,7 @@ class AncestorImplexesPdf
 
         return $this->twig->render('@c975LGenealogy/lineage/ancestor_implexes.html.twig', [
             'person' => $person,
+            'qrCode' => $this->personQrCode->dataUri($this->personUrlProvider->url($person)),
             'implexes' => $implexes,
             'curve' => 'data:image/svg+xml;base64,' . base64_encode($curve),
         ]);

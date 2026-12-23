@@ -12,6 +12,7 @@ namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Service\EventActs;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -30,6 +31,7 @@ class WheelPdf
         private readonly EventActs $eventActs,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly DocumentName $documentName,
+        private readonly PersonUrlProviderInterface $personUrlProvider,
     ) {
     }
 
@@ -91,7 +93,7 @@ class WheelPdf
         $canvas->fillColor([0.0, 0.0, 0.0])->text($title, 0, $bounds[1] + 18, 12, 0, true);
         $bounds[2] = max($bounds[2], $this->legend($canvas, $tree, $bounds[0] + 12, $bounds[3] - BranchPalette::LEGEND_HEIGHT, $bounds[2] - $bounds[0] - 24) + self::PADDING);
 
-        return new ChartDrawing($canvas, $bounds, $smallest);
+        return new ChartDrawing($canvas, $bounds, $smallest, $this->personUrlProvider->url($person));
     }
 
     // One line per great-grandparent's branch with its hue, returning where the legend ends on the right

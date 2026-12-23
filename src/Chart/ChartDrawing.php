@@ -10,7 +10,7 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
-// A chart drawn in millimetres (y down), the box holding it (left, top, right, bottom) and the size of its smallest text, ready to be printed by SheetPrinter
+// A chart drawn in millimetres (y down), the box holding it (left, top, right, bottom), the size of its smallest text and the address its QR code leads to, none when empty, ready to be printed by SheetPrinter
 final readonly class ChartDrawing
 {
     /** @param array{float, float, float, float} $bounds */
@@ -18,6 +18,7 @@ final readonly class ChartDrawing
         public PdfCanvas $canvas,
         public array $bounds,
         public float $smallest,
+        public string $url = '',
     ) {
     }
 

@@ -15,10 +15,9 @@ use c975L\GenealogyBundle\Chart\DocumentName;
 use c975L\GenealogyBundle\Chart\PdfFooter;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonQrCode;
 use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
-use c975L\UiBundle\Model\QrCodeOptions;
-use c975L\UiBundle\Service\QrCodeGenerator;
 use Twig\Environment;
 
 // The cover sheet of a person, to slip in front of their papers: who they are, their family, the records held and those still missing, each leading to its page on the site, the address of their sheet as a QR code, given by PersonUrlProviderInterface. Opens their book and is a PDF of its own, kept by ChartStore
@@ -26,7 +25,7 @@ class CoverSheet
 {
     public function __construct(
         private readonly PersonRecords $personRecords,
-        private readonly QrCodeGenerator $qrCodeGenerator,
+        private readonly PersonQrCode $personQrCode,
         private readonly PersonUrlProviderInterface $personUrlProvider,
         private readonly Environment $twig,
         private readonly PdfGeneratorInterface $pdfGenerator,
@@ -57,13 +56,10 @@ class CoverSheet
         $records = $this->personRecords->of($person, $tree);
         $url = $this->personUrlProvider->url($person);
 
-        // Drawn without the cache, a tree of thousands of people leaving an entry for each otherwise
-        $qrCode = $this->qrCodeGenerator->generate($url, new QrCodeOptions(size: 300, margin: 0), [], false);
-
         return [
             'person' => $person,
             'url' => $url,
-            'qrCode' => self::inline($qrCode->mimeType, $qrCode->content),
+            'qrCode' => $this->personQrCode->dataUri($url),
             'unions' => self::unions($person, $tree),
             'trades' => self::trades($person),
             ...$records,
@@ -93,10 +89,5 @@ class CoverSheet
         }
 
         return array_values($trades);
-    }
-
-    private static function inline(string $mimeType, string $content): string
-    {
-        return 'data:' . $mimeType . ';base64,' . base64_encode($content);
     }
 }

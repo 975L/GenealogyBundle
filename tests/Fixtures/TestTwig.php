@@ -26,6 +26,7 @@ use c975L\GenealogyBundle\Chart\WheelPdf;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Link\PersonIntros;
 use c975L\GenealogyBundle\Link\PersonLinks;
+use c975L\GenealogyBundle\Link\PersonQrCode;
 use c975L\GenealogyBundle\Link\PersonUrlProvider;
 use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Media\DocumentLibrary;
@@ -86,27 +87,27 @@ use Twig\TwigFunction;
 final class TestTwig
 {
     // The wheel drawn in French, the records attesting its dates read in the tree given
-    public static function wheelPdf(?EntityManagerInterface $entityManager = null): WheelPdf
+    public static function wheelPdf(?EntityManagerInterface $entityManager = null, ?PersonUrlProviderInterface $personUrlProvider = null): WheelPdf
     {
-        return new WheelPdf(self::translator(), self::sheetPrinter(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator(), new DocumentName(self::translator()));
+        return new WheelPdf(self::translator(), self::sheetPrinter(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator(), new DocumentName(self::translator()), $personUrlProvider ?? self::personUrls());
     }
 
     // The trees drawn in French, the records attesting their dates read in the tree given
-    public static function treePdf(?EntityManagerInterface $entityManager = null): TreePdf
+    public static function treePdf(?EntityManagerInterface $entityManager = null, ?PersonUrlProviderInterface $personUrlProvider = null): TreePdf
     {
-        return new TreePdf(self::translator(), self::sheetPrinter(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator(), new DocumentName(self::translator()));
+        return new TreePdf(self::translator(), self::sheetPrinter(), new EventActs($entityManager ?? TestEntityManager::create(), self::urlGenerator()), self::urlGenerator(), new DocumentName(self::translator()), $personUrlProvider ?? self::personUrls());
     }
 
     // A union of spouses related by blood drawn in French
-    public static function implexPdf(?EntityManagerInterface $entityManager = null): ImplexPdf
+    public static function implexPdf(?EntityManagerInterface $entityManager = null, ?PersonUrlProviderInterface $personUrlProvider = null): ImplexPdf
     {
-        return new ImplexPdf(self::translator(), self::sheetPrinter(), self::implexDrawing($entityManager), new DocumentName(self::translator()));
+        return new ImplexPdf(self::translator(), self::sheetPrinter(), self::implexDrawing($entityManager), new DocumentName(self::translator()), $personUrlProvider ?? self::personUrls());
     }
 
     // The implexes of the ancestors of a person, their PDF being the HTML it is drawn from behind a PDF header
     public static function ancestorImplexesPdf(?EntityManagerInterface $entityManager = null): AncestorImplexesPdf
     {
-        return new AncestorImplexesPdf(self::create(null, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter());
+        return new AncestorImplexesPdf(self::create(null, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter(), self::personUrls(), self::personQrCode());
     }
 
     // The cover sheet of a person, its PDF being the HTML it is drawn from behind a PDF header, its files read in the media given, the address of a sheet given by the provider of the bundle unless another is
@@ -114,7 +115,7 @@ final class TestTwig
     {
         $mediaFiles ??= new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');
 
-        return new CoverSheet(self::personRecords($entityManager), new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter())), $personUrlProvider ?? new PersonUrlProvider(self::urlGenerator()), self::create($mediaFiles, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter());
+        return new CoverSheet(self::personRecords($entityManager), self::personQrCode(), $personUrlProvider ?? self::personUrls(), self::create($mediaFiles, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter());
     }
 
     // The records held of the people of the tree given
@@ -129,7 +130,19 @@ final class TestTwig
     // The printer of the charts in French, its footer naming no site
     public static function sheetPrinter(): SheetPrinter
     {
-        return new SheetPrinter(self::translator(), self::pdfFooter());
+        return new SheetPrinter(self::translator(), self::pdfFooter(), self::personQrCode());
+    }
+
+    // The QR codes printed on the PDFs
+    public static function personQrCode(): PersonQrCode
+    {
+        return new PersonQrCode(new QrCodeGenerator(new TagAwareAdapter(new ArrayAdapter())));
+    }
+
+    // The address of a sheet as the bundle gives it
+    public static function personUrls(): PersonUrlProvider
+    {
+        return new PersonUrlProvider(self::urlGenerator());
     }
 
     // The footer of the PDFs in French, the site named when given

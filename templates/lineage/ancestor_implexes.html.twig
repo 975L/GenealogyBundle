@@ -9,6 +9,7 @@
         @page { size: A4; margin: 15mm; }
         body { font-family: "DejaVu Serif", serif; font-size: 10pt; line-height: 1.4; color: #111; }
         h1 { font-size: 16pt; color: #0a2d6b; border-bottom: 1px solid #0a2d6b; margin: 0 0 8pt; }
+        .implexes-code { float: right; width: 18mm; height: 18mm; margin: 0 0 4pt 4pt; padding: 0 0 2mm 2mm; background: #fff; }
         h2 { font-size: 12pt; color: #0a2d6b; margin: 14pt 0 4pt; }
         p { margin: 0 0 6pt; }
         a { color: #0a2d6b; }
@@ -27,6 +28,7 @@
     </style>
 </head>
 <body>
+    <img class="implexes-code" src="{{ qrCode }}" alt="">
     <h1>{{ 'chart.implexes_title'|trans({'%name%': person.fullName}) }}</h1>
     <p>{{ 'chart.implexes_intro'|trans({'%name%': person.fullName}) }}</p>
     <img class="implexes-curve" src="{{ curve }}" alt="">

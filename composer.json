@@ -25,6 +25,7 @@
     ],
     "require": {
         "php": ">=8.4",
+        "ext-gd": "*",
         "ext-zip": "*",
         "c975l/core-bundle": "^1.126.2",
         "doctrine/dbal": "^4.4",

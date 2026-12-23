@@ -26,6 +26,11 @@
                 "en": "Genealogy: your site's name at the foot of every PDF is now a link to your site.",
                 "fr": "Généalogie : le nom de votre site au pied de chaque PDF est désormais un lien vers votre site.",
                 "es": "Genealogía: el nombre de su sitio al pie de cada PDF es ahora un enlace a su sitio."
+            },
+            {
+                "en": "Genealogy: every PDF (wheel, trees, implexes and their A4 sheets) now carries a QR code leading to the person's page, as the cover sheet does, those already drawn being drawn again when next opened.",
+                "fr": "Généalogie : chaque PDF (roue, arbres, implexes et leurs feuilles A4) porte désormais un QR code menant à la page de la personne, comme la page de garde, ceux déjà dessinés étant redessinés à leur prochaine ouverture.",
+                "es": "Genealogía: cada PDF (rueda, árboles, implexos y sus hojas A4) lleva ahora un código QR que conduce a la página de la persona, como la portada, y los ya dibujados se vuelven a dibujar la próxima vez que se abren."
             }
         ]
     },

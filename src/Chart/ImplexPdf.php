@@ -12,10 +12,11 @@ namespace c975L\GenealogyBundle\Chart;
 
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Twig\LineageExtension;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// A union of spouses related by blood printed as a PDF by SheetPrinter: its title and tie above the drawing (ImplexLayout), the records proving it link by link below, each ticked and leading to its scan
+// A union of spouses related by blood printed as a PDF by SheetPrinter: its title and tie above the drawing (ImplexLayout), the records proving it link by link below, each ticked and leading to its scan, its QR code to the sheet of the first spouse
 class ImplexPdf
 {
     // Room around the drawing, between its parts, and the text sizes of the title, of the tie and of the records
@@ -39,6 +40,7 @@ class ImplexPdf
         private readonly SheetPrinter $sheetPrinter,
         private readonly ImplexDrawing $implexDrawing,
         private readonly DocumentName $documentName,
+        private readonly PersonUrlProviderInterface $personUrlProvider,
     ) {
     }
 
@@ -69,7 +71,7 @@ class ImplexPdf
 
         [$bottom, $end] = $this->proofs($canvas, $this->implexDrawing->proofs($family, $kinship), $axis - $widest / 2, $bottom + self::GAP);
 
-        return $this->sheetPrinter->poster(new ChartDrawing($canvas, [$axis - $widest / 2 - self::PADDING, $head - self::PADDING, max($axis + $widest / 2, $end) + self::PADDING, $bottom + self::PADDING], ImplexLayout::DETAIL_SIZE), $this->documentName->union($family));
+        return $this->sheetPrinter->poster(new ChartDrawing($canvas, [$axis - $widest / 2 - self::PADDING, $head - self::PADDING, max($axis + $widest / 2, $end) + self::PADDING, $bottom + self::PADDING], ImplexLayout::DETAIL_SIZE, $this->personUrlProvider->url($kinship['person'])), $this->documentName->union($family));
     }
 
     // The boxes, lines and texts of a layout, each box leading to its person's sheet and each tick to its record
