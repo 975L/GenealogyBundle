@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.32.2
+
+Documents of a person in rows on a phone, choices of people lighter
+
+- Accounts and facts screens: the list of people reads only the columns of its labels (`PersonRepository::choices()`) (24/12/2026)
+- Documents on a person's sheet one under the other on a phone, a small picture beside the label, tiles from 621px, the drawings shown whole in a 4:3 box (24/12/2026)
+
 ## v1.32.1
 
 Folders under the search on the documents page

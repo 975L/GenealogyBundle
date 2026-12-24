@@ -43,7 +43,7 @@ class PersonRepository extends ServiceEntityRepository
         return Person::isUid($id) ? $people->findOneBy(['uid' => $id]) : $people->findOneBy(['reference' => $id]) ?? $people->findOneBy(['xref' => $id]);
     }
 
-    // Every person as a choice, written as everywhere else, "Louis MARTIN (31/01/1970 – 2044 · I0001)" => its uid, $trans writing the qualifiers of the dates, by surname then given names
+    // Every person as a choice, written as everywhere else from the columns its label needs, "Louis MARTIN (31/01/1970 – 2044 · I0001)" => its uid, $trans writing the qualifiers of the dates, by surname then given names
     /**
      * @param \Closure(string, array<string, int|string>): string $trans
      *
@@ -51,9 +51,22 @@ class PersonRepository extends ServiceEntityRepository
      */
     public function choices(\Closure $trans): array
     {
+        $rows = $this->createQueryBuilder('p')
+            ->select('p.uid', 'p.xref', 'p.reference', 'p.givenNames', 'p.surname', 'p.birthDate', 'p.deathDate', 'p.birthYear', 'p.deathYear')
+            ->orderBy('p.surname', \SortDirection::Ascending)
+            ->addOrderBy('p.givenNames', \SortDirection::Ascending)
+            ->getQuery()
+            ->getArrayResult();
+
         $choices = [];
-        foreach ($this->findBy([], ['surname' => \SortDirection::Ascending, 'givenNames' => \SortDirection::Ascending]) as $person) {
-            $choices[sprintf('%s (%s)', $person->getFullName(), EventActs::details($person, $trans))] = $person->getUid();
+        foreach ($rows as $row) {
+            // A person Doctrine never manages, only there to be written by the same rules as any other
+            $person = new Person($row['xref'])
+                ->setReference($row['reference'])
+                ->setName($row['givenNames'], $row['surname'])
+                ->setLifeDates($row['birthDate'], $row['deathDate'])
+                ->setLifeSpan($row['birthYear'], $row['deathYear'], false);
+            $choices[sprintf('%s (%s)', $person->getFullName(), EventActs::details($person, $trans))] = $row['uid'];
         }
 
         return $choices;

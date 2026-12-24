@@ -353,8 +353,7 @@
 
 .genealogy-generated {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
-  gap: 12px;
+  gap: 10px;
   margin: 0 0 1em;
   padding: 0;
   list-style: none;
@@ -368,12 +367,26 @@
 }
 .genealogy-generated__item {
   display: flex;
-  flex-direction: column;
-  gap: 0.5em;
+  gap: 8px;
   height: 100%;
   text-decoration: none;
 }
 
+.genealogy-generated__item .genealogy-generated__preview {
+  flex: none;
+  align-self: center;
+  width: 72px;
+}
+
+@media (min-width: 621px) {
+  .genealogy-generated__item {
+    flex-direction: column;
+    gap: 0.5em;
+  }
+  .genealogy-generated__item .genealogy-generated__preview {
+    width: 100%;
+  }
+}
 .genealogy-generated__item--archive {
   width: fit-content;
 }
@@ -388,8 +401,10 @@
   flex: 1;
   align-items: stretch;
   width: 100%;
+  min-width: 0;
+  margin: 0;
   padding: 0;
-  text-align: center;
+  text-align: start;
   white-space: normal;
 }
 
@@ -397,7 +412,7 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 2em;
+  width: 2.5em;
   border-inline-end: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
 }
 
@@ -413,15 +428,15 @@
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  padding: 0.7rem 0.25rem;
+  padding: 0.7rem 0.5rem;
 }
 
 @media (min-width: 621px) {
+  .genealogy-generated__item .btn {
+    text-align: center;
+  }
   .genealogy-generated__icon {
     width: 2.6em;
-  }
-  .genealogy-generated__label {
-    padding-inline: 0.5rem;
   }
 }
 .genealogy-generated__date {
@@ -440,6 +455,7 @@
 }
 
 .genealogy-generated__preview--whole {
+  aspect-ratio: 4 / 3;
   object-fit: contain;
   object-position: center;
 }

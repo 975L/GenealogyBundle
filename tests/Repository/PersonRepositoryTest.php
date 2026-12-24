@@ -56,8 +56,20 @@ class PersonRepositoryTest extends TestCase
     {
         $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManagerForClass')->willReturn($entityManager = TestEntityManager::withDemoTree());
+        TestEntityManager::person($entityManager, 'I1')->setXref('I808');
+        $entityManager->flush();
+        $entityManager->clear();
 
         $choices = new PersonRepository($registry)->choices(EventActs::translator(TestTwig::translator()));
+
+        // Written and sorted as the people themselves, an id kept from a former import included, none of them being loaded
+        $this->assertSame([], $entityManager->getUnitOfWork()->getIdentityMap()[Person::class] ?? []);
+        $trans = EventActs::translator(TestTwig::translator());
+        $expected = [];
+        foreach ($entityManager->getRepository(Person::class)->findBy([], ['surname' => \SortDirection::Ascending, 'givenNames' => \SortDirection::Ascending]) as $person) {
+            $expected[sprintf('%s (%s)', $person->getFullName(), EventActs::details($person, $trans))] = $person->getUid();
+        }
+        $this->assertSame($expected, $choices);
 
         $this->assertSame(TestEntityManager::uidOf($entityManager, 'I8'), $choices['Henri MARTIN (03/04/1921 – 09/10/1999 · I8)'] ?? null);
     }

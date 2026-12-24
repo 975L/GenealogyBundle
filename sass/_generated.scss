@@ -1,8 +1,7 @@
-// The documents drawn for a person as buttons showing their first page, on the listing gabarit of UiBundle the shop's products and the catalog's covers read at: a 150px track on a phone, 215px wider, square pictures
+// The documents drawn for a person as buttons showing their first page: one under the other on a phone, the picture beside the label, then in tiles on the 215px track of UiBundle's listings
 .genealogy-generated {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
-    gap: 12px;
+    gap: 10px;
     margin: 0 0 1em;
     padding: 0;
     list-style: none;
@@ -17,10 +16,28 @@
 
 .genealogy-generated__item {
     display: flex;
-    flex-direction: column;
-    gap: 0.5em;
+    gap: 8px;
     height: 100%;
     text-decoration: none;
+}
+
+// The picture of a row, small enough to leave the label on one line
+.genealogy-generated__item .genealogy-generated__preview {
+    flex: none;
+    align-self: center;
+    width: 72px;
+}
+
+// The picture over its button in a tile
+@media (min-width: 621px) {
+    .genealogy-generated__item {
+        flex-direction: column;
+        gap: 0.5em;
+    }
+
+    .genealogy-generated__item .genealogy-generated__preview {
+        width: 100%;
+    }
 }
 
 // The zip of every PDF above the list, as wide as its label
@@ -34,14 +51,16 @@
     text-decoration: none;
 }
 
-// The buttons of a row as high as one another, in two parts: the icon, then the label wrapping above the day the PDF was drawn
+// The buttons of a row as high as one another, in two parts: the icon, then the label above the day the PDF was drawn
 .genealogy-generated__item .btn {
     display: flex;
     flex: 1;
     align-items: stretch;
     width: 100%;
+    min-width: 0;
+    margin: 0;
     padding: 0;
-    text-align: center;
+    text-align: start;
     white-space: normal;
 }
 
@@ -50,7 +69,7 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: 2em;
+    width: 2.5em;
     border-inline-end: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
 }
 
@@ -60,24 +79,24 @@
     fill: currentcolor;
 }
 
-// The label beside the icon, its lines centred above the day the PDF was drawn
+// The label beside the icon, above the day the PDF was drawn
 .genealogy-generated__label {
     display: flex;
     flex: 1;
     flex-direction: column;
     justify-content: center;
     min-width: 0;
-    padding: 0.7rem 0.25rem;
+    padding: 0.7rem 0.5rem;
 }
 
-// Wider parts where the tile leaves the room for the longest word
+// The words of a tile centred under its picture
 @media (min-width: 621px) {
-    .genealogy-generated__icon {
-        width: 2.6em;
+    .genealogy-generated__item .btn {
+        text-align: center;
     }
 
-    .genealogy-generated__label {
-        padding-inline: 0.5rem;
+    .genealogy-generated__icon {
+        width: 2.6em;
     }
 }
 
@@ -98,8 +117,9 @@
     background-color: var(--surface-alt);
 }
 
-// The tree shown whole, being wider than high, where a page is shown from its top
+// A drawing shown whole in its own shape, where a page is shown from its top
 .genealogy-generated__preview--whole {
+    aspect-ratio: 4 / 3;
     object-fit: contain;
     object-position: center;
 }

@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-24",
+        "description": [
+            {
+                "en": "Genealogy: on a phone, the documents on a person's sheet now come one under the other, a small picture beside each button, instead of two narrow columns. On every screen their pictures are shown whole, without grey bands.",
+                "fr": "Généalogie : sur téléphone, les documents de la fiche d'une personne se présentent désormais l'un sous l'autre, une petite image à côté de chaque bouton, au lieu de deux colonnes étroites. Sur tous les écrans, leurs images s'affichent en entier, sans bandes grises.",
+                "es": "Genealogía: en el teléfono, los documentos de la ficha de una persona aparecen ahora uno debajo de otro, con una pequeña imagen junto a cada botón, en lugar de dos columnas estrechas. En todas las pantallas sus imágenes se muestran enteras, sin bandas grises."
+            }
+        ]
+    },
+    {
         "date": "2026-12-23",
         "description": [
             {
