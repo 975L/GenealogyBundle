@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.32.3
+
+Documents of a person two in a row on a phone, format on the picture
+
+- Documents on a person's sheet two in a row on a phone, the sign of their format on the bottom right corner of the picture instead of in the button (24/12/2026)
+- Day a PDF was drawn told between its picture and its button, as « Created: » and the date without the hour, the button holding its name alone (24/12/2026)
+- « Download every PDF » in the main colour of the site again (24/12/2026)
+- Second group of documents of a person titled « To view », the words shared with a mobile app (24/12/2026)
+
 ## v1.32.2
 
 Documents of a person in rows on a phone, choices of people lighter

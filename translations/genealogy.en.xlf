@@ -32,7 +32,7 @@
             </trans-unit>
             <trans-unit id="mDVHQZ9">
                 <source>chart.documents_online</source>
-                <target>To view on the site</target>
+                <target>To view</target>
             </trans-unit>
             <trans-unit id="K66WR0V">
                 <source>chart.documents_pdf</source>
@@ -520,7 +520,7 @@
             </trans-unit>
             <trans-unit id="MXgmdx4">
                 <source>chart.pdf_drawn</source>
-                <target>Created on %date%</target>
+                <target>Created: %date%</target>
             </trans-unit>
             <trans-unit id="XV3Drmg">
                 <source>chart.pdf_undrawn</source>

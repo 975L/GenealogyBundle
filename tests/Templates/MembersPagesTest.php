@@ -99,14 +99,20 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_chart_tree/' . $this->uid('I8') . '/ascendants"', $html);
         $this->assertStringContainsString('src="/bundles/c975lgenealogy/images/charts/sablier.svg"', $html);
         $this->assertStringContainsString('data-genealogy-archive', $html);
-        // The zip of every PDF told by its icon, in a button like theirs
-        $this->assertMatchesRegularExpression('#aria-label="ZIP">.*?</svg>\s*</span>\s*<span class="genealogy-generated__label">\s*Télécharger tous les PDF\s*</span>#', $html);
-        // A PDF told by its icon and not by its label, saying that a click draws it as long as none is
-        $this->assertMatchesRegularExpression('#aria-label="PDF">.*?</svg>\s*</span>\s*<span class="genealogy-generated__label">\s*Arbre ascendants\s*<small[^>]+data-genealogy-undrawn>Sera créé au clic<#', $html);
+        // The zip of every PDF told by its icon, in a button of the main colour
+        $this->assertMatchesRegularExpression('#<span class="btn btn-primary">\s*<span class="genealogy-generated__icon">\s*<svg[^>]+aria-label="ZIP">.*?</svg>\s*</span>\s*<span class="genealogy-generated__label">\s*Télécharger tous les PDF\s*</span>#', $html);
+        // A PDF told by the sign on its picture and not by its label, saying before its button that a click draws it as long as none is
+        $this->assertMatchesRegularExpression('#images/charts/ascendants\.svg" alt="" loading="lazy">\s*<span class="genealogy-generated__format">\s*<svg[^>]+aria-label="PDF">(?:(?!</svg>).)*</svg>\s*</span>\s*</span>\s*<span class="genealogy-generated__date" data-genealogy-undrawn>Sera créé au clic</span>\s*<span class="btn btn-secondary">\s*<span class="genealogy-generated__label">\s*Arbre ascendants\s*</span>#', $html);
         $this->assertStringNotContainsString('(PDF)', $html);
-        // A page seen on the site told by an icon of its own
-        $this->assertMatchesRegularExpression('#<svg[^>]+aria-hidden="true">(?:(?!</svg>).)*</svg>\s*</span>\s*<span class="genealogy-generated__label">\s*Arbre interactif\s*</span>#', $html);
-        $this->assertStringNotContainsString('data-genealogy-undrawn', $this->twig->render('@c975LGenealogy/person/_tile_button.html.twig', ['label' => 'Item 1', 'pdf' => true, 'date' => new \DateTimeImmutable('2026-01-31 10:00')]));
+        // A page seen on the site told by a sign of its own
+        $this->assertMatchesRegularExpression('#images/charts/arbre\.svg" alt="" loading="lazy">\s*<span class="genealogy-generated__format">\s*<svg[^>]+aria-hidden="true">(?:(?!</svg>).)*</svg>\s*</span>\s*</span>\s*<span class="btn btn-secondary">\s*<span class="genealogy-generated__label">\s*Arbre interactif\s*</span>#', $html);
+        // Once drawn, its day alone in the same place
+        $drawn = $this->twig->render('@c975LGenealogy/person/_tile_button.html.twig', ['label' => 'Item 1', 'pdf' => true, 'date' => new \DateTimeImmutable('2026-01-31 10:00')]);
+        $this->assertStringNotContainsString('data-genealogy-undrawn', $drawn);
+        $this->assertMatchesRegularExpression('#<time class="genealogy-generated__date" datetime="2026-01-31">Créé : 31/01/2026</time>\s*<span class="btn btn-secondary">#', $drawn);
+        // Without a picture, its sign stays in the button
+        $this->assertStringNotContainsString('genealogy-generated__format', $drawn);
+        $this->assertMatchesRegularExpression('#<span class="genealogy-generated__icon">\s*<svg[^>]+aria-label="PDF">#', $drawn);
         $this->assertStringNotContainsString('genealogy_chart_tree_sheets', $html);
         $this->assertStringContainsString('Arbre interactif', $html);
         $this->assertStringContainsString('Petits-enfants', $html);
@@ -282,13 +288,13 @@ class MembersPagesTest extends TestCase
             new Filesystem()->remove($book);
         }
 
-        $order = array_map(static fn (string $part): int | false => strpos($html, $part), ['PDF à télécharger', 'href="/item_route/' . $this->uid('I3') . '"', 'href="/genealogy_chart_wheel/' . $this->uid('I3') . '"', 'href="/genealogy_ancestor_implexes/' . $this->uid('I3') . '"', 'À voir sur le site', 'href="/genealogy_tree/' . $this->uid('I3') . '"', 'href="/genealogy_wheel/' . $this->uid('I3') . '"', 'href="/genealogy_tree_3d/' . $this->uid('I3') . '"', 'href="/genealogy_ancestor_map/' . $this->uid('I3') . '"', 'href="/item-online/' . $this->uid('I3') . '"']);
+        $order = array_map(static fn (string $part): int | false => strpos($html, $part), ['PDF à télécharger', 'href="/item_route/' . $this->uid('I3') . '"', 'href="/genealogy_chart_wheel/' . $this->uid('I3') . '"', 'href="/genealogy_ancestor_implexes/' . $this->uid('I3') . '"', 'À consulter', 'href="/genealogy_tree/' . $this->uid('I3') . '"', 'href="/genealogy_wheel/' . $this->uid('I3') . '"', 'href="/genealogy_tree_3d/' . $this->uid('I3') . '"', 'href="/genealogy_ancestor_map/' . $this->uid('I3') . '"', 'href="/item-online/' . $this->uid('I3') . '"']);
         $this->assertNotContains(false, $order);
         $sorted = $order;
         sort($sorted);
         $this->assertSame($sorted, $order);
-        $this->assertSame(1, substr_count($html, 'Créé le'));
-        $this->assertStringContainsString('Créé le 08/12/2026 20:58', $html);
+        $this->assertSame(1, substr_count($html, '<time class="genealogy-generated__date"'));
+        $this->assertStringContainsString('>Créé : 08/12/2026</time>', $html);
     }
 
     // The sources cited, a website's one linked by its site without the referrer, the links and the associations, a source unknown to the tree keeping its page; a citation carrying a scan leads by its own name to the page of the act instead of writing its transcription, and every address it holds is followed

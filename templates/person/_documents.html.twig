@@ -16,8 +16,7 @@
     {% for chart in genealogy_listed_charts() %}
         <li>
             <a class="genealogy-generated__item" href="{{ path(chart.route, {uid: person.uid}) }}" data-genealogy-chart>
-                {% if chart.image %}<img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ asset(chart.image) }}" alt="" loading="lazy">{% endif %}
-                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {pdf: true, label: chart.label|trans({}, chart.domain), date: dates[chart.kind]|default}, with_context: false) }}
+                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {picture: chart.image ? asset(chart.image) : null, pdf: true, label: chart.label|trans({}, chart.domain), date: dates[chart.kind]|default}, with_context: false) }}
             </a>
         </li>
     {% endfor %}
@@ -35,8 +34,7 @@
     ]|filter(item => (item.params is not defined or genealogy_chart_shown(person, item.params.kind)) and (item.chart is not defined or genealogy_chart_needs_sheets(person, item.chart)) and (item.ancestors is not defined or ancestors)) %}
         <li>
             <a class="genealogy-generated__item" href="{{ path(item.route, {uid: person.uid}|merge(item.params|default({}))) }}" data-genealogy-chart>
-                <img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ asset('bundles/c975lgenealogy/images/charts/' ~ item.kind ~ '.svg') }}" alt="" loading="lazy">
-                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {pdf: true, label: item.label|trans, date: dates[item.kind]|default}, with_context: false) }}
+                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {picture: asset('bundles/c975lgenealogy/images/charts/' ~ item.kind ~ '.svg'), pdf: true, label: item.label|trans, date: dates[item.kind]|default}, with_context: false) }}
             </a>
         </li>
     {% endfor %}
@@ -54,16 +52,14 @@
     ]|filter(item => item.ancestors is not defined or ancestors) %}
         <li>
             <a class="genealogy-generated__item" href="{{ path(item.route, {uid: person.uid}) }}">
-                <img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ item.preview }}" alt="" loading="lazy">
-                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {label: item.label|trans}, with_context: false) }}
+                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {picture: item.preview, label: item.label|trans}, with_context: false) }}
             </a>
         </li>
     {% endfor %}
     {% for link in genealogy_person_links('online', person) %}
         <li>
             <a class="genealogy-generated__item" href="{{ link.url }}">
-                {% if link.preview %}<img class="genealogy-generated__preview genealogy-generated__preview--whole" src="{{ link.preview }}" alt="" loading="lazy">{% endif %}
-                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {label: link.label|trans({}, link.domain)}, with_context: false) }}
+                {{ include('@c975LGenealogy/person/_tile_button.html.twig', {picture: link.preview, label: link.label|trans({}, link.domain)}, with_context: false) }}
             </a>
         </li>
     {% endfor %}
