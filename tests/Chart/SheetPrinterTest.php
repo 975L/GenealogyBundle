@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Chart\ChartDrawing;
 use c975L\GenealogyBundle\Chart\PdfCanvas;
 use c975L\GenealogyBundle\Chart\SheetPrinter;
 use c975L\GenealogyBundle\Tests\Fixtures\PdfText;
+use c975L\GenealogyBundle\Tests\Fixtures\TestQrCode;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -202,6 +203,33 @@ class SheetPrinterTest extends TestCase
 
         $this->assertSame(1, preg_match('#/F2 (\S+) Tf [^(]*\(INDIVIDUAL-0000027\) Tj#', $text, $match));
         $this->assertLessThanOrEqual(16.01, PdfCanvas::textWidth('INDIVIDUAL-0000027', (float) $match[1], true));
+    }
+
+    // An application drawing its own picture, higher than wide, gives its size: the chart, the plan and the reference make room for it
+    public function testAnApplicationGivesTheSizeOfItsQrCode(): void
+    {
+        $printer = new SheetPrinter(TestTwig::translator(), TestTwig::pdfFooter(), new TestQrCode());
+        $poster = $printer->poster($this->coded(280, 200, 'INDIVIDUAL-0000027'), 'catalog.pdf');
+
+        $this->assertSame([[270, 10, 22, 24]], $this->codes($poster));
+        $this->assertStringContainsString('/Subtype /Image /Width 440 ', PdfText::of($poster));
+        $this->assertSame(1, preg_match('#/F2 (\S+) Tf [^(]*\(INDIVIDUAL-0000027\) Tj#', PdfText::of($poster), $match));
+        $width = PdfCanvas::textWidth('INDIVIDUAL-0000027', (float) $match[1], true);
+        $this->assertGreaterThan(16.01, $width);
+        $this->assertLessThanOrEqual(22.01, $width);
+
+        // A poster as large as its chart is taller by what the picture adds
+        $large = $this->coded(1000, 800);
+        $this->assertEqualsWithDelta($this->pageHeight($this->printer()->poster($large, 'catalog.pdf')) + 8.0, $this->pageHeight($printer->poster($large, 'catalog.pdf')), 0.01);
+        $this->assertSame([183, 5, 22, 24], $this->codes($printer->sheets($large, 'catalog.pdf'))[0]);
+    }
+
+    // The height of the first page of a file, in millimetres
+    private function pageHeight(string $pdf): float
+    {
+        $this->assertSame(1, preg_match('#/MediaBox \[0 0 \S+ ([\d.]+)\]#', PdfText::of($pdf), $match));
+
+        return (float) $match[1] * 25.4 / 72;
     }
 
     // A drawing without an address keeps its page whole

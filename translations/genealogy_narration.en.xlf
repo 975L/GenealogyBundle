@@ -68,7 +68,7 @@
             </trans-unit>
             <trans-unit id="UEwPeUG">
                 <source>narration.guided_step_genealogy_gedcom_done</source>
-                <target>The table below shows what the file brought, and the history of each sheet what it changed there. When it appears, the “To check” table lists the people paired with a doubt: answer whether they are the same person or two.</target>
+                <target>The table below shows what the file brought, and the history of each sheet what it changed there. When it appears, the “To check” table lists the people paired with a doubt: answer whether they are the same person or two. If a message lists media without a file, send those files without renaming them, then import again.</target>
             </trans-unit>
             <trans-unit id="iLmQRYd">
                 <source>narration.guided_step_genealogy_gedcom_file</source>

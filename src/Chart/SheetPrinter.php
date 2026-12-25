@@ -32,10 +32,8 @@ class SheetPrinter
 
     private const array FOOTER_INK = [0.33, 0.33, 0.33];
 
-    // The side of the QR code (mm), kept whatever the scale of the chart so that a phone reads it, and the band a page keeps for it
-    private const float CODE = 16.0;
-
-    private const float CODE_BAND = self::CODE + 2.0;
+    // The room left between the chart and the QR code (mm)
+    private const float CODE_GAP = 2.0;
 
     // The reference written under the QR code (mm): its line, and its text, reduced for an id wider than the code
     private const float REFERENCE = 4.5;
@@ -70,8 +68,8 @@ class SheetPrinter
         $logo = $this->logo($document);
         $form = $document->addForm($drawing->canvas, ...$bounds);
         $code = $this->code($document, $drawing);
-        $band = self::band($drawing);
-        $a4 = self::a4($drawing);
+        $band = $this->band($drawing);
+        $a4 = $this->a4($drawing);
         if (null === $a4) {
             $border = null === $code ? 1.0 : self::BORDER;
             $height = $drawing->height() + $band + $border - 1;
@@ -95,7 +93,7 @@ class SheetPrinter
     // Whether the chart needs several A4 sheets, holding on one page otherwise
     public function needsSheets(ChartDrawing $drawing): bool
     {
-        return null === self::a4($drawing);
+        return null === $this->a4($drawing);
     }
 
     // The assembly plan, then every sheet of the grid, row by row; the one A4 page of the poster for a chart holding on it
@@ -160,11 +158,11 @@ class SheetPrinter
 
     // The A4 page, portrait or landscape, a chart of this size holds on within the printer's border, at its real size or reduced as long as its smallest text keeps MIN_A4_TEXT, the larger scale winning; null when neither holds it
     /** @return array{width: float, height: float, scale: float}|null */
-    private static function a4(ChartDrawing $drawing): ?array
+    private function a4(ChartDrawing $drawing): ?array
     {
         $best = null;
         foreach ([[210.0, 297.0], [297.0, 210.0]] as [$pageWidth, $pageHeight]) {
-            $scale = min(1.0, ($pageWidth - 2 * self::BORDER) / $drawing->width(), ($pageHeight - 2 * self::BORDER - self::band($drawing)) / $drawing->height());
+            $scale = min(1.0, ($pageWidth - 2 * self::BORDER) / $drawing->width(), ($pageHeight - 2 * self::BORDER - $this->band($drawing)) / $drawing->height());
             if ($drawing->smallest * $scale >= self::MIN_A4_TEXT && (null === $best || $scale > $best['scale'])) {
                 $best = ['width' => $pageWidth, 'height' => $pageHeight, 'scale' => $scale];
             }
@@ -206,7 +204,7 @@ class SheetPrinter
     // The whole chart in miniature on an A4 portrait page, the grid of sheets over it and how to put them together
     /**
      * @param array{name: string, ratio: float}|null                                                                                                   $logo
-     * @param array{name: string, url: string, reference: string}|null                                                                                 $code
+     * @param array{name: string, url: string, reference: string, width: float, height: float}|null                                                    $code
      * @param array{float, float, float, float}                                                                                                        $bounds
      * @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid
      */
@@ -214,7 +212,7 @@ class SheetPrinter
     {
         $gridWidth = $grid['columns'] * $grid['tileWidth'];
         $gridHeight = $grid['rows'] * $grid['tileHeight'];
-        $scale = min(190 / $gridWidth, (null === $code ? 240 : 240 - self::CODE - self::referenceLine($code['reference'])) / $gridHeight);
+        $scale = min(190 / $gridWidth, (null === $code ? 240 : 240 - $code['height'] - self::referenceLine($code['reference'])) / $gridHeight);
         $left = (210 - $gridWidth * $scale) / 2;
         $top = 44.0;
         $canvas = new PdfCanvas();
@@ -242,7 +240,7 @@ class SheetPrinter
     // One sheet: its share of the chart with the glue strips beyond it, the cut lines on top and left, and where it goes
     /**
      * @param array{name: string, ratio: float}|null                                                                                                   $logo
-     * @param array{name: string, url: string, reference: string}|null                                                                                 $code
+     * @param array{name: string, url: string, reference: string, width: float, height: float}|null                                                    $code
      * @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid
      */
     private function sheetPage(PdfDocument $document, ?array $logo, ?array $code, string $form, ChartDrawing $drawing, array $grid, int $column, int $row, string $name): void
@@ -306,9 +304,9 @@ class SheetPrinter
     }
 
     // The band kept below a drawing, taller when a QR code stands in it
-    private static function band(ChartDrawing $drawing): float
+    private function band(ChartDrawing $drawing): float
     {
-        return '' === $drawing->url ? self::FOOTER : self::CODE_BAND + self::referenceLine($drawing->reference);
+        return '' === $drawing->url ? self::FOOTER : $this->personQrCode->size($drawing->url)['height'] + self::CODE_GAP + self::referenceLine($drawing->reference);
     }
 
     // The height kept under the QR code for its reference, none without one
@@ -318,25 +316,25 @@ class SheetPrinter
     }
 
     // The QR code leading to the address of the drawing, held by the document, null when the drawing has none
-    /** @return array{name: string, url: string, reference: string}|null */
+    /** @return array{name: string, url: string, reference: string, width: float, height: float}|null */
     private function code(PdfDocument $document, ChartDrawing $drawing): ?array
     {
-        return '' === $drawing->url ? null : ['name' => $document->addImage($this->personQrCode->pixels($drawing->url)), 'url' => $drawing->url, 'reference' => $drawing->reference];
+        return '' === $drawing->url ? null : ['name' => $document->addImage($this->personQrCode->pixels($drawing->url)), 'url' => $drawing->url, 'reference' => $drawing->reference, ...$this->personQrCode->size($drawing->url)];
     }
 
     // Draws the QR code at the right end of a page of this width, its reference centred under it, the foot of both at the height given, leading to its address when clicked too; the width left to the footer
-    /** @param array{name: string, url: string, reference: string}|null $code */
+    /** @param array{name: string, url: string, reference: string, width: float, height: float}|null $code */
     private static function drawCode(PdfCanvas $canvas, ?array $code, float $width, float $foot): float
     {
         if (null === $code) {
             return $width;
         }
-        $left = $width - self::BORDER - self::CODE;
-        $top = $foot - self::CODE - self::referenceLine($code['reference']);
-        $canvas->image($code['name'], $left, $top, self::CODE, self::CODE)->link($left, $top, self::CODE, self::CODE, $code['url']);
+        $left = $width - self::BORDER - $code['width'];
+        $top = $foot - $code['height'] - self::referenceLine($code['reference']);
+        $canvas->image($code['name'], $left, $top, $code['width'], $code['height'])->link($left, $top, $code['width'], $code['height'], $code['url']);
         if ('' !== $code['reference']) {
-            $size = self::REFERENCE_SIZE * min(1.0, self::CODE / PdfCanvas::textWidth($code['reference'], self::REFERENCE_SIZE, true));
-            $canvas->fillColor([0.0, 0.0, 0.0])->text($code['reference'], $left + self::CODE / 2, $foot, $size, 0, true);
+            $size = self::REFERENCE_SIZE * min(1.0, $code['width'] / PdfCanvas::textWidth($code['reference'], self::REFERENCE_SIZE, true));
+            $canvas->fillColor([0.0, 0.0, 0.0])->text($code['reference'], $left + $code['width'] / 2, $foot, $size, 0, true);
         }
 
         return $left;

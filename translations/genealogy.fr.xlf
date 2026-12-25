@@ -932,7 +932,7 @@
             </trans-unit>
             <trans-unit id=".4XHcSA">
                 <source>description.guided_step_genealogy_gedcom_done</source>
-                <target>Le tableau des derniers imports montre ce que le fichier a apporté, et l'historique de chaque fiche ce qu'il a ajouté, corrigé ou retiré. Si l'import a rapproché des personnes avec un doute, le tableau « À vérifier » vous demande s'il s'agit de la même personne ou de deux.</target>
+                <target>Le tableau des derniers imports montre ce que le fichier a apporté, et l'historique de chaque fiche ce qu'il a ajouté, corrigé ou retiré. Si l'import a rapproché des personnes avec un doute, le tableau « À vérifier » vous demande s'il s'agit de la même personne ou de deux. Si des médias n'ont pas leur fichier, un message les liste : envoyez ces fichiers sans les renommer, puis importez à nouveau.</target>
             </trans-unit>
             <trans-unit id="EeJKBTn">
                 <source>description.guided_step_genealogy_gedcom_file</source>
@@ -1225,6 +1225,10 @@
             <trans-unit id="oiATrYY">
                 <source>flash.genealogy_gedcom_imported</source>
                 <target>Arbre importé : %people% personnes et %families% familles, %removed% fiches retirées.</target>
+            </trans-unit>
+            <trans-unit id="SLT8wF_">
+                <source>flash.genealogy_gedcom_missing</source>
+                <target>%number% médias de l'arbre n'ont pas leur fichier dans le dossier des médias : %names%</target>
             </trans-unit>
             <trans-unit id="y6cekjl">
                 <source>flash.genealogy_gedcom_unchanged</source>
@@ -1728,7 +1732,7 @@
             </trans-unit>
             <trans-unit id="hhEuIuy">
                 <source>label.genealogy_gedcom_file_help</source>
-                <target>Un fichier .ged, ou un .zip GEDZIP qui contient le GEDCOM et ses médias (écrits dans le dossier des médias), 512 Mo au plus. L'en-tête du fichier (votre adresse, votre téléphone) n'est jamais lu.</target>
+                <target>Un fichier .ged, ou un .zip GEDZIP qui contient le GEDCOM et ses médias (écrits dans le dossier des médias), 512 Mo au plus. Chaque média est retrouvé par son nom de fichier, quels que soient ses dossiers : ne renommez pas les fichiers. L'en-tête du fichier (votre adresse, votre téléphone) n'est jamais lu.</target>
             </trans-unit>
             <trans-unit id="QeMWzDL">
                 <source>label.genealogy_gedcom_force</source>

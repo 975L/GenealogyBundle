@@ -68,7 +68,7 @@
             </trans-unit>
             <trans-unit id="UEwPeUG">
                 <source>narration.guided_step_genealogy_gedcom_done</source>
-                <target>Le tableau en dessous montre ce que le fichier a apporté, et l'historique de chaque fiche ce qu'il y a changé. S'il apparaît, le tableau « À vérifier » liste les personnes appariées avec un doute : répondez si c'est la même personne ou deux.</target>
+                <target>Le tableau en dessous montre ce que le fichier a apporté, et l'historique de chaque fiche ce qu'il y a changé. S'il apparaît, le tableau « À vérifier » liste les personnes appariées avec un doute : répondez si c'est la même personne ou deux. Si un message liste des médias sans fichier, envoyez ces fichiers sans les renommer, puis importez à nouveau.</target>
             </trans-unit>
             <trans-unit id="iLmQRYd">
                 <source>narration.guided_step_genealogy_gedcom_file</source>

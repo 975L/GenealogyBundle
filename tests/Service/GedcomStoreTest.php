@@ -12,13 +12,16 @@ namespace c975L\GenealogyBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
+use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\HistoryAction;
 use c975L\GenealogyBundle\Event\TreeImportedEvent;
+use c975L\GenealogyBundle\Gedcom\GedcomParser;
 use c975L\GenealogyBundle\Gedcom\GedzipReader;
 use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Media\MediaMatcher;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use c975L\GenealogyBundle\Service\TreeHistory;
@@ -72,7 +75,25 @@ class GedcomStoreTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('Medias');
 
-        return new GedcomStore(TestImporter::create($this->entityManager, $configService), $this->lockFactory, new TreeCacheInvalidator($this->cache), new GedzipReader(new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/'), new TestConfig(['genealogy-media-root' => 'Medias'])), new TreeHistory($this->entityManager, $this->cache), $eventDispatcher, new TestFolders(['gedcom' => $this->folder, 'inbox' => $this->folder . '-inbox']));
+        $mediaFiles = new MediaFiles(new TestConfig(['genealogy-media-folder' => $this->folder . '/media']), '/');
+
+        return new GedcomStore(TestImporter::create($this->entityManager, $configService), $this->lockFactory, new TreeCacheInvalidator($this->cache), new GedzipReader($mediaFiles, new TestConfig(['genealogy-media-root' => 'Medias'])), new TreeHistory($this->entityManager, $this->cache), $eventDispatcher, new TestFolders(['gedcom' => $this->folder, 'inbox' => $this->folder . '-inbox']), new MediaMatcher(new GedcomParser(), $this->entityManager, $mediaFiles));
+    }
+
+    // Media sent after their GEDCOM, unchanged, in folders of their own are tied to their file, the pages dropped and those still missing told
+    #[RequiresPhpExtension('zip')]
+    public function testMediaSentInOtherFoldersAreTied(): void
+    {
+        $this->assertSame(['Records/Sample-Birth-Copy.jpg', 'Records/Sample-Birth.jpg'], $this->store->replace($this->fixture())->missing);
+        $this->invalidated = [];
+        $this->gedzip(['gedcom.ged' => (string) file_get_contents($this->fixture()), 'Export/Scans/Sample-Birth.jpg' => 'picture']);
+
+        $report = $this->store->replace($this->folder . '-inbox/item-1.zip');
+
+        $this->assertTrue($report->unchanged);
+        $this->assertSame(['Records/Sample-Birth-Copy.jpg'], $report->missing);
+        $this->assertSame('Export/Scans/Sample-Birth.jpg', $this->entityManager->getRepository(Media::class)->findOneBy(['xref' => 'O0001'])?->getPath());
+        $this->assertSame([[TreeCacheInvalidator::CACHE_TAG]], $this->invalidated);
     }
 
     // The application told of an import changing the tree, with the history as it was before it, an unchanged file telling nothing

@@ -16,6 +16,7 @@ use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Service\GedcomStore;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Tester\CommandTester;
 
 // The inbox imported from the console: nothing done when it is empty, the counts told otherwise, a refused file a failure
@@ -31,10 +32,12 @@ class GedcomImportCommandTest extends TestCase
 
     public function testTheInboxImportedIsCounted(): void
     {
-        $tester = $this->tester(new ImportReport(['people' => 4, 'families' => 2, 'media' => 1, 'sources' => 3, 'places' => 5], 0, false));
+        $tester = $this->tester(new ImportReport(['people' => 4, 'families' => 2, 'media' => 1, 'sources' => 3, 'places' => 5], 0, false, ['Photos/item-1.jpg']));
 
-        $this->assertSame(Command::SUCCESS, $tester->execute(['--inbox' => true]));
+        $this->assertSame(Command::SUCCESS, $tester->execute(['--inbox' => true], ['verbosity' => OutputInterface::VERBOSITY_VERBOSE]));
         $this->assertStringContainsString('4 people, 2 families, 1 media, 3 sources and 5 places imported', $tester->getDisplay());
+        $this->assertStringContainsString('1 media have no file', $tester->getDisplay());
+        $this->assertStringContainsString('Photos/item-1.jpg', $tester->getDisplay());
     }
 
     public function testARefusedFileIsAFailure(): void

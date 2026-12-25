@@ -932,7 +932,7 @@
             </trans-unit>
             <trans-unit id=".4XHcSA">
                 <source>description.guided_step_genealogy_gedcom_done</source>
-                <target>The table of the last imports shows what the file brought, and the history of each sheet what it added, corrected or removed. If the import paired people with doubt, the “To check” table asks whether they are the same person or two.</target>
+                <target>The table of the last imports shows what the file brought, and the history of each sheet what it added, corrected or removed. If the import paired people with doubt, the “To check” table asks whether they are the same person or two. If media have no file, a message lists them: send those files without renaming them, then import again.</target>
             </trans-unit>
             <trans-unit id="EeJKBTn">
                 <source>description.guided_step_genealogy_gedcom_file</source>
@@ -1225,6 +1225,10 @@
             <trans-unit id="oiATrYY">
                 <source>flash.genealogy_gedcom_imported</source>
                 <target>Tree imported: %people% people and %families% families, %removed% records removed.</target>
+            </trans-unit>
+            <trans-unit id="SLT8wF_">
+                <source>flash.genealogy_gedcom_missing</source>
+                <target>%number% media of the tree have no file in the media folder: %names%</target>
             </trans-unit>
             <trans-unit id="y6cekjl">
                 <source>flash.genealogy_gedcom_unchanged</source>
@@ -1728,7 +1732,7 @@
             </trans-unit>
             <trans-unit id="hhEuIuy">
                 <source>label.genealogy_gedcom_file_help</source>
-                <target>A .ged file, or a GEDZIP .zip holding the GEDCOM and its media (written into the media folder), 512 MB at most. The file's header (your address, your phone) is never read.</target>
+                <target>A .ged file, or a GEDZIP .zip holding the GEDCOM and its media (written into the media folder), 512 MB at most. Each media is found by its file name, whatever its folders: do not rename the files. The file's header (your address, your phone) is never read.</target>
             </trans-unit>
             <trans-unit id="QeMWzDL">
                 <source>label.genealogy_gedcom_force</source>

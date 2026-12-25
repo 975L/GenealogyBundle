@@ -24,17 +24,30 @@ class PersonQrCode
     // The code inlined in the HTML a PDF is drawn from
     public function dataUri(string $url): string
     {
-        return $this->qrCodeGenerator->generate($url, self::options(), [], false)->getDataUri();
+        return $this->qrCodeGenerator->generate($url, $this->options($url), [], false)->getDataUri();
     }
 
     // The code as pixels, for a PDF drawn without HTML
     public function pixels(string $url): \GdImage
     {
-        return imagecreatefromstring($this->qrCodeGenerator->generate($url, self::options(), [], false)->content) ?: throw new \RuntimeException('The QR code cannot be read.');
+        return imagecreatefromstring($this->qrCodeGenerator->generate($url, $this->options($url), [], false)->content) ?: throw new \RuntimeException('The QR code cannot be read.');
     }
 
-    // Large enough for a print, the page around it standing for its margin
-    private static function options(): QrCodeOptions
+    // What tells this code from another, the PDFs drawn with the former one being drawn again when it changes; empty for the code of the bundle
+    public function name(): string
+    {
+        return '';
+    }
+
+    // The room the picture takes on a chart whatever its scale (mm), for an application whose picture holds more than the code
+    /** @return array{width: float, height: float} */
+    public function size(string $url): array
+    {
+        return ['width' => 16.0, 'height' => 16.0];
+    }
+
+    // How the code is drawn, large enough for a print, the page around it standing for its margin, for an application to add its logo or a label
+    protected function options(string $url): QrCodeOptions
     {
         return new QrCodeOptions(size: 300, margin: 0);
     }

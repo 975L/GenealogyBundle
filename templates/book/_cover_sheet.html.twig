@@ -9,7 +9,7 @@
                 <div class="cover-sheet__surname">{{ sheet.person.surname|upper ?: '?' }}</div>
                 <div class="cover-sheet__given">{{ sheet.person.givenNames ?: '?' }}</div>
                 <div class="cover-sheet__details">{{ sheet.person|genealogy_years }}</div>
-                <div class="cover-sheet__url"><a href="{{ sheet.url }}">{{ sheet.url }}</a></div>
+                {% block url %}<div class="cover-sheet__url"><a href="{{ sheet.url }}">{{ sheet.url }}</a></div>{% endblock %}
             </td>
             <td class="cover-sheet__code"><img src="{{ sheet.qrCode }}" alt=""><div class="cover-sheet__reference">{{ sheet.person.reference }}</div></td>
         </tr>

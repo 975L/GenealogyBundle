@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Book\CoverSheet;
 use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonQrCode;
 use c975L\GenealogyBundle\Media\DrawingFolders;
 use c975L\GenealogyBundle\Media\MediaFiles;
 use c975L\GenealogyBundle\Media\TreeFoldersInterface;
@@ -48,7 +49,7 @@ class ChartStore implements TreeStateInterface
     public const array KINDS = [self::WHEEL, self::WHEEL_SHEETS, TreeLayout::ANCESTORS, TreeLayout::ANCESTORS . self::SHEETS, TreeLayout::DESCENDANTS, TreeLayout::DESCENDANTS . self::SHEETS, TreeLayout::HOURGLASS, TreeLayout::HOURGLASS . self::SHEETS, self::IMPLEXES, self::COVER_SHEET];
 
     // Raised whenever the way a chart is drawn changes
-    public const int VERSION = 14;
+    public const int VERSION = 15;
 
     // The tree loaded for the last drawing and the import it was read after, kept while the charts of every person are drawn in a row
     private ?FamilyTree $tree = null;
@@ -68,6 +69,7 @@ class ChartStore implements TreeStateInterface
         #[AutowireIterator(PersonChartProviderInterface::TAG)]
         private readonly iterable $providers = [],
         private readonly ?PrintStyleInterface $printStyle = null,
+        private readonly ?PersonQrCode $personQrCode = null,
     ) {
     }
 
@@ -243,12 +245,12 @@ class ChartStore implements TreeStateInterface
         return null;
     }
 
-    // The last import, the drawing version and the style of the application, if any, which name the charts, so that a chart drawn before is never served again
+    // The last import, the drawing version, the style and the QR code of the application, if any, which name the charts, so that a chart drawn before is never served again
     public function fingerprint(): string
     {
         $import = $this->entityManager->getRepository(ImportLog::class)->findOneBy([], ['id' => \SortDirection::Descending])?->getId();
 
-        return substr(hash('sha256', $import . '|' . self::VERSION . $this->printStyle?->name()), 0, 16);
+        return substr(hash('sha256', $import . '|' . self::VERSION . $this->printStyle?->name() . '|' . $this->personQrCode?->name()), 0, 16);
     }
 
     // The chart of a person drawn from the tree read once per import

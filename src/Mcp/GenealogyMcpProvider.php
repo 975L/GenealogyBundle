@@ -88,7 +88,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
         yield new McpTool('genealogy_media_list', 'Media', 'The media of the tree (scans, photos), 50 a page in the order of their path: id in the tree, path, title, transcription and the people each is attached to, those of a family being its couple; only the media with no transcription yet when asked.', $this->media(...));
         yield new McpTool('genealogy_import_status', 'Last import', 'When the tree was last imported and what it holds: people, families, media and places.', $this->importStatus(...));
         yield new McpTool('genealogy_account_list', 'Accounts and sheets', 'The accounts tied to a person of the tree: account id, its identifier, the person\'s uid and name.', $this->accounts(...));
-        yield new McpTool('genealogy_import', 'Import the tree', 'Imports a GEDCOM 5.5.1 given whole as text, exported by any genealogy software, as the tree of the site, exactly as the back-office screen does: a file identical to the last one changes nothing, one holding nobody is refused, the people and media it no longer holds are removed. Returns what was imported.', $this->import(...), true);
+        yield new McpTool('genealogy_import', 'Import the tree', 'Imports a GEDCOM 5.5.1 given whole as text, exported by any genealogy software, as the tree of the site, exactly as the back-office screen does: a file identical to the last one changes nothing, one holding nobody is refused, the people and media it no longer holds are removed. Returns what was imported, with the paths of the media whose file is not in the media folder ("missing").', $this->import(...), true);
         yield new McpTool('genealogy_import_checks', 'People to check', 'The people an import paired with doubt, still waiting for an answer, the latest import first: log and index naming the pair, importedAt, kind ("kept": someone kept on their id in the file whose names, birth or parents changed; "replaced": someone created beside someone removed who looks alike), the person now (uid, xref, name) and the one before (formerUid, formerXref, formerName).', $this->checks(...));
         yield new McpTool('genealogy_import_check_resolve', 'Answer a pair to check', 'Answers a pair genealogy_import_checks lists, as the back-office screen does: "same" for one person, who gets back the uid of the one removed with what was tied to it (account, facts, records searched for in vain), the history no longer telling one gone and one come; "different" for two people, the one kept on their id taking a uid of their own while the former uid stays with what was tied to it. Returns the uid the person holds then.', $this->resolveCheck(...), true);
         yield new McpTool('genealogy_account_set', 'Tie an account', 'Ties an account, given by its identifier, to the person of the tree given by their uid or their id in the file, replacing the person it was tied to.', $this->setAccount(...), true);
@@ -138,7 +138,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
      * @param string $gedcom the whole GEDCOM file, as text
      * @param bool   $force  imports even a file identical to the last one
      *
-     * @return array{unchanged: bool, counts: array<string, int>, removed: int}
+     * @return array{unchanged: bool, counts: array<string, int>, removed: int, missing: list<string>}
      */
     public function import(string $gedcom, bool $force = false): array
     {
@@ -153,7 +153,7 @@ class GenealogyMcpProvider implements McpToolProviderInterface
             new Filesystem()->remove($file);
         }
 
-        return ['unchanged' => $report->unchanged, 'counts' => $report->counts, 'removed' => $report->removed];
+        return ['unchanged' => $report->unchanged, 'counts' => $report->counts, 'removed' => $report->removed, 'missing' => $report->missing];
     }
 
     /** @return list<array<string, int|string>> */

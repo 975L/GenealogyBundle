@@ -3,6 +3,11 @@
         "date": "2026-12-25",
         "description": [
             {
+                "en": "Genealogy: the media sent with the GEDCOM are found by their file name, whatever the folders they are in. After an import, the media whose file is missing are listed.",
+                "fr": "Généalogie : les médias envoyés avec le GEDCOM sont retrouvés par leur nom de fichier, quels que soient leurs dossiers. Après un import, les médias dont le fichier manque sont listés.",
+                "es": "Genealogía: los medios enviados con el GEDCOM se encuentran por el nombre de su archivo, sean cuales sean sus carpetas. Tras una importación, se indican los medios cuyo archivo falta."
+            },
+            {
                 "en": "Genealogy: the family calendar shows every person of each day. Click a day to open its events in full, with the links to the sheets.",
                 "fr": "Généalogie : l'agenda de la famille montre toutes les personnes de chaque jour. Cliquez sur un jour pour ouvrir ses événements en détail, avec les liens vers les fiches.",
                 "es": "Genealogía: la agenda de la familia muestra todas las personas de cada día. Haga clic en un día para abrir sus eventos en detalle, con los enlaces a las fichas."

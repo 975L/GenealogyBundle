@@ -17,6 +17,7 @@ use c975L\GenealogyBundle\Gedcom\ImportBusyException;
 use c975L\GenealogyBundle\Gedcom\ImportReport;
 use c975L\GenealogyBundle\Gedcom\InvalidGedcomException;
 use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Media\MediaMatcher;
 use c975L\GenealogyBundle\Media\TreeFoldersInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Lock\LockFactory;
@@ -42,6 +43,7 @@ class GedcomStore
         private readonly TreeHistory $treeHistory,
         private readonly EventDispatcherInterface $eventDispatcher,
         private readonly TreeFoldersInterface $treeFolders,
+        private readonly MediaMatcher $mediaMatcher,
     ) {
     }
 
@@ -103,7 +105,7 @@ class GedcomStore
         return $this->treeFolders->get('gedcom') . '/tree.ged';
     }
 
-    // Imports a new GEDCOM, or the one of a GEDZIP whose media are written into the media folder once the import succeeded, from a copy of its own, then puts it in place of the one kept, the cached pages dropped once the tree or a media changed and TreeImportedEvent dispatched once the tree changed: a file the import refuses or fails on leaves the database, the file and the media as they were, and a reader never meets half a file
+    // Imports a new GEDCOM, or the one of a GEDZIP whose media are written into the media folder once the import succeeded, each media then tied to its file (MediaMatcher), from a copy of its own, then puts it in place of the one kept, the cached pages dropped once the tree or a media changed and TreeImportedEvent dispatched once the tree changed: a file the import refuses or fails on leaves the database, the file and the media as they were, and a reader never meets half a file
     public function replace(string $source, bool $force = false): ImportReport
     {
         $lock = $this->lockFactory->createLock(TreeLock::key(self::LOCK, $this->treeFolders), 3600);
@@ -133,7 +135,10 @@ class GedcomStore
 
             $filesystem->rename($copy, $this->getPath(), true);
             $written = $zip ? $this->gedzipReader->media($source) : 0;
-            if (!$report->unchanged || $written > 0) {
+            // Matched even when the GEDCOM is unchanged, media sent alone after it waiting for that
+            $matched = $this->mediaMatcher->match($this->getPath());
+            $report = $report->withMissing($matched['missing']);
+            if (!$report->unchanged || $written > 0 || $matched['relinked'] > 0) {
                 $this->treeCacheInvalidator->invalidate();
             }
             // The application told once the tree is committed, with the history as it was before this import

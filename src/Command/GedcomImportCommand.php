@@ -64,6 +64,12 @@ class GedcomImportCommand extends Command
 
             return Command::SUCCESS;
         }
+        if ([] !== $report->missing) {
+            $io->warning(sprintf('%d media have no file in the media folder.', \count($report->missing)));
+            if ($io->isVerbose()) {
+                $io->listing($report->missing);
+            }
+        }
         if ($report->unchanged) {
             $io->success('The file has not changed since the last import, nothing done.');
 

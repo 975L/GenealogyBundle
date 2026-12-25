@@ -68,7 +68,7 @@
             </trans-unit>
             <trans-unit id="UEwPeUG">
                 <source>narration.guided_step_genealogy_gedcom_done</source>
-                <target>La tabla de abajo muestra lo que aportó el archivo, y el historial de cada ficha lo que cambió en ella. Si aparece, la tabla «Por verificar» lista las personas emparejadas con una duda: responda si es la misma persona o dos.</target>
+                <target>La tabla de abajo muestra lo que aportó el archivo, y el historial de cada ficha lo que cambió en ella. Si aparece, la tabla «Por verificar» lista las personas emparejadas con una duda: responda si es la misma persona o dos. Si un mensaje indica medios sin archivo, envíe esos archivos sin cambiarles el nombre y vuelva a importar.</target>
             </trans-unit>
             <trans-unit id="iLmQRYd">
                 <source>narration.guided_step_genealogy_gedcom_file</source>

@@ -14,6 +14,8 @@ use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
+use c975L\GenealogyBundle\Media\MediaFiles;
+use c975L\GenealogyBundle\Tests\Fixtures\TestConfig;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -35,6 +37,19 @@ class CoverSheetTest extends BookTestCase
         TestEntityManager::person($this->entityManager, $xref)->replaceMedia($media);
         $this->entityManager->flush();
         $this->entityManager->clear();
+    }
+
+    // An application whose QR code already tells the address leaves its line out of the head
+    public function testAnApplicationLeavesTheAddressOut(): void
+    {
+        $tree = FamilyTree::load($this->entityManager, true);
+        $context = ['sheet' => TestTwig::coverSheet($this->entityManager)->context($this->person($tree, 'I1'), $tree)];
+        $twig = TestTwig::create(new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none'), $this->entityManager);
+        $html = $twig->createTemplate("{% extends '@c975LGenealogy/book/_cover_sheet.html.twig' %}{% block url %}{% endblock %}")->render($context);
+
+        $this->assertStringNotContainsString('cover-sheet__url', $html);
+        $this->assertStringContainsString('cover-sheet__reference', $html);
+        $this->assertStringContainsString('cover-sheet__url', $twig->render('@c975LGenealogy/book/_cover_sheet.html.twig', $context));
     }
 
     public function testEverythingIsMissingWithoutAnyFile(): void

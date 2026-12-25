@@ -36,6 +36,9 @@ class GedcomController extends AbstractController
     // The CSRF token id of an answer to a pair to check
     public const string CHECK_TOKEN = 'genealogy_gedcom_check';
 
+    // Media without a file named in the message after an import, the others only counted
+    private const int MISSING_SHOWN = 20;
+
     public function __construct(
         private readonly GedcomStore $gedcomStore,
         private readonly ImportLogRepository $importLogRepository,
@@ -114,6 +117,14 @@ class GedcomController extends AbstractController
             return;
         }
 
+        if ([] !== $report->missing) {
+            // EasyAdmin renders a flash as raw HTML, while these names come from the file
+            $names = htmlspecialchars(implode(', ', \array_slice($report->missing, 0, self::MISSING_SHOWN)));
+            $this->addFlash('warning', $this->translator->trans('flash.genealogy_gedcom_missing', [
+                '%number%' => \count($report->missing),
+                '%names%' => $names . (\count($report->missing) > self::MISSING_SHOWN ? '…' : ''),
+            ], 'genealogy'));
+        }
         if ($report->unchanged) {
             $this->addFlash('info', $this->translator->trans('flash.genealogy_gedcom_unchanged', [], 'genealogy'));
 

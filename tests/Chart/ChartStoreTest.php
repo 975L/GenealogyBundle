@@ -20,6 +20,7 @@ use c975L\GenealogyBundle\Tests\Fixtures\TestChartProvider;
 use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use c975L\GenealogyBundle\Tests\Fixtures\TestFolders;
 use c975L\GenealogyBundle\Tests\Fixtures\TestPrintStyle;
+use c975L\GenealogyBundle\Tests\Fixtures\TestQrCode;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use Symfony\Component\Filesystem\Filesystem;
@@ -75,6 +76,18 @@ class ChartStoreTest extends BookTestCase
         $this->assertNotSame($first, $styled);
         $this->assertFileDoesNotExist($first);
         $this->assertNotSame($styled, $store(new TestPrintStyle('item-2'))->get(ChartStore::WHEEL, $uid));
+    }
+
+    // An application changing its QR code has the charts drawn again, one naming none keeping those of the bundle
+    public function testAnotherQrCodeDrawsTheChartsAgain(): void
+    {
+        $store = fn (?TestQrCode $qrCode): ChartStore => new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $this->folder]), personQrCode: $qrCode);
+        $first = $store(null)->fingerprint();
+
+        $this->assertSame($first, $store(new TestQrCode())->fingerprint());
+        $named = $store(new TestQrCode('item-1'))->fingerprint();
+        $this->assertNotSame($first, $named);
+        $this->assertNotSame($named, $store(new TestQrCode('item-2'))->fingerprint());
     }
 
     // Each tree kept apart, as one poster and as A4 sheets

@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.32.7
+
+Media tied to their file whatever the folders they are sent in
+
+- Media found by its file name in any folder of the zip or of the media folder, whatever its case, its accents or the folders written in the GEDCOM (25/12/2026)
+- Media without a file listed after an import, on the back office, the console and the MCP tool `genealogy_import` (25/12/2026)
+- QR codes of the PDFs drawn by the application, with its logo or a label, by a class extending `PersonQrCode` (`options()`, `size()`, and `name()` for the PDFs kept to be drawn again) (25/12/2026)
+- `ChartStore::VERSION` 15, so that the PDFs are drawn again (25/12/2026)
+- Address of the cover sheet in its own block `url`, for an application to leave out (25/12/2026)
+
 ## v1.32.6
 
 History of the tree read lighter, 3d-force-graph 1.81.9
