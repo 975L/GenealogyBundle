@@ -25,8 +25,7 @@
                     {% endfor %}
                 </ul>
 
-                {# Three events a day, the others folded under how many more there are, unfolded on the day a sheet leads to (#jour) #}
-                {% set limit = 3 %}
+                {# Every event of each day, the day a card opening its events in full, the day a sheet leads to marked (#jour) #}
                 <div class="genealogy-agenda__grid">
                     {% for day in agenda.weeks[0] %}
                         <div class="genealogy-agenda__weekday" aria-hidden="true">{{ day.date|format_date(pattern: 'EEE') }}</div>
@@ -39,25 +38,31 @@
                                 </span>
                                 {% if day.events is not empty %}
                                     <ul class="genealogy-agenda__events">
-                                        {% for event in day.events|slice(0, limit) %}
-                                            {{ _self.event(event, signs) }}
+                                        {% for event in day.events %}
+                                            <li class="genealogy-event genealogy-event--{{ event.group }} genealogy-event--{{ event.kind|lower|trim('_') }}">
+                                                <span title="{{ ('event.' ~ event.kind)|trans }}">{{ signs[event.kind] }}</span>
+                                                {{ genealogy_event_people(event)|join(' & ') }}
+                                                <span class="genealogy-agenda__year">{{ event.year }}</span>
+                                            </li>
                                         {% endfor %}
                                     </ul>
-                                    {% if day.events|length > limit %}
-                                        <details class="genealogy-agenda__more"{% if day.chosen %} open{% endif %}>
-                                            <summary>{{ 'label.genealogy_agenda_more'|trans({'%count%': day.events|length - limit}) }}</summary>
-                                            <ul class="genealogy-agenda__events">
-                                                {% for event in day.events|slice(limit) %}
-                                                    {{ _self.event(event, signs) }}
-                                                {% endfor %}
-                                            </ul>
-                                        </details>
-                                    {% endif %}
+                                    <button type="button" class="genealogy-agenda__open" commandfor="agenda-{{ day.date|date('Y-m-d') }}" command="show-modal" aria-haspopup="dialog" aria-label="{{ day.date|format_date('full') }}"></button>
                                 {% endif %}
                             </div>
                         {% endfor %}
                     {% endfor %}
                 </div>
+
+                {# The events of each day in full, opened by its card, their people leading to their sheet #}
+                {% for week in agenda.weeks %}
+                    {% for day in week|filter(day => day.events is not empty) %}
+                        {% embed '@c975LUi/components/Dialog/Dialog.html.twig' with {id: 'agenda-' ~ day.date|date('Y-m-d'), title: day.date|format_date('full')} %}
+                            {% block content %}
+                                {{ include('@c975LGenealogy/calendar/_events.html.twig', {events: day.events, year: day.date|date('Y')}) }}
+                            {% endblock %}
+                        {% endembed %}
+                    {% endfor %}
+                {% endfor %}
             </div>
         </section>
         {% if subscription %}
@@ -66,23 +71,22 @@
                     {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_agenda_subscribe'|trans, eyebrow: ''}) }}
                     <p>{{ 'label.genealogy_agenda_subscribe_help'|trans }}</p>
                     <p><input class="form-control" type="text" value="{{ subscription }}" readonly aria-label="{{ 'label.genealogy_agenda_subscribe'|trans }}"></p>
-                    <ul>
-                        <li>{{ 'label.genealogy_agenda_google'|trans }}</li>
-                        <li>{{ 'label.genealogy_agenda_apple'|trans }}</li>
-                        <li>{{ 'label.genealogy_agenda_outlook'|trans }}</li>
-                        <li>{{ 'label.genealogy_agenda_thunderbird'|trans }}</li>
-                    </ul>
+
+                    {# How to add it on each device, a step a line #}
+                    <div class="genealogy-agenda__devices">
+                        {% for name, steps in {'iPhone, iPad': 'label.genealogy_agenda_apple', 'Android, Google': 'label.genealogy_agenda_google', Outlook: 'label.genealogy_agenda_outlook', Mac: 'label.genealogy_agenda_mac', Thunderbird: 'label.genealogy_agenda_thunderbird'} %}
+                            <div>
+                                <h3>{{ name }}</h3>
+                                <ol>
+                                    {% for step in steps|trans|split(' | ') %}
+                                        <li>{{ step }}</li>
+                                    {% endfor %}
+                                </ol>
+                            </div>
+                        {% endfor %}
+                    </div>
                 </div>
             </section>
         {% endif %}
     </div>
 {% endblock %}
-
-{# An event of a day: its sign, its people and its year #}
-{% macro event(event, signs) %}
-    <li class="genealogy-event genealogy-event--{{ event.group }} genealogy-event--{{ event.kind|lower|trim('_') }}">
-        <span title="{{ ('event.' ~ event.kind)|trans({}, 'genealogy') }}">{{ signs[event.kind] }}</span>
-        {% for person in genealogy_event_people(event) %}{% if not loop.first %} &amp; {% endif %}<a href="{{ path('genealogy_person', {uid: person.uid}) }}">{{ person }}</a>{% endfor %}
-        <span class="genealogy-agenda__year">{{ event.year }}</span>
-    </li>
-{% endmacro %}

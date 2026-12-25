@@ -1272,7 +1272,7 @@
             </trans-unit>
             <trans-unit id="NjrZk9t">
                 <source>label.genealogy_agenda_apple</source>
-                <target>iPhone, iPad : Réglages → Calendrier → Comptes → Ajouter un compte → Autre → Ajouter un calendrier avec abonnement ; Mac : Fichier → Nouvel abonnement à un calendrier.</target>
+                <target>Copiez l'adresse ci-dessus. | Ouvrez l'app Calendrier et touchez « Calendriers », en bas de l'écran. | Touchez « Nouv. calendrier », puis « Ajouter un calendrier avec abonnement ». | Collez l'adresse, puis validez.</target>
             </trans-unit>
             <trans-unit id="rxslcKz">
                 <source>label.genealogy_agenda_day</source>
@@ -1280,11 +1280,11 @@
             </trans-unit>
             <trans-unit id="oGsVebD">
                 <source>label.genealogy_agenda_google</source>
-                <target>Google Agenda, sur le web (calendar.google.com) : Autres agendas → + → À partir de l'URL ; il apparaît ensuite sur le téléphone.</target>
+                <target>Sur un ordinateur, copiez l'adresse ci-dessus et ouvrez calendar.google.com : l'application du téléphone ne permet pas de s'abonner. | À gauche, à côté de « Autres agendas », cliquez sur +, puis « À partir de l'URL ». | Collez l'adresse, puis cliquez sur « Ajouter l'agenda ». | Il apparaît ensuite dans l'application Google Agenda du téléphone, connecté au même compte.</target>
             </trans-unit>
-            <trans-unit id="dkVBG9g">
-                <source>label.genealogy_agenda_more</source>
-                <target>+ %count% autres</target>
+            <trans-unit id="EuN_TkB">
+                <source>label.genealogy_agenda_mac</source>
+                <target>Copiez l'adresse ci-dessus et ouvrez l'app Calendrier. | Dans le menu Fichier, choisissez « Nouvel abonnement à un calendrier ». | Collez l'adresse, puis cliquez sur « S'abonner ».</target>
             </trans-unit>
             <trans-unit id="MpFCn64">
                 <source>label.genealogy_agenda_next</source>
@@ -1292,7 +1292,7 @@
             </trans-unit>
             <trans-unit id="DahiJWx">
                 <source>label.genealogy_agenda_outlook</source>
-                <target>Outlook : Ajouter un calendrier → S'abonner à partir du web.</target>
+                <target>Copiez l'adresse ci-dessus et ouvrez Outlook.com, puis « Calendrier ». | Cliquez sur « Ajouter un calendrier », puis « S'abonner à partir du web ». | Collez l'adresse, puis cliquez sur « Importer ».</target>
             </trans-unit>
             <trans-unit id="hZcG4Zs">
                 <source>label.genealogy_agenda_previous</source>
@@ -1304,11 +1304,11 @@
             </trans-unit>
             <trans-unit id="I6CoV6Y">
                 <source>label.genealogy_agenda_subscribe_help</source>
-                <target>Ajoutez cette adresse à votre agenda comme abonnement (calendrier par URL), pas comme import : les naissances, mariages et décès y reviennent chaque année, en lecture seule. Elle sert de mot de passe : ne la transmettez pas.</target>
+                <target>Vos naissances, mariages et décès apparaissent chaque année dans l'agenda de votre téléphone ou de votre ordinateur, en lecture seule. Copiez cette adresse, puis suivez les étapes de votre appareil. Elle sert de mot de passe : ne la transmettez pas.</target>
             </trans-unit>
             <trans-unit id="KZY9ug_">
                 <source>label.genealogy_agenda_thunderbird</source>
-                <target>Thunderbird : Nouvel agenda → Sur le réseau.</target>
+                <target>Copiez l'adresse ci-dessus et ouvrez l'agenda de Thunderbird. | Créez un nouvel agenda, puis choisissez « Sur le réseau ». | Collez l'adresse, puis validez.</target>
             </trans-unit>
             <trans-unit id="ScY3eVH">
                 <source>label.genealogy_agenda_today</source>
@@ -1813,10 +1813,6 @@
             <trans-unit id="5mBjm_3">
                 <source>label.genealogy_history_media_added</source>
                 <target>{1}Une photo ou un document ajouté|]1,Inf[%count% photos et documents ajoutés</target>
-            </trans-unit>
-            <trans-unit id="qRYByd5">
-                <source>label.genealogy_history_more</source>
-                <target>Voir tout l'historique</target>
             </trans-unit>
             <trans-unit id="oDLGptC">
                 <source>label.genealogy_history_people_added</source>

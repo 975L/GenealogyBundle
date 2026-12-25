@@ -1,17 +1,11 @@
-{# What the imports added to the person and to the unions they founded, changed or removed, the latest day first: the first days shown, the others unfolded #}
+{# What the imports added to the person and to the unions they founded, changed or removed, the latest day first #}
 {% trans_default_domain 'genealogy' %}
 {% set days = genealogy_history(person) %}
 {% if days is not empty %}
     <section class="block-section genealogy-history" id="historique">
         <div class="section-wrap">
             {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_history'|trans, eyebrow: ''}) }}
-            {{ include('@c975LGenealogy/person/_history_days.html.twig', {days: days|slice(0, 5)}) }}
-            {% if days|length > 5 %}
-                <details class="genealogy-history__more">
-                    <summary>{{ 'label.genealogy_history_more'|trans }}</summary>
-                    {{ include('@c975LGenealogy/person/_history_days.html.twig', {days: days|slice(5)}) }}
-                </details>
-            {% endif %}
+            {{ include('@c975LGenealogy/person/_history_days.html.twig', {days: days}) }}
         </div>
     </section>
 {% endif %}

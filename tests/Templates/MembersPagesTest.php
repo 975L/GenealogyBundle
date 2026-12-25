@@ -220,7 +220,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_person/' . $this->uid('I8') . '"', $theirs);
     }
 
-    // The history of a sheet: the latest days shown and the others unfolded, a change told from its former value to the new one, a long text by the new one alone and a removed one without its words, nothing for someone no import told of
+    // The history of a sheet: every day shown and none folded, a change told from its former value to the new one, a long text by the new one alone and a removed one without its words, nothing for someone no import told of
     public function testTheHistoryOfASheet(): void
     {
         $person = $this->person('I8');
@@ -252,11 +252,14 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('<strong>Union</strong> · Henri MARTIN × Marie ROUX', $html);
         $this->assertStringNotContainsString('<details', $html);
 
-        foreach (['2026-03-01', '2026-03-02'] as $day) {
+        foreach (['2026-03-01', '2026-03-02', '2026-03-03'] as $day) {
             $this->entityManager->persist(new HistoryEntry($this->uid('I8'), 'name', null, HistoryAction::Changed, ['A'], ['B'], new \DateTimeImmutable($day)));
         }
         $this->entityManager->flush();
-        $this->assertStringContainsString('<details', $render($person));
+        $whole = $render($person);
+        $this->assertStringNotContainsString('<details', $whole);
+        $this->assertStringContainsString('<dt>02/03/2026</dt>', $whole);
+        $this->assertStringContainsString('<dt>31/01/2026</dt>', $whole);
         $stranger = new Person('I999')->setName('Zoe', 'Item');
         $this->entityManager->persist($stranger);
         $this->entityManager->flush();
@@ -506,7 +509,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringNotContainsString('genealogy-places', $empty);
     }
 
-    // The agenda as a month calendar, the events beyond three folded, and the address to subscribe to
+    // The agenda as a month calendar, every event of a day shown and told in full in its dialog, and the steps to subscribe on each device
     public function testTheAgenda(): void
     {
         $agendaView = new AgendaView(new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator()));
@@ -516,7 +519,13 @@ class MembersPagesTest extends TestCase
         $month = $render();
         $this->assertStringContainsString('avril 2026', $month);
         $this->assertStringContainsString('genealogy-agenda__day--today', $month);
-        $this->assertStringContainsString('<a href="/genealogy_person/' . $this->uid('I8') . '">', $month);
+        // Nothing folded: the day is a card opening its own dialog, where the people lead to their sheet
+        $this->assertStringNotContainsString('<details', $month);
+        $this->assertSame(1, substr_count($month, 'commandfor="agenda-2026-04-03" command="show-modal"'));
+        $this->assertSame(substr_count($month, '<dialog'), substr_count($month, 'command="show-modal"'));
+        $this->assertStringContainsString('<a href="/genealogy_person/' . $this->uid('I8') . '">', explode('<dialog class="ui-dialog" id="agenda-2026-04-03"', $month)[1]);
+        $this->assertSame(5, substr_count($month, '<ol>'));
+        $this->assertStringContainsString('<li>Collez l&#039;adresse, puis validez.</li>', $month);
         $this->assertStringContainsString('value="https://example.test/agenda/token-1.ics"', $month);
         $this->assertStringNotContainsString('vue=', $month);
         $this->assertStringContainsString('genealogy-agenda__legend', $month);

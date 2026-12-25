@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Media;
 
 use c975L\GenealogyBundle\Entity\Source;
+use c975L\GenealogyBundle\Gedcom\GedcomParser;
 use c975L\GenealogyBundle\Service\SearchText;
 use c975L\GenealogyBundle\Service\TreeStateInterface;
 
@@ -96,11 +97,27 @@ class DocumentLibrary implements TreeStateInterface
         return [...$named, ...$transcribed];
     }
 
-    // A document of a folder, the one bearing that name with the ids of its people otherwise, null when the folder holds no such document
+    // A document of a folder, else the one bearing that name with the ids of its people, else the same document kept in another format, so that an address printed before still opens it, null when the folder holds no such document
     public function file(string $folder, string $name): ?\SplFileInfo
     {
         $files = $this->files($folder);
+        $found = self::named($files, $name);
+        if (null !== $found || !\in_array(strtolower(pathinfo($name, PATHINFO_EXTENSION)), ThumbnailStore::EXTENSIONS, true)) {
+            return $found;
+        }
 
+        // Only the address of a document is looked for in another format, never the one of the text file beside it
+        foreach (array_unique(array_map(static fn (\SplFileInfo $file): string => $file->getExtension(), $files)) as $extension) {
+            $found ??= self::named($files, pathinfo($name, PATHINFO_FILENAME) . '.' . $extension);
+        }
+
+        return $found;
+    }
+
+    // The file bearing a name, else the one bearing it with the ids of its people, null when none does
+    /** @param list<\SplFileInfo> $files */
+    private static function named(array $files, string $name): ?\SplFileInfo
+    {
         return array_find($files, static fn (\SplFileInfo $file): bool => $name === $file->getFilename())
             ?? array_find($files, static fn (\SplFileInfo $file): bool => MediaFiles::isIdentified($file->getFilename(), $name));
     }
@@ -163,12 +180,12 @@ class DocumentLibrary implements TreeStateInterface
         return 2 === \count($parts) && null !== $this->folder($parts[0]) ? $this->transcription($parts[0], $parts[1]) : $this->transcriptionIndex?->of(TranscriptionIndex::base($path));
     }
 
-    // The text file written beside a document, null when there is none or it is empty
+    // The text file written beside a document, in UTF-8 whatever the editor saved it in, null when there is none or it is empty
     private function textBeside(string $folder, string $base): ?string
     {
         $file = MediaFiles::resolveIn($this->mediaFiles->getFolder() . '/' . $folder, $base . '.txt');
 
-        return null !== $file ? (trim((string) file_get_contents($file)) ?: null) : null;
+        return null !== $file ? (trim(GedcomParser::toUtf8((string) file_get_contents($file))) ?: null) : null;
     }
 
     // The documents right in a folder, the files a thumbnail can be drawn of, an svg able to carry a script never among them

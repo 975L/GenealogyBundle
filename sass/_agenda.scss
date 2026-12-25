@@ -30,6 +30,7 @@
 }
 
 .genealogy-agenda__day {
+    position: relative;
     padding: 0.25em;
     background: var(--background);
     overflow-wrap: anywhere;
@@ -58,9 +59,28 @@
     font-size: 0.85em;
 }
 
-.genealogy-agenda__more summary {
-    font-size: 0.8em;
+// The button of a day laid over the whole of it, so that the day reads as one card to press
+.genealogy-agenda__day .genealogy-agenda__open {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     cursor: pointer;
+
+    &:hover {
+        background: color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: -2px;
+    }
 }
 
 .genealogy-agenda__year {
@@ -104,4 +124,24 @@
 // An event of the grid keeps its colour without the full margin of a list
 .genealogy-agenda__events .genealogy-event {
     margin-bottom: 0.15em;
+}
+
+// How to subscribe, a column a device where the width allows it
+.genealogy-agenda__devices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5em;
+}
+
+.genealogy-agenda__devices h3 {
+    margin-top: 0;
+}
+
+.genealogy-agenda__devices ol {
+    margin: 0;
+    padding-inline-start: 1.5em;
+}
+
+.genealogy-agenda__devices li {
+    margin-bottom: 0.4em;
 }

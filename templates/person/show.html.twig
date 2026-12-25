@@ -135,7 +135,7 @@
         {{ include('@c975LGenealogy/person/_media.html.twig', {media: person.media, title: 'label.genealogy_documents'|trans}) }}
 
         {# The history read off the imports alone, kept until the next one as the sheet is #}
-        {% cache 'genealogy_history_' ~ person.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+        {% cache 'genealogy_history_all_' ~ person.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
             {{ include('@c975LGenealogy/person/_history.html.twig') }}
         {% endcache %}
 

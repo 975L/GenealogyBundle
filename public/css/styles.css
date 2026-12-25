@@ -138,14 +138,6 @@
   border-inline-start-color: var(--genealogy-death);
 }
 
-.genealogy-history__more {
-  margin-top: 1em;
-}
-
-.genealogy-history__more summary {
-  cursor: pointer;
-}
-
 .genealogy-history__day {
   margin-top: 0.8em;
 }
@@ -200,6 +192,7 @@
 }
 
 .genealogy-agenda__day {
+  position: relative;
   padding: 0.25em;
   background: var(--background);
   overflow-wrap: anywhere;
@@ -227,9 +220,25 @@
   font-size: 0.85em;
 }
 
-.genealogy-agenda__more summary {
-  font-size: 0.8em;
+.genealogy-agenda__day .genealogy-agenda__open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   cursor: pointer;
+}
+.genealogy-agenda__day .genealogy-agenda__open:hover {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.genealogy-agenda__day .genealogy-agenda__open:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 
 .genealogy-agenda__year {
@@ -266,6 +275,25 @@
 
 .genealogy-agenda__events .genealogy-event {
   margin-bottom: 0.15em;
+}
+
+.genealogy-agenda__devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5em;
+}
+
+.genealogy-agenda__devices h3 {
+  margin-top: 0;
+}
+
+.genealogy-agenda__devices ol {
+  margin: 0;
+  padding-inline-start: 1.5em;
+}
+
+.genealogy-agenda__devices li {
+  margin-bottom: 0.4em;
 }
 
 .genealogy-people__title {

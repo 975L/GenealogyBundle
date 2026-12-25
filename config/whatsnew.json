@@ -1,5 +1,35 @@
 [
     {
+        "date": "2026-12-25",
+        "description": [
+            {
+                "en": "Genealogy: the family calendar shows every person of each day. Click a day to open its events in full, with the links to the sheets.",
+                "fr": "Généalogie : l'agenda de la famille montre toutes les personnes de chaque jour. Cliquez sur un jour pour ouvrir ses événements en détail, avec les liens vers les fiches.",
+                "es": "Genealogía: la agenda de la familia muestra todas las personas de cada día. Haga clic en un día para abrir sus eventos en detalle, con los enlaces a las fichas."
+            },
+            {
+                "en": "Genealogy: subscribing to the family calendar is explained step by step for iPhone, Android, Outlook, Mac and Thunderbird.",
+                "fr": "Généalogie : l'abonnement à l'agenda de la famille est expliqué étape par étape pour iPhone, Android, Outlook, Mac et Thunderbird.",
+                "es": "Genealogía: la suscripción a la agenda de la familia se explica paso a paso para iPhone, Android, Outlook, Mac y Thunderbird."
+            },
+            {
+                "en": "Genealogy: a person's sheet shows its whole history, without a line to unfold.",
+                "fr": "Généalogie : la fiche d'une personne montre tout son historique, sans ligne à déplier.",
+                "es": "Genealogía: la ficha de una persona muestra todo su historial, sin línea que desplegar."
+            },
+            {
+                "en": "Genealogy: the address of a document still opens it once its file is replaced by another format, a picture in place of a PDF for example.",
+                "fr": "Généalogie : l'adresse d'un document l'ouvre toujours quand son fichier est remplacé par un autre format, une image à la place d'un PDF par exemple.",
+                "es": "Genealogía: la dirección de un documento lo sigue abriendo cuando su archivo se sustituye por otro formato, una imagen en lugar de un PDF, por ejemplo."
+            },
+            {
+                "en": "Genealogy: the accents of a transcription written in an older Windows text file are shown correctly.",
+                "fr": "Généalogie : les accents d'une transcription écrite dans un ancien fichier texte Windows s'affichent correctement.",
+                "es": "Genealogía: los acentos de una transcripción escrita en un archivo de texto antiguo de Windows se muestran correctamente."
+            }
+        ]
+    },
+    {
         "date": "2026-12-24",
         "description": [
             {

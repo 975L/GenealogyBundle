@@ -1272,7 +1272,7 @@
             </trans-unit>
             <trans-unit id="NjrZk9t">
                 <source>label.genealogy_agenda_apple</source>
-                <target>iPhone, iPad: Settings → Calendar → Accounts → Add Account → Other → Add Subscribed Calendar; Mac: File → New Calendar Subscription.</target>
+                <target>Copy the address above. | Open the Calendar app and tap “Calendars” at the bottom of the screen. | Tap “Add Calendar”, then “Add Subscription Calendar”. | Paste the address, then confirm.</target>
             </trans-unit>
             <trans-unit id="rxslcKz">
                 <source>label.genealogy_agenda_day</source>
@@ -1280,11 +1280,11 @@
             </trans-unit>
             <trans-unit id="oGsVebD">
                 <source>label.genealogy_agenda_google</source>
-                <target>Google Calendar, on the web (calendar.google.com): Other calendars → + → From URL; it then shows on the phone.</target>
+                <target>On a computer, copy the address above and open calendar.google.com: the phone app cannot subscribe. | On the left, next to “Other calendars”, click +, then “From URL”. | Paste the address, then click “Add calendar”. | It then shows in the Google Calendar app of the phone signed in to the same account.</target>
             </trans-unit>
-            <trans-unit id="dkVBG9g">
-                <source>label.genealogy_agenda_more</source>
-                <target>+ %count% more</target>
+            <trans-unit id="EuN_TkB">
+                <source>label.genealogy_agenda_mac</source>
+                <target>Copy the address above and open the Calendar app. | In the File menu, choose “New Calendar Subscription”. | Paste the address, then click “Subscribe”.</target>
             </trans-unit>
             <trans-unit id="MpFCn64">
                 <source>label.genealogy_agenda_next</source>
@@ -1292,7 +1292,7 @@
             </trans-unit>
             <trans-unit id="DahiJWx">
                 <source>label.genealogy_agenda_outlook</source>
-                <target>Outlook: Add calendar → Subscribe from web.</target>
+                <target>Copy the address above and open Outlook.com, then “Calendar”. | Click “Add calendar”, then “Subscribe from web”. | Paste the address, then click “Import”.</target>
             </trans-unit>
             <trans-unit id="hZcG4Zs">
                 <source>label.genealogy_agenda_previous</source>
@@ -1304,11 +1304,11 @@
             </trans-unit>
             <trans-unit id="I6CoV6Y">
                 <source>label.genealogy_agenda_subscribe_help</source>
-                <target>Add this address to your calendar as a subscription (calendar by URL), not as an import: the births, marriages and deaths come back there every year, read only. It works as a password: do not pass it on.</target>
+                <target>Your births, marriages and deaths show every year in the calendar of your phone or computer, read only. Copy this address, then follow the steps of your device. It works as a password: do not pass it on.</target>
             </trans-unit>
             <trans-unit id="KZY9ug_">
                 <source>label.genealogy_agenda_thunderbird</source>
-                <target>Thunderbird: New Calendar → On the Network.</target>
+                <target>Copy the address above and open the calendar of Thunderbird. | Create a new calendar, then choose “On the Network”. | Paste the address, then confirm.</target>
             </trans-unit>
             <trans-unit id="ScY3eVH">
                 <source>label.genealogy_agenda_today</source>
@@ -1813,10 +1813,6 @@
             <trans-unit id="5mBjm_3">
                 <source>label.genealogy_history_media_added</source>
                 <target>{1}One photo or document added|]1,Inf[%count% photos and documents added</target>
-            </trans-unit>
-            <trans-unit id="qRYByd5">
-                <source>label.genealogy_history_more</source>
-                <target>See the whole history</target>
             </trans-unit>
             <trans-unit id="oDLGptC">
                 <source>label.genealogy_history_people_added</source>

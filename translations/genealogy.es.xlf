@@ -1272,7 +1272,7 @@
             </trans-unit>
             <trans-unit id="NjrZk9t">
                 <source>label.genealogy_agenda_apple</source>
-                <target>iPhone, iPad: Ajustes → Calendario → Cuentas → Añadir cuenta → Otra → Añadir calendario suscrito; Mac: Archivo → Nueva suscripción a calendario.</target>
+                <target>Copie la dirección de arriba. | Abra la app Calendario y toque «Calendarios», en la parte inferior de la pantalla. | Toque «Añadir Calendario» y luego «Añadir Suscripción a Calendario». | Pegue la dirección y confirme.</target>
             </trans-unit>
             <trans-unit id="rxslcKz">
                 <source>label.genealogy_agenda_day</source>
@@ -1280,11 +1280,11 @@
             </trans-unit>
             <trans-unit id="oGsVebD">
                 <source>label.genealogy_agenda_google</source>
-                <target>Google Calendar, en la web (calendar.google.com): Otros calendarios → + → Desde URL; luego aparece en el teléfono.</target>
+                <target>En un ordenador, copie la dirección de arriba y abra calendar.google.com: la aplicación del teléfono no permite suscribirse. | A la izquierda, junto a «Otros calendarios», haga clic en + y luego en «Desde URL». | Pegue la dirección y haga clic en «Añadir calendario». | Después aparece en la aplicación Google Calendar del teléfono conectado a la misma cuenta.</target>
             </trans-unit>
-            <trans-unit id="dkVBG9g">
-                <source>label.genealogy_agenda_more</source>
-                <target>+ %count% más</target>
+            <trans-unit id="EuN_TkB">
+                <source>label.genealogy_agenda_mac</source>
+                <target>Copie la dirección de arriba y abra la app Calendario. | En el menú Archivo, elija «Nueva suscripción a calendario». | Pegue la dirección y haga clic en «Suscribirse».</target>
             </trans-unit>
             <trans-unit id="MpFCn64">
                 <source>label.genealogy_agenda_next</source>
@@ -1292,7 +1292,7 @@
             </trans-unit>
             <trans-unit id="DahiJWx">
                 <source>label.genealogy_agenda_outlook</source>
-                <target>Outlook: Agregar calendario → Suscribirse desde la web.</target>
+                <target>Copie la dirección de arriba y abra Outlook.com, luego «Calendario». | Haga clic en «Agregar calendario» y luego en «Suscribirse desde web». | Pegue la dirección y haga clic en «Importar».</target>
             </trans-unit>
             <trans-unit id="hZcG4Zs">
                 <source>label.genealogy_agenda_previous</source>
@@ -1304,11 +1304,11 @@
             </trans-unit>
             <trans-unit id="I6CoV6Y">
                 <source>label.genealogy_agenda_subscribe_help</source>
-                <target>Añada esta dirección a su agenda como suscripción (calendario por URL), no como importación: los nacimientos, matrimonios y defunciones vuelven cada año, solo lectura. Sirve de contraseña: no la comparta.</target>
+                <target>Los nacimientos, matrimonios y defunciones aparecen cada año en el calendario de su teléfono o de su ordenador, solo lectura. Copie esta dirección y siga los pasos de su dispositivo. Sirve de contraseña: no la comparta.</target>
             </trans-unit>
             <trans-unit id="KZY9ug_">
                 <source>label.genealogy_agenda_thunderbird</source>
-                <target>Thunderbird: Nuevo calendario → En la red.</target>
+                <target>Copie la dirección de arriba y abra el calendario de Thunderbird. | Cree un nuevo calendario y elija «En la red». | Pegue la dirección y confirme.</target>
             </trans-unit>
             <trans-unit id="ScY3eVH">
                 <source>label.genealogy_agenda_today</source>
@@ -1813,10 +1813,6 @@
             <trans-unit id="5mBjm_3">
                 <source>label.genealogy_history_media_added</source>
                 <target>{1}Una foto o documento añadido|]1,Inf[%count% fotos y documentos añadidos</target>
-            </trans-unit>
-            <trans-unit id="qRYByd5">
-                <source>label.genealogy_history_more</source>
-                <target>Ver todo el historial</target>
             </trans-unit>
             <trans-unit id="oDLGptC">
                 <source>label.genealogy_history_people_added</source>

@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.32.5
+
+Agenda and history shown whole, steps to subscribe on each device
+
+- Every event of a day shown on the agenda, the day a card opening a dialog where its people lead to their sheets (25/12/2026)
+- Steps to subscribe to the agenda numbered for an iPhone, an Android phone, Outlook, a Mac and Thunderbird (25/12/2026)
+- History of a person shown whole, no longer folded beyond five days (25/12/2026)
+- Transcription in a text file saved by an older Windows editor read with its accents (25/12/2026)
+- Address of a document still opened once it is kept in another format, a JPG in place of a PDF (25/12/2026)
+
 ## v1.32.4
 
 Contact address of the 975L Community

@@ -79,6 +79,22 @@ class DocumentLibraryTest extends TestCase
         $this->assertNull($this->library->file('unknown', 'item-1.jpg'));
     }
 
+    // A name printed before the document was kept in another format opens the one that remains, its ids included, the exact name always first
+    public function testTheFileOfADocumentKeptInAnotherFormat(): void
+    {
+        new Filesystem()->dumpFile($this->project . '/media/Records/item-4-I1-I2.jpg', 'content');
+
+        $this->assertSame('item-1.jpg', $this->library->file('records', 'item-1.pdf')?->getFilename());
+        $this->assertSame('item-4-I1-I2.jpg', $this->library->file('records', 'item-4-I1-I2.pdf')?->getFilename());
+        $this->assertSame('item-4-I1-I2.jpg', $this->library->file('records', 'item-4.pdf')?->getFilename());
+        $this->assertSame('item-2.pdf', $this->library->file('records', 'item-2.pdf')?->getFilename());
+        $this->assertNull($this->library->file('records', 'item-9.pdf'));
+        $this->assertNull($this->library->file('records', 'item-1.txt'));
+
+        new Filesystem()->dumpFile($this->project . '/media/Records/item-5.JPG', 'content');
+        $this->assertSame('item-5.JPG', $this->library->file('records', 'item-5.pdf')?->getFilename());
+    }
+
     // A second scan shares the transcription of the first when it has none of its own
     public function testTheTranscriptionWrittenBeside(): void
     {
@@ -94,5 +110,18 @@ class DocumentLibraryTest extends TestCase
         $this->assertNull($this->library->transcription('Records', 'item-3-Verso-I1-I9.jpg'));
         $this->assertNull($this->library->transcription('Photos [old]', 'photo-1.png'));
         $this->assertNull($this->library->transcription('Unknown', 'item-1.jpg'));
+    }
+
+    // A text saved in the encoding of an older Windows is read in UTF-8, one already in it left as it is
+    public function testTheTranscriptionInAnotherEncoding(): void
+    {
+        new Filesystem()->dumpFile($this->project . '/media/Records/item-1.txt', "N\xE9 le 1er \x9Cuvre");
+        $this->assertSame('Né le 1er œuvre', $this->library->transcription('Records', 'item-1.jpg'));
+
+        new Filesystem()->dumpFile($this->project . '/media/Records/item-1.txt', "\xFF\xFE" . mb_convert_encoding('Né le 1er œuvre', 'UTF-16LE', 'UTF-8'));
+        $this->assertSame('Né le 1er œuvre', $this->library->transcription('Records', 'item-1.jpg'));
+
+        new Filesystem()->dumpFile($this->project . '/media/Records/item-1.txt', 'Né le 1er œuvre');
+        $this->assertSame('Né le 1er œuvre', $this->library->transcription('Records', 'item-1.jpg'));
     }
 }
