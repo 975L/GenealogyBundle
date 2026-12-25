@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.32.4
+
+Contact address of the 975L Community
+
+- Contact address of the 975L Community author given in `composer.json` (25/12/2026)
+
 ## v1.32.3
 
 Documents of a person two in a row on a phone, format on the picture
