@@ -21,6 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 // The documents of the media folder browsed by the members, folder by folder or by a part of their name, and the saves they download
@@ -50,53 +51,57 @@ class DocumentController extends AbstractController
     public function documents(#[MapQueryParameter] string $q = ''): Response
     {
         return $this->noStore($this->render('@c975LGenealogy/document/documents.html.twig', [
-            'folders' => $this->documentLibrary->folders(),
+            'folders' => $this->documentLibrary->children(),
             'query' => $q,
         ]));
     }
 
-    // FOLDER - its documents, a page at a time, and the search inside it
-    #[Route(
-        path: '/documents/{folder}',
-        name: 'genealogy_document_folder',
-        requirements: ['folder' => '[^/]+'],
-        methods: ['GET']
-    )]
-    public function folder(Request $request, string $folder, #[MapQueryParameter] string $q = ''): Response
-    {
-        $name = $this->documentLibrary->folder($folder) ?? throw $this->createNotFoundException();
-
-        return $this->noStore($this->render('@c975LGenealogy/document/folder.html.twig', [
-            'folder' => $name,
-            'documents' => $this->paginator->paginate($this->documentLibrary->files($name), $this->paginator->getPage($request->query), self::PER_PAGE),
-            'query' => $q,
-        ]));
-    }
-
-    // DOCUMENT - its thumbnail and file, the source citing it with the addresses it holds, its transcription, and the people of the tree it is attached to
+    // DOCUMENT - named by the extensions of ThumbnailStore::EXTENSIONS, which tell it from a folder: its thumbnail and file, the source citing it with the addresses it holds, its transcription, and the people of the tree it is attached to
     #[Route(
         path: '/documents/{folder}/{name}',
         name: 'genealogy_document',
-        requirements: ['folder' => '[^/]+', 'name' => '[^/]+'],
+        requirements: ['folder' => Requirement::CATCH_ALL, 'name' => '[^/]+\.(?i:gif|jpeg|jpg|pdf|png|webp)'],
         methods: ['GET']
     )]
-    public function document(MediaPeople $mediaPeople, string $folder, string $name): Response
+    public function document(Request $request, MediaPeople $mediaPeople, string $folder, string $name): Response
     {
         $file = $this->documentLibrary->file($folder, $name);
         if (null === $file) {
-            throw $this->createNotFoundException();
+            // A folder may be named as a file is ("Scans.pdf")
+            return $this->folder($request, $folder . '/' . $name, $request->query->getString('q'));
         }
         $folder = (string) $this->documentLibrary->folder($folder);
         $name = $file->getFilename();
-        $tree = $mediaPeople->ofPath($folder . '/' . $name);
+        $path = DocumentLibrary::path($folder, $name);
+        $tree = $mediaPeople->ofPath($path);
 
         return $this->noStore($this->render('@c975LGenealogy/document/document.html.twig', [
             'folder' => $folder,
             'file' => $file,
-            'path' => $folder . '/' . $name,
+            'path' => $path,
             'transcription' => $this->documentLibrary->transcription($folder, $name),
             'cited' => $this->documentLibrary->citation($folder, $name),
             'people' => $tree['people'],
+        ]));
+    }
+
+    // FOLDER - its sub-folders, its documents, a page at a time, and the search inside it and them; declared after the document, whose address a folder named by its whole path would take
+    #[Route(
+        path: '/documents/{folder}',
+        name: 'genealogy_document_folder',
+        requirements: ['folder' => Requirement::CATCH_ALL],
+        methods: ['GET']
+    )]
+    public function folder(Request $request, string $folder, #[MapQueryParameter] string $q = ''): Response
+    {
+        // The catch-all takes the slash closing an address, which the router no longer redirects
+        $name = $this->documentLibrary->folder(rtrim($folder, '/')) ?? throw $this->createNotFoundException();
+
+        return $this->noStore($this->render('@c975LGenealogy/document/folder.html.twig', [
+            'folder' => $name,
+            'folders' => $this->documentLibrary->children($name),
+            'documents' => $this->paginator->paginate($this->documentLibrary->files($name), $this->paginator->getPage($request->query), self::PER_PAGE),
+            'query' => $q,
         ]));
     }
 

@@ -49,6 +49,60 @@ class DocumentLibraryTest extends TestCase
         $this->assertNull($this->library->folder('Thumbnails'));
     }
 
+    // Every document is reached from the first folders down, whatever its depth, those outside any folder included
+    public function testTheFoldersAtAnyDepth(): void
+    {
+        foreach (['item-7.jpg', '._item-7.jpg', 'Export/Records/1900/item-8.jpg', 'Export/Records/1900/item-8.txt', 'Export/.cache/item-9.jpg', 'Export/Thumbnails/Records/1900/item-8.jpg.webp', 'Records/item-1.pdf.jpg'] as $file) {
+            new Filesystem()->dumpFile($this->project . '/media/' . $file, 'Deep');
+        }
+
+        $this->assertSame(['Export/Records/1900', 'Photos [old]', 'Records', '-'], $this->library->folders());
+        $this->assertSame(['Export', 'Photos [old]', 'Records', '-'], $this->library->children());
+        $this->assertSame(['Export/Records'], $this->library->children('export'));
+        $this->assertSame(['Export/Records/1900'], $this->library->children('Export/Records'));
+        $this->assertSame([], $this->library->children('Export/Records/1900'));
+        $this->assertSame([], $this->library->children('-'));
+        $this->assertSame([], $this->library->children('unknown'));
+        $this->assertSame('Export/Records', $this->library->folder('EXPORT/records'));
+        $this->assertSame([], $this->library->files('Export'));
+
+        $this->assertSame(['item-7.jpg'], array_map(static fn (\SplFileInfo $file): string => $file->getFilename(), $this->library->files('-')));
+        $this->assertSame('item-8.jpg', $this->library->file('export/records/1900', 'item-8.jpg')?->getFilename());
+        $this->assertSame('Deep', $this->library->transcriptionOf('Export/Records/1900/item-8.jpg'));
+        // The scan kept as a picture of a PDF is a document, no thumbnail
+        $this->assertNotNull($this->library->file('Records', 'item-1.pdf.jpg'));
+
+        // The search of a folder goes through those under it
+        $this->assertSame(['Export/Records/1900'], array_column($this->library->search('item', 'export'), 'folder'));
+        $this->assertSame(['-'], array_column($this->library->search('item', '-'), 'folder'));
+        $this->assertSame([], $this->library->search('item', 'unknown'));
+    }
+
+    // An accented folder is read in any case, and two folders told apart by their case alone each keep their documents
+    public function testTheCaseOfAFolder(): void
+    {
+        foreach (['Été/item-1.jpg', 'records/item-9.jpg'] as $file) {
+            new Filesystem()->dumpFile($this->project . '/media/' . $file, 'content');
+        }
+
+        $this->assertSame('Été', $this->library->folder('été'));
+        $this->assertNotNull($this->library->file('records', 'item-9.jpg'));
+        $this->assertNotNull($this->library->file('Records', 'item-1.jpg'));
+    }
+
+    // A path is a folder and a name, none for a file the documents do not list
+    public function testThePathOfADocument(): void
+    {
+        foreach (['item-1.jpg' => '-', 'Export/Records/item-1.PDF' => 'Export/Records'] as $path => $folder) {
+            $document = DocumentLibrary::split($path);
+            $this->assertSame($folder, $document['folder'] ?? null);
+            $this->assertSame($path, DocumentLibrary::path($folder, $document['name'] ?? ''));
+        }
+        foreach (['Records/item-1.svg', '.cache/item-1.jpg', 'Records/.item-1.jpg', ''] as $path) {
+            $this->assertNull(DocumentLibrary::split($path));
+        }
+    }
+
     public function testTheDocumentsOfAFolderWithoutAnythingElse(): void
     {
         $this->assertSame(['item-1.jpg', 'item-2-Copy.jpg', 'item-2.pdf'], array_map(static fn (\SplFileInfo $file): string => $file->getFilename(), $this->library->files('RECORDS')));

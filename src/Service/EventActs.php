@@ -14,6 +14,7 @@ use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Media\DocumentLibrary;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -160,22 +161,22 @@ class EventActs implements TreeStateInterface
         return null !== $path && '' !== $path ? $this->address($path, $absolute) : null;
     }
 
-    // The document page of a media of the tree by its id, null when the tree holds no file of that id or it stands out of the folders, its file then having no page to hold a transcription
+    // The document page of a media of the tree by its id, null when the tree holds no file of that id or none the documents list, its file then having no page to hold a transcription
     public function documentUrl(?string $xref): ?string
     {
         $path = $this->paths()[$xref ?? ''] ?? null;
 
-        return null !== $path && 2 === \count(explode('/', $path)) ? $this->address($path) : null;
+        return null !== $path && null !== DocumentLibrary::split($path) ? $this->address($path) : null;
     }
 
-    // A scan shown on its document page, with its transcription and people, when it stands in a folder of the media folder, the file itself otherwise
+    // A scan shown on its document page, with its transcription and people, when the documents list it, the file itself otherwise
     public function address(string $path, bool $absolute = false): string
     {
-        $parts = explode('/', $path);
+        $document = DocumentLibrary::split($path);
         $reference = $absolute ? UrlGeneratorInterface::ABSOLUTE_URL : UrlGeneratorInterface::ABSOLUTE_PATH;
 
-        return 2 === \count($parts)
-            ? $this->urlGenerator->generate('genealogy_document', ['folder' => mb_strtolower($parts[0]), 'name' => $parts[1]], $reference)
+        return null !== $document
+            ? $this->urlGenerator->generate('genealogy_document', $document, $reference)
             : $this->urlGenerator->generate('genealogy_media_file', ['path' => $path], $reference);
     }
 

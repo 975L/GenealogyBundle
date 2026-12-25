@@ -3,6 +3,16 @@
         "date": "2026-12-25",
         "description": [
             {
+                "en": "Genealogy: the « Documents » page shows every file of the media folder, whatever its sub-folders. Files outside any folder are under « Outside any folder ».",
+                "fr": "Généalogie : la page « Documents » montre tous les fichiers du dossier des médias, quels que soient leurs sous-dossiers. Les fichiers sans dossier sont dans « Hors dossier ».",
+                "es": "Genealogía: la página « Documentos » muestra todos los archivos de la carpeta de medios, sean cuales sean sus subcarpetas. Los archivos sin carpeta están en « Fuera de carpeta »."
+            },
+            {
+                "en": "Genealogy: the media some software writes directly inside a person's record are now imported. Send your GEDCOM again to get them.",
+                "fr": "Généalogie : les médias que certains logiciels écrivent directement dans la fiche d'une personne sont maintenant importés. Renvoyez votre GEDCOM pour les obtenir.",
+                "es": "Genealogía: los medios que algunos programas escriben directamente en la ficha de una persona ahora se importan. Vuelva a enviar su GEDCOM para obtenerlos."
+            },
+            {
                 "en": "Genealogy: the media sent with the GEDCOM are found by their file name, whatever the folders they are in. After an import, the media whose file is missing are listed.",
                 "fr": "Généalogie : les médias envoyés avec le GEDCOM sont retrouvés par leur nom de fichier, quels que soient leurs dossiers. Après un import, les médias dont le fichier manque sont listés.",
                 "es": "Genealogía: los medios enviados con el GEDCOM se encuentran por el nombre de su archivo, sean cuales sean sus carpetas. Tras una importación, se indican los medios cuyo archivo falta."

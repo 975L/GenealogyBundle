@@ -120,7 +120,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('src="/images/item-1.svg"', $html);
         $this->assertStringContainsString('href="/item-online/' . $this->uid('I8') . '"', $html);
         // A document opens on its page, which holds its transcription
-        $this->assertStringContainsString('href="/genealogy_document/photos/item-1.jpg"', $html);
+        $this->assertStringContainsString('href="/genealogy_document/Photos/item-1.jpg"', $html);
         $this->assertStringContainsString('Item 1', $html);
         $this->assertStringContainsString('Item 2', $html);
         $this->assertStringNotContainsString('href="/genealogy_media_file/"', $html);
@@ -242,7 +242,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('<dt>01/02/2026</dt>', $html);
         $this->assertStringNotContainsString('Au plus tard', $html);
         $this->assertStringContainsString('<strong>Notes</strong> · Latest note', $html);
-        $this->assertMatchesRegularExpression('#<strong><a href="/genealogy_document/photos/item-5.jpg">[^<]+</a></strong> · Item 5#', $html);
+        $this->assertMatchesRegularExpression('#<strong><a href="/genealogy_document/Photos/item-5.jpg">[^<]+</a></strong> · Item 5#', $html);
         $this->assertStringContainsString('<strong>Décès (note)</strong> · Latest words', $html);
         $this->assertStringNotContainsString('Former words', $html);
         $this->assertStringContainsString('<strong>Autre nom</strong> · Riton MARTIN', $html);
@@ -304,7 +304,7 @@ class MembersPagesTest extends TestCase
     public function testTheSourcesLinksAndAssociationsOfASheet(): void
     {
         $this->entityManager->persist(new Media('O50')->setPath('Records/item-50.jpg'));
-        $this->entityManager->persist(new Media('O51')->setPath('item-51.jpg'));
+        $this->entityManager->persist(new Media('O51')->setPath('item-51.tif'));
         $this->entityManager->flush();
         $person = $this->person('I8');
         $person->setCitations([['source' => 'S1', 'page' => 'Page 12', 'note' => 'Read in the register'], ['source' => 'S9', 'page' => 'Page 3, https://example.org/view/3.', 'note' => 'See https://example.org/help']])
@@ -323,10 +323,10 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('See <a href="https://example.org/help"', $html);
         $this->assertStringContainsString('<strong>Autres sources</strong>', $html);
         $this->assertStringNotContainsString('id="sources"', $html);
-        $this->assertStringContainsString('<a class="genealogy-citations__act" href="/genealogy_document/records/item-50.jpg">Act 9</a>', $html);
+        $this->assertStringContainsString('<a class="genealogy-citations__act" href="/genealogy_document/Records/item-50.jpg">Act 9</a>', $html);
         $this->assertStringNotContainsString('Parish register, Town archives · Act 9', $html);
         $this->assertStringNotContainsString('Transcribed on the act', $html);
-        // A scan out of the folders has no page to hold its transcription, which stays on the sheet
+        // A scan no thumbnail can be drawn of has no page to hold its transcription, which stays on the sheet
         $this->assertStringContainsString('Kept on the sheet', $html);
         $this->assertStringContainsString('Godfather : <a href="/genealogy_person/' . $this->uid('I12') . '"', $html);
         $this->assertStringNotContainsString('Witness', $html);
@@ -627,7 +627,7 @@ class MembersPagesTest extends TestCase
             $this->assertStringContainsString('data-model="debounce(300)|query"', $documents);
             $this->assertStringContainsString('<div class="genealogy-block__intro"><div>Find a document', $documents);
             $this->assertStringNotContainsString('<script>', $documents);
-            $this->assertStringContainsString('href="/genealogy_document_folder/records"', $documents);
+            $this->assertStringContainsString('href="/genealogy_document_folder/Records"', $documents);
             $this->assertStringNotContainsString('genealogy-document-folders', $twig->render('@c975LGenealogy/document/_folders.html.twig', ['folders' => []]));
             $featured = $twig->render('@c975LGenealogy/blocks/featured_documents.html.twig', ['block' => null, 'items' => [['path' => 'Records/item-1.jpg', 'label' => 'A record'], ['path' => 'Records/item-2.jpg', 'label' => null]]]);
             $this->assertStringContainsString('A record', $featured);

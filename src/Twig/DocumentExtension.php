@@ -29,12 +29,36 @@ class DocumentExtension
     ) {
     }
 
-    // The folders of documents, for the block « Documents » to open each of them
+    // The first folders of documents, for the block « Documents » to open each of them
     /** @return list<string> */
     #[AsTwigFunction('genealogy_document_folders')]
     public function folders(): array
     {
-        return $this->documentLibrary->folders();
+        return $this->documentLibrary->children();
+    }
+
+    // The name a folder is shown under: its own without those above it, a label for the media folder itself
+    #[AsTwigFilter('genealogy_document_folder_name')]
+    public function folderName(string $folder): string
+    {
+        return DocumentLibrary::ROOT === $folder ? $this->translator->trans('label.genealogy_documents_root', [], 'genealogy') : basename($folder);
+    }
+
+    // The folders to go through to one, itself last
+    /** @return list<string> */
+    #[AsTwigFilter('genealogy_document_trail')]
+    public function trail(string $folder): array
+    {
+        $parts = explode('/', $folder);
+
+        return array_map(static fn (int $depth): string => implode('/', \array_slice($parts, 0, $depth)), range(1, \count($parts)));
+    }
+
+    // The path in the media folder of a document of a folder
+    #[AsTwigFunction('genealogy_document_path')]
+    public function path(string $folder, string $name): string
+    {
+        return DocumentLibrary::path($folder, $name);
     }
 
     /** @return list<\SplFileInfo> */

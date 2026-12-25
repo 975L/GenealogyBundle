@@ -42,14 +42,14 @@ class DocumentMcpProvider implements McpToolProviderInterface
 
     public function getMcpTools(): iterable
     {
-        yield new McpTool('genealogy_document_list', 'Documents', 'Without folder nor query, the folders and how many documents each holds; with a folder, its documents, 50 a page in name order; with a query, the documents whose name or transcription holds it, in that folder or in all. Each document: folder, name, path in the media folder, size in bytes and whether it has a transcription.', $this->list(...));
+        yield new McpTool('genealogy_document_list', 'Documents', 'Without folder nor query, the folders and how many documents each holds itself, a folder named by its path in the media folder ("Export/Records"), "-" the media folder itself; with a folder, its documents, 50 a page in name order; with a query, the documents whose name or transcription holds it, in that folder and those under it or in all. Each document: folder, name, path in the media folder, size in bytes and whether it has a transcription.', $this->list(...));
         yield new McpTool('genealogy_document_get', 'Document', 'A document of a folder: path in the media folder, size in bytes and its transcription.', $this->get(...));
         yield new McpTool('genealogy_export_list', 'Saves', 'The saves and exports offered to the members: name, size in bytes and day of the file.', $this->exports(...));
     }
 
     // The folders, the documents of one or those a query finds
     /**
-     * @param ?string $folder folder of the media folder, as listed
+     * @param ?string $folder folder of the media folder by its path, as listed
      * @param ?string $query  part of a file name
      *
      * @return array<string, mixed>
@@ -104,7 +104,7 @@ class DocumentMcpProvider implements McpToolProviderInterface
         return [
             'folder' => $folder,
             'name' => $file->getFilename(),
-            'path' => $folder . '/' . $file->getFilename(),
+            'path' => DocumentLibrary::path($folder, $file->getFilename()),
             'size' => (int) $file->getSize(),
             'transcribed' => null !== $this->documentLibrary->transcription($folder, $file->getFilename()),
         ];

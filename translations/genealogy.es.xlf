@@ -1514,6 +1514,10 @@
                 <source>label.genealogy_documents_none</source>
                 <target>Ningún documento corresponde a esta búsqueda.</target>
             </trans-unit>
+            <trans-unit id="YUzVljk">
+                <source>label.genealogy_documents_root</source>
+                <target>Fuera de carpeta</target>
+            </trans-unit>
             <trans-unit id="jUatqcX">
                 <source>label.genealogy_documents_search_help</source>
                 <target>Parte del nombre o de la transcripción del documento</target>

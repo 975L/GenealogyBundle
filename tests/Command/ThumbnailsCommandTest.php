@@ -40,6 +40,7 @@ class ThumbnailsCommandTest extends TestCase
         $image->setImageFormat('png');
         $image->writeImage($this->project . '/private/medias/genealogy/medias/Photos/item-1.png');
         $image->writeImage($this->project . '/private/medias/genealogy/medias/Photos/item-2.png');
+        $image->writeImage($this->project . '/private/medias/genealogy/medias/item-3.png');
         touch($this->project . '/thumbnails/unused.jpg');
     }
 
@@ -59,8 +60,8 @@ class ThumbnailsCommandTest extends TestCase
         $tester = new CommandTester(new ThumbnailsCommand($entityManager, $thumbnailStore, new DocumentLibrary($mediaFiles)));
 
         $this->assertSame(Command::SUCCESS, $tester->execute([]));
-        $this->assertStringContainsString('2 thumbnails ready, 1 unused removed.', $tester->getDisplay());
+        $this->assertStringContainsString('3 thumbnails ready, 1 unused removed.', $tester->getDisplay());
         $this->assertFileDoesNotExist($this->project . '/thumbnails/unused.jpg');
-        $this->assertCount(2, glob($this->project . '/thumbnails/*.webp') ?: []);
+        $this->assertCount(3, glob($this->project . '/thumbnails/*.webp') ?: []);
     }
 }

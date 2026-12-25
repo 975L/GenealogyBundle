@@ -1,13 +1,15 @@
-{# Where a folder or a document stands among the documents, the same trail whatever page led to it: the documents, the folder, then the document itself when one is given #}
+{# Where a folder or a document stands among the documents, the same trail whatever page led to it: the documents, each folder down to the last, then the document itself when one is given #}
 {% trans_default_domain 'genealogy' %}
 <nav class="genealogy-breadcrumb" aria-label="{{ 'label.genealogy_breadcrumb'|trans }}">
     <ol>
         <li><a href="{{ path('genealogy_documents') }}">{{ 'label.genealogy_library'|trans }}</a></li>
-        {% if file|default(null) %}
-            <li><a href="{{ path('genealogy_document_folder', {folder: folder|lower}) }}">{{ folder }}</a></li>
-            <li aria-current="page">{{ file.filename }}</li>
-        {% else %}
-            <li aria-current="page">{{ folder }}</li>
-        {% endif %}
+        {% for step in folder|genealogy_document_trail %}
+            {% if loop.last and not file|default(null) %}
+                <li aria-current="page">{{ step|genealogy_document_folder_name }}</li>
+            {% else %}
+                <li><a href="{{ path('genealogy_document_folder', {folder: step}) }}">{{ step|genealogy_document_folder_name }}</a></li>
+            {% endif %}
+        {% endfor %}
+        {% if file|default(null) %}<li aria-current="page">{{ file.filename }}</li>{% endif %}
     </ol>
 </nav>

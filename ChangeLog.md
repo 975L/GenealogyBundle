@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.33.0
+
+Media written inside a record, documents at any depth
+
+- Media written inside a record of the GEDCOM, without a record of their own, imported with an id stable from one import to the next (25/12/2026)
+- Documents browsed folder by folder at any depth, those outside any folder included, the search of a folder going through its sub-folders (25/12/2026)
+- Thumbnails another tool drew, hidden files and links to folders left out of the documents (25/12/2026)
+- Folder with an accent opened whatever the case of its address, addresses written in the case of the folder (25/12/2026)
+- [BC-Break] `DocumentLibrary::folders()` names a folder by its path, `ROOT` for the media folder itself, and the folder of `genealogy_document` and `genealogy_document_folder` may hold `/`: join and part a path with `DocumentLibrary::path()` and `split()`, the folders right under one with `children()` (25/12/2026)
+- `RecordMapper::VERSION` 14, so that an unchanged GEDCOM is read again (25/12/2026)
+
 ## v1.32.7
 
 Media tied to their file whatever the folders they are sent in

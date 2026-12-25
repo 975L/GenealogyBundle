@@ -75,7 +75,54 @@ class GedcomParser
             throw new InvalidGedcomException('This file has no GEDCOM header.');
         }
 
-        return $records;
+        return self::withInlineMedia($records);
+    }
+
+    // The records with the media written inside them added to those having a record of their own
+    /**
+     * @param array<string, array<string, GedcomNode>> $records
+     *
+     * @return array<string, array<string, GedcomNode>>
+     */
+    private static function withInlineMedia(array $records): array
+    {
+        $media = [];
+        foreach ($records as $byId) {
+            foreach ($byId as $record) {
+                self::liftMedia($record, $media);
+            }
+        }
+
+        return [] !== $media ? [...$records, 'OBJE' => ($records['OBJE'] ?? []) + $media] : $records;
+    }
+
+    // The media written inside a record (an OBJE holding its FILE instead of pointing to one) made records of their own, the lines left pointing to them, so that every reader finds them as the others; one media for each file, a file written twice shared
+    /** @param array<string, GedcomNode> $media */
+    private static function liftMedia(GedcomNode $node, array &$media): void
+    {
+        $children = [];
+        foreach ($node->children as $child) {
+            self::liftMedia($child, $media);
+            $files = 'OBJE' === $child->tag && null === $child->pointer() ? array_filter($child->all('FILE'), static fn (GedcomNode $file): bool => '' !== trim($file->value)) : [];
+            foreach ($files as $file) {
+                $id = self::mediaId($file->value);
+                if (!isset($media[$id])) {
+                    $media[$id] = new GedcomNode('OBJE', '', $id);
+                    $media[$id]->children = [$file, ...array_values(array_filter($child->children, static fn (GedcomNode $line): bool => 'FILE' !== $line->tag))];
+                }
+                $children[] = new GedcomNode('OBJE', '@' . $id . '@');
+            }
+            if ([] === $files) {
+                $children[] = $child;
+            }
+        }
+        $node->children = $children;
+    }
+
+    // The id of a media written without one, drawn from its path alone: the same at the next export, wherever the media stands and however the software numbers its records again
+    private static function mediaId(string $path): string
+    {
+        return 'F_' . substr(hash('sha256', trim($path)), 0, 16);
     }
 
     // A CONC continues its parent's value on the same line, a CONT on a new one: folded rather than kept as children

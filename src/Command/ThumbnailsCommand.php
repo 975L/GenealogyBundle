@@ -41,7 +41,7 @@ class ThumbnailsCommand extends Command
         $paths = array_map(static fn (Media $media): string => $media->getPath(), $this->entityManager->getRepository(Media::class)->findAll());
         foreach ($this->documentLibrary->folders() as $folder) {
             foreach ($this->documentLibrary->files($folder) as $file) {
-                $paths[] = $folder . '/' . $file->getFilename();
+                $paths[] = DocumentLibrary::path($folder, $file->getFilename());
             }
         }
         $paths = array_values(array_unique($paths));

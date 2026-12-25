@@ -55,12 +55,21 @@ class EventActsTest extends TestCase
         return $this->tree->get($xref) ?? throw new \LogicException('Nobody found.');
     }
 
+    // A document at any depth or outside any folder opens on its page, a file of another kind or hidden on its own
+    public function testTheAddressOfAFile(): void
+    {
+        $this->assertSame('/genealogy_document/Export/Records/item-1.jpg', $this->acts()->address('Export/Records/item-1.jpg'));
+        $this->assertSame('/genealogy_document/-/item-1.pdf', $this->acts()->address('item-1.pdf'));
+        $this->assertSame('/genealogy_media_file/Records/item-1.svg', $this->acts()->address('Records/item-1.svg'));
+        $this->assertSame('/genealogy_media_file/.cache/item-1.jpg', $this->acts()->address('.cache/item-1.jpg'));
+    }
+
     public function testTheRecordAttestingADate(): void
     {
         $john = $this->person('I0001');
 
-        $this->assertSame('/genealogy_document/records/Sample-Birth-Copy.jpg', $this->acts()->url($john, 'birth'));
-        $this->assertSame('https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg', $this->acts()->url($john, 'birth', true));
+        $this->assertSame('/genealogy_document/Records/Sample-Birth-Copy.jpg', $this->acts()->url($john, 'birth'));
+        $this->assertSame('https://example.test/genealogy_document/Records/Sample-Birth-Copy.jpg', $this->acts()->url($john, 'birth', true));
         $this->assertNull($this->acts()->url($john, 'death'));
         $this->assertNull($this->acts()->url($this->family(), 'marriage'));
         $this->assertSame(['01/07/2000', '22/10/2005'], [EventActs::date($this->family(), 'marriage', self::trans()), EventActs::date($this->family(), 'divorce', self::trans())]);
@@ -93,11 +102,11 @@ class EventActsTest extends TestCase
         $layout = TreeLayout::of(TreeLayout::ANCESTORS, $this->person('I0003'), $this->tree, static fn (string $key, array $parameters = []): string => $key, fn (Person | Family $record, string $date): ?string => $this->acts()->url($record, $date, true));
         $john = array_values(array_filter($layout->boxes, static fn (array $box): bool => str_starts_with($box['lines'][0]['text'], 'John')))[0];
 
-        $this->assertSame(['act' => 'https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg'], $john['lines'][1]['parts'][0]);
+        $this->assertSame(['act' => 'https://example.test/genealogy_document/Records/Sample-Birth-Copy.jpg'], $john['lines'][1]['parts'][0]);
         $this->assertSame('× 01/07/2000 – 22/10/2005', $john['lines'][2]['text']);
 
         $pdf = PdfText::of(TestTwig::treePdf($this->entityManager)->poster(TreeLayout::ANCESTORS, $this->person('I0003'), $this->tree));
-        $this->assertStringContainsString('/URI (https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg)', $pdf);
+        $this->assertStringContainsString('/URI (https://example.test/genealogy_document/Records/Sample-Birth-Copy.jpg)', $pdf);
         $this->assertStringContainsString('/URI (https://example.test/genealogy_person/' . TestEntityManager::uidOf($this->entityManager, 'I0001') . ')', $pdf);
     }
 
@@ -107,7 +116,7 @@ class EventActsTest extends TestCase
         $lucy = $this->person('I0003');
         $cells = array_column(WheelLayout::of(AncestorTree::of($lucy), self::trans(), $this->acts()->url(...))->cells, null, 'number');
         $ticks = array_merge([], ...array_column($cells, 'ticks'));
-        $this->assertContains('/genealogy_document/records/Sample-Birth-Copy.jpg', array_column($ticks, 'url'));
+        $this->assertContains('/genealogy_document/Records/Sample-Birth-Copy.jpg', array_column($ticks, 'url'));
 
         $cell = array_find($cells, static fn ($cell): bool => [] !== $cell->ticks);
         $line = array_find($cell->texts, static fn ($text): bool => str_contains($text->text, '/'));
@@ -119,9 +128,9 @@ class EventActsTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/[\x00-\x1f]/', implode('', array_map(static fn ($cell): string => implode('', array_column($cell->texts, 'text')), $cells)));
         $this->assertSame([], array_merge([], ...array_column(WheelLayout::of(AncestorTree::of($lucy), self::trans())->cells, 'ticks')));
 
-        $this->assertStringContainsString('/URI (https://example.test/genealogy_document/records/Sample-Birth-Copy.jpg)', PdfText::of(TestTwig::wheelPdf($this->entityManager)->poster($lucy)));
+        $this->assertStringContainsString('/URI (https://example.test/genealogy_document/Records/Sample-Birth-Copy.jpg)', PdfText::of(TestTwig::wheelPdf($this->entityManager)->poster($lucy)));
         $html = TestTwig::create(null, $this->entityManager)->render('@c975LGenealogy/tree/wheel.html.twig', ['person' => $lucy, 'ancestors' => AncestorTree::of($lucy)->people, 'tree' => AncestorTree::of($lucy), 'wheel' => WheelLayout::of(AncestorTree::of($lucy), self::trans(), $this->acts()->url(...))]);
-        $this->assertStringContainsString('<a href="/genealogy_document/records/Sample-Birth-Copy.jpg" class="genealogy-wheel__act"', $html);
+        $this->assertStringContainsString('<a href="/genealogy_document/Records/Sample-Birth-Copy.jpg" class="genealogy-wheel__act"', $html);
     }
 
     public function testTheInteractiveTreeTicksTheDatesAndTellsTheUnions(): void
@@ -129,7 +138,7 @@ class EventActsTest extends TestCase
         $lucy = $this->person('I0003');
         $html = TestTwig::create(null, $this->entityManager)->render('@c975LGenealogy/tree/tree.html.twig', ['person' => $lucy, 'chart' => HourglassLayout::of($lucy, $this->tree, self::trans())]);
 
-        $this->assertStringContainsString('<a href="/genealogy_document/records/Sample-Birth-Copy.jpg" class="genealogy-chart__act">', $html);
+        $this->assertStringContainsString('<a href="/genealogy_document/Records/Sample-Birth-Copy.jpg" class="genealogy-chart__act">', $html);
         $this->assertStringContainsString('× 01/07/2000 – 22/10/2005', $html);
         $this->assertSame(1, substr_count($html, 'genealogy-chart__act"'));
     }
@@ -141,7 +150,7 @@ class EventActsTest extends TestCase
         $twig = TestTwig::create(null, $this->entityManager);
 
         $dates = $twig->render('@c975LGenealogy/components/Union/Dates.html.twig', ['family' => $family]);
-        $this->assertSame('<span class="genealogy-people__years">× <a href="/genealogy_document/records/Sample-Birth-Copy.jpg" class="genealogy-act" title="Voir l&#039;acte qui atteste cette date">✓</a> 01/07/2000 – 22/10/2005</span>', trim($dates));
+        $this->assertSame('<span class="genealogy-people__years">× <a href="/genealogy_document/Records/Sample-Birth-Copy.jpg" class="genealogy-act" title="Voir l&#039;acte qui atteste cette date">✓</a> 01/07/2000 – 22/10/2005</span>', trim($dates));
         $this->assertSame('', trim($twig->render('@c975LGenealogy/components/Union/Dates.html.twig', ['family' => new Family('F9')])));
 
         $marriage = $family->getEvent('MARR') ?? throw new \LogicException('No marriage.');

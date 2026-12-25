@@ -52,9 +52,21 @@ class DocumentExtensionTest extends TestCase
     public function testTheFoldersAreThoseOfTheLibrary(): void
     {
         $library = $this->createStub(DocumentLibrary::class);
-        $library->method('folders')->willReturn(['Records', 'catalog']);
+        $library->method('children')->willReturn(['Records', 'catalog']);
 
         $this->assertSame(['Records', 'catalog'], $this->extension($library)->folders());
+    }
+
+    // A folder goes by its own name, those above it told by the trail leading to it
+    public function testTheNameAndTheTrailOfAFolder(): void
+    {
+        $extension = $this->extension();
+
+        $this->assertSame('1900', $extension->folderName('Export/Records/1900'));
+        $this->assertSame('Hors dossier', $extension->folderName('-'));
+        $this->assertSame(['Export', 'Export/Records', 'Export/Records/1900'], $extension->trail('Export/Records/1900'));
+        $this->assertSame(['-'], $extension->trail('-'));
+        $this->assertSame('item-1.jpg', $extension->path('-', 'item-1.jpg'));
     }
 
     private function extension(?DocumentLibrary $library = null): DocumentExtension

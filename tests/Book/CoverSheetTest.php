@@ -71,7 +71,7 @@ class CoverSheetTest extends BookTestCase
         $records = TestTwig::personRecords($this->entityManager)->of($this->person($tree, 'I1'), $tree);
 
         $this->assertSame(['birth'], array_column($records['records'], 'kind'));
-        $this->assertSame('https://example.test/genealogy_document/records/MartinLouis-ActeNaissance-I1.pdf', $records['records'][0]['url']);
+        $this->assertSame('https://example.test/genealogy_document/Records/MartinLouis-ActeNaissance-I1.pdf', $records['records'][0]['url']);
         $this->assertSame([], $records['records'][0]['details']);
         $this->assertNotNull($records['records'][0]['event']);
         $this->assertSame([['Passeport', ['1990']]], array_map(static fn (array $entry): array => [$entry['title'], $entry['details']], $records['documents']));
@@ -124,7 +124,7 @@ class CoverSheetTest extends BookTestCase
         $this->assertStringContainsString('<div class="cover-sheet__surname">MARTIN</div>', $html);
         $this->assertStringContainsString('https://example.test/genealogy_person/' . $this->uid('I1') . '</a>', $html);
         $this->assertStringContainsString('src="data:image/png;base64,', $html);
-        $this->assertStringContainsString('<a href="https://example.test/genealogy_document/records/MartinLouis-ActeNaissance-I1.pdf">Acte de naissance', $html);
+        $this->assertStringContainsString('<a href="https://example.test/genealogy_document/Records/MartinLouis-ActeNaissance-I1.pdf">Acte de naissance', $html);
         $this->assertStringContainsString('<div class="cover-sheet__reference">I1</div>', $html);
         $this->assertStringContainsString('Claire BERNARD', $html);
         $this->assertStringContainsString('-I1.pdf · page {page} / {pages} · généré le 31/01/2026 14:05 UTC par', TestTwig::coverSheet($this->entityManager)->pdf($this->person($tree, 'I1'), $tree));

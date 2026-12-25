@@ -16,7 +16,7 @@ use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
-// The documents search field showing the documents found under it as the member types, in one folder or in all of them; the form still leads to the page given without JavaScript
+// The documents search field showing the documents found under it as the member types, in one folder and those under it or in all of them; the form still leads to the page given without JavaScript
 #[AsLiveComponent(name: 'c975LGenealogy:DocumentSearch', template: '@c975LGenealogy/components/DocumentSearch.html.twig')]
 class DocumentSearchComponent
 {
@@ -32,7 +32,7 @@ class DocumentSearchComponent
     #[LiveProp]
     public string $action = '';
 
-    // The folder searched, all of them when null
+    // The folder searched with those under it, all of them when null
     #[LiveProp]
     public ?string $folder = null;
 
