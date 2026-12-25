@@ -17,6 +17,7 @@ use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\HistoryAction;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
@@ -104,22 +105,20 @@ class TreeHistory implements TreeStateInterface
     /** @return list<array{day: \DateTimeImmutable, exact: bool, added: array<string, string>, present: list<string>, changed: array<string, string>, removed: array<string, string>, media: int}> */
     public function days(?int $limit = null): array
     {
-        $query = $this->entityManager->createQueryBuilder()
-            ->select('h')->from(HistoryEntry::class, 'h')
-            ->where('h.kind != :transcription')->setParameter('transcription', HistoryEntry::TRANSCRIPTION)
+        $query = $this->entries()->addSelect('h.day', 'h.exact')
             ->orderBy('h.day', \SortDirection::Descending)->addOrderBy('h.exact', \SortDirection::Descending)->addOrderBy('h.id');
         $since = null !== $limit ? $this->since($limit) : null;
         if (null !== $since) {
             $query->andWhere('h.day >= :since')->setParameter('since', $since, Types::DATE_IMMUTABLE);
         }
-        /** @var list<HistoryEntry> $entries */
-        $entries = $query->getQuery()->getResult();
+        /** @var list<array{uid: string, kind: string, detail: ?string, action: HistoryAction, oldValue: ?list<string>, newValue: ?list<string>, day: \DateTimeImmutable, exact: bool}> $entries */
+        $entries = $query->getQuery()->getArrayResult();
         $spouses = $this->spouses($since);
 
         $days = [];
         foreach ($entries as $entry) {
-            $key = self::dayKey($entry->getDay(), $entry->isExact());
-            $days[$key] ??= ['day' => $entry->getDay(), 'exact' => $entry->isExact(), 'added' => [], 'changed' => [], 'removed' => [], 'media' => []];
+            $key = self::dayKey($entry['day'], $entry['exact']);
+            $days[$key] ??= ['day' => $entry['day'], 'exact' => $entry['exact'], 'added' => [], 'changed' => [], 'removed' => [], 'media' => []];
             self::count($days[$key], $entry, $spouses);
         }
 
@@ -139,6 +138,14 @@ class TreeHistory implements TreeStateInterface
         ], $days);
     }
 
+    // The entries of the history as the columns count() reads, the transcriptions left out: an import writes too many of them to be read as entities
+    private function entries(): QueryBuilder
+    {
+        return $this->entityManager->createQueryBuilder()
+            ->select('h.uid', 'h.kind', 'h.detail', 'h.action', 'h.oldValue', 'h.newValue')->from(HistoryEntry::class, 'h')
+            ->where('h.kind != :transcription')->setParameter('transcription', HistoryEntry::TRANSCRIPTION);
+    }
+
     // The earliest of the latest $limit days of the history, so that the older entries are not read
     private function since(int $limit): ?\DateTimeImmutable
     {
@@ -156,20 +163,21 @@ class TreeHistory implements TreeStateInterface
     // An entry counted in its day: a person arriving or leaving by the name it was written with, a photo or a document added once, anything else changing the sheet of its person, or of both spouses for a union, a union or a media record arriving or leaving being no person
     /**
      * @param array{day: \DateTimeImmutable, exact: bool, added: array<string, string>, changed: array<string, true>, removed: array<string, string>, media: array<string, true>} $day
+     * @param array{uid: string, kind: string, detail: ?string, action: HistoryAction, oldValue: ?list<string>, newValue: ?list<string>, ...}                                     $entry
      * @param array<string, list<string>>                                                                                                                                         $spouses
      */
-    private static function count(array &$day, HistoryEntry $entry, array $spouses): void
+    private static function count(array &$day, array $entry, array $spouses): void
     {
-        $uid = $entry->getUid();
-        $person = !isset($spouses[$uid]) && !(HistoryEntry::RECORD === $entry->getKind() && \in_array($entry->getDetail(), ['FAM', 'OBJE'], true));
-        if ($person && HistoryEntry::RECORD === $entry->getKind() && HistoryAction::Changed !== $entry->getAction()) {
-            $added = HistoryAction::Added === $entry->getAction();
-            $day[$added ? 'added' : 'removed'][$uid] = (string) (($added ? $entry->getNewValue() : $entry->getOldValue())[0] ?? $uid);
+        $uid = $entry['uid'];
+        $person = !isset($spouses[$uid]) && !(HistoryEntry::RECORD === $entry['kind'] && \in_array($entry['detail'], ['FAM', 'OBJE'], true));
+        if ($person && HistoryEntry::RECORD === $entry['kind'] && HistoryAction::Changed !== $entry['action']) {
+            $added = HistoryAction::Added === $entry['action'];
+            $day[$added ? 'added' : 'removed'][$uid] = (string) (($added ? $entry['newValue'] : $entry['oldValue'])[0] ?? $uid);
 
             return;
         }
-        if (HistoryEntry::MEDIA === $entry->getKind() && HistoryAction::Added === $entry->getAction()) {
-            $day['media'][(string) $entry->getDetail()] = true;
+        if (HistoryEntry::MEDIA === $entry['kind'] && HistoryAction::Added === $entry['action']) {
+            $day['media'][(string) $entry['detail']] = true;
         }
         foreach ($person ? [$uid] : $spouses[$uid] ?? [] as $changed) {
             $day['changed'][$changed] = true;
@@ -237,12 +245,8 @@ class TreeHistory implements TreeStateInterface
     /** @return list<string> */
     public function changedAfter(int $after): array
     {
-        /** @var list<HistoryEntry> $entries */
-        $entries = $this->entityManager->createQueryBuilder()
-            ->select('h')->from(HistoryEntry::class, 'h')
-            ->where('h.id > :after AND h.kind != :transcription')
-            ->setParameter('after', $after)->setParameter('transcription', HistoryEntry::TRANSCRIPTION)
-            ->getQuery()->getResult();
+        /** @var list<array{uid: string, kind: string, detail: ?string, action: HistoryAction, oldValue: ?list<string>, newValue: ?list<string>}> $entries */
+        $entries = $this->entries()->andWhere('h.id > :after')->setParameter('after', $after)->getQuery()->getArrayResult();
         $spouses = $this->spouses(null, $after);
 
         $day = ['day' => new \DateTimeImmutable('today'), 'exact' => true, 'added' => [], 'changed' => [], 'removed' => [], 'media' => []];

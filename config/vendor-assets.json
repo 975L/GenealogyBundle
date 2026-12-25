@@ -1,7 +1,7 @@
 [
     {
         "name": "3d-force-graph",
-        "version": "1.81.7",
+        "version": "1.81.9",
         "scope": "runtime",
         "license": "MIT",
         "home": "https://github.com/vasturiano/3d-force-graph",

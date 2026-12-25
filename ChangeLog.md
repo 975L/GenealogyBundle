@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.32.6
+
+History of the tree read lighter, 3d-force-graph 1.81.9
+
+- History of the whole tree and people changed by an import read as columns instead of entities (25/12/2026)
+- 3d-force-graph 1.81.9 (25/12/2026)
+
 ## v1.32.5
 
 Agenda and history shown whole, steps to subscribe on each device

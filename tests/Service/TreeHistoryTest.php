@@ -150,7 +150,10 @@ class TreeHistoryTest extends TestCase
         $this->entityManager->persist(new HistoryEntry('O6', HistoryEntry::RECORD, 'OBJE', HistoryAction::Added, null, ['item-2'], new \DateTimeImmutable('2031-01-01')));
         $this->entityManager->flush();
 
+        // Read as columns, no entry kept as an entity
+        $this->entityManager->clear();
         $days = $this->history()->days(2);
+        $this->assertArrayNotHasKey(HistoryEntry::class, $this->entityManager->getUnitOfWork()->getIdentityMap());
         $this->assertCount(2, $days);
         $this->assertSame(['2030-01-01', true], [$days[0]['day']->format('Y-m-d'), $days[0]['exact']]);
         $this->assertSame([$this->uid('I3') => 'after'], $days[0]['added']);
