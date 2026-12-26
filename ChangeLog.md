@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.33.3
+
+CI no longer failing on an outage of Codacy
+
+- CI: upload of the coverage to Codacy no longer blocking (26/12/2026)
+
 ## v1.33.2
 
 Titles inside the sections aligned to the left
