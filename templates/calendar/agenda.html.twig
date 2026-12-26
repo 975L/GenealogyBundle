@@ -76,7 +76,7 @@
                     <div class="genealogy-agenda__devices">
                         {% for name, steps in {'iPhone, iPad': 'label.genealogy_agenda_apple', 'Android, Google': 'label.genealogy_agenda_google', Outlook: 'label.genealogy_agenda_outlook', Mac: 'label.genealogy_agenda_mac', Thunderbird: 'label.genealogy_agenda_thunderbird'} %}
                             <div>
-                                <h3>{{ name }}</h3>
+                                <h3 class="genealogy-people__title">{{ name }}</h3>
                                 <ol>
                                     {% for step in steps|trans|split(' | ') %}
                                         <li>{{ step }}</li>

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.33.2
+
+Titles inside the sections aligned to the left
+
+- Surnames, places, agenda and document: the titles inside a section start on the left, as those of the sheets (26/12/2026)
+
 ## v1.33.1
 
 Events of a day behind the signs of the sheet

@@ -10,7 +10,7 @@
             <div class="section-wrap">
                 {{ include('@c975LGenealogy/directory/_letters.html.twig', {letters: letters|keys}) }}
                 {% for letter, surnames in letters %}
-                    <h3 id="lettre-{{ letter }}">{{ letter }}</h3>
+                    <h3 class="genealogy-people__title" id="lettre-{{ letter }}">{{ letter }}</h3>
                     <ul class="genealogy-surnames__list">
                         {% for item in surnames %}
                             <li><a href="{{ path('genealogy_surname', {surname: item.surname}) }}">{{ item.surname }}</a> <span class="genealogy-people__years">{{ item.count }}</span></li>

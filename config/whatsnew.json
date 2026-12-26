@@ -11,6 +11,11 @@
                 "en": "Genealogy: on the map of the ancestors, each generation is now folded on one line with its number of ancestors. Click on it to see the names and places.",
                 "fr": "Généalogie : sur la carte des ancêtres, chaque génération tient maintenant sur une ligne, avec son nombre d'ancêtres. Cliquez dessus pour voir les noms et les lieux.",
                 "es": "Genealogía: en el mapa de los antepasados, cada generación ocupa ahora una sola línea, con su número de antepasados. Haga clic en ella para ver los nombres y los lugares."
+            },
+            {
+                "en": "Genealogy: on the surnames, places, calendar and document pages, the titles inside a section are now aligned to the left, as on a person's page.",
+                "fr": "Généalogie : dans les pages des noms, des lieux, de l'agenda et des documents, les titres à l'intérieur d'une section sont maintenant alignés à gauche, comme sur une fiche.",
+                "es": "Genealogía: en las páginas de apellidos, lugares, agenda y documentos, los títulos dentro de una sección están ahora alineados a la izquierda, como en una ficha."
             }
         ]
     },

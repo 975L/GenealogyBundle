@@ -13,7 +13,7 @@
                 {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_places_all'|trans, eyebrow: ''}) }}
                 {{ include('@c975LGenealogy/directory/_letters.html.twig', {letters: letters|keys}) }}
                 {% for letter, items in letters %}
-                    <h3 id="lettre-{{ letter }}">{{ letter }}</h3>
+                    <h3 class="genealogy-people__title" id="lettre-{{ letter }}">{{ letter }}</h3>
                     <ul class="genealogy-places__list">
                         {% for item in items %}
                             <li><a href="{{ path('genealogy_place', {id: item.place.id}) }}">{{ item.place.name }}</a> <span class="genealogy-people__years">{{ item.events }}</span></li>
