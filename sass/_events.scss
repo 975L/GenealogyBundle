@@ -88,3 +88,21 @@
     top: 0.1em;
 }
 
+// The events of a day: room between them, their place on a line of its own and links seen at a glance
+.genealogy-events .genealogy-event {
+    margin-bottom: 1em;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    a {
+        font-weight: bold;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+}
+
+.genealogy-event__where {
+    display: block;
+}

@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-26",
+        "description": [
+            {
+                "en": "Genealogy: in the family calendar, a day now shows each event with the same icon as a person's page, the name and dates, then the place and the number of years. The links to the sheets are easier to see.",
+                "fr": "Généalogie : dans l'agenda de la famille, un jour montre maintenant chaque événement avec la même icône que la fiche, le nom et les dates, puis le lieu et le nombre d'années. Les liens vers les fiches se voient mieux.",
+                "es": "Genealogía: en la agenda de la familia, un día muestra ahora cada evento con el mismo icono que la ficha, el nombre y las fechas, y después el lugar y el número de años. Los enlaces a las fichas se ven mejor."
+            },
+            {
+                "en": "Genealogy: on the map of the ancestors, each generation is now folded on one line with its number of ancestors. Click on it to see the names and places.",
+                "fr": "Généalogie : sur la carte des ancêtres, chaque génération tient maintenant sur une ligne, avec son nombre d'ancêtres. Cliquez dessus pour voir les noms et les lieux.",
+                "es": "Genealogía: en el mapa de los antepasados, cada generación ocupa ahora una sola línea, con su número de antepasados. Haga clic en ella para ver los nombres y los lugares."
+            }
+        ]
+    },
+    {
         "date": "2026-12-25",
         "description": [
             {

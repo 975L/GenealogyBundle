@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Entity\Fact;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Entity\Place;
 use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Enum\HistoryAction;
 use c975L\GenealogyBundle\Gedcom\GedcomDate;
@@ -213,7 +214,7 @@ class MembersPagesTest extends TestCase
 
         $this->assertStringContainsString('Le même jour, un 3 avril', $html);
         $this->assertStringContainsString('href="/genealogy_person/' . $other->getUid() . '"', $html);
-        $this->assertStringContainsString('(1950)', $html);
+        $this->assertStringContainsString('<span class="genealogy-event__where">1950</span>', $html);
         $this->assertSame(1, substr_count($html, 'id="meme-jour"'));
         // The other way round
         $theirs = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $other, 'circle' => new FamilyCircle($this->entityManager)->of($other), 'facts' => []]);
@@ -454,6 +455,10 @@ class MembersPagesTest extends TestCase
         // Each place marked in the colour and number of its closest generation, each generation titled in its colour
         $this->assertStringContainsString('/genealogy_ancestor_pin/2', $html);
         $this->assertStringContainsString('genealogy-generation--3" id="generation-3"', $html);
+        // Each generation folded on a line telling how many ancestors are known
+        $this->assertSame(3, substr_count($html, '<details class="genealogy-ancestor-map__generation'));
+        $this->assertStringNotContainsString('<details open', $html);
+        $this->assertStringContainsString('2 connus sur 2', $html);
         $this->assertStringNotContainsString('style=', $html);
         $this->assertStringContainsString('id="generation-4"', $html);
         $this->assertStringNotContainsString('id="generation-1"', $html);
@@ -533,6 +538,23 @@ class MembersPagesTest extends TestCase
         $this->assertStringNotContainsString('S\'abonner', $render(null));
         $this->assertStringNotContainsString('id="jour"', $month);
         $this->assertSame(1, substr_count($render(null, $today->modify('+2 days')), '<div id="jour" class="genealogy-agenda__day genealogy-agenda__day--chosen'));
+    }
+
+    // A line of a day: the sign's name for a screen reader, the place then the years since, the year told only where the dates of the people do not
+    public function testTheEventsOfADay(): void
+    {
+        $birth = new Event('BIRT')->setDate(GedcomDate::parse('3 APR 1950'))->setPlace(new Place('Lyon'));
+        $marriage = new Event('MARR')->setDate(GedcomDate::parse('3 APR 1975'));
+        new Person('I778')->setName('Item', 'BIRTH')->replaceEvents([$birth]);
+        $lines = fn (Event $event, int $year): string => (string) preg_replace('/\s+/', ' ', $this->twig->render('@c975LGenealogy/calendar/_events.html.twig', ['events' => [$event], 'year' => $year]));
+
+        $told = $lines($birth, 2026);
+        $this->assertStringContainsString('<ul class="genealogy-life__events genealogy-events">', $told);
+        $this->assertStringContainsString('<span class="sr-only">Naissance</span>', $told);
+        $this->assertStringContainsString('I778</span>', $told);
+        $this->assertStringContainsString('<span class="genealogy-event__where">Lyon (il y a 76 ans)</span>', $told);
+        $this->assertStringContainsString('Lyon (1950)</span>', $lines($birth, 1950));
+        $this->assertStringContainsString('<span class="genealogy-event__where">1975, il y a 51 ans</span>', $lines($marriage, 2026));
     }
 
     // Today's block is drawn for members only, and not at all on a day without any event

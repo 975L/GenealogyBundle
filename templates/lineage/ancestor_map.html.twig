@@ -6,8 +6,8 @@
 {% block content %}
     {# The page's sections parted by the tight step a member's own pages read with (UiBundle's blocks--tight) #}
     <div class="blocks blocks--tight">
-        {# Depends on the tree alone: cached per person and language, dropped by the next import (see TreeCacheInvalidator) #}
-        {% cache 'genealogy_ancestor_map_' ~ person.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+        {# Depends on the tree alone: cached per person and language, dropped by the next import (see TreeCacheInvalidator), the version in the key raised when the markup changes #}
+        {% cache 'genealogy_ancestor_map_v2_' ~ person.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
             {% set ancestry = genealogy_ancestor_places(person.xref) %}
             <section class="block-section genealogy-ancestor-map">
                 <div class="section-wrap">
@@ -25,25 +25,31 @@
                 icon: path('genealogy_ancestor_pin', {generation: item.generations|first}),
             }) %}
             {{ include('@c975LUi/components/Map/Map.html.twig', {points: points, title: 'chart.ancestor_map_places'|trans, height: 'large', list: 'select', zoom: 6}) }}
-            {# Each generation in the colour of its markers, by a class since the sites' policy refuses style attributes (see AncestorPlaces::COLORS) #}
-            {% for generation in ancestry.generations|filter(generation => generation.generation > 1) %}
-                <section class="block-section genealogy-ancestor-map__generation genealogy-generation--{{ generation.tone }}" id="generation-{{ generation.generation }}">
+            {# Each generation folded on a line, in the colour of its markers by a class since the sites' policy refuses style attributes (see AncestorPlaces::COLORS) #}
+            {% set generations = ancestry.generations|filter(generation => generation.generation > 1) %}
+            {% if generations is not empty %}
+                <section class="block-section">
                     <div class="section-wrap">
-                        {# The head UiBundle's sections share, the marker of the generation before its title as the legend of the map #}
-                        <div class="section-head">
-                            <h2 class="section-title"><img class="genealogy-ancestor-map__pin" src="{{ path('genealogy_ancestor_pin', {generation: generation.generation}) }}" alt="" width="24" height="24"> {{ 'chart.reliability_generation_title'|trans({'%generation%': generation.generation}) }}</h2>
-                        </div>
-                        <ul class="genealogy-people__list">
-                            {% for ancestor in generation.ancestors %}
-                                <li>
-                                    {{ component('c975LGenealogy:Person:Name', {person: ancestor.person}) }}
-                                    · {% if ancestor.place %}<a href="{{ path('genealogy_place', {id: ancestor.place.id}) }}">{{ ancestor.place.name }}</a>{% else %}{{ 'chart.ancestor_map_unknown'|trans }}{% endif %}
-                                </li>
-                            {% endfor %}
-                        </ul>
+                        {% for generation in generations %}
+                            <details class="genealogy-ancestor-map__generation genealogy-generation--{{ generation.tone }}" id="generation-{{ generation.generation }}">
+                                {# The marker of the generation before its title, as the legend of the map #}
+                                <summary>
+                                    <h2 class="genealogy-ancestor-map__title"><img class="genealogy-ancestor-map__pin" src="{{ path('genealogy_ancestor_pin', {generation: generation.generation}) }}" alt="" width="24" height="24"> {{ 'chart.reliability_generation_title'|trans({'%generation%': generation.generation}) }}</h2>
+                                    <span>{{ 'chart.reliability_generation_count'|trans({'%known%': generation.ancestors|length, '%possible%': 2 ** (generation.generation - 1)}) }}</span>
+                                </summary>
+                                <ul class="genealogy-people__list">
+                                    {% for ancestor in generation.ancestors %}
+                                        <li>
+                                            {{ component('c975LGenealogy:Person:Name', {person: ancestor.person}) }}
+                                            · {% if ancestor.place %}<a href="{{ path('genealogy_place', {id: ancestor.place.id}) }}">{{ ancestor.place.name }}</a>{% else %}{{ 'chart.ancestor_map_unknown'|trans }}{% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </details>
+                        {% endfor %}
                     </div>
                 </section>
-            {% endfor %}
+            {% endif %}
         {% endcache %}
     </div>
 {% endblock %}

@@ -58,11 +58,22 @@ $genealogy-generations: #c0392b, #d35400, #b7950b, #27ae60, #16a085, #2e86c1, #7
     }
 }
 
-// The title of a generation on the ancestor map in the colour of its markers, underlined by it to be found again scrolling
-.genealogy-ancestor-map__generation .section-title {
+// A generation on the ancestor map, folded on a line high enough for a finger and underlined in the colour of its markers
+.genealogy-ancestor-map__generation {
+    border-block-end: 2px solid var(--genealogy-generation);
+
+    summary {
+        padding-block: 0.6rem;
+        cursor: pointer;
+    }
+}
+
+// The title of a generation on its folded line, in the colour of its markers
+.genealogy-ancestor-map__title {
+    display: inline;
+    margin: 0 0.5rem 0 0;
+    font-size: 1.2rem;
     color: var(--genealogy-generation);
-    border-block-end: 3px solid var(--genealogy-generation);
-    display: inline-block;
 }
 
 // The marker of a generation beside its title, standing on the line of the text

@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.33.1
+
+Events of a day behind the signs of the sheet
+
+- Agenda, block of the day and « The same day » of a sheet: each event behind the sign of its family, the names with their dates and id, then the place and the years since on a line of its own (26/12/2026)
+- Links to the sheets underlined and in bold in these lists (26/12/2026)
+- Ancestor map: each generation folded on a line with its marker and its number of known ancestors, opened on demand (26/12/2026)
+- Sheet and ancestor map: cached under a new key, shown in their new form as soon as the bundle is updated (26/12/2026)
+- `TreeHistory::changedAfter()`: people who only lost a photo or a document left out, the history still telling of them (26/12/2026)
+
 ## v1.33.0
 
 Media written inside a record, documents at any depth

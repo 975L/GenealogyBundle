@@ -186,6 +186,26 @@ class TreeHistoryTest extends TestCase
         $this->assertSame([], $this->history()->changedAfter($this->history()->lastEntry()));
     }
 
+    // A document taken off a person or a union tells of nobody, one added does, and so does another change of someone who lost one; the days of the history still tell of them all
+    public function testADocumentTakenOffTellsOfNobody(): void
+    {
+        $this->entry('I4', 'name', '2030-01-01');
+        $this->entityManager->flush();
+        $mark = $this->history()->lastEntry();
+
+        $this->entry('I3', HistoryEntry::MEDIA, '2030-01-02', true, HistoryAction::Removed);
+        $this->entry('F1', HistoryEntry::MEDIA, '2030-01-02', true, HistoryAction::Removed);
+        $this->entityManager->flush();
+        $this->assertSame([], $this->history()->changedAfter($mark));
+
+        $this->entry('I8', HistoryEntry::MEDIA, '2030-01-02', true, HistoryAction::Added);
+        $this->entry('I9', HistoryEntry::MEDIA, '2030-01-02', true, HistoryAction::Removed);
+        $this->entry('I9', 'name', '2030-01-02');
+        $this->entityManager->flush();
+        $this->assertEqualsCanonicalizing(['I8', 'I9'], $this->xrefs($this->history()->changedAfter($mark)));
+        $this->assertEqualsCanonicalizing(['I3', 'I6', 'I7', 'I8', 'I9'], $this->xrefs(array_keys($this->history()->days(1)[0]['changed'])));
+    }
+
     // The unions told before the days read change no sheet of them, and a person named by neither part of their name is written "?"
     public function testTheUnionsAndNamesOfTheDaysRead(): void
     {

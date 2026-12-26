@@ -1,12 +1,15 @@
-{# The events given, each with whom it concerns linked to their sheet, the year it happened and how long ago #}
+{# The events given, each behind the sign of its family: whom it concerns linked to their sheet, then its place and how long ago, its year when their dates do not tell it #}
 {% trans_default_domain 'genealogy' %}
-<ul class="genealogy-events">
+<ul class="genealogy-life__events genealogy-events">
     {% for event in events %}
-        <li class="genealogy-event genealogy-event--{{ event.group }} genealogy-event--{{ event.kind|lower|trim('_') }}">
-            {{ ('event.' ~ event.kind)|trans }}
+        {% set ago = event.year and year > event.year ? 'label.genealogy_years_ago'|trans({'%count%': year - event.year}) : '' %}
+        {% set when = [ago and event.kind in ['BIRT', 'DEAT'] ? '' : event.year, ago]|filter(part => part)|join(', ') %}
+        <li class="genealogy-event genealogy-event--{{ event.group }} genealogy-event--{{ event.kind|lower|trim('_') }}" title="{{ ('event.' ~ event.kind)|trans }}">
+            <span class="sr-only">{{ ('event.' ~ event.kind)|trans }}</span>
             {% for person in genealogy_event_people(event) %}{% if not loop.first %} &amp; {% endif %}{{ component('c975LGenealogy:Person:Name', {person: person}) }}{% endfor %}
-            ({{ event.year }}{% if year > event.year %}, {{ 'label.genealogy_years_ago'|trans({'%count%': year - event.year}) }}{% endif %})
-            {% if event.place %}- {{ event.place.name }}{% endif %}
+            {% if event.place or when %}
+                <span class="genealogy-event__where">{{ event.place ? event.place.name ~ (when ? ' (' ~ when ~ ')') : when }}</span>
+            {% endif %}
         </li>
     {% endfor %}
 </ul>

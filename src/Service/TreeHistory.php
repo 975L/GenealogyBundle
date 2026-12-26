@@ -241,12 +241,15 @@ class TreeHistory implements TreeStateInterface
             ->getQuery()->getSingleScalarResult();
     }
 
-    // The people added to the tree, or whose sheet or unions changed, by the entries written after that one, by their uid: those removed left out, a spouse told of by a change of their union
+    // The people added to the tree, or whose sheet or unions changed, by the entries written after that one, by their uid: those removed and those who only lost a photo or a document left out, a spouse told of by a change of their union
     /** @return list<string> */
     public function changedAfter(int $after): array
     {
         /** @var list<array{uid: string, kind: string, detail: ?string, action: HistoryAction, oldValue: ?list<string>, newValue: ?list<string>}> $entries */
-        $entries = $this->entries()->andWhere('h.id > :after')->setParameter('after', $after)->getQuery()->getArrayResult();
+        $entries = $this->entries()
+            ->andWhere('h.id > :after')->setParameter('after', $after)
+            ->andWhere('h.kind != :media OR h.action != :removed')->setParameter('media', HistoryEntry::MEDIA)->setParameter('removed', HistoryAction::Removed)
+            ->getQuery()->getArrayResult();
         $spouses = $this->spouses(null, $after);
 
         $day = ['day' => new \DateTimeImmutable('today'), 'exact' => true, 'added' => [], 'changed' => [], 'removed' => [], 'media' => []];
