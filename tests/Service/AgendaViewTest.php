@@ -26,7 +26,7 @@ class AgendaViewTest extends TestCase
     protected function setUp(): void
     {
         $entityManager = TestEntityManager::withDemoTree();
-        $this->agendaView = new AgendaView(new TreeCalendar($entityManager, TestTwig::urlGenerator(), TestTwig::translator()));
+        $this->agendaView = new AgendaView(new TreeCalendar($entityManager, TestTwig::personUrls(), TestTwig::translator()));
     }
 
     public function testAMonthInWholeWeeks(): void

@@ -12,8 +12,8 @@ namespace c975L\GenealogyBundle\Service;
 
 use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The births, marriages and deaths of the tree as a yearly calendar, for an agenda application to subscribe to: each event of a known day comes back every year, linked to the sheets of whom it concerns
@@ -26,7 +26,7 @@ class TreeCalendar
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
-        private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly PersonUrlProviderInterface $personUrlProvider,
         private readonly TranslatorInterface $translator,
     ) {
     }
@@ -98,7 +98,7 @@ class TreeCalendar
         }
 
         $names = implode(' & ', array_map(static fn ($person): string => $person->getFullName(), $people));
-        $links = array_map(fn ($person): string => $this->urlGenerator->generate('genealogy_person', ['uid' => $person->getUid()], UrlGeneratorInterface::ABSOLUTE_URL), $people);
+        $links = array_map($this->personUrlProvider->url(...), $people);
         // Anchored in a fixed leap year rather than the year it happened: an agenda expanding a yearly rule from 1595 on is slow or refuses it, and the 29th of February still exists there
         $day = sprintf('%04d%02d%02d', self::ANCHOR_YEAR, $event->getMonth(), $event->getDay());
         $next = new \DateTimeImmutable($day)->modify('+1 day')->format('Ymd');

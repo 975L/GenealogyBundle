@@ -252,7 +252,7 @@ final class TestTwig
         $twig->addFunction(new TwigFunction('ui_map_diagnostic', static fn (): bool => false));
         $twig->addFunction(new TwigFunction('genealogy_event_people', TreeCalendar::people(...)));
         // The day a person was born, read in the tree the sheet is drawn from
-        $twig->addFunction(new TwigFunction('genealogy_same_day', static fn (Person $person): array => new CalendarExtension(new TreeCalendar($entityManager ?? throw new \LogicException('No tree given to read the calendar from.'), $urlGenerator, $translator))->sameDay($person)));
+        $twig->addFunction(new TwigFunction('genealogy_same_day', static fn (Person $person): array => new CalendarExtension(new TreeCalendar($entityManager ?? throw new \LogicException('No tree given to read the calendar from.'), self::personUrls(), $translator))->sameDay($person)));
         // The asset() of the site, a path read as it is given
         $twig->addFunction(new TwigFunction('asset', static fn (string $path): string => '/' . $path));
         // UiBundle's Image:Zoom: no file of the site is on disk here, and its boolean props read as the site reads them

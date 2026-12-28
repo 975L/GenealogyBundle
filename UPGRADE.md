@@ -1,5 +1,9 @@
 # Upgrade
 
+## v1.34.0
+
+- `TreeCalendar` takes `PersonUrlProviderInterface` in place of `UrlGeneratorInterface`, autowired: a class extending it, or a definition giving its arguments, passes it instead.
+
 ## v1.30.0
 
 - The columns `notes` of `genealogy_event` and `other_names` of `genealogy_person` are added: generate and run the migration.

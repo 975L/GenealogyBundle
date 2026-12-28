@@ -80,6 +80,6 @@ class CalendarControllerTest extends BookTestCase
 
     private function treeCalendar(): TreeCalendar
     {
-        return new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator());
+        return new TreeCalendar($this->entityManager, TestTwig::personUrls(), TestTwig::translator());
     }
 }

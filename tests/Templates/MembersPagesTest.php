@@ -517,7 +517,7 @@ class MembersPagesTest extends TestCase
     // The agenda as a month calendar, every event of a day shown and told in full in its dialog, and the steps to subscribe on each device
     public function testTheAgenda(): void
     {
-        $agendaView = new AgendaView(new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator()));
+        $agendaView = new AgendaView(new TreeCalendar($this->entityManager, TestTwig::personUrls(), TestTwig::translator()));
         $today = new \DateTimeImmutable('2026-04-03');
         $render = fn (?string $subscription = 'https://example.test/agenda/token-1.ics', ?\DateTimeImmutable $chosen = null): string => $this->twig->render('@c975LGenealogy/calendar/agenda.html.twig', ['agenda' => $agendaView->of($today, $today, $chosen), 'today' => $today, 'subscription' => $subscription]);
 
@@ -560,7 +560,7 @@ class MembersPagesTest extends TestCase
     // Today's block is drawn for members only, and not at all on a day without any event
     public function testTheTodayBlock(): void
     {
-        $calendar = new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator());
+        $calendar = new TreeCalendar($this->entityManager, TestTwig::personUrls(), TestTwig::translator());
         $this->twig->addFunction(new TwigFunction('genealogy_today', static fn (): array => $calendar->of(4, 3)));
         $member = true;
         $this->twig->addFunction(new TwigFunction('is_granted', static function () use (&$member): bool {

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.34.0
+
+Calendar giving the address of the sheets chosen by the application
+
+- Calendar (`.ics`): address of each sheet given by `PersonUrlProviderInterface`, as on the PDFs (28/12/2026)
+- [BC-Break] Constructor of `TreeCalendar` taking `PersonUrlProviderInterface` in place of `UrlGeneratorInterface`, for an application building it itself (28/12/2026)
+
 ## v1.33.3
 
 CI no longer failing on an outage of Codacy

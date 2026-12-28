@@ -10,6 +10,8 @@
 
 namespace c975L\GenealogyBundle\Tests\Service;
 
+use c975L\GenealogyBundle\Entity\Person;
+use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Service\TreeCalendar;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
@@ -21,7 +23,7 @@ class TreeCalendarTest extends BookTestCase
 {
     public function testTheEventsComeBackEveryYear(): void
     {
-        $ics = new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator())->ics();
+        $ics = new TreeCalendar($this->entityManager, TestTwig::personUrls(), TestTwig::translator())->ics();
         $unfolded = str_replace("\r\n ", '', $ics);
 
         $this->assertStringStartsWith("BEGIN:VCALENDAR\r\n", $ics);
@@ -39,10 +41,22 @@ class TreeCalendarTest extends BookTestCase
         }
     }
 
+    // The addresses are those of the application once it gives its own
+    public function testTheAddressesAreThoseOfTheApplication(): void
+    {
+        $personUrlProvider = $this->createStub(PersonUrlProviderInterface::class);
+        $personUrlProvider->method('url')->willReturnCallback(static fn (Person $person): string => 'https://example.test/' . $person->getXref());
+
+        $ics = new TreeCalendar($this->entityManager, $personUrlProvider, TestTwig::translator())->ics();
+
+        $this->assertStringContainsString('DESCRIPTION:https://example.test/I6\\nhttps://example.test/I7', str_replace("\r\n ", '', $ics));
+        $this->assertStringNotContainsString('genealogy_person', $ics);
+    }
+
     // A month or a day of the year picked out, the years in order, and the couple of a marriage both named
     public function testAMonthAndADay(): void
     {
-        $calendar = new TreeCalendar($this->entityManager, TestTwig::urlGenerator(), TestTwig::translator());
+        $calendar = new TreeCalendar($this->entityManager, TestTwig::personUrls(), TestTwig::translator());
 
         $april = $calendar->of(4);
         $this->assertNotEmpty($april);
