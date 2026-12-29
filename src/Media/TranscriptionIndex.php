@@ -60,16 +60,17 @@ class TranscriptionIndex implements TreeStateInterface
         return $this->notes()[$base] ?? null;
     }
 
-    // The first citation carrying a file as its scan, by its path without extension, with the source it cites, null for none
+    // The first citation carrying a file as its scan, by its path without extension, with the source it cites, one tied by the name of the file alone (EventRecords) only when no other names a source; null for none
     /** @return array{citation: array<string, mixed>, source: ?Source}|null */
     public function citationOf(string $base): ?array
     {
         $this->notes();
         $xref = array_find_key($this->cited(), fn (array $citations, string $xref): bool => '' !== ($this->paths[$xref] ?? '') && $base === self::base($this->paths[$xref]));
-        $citation = null !== $xref ? $this->cited()[$xref][0] : null;
-        if (null === $citation) {
+        if (null === $xref) {
             return null;
         }
+        $citations = $this->cited()[$xref];
+        $citation = array_find($citations, static fn (array $citation): bool => '' !== ($citation['source'] ?? '')) ?? $citations[0];
         $source = \is_string($citation['source'] ?? null) ? $this->entityManager->getRepository(Source::class)->findOneBy(['xref' => $citation['source']]) : null;
 
         return ['citation' => $citation, 'source' => $source];
@@ -118,7 +119,7 @@ class TranscriptionIndex implements TreeStateInterface
         return $notes;
     }
 
-    // The citations carrying a scan, by the id of that scan, in the order they are read
+    // The citations carrying a scan, by the id of that scan, in the order they are read, those it only comes after another scan of last
     /** @return array<string, list<array<string, mixed>>> */
     private function cited(): array
     {
@@ -126,6 +127,7 @@ class TranscriptionIndex implements TreeStateInterface
             return $this->cited;
         }
         $cited = [];
+        $others = [];
         foreach (self::CITED as $class) {
             /** @var list<array{citations: ?list<array<string, mixed>>}> $rows */
             $rows = $this->entityManager->createQueryBuilder()->select('r.citations')->from($class, 'r')->where('r.citations LIKE :media')->setParameter('media', '%"media":"%')->getQuery()->getArrayResult();
@@ -134,8 +136,14 @@ class TranscriptionIndex implements TreeStateInterface
                     if (\is_string($citation['media'] ?? null)) {
                         $cited[$citation['media']][] = $citation;
                     }
+                    foreach ($citation['otherMedia'] ?? [] as $xref) {
+                        $others[$xref][] = $citation;
+                    }
                 }
             }
+        }
+        foreach ($others as $xref => $citations) {
+            $cited[$xref] = [...$cited[$xref] ?? [], ...$citations];
         }
 
         return $this->cited = $cited;

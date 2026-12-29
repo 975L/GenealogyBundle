@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-29",
+        "description": [
+            {
+                "en": "Genealogy: when one record is attached to several files, such as the baptism of twins, its transcription now shows on each of them, once the tree is imported again.",
+                "fr": "Généalogie : quand un même acte est rattaché à plusieurs fichiers, comme le baptême de jumeaux, sa transcription s'affiche maintenant sur chacun d'eux, dès le prochain import de l'arbre.",
+                "es": "Genealogía: cuando una misma acta está vinculada a varios archivos, como el bautismo de unos gemelos, su transcripción se muestra ahora en cada uno de ellos, tras la próxima importación del árbol."
+            }
+        ]
+    },
+    {
         "date": "2026-12-26",
         "description": [
             {

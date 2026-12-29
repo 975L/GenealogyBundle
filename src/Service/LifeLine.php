@@ -16,7 +16,7 @@ use c975L\GenealogyBundle\Entity\Person;
 
 // The life of a person told in the order it was lived: their own events, those of their unions, the births of their children and the deaths of their parents, spouses and children while they lived, each with the sources it is read in
 /**
- * @phpstan-type Citation array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool, media?: ?string}
+ * @phpstan-type Citation array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool, media?: ?string, otherMedia?: list<string>}
  * @phpstan-type Line array{event: Event, tie: ?string, people: list<Person>, citations: list<Citation>}
  * @phpstan-type Unions list<array{spouse: ?Person, family: Family}>
  */

@@ -41,6 +41,43 @@ class TranscriptionIndexTest extends BookTestCase
         $this->assertSame('item-4', TranscriptionIndex::base('item-4.jpg'));
     }
 
+    // A record shared by two people, each with a scan of their own under one citation: its note goes to both, unless a scan has a citation of its own
+    public function testTheNoteOfACitationCarryingSeveralMedia(): void
+    {
+        foreach (['O1', 'O2', 'O3'] as $rank => $xref) {
+            $this->entityManager->persist(new Media($xref)->setPath('Records/item-' . ($rank + 1) . '.jpg'));
+        }
+        $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1'])?->setCitations([['source' => 'S1', 'page' => 'Act 1', 'note' => 'Shared record', 'media' => 'O1', 'otherMedia' => ['O2', 'O3']]]);
+        $this->entityManager->getRepository(Family::class)->findOneBy(['xref' => 'F1'])?->setCitations([['source' => 'S1', 'page' => 'Act 3', 'note' => 'Own record', 'media' => 'O3']]);
+        $this->entityManager->flush();
+        $index = new TranscriptionIndex($this->entityManager);
+
+        $this->assertSame('Shared record', $index->of('Records/item-1'));
+        $this->assertSame('Shared record', $index->of('Records/item-2'));
+        $this->assertSame('Act 1', $index->citationOf('Records/item-2')['citation']['page'] ?? null);
+        $this->assertSame('Own record', $index->of('Records/item-3'));
+        $this->assertSame('Act 3', $index->citationOf('Records/item-3')['citation']['page'] ?? null);
+    }
+
+    // A second scan also tied to its event by its name, with no source: the reference of the shared citation is given, not that one
+    public function testTheSourcedCitationIsPreferred(): void
+    {
+        foreach (['O1' => 'item-1', 'O2' => 'item-2', 'O3' => 'item-3'] as $xref => $name) {
+            $this->entityManager->persist(new Media($xref)->setPath('Records/' . $name . '.jpg'));
+        }
+        $this->entityManager->getRepository(Person::class)->findOneBy(['xref' => 'I1'])?->setCitations([
+            ['source' => '', 'page' => 'Birth record', 'note' => null, 'media' => 'O2'],
+            ['source' => '', 'page' => 'Death record', 'note' => null, 'media' => 'O3'],
+            ['source' => 'S1', 'page' => 'Act 1', 'note' => 'Shared record', 'media' => 'O1', 'otherMedia' => ['O2']],
+        ]);
+        $this->entityManager->flush();
+        $index = new TranscriptionIndex($this->entityManager);
+
+        $this->assertSame('Act 1', $index->citationOf('Records/item-2')['citation']['page'] ?? null);
+        $this->assertSame('Shared record', $index->of('Records/item-2'));
+        $this->assertSame('Death record', $index->citationOf('Records/item-3')['citation']['page'] ?? null);
+    }
+
     // The citation carrying the media of a record, with its source, for the page of the act to hold its whole reference
     public function testTheCitationOfARecord(): void
     {

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.34.1
+
+Transcription of a shared record given to each of its scans
+
+- Citation carrying several scans: its transcription and reference given to each of them, no longer to the first alone, from the next import on (29/12/2026)
+
 ## v1.34.0
 
 Calendar giving the address of the sheets chosen by the application

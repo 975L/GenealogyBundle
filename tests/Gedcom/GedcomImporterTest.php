@@ -302,6 +302,19 @@ class GedcomImporterTest extends TestCase
         return $path;
     }
 
+    // Every scan of a citation is kept, the first as its media and the others apart, each once
+    public function testACitationCarryingSeveralMedia(): void
+    {
+        $path = $this->temporary(str_replace("3 OBJE @O0002@\n", "3 OBJE @O0002@\n3 OBJE @O0001@\n3 OBJE @O0002@\n", (string) file_get_contents($this->fixture())));
+        $this->importer->import($path);
+        unlink($path);
+        $this->entityManager->clear();
+
+        $citation = $this->person('I0001')?->getEvent('BIRT')?->getCitations()[0] ?? [];
+        $this->assertSame('O0002', $citation['media'] ?? null);
+        $this->assertSame(['O0001'], $citation['otherMedia'] ?? null);
+    }
+
     // The sources and what cites them, the scan of a cited record among the person's media, the links kept to http(s) and the associations by id
     public function testSourcesCitationsLinksAndAssociations(): void
     {

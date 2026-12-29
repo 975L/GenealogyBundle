@@ -89,7 +89,7 @@ class BookDocuments
     /**
      * @param list<Family> $families
      *
-     * @return list<array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool, media?: ?string}>
+     * @return list<array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool, media?: ?string, otherMedia?: list<string>}>
      */
     private function citations(Person $person, array $families): array
     {
