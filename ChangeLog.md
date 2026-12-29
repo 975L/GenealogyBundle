@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.34.2
+
+3d-force-graph 1.82.0
+
+- 3d-force-graph 1.82.0 (29/12/2026)
+
 ## v1.34.1
 
 Transcription of a shared record given to each of its scans
