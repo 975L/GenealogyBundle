@@ -299,6 +299,12 @@ class MembersPagesTest extends TestCase
         $this->assertSame($sorted, $order);
         $this->assertSame(1, substr_count($html, '<time class="genealogy-generated__date"'));
         $this->assertStringContainsString('>Créé : 08/12/2026</time>', $html);
+
+        // Each PDF opens in its own tab, the pages of the site staying in this one
+        $charts = substr_count($html, 'data-genealogy-chart>') + substr_count($html, 'data-genealogy-chart ');
+        $this->assertGreaterThan(0, $charts);
+        $this->assertSame($charts, substr_count($html, 'data-genealogy-chart target="_blank" rel="noopener"'));
+        $this->assertSame($charts, substr_count($html, 'target="_blank"'));
     }
 
     // Sources cited, website links without referrer, unknown source keeping its page, scan citations linking to the act page

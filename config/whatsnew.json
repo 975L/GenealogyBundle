@@ -6,6 +6,11 @@
                 "en": "Genealogy: the folders holding the tree's media and exports can now be changed by a super administrator only.",
                 "fr": "Généalogie : les dossiers des médias et des exports de l'arbre ne peuvent plus être modifiés que par un super administrateur.",
                 "es": "Genealogía: las carpetas de los archivos y de las exportaciones del árbol solo puede cambiarlas ahora un superadministrador."
+            },
+            {
+                "en": "Genealogy: each PDF of a person's page now opens in a new tab, the page staying open behind it.",
+                "fr": "Généalogie : chaque PDF de la fiche d'une personne s'ouvre maintenant dans un nouvel onglet, la fiche restant ouverte derrière.",
+                "es": "Genealogía: cada PDF de la ficha de una persona se abre ahora en una pestaña nueva, y la ficha queda abierta detrás."
             }
         ]
     },

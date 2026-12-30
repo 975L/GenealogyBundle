@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.35.1
+
+PDF of a person opened in a new tab
+
+- Person page: the PDFs of the documents open in a new tab, the page staying open behind (30/12/2026)
+
 ## v1.35.0
 
 Wheel on A4 sheets following a former print, only the changed ones redrawn

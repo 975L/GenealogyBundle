@@ -13,17 +13,19 @@ const archive = document.querySelector('[data-genealogy-archive]');
 // A PDF drawn since the page was rendered no longer says that a click draws it
 const drawn = (link) => link.querySelector('[data-genealogy-undrawn]')?.remove();
 
-// The ring shown while the browser waits for the PDF, cleared when the page comes back from the history
+// The ring shown while the PDF opens in its tab, cleared when the visitor comes back to the page, from that tab or from the history
 list?.addEventListener('click', (event) => {
     const link = event.target.closest('[data-genealogy-chart]');
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
         link.setAttribute('aria-busy', 'true');
     }
 });
-window.addEventListener('pageshow', () => list?.querySelectorAll('[aria-busy]').forEach((link) => {
+const settle = () => list?.querySelectorAll('[aria-busy]').forEach((link) => {
     link.removeAttribute('aria-busy');
     drawn(link);
-}));
+});
+window.addEventListener('pageshow', settle);
+document.addEventListener('visibilitychange', () => document.hidden || settle());
 
 // Each PDF of the list asked for without its body, which draws and keeps it, then the zip gathering them all at once
 archive?.querySelector('a').addEventListener('click', async (event) => {
