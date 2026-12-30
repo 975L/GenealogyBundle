@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.36.0
+
+Implexes of the ancestors told by their couples of relatives
+
+- Implexes PDF: the couples of ancestors already related, with their tie, common ancestors and lines, each name linked to its sheet, in place of the list of repeated ancestors (30/12/2026)
+- `AncestorImplexes`: `unions`, the couples the implexes come from, also given by `genealogy_ancestor_implexes` over MCP (30/12/2026)
+- `Kinship`: `ties()` and `blood()`, the ties by blood of two people, the closest first (30/12/2026)
+- `ImportChecks`: the people of the pairs waiting for an answer read in one query (30/12/2026)
+
 ## v1.35.1
 
 PDF of a person opened in a new tab

@@ -138,6 +138,14 @@
                 <source>chart.implexes_births</source>
                 <target>Nacimientos</target>
             </trans-unit>
+            <trans-unit id="wrA.Z6w">
+                <source>chart.implexes_child</source>
+                <target>En la generación %generation%, su descendiente:</target>
+            </trans-unit>
+            <trans-unit id="cOVSjFh">
+                <source>chart.implexes_common</source>
+                <target>Antepasado común|Antepasados comunes</target>
+            </trans-unit>
             <trans-unit id="kW3hxx9">
                 <source>chart.implexes_completeness</source>
                 <target>Completitud</target>
@@ -146,9 +154,13 @@
                 <source>chart.implexes_distinct</source>
                 <target>Distintos</target>
             </trans-unit>
+            <trans-unit id="Za.4U.I">
+                <source>chart.implexes_generations</source>
+                <target>Lo que se ha encontrado, generación por generación</target>
+            </trans-unit>
             <trans-unit id="yAeCb6x">
                 <source>chart.implexes_intro</source>
-                <target>Cada uno tiene 2 padres, 4 abuelos, 8 bisabuelos, y así sucesivamente. Cuando dos antepasados de %name% ya estaban emparentados, un mismo antepasado ocupa varios números Sosa: es el implexo, que frena el crecimiento del número real de antepasados.</target>
+                <target>Cada uno tiene 2 padres, 4 abuelos, 8 bisabuelos, y así sucesivamente. Cuando dos antepasados de %name% ya emparentados tuvieron un hijo, sus antepasados comunes cuentan varias veces en el árbol: es el implexo, que frena el crecimiento del número real de antepasados.</target>
             </trans-unit>
             <trans-unit id="B1opYFT">
                 <source>chart.implexes_legend_distinct</source>
@@ -156,7 +168,7 @@
             </trans-unit>
             <trans-unit id="ZiDINdW">
                 <source>chart.implexes_legend_known</source>
-                <target>Números Sosa conocidos</target>
+                <target>Lugares conocidos en el árbol</target>
             </trans-unit>
             <trans-unit id="gnrs0e_">
                 <source>chart.implexes_legend_possible</source>
@@ -172,15 +184,15 @@
             </trans-unit>
             <trans-unit id="jQJE8K8">
                 <source>chart.implexes_none</source>
-                <target>Ningún antepasado ocupa varios números Sosa.</target>
-            </trans-unit>
-            <trans-unit id="ozGrEW.">
-                <source>chart.implexes_numbers</source>
-                <target>generación %generation%, números %numbers%</target>
+                <target>Ninguna pareja de antepasados estaba ya emparentada.</target>
             </trans-unit>
             <trans-unit id="Iax3EIm">
                 <source>chart.implexes_open</source>
                 <target>Implexos</target>
+            </trans-unit>
+            <trans-unit id="nsPLof9">
+                <source>chart.implexes_other_tie</source>
+                <target>También están emparentados por otra rama:</target>
             </trans-unit>
             <trans-unit id="h89BYSS">
                 <source>chart.implexes_possible</source>
@@ -192,15 +204,23 @@
             </trans-unit>
             <trans-unit id="sk6ac0U">
                 <source>chart.implexes_repeats</source>
-                <target>Antepasados presentes varias veces (%count%)</target>
+                <target>Este antepasado común es el único presente varias veces en el árbol.|Con sus propios ascendientes, que se repiten tras ellos, %count% antepasados están presentes varias veces en el árbol.</target>
             </trans-unit>
             <trans-unit id="JLCu0wK">
                 <source>chart.implexes_summary</source>
-                <target>%distinct% antepasados distintos para %known% números Sosa conocidos, es decir un implexo del %rate% %.</target>
+                <target>%distinct% antepasados distintos para %known% lugares conocidos en el árbol, es decir un implexo del %rate% %.</target>
             </trans-unit>
             <trans-unit id="e1J92Q0">
                 <source>chart.implexes_title</source>
                 <target>Los implexos de los antepasados de %name%</target>
+            </trans-unit>
+            <trans-unit id="cndO3SC">
+                <source>chart.implexes_unions</source>
+                <target>La pareja emparentada (%count%)|Las parejas emparentadas (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JfV2PGY">
+                <source>chart.implexes_unions_help</source>
+                <target>Todos los implexos vienen de estas parejas. El antepasado común está arriba, la pareja abajo, y cada columna baja de padres a hijos.</target>
             </trans-unit>
             <trans-unit id="vv_DZk7">
                 <source>chart.kinship_ancestor_f</source>

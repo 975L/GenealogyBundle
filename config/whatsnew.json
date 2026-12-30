@@ -11,6 +11,11 @@
                 "en": "Genealogy: each PDF of a person's page now opens in a new tab, the page staying open behind it.",
                 "fr": "Généalogie : chaque PDF de la fiche d'une personne s'ouvre maintenant dans un nouvel onglet, la fiche restant ouverte derrière.",
                 "es": "Genealogía: cada PDF de la ficha de una persona se abre ahora en una pestaña nueva, y la ficha queda abierta detrás."
+            },
+            {
+                "en": "Genealogy: the implexes PDF of a person now shows which couples of ancestors were already related, with their common ancestors and a link to each person's page, instead of a long list of names.",
+                "fr": "Généalogie : le PDF des implexes d'une personne montre maintenant quels couples d'ancêtres étaient déjà apparentés, avec leurs ancêtres communs et un lien vers la fiche de chacun, au lieu d'une longue liste de noms.",
+                "es": "Genealogía: el PDF de los implexos de una persona muestra ahora qué parejas de antepasados ya estaban emparentadas, con sus antepasados comunes y un enlace a la ficha de cada uno, en lugar de una larga lista de nombres."
             }
         ]
     },

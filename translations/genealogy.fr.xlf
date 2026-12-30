@@ -138,6 +138,14 @@
                 <source>chart.implexes_births</source>
                 <target>Naissances</target>
             </trans-unit>
+            <trans-unit id="wrA.Z6w">
+                <source>chart.implexes_child</source>
+                <target>À la génération %generation%, leur enfant :</target>
+            </trans-unit>
+            <trans-unit id="cOVSjFh">
+                <source>chart.implexes_common</source>
+                <target>Ancêtre commun|Ancêtres communs</target>
+            </trans-unit>
             <trans-unit id="kW3hxx9">
                 <source>chart.implexes_completeness</source>
                 <target>Complétude</target>
@@ -146,9 +154,13 @@
                 <source>chart.implexes_distinct</source>
                 <target>Différents</target>
             </trans-unit>
+            <trans-unit id="Za.4U.I">
+                <source>chart.implexes_generations</source>
+                <target>Ce qui a été trouvé, génération par génération</target>
+            </trans-unit>
             <trans-unit id="yAeCb6x">
                 <source>chart.implexes_intro</source>
-                <target>Chacun a 2 parents, 4 grands-parents, 8 arrière-grands-parents, et ainsi de suite. Quand deux ancêtres de %name% étaient déjà apparentés, un même ancêtre occupe plusieurs numéros Sosa : c'est l'implexe, qui freine la croissance du nombre réel d'ancêtres.</target>
+                <target>Chacun a 2 parents, 4 grands-parents, 8 arrière-grands-parents, et ainsi de suite. Quand deux ancêtres de %name% déjà apparentés ont eu un enfant, leurs ancêtres communs comptent plusieurs fois dans son arbre : c'est l'implexe, qui freine la croissance du nombre réel d'ancêtres.</target>
             </trans-unit>
             <trans-unit id="B1opYFT">
                 <source>chart.implexes_legend_distinct</source>
@@ -156,7 +168,7 @@
             </trans-unit>
             <trans-unit id="ZiDINdW">
                 <source>chart.implexes_legend_known</source>
-                <target>Numéros Sosa connus</target>
+                <target>Places connues dans l'arbre</target>
             </trans-unit>
             <trans-unit id="gnrs0e_">
                 <source>chart.implexes_legend_possible</source>
@@ -172,15 +184,15 @@
             </trans-unit>
             <trans-unit id="jQJE8K8">
                 <source>chart.implexes_none</source>
-                <target>Aucun ancêtre n'occupe plusieurs numéros Sosa.</target>
-            </trans-unit>
-            <trans-unit id="ozGrEW.">
-                <source>chart.implexes_numbers</source>
-                <target>génération %generation%, numéros %numbers%</target>
+                <target>Aucun couple d'ancêtres n'était déjà apparenté.</target>
             </trans-unit>
             <trans-unit id="Iax3EIm">
                 <source>chart.implexes_open</source>
                 <target>Implexes</target>
+            </trans-unit>
+            <trans-unit id="nsPLof9">
+                <source>chart.implexes_other_tie</source>
+                <target>Ils sont aussi apparentés par une autre branche :</target>
             </trans-unit>
             <trans-unit id="h89BYSS">
                 <source>chart.implexes_possible</source>
@@ -192,15 +204,23 @@
             </trans-unit>
             <trans-unit id="sk6ac0U">
                 <source>chart.implexes_repeats</source>
-                <target>Ancêtres présents plusieurs fois (%count%)</target>
+                <target>Cet ancêtre commun est le seul présent plusieurs fois dans l'arbre.|Avec leurs propres aïeux, qui se répètent à leur suite, %count% ancêtres sont présents plusieurs fois dans l'arbre.</target>
             </trans-unit>
             <trans-unit id="JLCu0wK">
                 <source>chart.implexes_summary</source>
-                <target>%distinct% ancêtres différents pour %known% numéros Sosa connus, soit %rate% % d'implexe.</target>
+                <target>%distinct% ancêtres différents pour %known% places connues dans l'arbre, soit %rate% % d'implexe.</target>
             </trans-unit>
             <trans-unit id="e1J92Q0">
                 <source>chart.implexes_title</source>
                 <target>Les implexes des ancêtres de %name%</target>
+            </trans-unit>
+            <trans-unit id="cndO3SC">
+                <source>chart.implexes_unions</source>
+                <target>Le couple apparenté (%count%)|Les couples apparentés (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JfV2PGY">
+                <source>chart.implexes_unions_help</source>
+                <target>Tous les implexes viennent de ces couples. L'ancêtre commun est en haut, le couple en bas, et chaque colonne descend de parent en enfant.</target>
             </trans-unit>
             <trans-unit id="vv_DZk7">
                 <source>chart.kinship_ancestor_f</source>

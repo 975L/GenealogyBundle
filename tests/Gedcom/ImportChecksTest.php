@@ -193,6 +193,20 @@ class ImportChecksTest extends TestCase
         $this->assertSame([], $this->importChecks->open());
     }
 
+    // Of two pairs waiting, the one whose person is gone since is left out, no person being loaded one by one
+    public function testAPairWhosePersonIsGoneIsLeftOut(): void
+    {
+        $this->importAfter(self::TREE);
+        $this->importAfter(str_replace('Paul /Item/', 'Carl /Third/', self::OTHER));
+        $this->assertCount(2, $this->importChecks->open());
+
+        $this->entityManager->createQuery('DELETE FROM ' . Person::class . ' p WHERE p.uid = :uid')->setParameter('uid', TestEntityManager::uidOf($this->entityManager, 'I1'))->execute();
+        $this->entityManager->clear();
+
+        $this->assertSame(['Carl THIRD'], array_column($this->importChecks->open(), 'name'));
+        $this->assertArrayNotHasKey(Person::class, $this->entityManager->getUnitOfWork()->getIdentityMap());
+    }
+
     // A pair unknown, an answer unknown or given twice are refused
     public function testWrongAnswersAreRefused(): void
     {

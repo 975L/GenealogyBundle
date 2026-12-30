@@ -85,7 +85,7 @@ class ChartController extends AbstractController
         return $this->stored($kind . ChartStore::SHEETS, $uid);
     }
 
-    // ANCESTOR IMPLEXES - how far the ancestors of a person fold onto themselves, generation after generation, and the ancestors holding several Sosa numbers, each leading to their sheet
+    // ANCESTOR IMPLEXES - how far the ancestors of a person fold onto themselves, generation after generation, and the couples of relatives it comes from, each name leading to its sheet
     #[Route(
         '/ancetres/{uid}/implexes',
         name: 'genealogy_ancestor_implexes',

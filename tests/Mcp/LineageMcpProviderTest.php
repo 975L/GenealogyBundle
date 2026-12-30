@@ -99,6 +99,18 @@ class LineageMcpProviderTest extends TestCase
         $this->assertSame(['name' => 'Annecy, France', 'latitude' => 45.8992, 'longitude' => 6.1294, 'generations' => [2, 3, 4], 'ancestors' => 3], $ancestry['places'][2]);
     }
 
+    // A couple related by two branches: the further tie given beside the closest, with its own ancestors and lines
+    public function testTheFurtherTiesOfACouple(): void
+    {
+        $this->entityManager = $this->kinshipTree('double-cousins.ged');
+        $ties = $this->provider()->implexesOfAncestors('I1')['unions'][1]['other_ties'];
+
+        $this->assertCount(1, $ties);
+        $this->assertSame(['I16', 'I17'], array_column($ties[0]['common_ancestors'], 'xref'));
+        $this->assertSame(['I6', 'I9', 'I14'], array_column($ties[0]['person_line'], 'xref'));
+        $this->assertSame(['I7', 'I10', 'I15'], array_column($ties[0]['other_line'], 'xref'));
+    }
+
     // The implexes of the ancestors, the ancestor reached twice by id and name with their Sosa numbers
     public function testTheImplexesOfTheAncestors(): void
     {
@@ -109,6 +121,11 @@ class LineageMcpProviderTest extends TestCase
         $this->assertSame(['uid' => TestEntityManager::uidOf($this->entityManager, 'I2'), 'xref' => 'I2', 'name' => 'Item TWO', 'generation' => 3, 'sosa' => [5, 7]], $implexes['repeats'][0]);
         $this->assertSame(25.0, $implexes['generations'][2]['implex']);
         $this->assertSame(14.3, $implexes['implex']);
+        $this->assertSame('I8', $implexes['unions'][0]['child']['xref']);
+        $this->assertSame('half_sibling', $implexes['unions'][0]['relation']);
+        $this->assertSame(['I6', 'I4'], [$implexes['unions'][0]['person']['xref'], $implexes['unions'][0]['other']['xref']]);
+        $this->assertSame(['I2'], array_column($implexes['unions'][0]['common_ancestors'], 'xref'));
+        $this->assertSame([], $implexes['unions'][0]['other_ties']);
         $this->expectException(ToolCallException::class);
         $this->provider()->implexesOfAncestors('I999');
     }

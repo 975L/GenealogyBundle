@@ -13,6 +13,7 @@ namespace c975L\GenealogyBundle\Tests\Service;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\Kinship;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
+use c975L\GenealogyBundle\Tests\Fixtures\TestEntityManager;
 use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -101,6 +102,37 @@ class KinshipTest extends TestCase
         $this->assertFalse($kinship['half']);
         $this->assertSame(['I1', 'I2'], self::xrefs($kinship['ancestors']));
         $this->assertSame(['I8', 'I4'], self::xrefs($kinship['otherLine']));
+    }
+
+    // Cousins by both sides: each tie with its own lines, the closest first, the parents of a common ancestor never told as one more
+    public function testEveryTieOfTwoPeople(): void
+    {
+        $entityManager = $this->kinshipTree('double-cousins.ged');
+        $people = array_map(static fn (string $xref): Person => TestEntityManager::person($entityManager, $xref), ['I6', 'I7', 'I2', 'I3', 'I13']);
+
+        $this->assertSame([['I12', 'I13'], ['I16', 'I17']], array_map(static fn (array $tie): array => self::xrefs($tie['ancestors']), Kinship::ties($people[0], $people[1])));
+        $this->assertSame([['I6', 'I7']], array_map(static fn (array $tie): array => self::xrefs($tie['ancestors']), Kinship::ties($people[2], $people[3])));
+        $this->assertSame([], Kinship::ties($people[4], TestEntityManager::person($entityManager, 'I17')));
+    }
+
+    // Two people whose sixteen couples of ancestors five generations up are the same, each by lines of its own: the ties told stop at the maximum
+    public function testTheTiesToldAreBounded(): void
+    {
+        $gedcom = "0 HEAD\n";
+        foreach (['A', 'B'] as $side) {
+            for ($number = 1; $number < 32; ++$number) {
+                $gedcom .= \sprintf("0 @%s%d@ INDI\n1 FAMC @%s%d@\n", $side, $number, $number < 16 ? 'F' . $side : 'F', $number);
+            }
+            for ($number = 1; $number < 16; ++$number) {
+                $gedcom .= \sprintf("0 @F%1\$s%2\$d@ FAM\n1 HUSB @%1\$s%3\$d@\n1 WIFE @%1\$s%4\$d@\n1 CHIL @%1\$s%2\$d@\n", $side, $number, 2 * $number, 2 * $number + 1);
+            }
+        }
+        for ($number = 16; $number < 32; ++$number) {
+            $gedcom .= \sprintf("0 @C%1\$d@ INDI\n0 @D%1\$d@ INDI\n0 @F%1\$d@ FAM\n1 HUSB @C%1\$d@\n1 WIFE @D%1\$d@\n1 CHIL @A%1\$d@\n1 CHIL @B%1\$d@\n", $number);
+        }
+        $entityManager = TestEntityManager::withTree($gedcom . "0 TRLR\n");
+
+        $this->assertCount(Kinship::MAX_TIES, Kinship::ties(TestEntityManager::person($entityManager, 'A1'), TestEntityManager::person($entityManager, 'B1')));
     }
 
     public function testAnAncestorHasNoLineOfTheirOwn(): void

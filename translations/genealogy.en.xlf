@@ -138,6 +138,14 @@
                 <source>chart.implexes_births</source>
                 <target>Births</target>
             </trans-unit>
+            <trans-unit id="wrA.Z6w">
+                <source>chart.implexes_child</source>
+                <target>At generation %generation%, their child:</target>
+            </trans-unit>
+            <trans-unit id="cOVSjFh">
+                <source>chart.implexes_common</source>
+                <target>Common ancestor|Common ancestors</target>
+            </trans-unit>
             <trans-unit id="kW3hxx9">
                 <source>chart.implexes_completeness</source>
                 <target>Completeness</target>
@@ -146,9 +154,13 @@
                 <source>chart.implexes_distinct</source>
                 <target>Different</target>
             </trans-unit>
+            <trans-unit id="Za.4U.I">
+                <source>chart.implexes_generations</source>
+                <target>What was found, generation by generation</target>
+            </trans-unit>
             <trans-unit id="yAeCb6x">
                 <source>chart.implexes_intro</source>
-                <target>Everyone has 2 parents, 4 grandparents, 8 great-grandparents, and so on. When two ancestors of %name% were already related, one ancestor holds several Sosa numbers: this is the implex, which slows down the growth of the real number of ancestors.</target>
+                <target>Everyone has 2 parents, 4 grandparents, 8 great-grandparents, and so on. When two ancestors of %name% already related had a child, their common ancestors count several times in the tree: this is the implex, which slows down the growth of the real number of ancestors.</target>
             </trans-unit>
             <trans-unit id="B1opYFT">
                 <source>chart.implexes_legend_distinct</source>
@@ -156,7 +168,7 @@
             </trans-unit>
             <trans-unit id="ZiDINdW">
                 <source>chart.implexes_legend_known</source>
-                <target>Sosa numbers known</target>
+                <target>Places known in the tree</target>
             </trans-unit>
             <trans-unit id="gnrs0e_">
                 <source>chart.implexes_legend_possible</source>
@@ -172,15 +184,15 @@
             </trans-unit>
             <trans-unit id="jQJE8K8">
                 <source>chart.implexes_none</source>
-                <target>No ancestor holds several Sosa numbers.</target>
-            </trans-unit>
-            <trans-unit id="ozGrEW.">
-                <source>chart.implexes_numbers</source>
-                <target>generation %generation%, numbers %numbers%</target>
+                <target>No couple of ancestors was already related.</target>
             </trans-unit>
             <trans-unit id="Iax3EIm">
                 <source>chart.implexes_open</source>
                 <target>Implexes</target>
+            </trans-unit>
+            <trans-unit id="nsPLof9">
+                <source>chart.implexes_other_tie</source>
+                <target>They are also related through another branch:</target>
             </trans-unit>
             <trans-unit id="h89BYSS">
                 <source>chart.implexes_possible</source>
@@ -192,15 +204,23 @@
             </trans-unit>
             <trans-unit id="sk6ac0U">
                 <source>chart.implexes_repeats</source>
-                <target>Ancestors found several times (%count%)</target>
+                <target>This common ancestor is the only one found several times in the tree.|With their own forebears, repeated after them, %count% ancestors are found several times in the tree.</target>
             </trans-unit>
             <trans-unit id="JLCu0wK">
                 <source>chart.implexes_summary</source>
-                <target>%distinct% different ancestors for %known% Sosa numbers known, an implex of %rate% %.</target>
+                <target>%distinct% different ancestors for %known% places known in the tree, an implex of %rate% %.</target>
             </trans-unit>
             <trans-unit id="e1J92Q0">
                 <source>chart.implexes_title</source>
                 <target>The implexes of the ancestors of %name%</target>
+            </trans-unit>
+            <trans-unit id="cndO3SC">
+                <source>chart.implexes_unions</source>
+                <target>The related couple (%count%)|The related couples (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JfV2PGY">
+                <source>chart.implexes_unions_help</source>
+                <target>Every implex comes from these couples. The common ancestor is at the top, the couple at the bottom, and each column goes down from parent to child.</target>
             </trans-unit>
             <trans-unit id="vv_DZk7">
                 <source>chart.kinship_ancestor_f</source>

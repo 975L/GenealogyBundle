@@ -1,4 +1,4 @@
-{# A4 PDF by AncestorImplexesPdf of ancestor folding: curve, legend, generation table and multiple Sosa ancestors, names linked #}
+{# A4 PDF by AncestorImplexesPdf of ancestor folding: curve, legend, generation table and couples of relatives, names linked #}
 {% trans_default_domain 'genealogy' %}
 <!doctype html>
 <html lang="{{ app.request.locale ?? 'fr' }}">
@@ -15,7 +15,7 @@
         p { margin: 0 0 6pt; }
         a { color: #0a2d6b; }
         table { border-collapse: collapse; width: 100%; }
-        th, td { border-bottom: 1px solid #ccd; padding: 3pt 5pt; text-align: right; vertical-align: top; }
+        th, td { border: 0 solid #ccd; border-bottom-width: 1px; padding: 3pt 5pt; text-align: right; vertical-align: top; }
         th:first-child, td:first-child { text-align: left; }
         .implexes-curve { width: 100%; height: auto; margin: 6pt 0; }
         .implexes-legend { margin: 0 0 8pt; padding: 0; list-style: none; font-size: 8.5pt; }
@@ -24,7 +24,14 @@
         .implexes-legend--known span { background: #b9d6be; }
         .implexes-legend--distinct span { background: #2f6b3a; }
         .implexes-legend--rate span { height: 0; border-top: 2pt solid #c77d12; vertical-align: 2pt; }
-        .implexes-repeats { padding-left: 14pt; }
+        .implexes-union { margin: 0 0 12pt; page-break-inside: avoid; }
+        h3 { font-size: 11pt; color: #0a2d6b; margin: 0 0 3pt; }
+        .implexes-union p { margin: 0 0 3pt; }
+        .implexes-lines { margin: 4pt 0 6pt; table-layout: fixed; page-break-inside: avoid; }
+        .implexes-lines .implexes-lines__rows td { width: 50%; padding: 2pt 4pt; border-width: 0; background: none; text-align: center; }
+        .implexes-lines .implexes-lines__ancestors td { padding: 4pt; border-width: 1pt 0; font-weight: bold; }
+        .implexes-lines .implexes-lines__couple td { border-width: 1pt 0; font-weight: bold; }
+        .implexes-lines .genealogy-people__years { font-weight: normal; }
         .genealogy-people__years { color: #555; font-size: 9pt; }
         {% block style %}{% endblock %}
     </style>
@@ -40,6 +47,7 @@
             <li class="implexes-legend--{{ key }}"><span></span>{{ label|trans }}</li>
         {% endfor %}
     </ul>
+    <h2>{{ 'chart.implexes_generations'|trans }}</h2>
     <p>{{ 'chart.implexes_summary'|trans({'%distinct%': implexes.distinct|format_number, '%known%': implexes.known|format_number, '%rate%': implexes.implex|format_number({fraction_digit: 1})}) }}</p>
     <table>
         <thead>
@@ -68,16 +76,27 @@
         </tbody>
     </table>
 
-    {# The ancestors holding several numbers, each leading to their sheet: the PDF is read away from the site, its links absolute #}
-    <h2>{{ 'chart.implexes_repeats'|trans({'%count%': implexes.repeats|length}) }}</h2>
-    {% if implexes.repeats is empty %}
+    {# The couples of relatives, every name leading to its sheet: the PDF is read away from the site, its links absolute #}
+    {% if implexes.unions is empty %}
         <p>{{ 'chart.implexes_none'|trans }}</p>
     {% else %}
-        <ul class="implexes-repeats">
-            {% for repeat in implexes.repeats %}
-                <li>{{ component('c975LGenealogy:Person:Name', {person: repeat.person, href: url('genealogy_person', {uid: repeat.person.uid})}) }} · {{ 'chart.implexes_numbers'|trans({'%generation%': repeat.generation, '%numbers%': repeat.numbers|join(', ')}) }}</li>
-            {% endfor %}
-        </ul>
+        <h2>{{ 'chart.implexes_unions'|trans({'%count%': implexes.unions|length}) }}</h2>
+        <p>{{ 'chart.implexes_unions_help'|trans }}</p>
+        {% for union in implexes.unions %}
+            {% set kinship = union.kinship %}
+            {% set dates = genealogy_union_dates(union.child.parentFamily) %}
+            <div class="implexes-union">
+                <h3>{{ kinship.person.fullName }} × {{ kinship.other.fullName }}{% if dates %} <span class="genealogy-people__years">{{ dates }}</span>{% endif %}</h3>
+                {{ include('@c975LGenealogy/lineage/_tie.html.twig', {names: {'%person%': kinship.person.fullName, '%other%': kinship.other.fullName}}) }}
+                <p>{{ 'chart.implexes_child'|trans({'%generation%': union.generation}) }} {{ component('c975LGenealogy:Person:Name', {person: union.child, href: url('genealogy_person', {uid: union.child.uid})}) }}</p>
+                {{ include('@c975LGenealogy/lineage/_implex_lines.html.twig', {tie: kinship, person: kinship.person, other: kinship.other}) }}
+                {% for tie in union.others %}
+                    <p>{{ 'chart.implexes_other_tie'|trans }}</p>
+                    {{ include('@c975LGenealogy/lineage/_implex_lines.html.twig', {person: kinship.person, other: kinship.other}) }}
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <p>{{ 'chart.implexes_repeats'|trans({'%count%': implexes.repeats|length}) }}</p>
     {% endif %}
 </body>
 </html>

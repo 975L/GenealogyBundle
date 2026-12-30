@@ -17,6 +17,9 @@ use Doctrine\ORM\EntityManagerInterface;
 // Blood kinship through closest common ancestors: generations, lines, tie name, civil degree, half; spouses or unrelated
 class Kinship implements TreeStateInterface
 {
+    // Ties told of two people at most, a forged tree tying them by thousands of lines
+    public const int MAX_TIES = 10;
+
     // The ties named, each with a translation key per sex of the person ("chart.kinship_<tie>_<m|f|u>"), beside "self" and "none" told by a sentence of their own
     public const array RELATIONS = [
         'spouse',
@@ -64,18 +67,31 @@ class Kinship implements TreeStateInterface
             return ['relation' => 'self'] + $tie;
         }
 
-        $common = self::closest(self::ascend($person), self::ascend($other));
-        if (null === $common) {
+        $ties = self::ties($person, $other);
+        if ([] === $ties) {
             $spouses = array_filter($tree->unions($person), static fn (array $union): bool => $union['spouse'] === $other);
 
             return ['relation' => [] === $spouses ? 'none' : 'spouse'] + $tie;
         }
 
+        return self::blood($person, $other, $ties[0]);
+    }
+
+    // The blood tie of a person to another through the common ancestors of one of their ties, the closest naming it
+    /**
+     * @param array{up: int, down: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>} $common
+     *
+     * @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, half: bool, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}
+     */
+    public static function blood(Person $person, Person $other, array $common): array
+    {
         [$up, $down] = [$common['up'], $common['down']];
         $half = self::isHalf($common);
         [$relation, $parameters] = self::name($up, $down, $half);
 
         return [
+            'person' => $person,
+            'other' => $other,
             'relation' => $relation,
             'parameters' => $parameters,
             'degree' => $up + $down,
@@ -84,7 +100,39 @@ class Kinship implements TreeStateInterface
             'ancestors' => $common['ancestors'],
             'personLine' => $common['personLine'],
             'otherLine' => $common['otherLine'],
-        ] + $tie;
+        ];
+    }
+
+    // The ties by blood of two people, closest first and MAX_TIES at most: common ancestors by the shortest line of each, those whose lines meet at a closer one left out
+    /** @return list<array{up: int, down: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}> */
+    public static function ties(Person $person, Person $other): array
+    {
+        [$mine, $theirs] = [self::ascend($person), self::ascend($other)];
+        $common = array_keys(array_intersect_key($mine, $theirs));
+        usort($common, static fn (int $a, int $b): int => $mine[$a]['depth'] + $theirs[$a]['depth'] <=> $mine[$b]['depth'] + $theirs[$b]['depth']);
+
+        $ties = [];
+        $told = [];
+        foreach ($common as $id) {
+            if (self::MAX_TIES === \count($ties)) {
+                break;
+            }
+            if (isset($told[$id])) {
+                continue;
+            }
+            [$myHead, $theirHead] = [$mine[$id]['via'], $theirs[$id]['via']];
+            [$personLine, $otherLine] = [self::line($mine, $myHead), self::line($theirs, $theirHead)];
+            if ([] !== array_uintersect($personLine, $otherLine, static fn (Person $a, Person $b): int => spl_object_id($a) <=> spl_object_id($b))) {
+                continue;
+            }
+            $ancestors = null === $myHead || null === $theirHead ? [$mine[$id]['person']] : self::shared($mine[$myHead]['person'], $theirs[$theirHead]['person']);
+            foreach ($ancestors as $ancestor) {
+                $told[spl_object_id($ancestor)] = true;
+            }
+            $ties[] = ['up' => $mine[$id]['depth'], 'down' => $theirs[$id]['depth'], 'ancestors' => $ancestors, 'personLine' => $personLine, 'otherLine' => $otherLine];
+        }
+
+        return $ties;
     }
 
     // All ancestors by object id, self included, with fewest generations and via which child, keeping first meeting so cycles end
@@ -104,38 +152,6 @@ class Kinship implements TreeStateInterface
         }
 
         return $reached;
-    }
-
-    // The closest common ancestors, the parents the two children heading the lines share, with the generations each person climbs to them and the two lines down to the people; null when they share none
-    /**
-     * @param array<int, array{person: Person, depth: int, via: ?int}> $mine
-     * @param array<int, array{person: Person, depth: int, via: ?int}> $theirs
-     *
-     * @return array{up: int, down: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}|null
-     */
-    private static function closest(array $mine, array $theirs): ?array
-    {
-        $best = null;
-        foreach (array_intersect_key($mine, $theirs) as $id => $ancestor) {
-            $distance = $ancestor['depth'] + $theirs[$id]['depth'];
-            if (null === $best || $distance < $best[0]) {
-                $best = [$distance, $id];
-            }
-        }
-        if (null === $best) {
-            return null;
-        }
-
-        $first = $best[1];
-        [$myHead, $theirHead] = [$mine[$first]['via'], $theirs[$first]['via']];
-
-        return [
-            'up' => $mine[$first]['depth'],
-            'down' => $theirs[$first]['depth'],
-            'ancestors' => null === $myHead || null === $theirHead ? [$mine[$first]['person']] : self::shared($mine[$myHead]['person'], $theirs[$theirHead]['person']),
-            'personLine' => self::line($mine, $mine[$first]['via']),
-            'otherLine' => self::line($theirs, $theirs[$first]['via']),
-        ];
     }
 
     // The parents two children share, the father first, whichever way each was reached from the people compared

@@ -57,7 +57,7 @@ class LineageMcpProvider implements McpToolProviderInterface
     {
         yield new McpTool('genealogy_kinship', 'Kinship of two people', 'How the person of the first id (uid, or id in the file) is related by blood to the person of the second, through their closest common ancestors: the relation (' . implode(', ', ['self', 'none', ...Kinship::RELATIONS]) . '), read as "the first is the <relation> of the second", with "generations" for a far ancestor, descendant, sibling of an ancestor or descendant of a sibling and "degree" for a cousin beyond the second; the civil degree of kinship, the generations apart of two cousins (removed), the common ancestors, and the two lines from each person up to the child of those ancestors. Spouses with no blood tie are "spouse"; "half" tells a tie through one common ancestor only, by two of their unions.', $this->kinshipOf(...));
         yield new McpTool('genealogy_implexes', 'Unions between relatives', 'The unions of the tree whose spouses were already related by blood (implexes), the lowest civil degree first: the union id, the husband and the wife, the relation read as "the husband is the <relation> of the wife" (same names and figures as genealogy_kinship), whether the tie goes through one common ancestor only by two of their unions (half), the civil degree, the generations apart, the common ancestors and the two lines from each spouse up to the child of those ancestors. Each union has a drawing members open as PDF at /implexes/<union id>.pdf.', $this->implexesOf(...));
-        yield new McpTool('genealogy_ancestor_implexes', 'Implexes of the ancestors', 'How far the ancestors of a person fold onto themselves, an ancestor reached through several lines holding several Sosa numbers: per generation (the person being generation 1) the places of a full tree (possible), the Sosa numbers known, the different people filling them, the completeness and implex rates in percent and the first and last years of birth known; the same figures for the whole tree; and the ancestors holding several numbers, by their first one, with their generation and numbers. Members read it as a PDF at /ancetres/<id>/implexes.', $this->implexesOfAncestors(...));
+        yield new McpTool('genealogy_ancestor_implexes', 'Implexes of the ancestors', 'How far the ancestors of a person fold onto themselves, an ancestor reached through several lines holding several Sosa numbers: per generation (the person being generation 1) the places of a full tree (possible), the Sosa numbers known, the different people filling them, the completeness and implex rates in percent and the first and last years of birth known; the same figures for the whole tree; and the ancestors holding several numbers, by their first one, with their generation and numbers; and the couples of ancestors already related by blood those come from (unions), told as in genealogy_implexes from the nearest, with their child on the line, its generation and their further ties (other_ties, read by the shortest line of each spouse to an ancestor only: one by a longer line may be missing). Members read it as a PDF at /ancetres/<id>/implexes.', $this->implexesOfAncestors(...));
         yield new McpTool('genealogy_ancestor_places', 'Birthplaces of the ancestors', 'Where the ancestors of a person were born, generation after generation (the person being generation 1), each with their Sosa number, birth year and place with its coordinates when known; and the places gathering them with the generations born there, the order of the first ancestor born there.', $this->placesOf(...));
         yield new McpTool('genealogy_statistics', 'Statistics of the tree', 'The figures of the whole tree, computed once per import: how many people, unions and surnames, the first and last years of birth, the average age at death by century of birth, the average age of husbands and wives at marriage and the average number of children per union by century, the unions holding one child only left out as links of a line whose siblings were never searched for (each century named by its first year, with how many were counted), the first names of men and women and the surnames most borne, and the longest lives; a figure only counts the people whose dates make it plausible, a date only bounded ("before 1961") giving no age.', $this->statistics(...));
     }
@@ -88,7 +88,7 @@ class LineageMcpProvider implements McpToolProviderInterface
         });
     }
 
-    // The implexes of the ancestors of a person, the ancestors by id and name
+    // The implexes of the ancestors of a person, the ancestors and the related couples by id and name
     /** @return array<string, mixed> */
     public function implexesOfAncestors(string $xref): array
     {
@@ -99,6 +99,12 @@ class LineageMcpProvider implements McpToolProviderInterface
             ...$implexes,
             'person' => self::identity($implexes['person']),
             'repeats' => array_map(static fn (array $repeat): array => [...self::identity($repeat['person']), 'generation' => $repeat['generation'], 'sosa' => $repeat['numbers']], $implexes['repeats']),
+            'unions' => array_map(static fn (array $union): array => [
+                'child' => self::identity($union['child']),
+                'generation' => $union['generation'],
+                ...self::tie($union['kinship']),
+                'other_ties' => array_map(self::lines(...), $union['others']),
+            ], $implexes['unions']),
         ];
     }
 
@@ -147,9 +153,22 @@ class LineageMcpProvider implements McpToolProviderInterface
             'half' => $kinship['half'],
             'civil_degree' => $kinship['degree'],
             'removed' => $kinship['removed'],
-            'common_ancestors' => array_map(self::identity(...), $kinship['ancestors']),
-            'person_line' => array_map(self::identity(...), $kinship['personLine']),
-            'other_line' => array_map(self::identity(...), $kinship['otherLine']),
+            ...self::lines($kinship),
+        ];
+    }
+
+    // The common ancestors of a tie and the two lines up to their children, by id and name
+    /**
+     * @param array{ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>, ...} $tie
+     *
+     * @return array<string, list<array{uid: string, xref: string, name: string}>>
+     */
+    private static function lines(array $tie): array
+    {
+        return [
+            'common_ancestors' => array_map(self::identity(...), $tie['ancestors']),
+            'person_line' => array_map(self::identity(...), $tie['personLine']),
+            'other_line' => array_map(self::identity(...), $tie['otherLine']),
         ];
     }
 

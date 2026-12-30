@@ -37,10 +37,12 @@ class ImportChecks
     /** @return list<array{log: int, index: int, importedAt: \DateTimeImmutable, kind: string, uid: string, formerUid: string, xref: string, formerXref: string, name: string, formerName: string}> */
     public function open(): array
     {
+        $logs = $this->entityManager->getRepository(ImportLog::class)->findBy([], ['id' => \SortDirection::Descending]);
+        $held = $this->heldUids($logs);
         $open = [];
-        foreach ($this->entityManager->getRepository(ImportLog::class)->findBy([], ['id' => \SortDirection::Descending]) as $log) {
+        foreach ($logs as $log) {
             foreach ($log->getChecks() as $index => $check) {
-                if (null === $check['answer'] && null !== $this->person($check['uid'])) {
+                if (null === $check['answer'] && isset($held[$check['uid']])) {
                     $open[] = ['log' => (int) $log->getId(), 'index' => $index, 'importedAt' => $log->getImportedAt()] + array_diff_key($check, ['since' => 0, 'until' => 0, 'answer' => 0]);
                 }
             }
@@ -137,6 +139,31 @@ class ImportChecks
     {
         $this->entityManager->createQuery('DELETE FROM ' . HistoryEntry::class . ' h WHERE h.uid = :uid AND h.id > :since AND h.id <= :until' . $condition)
             ->setParameters(['uid' => $uid, 'since' => $check['since'], 'until' => $check['until']] + $parameters)->execute();
+    }
+
+    // The uids of the pairs without an answer still held by a person, as keys, read in one query
+    /**
+     * @param list<ImportLog> $logs
+     *
+     * @return array<string, int>
+     */
+    private function heldUids(array $logs): array
+    {
+        $uids = [];
+        foreach ($logs as $log) {
+            foreach ($log->getChecks() as $check) {
+                if (null === $check['answer']) {
+                    $uids[$check['uid']] = $check['uid'];
+                }
+            }
+        }
+        if ([] === $uids) {
+            return [];
+        }
+
+        $held = $this->entityManager->createQuery('SELECT p.uid FROM ' . Person::class . ' p WHERE p.uid IN (:uids)')->setParameter('uids', array_values($uids))->getSingleColumnResult();
+
+        return array_flip($held);
     }
 
     // The person holding the uid, null when nobody does

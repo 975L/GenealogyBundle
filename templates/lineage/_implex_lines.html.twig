@@ -1,0 +1,26 @@
+{# A tie of two spouses as a table: their common ancestors on top, a column per line going down from parent to child, the couple below, names linked by absolute addresses #}
+{% trans_default_domain 'genealogy' %}
+{% set left = tie.personLine|slice(1)|reverse %}
+{% set right = tie.otherLine|slice(1)|reverse %}
+<table class="implexes-lines">
+    <tbody class="implexes-lines__rows">
+        <tr class="implexes-lines__ancestors">
+            <td colspan="2">
+                {{ 'chart.implexes_common'|trans({'%count%': tie.ancestors|length}) }}
+                {% for ancestor in tie.ancestors %}<br>{{ component('c975LGenealogy:Person:Name', {person: ancestor, href: url('genealogy_person', {uid: ancestor.uid})}) }}{% endfor %}
+            </td>
+        </tr>
+        {% for index in (left|length > right|length ? left : right)|keys %}
+            <tr>
+                {% for line in [left, right] %}
+                    <td>{% if line[index] is defined %}{{ component('c975LGenealogy:Person:Name', {person: line[index], href: url('genealogy_person', {uid: line[index].uid})}) }}{% endif %}</td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+        <tr class="implexes-lines__couple">
+            {% for spouse in [person, other] %}
+                <td>{{ component('c975LGenealogy:Person:Name', {person: spouse, href: url('genealogy_person', {uid: spouse.uid})}) }}</td>
+            {% endfor %}
+        </tr>
+    </tbody>
+</table>
