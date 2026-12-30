@@ -26,6 +26,22 @@
                 <source>chart.ancestor_map_unknown</source>
                 <target>place unknown</target>
             </trans-unit>
+            <trans-unit id="yHGNNm6">
+                <source>chart.changes_help_1</source>
+                <target>Only the sheets in red have changed and follow this plan. Print them at actual size (100%, no "fit to page").</target>
+            </trans-unit>
+            <trans-unit id="rcixCvu">
+                <source>chart.changes_help_2</source>
+                <target>Trim each sheet along the solid line, then put it in place of the old one. On a wheel already assembled, trim the grey strips too</target>
+            </trans-unit>
+            <trans-unit id="Tst.uW8">
+                <source>chart.changes_help_3</source>
+                <target>and glue the sheet over the old one, matching the drawing.</target>
+            </trans-unit>
+            <trans-unit id="i6jI7cY">
+                <source>chart.changes_title</source>
+                <target>Sheets to print again: %count%</target>
+            </trans-unit>
             <trans-unit id=".OlrQHo">
                 <source>chart.cover_sheet</source>
                 <target>Cover sheet</target>

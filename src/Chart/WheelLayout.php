@@ -17,9 +17,6 @@ use c975L\GenealogyBundle\Service\EventActs;
 // Ancestor wheel at print size in millimetres, angles following known branches weighted less when far, a hue per grandparent
 final readonly class WheelLayout
 {
-    // How much a generation counts compared to the one below it
-    private const float DECAY = 0.85;
-
     // Smallest text size, about 6 pt once printed
     public const float MIN_FONT = 2.2;
 
@@ -36,27 +33,30 @@ final readonly class WheelLayout
     private const array BORDER_WIDTHS = [2 => 1.6, 3 => 1.0, 4 => 0.5];
 
     /**
-     * @param list<WheelCell>   $cells
-     * @param list<WheelBorder> $borders
-     * @param list<float>       $extent  left, top, right and bottom of what is drawn
+     * @param list<WheelCell>                   $cells
+     * @param list<WheelBorder>                 $borders
+     * @param array{float, float, float, float} $extent  left, top, right and bottom of what is drawn
+     * @param array<int, array{float, float}>   $spans   the first and last angle of each ancestor, by Sosa number
      */
     private function __construct(
         public array $cells,
         public array $borders,
         public array $extent,
+        public array $spans,
     ) {
     }
 
-    // Ancestor wheel with names, ids and translated dates, ticked only where $act gives the record address
+    // Ancestor wheel with names, ids and translated dates, ticked only where $act gives the record address, keeping the angles $printed where it can
     /**
      * @param \Closure(string, array<string, int|string>): string $trans
      * @param (\Closure(Person|Family, string): ?string)|null     $act
+     * @param array<int, array{float, float}>                     $printed
      */
-    public static function of(AncestorTree $tree, \Closure $trans, ?\Closure $act = null): self
+    public static function of(AncestorTree $tree, \Closure $trans, ?\Closure $act = null, array $printed = []): self
     {
         $act ??= static fn (Person | Family $record, string $date): ?string => null;
-        $spans = self::spans($tree, self::weights($tree));
         $radii = self::radii($tree->getGenerations());
+        $spans = WheelSpans::of($tree, $radii, self::MIN_FONT * 0.85 * 1.25, $printed);
         $cells = [];
         foreach ($tree->people as $number => $person) {
             $acts = array_filter([self::BIRTH_TICK => $act($person, 'birth'), self::DEATH_TICK => $act($person, 'death')], static fn (?string $url): bool => null !== $url);
@@ -64,36 +64,7 @@ final readonly class WheelLayout
             $cells[] = self::cell($number, $person, $radii, $spans[$number], $person->getReference(), $dates, $acts);
         }
 
-        return new self($cells, self::borders($tree, $radii, $spans), self::extent($cells));
-    }
-
-    // Each ancestor counts for one, plus their parents' weight lessened by the decay
-    private static function weights(AncestorTree $tree): array
-    {
-        $weights = [];
-        foreach (array_reverse(array_keys($tree->people)) as $number) {
-            $weights[$number] = 1 + self::DECAY * (($weights[2 * $number] ?? 0) + ($weights[2 * $number + 1] ?? 0));
-        }
-
-        return $weights;
-    }
-
-    // Father and mother share their child's angle by weight, the whole wheel starting at the bottom
-    private static function spans(AncestorTree $tree, array $weights): array
-    {
-        $spans = [1 => [-1.5 * M_PI, 0.5 * M_PI]];
-        foreach (array_keys($tree->people) as $number) {
-            if (1 === $number) {
-                continue;
-            }
-            $child = $number >> 1;
-            [$from, $to] = $spans[$child];
-            $father = $weights[2 * $child] ?? 0;
-            $share = ($to - $from) * $father / ($father + ($weights[2 * $child + 1] ?? 0));
-            $spans[$number] = 0 === $number % 2 ? [$from, $from + $share] : [$from + $share, $to];
-        }
-
-        return $spans;
+        return new self($cells, self::borders($tree, $radii, $spans), self::extent($cells), $spans);
     }
 
     // Outer radius of each generation

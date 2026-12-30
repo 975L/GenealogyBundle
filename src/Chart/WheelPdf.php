@@ -41,27 +41,85 @@ class WheelPdf
     // One A4 page when the wheel holds on it, reduced only as much as needed, one page as large as the wheel otherwise
     public function poster(Person $person): string
     {
-        return $this->sheetPrinter->poster($this->wheel(ChartStore::WHEEL, $person), $this->documentName->of(ChartStore::WHEEL, $person));
+        return $this->sheetPrinter->poster($this->wheel(ChartStore::WHEEL, $person)[0], $this->documentName->of(ChartStore::WHEEL, $person));
     }
 
     // Whether the wheel needs several A4 sheets, holding on one page otherwise
     public function needsSheets(Person $person): bool
     {
-        return $this->sheetPrinter->needsSheets($this->wheel(ChartStore::WHEEL, $person));
+        return $this->sheetPrinter->needsSheets($this->wheel(ChartStore::WHEEL, $person)[0]);
     }
 
-    // The assembly plan, then every sheet of the grid; the one A4 page of the poster for a wheel holding on it
-    public function sheets(Person $person): string
+    // The assembly plan, then every sheet of the grid, fitting those of a former print when there is one; the one A4 page of the poster for a wheel holding on it
+    public function sheets(Person $person, ?WheelPrint $former = null): string
     {
-        return $this->sheetPrinter->sheets($this->wheel(ChartStore::WHEEL_SHEETS, $person), $this->documentName->of(ChartStore::WHEEL_SHEETS, $person));
+        [$drawing, $print] = $this->wheel(ChartStore::WHEEL_SHEETS, $person, $former);
+
+        return $this->sheetPrinter->sheets($drawing, $this->documentName->of(ChartStore::WHEEL_SHEETS, $person), null === $former ? null : $print->grid);
     }
 
-    // The wheel drawn around its centre, its title and legend, in the box holding them all, its code leading to the document of the kind given
-    private function wheel(string $kind, Person $person): ChartDrawing
+    // What sheets() prints, for an application to keep and give back as the former print; null for a wheel holding on one A4 page
+    public function print(Person $person, ?WheelPrint $former = null): ?WheelPrint
+    {
+        [$drawing, $print] = $this->wheel(ChartStore::WHEEL_SHEETS, $person, $former);
+
+        return null === $former && !$this->sheetPrinter->needsSheets($drawing) ? null : $print;
+    }
+
+    // The assembly plan, then only the sheets to print again to bring a former print up to date; null when none has changed
+    public function changes(Person $person, WheelPrint $former): ?string
+    {
+        [$drawing, $print] = $this->wheel(ChartStore::WHEEL_SHEETS, $person, $former);
+        $changed = $print->changedSince($former);
+
+        return [] === $changed ? null : $this->sheetPrinter->sheets($drawing, $this->documentName->of(ChartStore::WHEEL_SHEETS, $person), $print->grid, $changed);
+    }
+
+    // The wheel around its centre, its title and legend, in the box holding them all, its code leading to the document of the kind given, and what its sheets hold
+    /** @return array{ChartDrawing, WheelPrint} */
+    private function wheel(string $kind, Person $person, ?WheelPrint $former = null): array
     {
         $tree = AncestorTree::of($person);
-        $layout = WheelLayout::of($tree, $this->trans(...), fn (Person | Family $record, string $date): ?string => $this->eventActs->url($record, $date, true));
+        $layout = WheelLayout::of($tree, $this->trans(...), fn (Person | Family $record, string $date): ?string => $this->eventActs->url($record, $date, true), $former->spans ?? []);
         $canvas = new PdfCanvas($this->printStyle);
+        $smallest = $this->drawSectors($canvas, $tree, $layout);
+
+        // The title over the box, widened when it is wider than the wheel, a small one having only a generation or two
+        $title = $this->trans('chart.title', ['%name%' => $person->getFullName()]);
+        $box = self::box($layout, PdfCanvas::textWidth($title, 12, true) / 2 + self::PADDING, $former);
+        $title = new WheelText($title, 0, $box[1] + 18, 12, 0, true);
+        $canvas->fillColor([0.0, 0.0, 0.0])->text($title->text, $title->x, $title->y, $title->size, 0, true);
+        $legend = [$box[0] + 12, $box[3] - BranchPalette::LEGEND_HEIGHT, $box[2] - $box[0] - 24];
+        $right = $this->legend($canvas, $tree, ...$legend);
+        $bounds = [$box[0], $box[1], max($box[2], $right + self::PADDING), $box[3]];
+        $drawing = new ChartDrawing($canvas, $bounds, $smallest, $this->documentUrlProvider?->of($kind, $person) ?? $this->personUrlProvider->url($person), $person->getReference());
+
+        // The legend told from its drawing in the colours of the bundle, a style chosen since changing no sheet
+        $marks = SheetMarks::of($layout);
+        $marks->text($title);
+        $plain = new PdfCanvas();
+        $this->legend($plain, $tree, ...$legend);
+        if ('' !== $plain->getContent()) {
+            $marks->box($plain->getContent(), $legend[0], $legend[1], $right, $box[3]);
+        }
+        $grid = ($former->grid ?? SheetPrinter::grid($drawing))->covering($bounds);
+
+        return [$drawing, new WheelPrint($layout->spans, $box, $grid, $marks->sheets($grid))];
+    }
+
+    // The box of the wheel, its title and the height of its legend, never smaller than the one of a former print, whose title and legend keep their places
+    /** @return array{float, float, float, float} */
+    private static function box(WheelLayout $layout, float $half, ?WheelPrint $former): array
+    {
+        [$left, $top, $right, $bottom] = $layout->extent;
+        $box = [min($left - self::PADDING, -$half), $top - self::PADDING - self::TITLE, max($right + self::PADDING, $half), $bottom + self::PADDING + BranchPalette::LEGEND_HEIGHT];
+
+        return null === $former ? $box : [min($box[0], $former->box[0]), min($box[1], $former->box[1]), max($box[2], $former->box[2]), max($box[3], $former->box[3])];
+    }
+
+    // The sectors, their texts, ticks and links, then the borders of the branches, returning the smallest text drawn
+    private function drawSectors(PdfCanvas $canvas, AncestorTree $tree, WheelLayout $layout): float
+    {
         $smallest = PHP_FLOAT_MAX;
         foreach ($layout->cells as $cell) {
             $canvas->fillColor($cell->rgb)->strokeColor([0.4, 0.4, 0.4], 0.15)->sector(0, 0, $cell->innerRadius, $cell->outerRadius, $cell->fromAngle, $cell->toAngle);
@@ -88,15 +146,8 @@ class WheelPdf
             }
             $canvas->line($border->fromRadius * cos($border->fromAngle), $border->fromRadius * sin($border->fromAngle), $border->toRadius * cos($border->fromAngle), $border->toRadius * sin($border->fromAngle));
         }
-        // The box widened when the title is wider than the wheel, a small one having only a generation or two
-        [$left, $top, $right, $bottom] = $layout->extent;
-        $title = $this->trans('chart.title', ['%name%' => $person->getFullName()]);
-        $half = PdfCanvas::textWidth($title, 12, true) / 2 + self::PADDING;
-        $bounds = [min($left - self::PADDING, -$half), $top - self::PADDING - self::TITLE, max($right + self::PADDING, $half), $bottom + self::PADDING + BranchPalette::LEGEND_HEIGHT];
-        $canvas->fillColor([0.0, 0.0, 0.0])->text($title, 0, $bounds[1] + 18, 12, 0, true);
-        $bounds[2] = max($bounds[2], $this->legend($canvas, $tree, $bounds[0] + 12, $bounds[3] - BranchPalette::LEGEND_HEIGHT, $bounds[2] - $bounds[0] - 24) + self::PADDING);
 
-        return new ChartDrawing($canvas, $bounds, $smallest, $this->documentUrlProvider?->of($kind, $person) ?? $this->personUrlProvider->url($person), $person->getReference());
+        return $smallest;
     }
 
     // One line per great-grandparent's branch with its hue, returning where the legend ends on the right

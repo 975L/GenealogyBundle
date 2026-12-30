@@ -434,17 +434,20 @@ An introduction of its own goes to the head of the sheet, after the person's hea
 
 ### Look and address of the PDFs
 
-The bundle prints its PDFs in one look and leads their QR codes to the page of the person. An application changes both by aliasing two interfaces, neither having a service in the bundle:
+The bundle prints its PDFs in one look and leads their QR codes to the page of the person. An application changes them by aliasing three interfaces, none having a service in the bundle:
 
 | Interface | What it gives |
 | --- | --- |
 | `Chart\PrintStyleInterface` | `color()`: the colour printed for one of the bundle's on the wheel, the trees and the charts of the unions; `name()`: what tells this style from another, the PDFs kept being drawn again when it changes, empty for the colours of the bundle |
 | `Link\DocumentUrlProviderInterface` | the absolute address each QR code leads to: `of()` for a document of a person, by its kind (`ChartStore::KINDS`), `union()` for the chart of a union of relatives |
+| `Chart\WheelPrintProviderInterface` | `find()`: the print of a person's wheel on A4 sheets the application kept, in a language, or null. The next sheets keep its angles and its grid, so that they fit those already printed, the PDF kept being drawn again when that print changes |
 
 ```php
 #[AsAlias(PrintStyleInterface::class)]
 class PrintStyle implements PrintStyleInterface
 ```
+
+The print to keep is what `WheelPdf::print($person, $former)` returns (`toArray()`, to store as JSON, read back by `WheelPrint::fromArray()`), null for a wheel holding on one A4 page. Once the tree has changed, `WheelPdf::changes($person, $former)` gives the PDF of the only sheets to print again, shown in red on its plan, null when none has changed.
 
 The cover sheet and the implexes of the ancestors are Twig templates (`book/_cover_sheet.html.twig`, `lineage/ancestor_implexes.html.twig`), restyled by overriding them. `book/cover_sheet.html.twig` and `lineage/ancestor_implexes.html.twig` have the blocks `style` (rules added after theirs) and `decoration` (what is drawn behind the page), `book/_cover_sheet.html.twig` the block `head` and, inside it, `url` (the address written under the dates): extend the original (`{% extends '@!c975LGenealogy/book/cover_sheet.html.twig' %}`) and fill the block.
 

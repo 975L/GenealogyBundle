@@ -12,6 +12,9 @@ namespace c975L\GenealogyBundle\Tests\Chart;
 
 use c975L\GenealogyBundle\Chart\ChartStore;
 use c975L\GenealogyBundle\Chart\PersonChart;
+use c975L\GenealogyBundle\Chart\SheetGrid;
+use c975L\GenealogyBundle\Chart\WheelPrint;
+use c975L\GenealogyBundle\Chart\WheelPrintProviderInterface;
 use c975L\GenealogyBundle\Entity\ImportLog;
 use c975L\GenealogyBundle\Tests\Book\BookTestCase;
 use c975L\GenealogyBundle\Tests\Fixtures\KinshipTreeTrait;
@@ -42,6 +45,38 @@ class ChartStoreTest extends BookTestCase
     protected function tearDown(): void
     {
         new Filesystem()->remove($this->folder);
+    }
+
+    // The sheets of the wheel follow the print the application gives for the person, asked in the language read
+    public function testTheSheetsOfTheWheelFollowThePrintKept(): void
+    {
+        $prints = $this->createMock(WheelPrintProviderInterface::class);
+        $prints->expects($this->once())->method('find')->with($this->uid('I1'), TestTwig::translator()->getLocale())->willReturn(null);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $this->folder]), wheelPrints: $prints);
+
+        $store->get(ChartStore::WHEEL, $this->uid('I1'));
+        $this->assertStringStartsWith('%PDF', (string) file_get_contents((string) $store->get(ChartStore::WHEEL_SHEETS, $this->uid('I1'))));
+    }
+
+    // The sheets kept are drawn again once the application gives another print or none, still kept by a purge, the former file removed
+    public function testTheSheetsOfTheWheelAreDrawnAgainWhenThePrintChanges(): void
+    {
+        $grid = static fn (float $left): WheelPrint => new WheelPrint([], [-200, -200, 200, 200], new SheetGrid(210, 297, 180, 260, $left, -200, [0, 1, 2], [0, 1]), []);
+        $prints = $this->createStub(WheelPrintProviderInterface::class);
+        $prints->method('find')->willReturnOnConsecutiveCalls($grid(-200), $grid(-200), $grid(-200), $grid(-210), null);
+        $store = new ChartStore($this->entityManager, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($this->entityManager), TestTwig::coverSheet($this->entityManager), TestTwig::translator(), new TestFolders(['prints' => $this->folder, 'thumbnails' => $this->folder . '/thumbnails']), wheelPrints: $prints);
+
+        $first = (string) $store->get(ChartStore::WHEEL_SHEETS, $this->uid('I1'));
+        $store->purge();
+        $this->assertFileExists($first);
+        $this->assertSame($first, $store->get(ChartStore::WHEEL_SHEETS, $this->uid('I1')));
+        $this->assertSame([ChartStore::WHEEL_SHEETS], array_keys($store->drawn($this->uid('I1'))));
+
+        $second = (string) $store->get(ChartStore::WHEEL_SHEETS, $this->uid('I1'));
+        $this->assertNotSame($first, $second);
+        $this->assertFileDoesNotExist($first);
+        $this->assertStringEndsWith('-' . $store->fingerprint() . '.pdf', (string) $store->get(ChartStore::WHEEL_SHEETS, $this->uid('I1')));
+        $this->assertFileDoesNotExist($second);
     }
 
     public function testAWheelIsKeptUntilTheNextImport(): void

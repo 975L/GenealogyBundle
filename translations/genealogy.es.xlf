@@ -26,6 +26,22 @@
                 <source>chart.ancestor_map_unknown</source>
                 <target>lugar desconocido</target>
             </trans-unit>
+            <trans-unit id="yHGNNm6">
+                <source>chart.changes_help_1</source>
+                <target>Solo las hojas en rojo han cambiado y siguen a este plano. Imprimirlas a tamaño real (100 %, sin «ajustar a la página»).</target>
+            </trans-unit>
+            <trans-unit id="rcixCvu">
+                <source>chart.changes_help_2</source>
+                <target>Recortar cada hoja por la línea continua y ponerla en lugar de la antigua. En una rueda ya montada, recortar también</target>
+            </trans-unit>
+            <trans-unit id="Tst.uW8">
+                <source>chart.changes_help_3</source>
+                <target>las bandas grises y pegar la hoja sobre la antigua, haciendo coincidir el dibujo.</target>
+            </trans-unit>
+            <trans-unit id="i6jI7cY">
+                <source>chart.changes_title</source>
+                <target>Hojas que reimprimir: %count%</target>
+            </trans-unit>
             <trans-unit id=".OlrQHo">
                 <source>chart.cover_sheet</source>
                 <target>Portada</target>

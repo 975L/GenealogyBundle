@@ -96,10 +96,11 @@ class SheetPrinter
         return null === $this->a4($drawing);
     }
 
-    // The assembly plan, then every sheet of the grid, row by row; the one A4 page of the poster for a chart holding on it
-    public function sheets(ChartDrawing $drawing, string $name): string
+    // The assembly plan, then every sheet of the grid, row by row, or only those named; the one A4 page of the poster for a chart holding on it, unless a grid is imposed
+    /** @param list<string>|null $only */
+    public function sheets(ChartDrawing $drawing, string $name, ?SheetGrid $grid = null, ?array $only = null): string
     {
-        if (!$this->needsSheets($drawing)) {
+        if (null === $grid && !$this->needsSheets($drawing)) {
             return $this->poster($drawing, $name);
         }
 
@@ -107,13 +108,11 @@ class SheetPrinter
         $logo = $this->logo($document);
         $form = $document->addForm($drawing->canvas, ...$drawing->bounds);
         $code = $this->code($document, $drawing);
-        $grid = self::grid($drawing->width(), $drawing->height());
-        $this->planPage($document, $logo, $code, $form, $drawing->bounds, $grid, $name);
-        for ($row = 0; $row < $grid['rows']; ++$row) {
-            for ($column = 0; $column < $grid['columns']; ++$column) {
-                $last = $grid['rows'] - 1 === $row && $grid['columns'] - 1 === $column;
-                $this->sheetPage($document, $logo, $last ? $code : null, $form, $drawing, $grid, $column, $row, $name);
-            }
+        $grid ??= self::grid($drawing);
+        $this->planPage($document, $logo, $code, $form, $grid, $name, $only);
+        $places = self::places($grid, $only);
+        foreach ($places as $index => $place) {
+            $this->sheetPage($document, $logo, $grid->isLast(...$place) ? $code : null, $form, $drawing, $grid, $place, [$index + 2, \count($places) + 1], $name);
         }
 
         return $document->output();
@@ -172,9 +171,9 @@ class SheetPrinter
     }
 
     // A4 portrait or landscape, whichever needs fewer sheets, and how many of them across and down
-    /** @return array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} */
-    private static function grid(float $width, float $height): array
+    public static function grid(ChartDrawing $drawing): SheetGrid
     {
+        [$width, $height] = [$drawing->width(), $drawing->height()];
         $best = null;
         foreach ([[210.0, 297.0], [297.0, 210.0]] as [$pageWidth, $pageHeight]) {
             $tileWidth = $pageWidth - self::CUT - self::GLUE - self::BORDER;
@@ -183,17 +182,8 @@ class SheetPrinter
             $rows = (int) ceil($height / $tileHeight);
 
             // The chart centred on the grid, its blank shared on every side
-            $grid = [
-                'pageWidth' => $pageWidth,
-                'pageHeight' => $pageHeight,
-                'tileWidth' => $tileWidth,
-                'tileHeight' => $tileHeight,
-                'columns' => $columns,
-                'rows' => $rows,
-                'offsetX' => ($columns * $tileWidth - $width) / 2,
-                'offsetY' => ($rows * $tileHeight - $height) / 2,
-            ];
-            if (null === $best || $columns * $rows < $best['columns'] * $best['rows']) {
+            $grid = new SheetGrid($pageWidth, $pageHeight, $tileWidth, $tileHeight, $drawing->bounds[0] - ($columns * $tileWidth - $width) / 2, $drawing->bounds[1] - ($rows * $tileHeight - $height) / 2, range(0, $columns - 1), range(0, $rows - 1));
+            if (null === $best || $grid->count() < $best->count()) {
                 $best = $grid;
             }
         }
@@ -203,52 +193,97 @@ class SheetPrinter
 
     // The whole chart in miniature on an A4 portrait page, the grid of sheets over it and how to put them together
     /**
-     * @param array{name: string, ratio: float}|null                                                                                                   $logo
-     * @param array{name: string, url: string, reference: string, width: float, height: float}|null                                                    $code
-     * @param array{float, float, float, float}                                                                                                        $bounds
-     * @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid
+     * @param array{name: string, ratio: float}|null                                                $logo
+     * @param array{name: string, url: string, reference: string, width: float, height: float}|null $code
+     * @param list<string>|null                                                                     $only the sheets printed, shown in red among the others, all of them when null
      */
-    private function planPage(PdfDocument $document, ?array $logo, ?array $code, string $form, array $bounds, array $grid, string $name): void
+    private function planPage(PdfDocument $document, ?array $logo, ?array $code, string $form, SheetGrid $grid, string $name, ?array $only): void
     {
-        $gridWidth = $grid['columns'] * $grid['tileWidth'];
-        $gridHeight = $grid['rows'] * $grid['tileHeight'];
+        $gridWidth = \count($grid->columns) * $grid->tileWidth;
+        $gridHeight = \count($grid->rows) * $grid->tileHeight;
         $scale = min(190 / $gridWidth, (null === $code ? 240 : 240 - $code['height'] - self::referenceLine($code['reference'])) / $gridHeight);
         $left = (210 - $gridWidth * $scale) / 2;
         $top = 44.0;
         $canvas = new PdfCanvas();
-        $canvas->fillColor([0.0, 0.0, 0.0])->text($this->trans('chart.plan_title', ['%columns%' => $grid['columns'], '%rows%' => $grid['rows']]), 105, 16, 7, 0, true);
-        foreach (['chart.plan_help_1', 'chart.plan_help_2', 'chart.plan_help_3'] as $index => $key) {
+        [$title, $help] = null === $only
+            ? ['chart.plan_title', ['chart.plan_help_1', 'chart.plan_help_2', 'chart.plan_help_3']]
+            : ['chart.changes_title', ['chart.changes_help_1', 'chart.changes_help_2', 'chart.changes_help_3']];
+        $canvas->fillColor([0.0, 0.0, 0.0])->text($this->trans($title, ['%columns%' => \count($grid->columns), '%rows%' => \count($grid->rows), '%count%' => \count($only ?? [])]), 105, 16, 7, 0, true);
+        foreach ($help as $index => $key) {
             $canvas->text($this->trans($key), 105, 25 + $index * 5, 3.4);
         }
-        $canvas->save()->transform($scale, 0, 0, $scale, $left + ($grid['offsetX'] - $bounds[0]) * $scale, $top + ($grid['offsetY'] - $bounds[1]) * $scale)->form($form)->restore();
+        $canvas->save()->transform($scale, 0, 0, $scale, $left - $grid->left * $scale, $top - $grid->top * $scale)->form($form)->restore();
+
+        // The sheets left as they are first, their frame never over the one of a sheet to print
+        $places = self::places($grid, $only);
+        $this->planSheets($canvas, $grid, array_udiff(self::places($grid), $places, static fn (array $a, array $b): int => $a <=> $b), [$left, $top, $scale], [0.5, 0.5, 0.5]);
+        if (null !== $only) {
+            $canvas->save()->fillColor([0.8, 0.0, 0.0], true);
+            foreach ($places as [$column, $row]) {
+                $canvas->rectangle($left + $column * $grid->tileWidth * $scale, $top + $row * $grid->tileHeight * $scale, $grid->tileWidth * $scale, $grid->tileHeight * $scale);
+            }
+            $canvas->restore();
+        }
+        $this->planSheets($canvas, $grid, $places, [$left, $top, $scale], [0.8, 0.0, 0.0]);
+        $this->footer($canvas, $logo, $name, 1, 1 + \count($places), self::drawCode($canvas, $code, 210, 297 - self::BORDER) / 2, 292);
+        $document->addPage($canvas, 210, 297);
+    }
+
+    // The frames and names of sheets on the plan, in the ink given
+    /**
+     * @param array<int, array{int, int}> $places
+     * @param array{float, float, float}  $frame  the left and top of the plan, and its scale
+     * @param array{float, float, float}  $ink
+     */
+    private function planSheets(PdfCanvas $canvas, SheetGrid $grid, array $places, array $frame, array $ink): void
+    {
+        [$left, $top, $scale] = $frame;
 
         // The names of the sheets shrink with them, a plan of a hundred sheets still naming each
-        $label = min(4.0, $grid['tileWidth'] * $scale / 4, $grid['tileHeight'] * $scale / 2);
-        $canvas->strokeColor([0.8, 0.0, 0.0], 0.3)->fillColor([0.8, 0.0, 0.0]);
-        for ($row = 0; $row < $grid['rows']; ++$row) {
-            for ($column = 0; $column < $grid['columns']; ++$column) {
-                $x = $left + $column * $grid['tileWidth'] * $scale;
-                $y = $top + $row * $grid['tileHeight'] * $scale;
-                $canvas->rectangle($x, $y, $grid['tileWidth'] * $scale, $grid['tileHeight'] * $scale, 'S');
-                $canvas->text(self::column($column) . ($row + 1), $x + $label / 2, $y + $label * 1.25, $label, 0, true, 'start');
+        $label = min(4.0, $grid->tileWidth * $scale / 4, $grid->tileHeight * $scale / 2);
+        $canvas->strokeColor($ink, 0.3)->fillColor($ink);
+        foreach ($places as [$column, $row]) {
+            $x = $left + $column * $grid->tileWidth * $scale;
+            $y = $top + $row * $grid->tileHeight * $scale;
+            $canvas->rectangle($x, $y, $grid->tileWidth * $scale, $grid->tileHeight * $scale, 'S');
+            $canvas->text($grid->name($column, $row), $x + $label / 2, $y + $label * 1.25, $label, 0, true, 'start');
+        }
+    }
+
+    // The column and row of each sheet of a grid, row by row, only those of the names given when there are some
+    /**
+     * @param list<string>|null $only
+     *
+     * @return list<array{int, int}>
+     */
+    private static function places(SheetGrid $grid, ?array $only = null): array
+    {
+        $places = [];
+        foreach (array_keys($grid->rows) as $row) {
+            foreach (array_keys($grid->columns) as $column) {
+                if (null === $only || \in_array($grid->name($column, $row), $only, true)) {
+                    $places[] = [$column, $row];
+                }
             }
         }
-        $this->footer($canvas, $logo, $name, 1, 1 + $grid['columns'] * $grid['rows'], self::drawCode($canvas, $code, 210, 297 - self::BORDER) / 2, 292);
-        $document->addPage($canvas, 210, 297);
+
+        return $places;
     }
 
     // One sheet: its share of the chart with the glue strips beyond it, the cut lines on top and left, and where it goes
     /**
-     * @param array{name: string, ratio: float}|null                                                                                                   $logo
-     * @param array{name: string, url: string, reference: string, width: float, height: float}|null                                                    $code
-     * @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid
+     * @param array{name: string, ratio: float}|null                                                $logo
+     * @param array{name: string, url: string, reference: string, width: float, height: float}|null $code
+     * @param array{int, int}                                                                       $place its column and row, from 0
+     * @param array{int, int}                                                                       $pages its page and how many the file holds
      */
-    private function sheetPage(PdfDocument $document, ?array $logo, ?array $code, string $form, ChartDrawing $drawing, array $grid, int $column, int $row, string $name): void
+    private function sheetPage(PdfDocument $document, ?array $logo, ?array $code, string $form, ChartDrawing $drawing, SheetGrid $grid, array $place, array $pages, string $name): void
     {
-        $tileWidth = $grid['tileWidth'];
-        $tileHeight = $grid['tileHeight'];
-        $dx = self::CUT - $column * $tileWidth + $grid['offsetX'] - $drawing->bounds[0];
-        $dy = self::CUT - $row * $tileHeight + $grid['offsetY'] - $drawing->bounds[1];
+        [$column, $row] = $place;
+        $tileWidth = $grid->tileWidth;
+        $tileHeight = $grid->tileHeight;
+        $dx = self::CUT - $column * $tileWidth - $grid->left;
+        $dy = self::CUT - $row * $tileHeight - $grid->top;
         $canvas = new PdfCanvas();
         $canvas->save()->clip(self::CUT, self::CUT, $tileWidth + self::GLUE, $tileHeight + self::GLUE)
             ->transform(1, 0, 0, 1, $dx, $dy)
@@ -258,10 +293,10 @@ class SheetPrinter
         // Cut lines only where the sheet covers another one
         $canvas->strokeColor([0.0, 0.0, 0.0], 0.3);
         if ($row > 0) {
-            $canvas->line(0, self::CUT, $grid['pageWidth'], self::CUT);
+            $canvas->line(0, self::CUT, $grid->pageWidth, self::CUT);
         }
         if ($column > 0) {
-            $canvas->line(self::CUT, 0, self::CUT, $grid['pageHeight']);
+            $canvas->line(self::CUT, 0, self::CUT, $grid->pageHeight);
         }
         $key = match (true) {
             $row > 0 && $column > 0 => 'chart.sheet_cut_both',
@@ -269,37 +304,34 @@ class SheetPrinter
             $column > 0 => 'chart.sheet_cut_left',
             default => 'chart.sheet_cut_none',
         };
-        $sheet = self::column($column) . ($row + 1);
+        $sheet = $grid->name($column, $row);
         $canvas->fillColor([0.0, 0.0, 0.0])->text($sheet, self::CUT + 2, self::CUT - 4, 5, 0, true, 'start');
         $canvas->text($this->trans($key) . ' · ' . $this->trans('chart.sheet_position', [
-            '%row%' => $row + 1,
-            '%column%' => self::column($column),
-            '%number%' => $row * $grid['columns'] + $column + 1,
-            '%total%' => $grid['columns'] * $grid['rows'],
+            '%row%' => $grid->rows[$row] + 1,
+            '%column%' => self::column($grid->columns[$column]),
+            '%number%' => $row * \count($grid->columns) + $column + 1,
+            '%total%' => $grid->count(),
         ]), self::CUT + 4 + PdfCanvas::textWidth($sheet, 5, true), self::CUT - 4, 3, 0, false, 'start');
 
         // On the last sheet alone, in the corner nothing is glued over
-        self::drawCode($canvas, $code, $grid['pageWidth'], $grid['pageHeight'] - self::BORDER);
+        self::drawCode($canvas, $code, $grid->pageWidth, $grid->pageHeight - self::BORDER);
 
         // The footer reads upwards in the left margin, the only one neither glued over nor holding the sheet's position
-        $this->footer($canvas, $logo, $name, 2 + $row * $grid['columns'] + $column, 1 + $grid['columns'] * $grid['rows'], self::CUT / 2 + 1.25, $grid['pageHeight'] / 2, -90);
-        $document->addPage($canvas, $grid['pageWidth'], $grid['pageHeight'], self::placed($drawing->canvas->getLinks(), 1, $dx, $dy, [self::CUT, self::CUT, self::CUT + $tileWidth + self::GLUE, self::CUT + $tileHeight + self::GLUE]));
+        $this->footer($canvas, $logo, $name, $pages[0], $pages[1], self::CUT / 2 + 1.25, $grid->pageHeight / 2, -90);
+        $document->addPage($canvas, $grid->pageWidth, $grid->pageHeight, self::placed($drawing->canvas->getLinks(), 1, $dx, $dy, [self::CUT, self::CUT, self::CUT + $tileWidth + self::GLUE, self::CUT + $tileHeight + self::GLUE]));
     }
 
     // Greyed strips right and bottom, where the next sheets come over, each naming the sheet laid on it
-    /** @param array{pageWidth: float, pageHeight: float, tileWidth: float, tileHeight: float, columns: int, rows: int, offsetX: float, offsetY: float} $grid */
-    private function glueStrips(PdfCanvas $canvas, array $grid, int $column, int $row): void
+    private function glueStrips(PdfCanvas $canvas, SheetGrid $grid, int $column, int $row): void
     {
-        $tileWidth = $grid['tileWidth'];
-        $tileHeight = $grid['tileHeight'];
-        $lastColumn = $grid['columns'] - 1 === $column;
+        $lastColumn = \count($grid->columns) - 1 === $column;
         if (!$lastColumn) {
-            $canvas->save()->fillColor([0.0, 0.0, 0.0], true)->rectangle(self::CUT + $tileWidth, self::CUT, self::GLUE, $tileHeight + self::GLUE)->restore();
-            $canvas->fillColor([0.33, 0.33, 0.33])->text($this->trans('chart.glue_under', ['%sheet%' => self::column($column + 1) . ($row + 1)]), self::CUT + $tileWidth + self::GLUE / 2 - 1, self::CUT + $tileHeight / 2, 3, 90);
+            $canvas->save()->fillColor([0.0, 0.0, 0.0], true)->rectangle(self::CUT + $grid->tileWidth, self::CUT, self::GLUE, $grid->tileHeight + self::GLUE)->restore();
+            $canvas->fillColor([0.33, 0.33, 0.33])->text($this->trans('chart.glue_under', ['%sheet%' => $grid->name($column + 1, $row)]), self::CUT + $grid->tileWidth + self::GLUE / 2 - 1, self::CUT + $grid->tileHeight / 2, 3, 90);
         }
-        if ($grid['rows'] - 1 !== $row) {
-            $canvas->save()->fillColor([0.0, 0.0, 0.0], true)->rectangle(self::CUT, self::CUT + $tileHeight, $tileWidth + ($lastColumn ? 0 : self::GLUE), self::GLUE)->restore();
-            $canvas->fillColor([0.33, 0.33, 0.33])->text($this->trans('chart.glue_under', ['%sheet%' => self::column($column) . ($row + 2)]), self::CUT + $tileWidth / 2, self::CUT + $tileHeight + self::GLUE / 2 + 1, 3);
+        if (\count($grid->rows) - 1 !== $row) {
+            $canvas->save()->fillColor([0.0, 0.0, 0.0], true)->rectangle(self::CUT, self::CUT + $grid->tileHeight, $grid->tileWidth + ($lastColumn ? 0 : self::GLUE), self::GLUE)->restore();
+            $canvas->fillColor([0.33, 0.33, 0.33])->text($this->trans('chart.glue_under', ['%sheet%' => $grid->name($column, $row + 1)]), self::CUT + $grid->tileWidth / 2, self::CUT + $grid->tileHeight + self::GLUE / 2 + 1, 3);
         }
     }
 

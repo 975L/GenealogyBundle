@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.35.0
+
+Wheel on A4 sheets following a former print, only the changed ones redrawn
+
+- Wheel on A4 sheets: angles and grid of a former print kept, given by an application through `WheelPrintProviderInterface` (30/12/2026)
+- Wheel on A4 sheets: `WheelPdf::print()` and `changes()`, a PDF of the only sheets to print again, shown in red on the plan (30/12/2026)
+
 ## v1.34.3
 
 Thumbnails and imports hardened against forged files

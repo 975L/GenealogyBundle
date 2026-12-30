@@ -70,6 +70,7 @@ class ChartStore implements TreeStateInterface
         private readonly iterable $providers = [],
         private readonly ?PrintStyleInterface $printStyle = null,
         private readonly ?PersonQrCode $personQrCode = null,
+        private readonly ?WheelPrintProviderInterface $wheelPrints = null,
     ) {
     }
 
@@ -92,9 +93,10 @@ class ChartStore implements TreeStateInterface
             return null;
         }
         $fingerprint = $this->fingerprint();
-        $chart = $this->file($kind, $uid, $fingerprint);
+        $former = $this->former($kind, $uid);
+        $chart = $this->file($kind, $uid, self::version($fingerprint, $former));
         if (!is_file($chart)) {
-            $this->draw($kind, $uid, $chart, $fingerprint);
+            $this->draw($kind, $uid, $chart, $fingerprint, $former);
         }
 
         return $chart;
@@ -124,7 +126,7 @@ class ChartStore implements TreeStateInterface
         $fingerprint ??= $this->fingerprint();
         $files = [];
         foreach (self::KINDS as $kind) {
-            $files[$kind] = $this->file($kind, $uid, $fingerprint);
+            $files[$kind] = $this->file($kind, $uid, self::version($fingerprint, $this->former($kind, $uid)));
         }
         foreach ($this->added() as $chart) {
             $files[$chart->kind] = (string) $this->ready($chart->kind, $uid);
@@ -145,11 +147,11 @@ class ChartStore implements TreeStateInterface
     // Purges charts older than the last import, retired kinds and unclaimed folders, each provider purging its own
     public function purge(): void
     {
-        $current = '-' . $this->fingerprint() . '.pdf';
+        $current = '/-' . substr($this->fingerprint(), 0, 8) . '[0-9a-f]{8}\.pdf$/';
         $folder = $this->treeFolders->get('prints');
         $stale = [...DrawingFolders::leftovers($folder), ...DrawingFolders::retired($folder, $this->folders())];
         foreach (DrawingFolders::drawings($folder, [...self::KINDS, self::IMPLEX]) as $file) {
-            if (!str_ends_with($file->getFilename(), $current)) {
+            if (1 !== preg_match($current, $file->getFilename())) {
                 $stale[] = $file;
             }
         }
@@ -208,6 +210,18 @@ class ChartStore implements TreeStateInterface
         new Filesystem()->remove(DrawingFolders::abandoned($this->treeFolders->get('prints')));
     }
 
+    // The former print the sheets of a wheel follow, given by the application, null for any other chart
+    private function former(string $kind, string $uid): ?WheelPrint
+    {
+        return self::WHEEL_SHEETS === $kind ? $this->wheelPrints?->find($uid, $this->translator->getLocale()) : null;
+    }
+
+    // What names a chart after its import, its second half told by the former print when there is one, so that it is drawn again once that print changes
+    private static function version(string $fingerprint, ?WheelPrint $former): string
+    {
+        return null === $former ? $fingerprint : substr($fingerprint, 0, 8) . substr(hash('sha256', $fingerprint . $former->layoutKey()), 0, 8);
+    }
+
     // The path of a chart, in the sub-folder of its kind
     private function file(string $kind, string $key, string $fingerprint): string
     {
@@ -254,7 +268,7 @@ class ChartStore implements TreeStateInterface
     }
 
     // The chart of a person drawn from the tree read once per import
-    private function draw(string $kind, string $uid, string $chart, string $fingerprint): void
+    private function draw(string $kind, string $uid, string $chart, string $fingerprint, ?WheelPrint $former): void
     {
         $tree = $this->tree($fingerprint);
         $person = $tree->get($uid) ?? throw new \RuntimeException(\sprintf('Nobody has the id "%s".', $uid));
@@ -263,7 +277,7 @@ class ChartStore implements TreeStateInterface
         $pdf = match (true) {
             self::IMPLEXES === $kind => $this->ancestorImplexesPdf->pdf($person),
             self::COVER_SHEET === $kind => $this->coverSheet->pdf($person, $tree),
-            self::WHEEL === $name => $sheets ? $this->wheelPdf->sheets($person) : $this->wheelPdf->poster($person),
+            self::WHEEL === $name => $sheets ? $this->wheelPdf->sheets($person, $former) : $this->wheelPdf->poster($person),
             $sheets => $this->treePdf->sheets($name, $person, $tree),
             default => $this->treePdf->poster($name, $person, $tree),
         };

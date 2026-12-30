@@ -26,6 +26,22 @@
                 <source>chart.ancestor_map_unknown</source>
                 <target>lieu inconnu</target>
             </trans-unit>
+            <trans-unit id="yHGNNm6">
+                <source>chart.changes_help_1</source>
+                <target>Seules les feuilles en rouge ont changé et suivent ce plan. Les imprimer à taille réelle (100 %, sans « ajuster à la page »).</target>
+            </trans-unit>
+            <trans-unit id="rcixCvu">
+                <source>chart.changes_help_2</source>
+                <target>Couper chaque feuille le long du trait plein, puis la mettre à la place de l'ancienne. Sur une roue déjà assemblée, couper aussi</target>
+            </trans-unit>
+            <trans-unit id="Tst.uW8">
+                <source>chart.changes_help_3</source>
+                <target>les bandes grisées et coller la feuille par-dessus l'ancienne, en faisant coïncider le dessin.</target>
+            </trans-unit>
+            <trans-unit id="i6jI7cY">
+                <source>chart.changes_title</source>
+                <target>Feuilles à réimprimer : %count%</target>
+            </trans-unit>
             <trans-unit id=".OlrQHo">
                 <source>chart.cover_sheet</source>
                 <target>Page de garde</target>
