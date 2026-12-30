@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\EventActs;
 
-// The ancestor wheel at print size, in millimetres around its centre: each ancestor's angle follows the branches known above them, the farther ones counting less so that thin early branches keep room for their names, and each grandparent's branch has its hue
+// Ancestor wheel at print size in millimetres, angles following known branches weighted less when far, a hue per grandparent
 final readonly class WheelLayout
 {
     // How much a generation counts compared to the one below it
@@ -47,7 +47,7 @@ final readonly class WheelLayout
     ) {
     }
 
-    // The wheel of a tree, each ancestor named with their id, their dates translated by $trans and ticked where $act gives the address of the record attesting them (EventActs::url()), no tick drawn without it
+    // Ancestor wheel with names, ids and translated dates, ticked only where $act gives the record address
     /**
      * @param \Closure(string, array<string, int|string>): string $trans
      * @param (\Closure(Person|Family, string): ?string)|null     $act

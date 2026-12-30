@@ -1,3 +1,11 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
 // The PDF of a person drawn on their first opening: a spinning ring on the button clicked, and for the zip each missing PDF drawn in turn under a progress bar before it is downloaded
 const list = document.querySelector('[data-genealogy-charts]');
 const archive = document.querySelector('[data-genealogy-archive]');

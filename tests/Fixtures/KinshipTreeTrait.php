@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\GenealogyBundle\Gedcom\GedcomImporter;
 use Doctrine\ORM\EntityManager;
 
-// The tree of the kinship tests imported for real: a couple and a second union of the husband, their lines down four generations, first cousins married (F6) and half first cousins married (F8); or another file of the fixtures, through the importer the tests share
+// The kinship tests' tree, imported for real: two unions of one husband, four generations, first cousins (F6) and half first cousins (F8) married
 trait KinshipTreeTrait
 {
     private function kinshipTree(string $file = 'kinship.ged'): EntityManager

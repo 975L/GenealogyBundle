@@ -13,7 +13,7 @@ namespace c975L\GenealogyBundle\Chart;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\Sex;
 
-// The colours shared by every chart drawn from a person: one hue per great-grandparent, cool on the father's side and warm on the mother's, each split darker or lighter by great-great-grandparent, and one hue per child for the descendants
+// Shared chart colours: a hue per great-grandparent, cool paternal and warm maternal, shaded by the next generation, one per child
 final class BranchPalette
 {
     // The hue in degrees of each great-grandparent's branch, by Sosa number

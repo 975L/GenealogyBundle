@@ -10,7 +10,7 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
-// The implexes of an ancestry laid out on a picture of a given size: per generation, a bar of the Sosa numbers known beside a bar of the different people, on a logarithmic scale where the places of a full tree draw a straight line, and the implex rate as a curve read on a scale of its own
+// Implexes per generation as known Sosa and distinct people bars on a log scale, with the implex rate curve on its own scale
 final class ImplexCurve
 {
     // The room left around the plot for the scales and the generations, none on a preview drawn without words

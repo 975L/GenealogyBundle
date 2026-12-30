@@ -12,7 +12,7 @@ namespace c975L\GenealogyBundle\Media;
 
 use Symfony\Component\String\UnicodeString;
 
-// What the name of a file tells of a record, "SampleJohn-ExampleMary-MarriageRecord-1850-2-I1-I2": the ids of its people, which civil record it is in English, French or Spanish, and its title once the people, the page and the ids are taken off
+// Reads from a record file name the people ids, civil record kind in English, French or Spanish, and title
 final class RecordName
 {
     // What names each civil record, read in a name without accents, spaces nor capitals

@@ -19,7 +19,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The records attesting the dates the trees show: an event is attested when one of its citations carries the scan of the record, which the tick beside its year leads to; the birth read in a christening or baptism, the death in a burial, when the life has no such event of its own
+// Records attesting tree dates, those with a citation scan, birth read in christening or baptism and death in burial if missing
 class EventActs implements TreeStateInterface
 {
     // The events each date is read in, in the order they are tried, as the life span is
@@ -74,7 +74,7 @@ class EventActs implements TreeStateInterface
         return null !== $qualifier && null === $end && \in_array($qualifier, ['between', 'from'], true) ? $qualifier . '_open' : $qualifier;
     }
 
-    // A date as the trees, the wheel and the lists print it, from a person's sheet (Event::getDateKey()): DD/MM/YYYY, MM/YYYY or the year as far as it is known, the year alone when $full is false, marked as the GEDCOM qualifies it ("v. 1850", "1850/1860"); null for no date
+    // Date as trees and lists print it, DD/MM/YYYY, MM/YYYY or year, year only if $full is false, GEDCOM qualifiers kept, null if none
     /** @param \Closure(string, array<string, int|string>): string $trans */
     public static function format(?string $key, \Closure $trans, bool $full = true): ?string
     {
@@ -139,7 +139,7 @@ class EventActs implements TreeStateInterface
         return null === $marriage && null === $divorce ? '' : ($marriage ?? '?') . (null !== $divorce ? ' – ' . $divorce : '');
     }
 
-    // The address of the scanned record attesting a date of a record (birth, death, marriage, divorce), absolute for a PDF read away from the site; null when no citation of its event carries a scan the tree holds
+    // Address of the record scan attesting a birth, death, marriage or divorce, absolute for PDFs, null if the tree holds none
     public function url(Person | Family $record, string $date, bool $absolute = false): ?string
     {
         $event = self::event($record, self::KINDS[$date]);

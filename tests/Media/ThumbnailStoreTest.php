@@ -119,6 +119,26 @@ class ThumbnailStoreTest extends TestCase
         $this->assertSame([], glob($this->project . '/thumbnails/*') ?: []);
     }
 
+    // An SVG named as a photo is not decoded, since it would draw another file of the server
+    public function testAnSvgNamedAsAPhotoIsNotDrawn(): void
+    {
+        $svg = '<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="60" height="60"><image xlink:href="' . $this->project . '/media/Photos/item-1.png" width="60" height="60"/></svg>';
+        foreach (['item-4.jpg', 'item-5.pdf'] as $name) {
+            new Filesystem()->dumpFile($this->project . '/media/Photos/' . $name, $svg);
+
+            $this->assertNull($this->thumbnailStore->get('Photos/' . $name));
+        }
+    }
+
+    // A picture named with another extension than its own is still drawn, the first frame asked for included
+    public function testAPictureOfAnotherExtensionIsDrawn(): void
+    {
+        new Filesystem()->copy($this->project . '/media/Photos/item-1.png', $this->project . '/media/Photos/item-6.jpg');
+
+        $this->assertNotNull($this->thumbnailStore->get('Photos/item-6.jpg'));
+        $this->assertSame(100, ThumbnailStore::jpeg($this->project . '/media/Photos/item-6.jpg[0]', 100)->getImageWidth());
+    }
+
     private function picture(string $name, int $width): void
     {
         $image = new \Imagick();

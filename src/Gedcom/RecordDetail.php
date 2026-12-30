@@ -12,7 +12,7 @@ namespace c975L\GenealogyBundle\Gedcom;
 
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 
-// One thing a record of a GEDCOM holds, as the history compares it from a file to the next: its values as written, what tells it apart from another of its kind, and the day the software says it was created
+// One thing a GEDCOM record holds, compared between files by values, distinguishing key and creation date
 final readonly class RecordDetail
 {
     /** @param list<string> $value */

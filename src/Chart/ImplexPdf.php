@@ -17,7 +17,7 @@ use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\GenealogyBundle\Twig\LineageExtension;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// A union of spouses related by blood printed as a PDF by SheetPrinter: its title and tie above the drawing (ImplexLayout), the records proving it link by link below, each ticked and leading to its scan, its QR code to the sheet of the first spouse
+// Printed PDF of a related-spouses union by SheetPrinter: title, drawing, proving records with scans and a QR code
 class ImplexPdf
 {
     // Room around the drawing, between its parts, and the text sizes of the title, of the tie and of the records

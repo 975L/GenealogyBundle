@@ -12,7 +12,7 @@ namespace c975L\GenealogyBundle\Management;
 
 use c975L\ConfigBundle\Management\LinkableRouteProviderInterface;
 
-// The members' pages a menu link or a card of a page can point at: the member's own sheet, the page to explore the tree, the surnames, the places, the search, the agenda, the documents, the missing sources and the unions between relatives
+// Member pages a menu link or card can target: own sheet, tree, surnames, places, search, agenda, documents and more
 class LinkableRouteProvider implements LinkableRouteProviderInterface
 {
     public function getLinkableRoutes(): array

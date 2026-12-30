@@ -16,7 +16,7 @@ use Symfony\Component\Lock\LockInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 
-// A whole preparation asked for without a new import, as "c975l:genealogy:prepare --all" does by hand: kept in the cache for the next scheduled run, which takes it once it holds the lock, so that one asked while a preparation runs waits for the next; and the lock telling a preparation is running
+// Requests a full preparation without import, cached for the next scheduled run holding the lock, which tells if one runs
 class PreparationRequest
 {
     private const string CACHE_KEY = 'c975l_genealogy_preparation_asked';

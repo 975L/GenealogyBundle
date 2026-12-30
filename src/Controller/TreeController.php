@@ -27,7 +27,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The tree of the family around a person, drawn on the server as an SVG: ancestors above, spouses beside, descendants below, each box opening the tree around its person; their ancestor wheel drawn the same way; the whole tree in 3D around a person, drawn in the browser
+// Server-drawn SVG family tree and ancestor wheel around a person, plus a 3D whole tree drawn in the browser
 #[IsGranted('ROLE_USER')]
 class TreeController extends AbstractController
 {

@@ -13,7 +13,7 @@ namespace c975L\GenealogyBundle\Link;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 
-// The absolute address the QR code of a document leads to, for an application opening the document itself: none in the bundle, whose codes lead to the sheet of the person (PersonUrlProviderInterface) until an application aliases this interface to a service of its own
+// QR code address of a document for an app opening it, sheet page by default until an app aliases this interface
 interface DocumentUrlProviderInterface
 {
     // The address of a document of a person, by its kind (ChartStore::KINDS)

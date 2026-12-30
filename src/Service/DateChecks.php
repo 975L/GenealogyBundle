@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
 
-// The dates of the tree that cannot be right, read by year from the GEDCOM: a death before the birth, a life too long, a parent too young or a mother too old at a birth, a child born after the death of a parent, a union before the birth or after the death of a spouse. Each is fixed in the genealogy software, then a new import
+// Impossible GEDCOM dates by year (death before birth, too long lives, odd parent ages), to fix in the software then reimport
 class DateChecks
 {
     // The dates to check, each named by a translation key of its own (chart.reliability_issue_*)

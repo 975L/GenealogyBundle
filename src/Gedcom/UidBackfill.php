@@ -24,7 +24,7 @@ use c975L\UiBundle\Entity\Report;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 
-// Gives their uid to the people and unions imported before uids existed, then turns the ids the other tables held for them into these uids where they are, once: a tree already holding its uids is left as it is
+// Gives uids to pre-uid people and unions once and converts ids held by other tables
 class UidBackfill
 {
     // The columns holding the id of a person or a union, by entity, field and the condition keeping the rows that point to the tree

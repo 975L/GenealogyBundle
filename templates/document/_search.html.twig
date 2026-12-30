@@ -1,4 +1,4 @@
-{# The search of the documents by the words of their name, sent to the page given, and what it found: capped, the member told when the list was cut; drawn by the DocumentSearch component, which asks again at each word typed #}
+{# Document search by name words, capped with a notice when cut, drawn by DocumentSearch which searches again at each word #}
 {% trans_default_domain 'genealogy' %}
 <form method="get" action="{{ action }}" role="search">
     <label class="form-label" for="genealogy-documents-q">{{ 'label.genealogy_documents_search_help'|trans }}</label>

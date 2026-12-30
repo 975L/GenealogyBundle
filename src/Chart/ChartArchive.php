@@ -13,7 +13,7 @@ namespace c975L\GenealogyBundle\Chart;
 use c975L\GenealogyBundle\Entity\Person;
 use Symfony\Component\Filesystem\Filesystem;
 
-// The PDF drawn for a person gathered in one zip to download at once: those the application lists on the sheet once drawn, one still to draw being left to its own page, then each chart worth drawing with its A4 sheets when it needs them and the implexes of the ancestors, drawn now when missing
+// Zips a person's drawn PDFs and every worthwhile chart with A4 sheets and implexes, drawing missing ones now
 class ChartArchive
 {
     public function __construct(

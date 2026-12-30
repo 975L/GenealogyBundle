@@ -1736,7 +1736,7 @@
             </trans-unit>
             <trans-unit id="hhEuIuy">
                 <source>label.genealogy_gedcom_file_help</source>
-                <target>Un archivo .ged, o un .zip GEDZIP que contiene el GEDCOM y sus medios (escritos en la carpeta de medios), 512 MB como máximo. Cada medio se encuentra por el nombre de su archivo, sean cuales sean sus carpetas: no cambie el nombre de los archivos. El encabezado del archivo (su dirección, su teléfono) nunca se lee.</target>
+                <target>Un archivo .ged, o un .zip GEDZIP que contiene el GEDCOM y sus medios (escritos en la carpeta de medios), 512 MB como máximo, 128 MB de GEDCOM. Cada medio se encuentra por el nombre de su archivo, sean cuales sean sus carpetas: no cambie el nombre de los archivos. El encabezado del archivo (su dirección, su teléfono) nunca se lee.</target>
             </trans-unit>
             <trans-unit id="QeMWzDL">
                 <source>label.genealogy_gedcom_force</source>

@@ -38,7 +38,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Component\Filesystem\Filesystem;
 
-// The tree on the site's MCP endpoint, read as a member reads it, and the ties between accounts and sheets written as an administrator does on the back office; the tree itself is only ever written by an import of the genealogy software's GEDCOM
+// MCP tree endpoint read as a member; account ties are written as admin, and the tree only changes by GEDCOM import
 class GenealogyMcpProvider implements McpToolProviderInterface
 {
     use McpInputTrait;

@@ -42,7 +42,7 @@ class MediaFiles
         return $this->setting('genealogy-exports-folder', 'exports');
     }
 
-    // The absolute path of a media file, null when it is missing or would leave the media folder; a path in sub-folders falls back on its file name, for a media folder kept flat, and one without the ids its file now ends with falls back on that file, so that an address or a block written before still opens it
+    // Absolute media path or null if missing or outside the folder, falling back on file name and name without ids
     public function resolve(string $path): ?string
     {
         $folder = $this->getFolder();

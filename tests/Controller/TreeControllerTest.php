@@ -104,7 +104,7 @@ class TreeControllerTest extends TestCase
         $this->controller()->tree('I999');
     }
 
-    // The 3D tree is a page the browser draws on: the person in the centre, where the data is read, the scripts drawing it, the versioned url of three.js and the frame put full screen with the words of its button
+    // 3D tree page: centred person, data source, drawing scripts, versioned three.js url and fullscreen frame with button labels
     public function testTheTreeIn3dAroundAPerson(): void
     {
         $html = (string) $this->controller()->tree3d($this->uid('I1'))->getContent();

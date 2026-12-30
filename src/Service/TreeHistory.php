@@ -21,7 +21,7 @@ use Doctrine\ORM\QueryBuilder;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// The history of the tree as the pages read it: what was added to a person, changed or removed, day after day, the same for the whole tree, and the day each person joined the tree, which the cursor of the wheel and of the tree goes back in time by
+// Tree history as pages read it, per person and overall by day, and the day each joined, used by the time cursor
 class TreeHistory implements TreeStateInterface
 {
     // The most ids a query of names is given at once
@@ -42,7 +42,7 @@ class TreeHistory implements TreeStateInterface
         $this->arrivals = null;
     }
 
-    // The history of a person and of the unions they founded, with the transcriptions of their documents, the latest day first, a line read twice the same day told once, a day known exactly and one known as an upper bound told under their date alone
+    // History of a person and their unions with document transcriptions, latest first, same-day repeats told once
     /** @return list<array{day: \DateTimeImmutable, exact: bool, entries: list<HistoryEntry>}> */
     public function of(Person $person): array
     {
@@ -101,7 +101,7 @@ class TreeHistory implements TreeStateInterface
         return array_column($media, 'path', 'xref');
     }
 
-    // The history of the whole tree, the latest day first: the people added, those whose sheet or unions changed and those removed, each by their id and name, the ids of those added still in the tree, and the photos and documents added; $limit days at most
+    // Whole-tree history, latest first: people added, changed or removed by id and name, plus photos and documents, at most $limit days
     /** @return list<array{day: \DateTimeImmutable, exact: bool, added: array<string, string>, present: list<string>, changed: array<string, string>, removed: array<string, string>, media: int}> */
     public function days(?int $limit = null): array
     {
@@ -160,7 +160,7 @@ class TreeHistory implements TreeStateInterface
         return false !== $since ? new \DateTimeImmutable($since instanceof \DateTimeInterface ? $since->format('Y-m-d') : (string) $since) : null;
     }
 
-    // An entry counted in its day: a person arriving or leaving by the name it was written with, a photo or a document added once, anything else changing the sheet of its person, or of both spouses for a union, a union or a media record arriving or leaving being no person
+    // Counts an entry in its day: arrivals and departures by name, media added once, other changes to the person or both spouses
     /**
      * @param array{day: \DateTimeImmutable, exact: bool, added: array<string, string>, changed: array<string, true>, removed: array<string, string>, media: array<string, true>} $day
      * @param array{uid: string, kind: string, detail: ?string, action: HistoryAction, oldValue: ?list<string>, newValue: ?list<string>, ...}                                     $entry
@@ -241,7 +241,7 @@ class TreeHistory implements TreeStateInterface
             ->getQuery()->getSingleScalarResult();
     }
 
-    // The people added to the tree, or whose sheet or unions changed, by the entries written after that one, by their uid: those removed and those who only lost a photo or a document left out, a spouse told of by a change of their union
+    // Uids of people added or changed after an entry, skipping removed ones and pure photo or document losses, spouses included
     /** @return list<string> */
     public function changedAfter(int $after): array
     {
@@ -260,7 +260,7 @@ class TreeHistory implements TreeStateInterface
         return array_map(strval(...), array_keys($day['added'] + array_diff_key($day['changed'], $day['removed'])));
     }
 
-    // The day the last of these people joined the tree, "2026-01-31", what joins them being then seen; null when the history knows the day of none of them, someone there at some unknown time being shown all along rather than at the last change of their record
+    // Day the last of these people joined, "2026-01-31", null if unknown for all, unknown-time members being shown all along
     /** @param iterable<Person|null> $people */
     public function arrival(iterable $people): ?string
     {

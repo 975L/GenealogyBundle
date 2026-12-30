@@ -13,7 +13,7 @@ namespace c975L\GenealogyBundle\Management;
 use c975L\ConfigBundle\Management\BackupPath;
 use c975L\ConfigBundle\Management\BackupPathProviderInterface;
 
-// The GEDCOM kept by the last import, the media and the saves of the genealogy software in their default places, which no deployment replays, with the books and thumbnails drawn from them, kept to spare drawing them again
+// GEDCOM, media and saves in default places, not replayed by deployment, with drawn books and thumbnails kept
 class GenealogyBackupPathProvider implements BackupPathProviderInterface
 {
     public function getBackupPaths(): array

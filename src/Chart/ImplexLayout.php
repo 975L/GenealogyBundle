@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\EventActs;
 
-// A union of spouses related by blood laid out in millimetres (y down), drawn alike as PDF (ImplexPdf) and as SVG on the page: their closest common ancestors on top, with the spouse of each union when the tie goes through one ancestor only, the husband's line down the left, the wife's down the right, their union joining them at the bottom; each date ticked when a record attests it
+// Blood-related spouses union drawn for PDF and SVG, common ancestors on top, two lines down to the union, attested dates ticked
 final readonly class ImplexLayout
 {
     // Boxes and their spacing, the axis the common ancestors stand on, the columns of the two lines
@@ -66,7 +66,7 @@ final readonly class ImplexLayout
     ) {
     }
 
-    // The drawing of a union, $trans writing a text of the bundle in the reader's language, $act giving the address of the record attesting a date of a person or a family (EventActs::url()), $sheet the address of a person's sheet
+    // Draws a union, with $trans for bundle texts, $act for a date's record address and $sheet for a person's sheet address
     /**
      * @param array{person: Person, other: Person, half: bool, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>} $kinship
      * @param \Closure(string, array<string, int|string>): string                                                                          $trans
@@ -140,7 +140,7 @@ final readonly class ImplexLayout
         $drawing['texts'][] = ['x' => $start, 'y' => $y, 'rgb' => $rgb, 'line' => $line, 'parts' => $parts, 'url' => $url];
     }
 
-    // The common ancestors on the first row: a couple side by side, one ancestor in the middle beside the spouse of each union when the tie goes through them alone; the points the husband's and the wife's lines leave from
+    // First row of common ancestors, a couple or a single one beside each union's spouse, giving the line start points
     /**
      * @param array{half: bool, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>} $kinship
      *

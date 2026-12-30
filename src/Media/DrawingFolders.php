@@ -49,7 +49,7 @@ final class DrawingFolders
         return self::FOLDERS[$kind] ?? throw new \InvalidArgumentException(\sprintf('No folder for the kind "%s".', $kind));
     }
 
-    // Where a drawing kept right in the folder goes, "roue-I1-fr-….pdf" in "wheel/I1-fr-….pdf", null when it is none or of a kind no longer drawn: the PDF of a book, and the step of one being drawn, bore the id alone
+    // Target path for a drawing at the folder root, moved to its kind sub-folder, null if not one or retired
     public static function target(string $name): ?string
     {
         $kind = self::kindOf($name);
@@ -94,7 +94,7 @@ final class DrawingFolders
         return array_values(array_filter(array_map(static fn (string $retired): string => $folder . '/' . $retired, array_diff(self::RETIRED_FOLDERS, $claimed)), is_dir(...)));
     }
 
-    // The files written aside by a drawing that never ended, a process stopped before removing them, in the folder and its sub-folders: the steps ".tmp" and the PDF a preview was once drawn from, older than an hour
+    // Leftovers of interrupted drawings older than an hour: ".tmp" steps and former preview PDFs, in folder and sub-folders
     /** @return list<\SplFileInfo> */
     public static function abandoned(string $folder): array
     {

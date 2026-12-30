@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Tests\Chart;
 
 use c975L\GenealogyBundle\Chart\AncestorTree;
+use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\Sex;
 use PHPUnit\Framework\TestCase;
 
@@ -55,6 +56,22 @@ class AncestorTreeTest extends TestCase
         $tree = AncestorTree::of($root);
 
         $this->assertSame($tree->people[4], $tree->people[6]);
+    }
+
+    // A forged file marrying a brother and a sister at each generation doubles the numbers each time: they stop at the bound
+    public function testMarriedSiblingsStopAtTheBound(): void
+    {
+        $root = ChartFixture::person('root');
+        $children = [$root];
+        for ($generation = 1; $generation < AncestorTree::MAX_GENERATIONS; ++$generation) {
+            $father = ChartFixture::person('father-' . $generation, Sex::Male);
+            $mother = ChartFixture::person('mother-' . $generation, Sex::Female);
+            ChartFixture::parents($children[0], $father, $mother);
+            array_map(static fn (Person $child): mixed => $child->setParentFamily($children[0]->getParentFamily()), $children);
+            $children = [$father, $mother];
+        }
+
+        $this->assertLessThanOrEqual(AncestorTree::MAX_NUMBERS + 1, \count(AncestorTree::of($root)->people));
     }
 
     // A couple each the child of their own family loops: every person is met once on each line, and the walk ends

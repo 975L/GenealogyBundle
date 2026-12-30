@@ -13,7 +13,7 @@ namespace c975L\GenealogyBundle\Gedcom;
 use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Entity\Person;
 
-// Reads what a person, a family or a media of a GEDCOM holds into details the history compares, from the file alone and not from the database, so that a bundle reading more of the same file never passes for a change of the tree
+// Reads GEDCOM holdings from the file alone, so reading more of the same file is never seen as a tree change
 class DetailReader
 {
     // The records the history follows

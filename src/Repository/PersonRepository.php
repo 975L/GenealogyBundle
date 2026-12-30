@@ -43,7 +43,7 @@ class PersonRepository extends ServiceEntityRepository
         return Person::isUid($id) ? $people->findOneBy(['uid' => $id]) : $people->findOneBy(['reference' => $id]) ?? $people->findOneBy(['xref' => $id]);
     }
 
-    // Every person as a choice, written as everywhere else from the columns its label needs, "Louis MARTIN (31/01/1970 – 2044 · I0001)" => its uid, $trans writing the qualifiers of the dates, by surname then given names
+    // All people as choices labelled with name, dates and id mapped to uid, sorted by surname then given names
     /**
      * @param \Closure(string, array<string, int|string>): string $trans
      *

@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\Media;
 use c975L\GenealogyBundle\Media\RecordName;
 
-// Ties the civil records of the tree to the events they tell, as citations without a source: those the genealogy software attaches to the event itself, then those whose file names the record and ends with the ids of its people ("SampleJohn-BirthRecord-I1.jpg"), wherever the software attaches them
+// Ties civil records to their events as sourceless citations, from software attachments then file names ending with ids
 final class EventRecords
 {
     // The events each civil record is tied to, the first one the person or the couple has

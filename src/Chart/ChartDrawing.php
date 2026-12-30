@@ -10,7 +10,7 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
-// A chart drawn in millimetres (y down), the box holding it (left, top, right, bottom), the size of its smallest text, the address its QR code leads to and the reference written under it, none when empty, ready to be printed by SheetPrinter
+// A chart in millimetres with bounding box, smallest text size, QR code address and caption, ready for SheetPrinter
 final readonly class ChartDrawing
 {
     /** @param array{float, float, float, float} $bounds */

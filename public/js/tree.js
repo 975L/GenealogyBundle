@@ -1,3 +1,11 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
 // A chart brought nearer than its frame, the tree around a person or their wheel (zoom.js showing it whole at first), dragged with the pointer as well as with the scrollbars
 document.querySelectorAll('.genealogy-chart__scroll').forEach((scroll) => {
     // A press drags once it moved by a few pixels, a click on a person staying a click; a chart scrolled in its own frame moves there, one as high as it is drawn moves the page

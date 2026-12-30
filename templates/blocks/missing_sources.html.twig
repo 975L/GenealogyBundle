@@ -1,4 +1,4 @@
-{# The records the member's own ancestors still miss, the nearest generation at a time with the way to every generation, the next one coming once each record is found or searched for in vain; drawn for a member tied to the tree only, nothing at all once nothing is missing #}
+{# Member's missing ancestor records, nearest generation first, only for tied members and nothing once complete #}
 {% trans_default_domain 'genealogy' %}
 {% if is_granted('IS_AUTHENTICATED') %}
     {% set missing = genealogy_missing_sources() %}

@@ -15,7 +15,7 @@ use c975L\GenealogyBundle\Entity\Person;
 
 use function Symfony\Component\String\u;
 
-// Pairs the people and families stored with the records of a new file, so that each keeps its uid whatever id the genealogy software numbers it with this time. Pass after pass over the whole tree, a record being claimed once: by the _UID of the file, by id and fingerprint together, by fingerprint alone, by names with the birth or the parents, by id alone at last, a key pairing only when it is unique on both sides. What is left uncertain is told for a human to check
+// Matches stored people and families to the new file in passes, keys pairing only if unique, doubts left to a human
 class RecordMatcher
 {
     // A pair kept on its id alone, its fingerprint having changed
@@ -24,8 +24,11 @@ class RecordMatcher
     // A person removed beside one created, whose fingerprints are alike
     public const string REPLACED = 'replaced';
 
-    // How many of the three parts of a fingerprint (names, birth, parents) two people share to be told as possibly one
-    private const int NEAR = 2;
+    // The parts of a fingerprint (names, birth, parents) two people share, two by two, to be told as possibly one
+    private const array NEAR = [[0, 1], [0, 2], [1, 2]];
+
+    // Far beyond what a human checks after an import, a bound for a file sharing one fingerprint among thousands
+    public const int MAX_CHECKS = 1000;
 
     // The people of the file paired with those stored, the stored ones left over being removed and the pairs to check told as [kind, stored person, id in the file]
     /**
@@ -190,17 +193,39 @@ class RecordMatcher
      */
     private static function near(array $ours, array $theirs): array
     {
+        $xrefs = [];
+        foreach ($theirs as $xref => [, $print]) {
+            foreach (self::nearKeys($print) as $key) {
+                $xrefs[$key][$xref] = true;
+            }
+        }
+
         $checks = [];
         foreach ($ours as [$person, $print]) {
-            foreach ($theirs as $xref => [, $their]) {
-                $shared = \count(array_filter([0, 1, 2], static fn (int $part): bool => !\in_array($print[$part], ['', '+'], true) && $print[$part] === $their[$part]));
-                if ($shared >= self::NEAR) {
-                    $checks[] = [self::REPLACED, $person, (string) $xref];
+            $alike = array_replace([], ...array_map(static fn (string $key): array => $xrefs[$key] ?? [], self::nearKeys($print)));
+            foreach (array_keys($alike) as $xref) {
+                $checks[] = [self::REPLACED, $person, (string) $xref];
+                if (\count($checks) >= self::MAX_CHECKS) {
+                    return $checks;
                 }
             }
         }
 
         return $checks;
+    }
+
+    // The keys two people alike share at least one of: the parts known of a fingerprint, two by two
+    /**
+     * @param array{string, string, string} $print
+     *
+     * @return list<string>
+     */
+    private static function nearKeys(array $print): array
+    {
+        $known = array_filter($print, static fn (string $part): bool => !\in_array($part, ['', '+'], true));
+        $pairs = array_filter(self::NEAR, static fn (array $pair): bool => isset($known[$pair[0]], $known[$pair[1]]));
+
+        return array_values(array_map(static fn (array $pair): string => implode("\x1F", [...$pair, $print[$pair[0]], $print[$pair[1]]]), $pairs));
     }
 
     // The key a fingerprint is paired by
@@ -217,7 +242,7 @@ class RecordMatcher
         return '' !== $print[0] ? self::key($print) : null;
     }
 
-    // The key of the names and one other part of a fingerprint, the birth or the parents, so that a person is found again when the other changed, such as the children of a parent deleted; none when either is unknown
+    // Key of names plus birth or parents, so a person is found again when the other changed, none if unknown
     /** @param array{string, string, string} $print */
     private static function partKey(array $print, int $part): ?string
     {

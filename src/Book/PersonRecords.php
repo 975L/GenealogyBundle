@@ -17,7 +17,7 @@ use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Media\RecordName;
 use c975L\GenealogyBundle\Service\EventActs;
 
-// What is held of a person on paper or on disk: their civil records, the documents beside them, their photos, and the civil records still missing. A file whose name ends with ids is theirs alone, whoever else the tree attaches it to (the birth of a child attached to the father)
+// What is held for a person: civil records, documents, photos and missing records; files ending with ids belong to them alone
 /**
  * @phpstan-type Union array{spouse: ?Person, family: Family}
  * @phpstan-type Entry array{kind: ?string, title: string, details: list<string>, event: ?Event, people: list<Person>, keeper: ?Person, url: string, paths: list<string>, photo: bool}

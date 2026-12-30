@@ -15,7 +15,7 @@ use c975L\GenealogyBundle\Chart\AncestorTree;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
 
-// How far the ancestors of a person fold onto themselves (implexes): generation after generation, the places a full tree would hold, the Sosa numbers known and the different people filling them, and the ancestors holding several numbers
+// Implexes by generation: places, known Sosa numbers, distinct people and ancestors holding several numbers
 class AncestorImplexes
 {
     public function __construct(
@@ -32,7 +32,7 @@ class AncestorImplexes
         return null === $person ? null : ['person' => $person, ...self::count(AncestorTree::of($person)->people)];
     }
 
-    // The figures of ancestors numbered the Sosa way, an ancestor reached twice holding both numbers: by generation, the person being the first, then for the whole tree, and the ancestors holding several numbers by their first one
+    // Sosa-numbered ancestor figures, one reached twice holding both numbers, by generation and tree-wide, repeats listed by first
     /**
      * @param array<int, Person> $ancestors
      *

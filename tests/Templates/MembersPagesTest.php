@@ -39,7 +39,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Twig\Environment;
 use Twig\TwigFunction;
 
-// The members' pages rendered for real on the demo tree, with the site's layout reduced to its content block: a template naming a missing variable, route argument or translation fails here rather than on a member's screen
+// Renders member pages on the demo tree in a bare layout, so a missing variable, route argument or translation fails here
 #[RequiresPhpExtension('pdo_sqlite')]
 class MembersPagesTest extends TestCase
 {
@@ -221,7 +221,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_person/' . $this->uid('I8') . '"', $theirs);
     }
 
-    // The history of a sheet: every day shown and none folded, a change told from its former value to the new one, a long text by the new one alone and a removed one without its words, nothing for someone no import told of
+    // Sheet history: every day shown, old to new values, long texts new only, removed ones without words, nothing for unknown people
     public function testTheHistoryOfASheet(): void
     {
         $person = $this->person('I8');
@@ -301,7 +301,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('>Créé : 08/12/2026</time>', $html);
     }
 
-    // The sources cited, a website's one linked by its site without the referrer, the links and the associations, a source unknown to the tree keeping its page; a citation carrying a scan leads by its own name to the page of the act instead of writing its transcription, and every address it holds is followed
+    // Sources cited, website links without referrer, unknown source keeping its page, scan citations linking to the act page
     public function testTheSourcesLinksAndAssociationsOfASheet(): void
     {
         $this->entityManager->persist(new Media('O50')->setPath('Records/item-50.jpg'));
@@ -401,7 +401,7 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_kinship/' . $this->uid('I5') . '/' . $this->uid('I7') . '"', $choosing);
     }
 
-    // The unions of relatives: a section per union with its tie, half when it goes through one ancestor only, its drawing with the PDF to download and the records proving each link; a sentence when there is none
+    // Relatives' unions, each with tie (half if one ancestor), drawing, PDF and proving records, or a sentence if none
     public function testTheUnionsOfRelatives(): void
     {
         $tree = $this->kinshipTree();
@@ -575,7 +575,7 @@ class MembersPagesTest extends TestCase
         $this->assertSame('', trim($this->twig->render('@c975LGenealogy/blocks/today.html.twig', ['block' => null])));
     }
 
-    // The missing sources: the nearest generation as cards headed by their people's names with the button telling about each and the way to every generation under it, never the mark of a record searched for in vain, nothing for a visitor or once nothing is missing; the person's own on their sheet; and the page of every generation, telling a member not linked to a sheet so
+    // Missing sources: nearest generation as cards, no searched-in-vain mark, nothing for visitors or if complete, plus full page
     public function testTheMissingSourcesBlockAndSheet(): void
     {
         $person = $this->person('I8');

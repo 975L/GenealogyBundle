@@ -21,7 +21,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The notable cases of the tree found by each import and written as facts (Fact::getRule()): a short life, an unknown father, an abandoned child, an old father, many unions, twins, a centenarian, a birth under the French Republican calendar, a union between close blood relatives; each added once, dated the day its person joined the tree, never written again, and removed when the tree no longer bears it out
+// Notable cases written as facts (Fact::getRule()) once each, dated when the person joined, removed when no longer borne out
 class FactDetector
 {
     // Every rule, as Fact::getRule() names it

@@ -56,7 +56,7 @@ class DocumentController extends AbstractController
         ]));
     }
 
-    // DOCUMENT - named by the extensions of ThumbnailStore::EXTENSIONS, which tell it from a folder: its thumbnail and file, the source citing it with the addresses it holds, its transcription, and the people of the tree it is attached to
+    // A document named by ThumbnailStore::EXTENSIONS: thumbnail, file, citing source, transcription and attached people
     #[Route(
         path: '/documents/{folder}/{name}',
         name: 'genealogy_document',

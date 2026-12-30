@@ -1,4 +1,4 @@
-{# The member's own sheet as a block: the link to it once their account is tied, with their tree and the pages the application adds, otherwise, or once they asked to change it, the search proposing the people as they type, where they find themselves and say so; drawn for members only, never cached #}
+{# Member's own sheet block: link and trees once tied, else search to claim themselves; members only, never cached #}
 {% trans_default_domain 'genealogy' %}
 {% if is_granted('IS_AUTHENTICATED') %}
     {% set me = genealogy_me() %}

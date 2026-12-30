@@ -10,7 +10,7 @@
 
 namespace c975L\GenealogyBundle\Gedcom;
 
-// Reads a GEDCOM file into its records keyed by their id ("I0001"), the header, the submitter and the trailer left out: they describe the file and whoever wrote it (an address, a phone number), never the tree
+// Parses a GEDCOM into records by id, leaving out header, submitter and trailer, which describe the file not the tree
 class GedcomParser
 {
     // Records that are no part of the tree
@@ -19,10 +19,20 @@ class GedcomParser
     // The longest record id kept, the length of the xref columns
     public const int XREF_LENGTH = 20;
 
+    // The heaviest GEDCOM read, a tree of several hundred thousand people weighing less
+    public const int MAX_BYTES = 128 * 1024 ** 2;
+
+    // The deepest line level GEDCOM allows
+    private const int MAX_LEVEL = 99;
+
     // The records of a file, by type then id
     /** @return array<string, array<string, GedcomNode>> */
     public function parseFile(string $path): array
     {
+        if (is_file($path) && filesize($path) > self::MAX_BYTES) {
+            throw new InvalidGedcomException(sprintf('The GEDCOM file "%s" is too large.', basename($path)));
+        }
+
         $content = @file_get_contents($path);
         if (false === $content) {
             throw new InvalidGedcomException(sprintf('The GEDCOM file "%s" cannot be read.', basename($path)));
@@ -45,6 +55,10 @@ class GedcomParser
             }
 
             $level = (int) $matches[1];
+            if ($level > self::MAX_LEVEL) {
+                throw new InvalidGedcomException('This GEDCOM nests its lines deeper than allowed.');
+            }
+
             $node = new GedcomNode($matches[3], $this->unescape($matches[4] ?? ''), '' !== $matches[2] ? trim($matches[2], '@') : null);
             self::refuseAnsel($level, $stack, $node);
             if (0 === $level) {
@@ -96,7 +110,7 @@ class GedcomParser
         return [] !== $media ? [...$records, 'OBJE' => ($records['OBJE'] ?? []) + $media] : $records;
     }
 
-    // The media written inside a record (an OBJE holding its FILE instead of pointing to one) made records of their own, the lines left pointing to them, so that every reader finds them as the others; one media for each file, a file written twice shared
+    // Turns inline OBJE media into records pointed to by lines, one per file, so readers find them like others
     /** @param array<string, GedcomNode> $media */
     private static function liftMedia(GedcomNode $node, array &$media): void
     {

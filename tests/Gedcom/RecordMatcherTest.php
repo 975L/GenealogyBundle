@@ -189,6 +189,17 @@ class RecordMatcherTest extends TestCase
         $this->assertSame([RecordMatcher::KEPT, $uid, 'I3'], [$this->checks()[0]['kind'], $this->checks()[0]['uid'], $this->checks()[0]['xref']]);
     }
 
+    // Homonyms of one birth, all told alike those of the former file, stop at the bound
+    public function testHomonymsByThousandsStopAtTheBound(): void
+    {
+        $people = static fn (string $prefix): string => "0 HEAD\n" . implode('', array_map(static fn (int $number): string => "0 @{$prefix}{$number}@ INDI\n1 NAME Jean /Item/\n1 BIRT\n2 DATE 1850\n", range(1, 40))) . "0 TRLR\n";
+        $this->import($people('I'));
+
+        $this->import($people('P'));
+
+        $this->assertCount(RecordMatcher::MAX_CHECKS, $this->checks());
+    }
+
     // Homonyms born the same day of the same parents keep their uid on their id
     public function testHomonymsKeepTheirUidOnTheirId(): void
     {

@@ -31,7 +31,7 @@ class BookDocuments
     ) {
     }
 
-    // The citations of the person, their events, their unions and the events of those, each source and page once with their different notes; the note of a citation written only when it carries no scan, whose transcription the record already gives
+    // Citations of the person, events and unions, each source and page once, a citation note written only when it has no scan
     /**
      * @param list<Family> $families
      *
@@ -59,7 +59,7 @@ class BookDocuments
         ], $entries));
     }
 
-    // The photos and records of the person, of their unions and those their citations carry as scans; the files of one record (its pages, its PDF) sharing one entry by their transcription, a PDF drawn only for a record having no picture
+    // Photos and records of the person, unions and citation scans, files of one record sharing one entry, PDF only without picture
     /**
      * @param list<Family> $families
      *

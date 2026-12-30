@@ -1,4 +1,4 @@
-{# The implexes of an ancestry as laid out by ImplexCurve: per generation the Sosa numbers known (light) beside the different people (dark) on a logarithmic scale, the places of a full tree dashed, the implex rate as a curve on the right scale; every colour an attribute since the book and the preview read no stylesheet #}
+{# Ancestry implexes: known Sosa numbers and distinct people per generation on log scale, rate curve, colours as attributes #}
 {% trans_default_domain 'genealogy' %}
 <svg xmlns="http://www.w3.org/2000/svg" class="genealogy-implexes__curve" viewBox="0 0 {{ curve.width }} {{ curve.height }}" width="{{ curve.width }}" height="{{ curve.height }}" font-family="sans-serif" font-size="12"{% if label|default(null) %} role="img" aria-label="{{ label }}"{% endif %}>
     <rect width="{{ curve.width }}" height="{{ curve.height }}" fill="#ffffff"/>

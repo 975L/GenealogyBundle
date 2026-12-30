@@ -26,7 +26,7 @@ use Mcp\Server\Exception\ToolCallException;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// What the tree tells beyond a sheet, read as members read it on the kinship, unions between relatives, ancestor implexes and ancestor map pages and on « Explore »: how two people are related, which spouses were already related by blood, how far the ancestors of a person fold onto themselves, where they were born, and the figures of the whole tree
+// Read-only MCP tree insights as members see them: kinship, related spouses, implexes, birth places and tree figures
 class LineageMcpProvider implements McpToolProviderInterface
 {
     use McpInputTrait;

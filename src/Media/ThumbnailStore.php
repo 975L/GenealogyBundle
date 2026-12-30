@@ -20,6 +20,9 @@ class ThumbnailStore
 
     private const int WIDTH = 400;
 
+    // The decoder ImageMagick is told to use for each type of picture, never left to choose it from the content
+    private const array DECODERS = ['image/gif' => 'gif', 'image/jpeg' => 'jpeg', 'image/png' => 'png', 'image/webp' => 'webp'];
+
     public const array EXTENSIONS = ['gif', 'jpeg', 'jpg', 'pdf', 'png', 'webp'];
 
     // The extension asked for the JPEG a book embeds: WeasyPrint writes a WebP into the PDF as raw pixels, a book weighing five times more
@@ -97,9 +100,9 @@ class ThumbnailStore
         $image = new \Imagick();
         if ('pdf' === strtolower(pathinfo($source, PATHINFO_EXTENSION))) {
             $image->setResolution($resolution, $resolution);
-            $image->readImage($source . '[0]');
+            $image->readImage('pdf:' . $source . '[0]');
         } else {
-            $image->readImage($source);
+            $image->readImage(self::decoder($source) . ':' . $source);
             $image->autoOrient();
         }
         $image->setImageBackgroundColor('white');
@@ -111,6 +114,15 @@ class ThumbnailStore
         $image->setImageCompressionQuality(80);
 
         return $image;
+    }
+
+    // The decoder of a picture, read in its content: an SVG named as a photo would draw any file of the server
+    /** @throws \ImagickException */
+    private static function decoder(string $source): string
+    {
+        $type = (string) @mime_content_type((string) preg_replace('/\[\d+\]$/', '', $source));
+
+        return self::DECODERS[$type] ?? throw new \ImagickException('This file is no picture.');
     }
 
     // The picture drawn by jpeg() as a WebP, lighter for the same look, for the pages

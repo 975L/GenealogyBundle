@@ -9,7 +9,7 @@
         <section class="block-section genealogy-document">
             <div class="section-wrap">
                 {{ include('@c975LGenealogy/document/_breadcrumb.html.twig', {folder: folder, file: file}) }}
-                {# A picture is read on the page and opens over it as GalleryBundle's photos do (UiBundle's Image:Zoom), the same file both times, a 400 px thumbnail being too small to read a record; a PDF shows its thumbnail, the link opening it on its own #}
+                {# Pictures zoom over the page like GalleryBundle's (Image:Zoom), same file since 400 px is too small to read, PDFs open alone #}
                 {% set file_url = path('genealogy_media_file', {path: path}) %}
                 {% if file.extension|lower in ['gif', 'jpeg', 'jpg', 'png', 'webp'] %}
                     <div class="genealogy-document__scan">

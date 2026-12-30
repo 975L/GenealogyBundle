@@ -23,7 +23,7 @@ class AncestorPlaces
     // The events telling where someone was born, the baptism standing for a birth the records do not give
     private const array BIRTH = ['BIRT', 'CHR', 'BAPM'];
 
-    // The colours the generations take in turn, each read on a light page as on a dark one: drawn into the markers from here, given to the titles by the classes genealogy-generation--1 to 8 of sass/_people.scss, which holds the same list
+    // Generation colours readable on light and dark, used by markers and by genealogy-generation--1 to 8 in sass/_people.scss
     public const array COLORS = ['#c0392b', '#d35400', '#b7950b', '#27ae60', '#16a085', '#2e86c1', '#7d3c98', '#c2185b'];
 
     public function __construct(
@@ -31,7 +31,7 @@ class AncestorPlaces
     ) {
     }
 
-    // The ancestors of the person by generation with the rank of its colour, each with their birthplace and year when known, and the places by the order their first ancestor comes in, with the generations born there; null when nobody has this id
+    // Ancestors by generation with colour rank, birthplace and year if known, places ordered by first ancestor, null for unknown id
     /** @return array{person: Person, generations: list<array{generation: int, tone: int, ancestors: list<array{number: int, person: Person, place: ?Place, year: ?int}>}>, places: list<array{place: Place, generations: list<int>, ancestors: list<array{number: int, generation: int, person: Person, year: ?int}>}>}|null */
     public function of(string $xref): ?array
     {

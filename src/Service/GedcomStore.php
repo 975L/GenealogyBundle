@@ -23,7 +23,7 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
-// Keeps the last GEDCOM imported, outside the public folder: the file stays the reference, the database a copy for the pages, and a copy without addresses nor submitter the one the tree viewers read. A GEDCOM, or a GEDZIP carrying its media, dropped in the inbox (by FTP, whatever the software that wrote it) is imported from there
+// Keeps the last imported GEDCOM privately as the reference, a stripped copy for viewers, importing GEDCOM or GEDZIP from inbox
 class GedcomStore
 {
     // One import of a tree at a time, from the back office or the console
@@ -66,7 +66,7 @@ class GedcomStore
         return $dropped?->getPathname();
     }
 
-    // Imports the latest GEDCOM of the inbox and removes it with the older ones, outdated, a file arrived meanwhile kept for the next run; a file the import refuses is set aside as ".refused" rather than tried again at every run. Null when the inbox holds none
+    // Imports the newest inbox GEDCOM, removing older ones, keeping later arrivals, renaming a refused one ".refused", null if none
     public function importDropped(bool $force = false): ?ImportReport
     {
         $dropped = $this->getDropped();
@@ -105,7 +105,7 @@ class GedcomStore
         return $this->treeFolders->get('gedcom') . '/tree.ged';
     }
 
-    // Imports a new GEDCOM, or the one of a GEDZIP whose media are written into the media folder once the import succeeded, each media then tied to its file (MediaMatcher), from a copy of its own, then puts it in place of the one kept, the cached pages dropped once the tree or a media changed and TreeImportedEvent dispatched once the tree changed: a file the import refuses or fails on leaves the database, the file and the media as they were, and a reader never meets half a file
+    // Imports a GEDCOM or GEDZIP with media, then keeps the file, a failure leaving database, file and media untouched
     public function replace(string $source, bool $force = false): ImportReport
     {
         $lock = $this->lockFactory->createLock(TreeLock::key(self::LOCK, $this->treeFolders), 3600);

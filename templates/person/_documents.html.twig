@@ -1,4 +1,4 @@
-{# The documents drawn for a person, each a button showing a picture of its kind, in two groups: the PDF to download, those the application adds first, then the cover sheet, the wheel and the three trees with their A4 sheets when they need them and the implexes of the ancestors, each dated when drawn, the others saying that a click draws them; then what is seen on the site, the interactive tree, the interactive wheel, the whole tree in 3D (a picture of its own), the map of the ancestors and the pages the application adds, these drawn whole #}
+{# A person's documents as buttons: downloadable PDFs with date drawn or click to draw, then on-site views such as trees and map #}
 {% trans_default_domain 'genealogy' %}
 {% set dates = genealogy_pdf_dates(person, genealogy_chart_version()) %}
 {% set ancestors = person.father or person.mother %}

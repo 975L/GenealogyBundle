@@ -17,7 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// The charts of a person worth drawing, a tree holding the person alone and the implexes of someone without a parent being left out, and whether each needs A4 sheets; worked out for every chart at once, the tree loaded once, and kept until the next import or drawing version, the only things the charts change with
+// Which charts of a person are worth drawing and need A4 sheets, computed at once and cached until import or drawing version changes
 class ChartCatalog
 {
     public function __construct(
@@ -28,14 +28,14 @@ class ChartCatalog
     ) {
     }
 
-    // Each chart of a person (the cover sheet, ChartStore::CHARTS, then the implexes, the first and the last never on sheets): whether it needs A4 sheets, null for a chart not worth drawing; nothing for someone the tree does not hold
+    // Per chart, whether it needs A4 sheets, null if not worth drawing, nothing for a person not in the tree
     /** @return array<string, ?bool> */
     public function of(Person $person): array
     {
-        return $this->cache->get('c975l_genealogy_person_charts_' . ChartStore::VERSION . '_' . $person->getXref(), function (ItemInterface $item) use ($person): array {
+        return $this->cache->get('c975l_genealogy_person_charts_' . ChartStore::VERSION . '_' . $person->getUid(), function (ItemInterface $item) use ($person): array {
             $item->tag(TreeCacheInvalidator::CACHE_TAG);
             $tree = FamilyTree::load($this->entityManager, true);
-            $root = $tree->get($person->getXref());
+            $root = $tree->get($person->getUid());
             if (null === $root) {
                 return [];
             }

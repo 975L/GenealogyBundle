@@ -18,6 +18,9 @@ final readonly class AncestorTree
     // Far beyond any documented tree, a bound keeping the numbers within a 32-bit integer
     public const int MAX_GENERATIONS = 30;
 
+    // A bound on the numbers given, a forged file marrying siblings at each generation doubling them endlessly
+    public const int MAX_NUMBERS = 50000;
+
     /** @param array<int, Person> $people */
     private function __construct(
         public array $people,
@@ -29,8 +32,8 @@ final readonly class AncestorTree
     {
         $people = [1 => $root];
         $queue = [1];
-        while ([] !== $queue) {
-            $number = array_pop($queue);
+        for ($index = 0; isset($queue[$index]) && \count($people) < self::MAX_NUMBERS; ++$index) {
+            $number = $queue[$index];
             if (2 * $number >= 1 << self::MAX_GENERATIONS) {
                 continue;
             }

@@ -18,7 +18,7 @@ use c975L\GenealogyBundle\Gedcom\HistoryRecorder;
 use c975L\GenealogyBundle\Gedcom\RecordMapper;
 use c975L\UiBundle\Contract\DemoFixtureProviderInterface;
 
-// The demo's tree: a fictional family over four generations, read from the GEDCOM shipped beside the configuration the way a real one is imported, so that the person pages, the wheel and the book have someone to show
+// Demo tree of a fictional four-generation family, imported from the GEDCOM beside the configuration like a real one
 class GenealogyDemoFixtureProvider implements DemoFixtureProviderInterface
 {
     // The demo GEDCOM, fictional people in real towns

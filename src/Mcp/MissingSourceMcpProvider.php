@@ -24,7 +24,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The missing sources on the site's MCP endpoint, for an account that marks them on the site: the records the nearest generation of a person still misses, and the records searched for in vain, marked, listed and asked for again
+// MCP missing sources for accounts that mark them: nearest missing records, and vain searches marked, listed and retried
 class MissingSourceMcpProvider implements McpToolProviderInterface
 {
     use McpInputTrait;

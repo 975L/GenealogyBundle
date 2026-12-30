@@ -14,7 +14,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// What keeps a person or a family the same from one import to the next: its uid, given once and frozen, whatever id the genealogy software numbers it with this time, and the _UID the file gives it, if any
+// What keeps a person or family the same across imports: a frozen uid, plus the file's _UID if any
 trait UidTrait
 {
     public const string UID_PATTERN = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';

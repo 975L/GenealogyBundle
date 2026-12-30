@@ -15,7 +15,7 @@ use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\EventActs;
 
-// The tree around a person laid out as an hourglass, in pixels for an SVG: three generations of ancestors above, the person and their spouses in the middle, children and grandchildren below, each box in the colours shared by every chart and holding the given names, the surname and the dates on three lines, as wide as the longest of them, an arrow when the tree goes on beyond it, the lines joining parents to children, and where the union of each couple shown is told
+// Hourglass tree for SVG: ancestors above, person and spouses, descendants below, boxes with names, dates, arrows and union info
 class HourglassLayout
 {
     // The narrowest and widest a box gets, its width being that of the longest given names, surname or dates of the drawing, and its height for the three lines
@@ -48,7 +48,7 @@ class HourglassLayout
     // Room around the drawing, for the arrows above the farthest ancestors and below the last descendants
     private const int MARGIN = 20;
 
-    // The boxes and the lines of the tree, the unions of its couples (the parents of each ancestor on the line joining them, a spouse's under their box), each with the people leading from it to the person (line), and the size of the drawing, $trans writing the dates its boxes are sized for as the page prints them
+    // Boxes, lines, couple unions with their path to the person, and drawing size, $trans writing the dates that size the boxes
     /**
      * @param \Closure(string, array<string, int|string>): string $trans
      *

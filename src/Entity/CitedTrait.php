@@ -12,7 +12,7 @@ namespace c975L\GenealogyBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 
-// The sources a record or an event cites, each by the id of its source in the genealogy software with the page cited, the note written on the citation, its certainty (QUAY), whether a scan is attached to it, the id of the first and those of the others when it carries several; rewritten whole at each import
+// Sources cited by a record or event with page, note, certainty and scan ids, rewritten whole at each import
 trait CitedTrait
 {
     // Nullable so that the column joins a table already filled, on any database: none is read as an empty list

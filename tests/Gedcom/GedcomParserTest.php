@@ -95,4 +95,30 @@ class GedcomParserTest extends TestCase
 
         new GedcomParser()->parseFile('/nowhere/tree.ged');
     }
+
+    // Lines nested deeper than GEDCOM allows are refused, each level costing memory
+    public function testLinesNestedTooDeepAreRefused(): void
+    {
+        $this->expectException(InvalidGedcomException::class);
+
+        new GedcomParser()->parse("0 HEAD\n0 @I1@ INDI\n100 NOTE Text\n0 TRLR\n");
+    }
+
+    // A file over the limit is refused before it is read in memory
+    public function testAFileTooLargeIsRefused(): void
+    {
+        $path = (string) tempnam(sys_get_temp_dir(), 'gedcom-');
+        $handle = fopen($path, 'r+');
+        self::assertIsResource($handle);
+        ftruncate($handle, GedcomParser::MAX_BYTES + 1);
+        fclose($handle);
+
+        try {
+            $this->expectException(InvalidGedcomException::class);
+            $this->expectExceptionMessage('too large');
+            new GedcomParser()->parseFile($path);
+        } finally {
+            unlink($path);
+        }
+    }
 }

@@ -16,7 +16,7 @@ use c975L\UiBundle\Contract\CollectionSourceProviderInterface;
 use c975L\UiBundle\Model\CollectionItem;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// The history of the whole tree offered to UiBundle's "collection" block, one item a day, the news written that day among what the imports brought: for a members' page, as it names the people of the tree
+// Whole-tree history for UiBundle's "collection" block, one item a day, for members' pages since it names people
 class HistoryCollectionSource implements CollectionSourceProviderInterface
 {
     public function __construct(

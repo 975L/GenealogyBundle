@@ -17,11 +17,15 @@ use Doctrine\ORM\EntityManagerInterface;
 
 use function Symfony\Component\String\u;
 
-// The people of the tree who may be one, found after each import: the same given names and surname whatever their case and accents, a compatible sex, births and deaths at most two years apart when both are known, never a parent and their child nor two children of different couples. A human answers each pair, one person or two; the tree being a copy of the GEDCOM, one person is merged in the genealogy software, which the next import brings. Read in DQL alone, so that it runs on any database
+// Possible duplicates by names, sex and close dates, never a parent and child nor children of different couples; a human answers, merged upstream
 class Duplicates
 {
     // The years two births, or two deaths, of one person may be apart
     public const int YEARS_APART = 2;
+
+    // Bounds on the pairs told and on the namesakes compared, a file holding one name thousands of times never ending otherwise
+    public const int MAX_PAIRS = 5000;
+    private const int MAX_COMPARISONS = 2000000;
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -131,19 +135,38 @@ class Duplicates
         }
 
         $found = [];
-        foreach ($named as $namesakes) {
-            foreach ($namesakes as $index => $one) {
-                foreach (\array_slice($namesakes, $index + 1) as $other) {
-                    if (self::alike($one, $other)) {
-                        $pair = [$one['uid'], $other['uid']];
-                        sort($pair);
-                        $found[implode(' ', $pair)] = $pair;
-                    }
-                }
+        $compared = 0;
+        foreach (self::pairs($named) as [$one, $other]) {
+            if (++$compared > self::MAX_COMPARISONS || \count($found) >= self::MAX_PAIRS) {
+                break;
+            }
+            if (self::alike($one, $other)) {
+                $pair = [$one['uid'], $other['uid']];
+                sort($pair);
+                $found[implode(' ', $pair)] = $pair;
             }
         }
 
         return $found;
+    }
+
+    // Every two people of a same group, one pair at a time
+    /**
+     * @template T
+     *
+     * @param array<string, list<T>> $groups
+     *
+     * @return \Generator<int, array{T, T}>
+     */
+    private static function pairs(array $groups): \Generator
+    {
+        foreach ($groups as $group) {
+            foreach ($group as $index => $one) {
+                for ($next = $index + 1; isset($group[$next]); ++$next) {
+                    yield [$one, $group[$next]];
+                }
+            }
+        }
     }
 
     // Whether two namesakes may be one person

@@ -164,8 +164,7 @@ class ChartStoreTest extends BookTestCase
         $this->assertDirectoryDoesNotExist($this->folder);
     }
 
-    // A chart handed over under its kind and the id of the person, its A4 sheets with the mark after the id
-    // The drawing of a union of relatives kept by the union's id, none for a union of strangers or unknown
+    // Chart filed by kind and person id, A4 sheets marked after it, a relatives' union drawing by union id, none for strangers
     public function testTheDrawingOfAUnionOfRelatives(): void
     {
         $tree = $this->kinshipTree();
@@ -178,6 +177,17 @@ class ChartStoreTest extends BookTestCase
         $this->assertStringContainsString('/genealogy_person/' . TestEntityManager::uidOf($tree, 'I1'), PdfText::of((string) file_get_contents($chart)));
         $this->assertNull($store->implex('F5'));
         $this->assertNull($store->implex('F999'));
+    }
+
+    // An id of the file climbing out of the folder names a file inside it all the same
+    public function testTheIdOfAUnionNeverLeavesTheFolder(): void
+    {
+        $tree = $this->kinshipTree();
+        $tree->getConnection()->executeStatement("UPDATE genealogy_family SET xref = '../../F8' WHERE xref = 'F8'");
+        $tree->clear();
+        $store = new ChartStore($tree, TestTwig::wheelPdf(), TestTwig::treePdf(), TestTwig::implexPdf(), TestTwig::ancestorImplexesPdf($tree), TestTwig::coverSheet($tree), TestTwig::translator(), new TestFolders(['prints' => $this->folder]));
+
+        $this->assertSame($this->folder . '/implex', \dirname((string) $store->implex('../../F8')));
     }
 
     // The implexes of the ancestors kept as the other charts, none for someone without a parent

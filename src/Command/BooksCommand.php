@@ -26,7 +26,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Translation\LocaleSwitcher;
 
-// Draws ahead, in one language of the site, every PDF of every person of the tree, the bundle's and those the application adds (PersonChartProviderInterface), the members' own first: a chart is otherwise drawn when first opened, so it is run by hand, never by the preparation; run again, it only draws what the tree changed, and a run overtaken by a newer import, or by a GEDCOM dropped in the inbox, stops for the next one
+// Manually run command drawing every person's PDFs ahead in one language, incremental, stopping if a new import arrives
 #[AsCommand(
     name: 'c975l:genealogy:books',
     description: 'Draws every PDF of every person of the tree in one language, the members\' people first'

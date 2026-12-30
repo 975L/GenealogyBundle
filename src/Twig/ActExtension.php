@@ -17,7 +17,7 @@ use c975L\GenealogyBundle\Service\EventActs;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Attribute\AsTwigFunction;
 
-// The records attesting the dates the interactive tree, the sheets and the union dates component show, read from their templates: the address of the scan of a birth, death, marriage or divorce or of a citation, how a citation is named and the addresses it holds, the page a media opens on, and the dates of a union's marriage and divorce
+// Template access to records attesting dates: scan addresses, citation names and addresses, media page, union dates
 class ActExtension
 {
     // An address a member may follow, without the punctuation closing the sentence it stands in

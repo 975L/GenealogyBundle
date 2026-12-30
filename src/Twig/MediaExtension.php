@@ -24,7 +24,7 @@ class MediaExtension
     ) {
     }
 
-    // The signed address of a media's thumbnail, null when none can be drawn. Valid until the end of the next hour rather than for a fixed length, so that the address stays the same across the renders of the hour and the browser keeps the thumbnail in its cache
+    // Signed media thumbnail address or null, valid to the end of the next hour so it stays stable and browser cache holds
     #[AsTwigFunction('genealogy_thumbnail_url')]
     public function thumbnailUrl(string $path): ?string
     {

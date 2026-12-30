@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
-// The tie between two people named through their closest common ancestors: a direct line, siblings and half-siblings, uncles and nephews, cousins and their generations apart, half cousins through one ancestor only, a couple of cousins whose child reaches its ancestors twice, spouses and people unrelated
+// Kinship naming via closest common ancestors: direct line, siblings, uncles, cousins, half ties, implex, spouses, unrelated
 #[RequiresPhpExtension('pdo_sqlite')]
 class KinshipTest extends TestCase
 {

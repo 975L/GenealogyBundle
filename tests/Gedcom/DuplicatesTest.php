@@ -104,6 +104,15 @@ class DuplicatesTest extends TestCase
         $this->assertEqualsCanonicalizing(['I1', 'I2'], [$open[0]['person']->getXref(), $open[0]['other']->getXref()]);
     }
 
+    // A file repeating one name tells no more pairs than the bound
+    public function testARepeatedNameStopsAtTheBound(): void
+    {
+        $people = array_map(static fn (int $number): string => "0 @I{$number}@ INDI\n1 NAME Jean /Item/\n", range(1, 120));
+        $this->importAfter("0 HEAD\n" . implode('', $people) . "0 TRLR\n");
+
+        $this->assertSame(Duplicates::MAX_PAIRS, $this->entityManager->getRepository(Duplicate::class)->count([]));
+    }
+
     // Two people answered stay answered through the next imports and leave the list
     public function testTwoPeopleAreNeverAskedAgain(): void
     {

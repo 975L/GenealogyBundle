@@ -15,7 +15,7 @@ use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
 
-// The unions of the tree whose spouses were already related by blood (implexes), found by the kinship of each couple, the closest ties first; the tree read once per request, a page drawing its unions one by one
+// Unions of spouses already blood-related (implexes), found by each couple's kinship, closest first, tree read once per request
 class Implexes implements TreeStateInterface
 {
     private ?FamilyTree $tree = null;

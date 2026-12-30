@@ -19,7 +19,7 @@ use c975L\GenealogyBundle\Service\EventActs;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The trees of a person drawn sideways as a PDF to print, by SheetPrinter: all their ancestors, all their descendants, or both as an hourglass, on one A4 page when it holds on it, otherwise as one poster or as A4 sheets to put together
+// A person's sideways trees as PDF by SheetPrinter: ancestors, descendants or hourglass, on one A4, a poster or sheets
 class TreePdf
 {
     // Room around the tree, and above it for the title

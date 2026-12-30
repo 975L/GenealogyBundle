@@ -84,7 +84,7 @@ class PdfCanvas
         return $this->text($text, $x, $y, $size, 0, false, $anchor)->link($left, $y - $size, $width, $size * 1.3, $url);
     }
 
-    // A line of text turned by its angle leading to an address, its middle on the baseline at the point given: one area when it lies flat or upright, squares along it otherwise, so that a slanting line does not cover its neighbours
+    // Clickable area for an angled text line, using squares along slanted lines so it does not cover neighbours
     public function turnedLink(float $x, float $y, float $length, float $size, float $degrees, string $url): static
     {
         $angle = deg2rad($degrees);

@@ -28,7 +28,7 @@ class PdfFooter
     ) {
     }
 
-    // "SampleJohn-Wheel-I1.pdf · page 1 / 3 · generated on 1/31/26, 2:05 PM (Paris time) by {logo} catalog.example", the page and count given as numbers or as placeholders an HTML engine fills, the logo always a placeholder left to who draws the page
+    // PDF footer with file name, page count and generation date, numbers or placeholders, logo left to the page drawer
     public function text(string $name, int | string $page, int | string $pages): string
     {
         return $this->translator->trans('chart.footer', [
@@ -46,7 +46,7 @@ class PdfFooter
         return trim((string) $this->configService->get('site-url'));
     }
 
-    // The day and time in the language read, at the hour of the site's "site-timezone" and naming it, PHP's standing in for an unknown one, the narrow space English puts before AM and PM missing from the standard fonts of a PDF
+    // Date and time in the site's timezone with its name, falling back to PHP's, without the narrow space PDF fonts lack
     private function now(): string
     {
         $timezone = $this->configService->get('site-timezone');

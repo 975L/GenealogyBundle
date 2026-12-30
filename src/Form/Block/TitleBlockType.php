@@ -15,7 +15,7 @@ use c975L\UiBundle\Form\TrixEditorType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-// The "data" sub-form of the kinds drawing what the tree or the media folder hold (today's events, the documents, the saves): the block only says what they are introduced with, a title and a text under it
+// "data" sub-form for kinds drawing tree or media content: only an introductory title and text
 class TitleBlockType extends AbstractBlockType
 {
     protected const string TRANSLATION_DOMAIN = 'genealogy';

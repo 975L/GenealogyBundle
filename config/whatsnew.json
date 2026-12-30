@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-30",
+        "description": [
+            {
+                "en": "Genealogy: the folders holding the tree's media and exports can now be changed by a super administrator only.",
+                "fr": "Généalogie : les dossiers des médias et des exports de l'arbre ne peuvent plus être modifiés que par un super administrateur.",
+                "es": "Genealogía: las carpetas de los archivos y de las exportaciones del árbol solo puede cambiarlas ahora un superadministrador."
+            }
+        ]
+    },
+    {
         "date": "2026-12-29",
         "description": [
             {

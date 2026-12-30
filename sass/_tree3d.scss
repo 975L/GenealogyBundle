@@ -1,4 +1,10 @@
-// The whole tree in 3D, drawn in the browser on a night background whatever the theme, its legend, card and arrows laid over it; the library's own styles are given here, its injected stylesheet being refused by the site's policy
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
+// Browser-drawn 3D tree on a night background with overlays, library styles given here since the site policy blocks its injected CSS
 .genealogy-tree3d__tools {
     display: flex;
     flex-wrap: wrap;

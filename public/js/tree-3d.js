@@ -1,4 +1,12 @@
-// The whole tree in 3D around a person, drawn with 3d-force-graph (loaded before as ForceGraph3D) and the shapes of three.js: the ancestors on a cone above, each at the angle of their Sosa number, the descendants below, a generation by level, everyone else beside the relative they are reached from
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+// 3D tree around a person with 3d-force-graph (ForceGraph3D) and three.js: ancestors on a cone by Sosa angle, descendants below
 const stage = document.querySelector('[data-tree3d="stage"]');
 const part = (name) => document.querySelector(`[data-tree3d="${name}"]`);
 const labels = JSON.parse(stage.dataset.labels);
@@ -242,7 +250,7 @@ function relabel() {
     dirty = true;
 }
 
-// Each name over its shape, a name drawn first keeping its place: those it would cover show as the camera comes nearer; the size of the box read once, a name shown or hidden only when that changes, so that the page is laid out once a frame and not once a name
+// Names drawn above shapes, hidden ones appearing as camera nears, laying out once a frame by changing only on visibility change
 function drawLabels() {
     const box = part('labels');
     const camera = graph.camera().position;

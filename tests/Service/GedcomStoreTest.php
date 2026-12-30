@@ -282,6 +282,27 @@ class GedcomStoreTest extends TestCase
         $this->store->importDropped();
     }
 
+    // A GEDZIP whose GEDCOM unpacks over the limit is refused on the size it declares, before any of it is written
+    #[RequiresPhpExtension('zip')]
+    public function testAGedzipHoldingATooLargeGedcomIsRefused(): void
+    {
+        $large = $this->folder . '-inbox/large.ged';
+        new Filesystem()->dumpFile($large, '');
+        $handle = fopen($large, 'r+');
+        self::assertIsResource($handle);
+        ftruncate($handle, GedcomParser::MAX_BYTES + 1);
+        fclose($handle);
+        $zip = new \ZipArchive();
+        $zip->open($this->folder . '-inbox/item-1.zip', \ZipArchive::CREATE);
+        $zip->addFile($large, 'gedcom.ged');
+        $zip->close();
+
+        $this->expectException(InvalidGedcomException::class);
+        $this->expectExceptionMessage('GEDZIP is too large');
+
+        $this->store->replace($this->folder . '-inbox/item-1.zip');
+    }
+
     // A GEDZIP the import refuses writes none of its media
     #[RequiresPhpExtension('zip')]
     public function testARefusedGedzipWritesNoMedia(): void

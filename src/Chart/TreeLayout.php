@@ -15,7 +15,7 @@ use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\EventActs;
 
-// A tree laid out sideways in millimetres for a PDF, a generation per column: the person on the left and every ancestor or every descendant to the right, or both as an hourglass, the ancestors then on the left; the last people of each branch stacked one under the other, everyone else facing the middle of their own, joined by elbowed lines
+// Sideways tree for PDF, a generation per column, ancestors, descendants or hourglass, joined by elbowed lines
 final readonly class TreeLayout
 {
     public const string ANCESTORS = 'ascendants';
@@ -61,7 +61,7 @@ final readonly class TreeLayout
     ) {
     }
 
-    // The tree of a kind around a person, $trans writing a text of the bundle in the reader's language, $act giving the address of the record attesting a date of a person or a family (EventActs::url()), no tick drawn without it
+    // Tree of a kind around a person, with $trans for texts and $act for record addresses, no tick without it
     /**
      * @param \Closure(string, array<string, int|string>): string $trans
      * @param (\Closure(Person|Family, string): ?string)|null     $act
@@ -112,7 +112,7 @@ final readonly class TreeLayout
         return ['person' => $person, 'number' => $number, 'same' => $same, 'spouses' => false, 'union' => $union, 'children' => array_map(static fn (int $parent): array => self::ancestorNode($ancestors, $parent, $first), $parents)];
     }
 
-    // A person and their children: one box for a single union, a box per couple for several, each with the spouse's box under it and leading to the children of that couple; one met again by another line (implex), or their own descendant, drawn alone and saying their branch is shown elsewhere
+    // Person and children boxes, one per union, repeated or self-descended people drawn alone noting their branch is elsewhere
     /**
      * @param array<int, true> $seen
      *
@@ -140,7 +140,7 @@ final readonly class TreeLayout
         return $nodes;
     }
 
-    // The descendants laid out to the right, moved up or down so that the person meets their ancestors' row, the person's box drawn once, or once per couple stacked in the person's column, joined by a bar on the ancestors' side of an hourglass
+    // Right-hand descendants shifted to meet the ancestors' row, the person drawn once or once per couple joined by a bar
     /**
      * @param list<array<string, mixed>>                                                                                                                                                   $placed
      * @param list<array{person: Person, number: ?int, same: ?int, spouses: bool, union?: ?Family, couple?: array{spouse: ?Person, family: Family}, children: list<array<string, mixed>>}> $nodes
@@ -171,7 +171,7 @@ final readonly class TreeLayout
         return [...$placed, ...self::shifted($descendants, $shift)];
     }
 
-    // A person and their branch laid out from their own row: each branch after the first moved down only as far as needed for none of its generations to meet the branches before it, the person facing the middle of their own; rows relative to the person, with the highest and lowest row each generation of the branch takes
+    // Lays a branch from its own row, moving later branches down just enough not to overlap, with rows relative to the person
     /**
      * @param array{person: Person, number: ?int, same: ?int, spouses: bool, union?: ?Family, couple?: array{spouse: ?Person, family: Family}, children: list<array<string, mixed>>} $node
      *
@@ -337,7 +337,7 @@ final readonly class TreeLayout
         return '' === $dates ? [] : [['act' => (string) $first], ['text' => $dates], ['act' => (string) $last]];
     }
 
-    // The name, the dates ticked and the id, the union of an ancestor couple on the father's box, each couple a descendant formed on a line of its own with its dates, the one couple of a box drawn per couple, where to look for someone met again
+    // Box content: name, ticked dates, id, ancestor couple unions on the father's box, descendant couples on their own lines
     /**
      * @param array{person: Person, number: ?int, same: ?int, spouses: bool, union?: ?Family, couple?: array{spouse: ?Person, family: Family}, children: list<array<string, mixed>>} $node
      * @param \Closure(string, array<string, int|string>): string                                                                                                                    $trans

@@ -19,7 +19,7 @@ use c975L\GenealogyBundle\Enum\HistoryAction;
 use c975L\GenealogyBundle\Service\TreeCacheInvalidator;
 use Doctrine\ORM\EntityManagerInterface;
 
-// The people an import paired with doubt, answered by a human: one person or two. The answer leaves the tree as if the import had paired them right, the uid going back to whoever held it and the history of that import told again
+// Doubtful pairs answered by a human, the tree then restored as if paired right, uids returned and history retold
 class ImportChecks
 {
     public const string SAME = 'same';

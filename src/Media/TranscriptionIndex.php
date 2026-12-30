@@ -18,7 +18,7 @@ use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Service\TreeStateInterface;
 use Doctrine\ORM\EntityManagerInterface;
 
-// The transcriptions written in the genealogy software, read once a request: the note of a media, else the note of a citation carrying it as its scan; kept by the path of the file without its extension, the scan and the PDF of one record sharing it, a media without file never kept
+// Transcriptions from media notes or citation notes, read once per request, keyed by path without extension
 class TranscriptionIndex implements TreeStateInterface
 {
     // The records a citation note may be written on
@@ -60,7 +60,7 @@ class TranscriptionIndex implements TreeStateInterface
         return $this->notes()[$base] ?? null;
     }
 
-    // The first citation carrying a file as its scan, by its path without extension, with the source it cites, one tied by the name of the file alone (EventRecords) only when no other names a source; null for none
+    // First citation carrying a file as scan with its source, a filename-only tie used only if none names a source
     /** @return array{citation: array<string, mixed>, source: ?Source}|null */
     public function citationOf(string $base): ?array
     {

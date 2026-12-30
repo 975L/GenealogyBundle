@@ -12,7 +12,7 @@ namespace c975L\GenealogyBundle\Chart;
 
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
-// The charts an application adds to those the bundle draws for a person: ChartStore draws them on demand, dates them and purges them, the sheet lists them with the picture of their kind, the zip gathers them and the agents read their addresses
+// Application charts added to the bundle's, drawn, dated and purged by ChartStore, listed, zipped and read by agents
 #[AutoconfigureTag(self::TAG)]
 interface PersonChartProviderInterface
 {

@@ -22,7 +22,7 @@ use c975L\GenealogyBundle\Tests\Fixtures\TestTwig;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
-// The trees laid out sideways: the person on the left, a generation per column, no two boxes of a column overlapping, the hourglass with the ancestors on the left, and someone met again by another branch drawn alone, pointing to their first place
+// Sideways trees: person left, a generation per column, no overlap, hourglass ancestors on left, repeated people pointing back
 #[RequiresPhpExtension('pdo_sqlite')]
 class TreeLayoutTest extends TestCase
 {

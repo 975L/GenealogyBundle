@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.34.3
+
+Thumbnails and imports hardened against forged files
+
+- Thumbnails: type of a picture read in its content, an SVG named as a photo no longer drawn (30/12/2026)
+- GEDCOM import: file over 128 MB or nested deeper than 99 levels refused (30/12/2026)
+- GEDCOM import: possible duplicates and people to check bounded, a forged file no longer blocking the import (30/12/2026)
+- Charts: ancestors numbered bounded to 50,000, a forged tree no longer exhausting the server (30/12/2026)
+- Charts: list of the charts of a person kept by their uid, an id of the file breaking its cache key (30/12/2026)
+- Charts: id of a union made safe in the name of its drawing (30/12/2026)
+- Configuration: folders of the medias and of the exports editable by a super administrator only (30/12/2026)
+- License header on every source file (30/12/2026)
+- Comments: shortened, one line each, in English (30/12/2026)
+
 ## v1.34.2
 
 3d-force-graph 1.82.0

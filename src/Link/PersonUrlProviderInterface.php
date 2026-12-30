@@ -12,7 +12,7 @@ namespace c975L\GenealogyBundle\Link;
 
 use c975L\GenealogyBundle\Entity\Person;
 
-// The absolute address of a person's sheet, given outside the site (the QR code of every PDF, the events of the calendar): a site serving the tree under addresses of its own aliases this interface to a service of its own
+// Absolute address of a person's sheet used outside the site, aliasable by sites serving the tree elsewhere
 interface PersonUrlProviderInterface
 {
     // The absolute address of the sheet of the person

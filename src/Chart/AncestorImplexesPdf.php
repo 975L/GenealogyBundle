@@ -18,7 +18,7 @@ use c975L\GenealogyBundle\Service\AncestorImplexes;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 use Twig\Environment;
 
-// How far the ancestors of a person fold onto themselves as an A4 PDF, kept by ChartStore: the curve, the table of the generations and the ancestors holding several Sosa numbers, each leading to their sheet on the site, that of the person as a QR code
+// How far ancestors fold back on themselves as a PDF kept by ChartStore: curve, generation table and multiple Sosa ancestors
 class AncestorImplexesPdf
 {
     public function __construct(

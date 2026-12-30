@@ -25,7 +25,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The charts of a person kept as PDF, the ancestor wheel and the three trees, each as one poster and as A4 sheets, the implexes of their ancestors and their cover sheet, and the drawing of a union of spouses related by blood: drawn once per language, named after the last import and the style of the application (PrintStyleInterface), the only other things a chart changes with, the previous one of the same person and language removed; the charts an application adds (PersonChartProviderInterface) drawn, dated and purged by their provider
+// Per-person chart PDFs cached by language, named from import and print style, old ones replaced; app charts kept by their provider
 class ChartStore implements TreeStateInterface
 {
     public const string WHEEL = 'roue';
@@ -117,7 +117,7 @@ class ChartStore implements TreeStateInterface
         return $chart;
     }
 
-    // The PDF of a person already drawn and when, by kind, none drawn here: the charts of the last import in the reader's language, the fingerprint given by a caller already holding it, and those of the application as their provider last drew them
+    // Already drawn PDFs of a person by kind with dates, drawing none, for the last import in the reader's language
     /** @return array<string, \DateTimeImmutable> */
     public function drawn(string $uid, ?string $fingerprint = null): array
     {
@@ -142,7 +142,7 @@ class ChartStore implements TreeStateInterface
         return $drawn;
     }
 
-    // Removes the charts drawn before the last import, whatever their person or language, every one of a kind no longer drawn, and the folders of the documents the bundle no longer draws that no application claims; each provider purging its own
+    // Purges charts older than the last import, retired kinds and unclaimed folders, each provider purging its own
     public function purge(): void
     {
         $current = '-' . $this->fingerprint() . '.pdf';
@@ -214,10 +214,10 @@ class ChartStore implements TreeStateInterface
         return $this->treeFolders->get('prints') . '/' . DrawingFolders::of($kind) . '/' . $this->stem($key) . '-' . $fingerprint . '.pdf';
     }
 
-    // What the files of a chart are named before the import they were drawn after: the id and the language it is written in, the folder telling its kind
+    // What the files of a chart are named before the import they were drawn after: the id, made safe for a path as the file may hold any, and the language, the folder telling its kind
     private function stem(string $key): string
     {
-        return $key . '-' . $this->translator->getLocale();
+        return rawurlencode($key) . '-' . $this->translator->getLocale();
     }
 
     // The tree read once per import, loaded only when a chart is drawn

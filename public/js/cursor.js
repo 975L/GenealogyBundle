@@ -1,3 +1,11 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
 // The cursor of a chart going back in time: what joined the tree after the day chosen is emptied, what joined it that very day is brought out
 document.querySelectorAll('[data-cursor="tools"]').forEach((tools) => {
     const part = (name) => tools.querySelector(`[data-cursor="${name}"]`);

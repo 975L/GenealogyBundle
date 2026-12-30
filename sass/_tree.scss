@@ -1,4 +1,10 @@
-// The tree around a person and the ancestor wheel, drawn on the server as SVGs in a frame bleeding over the whole width of the screen past the measure of the page, as the site's full-bleeds do, the half scrollbar it sticks out by clipped by the body and covered by its gutter; on a short screen, a phone held in landscape, the frame fills the screen under its zoom buttons and opens near the person, elsewhere it is whole at first in a frame low enough to leave their tools in sight, brought nearer in it (zoom.js); the tree's boxes coloured by sex, the person's own outlined
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
+// Server-drawn SVG tree and wheel in a full-bleed frame, filling short screens and opening near the person, boxes coloured by sex
 .genealogy-chart__scroll {
     box-sizing: border-box;
     max-height: var(--genealogy-chart-height, calc(100dvh - 4em));

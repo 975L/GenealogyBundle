@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Entity\Event;
 use c975L\GenealogyBundle\Entity\Family;
 use c975L\GenealogyBundle\Entity\Person;
 
-// The life of a person told in the order it was lived: their own events, those of their unions, the births of their children and the deaths of their parents, spouses and children while they lived, each with the sources it is read in
+// A person's life in order: own and union events, children's births, deaths of relatives during their life, with sources
 /**
  * @phpstan-type Citation array{source: string, page: ?string, note: ?string, quality?: ?int, scan?: bool, media?: ?string, otherMedia?: list<string>}
  * @phpstan-type Line array{event: Event, tie: ?string, people: list<Person>, citations: list<Citation>}

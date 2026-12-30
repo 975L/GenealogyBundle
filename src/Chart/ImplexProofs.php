@@ -15,7 +15,7 @@ use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Enum\Sex;
 use c975L\GenealogyBundle\Service\EventActs;
 
-// The records proving a union of relatives link by link: the marriage of each union of the common ancestors the two lines come from, the birth of everybody down each line naming their parents, then the marriage of the spouses; each with its date and the address of its scan, none when no record attests it yet
+// Records proving the relation link by link (marriages, births, spouses' marriage), with date and scan address, none if unattested
 final class ImplexProofs
 {
     // The links of a union of relatives, $trans writing a text of the bundle in the reader's language, $act giving the address of the record attesting a date (EventActs::url())

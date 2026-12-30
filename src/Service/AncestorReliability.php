@@ -15,7 +15,7 @@ use c975L\GenealogyBundle\Chart\AncestorTree;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
 
-// How well the ancestors of a person are proven, read from the GEDCOM alone: proven by a citation carrying a scan or the highest certainty (QUAY 3), sourced by any other citation, unsourced otherwise; with the dates that cannot be right
+// How proven ancestors are, from GEDCOM alone: proven by a scan or QUAY 3, sourced by other citations, with impossible dates
 class AncestorReliability
 {
     public const string PROVEN = 'proven';

@@ -119,7 +119,7 @@ class ChartControllerTest extends BookTestCase
         $this->controller()->ancestorImplexes($this->uid('I12'));
     }
 
-    // Every chart worth drawing with its A4 sheets when it needs them and the implexes, under the names they open with one by one, in a zip removed once sent; a chart of the application left out until drawn, then first
+    // Zips every worthwhile chart with needed A4 sheets and implexes, removed once sent, app charts skipped until drawn
     #[RequiresPhpExtension('zip')]
     public function testTheArchiveOfAPerson(): void
     {

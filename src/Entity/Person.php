@@ -17,7 +17,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A person of the tree as the last GEDCOM imported describes them, kept under their uid so that whatever points to them (a fact, an account) survives the next import, the id of the genealogy software ("I0001") changing when it renumbers
+// A person as the last GEDCOM describes them, kept by uid so facts and accounts survive renumbering
 #[ORM\Entity(repositoryClass: PersonRepository::class)]
 #[ORM\Table(name: 'genealogy_person')]
 #[ORM\Index(name: 'genealogy_person_surname', fields: ['surname'])]

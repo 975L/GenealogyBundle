@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# (c) 2026: 975L <contact@975l.com>
+# (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+#
+# This source file is subject to the MIT license that is bundled
+# with this source code in the file LICENSE.
 
 # Lists the shipped and published versions of the vendored 3D tree libraries, or fetches one: bin/vendor-assets.sh [three 0.186.0]
 

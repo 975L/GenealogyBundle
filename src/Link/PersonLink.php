@@ -10,7 +10,7 @@
 
 namespace c975L\GenealogyBundle\Link;
 
-// A page the application adds for a person to their sheet or to the member's own block: the key the agents read it by, its address, its label and the picture shown on its button, none showing the button alone
+// An app-added person page on the sheet or member block, with agent key, address, label and optional button picture
 final readonly class PersonLink
 {
     public function __construct(

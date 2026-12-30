@@ -19,7 +19,7 @@ use c975L\GenealogyBundle\Entity\Source;
 use c975L\GenealogyBundle\Enum\Sex;
 use Symfony\Component\String\UnicodeString;
 
-// Writes one GEDCOM record onto its entity: names, the other names of a person among them, events with their place, address and notes, notes, the sources it cites, its links and associations, and the media it points to, the civil records among them tied to the event they tell (EventRecords). Only the tags below are read
+// Writes a GEDCOM record onto its entity with names, events, notes, sources, links and media; only listed tags are read
 class RecordMapper
 {
     // Raised when the mapper reads more of a file, or the import draws more from it (FactDetector), so that the last file imported again is read anew rather than taken as unchanged
@@ -196,7 +196,7 @@ class RecordMapper
         return [$name->valueOf('GIVN') ?? trim($parts[0] . ' ' . ($parts[2] ?? '')), $name->valueOf('SURN') ?? trim($parts[1] ?? '')];
     }
 
-    // The names of a person beside their first one, each once: the other NAME with their kind (null when the software knows none), the nickname and the everyday name of any of them; one that only repeats the first name is left out
+    // A person's other names once each with kind, nickname and everyday name, skipping repeats of the first name
     /** @return list<array{type: ?string, givenNames: string, surname: string}> */
     public static function otherNames(GedcomNode $person): array
     {
@@ -269,7 +269,7 @@ class RecordMapper
         return $events;
     }
 
-    // Whether an event is one of the kinds kept and tells something: a residence naming neither place, address, source nor note is left out, as is the fact whose value is the id of a person, the trace of a merge the software keeps for itself
+    // Whether an event is a kept kind and says something, dropping empty residences and the software's merge trace facts
     /** @param list<string> $kinds */
     public static function isKept(GedcomNode $event, array $kinds): bool
     {
@@ -354,7 +354,7 @@ class RecordMapper
         return $this->places[$key];
     }
 
-    // An event by what it is: its kind, the TYPE naming a custom event or fact apart from its own words, and its address; a custom event typed as a residence, as Gramps writes a couple's, is a residence at the address its words give
+    // Identifies an event by kind, TYPE and address; a custom residence-typed event is a residence at its words' address
     public static function typed(GedcomNode $event): Event
     {
         if (!\in_array($event->tag, self::NAMED_BY_TYPE, true)) {
@@ -442,7 +442,7 @@ class RecordMapper
         return $notes;
     }
 
-    // The sources a record or an event cites by pointer, each with its page and note, its certainty and the id of the first scan of the record cited, the others listed apart only when there are some; a source written inline, with no record of its own, is left out
+    // Sources cited by pointer with page, note, certainty and first scan id, inline sources without record left out
     /** @return list<array{source: string, page: ?string, note: ?string, quality: ?int, scan: bool, media: ?string, otherMedia?: list<string>}> */
     private function citations(GedcomNode $node): array
     {
@@ -527,7 +527,7 @@ class RecordMapper
         return self::mediaPath($path, $this->mediaRoot);
     }
 
-    // A media path as it is kept: "/home/me/tree/Medias/Photos/a.jpg" gives "Photos/a.jpg" with "Medias"; a relative path without that folder (a GEDZIP's "Photos/a.jpg") is kept whole, an absolute one reduced to its file name; ".." never kept. Shared with the GEDZIP reader, which writes each file where its media will look for it
+    // Normalizes a media path relative to "Medias", dropping ".." and reducing absolute ones, shared with the GEDZIP reader
     public static function mediaPath(string $path, string $mediaRoot): string
     {
         $path = str_replace('\\', '/', trim($path));

@@ -15,7 +15,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// Two people of the tree who may be one, found after an import (Duplicates) and answered by a human: one person, to merge in the genealogy software, or two, never asked again. Kept by their uids, the smaller first, so that the answer outlives the next imports
+// Possible duplicate pair found after import and answered by a human, kept by sorted uids so the answer survives imports
 #[ORM\Entity]
 #[ORM\Table(name: 'genealogy_duplicate')]
 #[ORM\UniqueConstraint(name: 'genealogy_duplicate_pair', fields: ['uid', 'otherUid'])]

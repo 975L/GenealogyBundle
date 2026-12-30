@@ -5,7 +5,7 @@
 {% set robots = 'noindex, nofollow' %}
 
 {% block content %}
-    {# The tree around the person drawn on the server as an SVG, shown whole in the width of the page and brought nearer by the buttons above, the wheel of the mouse or two fingers: a click on someone opens the tree around them, an arrow telling where it goes on, a tick beside a date leading to the record attesting it; everyone and every line dated by the day the last of the people leading from them to the person joined the tree, the tree growing from the person as the cursor above goes forward #}
+    {# Server SVG tree around the person with zoom, click to recentre, arrows and ticks, dated by join day for the growth cursor #}
     <section class="block-section genealogy-chart">
         <div class="section-wrap">
             {{ include('@c975LUi/components/Section/_head.html.twig', {title: person.fullName, eyebrow: ''}) }}

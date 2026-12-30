@@ -38,13 +38,16 @@ class GedzipReader
         $zip = $this->open($zipPath);
         try {
             $gedcom = $this->gedcomEntry($zip) ?? throw new InvalidGedcomException('This GEDZIP holds no GEDCOM.');
+            if (($zip->statName($gedcom)['size'] ?? 0) > GedcomParser::MAX_BYTES) {
+                throw new InvalidGedcomException('The GEDCOM of this GEDZIP is too large.');
+            }
             $this->copy($zip, $gedcom, $gedcomPath);
         } finally {
             $zip->close();
         }
     }
 
-    // Writes the media files of the zip into the media folder, once its GEDCOM is imported, and tells how many were written; a file already there with the same size and checksum left alone, an entry that cannot be read skipped, the tree being imported already
+    // Writes zip media into the folder after import, skipping identical or unreadable ones, and counts writes
     public function media(string $zipPath): int
     {
         $written = 0;
@@ -111,7 +114,7 @@ class GedzipReader
         return 1 === \count($found) ? $found[0] : null;
     }
 
-    // An entry streamed to its file, written aside then moved in place so that a reader never meets half a file, refused when it unpacks to more than it declares: a zip bomb lies about its size, which the room left was checked on
+    // Streams an entry aside then moves it in place, refusing one larger than declared as a zip bomb guard
     private function copy(\ZipArchive $zip, string $name, string $target): void
     {
         $size = $zip->statName($name)['size'] ?? null;

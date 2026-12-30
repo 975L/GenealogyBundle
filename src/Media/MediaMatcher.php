@@ -15,7 +15,7 @@ use c975L\GenealogyBundle\Gedcom\GedcomParser;
 use c975L\GenealogyBundle\Gedcom\GedzipReader;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Ties each media of the tree to its file whatever the folders it was sent in: the paths of a GEDCOM are those of the computer it was exported on, which the media folder seldom repeats. The file is found by its name, the folders both paths share telling two files of one name apart; a doubt leaves the media without a file rather than showing the picture of someone else
+// Ties tree media to files by name, shared folders breaking ties, leaving no file rather than a wrong picture
 class MediaMatcher
 {
     public function __construct(

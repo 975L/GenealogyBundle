@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 
-// The figures of the tree: its size, the lives, the marriages and the children by century, the names most borne and the longest lives; an empty tree gives no figure to divide by nothing, and the figures are worked out once per import
+// Tree figures: size, lives, marriages, children by century, names and longest lives, no division by zero, computed once per import
 #[RequiresPhpExtension('pdo_sqlite')]
 class TreeStatisticsTest extends TestCase
 {

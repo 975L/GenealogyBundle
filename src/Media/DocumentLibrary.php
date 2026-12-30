@@ -15,7 +15,7 @@ use c975L\GenealogyBundle\Gedcom\GedcomParser;
 use c975L\GenealogyBundle\Service\SearchText;
 use c975L\GenealogyBundle\Service\TreeStateInterface;
 
-// The documents of the media folder as members browse them, folder by folder whatever their depth, whatever the GEDCOM says of them; a folder is named by its path in the media folder ("Export/Records"), the media folder itself by ROOT, a name no folder right under it may then bear
+// Documents of the media folder browsed by folder regardless of GEDCOM, the folder path or ROOT for the media folder
 class DocumentLibrary implements TreeStateInterface
 {
     // The name of the media folder itself among the folders, for the documents standing in none, one an address can hold
@@ -127,7 +127,7 @@ class DocumentLibrary implements TreeStateInterface
         return null !== $folder ? $this->filesIn($folder) : [];
     }
 
-    // The documents whose name holds every word of the query, whatever their accents or case, in one folder and those under it or in all of them, each with its folder; then those whose transcription holds them, so that a name found is never pushed out of a capped list by the records merely mentioning it
+    // Searches documents by name ignoring accents and case, then by transcription, so name hits are never pushed out
     /** @return list<array{folder: string, file: \SplFileInfo}> */
     public function search(string $query, ?string $folder = null): array
     {
@@ -155,7 +155,7 @@ class DocumentLibrary implements TreeStateInterface
         return [...$named, ...$transcribed];
     }
 
-    // A document of a folder, else the one bearing that name with the ids of its people, else the same document kept in another format, so that an address printed before still opens it, null when the folder holds no such document
+    // Folder document, else one with id suffix or another format, so old printed addresses work, null if none
     public function file(string $folder, string $name): ?\SplFileInfo
     {
         $files = $this->files($folder);
@@ -180,7 +180,7 @@ class DocumentLibrary implements TreeStateInterface
             ?? array_find($files, static fn (\SplFileInfo $file): bool => MediaFiles::isIdentified($file->getFilename(), $name));
     }
 
-    // The transcription of a document: the one the genealogy software holds for it (see TranscriptionIndex), else the one written beside it in a text file of the same name; a second scan of it (its name holding one more "-part") shares the one of the first when it has none of its own
+    // Document transcription from the genealogy software, else a same-named text file, a "-part" scan sharing the first's
     public function transcription(string $folder, string $name): ?string
     {
         $folder = $this->folder($folder);

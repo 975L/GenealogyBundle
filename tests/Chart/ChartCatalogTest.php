@@ -73,6 +73,15 @@ class ChartCatalogTest extends TestCase
         $this->assertFalse($catalog->shown($person, 'implexes'));
     }
 
+    // An id of the file holding a character a cache key refuses does not break the charts of the person
+    public function testAnIdNoCacheKeyAcceptsIsRead(): void
+    {
+        $this->entityManager->getConnection()->executeStatement("UPDATE genealogy_person SET xref = 'I1:{a}' WHERE xref = 'I1'");
+        $this->entityManager->clear();
+
+        $this->assertTrue($this->catalog()->shown($this->person('I1:{a}'), 'roue'));
+    }
+
     public function testSomeoneUnknownHasNoChart(): void
     {
         $catalog = $this->catalog();

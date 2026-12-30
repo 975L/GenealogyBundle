@@ -36,7 +36,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Twig\Environment;
 
-// The kinship of a person with the member by default, with the person chosen otherwise, the search alone on the member's own sheet or for someone unknown; an unknown person answering 404; the unions of relatives, the drawing of each, none for a union of strangers
+// Person's kinship with the member by default or a chosen one, search only on own sheet or unknown person, unknown answering 404
 #[RequiresPhpExtension('pdo_sqlite')]
 class LineageControllerTest extends TestCase
 {

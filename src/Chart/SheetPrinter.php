@@ -15,7 +15,7 @@ use c975L\UiBundle\Service\PdfFooterLogo;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// A chart printed as a PDF, every page naming the file in its footer, a QR code beside it leading to the address of the drawing: one A4 page when it holds on it, reduced only as much as needed, otherwise either one poster at its real size, or A4 sheets meant to overlap, each trimmed on its top and left edges only and laid over the glue strips of the sheets before it, after an assembly plan
+// PDF chart with footer and QR code, on one A4 page if it fits, else a poster or overlapping A4 sheets after an assembly plan
 class SheetPrinter
 {
     // Sheet layout (mm): a margin cut off on top and left, the glue strip right and bottom, the printer's own border
@@ -156,7 +156,7 @@ class SheetPrinter
         return $placed;
     }
 
-    // The A4 page, portrait or landscape, a chart of this size holds on within the printer's border, at its real size or reduced as long as its smallest text keeps MIN_A4_TEXT, the larger scale winning; null when neither holds it
+    // A4 orientation holding the chart at real or reduced size keeping MIN_A4_TEXT, larger scale winning, null if neither
     /** @return array{width: float, height: float, scale: float}|null */
     private function a4(ChartDrawing $drawing): ?array
     {

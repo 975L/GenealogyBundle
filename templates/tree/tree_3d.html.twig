@@ -5,7 +5,7 @@
 {% set robots = 'noindex, nofollow' %}
 
 {% block content %}
-    {# The whole tree in 3D around the person, drawn in the browser (public/js/tree-3d.js) from genealogy_tree_3d_data: their ancestors on a cone above them, their descendants below, a generation by level, the branches named after their great-grandparents; the words it writes come from here #}
+    {# 3D tree around the person drawn by public/js/tree-3d.js from genealogy_tree_3d_data, its words coming from here #}
     <section class="block-section genealogy-tree3d">
         <div class="section-wrap">
             {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_tree3d_of'|trans({'%name%': person.fullName}), eyebrow: ''}) }}

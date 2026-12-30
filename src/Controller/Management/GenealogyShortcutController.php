@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The dashboard tile asking the whole preparation again, as "c975l:genealogy:prepare --all" does by hand: the request only, the scheduled run carrying it out, so that a second click changes nothing and never draws beside a running preparation
+// Dashboard tile requesting a full preparation, carried out by the scheduled run so double clicks do nothing
 class GenealogyShortcutController extends AbstractController
 {
     // EasyAdmin prefixes this with the Dashboard's own route name, giving management_genealogy_prepare

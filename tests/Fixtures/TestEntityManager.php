@@ -32,7 +32,7 @@ use Doctrine\ORM\Tools\SchemaTool;
 use Doctrine\Persistence\AbstractManagerRegistry;
 use Doctrine\Persistence\ManagerRegistry;
 
-// An entity manager on an in-memory database mapping the bundle's entities and a stand-in for the site's account, its schema created, its repositories plain ones since the bundle's own need the registry of a kernel
+// An entity manager on an in-memory database with the bundle's entities and a stand-in account, its repositories plain ones, the bundle's own needing a kernel's registry
 final class TestEntityManager
 {
     public static function create(): EntityManager

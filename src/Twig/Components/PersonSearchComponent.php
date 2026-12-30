@@ -17,7 +17,7 @@ use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
-// The people search field proposing the people as the member types, from three characters on, each leading to their sheet, to their kinship with a person or, for a member saying who they are, tying their account to them; the form still works without JavaScript
+// People search proposing from three characters, leading to sheet, kinship or account tying, the form working without JavaScript
 #[AsLiveComponent(name: 'c975LGenealogy:PersonSearch', template: '@c975LGenealogy/components/PersonSearch.html.twig')]
 class PersonSearchComponent
 {

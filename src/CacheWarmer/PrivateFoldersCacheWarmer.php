@@ -20,7 +20,7 @@ use Doctrine\DBAL\Exception as DbalException;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
 
-// Brings the private folders named in French before v1.16.0 to their English names, and the drawings kept side by side before v1.20.0 to the sub-folder of their kind, as soon as the container is built after the update, so that nothing is drawn again nor missing from a page; costs three is_dir() and the reading of two folders afterwards
+// Moves pre-v1.16.0 French folders and pre-v1.20.0 drawings to their new layout at container build, cheap afterwards
 class PrivateFoldersCacheWarmer implements CacheWarmerInterface
 {
     // The drawings, the previews first so that their folder is gone from the thumbnails' when those are moved

@@ -19,7 +19,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// The figures of the whole tree, worked out in PHP from the tree in memory once per import: its size, how long its people lived, how old they married and how many children their unions had century after century, the first names and surnames most borne and the longest lives; a figure only counts the people whose dates make it plausible
+// Whole-tree figures computed in PHP once per import: size, lifespans, marriage ages, children, names, counting plausible dates
 class TreeStatistics
 {
     // The names and lives listed at most
@@ -184,7 +184,7 @@ class TreeStatistics
         ], array_keys($ages), $ages);
     }
 
-    // The average number of children by century, of the marriage or else of the first child born, of the unions whose siblings were searched for: a union holding one child only is most often a link of a line, whose brothers and sisters were never looked for
+    // Average children per century of unions with searched siblings, a one-child union usually being just a lineage link
     /**
      * @param list<Family> $families
      *

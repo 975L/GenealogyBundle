@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Book\FamilyTree;
 use c975L\GenealogyBundle\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
 
-// How a person is related to another by blood, through their closest common ancestors, read from the whole tree: the generations each climbs to them, the two lines down from them, the name of the tie, its civil degree and whether it goes through one ancestor only (half); spouses are named as such, anybody else as unrelated; the tree read once per request, a page asking several ties
+// Blood kinship through closest common ancestors: generations, lines, tie name, civil degree, half; spouses or unrelated
 class Kinship implements TreeStateInterface
 {
     // The ties named, each with a translation key per sex of the person ("chart.kinship_<tie>_<m|f|u>"), beside "self" and "none" told by a sentence of their own
@@ -87,7 +87,7 @@ class Kinship implements TreeStateInterface
         ] + $tie;
     }
 
-    // Every ancestor of a person, the person included, by object id: the fewest generations up to them and the child they were reached through; one met again is kept where first met, a tree where someone is their own ancestor ending there
+    // All ancestors by object id, self included, with fewest generations and via which child, keeping first meeting so cycles end
     /** @return array<int, array{person: Person, depth: int, via: ?int}> */
     private static function ascend(Person $person): array
     {

@@ -15,7 +15,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A notable fact or story about a person of the tree, written on the site or found by an import (FactDetector), never in the genealogy software: kept by the person's uid, so that a new import keeps it even when the software numbers them anew and the sheet it belongs to is found again. Its content is private, only its date ever meant for a public page
+// Notable fact about a person, written on the site or detected, kept by uid across imports; content private, only date public
 #[ORM\Entity(repositoryClass: FactRepository::class)]
 #[ORM\Table(name: 'genealogy_fact')]
 #[ORM\Index(name: 'genealogy_fact_xref', fields: ['uid'])]

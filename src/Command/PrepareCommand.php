@@ -30,7 +30,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 
-// Imports the GEDCOM dropped in the inbox, then prepares what the members would otherwise wait for once a tree is imported, whichever way it came, or once a whole preparation is asked for (PreparationRequest): the thumbnails, the charts drawn before being purged and each drawn anew when first opened; run on a cadence, it does nothing until the next drop, import or request
+// Imports the inbox GEDCOM then prepares thumbnails and purges charts, doing nothing until the next drop, import or request
 #[AsCommand(
     name: 'c975l:genealogy:prepare',
     description: 'Imports the GEDCOM dropped in the inbox, then draws the thumbnails once a tree is imported'

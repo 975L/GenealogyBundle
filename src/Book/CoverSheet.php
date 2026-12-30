@@ -21,7 +21,7 @@ use c975L\GenealogyBundle\Link\PersonUrlProviderInterface;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 use Twig\Environment;
 
-// The cover sheet of a person, to slip in front of their papers: who they are, their family, the records held and those still missing, each leading to its page on the site, the address of their sheet as a QR code, given by PersonUrlProviderInterface. Opens their book and is a PDF of its own, kept by ChartStore
+// Printable cover sheet of a person with family, held and missing records, links and a QR code to their page, its own PDF
 class CoverSheet
 {
     public function __construct(

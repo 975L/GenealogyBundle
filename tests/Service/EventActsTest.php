@@ -29,7 +29,7 @@ use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
-// A date attested by a record when a citation of its event carries a scan: its tick before the birth and after the death, on the interactive tree and in the printed tree leading to the scan, the union of a couple told with its years
+// A date with a citation scan gets a tick, before birth and after death, linking to the scan in trees, union shown with years
 #[RequiresPhpExtension('pdo_sqlite')]
 class EventActsTest extends TestCase
 {

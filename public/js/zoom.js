@@ -1,4 +1,12 @@
-// A chart drawn as an SVG, the ancestor wheel, the tree around a person or the whole tree, shown whole at first in the width of the page and the height its frame allows, then brought nearer or put back whole by its buttons, the wheel of the mouse or two fingers, what stands under the pointer, or in the middle of its frame, staying there
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+// SVG chart shown whole first, zoomed by buttons, wheel or pinch, keeping the point under the pointer or centre in place
 document.querySelectorAll('[data-zoom="drawing"]').forEach((drawing) => {
     const scroll = drawing.parentElement;
     const tools = document.querySelector('[data-zoom="tools"]');
@@ -71,7 +79,7 @@ document.querySelectorAll('[data-zoom="drawing"]').forEach((drawing) => {
     tools.hidden = false;
     show(1);
 
-    // The drawing opens near its person (data-zoom="centre") as a family navigator does, the page brought down to its tools and frame filling the screen: the whole tree always, at the width given (data-zoom-near), the others on a screen too short to spare the menu (_menu.scss of SiteBundle), a phone held in landscape, the tree at the size it is drawn, the wheel across the width
+    // Opens near the person (data-zoom="centre", data-zoom-near) for whole tree and short screens such as landscape phones
     const centre = drawing.querySelector('[data-zoom="centre"]');
     const near = Number(drawing.dataset.zoomNear) || null;
     if (null === centre || (null === near && window.matchMedia('(min-height: 500px)').matches)) {

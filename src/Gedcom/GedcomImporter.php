@@ -20,7 +20,7 @@ use c975L\GenealogyBundle\Entity\Place;
 use c975L\GenealogyBundle\Entity\Source;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Brings a GEDCOM into the database, which is only ever a read-only copy of it: each record is updated in place rather than the tables emptied, a person or a family found again by RecordMatcher whatever id the software numbers it with this time, so that whatever points to them by their uid survives, and a record the file no longer holds is removed
+// Imports a GEDCOM into a read-only database copy, updating in place so uid references survive, removing absent records
 class GedcomImporter
 {
     public function __construct(
@@ -36,7 +36,7 @@ class GedcomImporter
     ) {
     }
 
-    // Imports the file, unless the last import already read this very content and $force is not set, the history then holding it already; $former being the file imported before, which the history compares it to; a file that is no GEDCOM or holds nobody throws InvalidGedcomException before anything is touched
+    // Imports unless the content is unchanged and not $force, throwing InvalidGedcomException before touching anything if invalid
     public function import(string $path, bool $force = false, ?string $former = null): ImportReport
     {
         $this->uidBackfill->run();
@@ -125,7 +125,7 @@ class GedcomImporter
         }
     }
 
-    // The people of the file by their id in it: those found again kept with their uid and given their new id, the others created, the ones the file no longer holds removed and counted; with the pairs to check
+    // People by file id, matched ones keeping uid, new ones created, gone ones removed and counted, with pairs to check
     /**
      * @param array<string, array<string, GedcomNode>> $records
      *

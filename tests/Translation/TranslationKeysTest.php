@@ -108,7 +108,7 @@ class TranslationKeysTest extends TestCase
         return array_values(array_unique(array_filter($keys, static fn (string $key): bool => '' !== $key && !str_ends_with($key, '_'))));
     }
 
-    // The keys the pages build from the bundle's constants: events, date qualifiers, reliability, kinship, the births proving a union of relatives, saves, the records of a cover sheet, history and missing records
+    // Keys the pages build from bundle constants: events, qualifiers, reliability, kinship, proof births, saves, records, history
     /** @return list<string> */
     private static function builtKeys(): array
     {

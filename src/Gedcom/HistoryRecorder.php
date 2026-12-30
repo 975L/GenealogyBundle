@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Entity\HistoryEntry;
 use c975L\GenealogyBundle\Enum\HistoryAction;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Writes the history of the tree as it is imported: what the file holds that the former one did not, what it changed and what it left out, a person or a family told by their uid whatever id each file numbers them with. The first time, everything already there is told as added the day the software created it, or before the day it was last changed when the file does not say
+// Writes the import history by uid: added, changed and dropped items; the first run dates items by creation or last change
 class HistoryRecorder
 {
     // What is told of a record the day it arrives beside its arrival: its name, parents and notes come with it
@@ -31,7 +31,7 @@ class HistoryRecorder
         return 0 === $this->entityManager->getRepository(HistoryEntry::class)->count();
     }
 
-    // Persists what an import changes, flushed with it: $former being the records of the file imported before, null when it is gone, and $since the day it was; $uids and $formerUids the uids of the people and families by their id in each file
+    // Persists and flushes what an import changes, given the former file's records and date and uids by file id in both
     /**
      * @param array<string, array<string, GedcomNode>>      $records
      * @param array<string, array<string, GedcomNode>>|null $former
@@ -270,7 +270,7 @@ class HistoryRecorder
         $this->backdate($arrivals, $days);
     }
 
-    // The first arrival of each record, and of what came with it, moved back to the day the file tells it was created, when earlier: two records merged in the software that keeps the later one, its creation then read from what it holds; a record back after leaving the tree keeps the day of its return
+    // Moves first arrivals back to the file's earlier creation date; returning records keep their return date
     /**
      * @param array<string, \DateTimeImmutable> $arrivals the creation of each record
      * @param array<string, \DateTimeImmutable> $days     the creation of what came with it, by RecordDetail::key()

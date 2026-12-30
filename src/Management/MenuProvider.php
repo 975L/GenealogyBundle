@@ -19,7 +19,7 @@ use c975L\GenealogyBundle\Controller\Management\GenealogyNewsCrudController;
 use c975L\GenealogyBundle\Controller\Management\GenealogyUnfoundRecordCrudController;
 use c975L\GenealogyBundle\Controller\Management\TreeCheckController;
 
-// The screen taking the GEDCOM, the facts written about the people, the news of what was added, the records searched for in vain, the checks of the tree, and the screen tying members' accounts to who they are in the tree: the tree itself is edited in the genealogy software, never here
+// Back-office screen for GEDCOM upload, facts, news, searches, checks and account ties; the tree is never edited here
 class MenuProvider implements MenuProviderInterface
 {
     public function __construct(

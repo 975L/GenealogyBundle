@@ -12,7 +12,7 @@ namespace c975L\GenealogyBundle\Event;
 
 use c975L\GenealogyBundle\Gedcom\ImportReport;
 
-// Dispatched once an import changed the tree and the pages kept of it were dropped: its report, and the latest entry of the history before it ran (0 for the tree's first import), so that a listener reads what this import alone changed
+// Dispatched after an import changed the tree and pages were dropped, with report and prior history entry id
 final readonly class TreeImportedEvent
 {
     public function __construct(

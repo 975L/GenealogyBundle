@@ -25,7 +25,7 @@ use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Twig\Attribute\AsTwigFunction;
 
-// The kinship of two people, the unions of spouses related by blood, the birthplaces of the ancestors of a person and the figures of the tree read from the templates, inside their cached fragments: the whole tree is read only when a fragment is drawn again
+// Kinship, related spouses, birthplaces and figures for templates inside cached fragments, tree read only on redraw
 class LineageExtension
 {
     public function __construct(
@@ -45,7 +45,7 @@ class LineageExtension
         return $this->kinship->of($xref, $otherXref);
     }
 
-    // The unions of spouses related by blood, the closest ties first, by the ids and names of the union and its spouses, kept until the next import so that a page drawing each union in its own fragment reads the tree only for a fragment drawn again
+    // Related-spouse unions, closest first, ids and names cached until next import so only a redrawn fragment reads the tree
     /** @return list<array{union: string, spouses: list<array{xref: string, uid: string, name: string}>}> */
     #[AsTwigFunction('genealogy_implex_unions')]
     public function implexUnions(): array

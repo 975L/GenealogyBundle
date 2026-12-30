@@ -112,7 +112,7 @@ final class TestTwig
         return new AncestorImplexesPdf(self::create(null, $entityManager), self::pdfGenerator(), new DocumentName(self::translator()), self::pdfFooter(), self::personUrls(), self::personQrCode(), $documentUrlProvider);
     }
 
-    // The cover sheet of a person, its PDF being the HTML it is drawn from behind a PDF header, its files read in the media given, the address of a sheet given by the provider of the bundle unless another is
+    // A person's cover sheet, its PDF being its HTML behind a PDF header, its files read in the media given
     public static function coverSheet(EntityManagerInterface $entityManager, ?MediaFiles $mediaFiles = null, ?PersonUrlProviderInterface $personUrlProvider = null, ?DocumentUrlProviderInterface $documentUrlProvider = null): CoverSheet
     {
         $mediaFiles ??= new MediaFiles(new TestConfig(), sys_get_temp_dir() . '/genealogy-none');

@@ -10,7 +10,7 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
-// A PDF the application draws for a person beside the bundle's charts: the kind naming it, the sub-folder its files are kept in, the key the agents read it by, the route opening it given the uid, its label, whether the sheet lists it among the PDF and the zip gathers it, and the asset path of the picture of its kind shown on its button
+// An application PDF per person: kind, folder, agent key, route, label, sheet listing, zip inclusion and picture
 final readonly class PersonChart
 {
     public function __construct(

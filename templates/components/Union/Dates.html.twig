@@ -1,4 +1,4 @@
-{# The dates of a union as every page writes them, « × » then its marriage and divorce, a tick before the first and after the last leading to the scan of the record attesting it, nothing when neither date is known: component('c975LGenealogy:Union:Dates', {family: someFamily}) #}
+{# Union dates « × » marriage and divorce with ticks to record scans, nothing if both unknown (Union:Dates component) #}
 {% trans_default_domain 'genealogy' %}
 {% set dates = genealogy_union_dates(family) %}
 {% if dates %}

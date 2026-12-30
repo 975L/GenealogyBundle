@@ -24,7 +24,7 @@ use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// The ancestor wheel and the trees of a person as PDF to print, either as one poster or as A4 sheets to put together, the implexes of their ancestors, all of them at once in a zip, and how well these ancestors are proven
+// Printable ancestor wheel and trees as poster or A4 sheets, implexes, a zip of all, and how well ancestors are proven
 #[IsGranted('ROLE_USER')]
 class ChartController extends AbstractController
 {

@@ -50,7 +50,7 @@ class MediaController extends AbstractController
         return $this->cachedPrivately(null !== $file ? $this->privateFileResponseFactory->createInlineResponse($file) : null);
     }
 
-    // THUMBNAIL - guarded by the signature genealogy_thumbnail_url() puts on a page a member was allowed to see rather than by the session, so that a page drawing many thumbnails does not load the member once for each
+    // Thumbnail guarded by a signed url rather than the session, so many thumbnails do not load the member each time
     #[IsSignatureValid]
     #[Route(
         path: '/vignette/{path}',
@@ -65,7 +65,7 @@ class MediaController extends AbstractController
         return $this->cachedPrivately(null !== $thumbnail ? $this->privateFileResponseFactory->createInlineResponse($thumbnail) : null);
     }
 
-    // Private and cached for an hour: a family document is kept by the member's own browser, never by an intermediary. BinaryFileResponse marks itself public, which the session listener answers by bringing the max-age back to zero, hence the header telling it to leave these alone
+    // Private and cached one hour; a header stops the session listener from zeroing max-age on BinaryFileResponse
     private function cachedPrivately(?BinaryFileResponse $response): BinaryFileResponse
     {
         if (null === $response) {

@@ -84,7 +84,7 @@ class PrivateFoldersCacheWarmerTest extends TestCase
         $this->assertStringEqualsFile($this->path('livres/I1.pdf'), 'former');
     }
 
-    // The drawings kept side by side moved to the sub-folder of their kind, their name without it, the A4 sheets apart from the poster, a book by its id alone; a thumbnail of a media, a retired kind and a file already there left alone
+    // Moves flat drawings into per-kind sub-folders, A4 sheets apart from posters, books by id, leaving thumbnails and retired kinds
     public function testTheDrawingsAreSortedByKind(): void
     {
         $hex = '-0123456789abcdef';

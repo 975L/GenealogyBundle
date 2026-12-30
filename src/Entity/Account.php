@@ -14,7 +14,7 @@ use c975L\GenealogyBundle\Repository\AccountRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A member's account tied to the person they are in the tree, set by an administrator once the account is approved: keyed by the account's id and the person's uid, so that neither a new import nor the account's own table is touched
+// Ties an approved member account to their tree person by account id and uid, untouched by imports
 #[ORM\Entity(repositoryClass: AccountRepository::class)]
 #[ORM\Table(name: 'genealogy_account')]
 class Account implements \Stringable

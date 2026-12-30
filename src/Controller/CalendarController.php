@@ -29,7 +29,7 @@ class CalendarController extends AbstractController
     ) {
     }
 
-    // AGENDA - the births, marriages and deaths laid out as a month calendar, and the address to subscribe to; "jour" (MM-DD), the day a date of a sheet leads to, opens this year's month on it; "mois" alone, the address of the former month list, still opens that month
+    // Month calendar of births, marriages and deaths with subscribe address; "jour" (MM-DD) opens its month, "mois" too
     #[Route(
         path: '/agenda',
         name: 'genealogy_agenda',

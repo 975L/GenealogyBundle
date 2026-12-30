@@ -20,7 +20,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-// Draws ahead the thumbnails the pages would otherwise draw on their first visit, those of the media of the tree and of the documents of the media folder, and removes those neither leads to any more; run again, it only draws what changed
+// Pre-draws thumbnails of tree media and documents, removing unused ones, only drawing what changed
 #[AsCommand(
     name: 'c975l:genealogy:thumbnails',
     description: 'Draws the missing thumbnails of the media and documents and removes the unused ones'

@@ -23,7 +23,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
-// An address of the tree written with the id of the file, as before uids, sent to the one of its uid while a person or a union holds that id, a 404 otherwise; never cached, an import renumbering the ids, and left to the controller's login for a visitor, who learns nothing of the tree
+// Redirects a file id address to its uid one while held, else 404, never cached and behind the controller's login
 #[AsEventListener(event: KernelEvents::REQUEST, priority: 0)]
 class LegacyXrefListener
 {

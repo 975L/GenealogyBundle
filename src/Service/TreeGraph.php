@@ -16,7 +16,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// The whole tree as the 3D tree draws it, read in two queries and kept until the next import: every person (id, given names, surname, sex, years, family they are a child of) and every family (id, husband, wife)
+// Whole tree for the 3D view in two queries, cached until next import: persons with child family and families with spouses
 class TreeGraph
 {
     public function __construct(
