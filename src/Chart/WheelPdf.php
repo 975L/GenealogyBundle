@@ -100,7 +100,8 @@ class WheelPdf
         $plain = new PdfCanvas();
         $this->legend($plain, $tree, ...$legend);
         if ('' !== $plain->getContent()) {
-            $marks->box($plain->getContent(), $legend[0], $legend[1], $right, $box[3]);
+            $letters = EmbeddedFont::isNeededBy($plain->getTexts()) ? $plain->getTexts() : '';
+            $marks->box($plain->getContent() . $letters, $legend[0], $legend[1], $right, $box[3]);
         }
         $grid = ($former->grid ?? SheetPrinter::grid($drawing))->covering($bounds);
 

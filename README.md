@@ -258,7 +258,7 @@ Each import dispatches `TreeImportedEvent` (`GedcomStore::replace()`, whichever 
 
 ## Ancestor wheel
 
-A vector PDF drawn by the bundle from any person, with no dependency (`WheelPdf`): each ancestor gets an angle proportional to the branches known above them, weighted by 0.85 per generation; each grandparent has its own colour and lines separate the branches. The text never goes below about 6 pt once printed. Each ancestor's name leads to their sheet once the PDF is read on screen. A green tick before a birth and after a death tells that a record attests it and leads to its document page, as on the [printed trees](#printed-trees) (`WheelLayout::of()` given `EventActs::url()`, `WheelTick`).
+A vector PDF drawn by the bundle from any person, without a PDF library (`WheelPdf`): each ancestor gets an angle proportional to the branches known above them, weighted by 0.85 per generation; each grandparent has its own colour and lines separate the branches. The text never goes below about 6 pt once printed. It is written in Helvetica, or, as in every chart, in the DejaVu Sans that Dompdf ships as soon as a text holds a letter Helvetica lacks (Polish, Greek, Cyrillic…), only the letters used being embedded (`EmbeddedFont`). Each ancestor's name leads to their sheet once the PDF is read on screen. A green tick before a birth and after a death tells that a record attests it and leads to its document page, as on the [printed trees](#printed-trees) (`WheelLayout::of()` given `EventActs::url()`, `WheelTick`).
 
 | Route | Path | What |
 | --- | --- | --- |

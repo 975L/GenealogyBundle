@@ -10,7 +10,7 @@
 
 namespace c975L\GenealogyBundle\Chart;
 
-// The drawing operations of a PDF content stream, in millimetres with y going down like a screen, text in the standard Helvetica so that nothing has to be embedded
+// The drawing operations of a PDF content stream, in millimetres with y going down like a screen, text in the standard Helvetica, or in the fonts the document embeds
 class PdfCanvas
 {
     // Helvetica's advance widths (thousandths of an em) for the printable ASCII range, from its Adobe font metrics
@@ -29,7 +29,12 @@ class PdfCanvas
     // Width of the middle dot between two parts of a line
     private const int DOT_WIDTH = 278;
 
-    private string $content = '';
+    // Spaces and hyphens Windows-1252 lacks, written as their usual form rather than embedding a font for them
+    private const array PLAIN = ["\u{202F}" => "\u{00A0}", "\u{2009}" => "\u{00A0}", "\u{2011}" => '-'];
+
+    // The operations drawn, a text kept apart until the font of the document is known
+    /** @var list<string|array{text: string, x: float, y: float, size: float, degrees: float, bold: bool, anchor: string}> */
+    private array $operations = [];
 
     // The areas leading to an address, in the millimetres of the drawing, laid on the pages by SheetPrinter
     /** @var list<array{x: float, y: float, width: float, height: float, url: string}> */
@@ -57,10 +62,17 @@ class PdfCanvas
         return $total / 1000 * $size * ($bold ? 1.06 : 1.0);
     }
 
-    // What was drawn, ready to be a page or a form
-    public function getContent(): string
+    // What was drawn, ready to be a page or a form, its texts in the fonts given, regular then bold, in Helvetica without them
+    /** @param array{EmbeddedFont, EmbeddedFont}|null $fonts */
+    public function getContent(?array $fonts = null): string
     {
-        return $this->content;
+        return implode('', array_map(static fn (string | array $operation): string => (\is_string($operation) ? $operation : self::written($operation, $fonts)) . "\n", $this->operations));
+    }
+
+    // Every text drawn, one after the other, or only those of a weight
+    public function getTexts(?bool $bold = null): string
+    {
+        return implode('', array_column(array_filter($this->operations, static fn (string | array $operation): bool => \is_array($operation) && (null === $bold || $bold === $operation['bold'])), 'text'));
     }
 
     // An area of the drawing leading to an address once printed on screen, given in the drawing's own millimetres whatever the transformation in force
@@ -208,25 +220,9 @@ class PdfCanvas
     // A text centred on a point, turned by an angle in degrees (clockwise, as y goes down)
     public function text(string $text, float $x, float $y, float $size, float $degrees = 0.0, bool $bold = false, string $anchor = 'middle'): static
     {
-        $angle = deg2rad($degrees);
-        $cos = cos($angle);
-        $sin = sin($angle);
-        $shift = 'middle' === $anchor ? self::textWidth($text, $size, $bold) / 2 : 0.0;
-        $x -= $shift * $cos;
-        $y -= $shift * $sin;
+        $this->operations[] = ['text' => strtr($text, self::PLAIN), 'x' => $x, 'y' => $y, 'size' => $size, 'degrees' => $degrees, 'bold' => $bold, 'anchor' => $anchor];
 
-        return $this->raw(\sprintf(
-            'BT /F%d %s Tf %s %s %s %s %s %s Tm (%s) Tj ET',
-            $bold ? 2 : 1,
-            self::number($size),
-            self::number($cos),
-            self::number($sin),
-            self::number($sin),
-            self::number(-$cos),
-            self::number($x),
-            self::number($y),
-            self::escape($text)
-        ));
+        return $this;
     }
 
     // Draws a form the document holds, by its name
@@ -279,9 +275,40 @@ class PdfCanvas
     // Appends a PDF operation to the content
     private function raw(string $operation): static
     {
-        $this->content .= $operation . "\n";
+        $this->operations[] = $operation;
 
         return $this;
+    }
+
+    // A text as PDF writes it, an embedded font being narrowed to the width Helvetica takes, so that the drawing is laid out the same in both
+    /**
+     * @param array{text: string, x: float, y: float, size: float, degrees: float, bold: bool, anchor: string} $drawn
+     * @param array{EmbeddedFont, EmbeddedFont}|null                                                           $fonts
+     */
+    private static function written(array $drawn, ?array $fonts): string
+    {
+        ['text' => $text, 'size' => $size, 'bold' => $bold] = $drawn;
+        $angle = deg2rad($drawn['degrees']);
+        $cos = cos($angle);
+        $sin = sin($angle);
+        $width = self::textWidth($text, $size, $bold);
+        $shift = 'middle' === $drawn['anchor'] ? $width / 2 : 0.0;
+        $font = $fonts[(int) $bold] ?? null;
+        $natural = $font?->textWidth($text, $size) ?? 0.0;
+
+        return \sprintf(
+            'BT /F%d %s Tf%s %s %s %s %s %s %s Tm %s Tj ET',
+            $bold ? 2 : 1,
+            self::number($size),
+            $natural > 0.0 ? ' ' . self::number($width / $natural * 100) . ' Tz' : '',
+            self::number($cos),
+            self::number($sin),
+            self::number($sin),
+            self::number(-$cos),
+            self::number($drawn['x'] - $shift * $cos),
+            self::number($drawn['y'] - $shift * $sin),
+            null === $font ? '(' . self::escape($text) . ')' : '<' . $font->encode($text) . '>'
+        );
     }
 
     // A number as PDF writes it: no exponent, three decimals at most

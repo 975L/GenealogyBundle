@@ -10,6 +10,7 @@
 
 namespace c975L\GenealogyBundle\Tests\Chart;
 
+use c975L\GenealogyBundle\Chart\EmbeddedFont;
 use c975L\GenealogyBundle\Chart\PdfCanvas;
 use PHPUnit\Framework\TestCase;
 
@@ -22,6 +23,33 @@ class PdfCanvasTest extends TestCase
 
         $this->assertStringContainsString("(\xE9 \\(a\\\\b\\)) Tj", $content);
         $this->assertStringContainsString('/F1 2 Tf', $content);
+    }
+
+    // The narrow spaces and the hyphen Windows-1252 lacks are written as their usual form, asking for no other font
+    public function testNarrowSpacesAndHyphensStayInHelvetica(): void
+    {
+        $canvas = new PdfCanvas()->text("a\u{202F}b\u{2009}c\u{2011}d", 10, 20, 2);
+
+        $this->assertFalse(EmbeddedFont::isNeededBy($canvas->getTexts()));
+        $this->assertStringContainsString("(a\xA0b\xA0c-d) Tj", $canvas->getContent());
+    }
+
+    // The texts are given back whole or by weight, what is not a text left out
+    public function testTextsByWeight(): void
+    {
+        $canvas = new PdfCanvas()->text('one', 0, 0, 2)->line(0, 0, 1, 1)->text('two', 0, 0, 2, 0, true);
+
+        $this->assertSame(['onetwo', 'one', 'two'], [$canvas->getTexts(), $canvas->getTexts(false), $canvas->getTexts(true)]);
+    }
+
+    // A text in an embedded font takes the width Helvetica gives it, whatever its own
+    public function testAnEmbeddedFontKeepsTheWidth(): void
+    {
+        $fonts = [EmbeddedFont::of('Łódź', false), EmbeddedFont::of('Łódź', true)];
+        $content = new PdfCanvas()->text('Łódź', 0, 0, 10, 0, true)->getContent($fonts);
+
+        $this->assertSame(1, preg_match('#^BT /F2 10 Tf ([\d.]+) Tz .* <' . $fonts[1]->encode('Łódź') . '> Tj ET$#m', $content, $match));
+        $this->assertEqualsWithDelta(PdfCanvas::textWidth('Łódź', 10, true), $fonts[1]->textWidth('Łódź', 10) * (float) $match[1] / 100, 0.001);
     }
 
     // Widths come from Helvetica's metrics, bold a little wider

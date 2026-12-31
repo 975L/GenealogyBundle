@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.37.1
+
+Letters of every European language in the PDF charts
+
+- PDF charts: DejaVu Sans embedded, cut down to the letters used, once a text holds a letter Helvetica lacks, such as those of Polish (31/12/2026)
+- PDF charts: narrow spaces and non-breaking hyphens no longer printed as question marks (31/12/2026)
+- Wheel on A4 sheets: the sheets printed with question marks told as changed (31/12/2026)
+- `dompdf/dompdf` and `dompdf/php-font-lib` required (31/12/2026)
+
 ## v1.37.0
 
 Interface in seven more languages

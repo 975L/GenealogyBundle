@@ -107,6 +107,29 @@ class WheelPrintTest extends TestCase
         $this->assertStringContainsString('CORRECTED', PdfText::of($pdf));
     }
 
+    // A name in letters Helvetica lacks is printed in the embedded font, on the sheets and in the legend
+    public function testANameHelveticaLacksIsPrintedInFull(): void
+    {
+        $former = $this->print(ChartFixture::tree());
+        $root = ChartFixture::tree();
+        $this->ancestor($root, 8)->setName('Łukasz', 'Żółć');
+        $pdf = (string) TestTwig::wheelPdf()->changes($root, $former);
+
+        PdfText::assertReadable($pdf);
+        $this->assertStringContainsString('+DejaVuSans', PdfText::of($pdf));
+        $this->assertStringContainsString(' <0141>', PdfText::of($pdf));
+    }
+
+    // Two names Helvetica prints with the same question marks are told apart, on the sheet of the ancestor and on that of the legend
+    public function testTwoNamesHelveticaConfusesAreTwoPrints(): void
+    {
+        [$first, $second] = [ChartFixture::tree(), ChartFixture::tree()];
+        $this->ancestor($first, 8)->setName('Ł', 'SAME');
+        $this->ancestor($second, 8)->setName('Ż', 'SAME');
+
+        $this->assertSame(['A2', 'A4'], $this->print($second)->changedSince($this->print($first)));
+    }
+
     // A style chosen since the print changes no sheet
     public function testTheColoursOfAStyleChangeNoSheet(): void
     {

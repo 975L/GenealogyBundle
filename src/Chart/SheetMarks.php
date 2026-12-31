@@ -40,8 +40,14 @@ final class SheetMarks
     public function text(WheelText $text): void
     {
         if ('' !== $text->text) {
-            $this->turned(\sprintf('text %s %.3F %.3F %.3F %.3F %d', $text->text, $text->x, $text->y, $text->size, $text->degrees, $text->bold), $text->x, $text->y, PdfCanvas::textWidth($text->text, $text->size, $text->bold), $text->size, $text->degrees);
+            $this->turned(\sprintf('%s %s %.3F %.3F %.3F %.3F %d', self::kind($text->text), $text->text, $text->x, $text->y, $text->size, $text->degrees, $text->bold), $text->x, $text->y, PdfCanvas::textWidth($text->text, $text->size, $text->bold), $text->size, $text->degrees);
         }
+    }
+
+    // Tells a text drawn in the embedded font from one in Helvetica, whose sheets printed before had question marks in its place
+    private static function kind(string $text): string
+    {
+        return EmbeddedFont::isNeededBy($text) ? 'embedded' : 'text';
     }
 
     // Anything else printed in a box

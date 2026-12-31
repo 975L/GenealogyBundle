@@ -31,6 +31,8 @@
         "c975l/core-bundle": "^1.126.2",
         "doctrine/dbal": "^4.4",
         "doctrine/orm": "^3.7",
+        "dompdf/dompdf": "^3.1",
+        "dompdf/php-font-lib": "^1.0",
         "easycorp/easyadmin-bundle": "^5.11",
         "psr/clock": "^1.0",
         "symfony/clock": "^8.0",
