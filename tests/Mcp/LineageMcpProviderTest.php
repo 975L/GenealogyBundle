@@ -73,6 +73,7 @@ class LineageMcpProviderTest extends TestCase
         $this->assertSame('I5', $homonyms['person']['xref']);
         $this->assertSame(['I777'], array_column($homonyms['names'], 'xref'));
         $this->assertSame(['none'], array_column($homonyms['names'], 'relation'));
+        $this->assertSame([0], array_column($homonyms['names'], 'removed'));
         $this->assertSame([], $homonyms['ancestors']);
     }
 

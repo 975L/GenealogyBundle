@@ -18,7 +18,7 @@ use c975L\GenealogyBundle\Entity\Person;
 final class Homonyms
 {
     // The homonyms of a person of this tree: ancestors from the nearest, the others by the same first given name, then the most given names shared, then by birth
-    /** @return array{names: list<array{person: Person, relation: string, parameters: array<string, int>}>, ancestors: list<array{person: Person, relation: string, parameters: array<string, int>}>} */
+    /** @return array{names: list<array{person: Person, relation: string, parameters: array<string, int>, removed: int}>, ancestors: list<array{person: Person, relation: string, parameters: array<string, int>, removed: int}>} */
     public static function of(Person $person, FamilyTree $tree): array
     {
         $givenNames = self::givenNames($person);
@@ -79,7 +79,7 @@ final class Homonyms
     /**
      * @param list<Person> $people
      *
-     * @return list<array{person: Person, relation: string, parameters: array<string, int>}>
+     * @return list<array{person: Person, relation: string, parameters: array<string, int>, removed: int}>
      */
     private static function ties(array $people, Person $person, FamilyTree $tree): array
     {
@@ -88,7 +88,7 @@ final class Homonyms
         return array_map(static function (Person $homonym) use ($person, $tree, $climbed): array {
             $kinship = Kinship::between($homonym, $person, $tree, $climbed);
 
-            return ['person' => $homonym, 'relation' => $kinship['relation'], 'parameters' => $kinship['parameters']];
+            return ['person' => $homonym, 'relation' => $kinship['relation'], 'parameters' => $kinship['parameters'], 'removed' => $kinship['removed']];
         }, $people);
     }
 

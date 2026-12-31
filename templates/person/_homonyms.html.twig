@@ -10,7 +10,7 @@
                     {% if 'none' == homonym.relation %}
                         {{ 'label.genealogy_homonyms_none'|trans }}
                     {% else %}
-                        <a href="{{ path('genealogy_kinship', {uid: homonym.person.uid, avec: person.uid}) }}" rel="nofollow">{{ genealogy_kinship_key(homonym.relation, homonym.person)|trans(homonym.parameters) }}</a>
+                        <a href="{{ path('genealogy_kinship', {uid: homonym.person.uid, avec: person.uid}) }}" rel="nofollow">{{ genealogy_kinship_key(homonym.relation, homonym.person)|trans(homonym.parameters) }}{% if homonym.removed > 0 %}. {{ 'chart.kinship_removed'|trans({'%generations%': homonym.removed}) }}{% endif %}</a>
                     {% endif %}
                 </li>
             {% endfor %}

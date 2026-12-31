@@ -111,6 +111,16 @@ class HomonymsTest extends TestCase
         $this->assertCount(40, $this->homonyms('I8')['names']);
     }
 
+    // A cousin of another generation keeps the generations apart beside the tie
+    public function testTheGenerationsApartOfACousin(): void
+    {
+        $this->rename('I10', 'Anna', 'Sample');
+        $this->rename('I12', 'Anna', 'Sample');
+        $names = new Kinship($this->entityManager)->homonyms('I10')['names'] ?? [];
+
+        $this->assertSame([['cousin_1', 1]], array_map(static fn (array $homonym): array => [$homonym['relation'], $homonym['removed']], $names));
+    }
+
     public function testNobodyOfThisId(): void
     {
         $this->assertNull(new Kinship($this->entityManager)->homonyms('I999'));

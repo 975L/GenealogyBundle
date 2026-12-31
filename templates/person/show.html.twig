@@ -35,7 +35,7 @@
         {% endfor %}
 
         {# Rest of the sheet cached per person and language regardless of reader, dropped by import (TreeCacheInvalidator), version on markup #}
-        {% cache 'genealogy_sheet_v3_' ~ person.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+        {% cache 'genealogy_sheet_v4_' ~ person.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
 
             {% set life = genealogy_life(person, circle.unions) %}
             {% if life.lines is not empty or life.others is not empty %}

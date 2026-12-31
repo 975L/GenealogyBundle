@@ -46,7 +46,7 @@ class LineageExtension
     }
 
     // The people named like a person with their kinship, none for someone the tree no longer holds
-    /** @return array{names: list<array{person: Person, relation: string, parameters: array<string, int>}>, ancestors: list<array{person: Person, relation: string, parameters: array<string, int>}>} */
+    /** @return array{names: list<array{person: Person, relation: string, parameters: array<string, int>, removed: int}>, ancestors: list<array{person: Person, relation: string, parameters: array<string, int>, removed: int}>} */
     #[AsTwigFunction('genealogy_homonyms')]
     public function homonyms(Person $person): array
     {

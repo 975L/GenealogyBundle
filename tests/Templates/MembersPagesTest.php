@@ -239,6 +239,16 @@ class MembersPagesTest extends TestCase
         $this->assertMatchesRegularExpression('#<a href="/genealogy_kinship/' . $father->getUid() . '[^"]*' . $person->getUid() . '" rel="nofollow">le père</a>#', $html);
     }
 
+    // A cousin of another generation is told with the generations apart, a short name alone misleading
+    public function testTheGenerationsApartOfANamesake(): void
+    {
+        $person = $this->person('I3');
+        $render = fn (int $removed): string => $this->twig->render('@c975LGenealogy/person/_homonyms.html.twig', ['title' => 'Item', 'person' => $person, 'homonyms' => [['person' => $this->person('I8'), 'relation' => 'cousin_1', 'parameters' => [], 'removed' => $removed]]]);
+
+        $this->assertStringContainsString("Avec 4 génération(s) d'écart.</a>", html_entity_decode($render(4), \ENT_QUOTES));
+        $this->assertStringNotContainsString('écart', $render(0));
+    }
+
     // Sheet history: every day shown, old to new values, long texts new only, removed ones without words, nothing for unknown people
     public function testTheHistoryOfASheet(): void
     {

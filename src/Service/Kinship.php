@@ -53,7 +53,7 @@ class Kinship implements TreeStateInterface
     }
 
     // The homonyms of the person of this id with their kinship, read in the same tree, null when it does not hold them
-    /** @return array{names: list<array{person: Person, relation: string, parameters: array<string, int>}>, ancestors: list<array{person: Person, relation: string, parameters: array<string, int>}>}|null */
+    /** @return array{names: list<array{person: Person, relation: string, parameters: array<string, int>, removed: int}>, ancestors: list<array{person: Person, relation: string, parameters: array<string, int>, removed: int}>}|null */
     public function homonyms(string $xref): ?array
     {
         $person = $this->tree()->get($xref);

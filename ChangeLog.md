@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.39.1
+
+Generations apart told for a cousin among the namesakes
+
+- Namesakes on a sheet and MCP tool `genealogy_homonyms`: generations apart of a cousin told beside the kinship (31/12/2026)
+
 ## v1.39.0
 
 Namesakes on a person's sheet

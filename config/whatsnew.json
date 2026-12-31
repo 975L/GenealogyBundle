@@ -3,6 +3,11 @@
         "date": "2026-12-31",
         "description": [
             {
+                "en": "Genealogy: among the namesakes on a person's page, a cousin of another generation is now shown with the number of generations between the two.",
+                "fr": "Généalogie : parmi les homonymes de la fiche d'une personne, un cousin d'une autre génération est maintenant indiqué avec le nombre de générations d'écart.",
+                "es": "Genealogía: entre los homónimos de la ficha de una persona, un primo de otra generación se indica ahora con el número de generaciones de diferencia."
+            },
+            {
                 "en": "Genealogy: a person's page now lists their namesakes: the people of the same surname sharing a given name, and the ancestors of the same first given name. Each name leads to its page, and the kinship shown beside it to the path between the two.",
                 "fr": "Généalogie : la fiche d'une personne liste maintenant ses homonymes : ceux qui portent le même nom et un prénom en commun, et les ancêtres de même premier prénom. Chaque nom mène à sa fiche, et le lien de parenté affiché à côté mène au chemin entre les deux.",
                 "es": "Genealogía: la ficha de una persona muestra ahora sus homónimos: quienes llevan el mismo apellido y un nombre en común, y los antepasados con el mismo primer nombre. Cada nombre lleva a su ficha, y el parentesco indicado al lado lleva al camino entre ambos."
