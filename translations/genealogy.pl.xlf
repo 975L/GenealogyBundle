@@ -1,0 +1,2591 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="pl" datatype="plaintext" original="genealogy.en.xlf">
+        <body>
+            <trans-unit id="hRbC3G6">
+                <source>chart.ancestor_map_intro</source>
+                <target>Miejsca urodzenia przodków, na mapie, a potem pokolenie po pokoleniu. Osoba: %name%.</target>
+            </trans-unit>
+            <trans-unit id="qRj50e.">
+                <source>chart.ancestor_map_open</source>
+                <target>Mapa przodków</target>
+            </trans-unit>
+            <trans-unit id="I7VnkrX">
+                <source>chart.ancestor_map_places</source>
+                <target>Miejsca urodzenia</target>
+            </trans-unit>
+            <trans-unit id="UBfqi5H">
+                <source>chart.ancestor_map_point</source>
+                <target>Przodkowie: %count%, pokolenia: %generations%</target>
+            </trans-unit>
+            <trans-unit id="erzg0gt">
+                <source>chart.ancestor_map_title</source>
+                <target>Miejsca przodków: %name%</target>
+            </trans-unit>
+            <trans-unit id="spkrJPc">
+                <source>chart.ancestor_map_unknown</source>
+                <target>miejsce nieznane</target>
+            </trans-unit>
+            <trans-unit id="yHGNNm6">
+                <source>chart.changes_help_1</source>
+                <target>Zmieniły się tylko arkusze zaznaczone na czerwono; znajdują się za tym planem. Drukuj je w rzeczywistym rozmiarze (100%, bez opcji „dopasuj do strony”).</target>
+            </trans-unit>
+            <trans-unit id="rcixCvu">
+                <source>chart.changes_help_2</source>
+                <target>Wytnij każdy arkusz wzdłuż ciągłej linii i umieść w miejscu starego. Na już sklejonym kole odetnij także</target>
+            </trans-unit>
+            <trans-unit id="Tst.uW8">
+                <source>chart.changes_help_3</source>
+                <target>szare paski i naklej arkusz na stary, dopasowując rysunek.</target>
+            </trans-unit>
+            <trans-unit id="i6jI7cY">
+                <source>chart.changes_title</source>
+                <target>Arkusze do ponownego wydruku: %count%</target>
+            </trans-unit>
+            <trans-unit id=".OlrQHo">
+                <source>chart.cover_sheet</source>
+                <target>Strona tytułowa</target>
+            </trans-unit>
+            <trans-unit id="mDVHQZ9">
+                <source>chart.documents_online</source>
+                <target>Do obejrzenia</target>
+            </trans-unit>
+            <trans-unit id="K66WR0V">
+                <source>chart.documents_pdf</source>
+                <target>PDF do pobrania</target>
+            </trans-unit>
+            <trans-unit id="WfxAJ.L">
+                <source>chart.download_all</source>
+                <target>Pobierz wszystkie pliki PDF</target>
+            </trans-unit>
+            <trans-unit id="N3KWdbX">
+                <source>chart.drawing_progress</source>
+                <target>Przygotowywanie plików PDF</target>
+            </trans-unit>
+            <trans-unit id="y1rcWw7">
+                <source>chart.file_ancestors</source>
+                <target>Przodkowie</target>
+            </trans-unit>
+            <trans-unit id="r0v5sSx">
+                <source>chart.file_cover_sheet</source>
+                <target>Strona tytułowa</target>
+            </trans-unit>
+            <trans-unit id="Jv3tuAO">
+                <source>chart.file_descendants</source>
+                <target>Potomkowie</target>
+            </trans-unit>
+            <trans-unit id="mwaDroA">
+                <source>chart.file_documents</source>
+                <target>Dokumenty</target>
+            </trans-unit>
+            <trans-unit id="1VOPUYH">
+                <source>chart.file_hourglass</source>
+                <target>Klepsydra</target>
+            </trans-unit>
+            <trans-unit id="2I03peX">
+                <source>chart.file_implex</source>
+                <target>Ubytek przodków</target>
+            </trans-unit>
+            <trans-unit id=".OvUjaq">
+                <source>chart.file_implexes</source>
+                <target>Ubytki przodków</target>
+            </trans-unit>
+            <trans-unit id="TsvKVeU">
+                <source>chart.file_wheel</source>
+                <target>Koło</target>
+            </trans-unit>
+            <trans-unit id="Z2hUF5E">
+                <source>chart.footer</source>
+                <target>%name% · strona %page% / %pages% · wygenerowano %date%, %site%</target>
+            </trans-unit>
+            <trans-unit id="vyNVKc1">
+                <source>chart.footer_zone</source>
+                <target>czas lokalny: %city%</target>
+            </trans-unit>
+            <trans-unit id="RHv9Cz4">
+                <source>chart.footer_zone_vowel</source>
+                <target>czas lokalny: %city%</target>
+            </trans-unit>
+            <trans-unit id=".S.N4.m">
+                <source>chart.glue_under</source>
+                <target>klej – pod arkusz %sheet%</target>
+            </trans-unit>
+            <trans-unit id="lMiJAZM">
+                <source>chart.implex_birth_f</source>
+                <target>Narodziny: %name%, córka. Ojciec: %father%, matka: %mother%</target>
+            </trans-unit>
+            <trans-unit id="X6T6_jV">
+                <source>chart.implex_birth_m</source>
+                <target>Narodziny: %name%, syn. Ojciec: %father%, matka: %mother%</target>
+            </trans-unit>
+            <trans-unit id="QR2g7FQ">
+                <source>chart.implex_birth_u</source>
+                <target>Narodziny: %name%, dziecko. Ojciec: %father%, matka: %mother%</target>
+            </trans-unit>
+            <trans-unit id="9.UllYd">
+                <source>chart.implex_marriage</source>
+                <target>Ślub: %husband% i %wife%</target>
+            </trans-unit>
+            <trans-unit id="c9r03q1">
+                <source>chart.implex_no_record</source>
+                <target>akt do odnalezienia</target>
+            </trans-unit>
+            <trans-unit id="d2w0bVR">
+                <source>chart.implex_proofs</source>
+                <target>Powiązania, akt po akcie</target>
+            </trans-unit>
+            <trans-unit id="OsKN3wd">
+                <source>chart.implexes_births</source>
+                <target>Narodziny</target>
+            </trans-unit>
+            <trans-unit id="wrA.Z6w">
+                <source>chart.implexes_child</source>
+                <target>Pokolenie %generation%, ich dziecko:</target>
+            </trans-unit>
+            <trans-unit id="cOVSjFh">
+                <source>chart.implexes_common</source>
+                <target>Wspólny przodek|Wspólni przodkowie|Wspólni przodkowie</target>
+            </trans-unit>
+            <trans-unit id="kW3hxx9">
+                <source>chart.implexes_completeness</source>
+                <target>Kompletność</target>
+            </trans-unit>
+            <trans-unit id="syXU7PG">
+                <source>chart.implexes_distinct</source>
+                <target>Różni</target>
+            </trans-unit>
+            <trans-unit id="Za.4U.I">
+                <source>chart.implexes_generations</source>
+                <target>Co udało się odnaleźć, pokolenie po pokoleniu</target>
+            </trans-unit>
+            <trans-unit id="yAeCb6x">
+                <source>chart.implexes_intro</source>
+                <target>Każdy ma 2 rodziców, 4 dziadków, 8 pradziadków i tak dalej. Gdy dwoje spokrewnionych już przodków miało dziecko, ich wspólni przodkowie liczą się w drzewie kilka razy: to ubytek przodków (implex), który spowalnia wzrost rzeczywistej liczby przodków. Osoba: %name%.</target>
+            </trans-unit>
+            <trans-unit id="B1opYFT">
+                <source>chart.implexes_legend_distinct</source>
+                <target>Różni przodkowie</target>
+            </trans-unit>
+            <trans-unit id="ZiDINdW">
+                <source>chart.implexes_legend_known</source>
+                <target>Miejsca znane w drzewie</target>
+            </trans-unit>
+            <trans-unit id="gnrs0e_">
+                <source>chart.implexes_legend_possible</source>
+                <target>Przodkowie w pełnym drzewie; każda linia skali oznacza dziesięć razy więcej</target>
+            </trans-unit>
+            <trans-unit id="csrYZ5G">
+                <source>chart.implexes_legend_rate</source>
+                <target>Wskaźnik ubytku przodków, odczytywany na prawej skali</target>
+            </trans-unit>
+            <trans-unit id="0mSIXrA">
+                <source>chart.implexes_mine</source>
+                <target>Ubytki moich przodków</target>
+            </trans-unit>
+            <trans-unit id="jQJE8K8">
+                <source>chart.implexes_none</source>
+                <target>Żadna para przodków nie była wcześniej spokrewniona.</target>
+            </trans-unit>
+            <trans-unit id="Iax3EIm">
+                <source>chart.implexes_open</source>
+                <target>Ubytki przodków</target>
+            </trans-unit>
+            <trans-unit id="nsPLof9">
+                <source>chart.implexes_other_tie</source>
+                <target>Są też spokrewnieni przez inną gałąź:</target>
+            </trans-unit>
+            <trans-unit id="h89BYSS">
+                <source>chart.implexes_possible</source>
+                <target>Możliwi</target>
+            </trans-unit>
+            <trans-unit id="cdXilD3">
+                <source>chart.implexes_rate</source>
+                <target>Ubytek przodków</target>
+            </trans-unit>
+            <trans-unit id="sk6ac0U">
+                <source>chart.implexes_repeats</source>
+                <target>Ten wspólny przodek jako jedyny występuje w drzewie kilka razy.|Razem z ich własnymi przodkami, którzy powtarzają się w ślad za nimi, %count% przodkowie występują w drzewie kilka razy.|Razem z ich własnymi przodkami, którzy powtarzają się w ślad za nimi, %count% przodków występuje w drzewie kilka razy.</target>
+            </trans-unit>
+            <trans-unit id="JLCu0wK">
+                <source>chart.implexes_summary</source>
+                <target>Różni przodkowie: %distinct%, miejsca znane w drzewie: %known%, czyli ubytek przodków wynosi %rate%%.</target>
+            </trans-unit>
+            <trans-unit id="e1J92Q0">
+                <source>chart.implexes_title</source>
+                <target>Ubytki przodków: %name%</target>
+            </trans-unit>
+            <trans-unit id="cndO3SC">
+                <source>chart.implexes_unions</source>
+                <target>Spokrewniona para (%count%)|Spokrewnione pary (%count%)|Spokrewnione pary (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JfV2PGY">
+                <source>chart.implexes_unions_help</source>
+                <target>Wszystkie ubytki przodków pochodzą od tych par. Wspólny przodek jest na górze, para na dole, a każda kolumna schodzi od rodzica do dziecka.</target>
+            </trans-unit>
+            <trans-unit id="vv_DZk7">
+                <source>chart.kinship_ancestor_f</source>
+                <target>przodkini, liczba pokoleń wyżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="ztEEm_J">
+                <source>chart.kinship_ancestor_m</source>
+                <target>przodek, liczba pokoleń wyżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="BFpHXVR">
+                <source>chart.kinship_ancestor_u</source>
+                <target>przodek, liczba pokoleń wyżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="PEAHOi5">
+                <source>chart.kinship_ancestors</source>
+                <target>Wspólni przodkowie</target>
+            </trans-unit>
+            <trans-unit id="fGumqH1">
+                <source>chart.kinship_back</source>
+                <target>Wróć do karty osoby: %name%</target>
+            </trans-unit>
+            <trans-unit id="ZfBRfR6">
+                <source>chart.kinship_child_f</source>
+                <target>córka</target>
+            </trans-unit>
+            <trans-unit id="HXMb6DN">
+                <source>chart.kinship_child_m</source>
+                <target>syn</target>
+            </trans-unit>
+            <trans-unit id="L_..F6s">
+                <source>chart.kinship_child_u</source>
+                <target>dziecko</target>
+            </trans-unit>
+            <trans-unit id="PPf2zOb">
+                <source>chart.kinship_choose</source>
+                <target>Z kim szukać pokrewieństwa? Osoba: %name%</target>
+            </trans-unit>
+            <trans-unit id="EkQNm_W">
+                <source>chart.kinship_choose_other</source>
+                <target>Porównaj z kimś innym: %name%</target>
+            </trans-unit>
+            <trans-unit id="lQq_e89">
+                <source>chart.kinship_cousin_1_f</source>
+                <target>kuzynka w pierwszej linii</target>
+            </trans-unit>
+            <trans-unit id="KHO7.ue">
+                <source>chart.kinship_cousin_1_m</source>
+                <target>kuzyn w pierwszej linii</target>
+            </trans-unit>
+            <trans-unit id="ezgavmy">
+                <source>chart.kinship_cousin_1_u</source>
+                <target>kuzyn lub kuzynka w pierwszej linii</target>
+            </trans-unit>
+            <trans-unit id="rckCo57">
+                <source>chart.kinship_cousin_2_f</source>
+                <target>kuzynka w drugiej linii</target>
+            </trans-unit>
+            <trans-unit id="q7lM3km">
+                <source>chart.kinship_cousin_2_m</source>
+                <target>kuzyn w drugiej linii</target>
+            </trans-unit>
+            <trans-unit id="fhUijyF">
+                <source>chart.kinship_cousin_2_u</source>
+                <target>kuzyn lub kuzynka w drugiej linii</target>
+            </trans-unit>
+            <trans-unit id="1Jjnqsr">
+                <source>chart.kinship_cousin_f</source>
+                <target>kuzynka, stopień %degree%</target>
+            </trans-unit>
+            <trans-unit id="sIjcUKD">
+                <source>chart.kinship_cousin_m</source>
+                <target>kuzyn, stopień %degree%</target>
+            </trans-unit>
+            <trans-unit id="jKrbw12">
+                <source>chart.kinship_cousin_u</source>
+                <target>kuzyn lub kuzynka, stopień %degree%</target>
+            </trans-unit>
+            <trans-unit id="j7Hn3hA">
+                <source>chart.kinship_degree</source>
+                <target>Stopień pokrewieństwa w prawie cywilnym: %degree%</target>
+            </trans-unit>
+            <trans-unit id="DAWYL2f">
+                <source>chart.kinship_descendant_f</source>
+                <target>potomkini, liczba pokoleń niżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="anxs8fa">
+                <source>chart.kinship_descendant_m</source>
+                <target>potomek, liczba pokoleń niżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="JQilvQS">
+                <source>chart.kinship_descendant_of_sibling_f</source>
+                <target>potomkini brata lub siostry, liczba pokoleń niżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="ANOg_.y">
+                <source>chart.kinship_descendant_of_sibling_m</source>
+                <target>potomek brata lub siostry, liczba pokoleń niżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="JpO.eLt">
+                <source>chart.kinship_descendant_of_sibling_u</source>
+                <target>potomek brata lub siostry, liczba pokoleń niżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="tr_Kz5m">
+                <source>chart.kinship_descendant_u</source>
+                <target>potomek, liczba pokoleń niżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="DvuJe9H">
+                <source>chart.kinship_grand_nephew_f</source>
+                <target>wnuczka brata lub siostry</target>
+            </trans-unit>
+            <trans-unit id="GS0A8Uq">
+                <source>chart.kinship_grand_nephew_m</source>
+                <target>wnuk brata lub siostry</target>
+            </trans-unit>
+            <trans-unit id="2z3bG7s">
+                <source>chart.kinship_grand_nephew_u</source>
+                <target>wnuk lub wnuczka brata lub siostry</target>
+            </trans-unit>
+            <trans-unit id="i6b8rku">
+                <source>chart.kinship_grand_uncle_f</source>
+                <target>siostra dziadka lub babci</target>
+            </trans-unit>
+            <trans-unit id="gp6xTsU">
+                <source>chart.kinship_grand_uncle_m</source>
+                <target>brat dziadka lub babci</target>
+            </trans-unit>
+            <trans-unit id="Au0ni0y">
+                <source>chart.kinship_grand_uncle_u</source>
+                <target>brat lub siostra dziadka lub babci</target>
+            </trans-unit>
+            <trans-unit id="KjCdryu">
+                <source>chart.kinship_grandchild_f</source>
+                <target>wnuczka</target>
+            </trans-unit>
+            <trans-unit id="YC_9vul">
+                <source>chart.kinship_grandchild_m</source>
+                <target>wnuk</target>
+            </trans-unit>
+            <trans-unit id="lhMzp_R">
+                <source>chart.kinship_grandchild_u</source>
+                <target>wnuk lub wnuczka</target>
+            </trans-unit>
+            <trans-unit id="WLxPE.K">
+                <source>chart.kinship_grandparent_f</source>
+                <target>babcia</target>
+            </trans-unit>
+            <trans-unit id="vXNnsdN">
+                <source>chart.kinship_grandparent_m</source>
+                <target>dziadek</target>
+            </trans-unit>
+            <trans-unit id="AMkm7DW">
+                <source>chart.kinship_grandparent_u</source>
+                <target>dziadek lub babcia</target>
+            </trans-unit>
+            <trans-unit id="iN_kKmI">
+                <source>chart.kinship_great_grand_nephew_f</source>
+                <target>prawnuczka brata lub siostry</target>
+            </trans-unit>
+            <trans-unit id="K9jvwWV">
+                <source>chart.kinship_great_grand_nephew_m</source>
+                <target>prawnuk brata lub siostry</target>
+            </trans-unit>
+            <trans-unit id="01ugUVm">
+                <source>chart.kinship_great_grand_nephew_u</source>
+                <target>prawnuk lub prawnuczka brata lub siostry</target>
+            </trans-unit>
+            <trans-unit id="3uUxJPE">
+                <source>chart.kinship_great_grand_uncle_f</source>
+                <target>siostra pradziadka lub prababci</target>
+            </trans-unit>
+            <trans-unit id="WRKS5wf">
+                <source>chart.kinship_great_grand_uncle_m</source>
+                <target>brat pradziadka lub prababci</target>
+            </trans-unit>
+            <trans-unit id="7Kq1In4">
+                <source>chart.kinship_great_grand_uncle_u</source>
+                <target>brat lub siostra pradziadka lub prababci</target>
+            </trans-unit>
+            <trans-unit id="MyUx7oo">
+                <source>chart.kinship_great_grandchild_f</source>
+                <target>prawnuczka</target>
+            </trans-unit>
+            <trans-unit id="ZD_BbZu">
+                <source>chart.kinship_great_grandchild_m</source>
+                <target>prawnuk</target>
+            </trans-unit>
+            <trans-unit id="lkOzwe7">
+                <source>chart.kinship_great_grandchild_u</source>
+                <target>prawnuk lub prawnuczka</target>
+            </trans-unit>
+            <trans-unit id="ckdabFT">
+                <source>chart.kinship_great_grandparent_f</source>
+                <target>prababcia</target>
+            </trans-unit>
+            <trans-unit id="7JdZ6dt">
+                <source>chart.kinship_great_grandparent_m</source>
+                <target>pradziadek</target>
+            </trans-unit>
+            <trans-unit id="BAfx3T5">
+                <source>chart.kinship_great_grandparent_u</source>
+                <target>pradziadek lub prababcia</target>
+            </trans-unit>
+            <trans-unit id="NKMf576">
+                <source>chart.kinship_half</source>
+                <target>Pokrewieństwo przyrodnie: obie linie prowadzą do jednego wspólnego przodka, przez dwa jego związki.</target>
+            </trans-unit>
+            <trans-unit id="pc19YLN">
+                <source>chart.kinship_half_sibling_f</source>
+                <target>przyrodnia siostra</target>
+            </trans-unit>
+            <trans-unit id="ukvcHSt">
+                <source>chart.kinship_half_sibling_m</source>
+                <target>przyrodni brat</target>
+            </trans-unit>
+            <trans-unit id="8m0rZgK">
+                <source>chart.kinship_half_sibling_u</source>
+                <target>przyrodni brat lub przyrodnia siostra</target>
+            </trans-unit>
+            <trans-unit id="ySbU3L5">
+                <source>chart.kinship_line</source>
+                <target>Linia osoby: %name%</target>
+            </trans-unit>
+            <trans-unit id="FGJ8h2n">
+                <source>chart.kinship_nephew_f</source>
+                <target>bratanica lub siostrzenica</target>
+            </trans-unit>
+            <trans-unit id="chj6_Dn">
+                <source>chart.kinship_nephew_m</source>
+                <target>bratanek lub siostrzeniec</target>
+            </trans-unit>
+            <trans-unit id="H61ts15">
+                <source>chart.kinship_nephew_u</source>
+                <target>dziecko brata lub siostry</target>
+            </trans-unit>
+            <trans-unit id="5hphvCd">
+                <source>chart.kinship_none</source>
+                <target>Drzewo nie pokazuje więzów krwi między osobami: %person%, %other%.</target>
+            </trans-unit>
+            <trans-unit id="thxskvY">
+                <source>chart.kinship_parent_f</source>
+                <target>matka</target>
+            </trans-unit>
+            <trans-unit id="dFsAN8W">
+                <source>chart.kinship_parent_m</source>
+                <target>ojciec</target>
+            </trans-unit>
+            <trans-unit id="SNqF.Zl">
+                <source>chart.kinship_parent_u</source>
+                <target>rodzic</target>
+            </trans-unit>
+            <trans-unit id="6ykJIBp">
+                <source>chart.kinship_path</source>
+                <target>Droga między nimi</target>
+            </trans-unit>
+            <trans-unit id="vlqmwb1">
+                <source>chart.kinship_removed</source>
+                <target>Różnica pokoleń: %generations%.</target>
+            </trans-unit>
+            <trans-unit id="XtpJGm2">
+                <source>chart.kinship_see_path</source>
+                <target>zobacz drogę</target>
+            </trans-unit>
+            <trans-unit id="UKAr8QA">
+                <source>chart.kinship_self</source>
+                <target>%person% i %other% to ta sama osoba.</target>
+            </trans-unit>
+            <trans-unit id="rjbankm">
+                <source>chart.kinship_sentence</source>
+                <target>%person% to %relation% (względem osoby: %other%).</target>
+            </trans-unit>
+            <trans-unit id="NJgA35I">
+                <source>chart.kinship_sibling_f</source>
+                <target>siostra</target>
+            </trans-unit>
+            <trans-unit id="1e3aUw_">
+                <source>chart.kinship_sibling_m</source>
+                <target>brat</target>
+            </trans-unit>
+            <trans-unit id="ksIPK1l">
+                <source>chart.kinship_sibling_of_ancestor_f</source>
+                <target>siostra przodka, liczba pokoleń wyżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="eWzXra9">
+                <source>chart.kinship_sibling_of_ancestor_m</source>
+                <target>brat przodka, liczba pokoleń wyżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="3nR5Fbr">
+                <source>chart.kinship_sibling_of_ancestor_u</source>
+                <target>brat lub siostra przodka, liczba pokoleń wyżej: %generations%</target>
+            </trans-unit>
+            <trans-unit id="WG2ybeP">
+                <source>chart.kinship_sibling_u</source>
+                <target>brat lub siostra</target>
+            </trans-unit>
+            <trans-unit id="5hIn1Oa">
+                <source>chart.kinship_spouse_f</source>
+                <target>żona</target>
+            </trans-unit>
+            <trans-unit id="YTZMjWL">
+                <source>chart.kinship_spouse_m</source>
+                <target>mąż</target>
+            </trans-unit>
+            <trans-unit id="JNfS82Z">
+                <source>chart.kinship_spouse_u</source>
+                <target>współmałżonek</target>
+            </trans-unit>
+            <trans-unit id="MKfkKva">
+                <source>chart.kinship_title</source>
+                <target>Pokrewieństwo: %name%</target>
+            </trans-unit>
+            <trans-unit id="xVWTb_Y">
+                <source>chart.kinship_uncle_f</source>
+                <target>ciotka</target>
+            </trans-unit>
+            <trans-unit id="cqgMUw6">
+                <source>chart.kinship_uncle_m</source>
+                <target>wujek</target>
+            </trans-unit>
+            <trans-unit id="qtzp5H9">
+                <source>chart.kinship_uncle_u</source>
+                <target>wujek lub ciotka</target>
+            </trans-unit>
+            <trans-unit id="bGOdokl">
+                <source>chart.kinship_yours</source>
+                <target>Twoje pokrewieństwo: %relation%</target>
+            </trans-unit>
+            <trans-unit id="7A_Du8S">
+                <source>chart.kinship_yours_with</source>
+                <target>Twoje pokrewieństwo, %name%: %relation%</target>
+            </trans-unit>
+            <trans-unit id="VPjH6h4">
+                <source>chart.legend</source>
+                <target>Gałąź %name% (%xref%)</target>
+            </trans-unit>
+            <trans-unit id="SgM2JIl">
+                <source>chart.pdf_downloaded</source>
+                <target>Pobrano %date%, aktualne</target>
+            </trans-unit>
+            <trans-unit id="MXgmdx4">
+                <source>chart.pdf_drawn</source>
+                <target>Utworzono: %date%</target>
+            </trans-unit>
+            <trans-unit id="q.xXMVg">
+                <source>chart.pdf_outdated</source>
+                <target>Pobrano %date%, drzewo zmieniono od tego czasu</target>
+            </trans-unit>
+            <trans-unit id="XV3Drmg">
+                <source>chart.pdf_undrawn</source>
+                <target>Powstanie po kliknięciu</target>
+            </trans-unit>
+            <trans-unit id="VnKkyDc">
+                <source>chart.plan_help_1</source>
+                <target>Drukuj w rzeczywistym rozmiarze (100%, bez opcji „dopasuj do strony”). Odetnij tylko górę i lewą stronę każdego arkusza,</target>
+            </trans-unit>
+            <trans-unit id="Px8nfmQ">
+                <source>chart.plan_help_2</source>
+                <target>wzdłuż ciągłej linii, a potem połóż go na szarych paskach arkusza z lewej i z góry, dopasowując rysunek.</target>
+            </trans-unit>
+            <trans-unit id="X3URImW">
+                <source>chart.plan_help_3</source>
+                <target>Kolejność: rząd 1 od lewej do prawej, potem rząd 2 i tak dalej.</target>
+            </trans-unit>
+            <trans-unit id="_vBpShE">
+                <source>chart.plan_title</source>
+                <target>Plan składania: %columns% × %rows% arkuszy A4</target>
+            </trans-unit>
+            <trans-unit id="Mh3A_.N">
+                <source>chart.reliability_generation</source>
+                <target>Pokolenie</target>
+            </trans-unit>
+            <trans-unit id="f.0mpP2">
+                <source>chart.reliability_generation_count</source>
+                <target>%known% znanych z %possible%</target>
+            </trans-unit>
+            <trans-unit id="XdK594L">
+                <source>chart.reliability_generation_title</source>
+                <target>Pokolenie %generation%</target>
+            </trans-unit>
+            <trans-unit id="bcWnqk8">
+                <source>chart.reliability_intro</source>
+                <target>Każdy przodek jest oznaczony według źródeł podanych w GEDCOM na jego karcie, przy jego wydarzeniach i związkach.</target>
+            </trans-unit>
+            <trans-unit id="ogMttuM">
+                <source>chart.reliability_issue_born_after_death</source>
+                <target>dziecko urodzone po jego śmierci, rok %year%</target>
+            </trans-unit>
+            <trans-unit id="2sLqLdZ">
+                <source>chart.reliability_issue_death_before_birth</source>
+                <target>zgon przed narodzinami</target>
+            </trans-unit>
+            <trans-unit id="5vxC4qX">
+                <source>chart.reliability_issue_married_after_death</source>
+                <target>związek po śmierci, rok %year%</target>
+            </trans-unit>
+            <trans-unit id="izhKLb_">
+                <source>chart.reliability_issue_married_before_birth</source>
+                <target>związek przed narodzinami, rok %year%</target>
+            </trans-unit>
+            <trans-unit id="gj8OF1M">
+                <source>chart.reliability_issue_mother_too_old</source>
+                <target>wiek matki: %age%</target>
+            </trans-unit>
+            <trans-unit id="3Epjo1y">
+                <source>chart.reliability_issue_parent_too_young</source>
+                <target>wiek rodzica: %age%</target>
+            </trans-unit>
+            <trans-unit id="8JVHEJ2">
+                <source>chart.reliability_issue_too_old</source>
+                <target>wiek w chwili śmierci: %age%</target>
+            </trans-unit>
+            <trans-unit id="RWgxGs9">
+                <source>chart.reliability_issues</source>
+                <target>Daty do sprawdzenia</target>
+            </trans-unit>
+            <trans-unit id="ELDFyt3">
+                <source>chart.reliability_known</source>
+                <target>Znani</target>
+            </trans-unit>
+            <trans-unit id="LUgSDt9">
+                <source>chart.reliability_level_proven</source>
+                <target>Udowodniony: źródło ze skanem lub o najwyższej pewności</target>
+            </trans-unit>
+            <trans-unit id="TSBUGNZ">
+                <source>chart.reliability_level_sourced</source>
+                <target>Ze źródłami: źródła bez skanu</target>
+            </trans-unit>
+            <trans-unit id="3pRMNwJ">
+                <source>chart.reliability_level_unsourced</source>
+                <target>Bez źródła</target>
+            </trans-unit>
+            <trans-unit id="N1TNhog">
+                <source>chart.reliability_no_issue</source>
+                <target>Brak niespójnych dat.</target>
+            </trans-unit>
+            <trans-unit id="H1yudGp">
+                <source>chart.reliability_proven</source>
+                <target>Udowodnieni</target>
+            </trans-unit>
+            <trans-unit id="6yoiNpr">
+                <source>chart.reliability_title</source>
+                <target>Wiarygodność przodków: %name%</target>
+            </trans-unit>
+            <trans-unit id="nFRpnKx">
+                <source>chart.sheet_cut_both</source>
+                <target>odetnij górę i lewą stronę wzdłuż linii</target>
+            </trans-unit>
+            <trans-unit id="_Ibs9gC">
+                <source>chart.sheet_cut_left</source>
+                <target>odetnij lewą stronę wzdłuż linii</target>
+            </trans-unit>
+            <trans-unit id="wxow_WW">
+                <source>chart.sheet_cut_none</source>
+                <target>nic nie odcinaj (pierwszy arkusz)</target>
+            </trans-unit>
+            <trans-unit id="1zKowCf">
+                <source>chart.sheet_cut_top</source>
+                <target>odetnij górę wzdłuż linii</target>
+            </trans-unit>
+            <trans-unit id="lDt39.f">
+                <source>chart.sheet_position</source>
+                <target>rząd %row%, kolumna %column% · arkusz %number%/%total%</target>
+            </trans-unit>
+            <trans-unit id="xF.hS2b">
+                <source>chart.statistics_age</source>
+                <target>wiek: %age%</target>
+            </trans-unit>
+            <trans-unit id="62aXYih">
+                <source>chart.statistics_century</source>
+                <target>Wiek (stulecie)</target>
+            </trans-unit>
+            <trans-unit id="XL.5zOd">
+                <source>chart.statistics_children</source>
+                <target>Dzieci na związek według stulecia, związki z więcej niż jednym dzieckiem</target>
+            </trans-unit>
+            <trans-unit id="EFpHIMe">
+                <source>chart.statistics_children_average</source>
+                <target>Średnia liczba dzieci</target>
+            </trans-unit>
+            <trans-unit id="Y6b.lGK">
+                <source>chart.statistics_count</source>
+                <target>Liczebność</target>
+            </trans-unit>
+            <trans-unit id="WOMt3of">
+                <source>chart.statistics_first_names_men</source>
+                <target>Najczęstsze imiona męskie</target>
+            </trans-unit>
+            <trans-unit id="pm_Nf1D">
+                <source>chart.statistics_first_names_women</source>
+                <target>Najczęstsze imiona żeńskie</target>
+            </trans-unit>
+            <trans-unit id="DLP3ETn">
+                <source>chart.statistics_longest_lives</source>
+                <target>Najdłuższe życia</target>
+            </trans-unit>
+            <trans-unit id="1jRrk1I">
+                <source>chart.statistics_longevity</source>
+                <target>Długość życia według stulecia urodzenia</target>
+            </trans-unit>
+            <trans-unit id="r_WA58X">
+                <source>chart.statistics_longevity_average</source>
+                <target>Średni wiek w chwili śmierci</target>
+            </trans-unit>
+            <trans-unit id="qhtr9vx">
+                <source>chart.statistics_marriage</source>
+                <target>Wiek w chwili ślubu według stulecia</target>
+            </trans-unit>
+            <trans-unit id="PG09MLG">
+                <source>chart.statistics_marriage_men</source>
+                <target>Mężczyźni</target>
+            </trans-unit>
+            <trans-unit id="_Qi6TOA">
+                <source>chart.statistics_marriage_women</source>
+                <target>Kobiety</target>
+            </trans-unit>
+            <trans-unit id="w0fCB0f">
+                <source>chart.statistics_people</source>
+                <target>Osoby: %count%</target>
+            </trans-unit>
+            <trans-unit id="zbnt9mW">
+                <source>chart.statistics_span</source>
+                <target>Narodziny od %first% do %last%</target>
+            </trans-unit>
+            <trans-unit id="YyrVyfK">
+                <source>chart.statistics_surname_ranks</source>
+                <target>Najczęstsze nazwiska</target>
+            </trans-unit>
+            <trans-unit id="4PWnCJI">
+                <source>chart.statistics_surnames</source>
+                <target>Nazwiska: %count%</target>
+            </trans-unit>
+            <trans-unit id="4k3mV7O">
+                <source>chart.statistics_unions</source>
+                <target>Związki: %count%</target>
+            </trans-unit>
+            <trans-unit id="ZxwUofJ">
+                <source>chart.title</source>
+                <target>Przodkowie: %name%</target>
+            </trans-unit>
+            <trans-unit id="aoMAsqh">
+                <source>chart.tree_ascendants</source>
+                <target>Drzewo przodków</target>
+            </trans-unit>
+            <trans-unit id="IVATwyp">
+                <source>chart.tree_ascendants_sheets</source>
+                <target>Drzewo przodków A4</target>
+            </trans-unit>
+            <trans-unit id="1Wwp2rD">
+                <source>chart.tree_descendants</source>
+                <target>Drzewo potomków</target>
+            </trans-unit>
+            <trans-unit id="zBBzDPD">
+                <source>chart.tree_descendants_sheets</source>
+                <target>Drzewo potomków A4</target>
+            </trans-unit>
+            <trans-unit id="VJMiee2">
+                <source>chart.tree_sablier</source>
+                <target>Drzewo klepsydrowe</target>
+            </trans-unit>
+            <trans-unit id="ZIwdWRY">
+                <source>chart.tree_sablier_sheets</source>
+                <target>Drzewo klepsydrowe A4</target>
+            </trans-unit>
+            <trans-unit id="0ftHc2I">
+                <source>chart.tree_same_as</source>
+                <target>już w drzewie</target>
+            </trans-unit>
+            <trans-unit id="fHcPBZH">
+                <source>chart.tree_seen_elsewhere</source>
+                <target>potomkowie pokazani w innym miejscu drzewa</target>
+            </trans-unit>
+            <trans-unit id="zB0HGnc">
+                <source>chart.tree_title_ascendants</source>
+                <target>Przodkowie: %name%</target>
+            </trans-unit>
+            <trans-unit id="bfNoLcN">
+                <source>chart.tree_title_descendants</source>
+                <target>Potomkowie: %name%</target>
+            </trans-unit>
+            <trans-unit id="aWvETm2">
+                <source>chart.tree_title_sablier</source>
+                <target>Przodkowie i potomkowie: %name%</target>
+            </trans-unit>
+            <trans-unit id="17WxCeT">
+                <source>chart.wheel</source>
+                <target>Koło przodków</target>
+            </trans-unit>
+            <trans-unit id="7NjJFWh">
+                <source>chart.wheel_sheets</source>
+                <target>Koło przodków A4</target>
+            </trans-unit>
+            <trans-unit id="VfrYtTp">
+                <source>date.about</source>
+                <target>około %date%</target>
+            </trans-unit>
+            <trans-unit id="o.f3IRV">
+                <source>date.after</source>
+                <target>po %date%</target>
+            </trans-unit>
+            <trans-unit id="9s6zlFc">
+                <source>date.before</source>
+                <target>przed %date%</target>
+            </trans-unit>
+            <trans-unit id="vE4EYzE">
+                <source>date.between</source>
+                <target>między %date% a %end%</target>
+            </trans-unit>
+            <trans-unit id="F6ZCaxy">
+                <source>date.between_open</source>
+                <target>po %date%</target>
+            </trans-unit>
+            <trans-unit id="txuPZ3c">
+                <source>date.calculated</source>
+                <target>%date% (obliczono)</target>
+            </trans-unit>
+            <trans-unit id="tYwm7r8">
+                <source>date.estimated</source>
+                <target>około %date% (szacunkowo)</target>
+            </trans-unit>
+            <trans-unit id="b9FNs.O">
+                <source>date.from</source>
+                <target>od %date% do %end%</target>
+            </trans-unit>
+            <trans-unit id="uskPBDw">
+                <source>date.from_day</source>
+                <target>od %date% do %end%</target>
+            </trans-unit>
+            <trans-unit id="k3LnLqK">
+                <source>date.from_open</source>
+                <target>od %date%</target>
+            </trans-unit>
+            <trans-unit id="9z5UY55">
+                <source>date.from_open_day</source>
+                <target>od %date%</target>
+            </trans-unit>
+            <trans-unit id="_qsfALG">
+                <source>date.interpreted</source>
+                <target>%date% (zinterpretowano)</target>
+            </trans-unit>
+            <trans-unit id="z8hZmSq">
+                <source>date.to</source>
+                <target>do %date%</target>
+            </trans-unit>
+            <trans-unit id="1C_05kk">
+                <source>date_short.about</source>
+                <target>ok. %date%</target>
+            </trans-unit>
+            <trans-unit id="wKxUzXC">
+                <source>date_short.after</source>
+                <target>po %date%</target>
+            </trans-unit>
+            <trans-unit id="A4novY.">
+                <source>date_short.before</source>
+                <target>przed %date%</target>
+            </trans-unit>
+            <trans-unit id="uoHwHPC">
+                <source>date_short.between</source>
+                <target>%date%/%end%</target>
+            </trans-unit>
+            <trans-unit id="qrqqNS_">
+                <source>date_short.between_open</source>
+                <target>po %date%</target>
+            </trans-unit>
+            <trans-unit id="JJ5Sx4e">
+                <source>date_short.calculated</source>
+                <target>ok. %date%</target>
+            </trans-unit>
+            <trans-unit id="BM_GG0C">
+                <source>date_short.estimated</source>
+                <target>ok. %date%</target>
+            </trans-unit>
+            <trans-unit id="lj4rkOy">
+                <source>date_short.from</source>
+                <target>%date%/%end%</target>
+            </trans-unit>
+            <trans-unit id="7KFmMqR">
+                <source>date_short.from_open</source>
+                <target>od %date%</target>
+            </trans-unit>
+            <trans-unit id="2Zh9Ghq">
+                <source>date_short.interpreted</source>
+                <target>%date%</target>
+            </trans-unit>
+            <trans-unit id="AH3vdNg">
+                <source>date_short.to</source>
+                <target>do %date%</target>
+            </trans-unit>
+            <trans-unit id="H4WL_Ym">
+                <source>description.guided_project_genealogy_account</source>
+                <target>Powiązanie zatwierdzonego konta członka z osobą, którą jest w drzewie.</target>
+            </trans-unit>
+            <trans-unit id="XgW2Lfj">
+                <source>description.guided_project_genealogy_fact</source>
+                <target>Opowiedzenie faktu lub historii osoby z drzewa: pojawia się na jej karcie.</target>
+            </trans-unit>
+            <trans-unit id="TtA10qz">
+                <source>description.guided_project_genealogy_gedcom</source>
+                <target>Przesłanie pliku GEDCOM wyeksportowanego z programu genealogicznego, aby zaktualizować drzewo w witrynie.</target>
+            </trans-unit>
+            <trans-unit id="Bv.P.Vx">
+                <source>description.guided_project_genealogy_invite</source>
+                <target>Zaproszenie bliskiej osoby zwykłym e-mailem, z kontem powiązanym już z jej kartą.</target>
+            </trans-unit>
+            <trans-unit id=".Zi.2EJ">
+                <source>description.guided_project_genealogy_news</source>
+                <target>Ogłoszenie tego, co dodano do genealogii: wiersz pojawia się od razu wszędzie, gdzie wyświetlane są nowości.</target>
+            </trans-unit>
+            <trans-unit id=".gcJbDg">
+                <source>description.guided_project_genealogy_prepare</source>
+                <target>Usunięcie gotowych dokumentów po aktualizacji pakietu, która zmienia rysunki: każdy jest rysowany od nowa przy następnym otwarciu.</target>
+            </trans-unit>
+            <trans-unit id="VCCs485">
+                <source>description.guided_project_genealogy_tree_checks</source>
+                <target>Rozstrzygnięcie możliwych duplikatów osób i odnalezienie niemożliwych dat, do poprawienia w programie genealogicznym.</target>
+            </trans-unit>
+            <trans-unit id="JFwwccI">
+                <source>description.guided_step_genealogy_account_open</source>
+                <target>Najpierw zatwierdź konto członka na liście użytkowników.</target>
+            </trans-unit>
+            <trans-unit id="Ko3wvHU">
+                <source>description.guided_step_genealogy_account_person</source>
+                <target>Wyszukaj go w drzewie po nazwisku, roku urodzenia lub identyfikatorze.</target>
+            </trans-unit>
+            <trans-unit id="ceDw2MJ">
+                <source>description.guided_step_genealogy_account_save</source>
+                <target>Zapisz: blok „Moja karta” prowadzi go odtąd do jego własnej karty.</target>
+            </trans-unit>
+            <trans-unit id="o2RJ.0d">
+                <source>description.guided_step_genealogy_account_user</source>
+                <target>Wybierz konto członka.</target>
+            </trans-unit>
+            <trans-unit id="n7rrGZW">
+                <source>description.guided_step_genealogy_fact_content</source>
+                <target>Opowiedz go w jednym lub dwóch zdaniach.</target>
+            </trans-unit>
+            <trans-unit id="iKK1e5L">
+                <source>description.guided_step_genealogy_fact_hidden</source>
+                <target>Zaznacz, aby ukryć fakt na stronach i na karcie: w ten sposób odrzuca się fakt znaleziony przez import, którego następny import nie utworzy ponownie.</target>
+            </trans-unit>
+            <trans-unit id="iVoBhO8">
+                <source>description.guided_step_genealogy_fact_open</source>
+                <target>Ekran faktów otwiera się na fakcie z dzisiejszą datą.</target>
+            </trans-unit>
+            <trans-unit id="VS6yUoC">
+                <source>description.guided_step_genealogy_fact_person</source>
+                <target>Wpisz nazwisko tak, jak ma być wyświetlane.</target>
+            </trans-unit>
+            <trans-unit id="w2b7EH.">
+                <source>description.guided_step_genealogy_fact_save</source>
+                <target>Fakt od razu widzą członkowie.</target>
+            </trans-unit>
+            <trans-unit id="Noo2l9_">
+                <source>description.guided_step_genealogy_fact_xref</source>
+                <target>Wybierz ją z drzewa: fakt pojawi się na jej karcie i u jej potomków.</target>
+            </trans-unit>
+            <trans-unit id=".4XHcSA">
+                <source>description.guided_step_genealogy_gedcom_done</source>
+                <target>Tabela ostatnich importów pokazuje, co wniósł plik, a historia każdej karty – co dodał, poprawił lub usunął. Jeśli import połączył osoby z wątpliwościami, tabela „Do sprawdzenia” pyta, czy to ta sama osoba, czy dwie. Jeśli multimediom brakuje plików, wymienia je komunikat: prześlij te pliki bez zmiany nazw, a potem zaimportuj ponownie.</target>
+            </trans-unit>
+            <trans-unit id="EeJKBTn">
+                <source>description.guided_step_genealogy_gedcom_file</source>
+                <target>Wybierz wyeksportowany plik .ged lub archiwum .zip GEDZIP, które zawiera też jego multimedia.</target>
+            </trans-unit>
+            <trans-unit id="S9UJGT8">
+                <source>description.guided_step_genealogy_gedcom_import</source>
+                <target>Zaimportuj: każda karta zachowuje stały identyfikator, nawet jeśli program zmieni jej numer, więc żadne odesłanie do niej nie ginie.</target>
+            </trans-unit>
+            <trans-unit id="PeRwSKW">
+                <source>description.guided_step_genealogy_gedcom_open</source>
+                <target>Najpierw wyeksportuj drzewo w formacie GEDCOM z programu genealogicznego.</target>
+            </trans-unit>
+            <trans-unit id="WAViBli">
+                <source>description.guided_step_genealogy_invite_done</source>
+                <target>Bliska osoba wybiera hasło z otrzymanego linku, ważnego 7 dni, i trafia na swoją kartę.</target>
+            </trans-unit>
+            <trans-unit id="BEqRBcY">
+                <source>description.guided_step_genealogy_invite_email</source>
+                <target>Wpisz adres bliskiej osoby, której nazwisko jest już uzupełnione, i wyślij.</target>
+            </trans-unit>
+            <trans-unit id="_qEBv_O">
+                <source>description.guided_step_genealogy_invite_open</source>
+                <target>Ten ekran pokazuje zaproszenia wysłane i jeszcze nieprzyjęte. Zaproszenie bliskiej osoby wysyła się z jej karty.</target>
+            </trans-unit>
+            <trans-unit id="MtMWGEg">
+                <source>description.guided_step_genealogy_invite_sheet</source>
+                <target>W witrynie otwórz kartę bliskiej osoby i kliknij „Zaproś e-mailem”. Przycisku nie ma, jeśli osoba nie żyje lub jeśli z jej kartą powiązano już konto.</target>
+            </trans-unit>
+            <trans-unit id="B1E1E99">
+                <source>description.guided_step_genealogy_news_content</source>
+                <target>Opisz jednym zdaniem, co dodano.</target>
+            </trans-unit>
+            <trans-unit id="z6L3AkT">
+                <source>description.guided_step_genealogy_news_open</source>
+                <target>Ekran nowości otwiera się na wierszu z dzisiejszą datą.</target>
+            </trans-unit>
+            <trans-unit id="J2_tAwu">
+                <source>description.guided_step_genealogy_news_save</source>
+                <target>Nowość od razu pojawia się w witrynie.</target>
+            </trans-unit>
+            <trans-unit id=".DwveMg">
+                <source>description.guided_step_genealogy_news_url</source>
+                <target>Nieobowiązkowo: strona, na której widać dodany element.</target>
+            </trans-unit>
+            <trans-unit id="Nz8ftBC">
+                <source>description.guided_step_genealogy_prepare_done</source>
+                <target>Dokumenty są rysowane od nowa przy następnym otwarciu, bez żadnych dodatkowych działań.</target>
+            </trans-unit>
+            <trans-unit id="xEuRcJX">
+                <source>description.guided_step_genealogy_prepare_open</source>
+                <target>Kafelek znajduje się wśród skrótów konserwacji na pulpicie.</target>
+            </trans-unit>
+            <trans-unit id="HuwQxqh">
+                <source>description.guided_step_genealogy_prepare_run</source>
+                <target>Kliknij: zaplanowane zadanie rozpoczyna przygotowanie w ciągu dziesięciu minut, a kafelek do tego czasu pozostaje w stanie alertu.</target>
+            </trans-unit>
+            <trans-unit id="E0Ah7CK">
+                <source>description.guided_step_genealogy_tree_checks_dates</source>
+                <target>Zanotuj niemożliwe daty i popraw je w programie genealogicznym.</target>
+            </trans-unit>
+            <trans-unit id="tLa9YrS">
+                <source>description.guided_step_genealogy_tree_checks_done</source>
+                <target>Następne przesłanie pliku GEDCOM wprowadzi poprawki i usunie scalone duplikaty.</target>
+            </trans-unit>
+            <trans-unit id=".zUVqtX">
+                <source>description.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Przy każdej parze kliknij „Ta sama osoba” lub „Dwie osoby”. Ta sama osoba pozostaje na liście do czasu scalenia w programie.</target>
+            </trans-unit>
+            <trans-unit id="FQhEo.K">
+                <source>description.guided_step_genealogy_tree_checks_open</source>
+                <target>Otwórz „Kontrole drzewa” w sekcji Genealogia.</target>
+            </trans-unit>
+            <trans-unit id="oHHZjEG">
+                <source>event.ADOP</source>
+                <target>Adopcja</target>
+            </trans-unit>
+            <trans-unit id="I7XchHm">
+                <source>event.ANUL</source>
+                <target>Unieważnienie</target>
+            </trans-unit>
+            <trans-unit id="NULQlwy">
+                <source>event.BAPM</source>
+                <target>Chrzest</target>
+            </trans-unit>
+            <trans-unit id="Iz9RHwj">
+                <source>event.BIRT</source>
+                <target>Narodziny</target>
+            </trans-unit>
+            <trans-unit id="1y_qcAQ">
+                <source>event.BURI</source>
+                <target>Pochówek</target>
+            </trans-unit>
+            <trans-unit id="IupM1MG">
+                <source>event.CENS</source>
+                <target>Spis ludności</target>
+            </trans-unit>
+            <trans-unit id="0qkeQGR">
+                <source>event.CHR</source>
+                <target>Chrzest</target>
+            </trans-unit>
+            <trans-unit id="TAsfYM.">
+                <source>event.CONF</source>
+                <target>Bierzmowanie</target>
+            </trans-unit>
+            <trans-unit id="R1oC5LW">
+                <source>event.CREM</source>
+                <target>Kremacja</target>
+            </trans-unit>
+            <trans-unit id="HEHnw5X">
+                <source>event.DEAT</source>
+                <target>Zgon</target>
+            </trans-unit>
+            <trans-unit id="Ldkb_lE">
+                <source>event.DIV</source>
+                <target>Rozwód</target>
+            </trans-unit>
+            <trans-unit id="b188P2B">
+                <source>event.DIVF</source>
+                <target>Pozew o rozwód</target>
+            </trans-unit>
+            <trans-unit id="Poev3Q8">
+                <source>event.EDUC</source>
+                <target>Wykształcenie</target>
+            </trans-unit>
+            <trans-unit id="7bytXDP">
+                <source>event.EMIG</source>
+                <target>Emigracja</target>
+            </trans-unit>
+            <trans-unit id="IZdqvNu">
+                <source>event.ENGA</source>
+                <target>Zaręczyny</target>
+            </trans-unit>
+            <trans-unit id="0CF_Oy7">
+                <source>event.EVEN</source>
+                <target>Wydarzenie</target>
+            </trans-unit>
+            <trans-unit id=".hA8YBi">
+                <source>event.FACT</source>
+                <target>Fakt</target>
+            </trans-unit>
+            <trans-unit id="B843wCz">
+                <source>event.GRAD</source>
+                <target>Dyplom</target>
+            </trans-unit>
+            <trans-unit id="0ArCp7s">
+                <source>event.IMMI</source>
+                <target>Imigracja</target>
+            </trans-unit>
+            <trans-unit id="CDoriB1">
+                <source>event.MARB</source>
+                <target>Zapowiedzi</target>
+            </trans-unit>
+            <trans-unit id="hA3TgXw">
+                <source>event.MARC</source>
+                <target>Umowa małżeńska</target>
+            </trans-unit>
+            <trans-unit id="XK48feF">
+                <source>event.MARL</source>
+                <target>Zezwolenie na ślub</target>
+            </trans-unit>
+            <trans-unit id="CiVeqEq">
+                <source>event.MARR</source>
+                <target>Ślub</target>
+            </trans-unit>
+            <trans-unit id="eiWt42H">
+                <source>event.MARS</source>
+                <target>Ugoda małżeńska</target>
+            </trans-unit>
+            <trans-unit id="IVWxbeE">
+                <source>event.NATI</source>
+                <target>Narodowość</target>
+            </trans-unit>
+            <trans-unit id="THeK_KW">
+                <source>event.NATU</source>
+                <target>Naturalizacja</target>
+            </trans-unit>
+            <trans-unit id="uC0Fyp2">
+                <source>event.OCCU</source>
+                <target>Zawód</target>
+            </trans-unit>
+            <trans-unit id="y_pjwQt">
+                <source>event.PROB</source>
+                <target>Postępowanie spadkowe</target>
+            </trans-unit>
+            <trans-unit id="kbSNIZ2">
+                <source>event.PROP</source>
+                <target>Własność</target>
+            </trans-unit>
+            <trans-unit id="FenOFS4">
+                <source>event.RESI</source>
+                <target>Miejsce zamieszkania</target>
+            </trans-unit>
+            <trans-unit id="qkgBa.a">
+                <source>event.RETI</source>
+                <target>Emerytura</target>
+            </trans-unit>
+            <trans-unit id="n9gZ1a2">
+                <source>event.WILL</source>
+                <target>Testament</target>
+            </trans-unit>
+            <trans-unit id="uJFi_FN">
+                <source>event._MDCL</source>
+                <target>Zdrowie</target>
+            </trans-unit>
+            <trans-unit id="aUAHjt_">
+                <source>event._MILT</source>
+                <target>Służba wojskowa</target>
+            </trans-unit>
+            <trans-unit id="tYDskQx">
+                <source>event_type.alternate_birth</source>
+                <target>Inne narodziny</target>
+            </trans-unit>
+            <trans-unit id="qWGFR1o">
+                <source>event_type.alternate_marriage</source>
+                <target>Inny ślub</target>
+            </trans-unit>
+            <trans-unit id="fOzYsV6">
+                <source>event_type.award</source>
+                <target>Wyróżnienie</target>
+            </trans-unit>
+            <trans-unit id="9scsrjc">
+                <source>event_type.blessing</source>
+                <target>Błogosławieństwo</target>
+            </trans-unit>
+            <trans-unit id="hpFcgX6">
+                <source>event_type.cause_of_death</source>
+                <target>Przyczyna zgonu</target>
+            </trans-unit>
+            <trans-unit id="LO5QlU2">
+                <source>event_type.degree</source>
+                <target>Dyplom</target>
+            </trans-unit>
+            <trans-unit id="pBlXA0C">
+                <source>event_type.elected</source>
+                <target>Wybór na urząd</target>
+            </trans-unit>
+            <trans-unit id="lkHRHk8">
+                <source>event_type.first_communion</source>
+                <target>Pierwsza komunia</target>
+            </trans-unit>
+            <trans-unit id="WEVfytj">
+                <source>event_type.medical_information</source>
+                <target>Informacja medyczna</target>
+            </trans-unit>
+            <trans-unit id="q6BGVuu">
+                <source>event_type.military_service</source>
+                <target>Służba wojskowa</target>
+            </trans-unit>
+            <trans-unit id="PC.ooxS">
+                <source>event_type.nobility_title</source>
+                <target>Tytuł szlachecki</target>
+            </trans-unit>
+            <trans-unit id="AxB0u8q">
+                <source>event_type.ordination</source>
+                <target>Święcenia</target>
+            </trans-unit>
+            <trans-unit id="9y0Rx58">
+                <source>event_type.religion</source>
+                <target>Religia</target>
+            </trans-unit>
+            <trans-unit id="uGaVavl">
+                <source>flash.genealogy_check_answered</source>
+                <target>Odpowiedź zapisana: drzewo ją uwzględnia.</target>
+            </trans-unit>
+            <trans-unit id="OhvGPbU">
+                <source>flash.genealogy_check_refused</source>
+                <target>Ta para nie może już otrzymać tej odpowiedzi: jest rozstrzygnięta, osobę usunięto z drzewa lub identyfikator został przejęty.</target>
+            </trans-unit>
+            <trans-unit id="KH31o3k">
+                <source>flash.genealogy_duplicate_answered</source>
+                <target>Odpowiedź zapisana.</target>
+            </trans-unit>
+            <trans-unit id="DPLG4_2">
+                <source>flash.genealogy_duplicate_refused</source>
+                <target>Ta para nie może już otrzymać odpowiedzi: jest rozstrzygnięta albo jednej z dwóch osób nie ma już w drzewie.</target>
+            </trans-unit>
+            <trans-unit id="WKEbx79">
+                <source>flash.genealogy_gedcom_ansel</source>
+                <target>Ten plik ma kodowanie ANSEL: wyeksportuj go ponownie w UTF-8 z programu genealogicznego. Drzewo nie zostało zmienione.</target>
+            </trans-unit>
+            <trans-unit id="35Nuxu7">
+                <source>flash.genealogy_gedcom_busy</source>
+                <target>Trwa inny import drzewa, spróbuj ponownie za chwilę.</target>
+            </trans-unit>
+            <trans-unit id="B4xUGCF">
+                <source>flash.genealogy_gedcom_failed</source>
+                <target>Import się nie powiódł, drzewo pozostało bez zmian.</target>
+            </trans-unit>
+            <trans-unit id="oiATrYY">
+                <source>flash.genealogy_gedcom_imported</source>
+                <target>Drzewo zaimportowane. Osoby: %people%, rodziny: %families%, usunięte karty: %removed%.</target>
+            </trans-unit>
+            <trans-unit id="SLT8wF_">
+                <source>flash.genealogy_gedcom_missing</source>
+                <target>Multimedia z drzewa bez pliku w folderze multimediów: %names% (liczba: %number%)</target>
+            </trans-unit>
+            <trans-unit id="y6cekjl">
+                <source>flash.genealogy_gedcom_unchanged</source>
+                <target>Ten plik jest identyczny z ostatnio zaimportowanym: nic się nie zmieniło.</target>
+            </trans-unit>
+            <trans-unit id="OzwemIN">
+                <source>flash.genealogy_gedcom_unreadable</source>
+                <target>Ten plik nie jest czytelnym plikiem GEDCOM lub nie zawiera żadnej osoby: drzewo nie zostało zmienione.</target>
+            </trans-unit>
+            <trans-unit id="AsYxNsv">
+                <source>flash.genealogy_prepare_asked</source>
+                <target>Zlecono pełne przygotowanie: zaplanowane zadanie uruchomi je w ciągu dziesięciu minut; potem każdy dokument jest rysowany od nowa przy następnym otwarciu.</target>
+            </trans-unit>
+            <trans-unit id="bXRT6SQ">
+                <source>label.genealogy</source>
+                <target>Genealogia</target>
+            </trans-unit>
+            <trans-unit id=".N0py1y">
+                <source>label.genealogy_account</source>
+                <target>Powiązane konto</target>
+            </trans-unit>
+            <trans-unit id="7R8pYqG">
+                <source>label.genealogy_account_person</source>
+                <target>Osoba z drzewa</target>
+            </trans-unit>
+            <trans-unit id="ME0YaDb">
+                <source>label.genealogy_account_person_help</source>
+                <target>Wpisz nazwisko, rok lub identyfikator (I0001).</target>
+            </trans-unit>
+            <trans-unit id="C2P0KkN">
+                <source>label.genealogy_account_user</source>
+                <target>Konto</target>
+            </trans-unit>
+            <trans-unit id="WBHBrU_">
+                <source>label.genealogy_accounts</source>
+                <target>Konta i karty</target>
+            </trans-unit>
+            <trans-unit id="PsXXphk">
+                <source>label.genealogy_act</source>
+                <target>Zobacz akt, który potwierdza tę datę</target>
+            </trans-unit>
+            <trans-unit id="BJJidqP">
+                <source>label.genealogy_agenda</source>
+                <target>Kalendarz rodzinny</target>
+            </trans-unit>
+            <trans-unit id="NjrZk9t">
+                <source>label.genealogy_agenda_apple</source>
+                <target>Skopiuj powyższy adres. | Otwórz aplikację Kalendarz i stuknij „Kalendarze” na dole ekranu. | Stuknij „Dodaj kalendarz”, a potem „Dodaj subskrybowany kalendarz”. | Wklej adres i zatwierdź.</target>
+            </trans-unit>
+            <trans-unit id="rxslcKz">
+                <source>label.genealogy_agenda_day</source>
+                <target>Zobacz ten dzień w kalendarzu</target>
+            </trans-unit>
+            <trans-unit id="oGsVebD">
+                <source>label.genealogy_agenda_google</source>
+                <target>Na komputerze skopiuj powyższy adres i otwórz calendar.google.com: aplikacja w telefonie nie pozwala dodać subskrypcji. | Po lewej, obok „Inne kalendarze”, kliknij +, a potem „Z adresu URL”. | Wklej adres i kliknij „Dodaj kalendarz”. | Pojawi się on potem w aplikacji Kalendarz Google w telefonie, zalogowanym na to samo konto.</target>
+            </trans-unit>
+            <trans-unit id="EuN_TkB">
+                <source>label.genealogy_agenda_mac</source>
+                <target>Skopiuj powyższy adres i otwórz aplikację Kalendarz. | W menu Plik wybierz „Nowa subskrypcja kalendarza”. | Wklej adres i kliknij „Subskrybuj”.</target>
+            </trans-unit>
+            <trans-unit id="MpFCn64">
+                <source>label.genealogy_agenda_next</source>
+                <target>Dalej</target>
+            </trans-unit>
+            <trans-unit id="DahiJWx">
+                <source>label.genealogy_agenda_outlook</source>
+                <target>Skopiuj powyższy adres i otwórz Outlook.com, a potem „Kalendarz”. | Kliknij „Dodaj kalendarz”, a potem „Subskrybuj z Internetu”. | Wklej adres i kliknij „Importuj”.</target>
+            </trans-unit>
+            <trans-unit id="hZcG4Zs">
+                <source>label.genealogy_agenda_previous</source>
+                <target>Wstecz</target>
+            </trans-unit>
+            <trans-unit id="vot8GCJ">
+                <source>label.genealogy_agenda_subscribe</source>
+                <target>Subskrybuj kalendarz</target>
+            </trans-unit>
+            <trans-unit id="I6CoV6Y">
+                <source>label.genealogy_agenda_subscribe_help</source>
+                <target>Narodziny, śluby i zgony pojawiają się co roku w kalendarzu telefonu lub komputera, tylko do odczytu. Skopiuj ten adres i wykonaj kroki dla swojego urządzenia. Adres działa jak hasło: nie przekazuj go nikomu.</target>
+            </trans-unit>
+            <trans-unit id="KZY9ug_">
+                <source>label.genealogy_agenda_thunderbird</source>
+                <target>Skopiuj powyższy adres i otwórz kalendarz w Thunderbirdzie. | Utwórz nowy kalendarz i wybierz „W sieci”. | Wklej adres i zatwierdź.</target>
+            </trans-unit>
+            <trans-unit id="ScY3eVH">
+                <source>label.genealogy_agenda_today</source>
+                <target>Dziś</target>
+            </trans-unit>
+            <trans-unit id="IpDoLTz">
+                <source>label.genealogy_block_content</source>
+                <target>Tekst wprowadzający</target>
+            </trans-unit>
+            <trans-unit id="6a139vq">
+                <source>label.genealogy_block_documents</source>
+                <target>Dokumenty</target>
+            </trans-unit>
+            <trans-unit id="rz9q_bZ">
+                <source>label.genealogy_block_documents_description</source>
+                <target>Wyszukiwanie dokumentów po nazwie, a potem ich foldery, widoczne tylko dla członków.</target>
+            </trans-unit>
+            <trans-unit id="Eia6N1E">
+                <source>label.genealogy_block_exports</source>
+                <target>Kopie zapasowe i eksporty</target>
+            </trans-unit>
+            <trans-unit id="tIwjbVK">
+                <source>label.genealogy_block_exports_description</source>
+                <target>Pliki z folderu kopii zapasowych (GEDCOM, baza programu, arkusz, raporty) do pobrania, widoczne tylko dla członków.</target>
+            </trans-unit>
+            <trans-unit id="bbLkva9">
+                <source>label.genealogy_block_featured</source>
+                <target>Wyróżnione dokumenty</target>
+            </trans-unit>
+            <trans-unit id="P5kp8IC">
+                <source>label.genealogy_block_featured_description</source>
+                <target>Wybrane dokumenty z folderu multimediów, wyróżnione miniaturą i podpisem, widoczne tylko dla członków.</target>
+            </trans-unit>
+            <trans-unit id="XXKyPcZ">
+                <source>label.genealogy_block_featured_items</source>
+                <target>Dokumenty</target>
+            </trans-unit>
+            <trans-unit id="gkN3P0j">
+                <source>label.genealogy_block_featured_label</source>
+                <target>Podpis</target>
+            </trans-unit>
+            <trans-unit id="7.ct0bi">
+                <source>label.genealogy_block_featured_path</source>
+                <target>Ścieżka pliku</target>
+            </trans-unit>
+            <trans-unit id="Sa4sFg9">
+                <source>label.genealogy_block_featured_path_help</source>
+                <target>W folderze multimediów, tak jak pokazuje ją strona dokumentu: Folder/plik.pdf</target>
+            </trans-unit>
+            <trans-unit id="m9zwlAo">
+                <source>label.genealogy_block_me</source>
+                <target>Moja karta</target>
+            </trans-unit>
+            <trans-unit id="zxE2LeY">
+                <source>label.genealogy_block_me_description</source>
+                <target>Link do karty członka po powiązaniu jego konta, a wcześniej wyszukiwarka, w której odnajduje się on w drzewie; widoczne tylko dla członków.</target>
+            </trans-unit>
+            <trans-unit id="1Yu3.Y2">
+                <source>label.genealogy_block_missing_sources</source>
+                <target>Brakujące źródła</target>
+            </trans-unit>
+            <trans-unit id="UP0Yc0R">
+                <source>label.genealogy_block_missing_sources_description</source>
+                <target>Akty, których przodkom członka jeszcze brakuje, pokolenie po pokoleniu, każdy ze stopniem pokrewieństwa.</target>
+            </trans-unit>
+            <trans-unit id="blQlFbZ">
+                <source>label.genealogy_block_search</source>
+                <target>Wyszukiwanie w drzewie</target>
+            </trans-unit>
+            <trans-unit id="lC9QQvG">
+                <source>label.genealogy_block_search_description</source>
+                <target>Pole do wyszukiwania osoby w drzewie, widoczne tylko dla członków.</target>
+            </trans-unit>
+            <trans-unit id="NOvqG2m">
+                <source>label.genealogy_block_search_placeholder</source>
+                <target>Przykładowy tekst w polu</target>
+            </trans-unit>
+            <trans-unit id="_UQ1Qo7">
+                <source>label.genealogy_block_search_title</source>
+                <target>Tytuł</target>
+            </trans-unit>
+            <trans-unit id="fIVoeN9">
+                <source>label.genealogy_block_title</source>
+                <target>Tytuł</target>
+            </trans-unit>
+            <trans-unit id="82Io940">
+                <source>label.genealogy_block_today</source>
+                <target>Dziś w rodzinie</target>
+            </trans-unit>
+            <trans-unit id="LCQWoL9">
+                <source>label.genealogy_block_today_description</source>
+                <target>Narodziny, śluby i zgony z dzisiejszą datą, widoczne tylko dla członków.</target>
+            </trans-unit>
+            <trans-unit id="DVQF3RK">
+                <source>label.genealogy_breadcrumb</source>
+                <target>Ścieżka nawigacji</target>
+            </trans-unit>
+            <trans-unit id="25CQ4D0">
+                <source>label.genealogy_calendar</source>
+                <target>Genealogia</target>
+            </trans-unit>
+            <trans-unit id="xBUw.rq">
+                <source>label.genealogy_change_tie</source>
+                <target>To nie Ty? Zmień</target>
+            </trans-unit>
+            <trans-unit id=".rO0xLs">
+                <source>label.genealogy_check_answer</source>
+                <target>Odpowiedź</target>
+            </trans-unit>
+            <trans-unit id="K7PX72X">
+                <source>label.genealogy_check_different</source>
+                <target>Dwie osoby</target>
+            </trans-unit>
+            <trans-unit id="JGFfScu">
+                <source>label.genealogy_check_former</source>
+                <target>Wcześniej</target>
+            </trans-unit>
+            <trans-unit id="UzO2__z">
+                <source>label.genealogy_check_kept</source>
+                <target>Zachowana pod swoim numerem, zmieniona karta</target>
+            </trans-unit>
+            <trans-unit id="r12JoGx">
+                <source>label.genealogy_check_kind</source>
+                <target>Wątpliwość</target>
+            </trans-unit>
+            <trans-unit id="dWgTbyA">
+                <source>label.genealogy_check_now</source>
+                <target>Teraz</target>
+            </trans-unit>
+            <trans-unit id="4pwvMcO">
+                <source>label.genealogy_check_replaced</source>
+                <target>Usunięta, utworzono podobną kartę</target>
+            </trans-unit>
+            <trans-unit id="DpeB1Qr">
+                <source>label.genealogy_check_same</source>
+                <target>Ta sama osoba</target>
+            </trans-unit>
+            <trans-unit id="Td4.tWk">
+                <source>label.genealogy_checks</source>
+                <target>Do sprawdzenia</target>
+            </trans-unit>
+            <trans-unit id="7HhXKYA">
+                <source>label.genealogy_children</source>
+                <target>Dzieci</target>
+            </trans-unit>
+            <trans-unit id="9YNqfr.">
+                <source>label.genealogy_cursor</source>
+                <target>Cofnij się w czasie</target>
+            </trans-unit>
+            <trans-unit id="8iXd0k.">
+                <source>label.genealogy_cursor_pause</source>
+                <target>Pauza</target>
+            </trans-unit>
+            <trans-unit id="EWkvZuL">
+                <source>label.genealogy_cursor_people</source>
+                <target>wyświetlane osoby:</target>
+            </trans-unit>
+            <trans-unit id="eLqMJQk">
+                <source>label.genealogy_cursor_play</source>
+                <target>Zobacz, jak drzewo się zapełnia</target>
+            </trans-unit>
+            <trans-unit id="IcHxtFJ">
+                <source>label.genealogy_date_issue</source>
+                <target>Data do sprawdzenia</target>
+            </trans-unit>
+            <trans-unit id="oS1TjHS">
+                <source>label.genealogy_date_issue_other</source>
+                <target>W porównaniu z</target>
+            </trans-unit>
+            <trans-unit id="_TEMZn1">
+                <source>label.genealogy_date_issues</source>
+                <target>Niemożliwe daty</target>
+            </trans-unit>
+            <trans-unit id="D8lSe_e">
+                <source>label.genealogy_date_issues_none</source>
+                <target>Brak niemożliwych dat w drzewie.</target>
+            </trans-unit>
+            <trans-unit id="qcFz0KG">
+                <source>label.genealogy_document_open</source>
+                <target>Zobacz plik</target>
+            </trans-unit>
+            <trans-unit id="5SOJigx">
+                <source>label.genealogy_document_people</source>
+                <target>Osoby z drzewa</target>
+            </trans-unit>
+            <trans-unit id="l4IYvCa">
+                <source>label.genealogy_documents</source>
+                <target>Dokumenty i zdjęcia</target>
+            </trans-unit>
+            <trans-unit id="OtyxfMQ">
+                <source>label.genealogy_documents_cut</source>
+                <target>Pokazano pierwsze dokumenty: %count% z %total%. Doprecyzuj wyszukiwanie, aby zobaczyć pozostałe.</target>
+            </trans-unit>
+            <trans-unit id="nqxtk8L">
+                <source>label.genealogy_documents_more</source>
+                <target>Załaduj więcej</target>
+            </trans-unit>
+            <trans-unit id="ar1qFMp">
+                <source>label.genealogy_documents_none</source>
+                <target>Żaden dokument nie pasuje do tego wyszukiwania.</target>
+            </trans-unit>
+            <trans-unit id="YUzVljk">
+                <source>label.genealogy_documents_root</source>
+                <target>Poza folderami</target>
+            </trans-unit>
+            <trans-unit id="jUatqcX">
+                <source>label.genealogy_documents_search_help</source>
+                <target>Część nazwy lub transkrypcji dokumentu</target>
+            </trans-unit>
+            <trans-unit id="IS2IMMM">
+                <source>label.genealogy_duplicate_other</source>
+                <target>Być może ta sama osoba co</target>
+            </trans-unit>
+            <trans-unit id="FWhC5Zn">
+                <source>label.genealogy_duplicate_person</source>
+                <target>Osoba</target>
+            </trans-unit>
+            <trans-unit id="Dde.wCJ">
+                <source>label.genealogy_duplicate_to_merge</source>
+                <target>Do scalenia w programie genealogicznym</target>
+            </trans-unit>
+            <trans-unit id="2w0rX_i">
+                <source>label.genealogy_duplicates</source>
+                <target>Możliwe duplikaty osób</target>
+            </trans-unit>
+            <trans-unit id="7uK.Ejg">
+                <source>label.genealogy_duplicates_none</source>
+                <target>Przy ostatnim imporcie nie znaleziono żadnych duplikatów osób.</target>
+            </trans-unit>
+            <trans-unit id="uXyY.Ex">
+                <source>label.genealogy_explore</source>
+                <target>Przeglądaj</target>
+            </trans-unit>
+            <trans-unit id="R0.QpAp">
+                <source>label.genealogy_export_csv</source>
+                <target>Tabela do arkusza kalkulacyjnego lub do importu</target>
+            </trans-unit>
+            <trans-unit id="kaP_.7F">
+                <source>label.genealogy_export_ged</source>
+                <target>Format GEDCOM, odczytywany przez wszystkie witryny i programy genealogiczne</target>
+            </trans-unit>
+            <trans-unit id="hVYLVXS">
+                <source>label.genealogy_export_gpkg</source>
+                <target>Baza Gramps ze zdjęciami i dokumentami</target>
+            </trans-unit>
+            <trans-unit id="ny7Iozo">
+                <source>label.genealogy_export_gramps</source>
+                <target>Baza wolnego programu Gramps</target>
+            </trans-unit>
+            <trans-unit id="y0U7SfM">
+                <source>label.genealogy_export_vcs</source>
+                <target>Daty rodzinne do kalendarza</target>
+            </trans-unit>
+            <trans-unit id="3gCOFX3">
+                <source>label.genealogy_fact</source>
+                <target>Fakt</target>
+            </trans-unit>
+            <trans-unit id="JsudU8.">
+                <source>label.genealogy_fact_abandoned_keywords</source>
+                <target>porzucon|podrzutek|dziecko znalezione|dzieci znalezione|dziecko podrzucone</target>
+            </trans-unit>
+            <trans-unit id="PEBQDvI">
+                <source>label.genealogy_fact_content</source>
+                <target>Fakt</target>
+            </trans-unit>
+            <trans-unit id="XZHnHVv">
+                <source>label.genealogy_fact_date</source>
+                <target>Data</target>
+            </trans-unit>
+            <trans-unit id="7aIF89G">
+                <source>label.genealogy_fact_hidden</source>
+                <target>Ukryty</target>
+            </trans-unit>
+            <trans-unit id="wqcI8Mz">
+                <source>label.genealogy_fact_hidden_help</source>
+                <target>Ukryty fakt nie pojawia się ani na stronach, ani na karcie, a import nie tworzy go ponownie.</target>
+            </trans-unit>
+            <trans-unit id="HqTzXlk">
+                <source>label.genealogy_fact_latest</source>
+                <target>Ostatni fakt dodano %date%</target>
+            </trans-unit>
+            <trans-unit id="7Uy_Ch5">
+                <source>label.genealogy_fact_person</source>
+                <target>Osoba</target>
+            </trans-unit>
+            <trans-unit id="5nycWrI">
+                <source>label.genealogy_fact_person_help</source>
+                <target>Nazwisko w wyświetlanej postaci, nawet dla osoby spoza drzewa.</target>
+            </trans-unit>
+            <trans-unit id="qateMlN">
+                <source>label.genealogy_fact_relationship</source>
+                <target>Pokrewieństwo: %relationship%</target>
+            </trans-unit>
+            <trans-unit id="g_OSBPC">
+                <source>label.genealogy_fact_relationship_label</source>
+                <target>Pokrewieństwo</target>
+            </trans-unit>
+            <trans-unit id="BOdcy9z">
+                <source>label.genealogy_fact_republican_date</source>
+                <target>%day% %month%, rok %year%</target>
+            </trans-unit>
+            <trans-unit id="4raJIUf">
+                <source>label.genealogy_fact_rule</source>
+                <target>Znaleziony przez import</target>
+            </trans-unit>
+            <trans-unit id="yJS7K1N">
+                <source>label.genealogy_fact_rule_centenarian</source>
+                <target>Stuletni wiek, lata: %count%</target>
+            </trans-unit>
+            <trans-unit id="esXPb1P">
+                <source>label.genealogy_fact_rule_half</source>
+                <target>(pokrewieństwo przyrodnie)</target>
+            </trans-unit>
+            <trans-unit id="9mPtXOg">
+                <source>label.genealogy_fact_rule_help</source>
+                <target>Reguła, która znalazła ten fakt: następny import go nie nadpisuje, a usuwa, jeśli drzewo już go nie potwierdza.</target>
+            </trans-unit>
+            <trans-unit id="jRFNZhW">
+                <source>label.genealogy_fact_rule_implex</source>
+                <target>Związek między krewnymi: %relation% (%name%)</target>
+            </trans-unit>
+            <trans-unit id="zBtV398">
+                <source>label.genealogy_fact_rule_name_abandoned</source>
+                <target>Porzucenie</target>
+            </trans-unit>
+            <trans-unit id="bwcw2bX">
+                <source>label.genealogy_fact_rule_name_centenarian</source>
+                <target>Stuletni wiek</target>
+            </trans-unit>
+            <trans-unit id="XaLUBkC">
+                <source>label.genealogy_fact_rule_name_implex</source>
+                <target>Związek między krewnymi</target>
+            </trans-unit>
+            <trans-unit id="TihhBkp">
+                <source>label.genealogy_fact_rule_name_old_father</source>
+                <target>Ojciec w podeszłym wieku</target>
+            </trans-unit>
+            <trans-unit id="nLLxxng">
+                <source>label.genealogy_fact_rule_name_republican</source>
+                <target>Kalendarz republikański</target>
+            </trans-unit>
+            <trans-unit id="j7gnv78">
+                <source>label.genealogy_fact_rule_name_short_life</source>
+                <target>Bardzo krótkie życie</target>
+            </trans-unit>
+            <trans-unit id="FkbhbY5">
+                <source>label.genealogy_fact_rule_name_twins</source>
+                <target>Bliźnięta</target>
+            </trans-unit>
+            <trans-unit id="HzR.V3a">
+                <source>label.genealogy_fact_rule_name_unions</source>
+                <target>Kilka związków</target>
+            </trans-unit>
+            <trans-unit id="beyOj3l">
+                <source>label.genealogy_fact_rule_name_unknown_father</source>
+                <target>Ojciec nieznany</target>
+            </trans-unit>
+            <trans-unit id="rA4Gz5I">
+                <source>label.genealogy_fact_rule_old_father</source>
+                <target>Wiek ojca w chwili narodzin, lata: %count%</target>
+            </trans-unit>
+            <trans-unit id="kvaenOu">
+                <source>label.genealogy_fact_rule_republican</source>
+                <target>Narodziny w czasach kalendarza republikańskiego: %date%</target>
+            </trans-unit>
+            <trans-unit id="4W.A4ge">
+                <source>label.genealogy_fact_rule_short_life</source>
+                <target>{0}Zgon w dniu narodzin|Tylko jeden dzień życia|%count% dni życia|%count% dni życia</target>
+            </trans-unit>
+            <trans-unit id="ORddWaz">
+                <source>label.genealogy_fact_rule_twins</source>
+                <target>Bliźnię: %names%</target>
+            </trans-unit>
+            <trans-unit id="vQKnV44">
+                <source>label.genealogy_fact_rule_twins_female</source>
+                <target>Siostra bliźniaczka: %names%</target>
+            </trans-unit>
+            <trans-unit id="MRgVxdG">
+                <source>label.genealogy_fact_rule_twins_male</source>
+                <target>Brat bliźniak: %names%</target>
+            </trans-unit>
+            <trans-unit id="H2m5gd8">
+                <source>label.genealogy_fact_rule_unions</source>
+                <target>Związki: %count%</target>
+            </trans-unit>
+            <trans-unit id=".GjpDKT">
+                <source>label.genealogy_fact_rule_unknown_father</source>
+                <target>Ojciec nieznany</target>
+            </trans-unit>
+            <trans-unit id="k2Oz1YS">
+                <source>label.genealogy_fact_xref</source>
+                <target>Karta</target>
+            </trans-unit>
+            <trans-unit id="VcQV7dE">
+                <source>label.genealogy_fact_xref_help</source>
+                <target>Osoba z drzewa, której dotyczy ten fakt: pojawia się on na jej karcie.</target>
+            </trans-unit>
+            <trans-unit id="gugqLt3">
+                <source>label.genealogy_facts</source>
+                <target>Ciekawe fakty</target>
+            </trans-unit>
+            <trans-unit id="C.7mAn3">
+                <source>label.genealogy_families</source>
+                <target>Rodziny</target>
+            </trans-unit>
+            <trans-unit id="Io399gT">
+                <source>label.genealogy_family</source>
+                <target>Rodzina</target>
+            </trans-unit>
+            <trans-unit id="YwnFOXY">
+                <source>label.genealogy_file_size_units</source>
+                <target>B|KB|MB|GB|TB</target>
+            </trans-unit>
+            <trans-unit id="ovzkv9I">
+                <source>label.genealogy_gedcom</source>
+                <target>Drzewo (GEDCOM)</target>
+            </trans-unit>
+            <trans-unit id="qD4KnMI">
+                <source>label.genealogy_gedcom_file</source>
+                <target>Plik GEDCOM</target>
+            </trans-unit>
+            <trans-unit id="hhEuIuy">
+                <source>label.genealogy_gedcom_file_help</source>
+                <target>Plik .ged lub archiwum .zip GEDZIP z plikiem GEDCOM i jego multimediami (zapisywanymi w folderze multimediów), najwyżej 512 MB, w tym 128 MB na GEDCOM. Każdy plik jest odnajdywany po nazwie, niezależnie od folderów: nie zmieniaj nazw plików. Nagłówek pliku (adres, telefon) nigdy nie jest odczytywany.</target>
+            </trans-unit>
+            <trans-unit id="QeMWzDL">
+                <source>label.genealogy_gedcom_force</source>
+                <target>Importuj nawet identyczny plik</target>
+            </trans-unit>
+            <trans-unit id="5QgRPJB">
+                <source>label.genealogy_gedcom_force_help</source>
+                <target>Bez zaznaczenia tego pola plik identyczny z ostatnio zaimportowanym niczego nie zmienia.</target>
+            </trans-unit>
+            <trans-unit id=".YcNXEh">
+                <source>label.genealogy_gedcom_import</source>
+                <target>Importuj</target>
+            </trans-unit>
+            <trans-unit id="OGhhJSF">
+                <source>label.genealogy_grandchildren</source>
+                <target>Wnuki</target>
+            </trans-unit>
+            <trans-unit id="wvoOq64">
+                <source>label.genealogy_grandparents</source>
+                <target>Dziadkowie</target>
+            </trans-unit>
+            <trans-unit id="WHpPXEY">
+                <source>label.genealogy_history</source>
+                <target>Historia</target>
+            </trans-unit>
+            <trans-unit id="p_3MZz2">
+                <source>label.genealogy_history_action_added</source>
+                <target>Dodano</target>
+            </trans-unit>
+            <trans-unit id="d5EPJ1M">
+                <source>label.genealogy_history_action_changed</source>
+                <target>Poprawiono</target>
+            </trans-unit>
+            <trans-unit id="ZNVgoYn">
+                <source>label.genealogy_history_action_removed</source>
+                <target>Usunięto</target>
+            </trans-unit>
+            <trans-unit id="WFGjK1L">
+                <source>label.genealogy_history_kind_event_note</source>
+                <target>%event% (notatka)</target>
+            </trans-unit>
+            <trans-unit id="p_dPUFQ">
+                <source>label.genealogy_history_kind_media</source>
+                <target>Dokument</target>
+            </trans-unit>
+            <trans-unit id="lzCCteR">
+                <source>label.genealogy_history_kind_name</source>
+                <target>Imię i nazwisko</target>
+            </trans-unit>
+            <trans-unit id="Is4sEt6">
+                <source>label.genealogy_history_kind_note</source>
+                <target>Notatki</target>
+            </trans-unit>
+            <trans-unit id="kTEo5_a">
+                <source>label.genealogy_history_kind_other_name</source>
+                <target>Inne nazwisko</target>
+            </trans-unit>
+            <trans-unit id="SuMBUCG">
+                <source>label.genealogy_history_kind_parents</source>
+                <target>Rodzice</target>
+            </trans-unit>
+            <trans-unit id="5n5lXmv">
+                <source>label.genealogy_history_kind_record</source>
+                <target>Karta</target>
+            </trans-unit>
+            <trans-unit id="73y7WC1">
+                <source>label.genealogy_history_kind_source</source>
+                <target>Źródło</target>
+            </trans-unit>
+            <trans-unit id="kYnGT3c">
+                <source>label.genealogy_history_kind_spouses</source>
+                <target>Para</target>
+            </trans-unit>
+            <trans-unit id="0Y.Aass">
+                <source>label.genealogy_history_kind_transcription</source>
+                <target>Transkrypcja dokumentu</target>
+            </trans-unit>
+            <trans-unit id="fuXMW9V">
+                <source>label.genealogy_history_kind_union</source>
+                <target>Związek</target>
+            </trans-unit>
+            <trans-unit id="5mBjm_3">
+                <source>label.genealogy_history_media_added</source>
+                <target>Dodano zdjęcie lub dokument|Dodano %count% zdjęcia i dokumenty|Dodano %count% zdjęć i dokumentów</target>
+            </trans-unit>
+            <trans-unit id="oDLGptC">
+                <source>label.genealogy_history_people_added</source>
+                <target>Dodano osobę|Dodano %count% osoby|Dodano %count% osób</target>
+            </trans-unit>
+            <trans-unit id="6xoG7tW">
+                <source>label.genealogy_history_people_changed</source>
+                <target>Uzupełniono lub poprawiono kartę|Uzupełniono lub poprawiono %count% karty|Uzupełniono lub poprawiono %count% kart</target>
+            </trans-unit>
+            <trans-unit id="4E4YxKv">
+                <source>label.genealogy_history_people_removed</source>
+                <target>Usunięto osobę|Usunięto %count% osoby|Usunięto %count% osób</target>
+            </trans-unit>
+            <trans-unit id="HQEpWlu">
+                <source>label.genealogy_implex_pdf</source>
+                <target>Zobacz schemat w PDF</target>
+            </trans-unit>
+            <trans-unit id="CAVR9Lr">
+                <source>label.genealogy_implexes</source>
+                <target>Związki między krewnymi</target>
+            </trans-unit>
+            <trans-unit id="q4NL1yt">
+                <source>label.genealogy_implexes_none</source>
+                <target>Żaden związek w drzewie nie łączy dwóch spokrewnionych wcześniej osób.</target>
+            </trans-unit>
+            <trans-unit id="xnBIqKN">
+                <source>label.genealogy_imported_at</source>
+                <target>Data importu</target>
+            </trans-unit>
+            <trans-unit id="bCMLMtS">
+                <source>label.genealogy_imports</source>
+                <target>Ostatnie importy</target>
+            </trans-unit>
+            <trans-unit id="Jg8fMVW">
+                <source>label.genealogy_imports_none</source>
+                <target>Nie zaimportowano jeszcze żadnego drzewa.</target>
+            </trans-unit>
+            <trans-unit id="6Wx_aGx">
+                <source>label.genealogy_invite</source>
+                <target>Zaproś e-mailem</target>
+            </trans-unit>
+            <trans-unit id="6A12eUu">
+                <source>label.genealogy_keep_tie</source>
+                <target>Zachowaj to powiązanie</target>
+            </trans-unit>
+            <trans-unit id="OWgBTM7">
+                <source>label.genealogy_library</source>
+                <target>Dokumenty</target>
+            </trans-unit>
+            <trans-unit id="zMDnq_z">
+                <source>label.genealogy_life</source>
+                <target>Życie</target>
+            </trans-unit>
+            <trans-unit id=".wC808M">
+                <source>label.genealogy_media</source>
+                <target>Multimedia</target>
+            </trans-unit>
+            <trans-unit id="NILgPFZ">
+                <source>label.genealogy_missing_all</source>
+                <target>Wszystkie pokolenia</target>
+            </trans-unit>
+            <trans-unit id="paK8T7u">
+                <source>label.genealogy_missing_generation</source>
+                <target>Pokolenie %generation%</target>
+            </trans-unit>
+            <trans-unit id="uEQqP8b">
+                <source>label.genealogy_missing_none</source>
+                <target>Wśród Twoich przodków nie brakuje żadnego aktu.</target>
+            </trans-unit>
+            <trans-unit id="YeIAyUF">
+                <source>label.genealogy_missing_sources</source>
+                <target>Brakujące źródła</target>
+            </trans-unit>
+            <trans-unit id="PDWTYph">
+                <source>label.genealogy_missing_tell</source>
+                <target>Mam informację</target>
+            </trans-unit>
+            <trans-unit id="8t1LFOe">
+                <source>label.genealogy_missing_unlinked</source>
+                <target>Konto nie jest jeszcze powiązane z Twoją kartą: brakujące akty przodków pojawią się po utworzeniu tego powiązania.</target>
+            </trans-unit>
+            <trans-unit id="Wxaijzy">
+                <source>label.genealogy_my_sheet</source>
+                <target>Moja karta</target>
+            </trans-unit>
+            <trans-unit id="nJS0EvM">
+                <source>label.genealogy_news</source>
+                <target>Nowości</target>
+            </trans-unit>
+            <trans-unit id="C11Za62">
+                <source>label.genealogy_news_content</source>
+                <target>Nowość</target>
+            </trans-unit>
+            <trans-unit id="KhLSEx0">
+                <source>label.genealogy_news_date</source>
+                <target>Data</target>
+            </trans-unit>
+            <trans-unit id="HUp61YQ">
+                <source>label.genealogy_news_item</source>
+                <target>Nowość</target>
+            </trans-unit>
+            <trans-unit id="jzAX1QY">
+                <source>label.genealogy_news_url</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="yjIOTiI">
+                <source>label.genealogy_news_url_help</source>
+                <target>Gdzie zobaczyć dodany element: strona witryny (/noms) lub adres http(s), w przeciwnym razie puste.</target>
+            </trans-unit>
+            <trans-unit id="GqETOW1">
+                <source>label.genealogy_notes</source>
+                <target>Notatki</target>
+            </trans-unit>
+            <trans-unit id="66z1fgk">
+                <source>label.genealogy_other_name</source>
+                <target>%kind%: %name%</target>
+            </trans-unit>
+            <trans-unit id="_wQryDW">
+                <source>label.genealogy_other_sources</source>
+                <target>Inne źródła</target>
+            </trans-unit>
+            <trans-unit id="weRqyKJ">
+                <source>label.genealogy_parents</source>
+                <target>Rodzice</target>
+            </trans-unit>
+            <trans-unit id="yOYMgBo">
+                <source>label.genealogy_people</source>
+                <target>Osoby</target>
+            </trans-unit>
+            <trans-unit id="GtsjKSE">
+                <source>label.genealogy_place_events</source>
+                <target>Wydarzenia: %count%</target>
+            </trans-unit>
+            <trans-unit id="mMEK4ts">
+                <source>label.genealogy_places</source>
+                <target>Miejsca</target>
+            </trans-unit>
+            <trans-unit id="M0v4KV3">
+                <source>label.genealogy_places_all</source>
+                <target>Wszystkie miejsca</target>
+            </trans-unit>
+            <trans-unit id="mFpKXv2">
+                <source>label.genealogy_prepare_all</source>
+                <target>Przygotuj wszystko od nowa</target>
+            </trans-unit>
+            <trans-unit id="nfqT4gJ">
+                <source>label.genealogy_prepare_asked</source>
+                <target>Zlecono przygotowanie</target>
+            </trans-unit>
+            <trans-unit id="y8djPr7">
+                <source>label.genealogy_report_person</source>
+                <target>Karta osoby z drzewa</target>
+            </trans-unit>
+            <trans-unit id="OAQU8kd">
+                <source>label.genealogy_same_day</source>
+                <target>Tego samego dnia roku: %day%</target>
+            </trans-unit>
+            <trans-unit id="t6STRX0">
+                <source>label.genealogy_search</source>
+                <target>Szukaj</target>
+            </trans-unit>
+            <trans-unit id="tFFQ.Aj">
+                <source>label.genealogy_search_all</source>
+                <target>Zobacz wszystkie wyniki</target>
+            </trans-unit>
+            <trans-unit id="6_3yPN2">
+                <source>label.genealogy_search_found</source>
+                <target>Znalezione osoby (%count%)</target>
+            </trans-unit>
+            <trans-unit id="4SZw8o.">
+                <source>label.genealogy_search_help</source>
+                <target>Nazwisko, imię lub identyfikator</target>
+            </trans-unit>
+            <trans-unit id="DJ7MKLp">
+                <source>label.genealogy_search_more</source>
+                <target>Liczba wyświetlanych pierwszych wyników: %count%. Doprecyzuj wyszukiwanie.</target>
+            </trans-unit>
+            <trans-unit id="yfxsjJf">
+                <source>label.genealogy_search_none</source>
+                <target>Nikt nie pasuje do tego wyszukiwania.</target>
+            </trans-unit>
+            <trans-unit id="rzLZyQp">
+                <source>label.genealogy_see_act</source>
+                <target>Zobacz akt</target>
+            </trans-unit>
+            <trans-unit id="4X90AV4">
+                <source>label.genealogy_siblings</source>
+                <target>Rodzeństwo</target>
+            </trans-unit>
+            <trans-unit id="1_vy0rb">
+                <source>label.genealogy_sources</source>
+                <target>Źródła</target>
+            </trans-unit>
+            <trans-unit id="0FfLRtr">
+                <source>label.genealogy_statistics</source>
+                <target>Statystyki</target>
+            </trans-unit>
+            <trans-unit id="T153KbE">
+                <source>label.genealogy_stories</source>
+                <target>Historie</target>
+            </trans-unit>
+            <trans-unit id="uPg5Bsk">
+                <source>label.genealogy_surnames</source>
+                <target>Nazwiska</target>
+            </trans-unit>
+            <trans-unit id="4t7pFkv">
+                <source>label.genealogy_surnames_all</source>
+                <target>Wszystkie nazwiska</target>
+            </trans-unit>
+            <trans-unit id="8H_3NQ1">
+                <source>label.genealogy_this_is_me</source>
+                <target>Powiąż z tą osobą</target>
+            </trans-unit>
+            <trans-unit id="eVf14WB">
+                <source>label.genealogy_tied_to</source>
+                <target>Konto jest powiązane z kartą osoby: %name%.</target>
+            </trans-unit>
+            <trans-unit id="kmwVssA">
+                <source>label.genealogy_ties</source>
+                <target>Inne powiązania</target>
+            </trans-unit>
+            <trans-unit id="gJoxh.l">
+                <source>label.genealogy_today</source>
+                <target>Dziś w rodzinie</target>
+            </trans-unit>
+            <trans-unit id="z0un4OA">
+                <source>label.genealogy_transcribed</source>
+                <target>z transkrypcją</target>
+            </trans-unit>
+            <trans-unit id="zfZ9gWs">
+                <source>label.genealogy_transcription</source>
+                <target>Transkrypcja</target>
+            </trans-unit>
+            <trans-unit id="pz2D4tK">
+                <source>label.genealogy_tree3d</source>
+                <target>Drzewo 3D</target>
+            </trans-unit>
+            <trans-unit id="hdOI.xz">
+                <source>label.genealogy_tree3d_branch</source>
+                <target>Gałąź %name%</target>
+            </trans-unit>
+            <trans-unit id="WAIzTFw">
+                <source>label.genealogy_tree3d_branches</source>
+                <target>Gałęzie</target>
+            </trans-unit>
+            <trans-unit id="KqncXmU">
+                <source>label.genealogy_tree3d_center</source>
+                <target>Wyśrodkuj drzewo na tej osobie</target>
+            </trans-unit>
+            <trans-unit id="chK6ZdF">
+                <source>label.genealogy_tree3d_children</source>
+                <target>Dzieci</target>
+            </trans-unit>
+            <trans-unit id="DgCRsoJ">
+                <source>label.genealogy_tree3d_close_family</source>
+                <target>Najbliższa rodzina (rodzice, dziadkowie, wujkowie, kuzyni)</target>
+            </trans-unit>
+            <trans-unit id="43S.gnb">
+                <source>label.genealogy_tree3d_colour</source>
+                <target>Kolory</target>
+            </trans-unit>
+            <trans-unit id="8ixDyHR">
+                <source>label.genealogy_tree3d_colour_branch</source>
+                <target>Kolor według gałęzi</target>
+            </trans-unit>
+            <trans-unit id="qOtISVd">
+                <source>label.genealogy_tree3d_colour_sex</source>
+                <target>Kolor według płci</target>
+            </trans-unit>
+            <trans-unit id="xu.ikJH">
+                <source>label.genealogy_tree3d_down</source>
+                <target>W dół</target>
+            </trans-unit>
+            <trans-unit id="Tr99.9e">
+                <source>label.genealogy_tree3d_failed</source>
+                <target>Nie udało się wczytać drzewa.</target>
+            </trans-unit>
+            <trans-unit id="06jmUZi">
+                <source>label.genealogy_tree3d_fullscreen</source>
+                <target>Pełny ekran</target>
+            </trans-unit>
+            <trans-unit id="_c8C3Ia">
+                <source>label.genealogy_tree3d_help</source>
+                <target>Przodkowie w stożku powyżej, potomkowie poniżej, jedno pokolenie na piętro; mężczyźni jako sześciany, kobiety jako kule. Przeciągnij, aby obracać, użyj kółka myszy do powiększania, strzałek lub przeciągania prawym przyciskiem do przesuwania, kliknij osobę, aby zobaczyć jej kartę, lub gałąź, aby ją wyodrębnić.</target>
+            </trans-unit>
+            <trans-unit id="xkl5SfG">
+                <source>label.genealogy_tree3d_home</source>
+                <target>Wróć do początku</target>
+            </trans-unit>
+            <trans-unit id="o6nOGGf">
+                <source>label.genealogy_tree3d_left</source>
+                <target>Do lewej</target>
+            </trans-unit>
+            <trans-unit id="BEYjLYw">
+                <source>label.genealogy_tree3d_loading</source>
+                <target>Wczytywanie drzewa…</target>
+            </trans-unit>
+            <trans-unit id="btc3jie">
+                <source>label.genealogy_tree3d_move</source>
+                <target>Przesuń widok</target>
+            </trans-unit>
+            <trans-unit id="SZ.34q.">
+                <source>label.genealogy_tree3d_of</source>
+                <target>Drzewo 3D: %name%</target>
+            </trans-unit>
+            <trans-unit id="Z6hRz7T">
+                <source>label.genealogy_tree3d_open</source>
+                <target>Drzewo 3D</target>
+            </trans-unit>
+            <trans-unit id="u26r2CT">
+                <source>label.genealogy_tree3d_overview</source>
+                <target>Widok ogólny</target>
+            </trans-unit>
+            <trans-unit id="NMwntNA">
+                <source>label.genealogy_tree3d_parents</source>
+                <target>Rodzice</target>
+            </trans-unit>
+            <trans-unit id="COAAb_g">
+                <source>label.genealogy_tree3d_right</source>
+                <target>Do prawej</target>
+            </trans-unit>
+            <trans-unit id="YVlHNb8">
+                <source>label.genealogy_tree3d_search</source>
+                <target>Wyszukaj osobę</target>
+            </trans-unit>
+            <trans-unit id="sNTu9AW">
+                <source>label.genealogy_tree3d_shut</source>
+                <target>Zamknij</target>
+            </trans-unit>
+            <trans-unit id="lZXD.lu">
+                <source>label.genealogy_tree3d_spouses</source>
+                <target>Małżonkowie</target>
+            </trans-unit>
+            <trans-unit id="euVsLc_">
+                <source>label.genealogy_tree3d_unrelated</source>
+                <target>Bez pokrewieństwa</target>
+            </trans-unit>
+            <trans-unit id="2NQMOhs">
+                <source>label.genealogy_tree3d_up</source>
+                <target>W górę</target>
+            </trans-unit>
+            <trans-unit id="T6KaMaF">
+                <source>label.genealogy_tree3d_view</source>
+                <target>Widok</target>
+            </trans-unit>
+            <trans-unit id="x1VJpRC">
+                <source>label.genealogy_tree3d_view_all</source>
+                <target>Cała rodzina</target>
+            </trans-unit>
+            <trans-unit id="glRACaW">
+                <source>label.genealogy_tree3d_view_lineage</source>
+                <target>Przodkowie i potomkowie</target>
+            </trans-unit>
+            <trans-unit id="tch9D_b">
+                <source>label.genealogy_tree3d_windowed</source>
+                <target>Zamknij pełny ekran</target>
+            </trans-unit>
+            <trans-unit id="1HLynuT">
+                <source>label.genealogy_tree_chart</source>
+                <target>Drzewo wokół Ciebie</target>
+            </trans-unit>
+            <trans-unit id="Olv6xQ2">
+                <source>label.genealogy_tree_chart_help</source>
+                <target>Powiększaj kółkiem myszy, dwoma palcami lub przyciskami, a potem przesuwaj drzewo. Kliknij osobę, aby wyśrodkować na niej drzewo.</target>
+            </trans-unit>
+            <trans-unit id="U6pRAWb">
+                <source>label.genealogy_tree_checks</source>
+                <target>Kontrole drzewa</target>
+            </trans-unit>
+            <trans-unit id="SgOAfYd">
+                <source>label.genealogy_tree_open</source>
+                <target>Drzewo interaktywne</target>
+            </trans-unit>
+            <trans-unit id="wgtnzxi">
+                <source>label.genealogy_tree_open_sheet</source>
+                <target>Zobacz kartę</target>
+            </trans-unit>
+            <trans-unit id="f2m9vyC">
+                <source>label.genealogy_tree_whole</source>
+                <target>Całe drzewo</target>
+            </trans-unit>
+            <trans-unit id="e61hKcD">
+                <source>label.genealogy_unfound_record</source>
+                <target>Nieodnaleziony akt</target>
+            </trans-unit>
+            <trans-unit id="TiCTQeZ">
+                <source>label.genealogy_unfound_record_date</source>
+                <target>Data oznaczenia</target>
+            </trans-unit>
+            <trans-unit id="BYWqHZ3">
+                <source>label.genealogy_unfound_record_note</source>
+                <target>Uwaga</target>
+            </trans-unit>
+            <trans-unit id="xhMbcxl">
+                <source>label.genealogy_unfound_record_note_help</source>
+                <target>Gdzie go szukano, aby nie szukać dwa razy.</target>
+            </trans-unit>
+            <trans-unit id="t7yPvm4">
+                <source>label.genealogy_unfound_records</source>
+                <target>Nieodnalezione akty</target>
+            </trans-unit>
+            <trans-unit id="zW_j3nY">
+                <source>label.genealogy_union</source>
+                <target>Związek z osobą</target>
+            </trans-unit>
+            <trans-unit id="ukLEguL">
+                <source>label.genealogy_unlinked</source>
+                <target>Nie możesz się odnaleźć? Napisz do administratora witryny, który doda Cię do drzewa.</target>
+            </trans-unit>
+            <trans-unit id="EztJFQV">
+                <source>label.genealogy_unlinked_contact</source>
+                <target>Napisz do administratora</target>
+            </trans-unit>
+            <trans-unit id="wMdmzAG">
+                <source>label.genealogy_wheel</source>
+                <target>Koło przodków</target>
+            </trans-unit>
+            <trans-unit id="65.CTtl">
+                <source>label.genealogy_wheel_help</source>
+                <target>Powiększaj kółkiem myszy, dwoma palcami lub przyciskami, a potem przesuwaj koło. Kliknij przodka, aby otworzyć jego własne koło, lub zielony znacznik, aby zobaczyć akt.</target>
+            </trans-unit>
+            <trans-unit id="ITPDM05">
+                <source>label.genealogy_wheel_in</source>
+                <target>Powiększ</target>
+            </trans-unit>
+            <trans-unit id="wxd6X9T">
+                <source>label.genealogy_wheel_open</source>
+                <target>Koło interaktywne</target>
+            </trans-unit>
+            <trans-unit id="UYExaBz">
+                <source>label.genealogy_wheel_out</source>
+                <target>Pomniejsz</target>
+            </trans-unit>
+            <trans-unit id="p3IX6TD">
+                <source>label.genealogy_wheel_whole</source>
+                <target>Całe koło</target>
+            </trans-unit>
+            <trans-unit id="3zhBWif">
+                <source>label.genealogy_who_am_i_help</source>
+                <target>Odnajdź się w drzewie: pojawią się tu wtedy Twoja rodzina, Twoje dokumenty i Twoje drzewo.</target>
+            </trans-unit>
+            <trans-unit id=".EDlFTX">
+                <source>label.genealogy_years_ago</source>
+                <target>rok temu|%count% lata temu|%count% lat temu</target>
+            </trans-unit>
+            <trans-unit id="Ci91vKe">
+                <source>label.guided_project_genealogy_account</source>
+                <target>Powiąż konto z kartą</target>
+            </trans-unit>
+            <trans-unit id="iZAJfIF">
+                <source>label.guided_project_genealogy_fact</source>
+                <target>Napisz fakt</target>
+            </trans-unit>
+            <trans-unit id="fPHbu0i">
+                <source>label.guided_project_genealogy_gedcom</source>
+                <target>Zaimportuj drzewo</target>
+            </trans-unit>
+            <trans-unit id="ukHQsEt">
+                <source>label.guided_project_genealogy_invite</source>
+                <target>Zaproś bliską osobę</target>
+            </trans-unit>
+            <trans-unit id="XgZ.Py3">
+                <source>label.guided_project_genealogy_news</source>
+                <target>Ogłoś nowość</target>
+            </trans-unit>
+            <trans-unit id="TMNHAmy">
+                <source>label.guided_project_genealogy_prepare</source>
+                <target>Przygotuj wszystko od nowa po aktualizacji</target>
+            </trans-unit>
+            <trans-unit id="46cDJx2">
+                <source>label.guided_project_genealogy_tree_checks</source>
+                <target>Sprawdź drzewo</target>
+            </trans-unit>
+            <trans-unit id="NGA_E5X">
+                <source>label.guided_step_genealogy_account_open</source>
+                <target>Nowe powiązanie</target>
+            </trans-unit>
+            <trans-unit id="jwsXN92">
+                <source>label.guided_step_genealogy_account_person</source>
+                <target>Osoba</target>
+            </trans-unit>
+            <trans-unit id="3EdQK28">
+                <source>label.guided_step_genealogy_account_save</source>
+                <target>Zapisanie</target>
+            </trans-unit>
+            <trans-unit id="BEHzSdB">
+                <source>label.guided_step_genealogy_account_user</source>
+                <target>Konto</target>
+            </trans-unit>
+            <trans-unit id="reSacdz">
+                <source>label.guided_step_genealogy_fact_content</source>
+                <target>Fakt</target>
+            </trans-unit>
+            <trans-unit id="cbgUlmG">
+                <source>label.guided_step_genealogy_fact_hidden</source>
+                <target>Ukryj</target>
+            </trans-unit>
+            <trans-unit id="U4Qf1ps">
+                <source>label.guided_step_genealogy_fact_open</source>
+                <target>Nowy fakt</target>
+            </trans-unit>
+            <trans-unit id="SiKO4oc">
+                <source>label.guided_step_genealogy_fact_person</source>
+                <target>Osoba</target>
+            </trans-unit>
+            <trans-unit id="R.BPS9H">
+                <source>label.guided_step_genealogy_fact_save</source>
+                <target>Zapisz</target>
+            </trans-unit>
+            <trans-unit id="CQI3C1q">
+                <source>label.guided_step_genealogy_fact_xref</source>
+                <target>Karta osoby</target>
+            </trans-unit>
+            <trans-unit id="Mibi92L">
+                <source>label.guided_step_genealogy_gedcom_done</source>
+                <target>Gotowe</target>
+            </trans-unit>
+            <trans-unit id="LrCQY91">
+                <source>label.guided_step_genealogy_gedcom_file</source>
+                <target>Plik</target>
+            </trans-unit>
+            <trans-unit id="Ec4bznH">
+                <source>label.guided_step_genealogy_gedcom_import</source>
+                <target>Import</target>
+            </trans-unit>
+            <trans-unit id="qtMcT4y">
+                <source>label.guided_step_genealogy_gedcom_open</source>
+                <target>Ekran drzewa</target>
+            </trans-unit>
+            <trans-unit id="iGFIAsw">
+                <source>label.guided_step_genealogy_invite_done</source>
+                <target>Wysłano</target>
+            </trans-unit>
+            <trans-unit id="8mYpbqN">
+                <source>label.guided_step_genealogy_invite_email</source>
+                <target>Adres</target>
+            </trans-unit>
+            <trans-unit id="GRjkTRq">
+                <source>label.guided_step_genealogy_invite_open</source>
+                <target>Zaproszenia</target>
+            </trans-unit>
+            <trans-unit id="S.LygT0">
+                <source>label.guided_step_genealogy_invite_sheet</source>
+                <target>Karta bliskiej osoby</target>
+            </trans-unit>
+            <trans-unit id="QGArRlL">
+                <source>label.guided_step_genealogy_news_content</source>
+                <target>Treść nowości</target>
+            </trans-unit>
+            <trans-unit id="n92yOpZ">
+                <source>label.guided_step_genealogy_news_open</source>
+                <target>Nowa pozycja w nowościach</target>
+            </trans-unit>
+            <trans-unit id="Pl4Ob3.">
+                <source>label.guided_step_genealogy_news_save</source>
+                <target>Zapisz</target>
+            </trans-unit>
+            <trans-unit id="qb2Oeil">
+                <source>label.guided_step_genealogy_news_url</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="DwXEgaf">
+                <source>label.guided_step_genealogy_prepare_done</source>
+                <target>Gotowe</target>
+            </trans-unit>
+            <trans-unit id="pWUR_a3">
+                <source>label.guided_step_genealogy_prepare_open</source>
+                <target>Pulpit</target>
+            </trans-unit>
+            <trans-unit id="_mKgOsJ">
+                <source>label.guided_step_genealogy_prepare_run</source>
+                <target>Przygotuj wszystko od nowa</target>
+            </trans-unit>
+            <trans-unit id="0Y.AD7n">
+                <source>label.guided_step_genealogy_tree_checks_dates</source>
+                <target>Zanotuj daty</target>
+            </trans-unit>
+            <trans-unit id="BNzrGDf">
+                <source>label.guided_step_genealogy_tree_checks_done</source>
+                <target>Gotowe</target>
+            </trans-unit>
+            <trans-unit id="DfPD5br">
+                <source>label.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Rozstrzygnij duplikaty</target>
+            </trans-unit>
+            <trans-unit id="jh9dt9Z">
+                <source>label.guided_step_genealogy_tree_checks_open</source>
+                <target>Otwórz kontrole</target>
+            </trans-unit>
+            <trans-unit id="Du_M_yq">
+                <source>label.info_genealogy_accounts</source>
+                <target>Powiąż konto zatwierdzonego członka z jego kartą w drzewie: blok „Moja karta” prowadzi go wtedy do własnej karty. Powiązanie utrzymuje się między importami i znika wraz z kontem.</target>
+            </trans-unit>
+            <trans-unit id="y9usSsW">
+                <source>label.info_genealogy_checks</source>
+                <target>Te osoby połączono podczas importu z wątpliwościami. Wskaż, czy to ta sama osoba, czy dwie: stały identyfikator, powiązane konto i historia pójdą za odpowiedzią.</target>
+            </trans-unit>
+            <trans-unit id="Ru8_n5o">
+                <source>label.info_genealogy_date_issues</source>
+                <target>Te daty nie mogą być prawidłowe. Popraw je w programie genealogicznym, a potem prześlij ponownie plik GEDCOM.</target>
+            </trans-unit>
+            <trans-unit id="vMPPZiF">
+                <source>label.info_genealogy_duplicates</source>
+                <target>To samo nazwisko, zgodna płeć, zbliżone lata. Wskaż, czy to ta sama osoba, do scalenia w programie genealogicznym, czy dwie osoby, które nie będą więcej proponowane.</target>
+            </trans-unit>
+            <trans-unit id="fKerM00">
+                <source>label.info_genealogy_facts</source>
+                <target>Fakty i historie osób z drzewa, napisane tutaj lub znalezione przy każdym imporcie (bardzo krótkie życie, nieznany ojciec, bliźnięta, stuletni wiek...): pojawiają się na ich kartach. Ukryj znaleziony fakt, który nie jest wart opowiedzenia.</target>
+            </trans-unit>
+            <trans-unit id="vV9ypzW">
+                <source>label.info_genealogy_gedcom</source>
+                <target>Prześlij plik GEDCOM wyeksportowany z programu genealogicznego: staje się drzewem witryny, a osoby, których plik już nie zawiera, są usuwane. Drzewo zmienia się w programie, nigdy tutaj. Archiwum .zip GEDZIP wnosi też multimedia; plik umieszczony przez FTP w private/medias/genealogy/inbox jest importowany samoczynnie w ciągu kwadransa. Każda osoba zachowuje stały identyfikator między importami; wątpliwe dopasowania trafiają na listę do sprawdzenia.</target>
+            </trans-unit>
+            <trans-unit id="VkWnSUZ">
+                <source>label.info_genealogy_news</source>
+                <target>Ogłoszenia dotyczące genealogii, każde w osobnym wierszu z datą: strona historii wplata je między to, co importy dodały, zmieniły lub usunęły.</target>
+            </trans-unit>
+            <trans-unit id="VM1wQTW">
+                <source>label.info_genealogy_tree_checks</source>
+                <target>Możliwe duplikaty osób, znalezione przy każdym imporcie, oraz niemożliwe daty w drzewie, do poprawienia w programie genealogicznym.</target>
+            </trans-unit>
+            <trans-unit id="0z7LYEW">
+                <source>label.info_genealogy_unfound_records</source>
+                <target>Akty szukane bez skutku, o które brakujące źródła już nie pytają; usunięcie oznaczenia ponownie wskazuje akt jako brakujący.</target>
+            </trans-unit>
+            <trans-unit id="9pAPWd_">
+                <source>life.child_f</source>
+                <target>córki</target>
+            </trans-unit>
+            <trans-unit id="5a.XFFe">
+                <source>life.child_m</source>
+                <target>syna</target>
+            </trans-unit>
+            <trans-unit id="pRnLawz">
+                <source>life.child_u</source>
+                <target>dziecka</target>
+            </trans-unit>
+            <trans-unit id=".XlJTxL">
+                <source>life.father</source>
+                <target>ojca</target>
+            </trans-unit>
+            <trans-unit id="ABdLIDM">
+                <source>life.mother</source>
+                <target>matki</target>
+            </trans-unit>
+            <trans-unit id="4UxZ4gP">
+                <source>life.spouse_f</source>
+                <target>partnerki</target>
+            </trans-unit>
+            <trans-unit id="GdrjyzT">
+                <source>life.spouse_m</source>
+                <target>partnera</target>
+            </trans-unit>
+            <trans-unit id="YROXmzh">
+                <source>life.spouse_u</source>
+                <target>partnera</target>
+            </trans-unit>
+            <trans-unit id="3vAuulC">
+                <source>life.with</source>
+                <target>z osobą</target>
+            </trans-unit>
+            <trans-unit id="4gIw4o3">
+                <source>missing_source.birth</source>
+                <target>Narodziny: %name%</target>
+            </trans-unit>
+            <trans-unit id="67AvX74">
+                <source>missing_source.death</source>
+                <target>Zgon: %name%</target>
+            </trans-unit>
+            <trans-unit id="ojfP2UX">
+                <source>missing_source.kind_birth</source>
+                <target>Narodziny</target>
+            </trans-unit>
+            <trans-unit id="0S.kOmd">
+                <source>missing_source.kind_death</source>
+                <target>Zgon</target>
+            </trans-unit>
+            <trans-unit id="v9ssie9">
+                <source>missing_source.kind_marriage</source>
+                <target>Ślub</target>
+            </trans-unit>
+            <trans-unit id="EsCLRYX">
+                <source>missing_source.marriage</source>
+                <target>Ślub: %name%</target>
+            </trans-unit>
+            <trans-unit id="KNZ8URM">
+                <source>name_type.aka</source>
+                <target>Także</target>
+            </trans-unit>
+            <trans-unit id="Nv9aYnz">
+                <source>name_type.birth</source>
+                <target>Nazwisko rodowe</target>
+            </trans-unit>
+            <trans-unit id="LIKmVxI">
+                <source>name_type.immigrant</source>
+                <target>Nazwisko po imigracji</target>
+            </trans-unit>
+            <trans-unit id="_Wzy10C">
+                <source>name_type.maiden</source>
+                <target>Nazwisko panieńskie</target>
+            </trans-unit>
+            <trans-unit id="WGd4TlM">
+                <source>name_type.married</source>
+                <target>Nazwisko po ślubie</target>
+            </trans-unit>
+            <trans-unit id="wHhS.b0">
+                <source>name_type.nickname</source>
+                <target>Przydomek</target>
+            </trans-unit>
+            <trans-unit id="MiIyYgq">
+                <source>name_type.other</source>
+                <target>Inne nazwisko</target>
+            </trans-unit>
+            <trans-unit id="13Wes9C">
+                <source>name_type.professional</source>
+                <target>Nazwisko zawodowe</target>
+            </trans-unit>
+            <trans-unit id="fDzDWAm">
+                <source>name_type.usual</source>
+                <target>Imię używane</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

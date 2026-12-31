@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="da" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Hemmeligt token til adressen /agenda/{token}.ics, som en kalenderapp abonnerer på for at få træets fødsler, vielser og dødsfald. Tom: ingen kalender.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Adressen på webstedets kontaktside (for eksempel /pages/contact), som vises til et medlem, der ikke kan finde sig selv i træet. Tom: intet link.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Mappe på serveren, hvor slægtsforskningsprogrammet sender sine sikkerhedskopier og eksporter (GEDCOM, database, regneark, PDF-rapporter), som medlemmerne downloader, som de ligger der, relativt til projektet (eller en absolut sti). Tom: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Mappe på serveren med træets fotos og dokumenter, relativt til projektet (eller en absolut sti). Stierne i GEDCOM-filen søges der.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Navnet på den mappe i GEDCOM-filens mediestier, hvorfra en sti beholdes (for eksempel Medias: /home/me/Medias/Photos/a.jpg bliver til Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Kalenderens token</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Kontaktside</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Mappe med sikkerhedskopier</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Mediemappe</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Mediemappe</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

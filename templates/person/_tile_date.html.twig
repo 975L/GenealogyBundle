@@ -1,0 +1,9 @@
+{# The day a PDF was last downloaded and whether the tree changed since, when the application follows it, else the day it was drawn or that a click draws it #}
+{% trans_default_domain 'genealogy' %}
+{% if download|default %}
+    <time class="genealogy-generated__date" datetime="{{ download.date|date('Y-m-d') }}">{{ (download.current ? 'chart.pdf_downloaded' : 'chart.pdf_outdated')|trans({'%date%': download.date|format_date('short')}) }}</time>
+{% elseif date|default %}
+    <time class="genealogy-generated__date" datetime="{{ date|date('Y-m-d') }}">{{ 'chart.pdf_drawn'|trans({'%date%': date|format_date('short')}) }}</time>
+{% else %}
+    <span class="genealogy-generated__date" data-genealogy-undrawn>{{ 'chart.pdf_undrawn'|trans }}</span>
+{% endif %}

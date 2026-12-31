@@ -3,6 +3,16 @@
         "date": "2026-12-31",
         "description": [
             {
+                "en": "Genealogy: on a person's page, a site following the downloads can now tell under each PDF when it was last downloaded, and whether it is up to date or the tree changed since.",
+                "fr": "Généalogie : sur la fiche d'une personne, un site qui suit les téléchargements peut maintenant dire sous chaque PDF quand il a été téléchargé, et s'il est à jour ou si l'arbre a changé depuis.",
+                "es": "Genealogía: en la ficha de una persona, un sitio que sigue las descargas puede indicar ahora bajo cada PDF cuándo se descargó, y si está al día o si el árbol ha cambiado desde entonces."
+            },
+            {
+                "en": "Genealogy: the tree, its pages and its documents can now be read in Danish and Polish too, the Polish months declined as the language asks. The spoken tutorials stay in English, French and Spanish.",
+                "fr": "Généalogie : l'arbre, ses pages et ses documents se lisent maintenant aussi en danois et en polonais, les mois polonais déclinés comme la langue le demande. Les tutoriels parlés restent en français, anglais et espagnol.",
+                "es": "Genealogía: el árbol, sus páginas y sus documentos pueden leerse ahora también en danés y en polaco, con los meses polacos declinados como pide el idioma. Los tutoriales hablados siguen en español, francés e inglés."
+            },
+            {
                 "en": "Genealogy: the tree, its pages and its documents can now be read in Italian, German, Portuguese, Dutch, Swedish, Norwegian and Finnish too, the dates written as each language does. The spoken tutorials stay in English, French and Spanish.",
                 "fr": "Généalogie : l'arbre, ses pages et ses documents se lisent maintenant aussi en italien, allemand, portugais, néerlandais, suédois, norvégien et finnois, les dates écrites selon l'usage de chaque langue. Les tutoriels parlés restent en français, anglais et espagnol.",
                 "es": "Genealogía: el árbol, sus páginas y sus documentos pueden leerse ahora también en italiano, alemán, portugués, neerlandés, sueco, noruego y finés, con las fechas escritas según el uso de cada idioma. Los tutoriales hablados siguen en español, francés e inglés."

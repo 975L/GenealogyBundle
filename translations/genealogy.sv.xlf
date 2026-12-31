@@ -228,11 +228,11 @@
             </trans-unit>
             <trans-unit id="ztEEm_J">
                 <source>chart.kinship_ancestor_m</source>
-                <target>anmoder %generations% generationer upp</target>
+                <target>förfader %generations% generationer upp</target>
             </trans-unit>
             <trans-unit id="BFpHXVR">
                 <source>chart.kinship_ancestor_u</source>
-                <target>anmoder %generations% generationer upp</target>
+                <target>förfader %generations% generationer upp</target>
             </trans-unit>
             <trans-unit id="PEAHOi5">
                 <source>chart.kinship_ancestors</source>
@@ -554,9 +554,17 @@
                 <source>chart.legend</source>
                 <target>Grenen %name% (%xref%)</target>
             </trans-unit>
+            <trans-unit id="SgM2JIl">
+                <source>chart.pdf_downloaded</source>
+                <target>Nedladdad %date%, aktuell</target>
+            </trans-unit>
             <trans-unit id="MXgmdx4">
                 <source>chart.pdf_drawn</source>
                 <target>Skapad: %date%</target>
+            </trans-unit>
+            <trans-unit id="q.xXMVg">
+                <source>chart.pdf_outdated</source>
+                <target>Nedladdad %date%, trädet har ändrats sedan dess</target>
             </trans-unit>
             <trans-unit id="XV3Drmg">
                 <source>chart.pdf_undrawn</source>

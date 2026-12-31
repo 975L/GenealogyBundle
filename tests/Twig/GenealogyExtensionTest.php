@@ -54,16 +54,37 @@ class GenealogyExtensionTest extends TestCase
     }
 
     // The dot of the Nordic languages and German, the "de" of Spanish and Portuguese, English keeping the day first
+    #[TestWith(['da', '26. december 1922', 'december 1922'])]
     #[TestWith(['de', '26. Dezember 1922', 'Dezember 1922'])]
     #[TestWith(['en', '26 December 1922', 'December 1922'])]
     #[TestWith(['es', '26 de diciembre de 1922', 'diciembre de 1922'])]
     #[TestWith(['fi', '26. joulukuuta 1922', 'joulukuu 1922'])]
+    #[TestWith(['pl', '26 grudnia 1922', 'grudzień 1922'])]
     #[TestWith(['pt', '26 de dezembro de 1922', 'dezembro de 1922'])]
     public function testADateFollowsTheCustomOfItsLanguage(string $locale, string $day, string $month): void
     {
         $written = static fn (string $raw): string => self::extension()->date(new Event('BIRT')->setDate(GedcomDate::parse($raw)), $locale);
 
         $this->assertSame([$day, $month], [$written('26 DEC 1922'), $written('DEC 1922')]);
+    }
+
+    // Polish declines a month without its day after the word before it, a full date being the same everywhere
+    #[TestWith(['ABT DEC 1922', 'około grudnia 1922'])]
+    #[TestWith(['TO DEC 1922', 'do grudnia 1922'])]
+    #[TestWith(['CAL DEC 1922', 'grudzień 1922 (obliczono)'])]
+    #[TestWith(['FROM DEC 1922 TO 1930', 'od grudnia 1922 do 1930'])]
+    #[TestWith(['AFT DEC 1922', 'po grudniu 1922'])]
+    #[TestWith(['BET DEC 1922 AND', 'po grudniu 1922'])]
+    #[TestWith(['BEF DEC 1922', 'przed grudniem 1922'])]
+    #[TestWith(['BET DEC 1922 AND 1930', 'między grudniem 1922 a 1930'])]
+    #[TestWith(['BEF 26 DEC 1922', 'przed 26 grudnia 1922'])]
+    public function testAPolishMonthIsDeclined(string $raw, string $expected): void
+    {
+        $translator = new Translator('pl');
+        $translator->addLoader('xlf', new XliffFileLoader());
+        $translator->addResource('xlf', \dirname(__DIR__, 2) . '/translations/genealogy.pl.xlf', 'pl', 'genealogy');
+
+        $this->assertSame($expected, new GenealogyExtension($translator)->date(new Event('BIRT')->setDate(GedcomDate::parse($raw))));
     }
 
     // The day and month of any date, as the card of today heads itself

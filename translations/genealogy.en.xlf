@@ -554,9 +554,17 @@
                 <source>chart.legend</source>
                 <target>%name% branch (%xref%)</target>
             </trans-unit>
+            <trans-unit id="SgM2JIl">
+                <source>chart.pdf_downloaded</source>
+                <target>Downloaded %date%, up to date</target>
+            </trans-unit>
             <trans-unit id="MXgmdx4">
                 <source>chart.pdf_drawn</source>
                 <target>Created: %date%</target>
+            </trans-unit>
+            <trans-unit id="q.xXMVg">
+                <source>chart.pdf_outdated</source>
+                <target>Downloaded %date%, tree changed since</target>
             </trans-unit>
             <trans-unit id="XV3Drmg">
                 <source>chart.pdf_undrawn</source>

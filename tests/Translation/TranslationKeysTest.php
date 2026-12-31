@@ -29,6 +29,7 @@ use c975L\GenealogyBundle\Twig\DocumentExtension;
 use c975L\GenealogyBundle\Twig\GenealogyExtension;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
@@ -41,7 +42,7 @@ class TranslationKeysTest extends TestCase
     /** @return iterable<string, array{string}> */
     public static function locales(): iterable
     {
-        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'] as $locale) {
+        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'] as $locale) {
             yield $locale => [$locale];
         }
     }
@@ -77,6 +78,22 @@ class TranslationKeysTest extends TestCase
                 $this->assertArrayHasKey($key, $used, sprintf('"%s" ships "%s", which nothing names any more.', $domain, $key));
             }
         }
+    }
+
+    // A language whose word for a female ancestor differs never gives it to a man, nor to a person whose sex is unknown
+    #[TestWith(['de'])]
+    #[TestWith(['es'])]
+    #[TestWith(['fi'])]
+    #[TestWith(['it'])]
+    #[TestWith(['pl'])]
+    #[TestWith(['pt'])]
+    #[TestWith(['sv'])]
+    public function testAFemaleAncestorIsNamedApart(string $locale): void
+    {
+        $catalogue = self::catalogue('genealogy', $locale);
+
+        $this->assertNotSame($catalogue['chart.kinship_ancestor_f'], $catalogue['chart.kinship_ancestor_m']);
+        $this->assertNotSame($catalogue['chart.kinship_ancestor_f'], $catalogue['chart.kinship_ancestor_u']);
     }
 
     // The keys named in the sources, templates and service definitions, plus those the menu and the guided projects build

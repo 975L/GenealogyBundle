@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="pl" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Tajny token adresu /agenda/{token}.ics, który subskrybuje aplikacja kalendarza, aby otrzymywać narodziny, śluby i zgony z drzewa. Puste = brak kalendarza.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Adres strony kontaktowej witryny (na przykład /pages/contact), proponowany członkowi, który nie może odnaleźć się w drzewie. Puste = brak linku.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Folder na serwerze, do którego program genealogiczny wysyła kopie zapasowe i eksporty (GEDCOM, baza, arkusz, raporty PDF), pobierane przez członków bez zmian, względem projektu (lub ścieżka bezwzględna). Puste = private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Folder na serwerze ze zdjęciami i dokumentami drzewa, względem projektu (lub ścieżka bezwzględna). W nim szukane są ścieżki z pliku GEDCOM.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Nazwa folderu w ścieżkach multimediów GEDCOM, od którego ścieżka jest zachowywana (na przykład Medias: /home/me/Medias/Photos/a.jpg staje się Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Token kalendarza</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Strona kontaktowa</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Folder kopii zapasowych</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Folder multimediów</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Folder multimediów</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

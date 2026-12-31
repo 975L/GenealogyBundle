@@ -554,9 +554,17 @@
                 <source>chart.legend</source>
                 <target>Tak %name% (%xref%)</target>
             </trans-unit>
+            <trans-unit id="SgM2JIl">
+                <source>chart.pdf_downloaded</source>
+                <target>Gedownload op %date%, actueel</target>
+            </trans-unit>
             <trans-unit id="MXgmdx4">
                 <source>chart.pdf_drawn</source>
                 <target>Aangemaakt: %date%</target>
+            </trans-unit>
+            <trans-unit id="q.xXMVg">
+                <source>chart.pdf_outdated</source>
+                <target>Gedownload op %date%, stamboom sindsdien gewijzigd</target>
             </trans-unit>
             <trans-unit id="XV3Drmg">
                 <source>chart.pdf_undrawn</source>

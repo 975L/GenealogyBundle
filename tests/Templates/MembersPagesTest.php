@@ -37,6 +37,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 use Twig\Environment;
+use Twig\Markup;
 use Twig\TwigFunction;
 
 // Renders member pages on the demo tree in a bare layout, so a missing variable, route argument or translation fails here
@@ -279,6 +280,26 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_chart_tree/' . $this->uid('I11') . '/descendants"', $parentless);
         $this->assertStringNotContainsString('/' . $this->uid('I11') . '/ascendants"', $parentless);
         $this->assertStringNotContainsString('/' . $this->uid('I11') . '/sablier"', $parentless);
+    }
+
+    // The downloads an application follows told under each PDF instead of its drawing, its notice standing between the zip and the list
+    public function testTheDownloadsAnApplicationFollows(): void
+    {
+        $context = ['person' => $this->person('I3'), 'notice' => new Markup('<p>Notice 1</p>', 'UTF-8')];
+        $html = $this->twig->render('@c975LGenealogy/person/_documents.html.twig', [...$context, 'downloads' => [
+            'roue' => ['date' => new \DateTimeImmutable('2026-01-31 10:00'), 'current' => true],
+            'garde' => ['date' => new \DateTimeImmutable('2026-01-30 10:00'), 'current' => false],
+        ]]);
+
+        $this->assertStringContainsString('<time class="genealogy-generated__date" datetime="2026-01-31">Téléchargé le 31/01/2026, à jour</time>', $html);
+        $this->assertStringContainsString('<time class="genealogy-generated__date" datetime="2026-01-30">Téléchargé le 30/01/2026, arbre modifié depuis</time>', $html);
+        $this->assertStringContainsString('Sera créé au clic', $html);
+        $this->assertMatchesRegularExpression('#data-genealogy-archive.*<p>Notice 1</p>.*<template data-genealogy-downloaded>\s*<time[^>]+>Téléchargé le [\d/]+, à jour</time>.*data-genealogy-charts#s', $html);
+
+        // Followed without any download yet, then not followed at all
+        $this->assertStringContainsString('<template data-genealogy-downloaded>', $this->twig->render('@c975LGenealogy/person/_documents.html.twig', [...$context, 'downloads' => []]));
+        $this->assertStringNotContainsString('<template', $this->twig->render('@c975LGenealogy/person/_documents.html.twig', [...$context, 'downloads' => null]));
+        $this->assertStringNotContainsString('<template', $this->twig->render('@c975LGenealogy/person/_documents.html.twig', $context));
     }
 
     // The PDF to download first, those of the application leading and each dated once drawn, then what is seen on the site, the pages of the application last

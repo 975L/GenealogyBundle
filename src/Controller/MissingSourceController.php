@@ -94,6 +94,18 @@ class MissingSourceController extends AbstractController
             'message' => [FormField::TYPE_TEXTAREA, 'Mitä tiedät (päivämäärä, paikka, mistä se löytyy)', null],
             'photo' => [FormField::TYPE_IMAGE, 'Valokuva asiakirjasta', null, false],
         ],
+        'da' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'subject' => [FormField::TYPE_TEXT, 'Dokument', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Det, du ved (dato, sted, hvor det findes)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Foto af dokumentet', null, false],
+        ],
+        'pl' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'subject' => [FormField::TYPE_TEXT, 'Akt', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Co wiesz (data, miejsce, gdzie go znaleźć)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Zdjęcie aktu', null, false],
+        ],
     ];
 
     public function __construct(

@@ -41,6 +41,11 @@ class GenealogyExtension
         'Religion' => 'religion',
     ];
 
+    // The Polish months after "po" and after "przed" or "między", two cases ICU does not give
+    private const array POLISH_LOCATIVE = ['styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrześniu', 'październiku', 'listopadzie', 'grudniu'];
+
+    private const array POLISH_INSTRUMENTAL = ['styczniem', 'lutym', 'marcem', 'kwietniem', 'majem', 'czerwcem', 'lipcem', 'sierpniem', 'wrześniem', 'październikiem', 'listopadem', 'grudniem'];
+
     /** @var array<string, string> */
     private static array $patterns = [];
 
@@ -58,13 +63,15 @@ class GenealogyExtension
         }
 
         $locale ??= $this->translator->getLocale();
-        $text = (string) $event->getYear();
-        if (null !== $event->getMonth()) {
-            $text = self::format($event, null !== $event->getDay() ? 'yMMMMd' : 'yMMMM', $locale);
-        }
-
         $end = $event->getEndYear();
         $qualifier = EventActs::qualifier($event->getQualifier(), $end);
+        $text = match (true) {
+            null === $event->getMonth() => (string) $event->getYear(),
+            null !== $event->getDay() => self::format($event, 'yMMMMd', $locale),
+            'pl' === $locale => self::polishMonth($event, $qualifier) . ' ' . $event->getYear(),
+            default => self::format($event, 'yMMMM', $locale),
+        };
+
         // A period opening on a known day is told with the article some languages join to it ("du 8 janvier 1851")
         if (null !== $event->getDay() && \in_array($qualifier, ['from', 'from_open'], true)) {
             $qualifier .= '_day';
@@ -146,10 +153,21 @@ class GenealogyExtension
         return EventActs::details($person, EventActs::translator($this->translator));
     }
 
-    // The date of an event, whose year and month are known, holding the parts a skeleton of ICU names
-    private static function format(Event $event, string $skeleton, string $locale): string
+    // A month without its day in Polish, in the case the word before it asks for: "około grudnia", "po grudniu", "przed grudniem"
+    private static function polishMonth(Event $event, ?string $qualifier): string
     {
-        $formatter = new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'UTC', self::gregorian(), self::pattern($skeleton, $locale));
+        return match ($qualifier) {
+            'after', 'between_open' => self::POLISH_LOCATIVE[$event->getMonth() - 1],
+            'before', 'between' => self::POLISH_INSTRUMENTAL[$event->getMonth() - 1],
+            'about', 'estimated', 'from', 'from_open', 'to' => self::format($event, 'MMMM', 'pl', 'MMMM'),
+            default => self::format($event, 'LLLL', 'pl', 'LLLL'),
+        };
+    }
+
+    // The date of an event, whose year and month are known, holding the parts a skeleton of ICU names
+    private static function format(Event $event, string $skeleton, string $locale, ?string $pattern = null): string
+    {
+        $formatter = new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'UTC', self::gregorian(), $pattern ?? self::pattern($skeleton, $locale));
 
         return (string) $formatter->format(new \DateTimeImmutable(sprintf('%04d-%02d-%02d', $event->getYear(), $event->getMonth(), $event->getDay() ?? 1), new \DateTimeZone('UTC')));
     }

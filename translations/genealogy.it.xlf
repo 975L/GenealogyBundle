@@ -228,11 +228,11 @@
             </trans-unit>
             <trans-unit id="ztEEm_J">
                 <source>chart.kinship_ancestor_m</source>
-                <target>l'antenata, %generations% generazioni più in alto</target>
+                <target>l'antenato, %generations% generazioni più in alto</target>
             </trans-unit>
             <trans-unit id="BFpHXVR">
                 <source>chart.kinship_ancestor_u</source>
-                <target>l'antenata, %generations% generazioni più in alto</target>
+                <target>l'antenato, %generations% generazioni più in alto</target>
             </trans-unit>
             <trans-unit id="PEAHOi5">
                 <source>chart.kinship_ancestors</source>
@@ -554,9 +554,17 @@
                 <source>chart.legend</source>
                 <target>Ramo %name% (%xref%)</target>
             </trans-unit>
+            <trans-unit id="SgM2JIl">
+                <source>chart.pdf_downloaded</source>
+                <target>Scaricato il %date%, aggiornato</target>
+            </trans-unit>
             <trans-unit id="MXgmdx4">
                 <source>chart.pdf_drawn</source>
                 <target>Creato: %date%</target>
+            </trans-unit>
+            <trans-unit id="q.xXMVg">
+                <source>chart.pdf_outdated</source>
+                <target>Scaricato il %date%, albero modificato da allora</target>
             </trans-unit>
             <trans-unit id="XV3Drmg">
                 <source>chart.pdf_undrawn</source>

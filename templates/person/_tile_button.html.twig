@@ -1,4 +1,4 @@
-{# Document link content: picture, format sign, PDF drawn date or click to draw, button name; Font Awesome Free glyphs, CC BY 4.0 #}
+{# Document link content: picture, format sign, day a PDF was downloaded or drawn, button name; Font Awesome Free glyphs, CC BY 4.0 #}
 {% trans_default_domain 'genealogy' %}
 {% set sign %}
     {% if pdf|default(false) %}
@@ -15,10 +15,8 @@
         <span class="genealogy-generated__format">{{ sign }}</span>
     </span>
 {% endif %}
-{% if pdf|default(false) and date|default %}
-    <time class="genealogy-generated__date" datetime="{{ date|date('Y-m-d') }}">{{ 'chart.pdf_drawn'|trans({'%date%': date|format_date('short')}) }}</time>
-{% elseif pdf|default(false) %}
-    <span class="genealogy-generated__date" data-genealogy-undrawn>{{ 'chart.pdf_undrawn'|trans }}</span>
+{% if pdf|default(false) %}
+    {{ include('@c975LGenealogy/person/_tile_date.html.twig', {date: date|default, download: download|default}, with_context: false) }}
 {% endif %}
 <span class="btn {{ zip|default(false) ? 'btn-primary' : 'btn-secondary' }}">
     {% if not picture|default %}

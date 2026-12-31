@@ -228,11 +228,11 @@
             </trans-unit>
             <trans-unit id="ztEEm_J">
                 <source>chart.kinship_ancestor_m</source>
-                <target>esiäiti, %generations% sukupolvea ylempänä</target>
+                <target>esi-isä, %generations% sukupolvea ylempänä</target>
             </trans-unit>
             <trans-unit id="BFpHXVR">
                 <source>chart.kinship_ancestor_u</source>
-                <target>esiäiti, %generations% sukupolvea ylempänä</target>
+                <target>esivanhempi, %generations% sukupolvea ylempänä</target>
             </trans-unit>
             <trans-unit id="PEAHOi5">
                 <source>chart.kinship_ancestors</source>
@@ -320,11 +320,11 @@
             </trans-unit>
             <trans-unit id="JpO.eLt">
                 <source>chart.kinship_descendant_of_sibling_u</source>
-                <target>sisaruksen jälkeläinen (mies), %generations% sukupolvea alempana</target>
+                <target>sisaruksen jälkeläinen, %generations% sukupolvea alempana</target>
             </trans-unit>
             <trans-unit id="tr_Kz5m">
                 <source>chart.kinship_descendant_u</source>
-                <target>jälkeläinen (mies), %generations% sukupolvea alempana</target>
+                <target>jälkeläinen, %generations% sukupolvea alempana</target>
             </trans-unit>
             <trans-unit id="DvuJe9H">
                 <source>chart.kinship_grand_nephew_f</source>
@@ -554,9 +554,17 @@
                 <source>chart.legend</source>
                 <target>Haara %name% (%xref%)</target>
             </trans-unit>
+            <trans-unit id="SgM2JIl">
+                <source>chart.pdf_downloaded</source>
+                <target>Ladattu %date%, ajan tasalla</target>
+            </trans-unit>
             <trans-unit id="MXgmdx4">
                 <source>chart.pdf_drawn</source>
                 <target>Luotu: %date%</target>
+            </trans-unit>
+            <trans-unit id="q.xXMVg">
+                <source>chart.pdf_outdated</source>
+                <target>Ladattu %date%, sukupuu muuttunut sen jälkeen</target>
             </trans-unit>
             <trans-unit id="XV3Drmg">
                 <source>chart.pdf_undrawn</source>

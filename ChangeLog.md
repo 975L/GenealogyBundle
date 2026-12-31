@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.38.0
+
+Interface in Danish and Polish
+
+- Interface in Danish and Polish, the spoken narrations staying in English, French and Spanish (31/12/2026)
+- Dates in Polish: month declined after the word before it, "przed grudniem 1922", "po grudniu 1922" (31/12/2026)
+- Missing source form: seeded in Danish and Polish (31/12/2026)
+- Kinship: a male ancestor no longer named by the feminine word in German, Italian, Portuguese, Swedish and Finnish (31/12/2026)
+- Documents of a person: `downloads` and `notice` variables for an application to tell each PDF downloaded, up to date or older than the tree, and to show a line under the zip (31/12/2026)
+
 ## v1.37.1
 
 Letters of every European language in the PDF charts
