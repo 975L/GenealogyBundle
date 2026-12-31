@@ -35,7 +35,7 @@
         {% endfor %}
 
         {# Rest of the sheet cached per person and language regardless of reader, dropped by import (TreeCacheInvalidator), version on markup #}
-        {% cache 'genealogy_sheet_v2_' ~ person.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
+        {% cache 'genealogy_sheet_v3_' ~ person.uid ~ '_' ~ app.request.locale tags(['genealogy_tree']) %}
 
             {% set life = genealogy_life(person, circle.unions) %}
             {% if life.lines is not empty or life.others is not empty %}
@@ -71,6 +71,18 @@
                         {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_same_day'|trans({'%day%': same.birth|genealogy_agenda_day}), eyebrow: ''}) }}
                         {{ include('@c975LGenealogy/calendar/_events.html.twig', {events: same.events, year: 0}) }}
                         <p><a href="{{ path('genealogy_agenda', {jour: '%02d-%02d'|format(same.birth.month, same.birth.day), _fragment: 'jour'}) }}" rel="nofollow">{{ 'label.genealogy_agenda_day'|trans }}</a></p>
+                    </div>
+                </section>
+            {% endif %}
+
+            {# The people named like them, each leading to their sheet and to the path of their kinship #}
+            {% set homonyms = genealogy_homonyms(person) %}
+            {% if homonyms.names is not empty or homonyms.ancestors is not empty %}
+                <section class="block-section genealogy-homonyms" id="homonymes">
+                    <div class="section-wrap">
+                        {{ include('@c975LUi/components/Section/_head.html.twig', {title: 'label.genealogy_homonyms'|trans, eyebrow: ''}) }}
+                        {{ include('@c975LGenealogy/person/_homonyms.html.twig', {title: 'label.genealogy_homonyms_names'|trans, homonyms: homonyms.names, person: person}, with_context: false) }}
+                        {{ include('@c975LGenealogy/person/_homonyms.html.twig', {title: 'label.genealogy_homonyms_ancestors'|trans, homonyms: homonyms.ancestors, person: person}, with_context: false) }}
                     </div>
                 </section>
             {% endif %}

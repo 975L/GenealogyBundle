@@ -1878,6 +1878,22 @@
                 <source>label.genealogy_history_people_removed</source>
                 <target>{1}Una persona tolta|]1,Inf[%count% persone tolte</target>
             </trans-unit>
+            <trans-unit id="jWYhcTT">
+                <source>label.genealogy_homonyms</source>
+                <target>Omonimi</target>
+            </trans-unit>
+            <trans-unit id="gq7HGLp">
+                <source>label.genealogy_homonyms_ancestors</source>
+                <target>Stesso primo nome tra gli antenati</target>
+            </trans-unit>
+            <trans-unit id="zFMcDqQ">
+                <source>label.genealogy_homonyms_names</source>
+                <target>Stesso cognome, un nome in comune</target>
+            </trans-unit>
+            <trans-unit id="lVCtpfs">
+                <source>label.genealogy_homonyms_none</source>
+                <target>nessun legame di sangue noto</target>
+            </trans-unit>
             <trans-unit id="HQEpWlu">
                 <source>label.genealogy_implex_pdf</source>
                 <target>Vedi lo schema in PDF</target>

@@ -222,6 +222,23 @@ class MembersPagesTest extends TestCase
         $this->assertStringContainsString('href="/genealogy_person/' . $this->uid('I8') . '"', $theirs);
     }
 
+    // The namesakes linked to their sheet, and to the path between them when the tree ties them
+    public function testTheHomonymsOnASheet(): void
+    {
+        $person = $this->person('I3');
+        $father = $person->getFather() ?? throw new \LogicException('No father.');
+        $stranger = new Person('I777')->setName($person->getFirstName(), $person->getSurname());
+        $father->setName($person->getFirstName(), $father->getSurname());
+        $this->entityManager->persist($stranger);
+        $this->entityManager->flush();
+        $html = $this->twig->render('@c975LGenealogy/person/show.html.twig', ['person' => $person, 'circle' => new FamilyCircle($this->entityManager)->of($person), 'facts' => []]);
+
+        $this->assertSame(1, substr_count($html, 'id="homonymes"'));
+        $this->assertStringContainsString('href="/genealogy_person/' . $stranger->getUid() . '"', $html);
+        $this->assertStringContainsString('aucun lien de sang connu', $html);
+        $this->assertMatchesRegularExpression('#<a href="/genealogy_kinship/' . $father->getUid() . '[^"]*' . $person->getUid() . '" rel="nofollow">le père</a>#', $html);
+    }
+
     // Sheet history: every day shown, old to new values, long texts new only, removed ones without words, nothing for unknown people
     public function testTheHistoryOfASheet(): void
     {

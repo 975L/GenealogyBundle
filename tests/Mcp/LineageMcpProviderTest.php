@@ -11,6 +11,7 @@
 namespace c975L\GenealogyBundle\Tests\Mcp;
 
 use c975L\ConfigBundle\Mcp\McpGuard;
+use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Mcp\LineageMcpProvider;
 use c975L\GenealogyBundle\Service\AncestorImplexes;
 use c975L\GenealogyBundle\Service\AncestorPlaces;
@@ -60,6 +61,19 @@ class LineageMcpProviderTest extends TestCase
         $this->assertSame(['I6', 'I7'], array_column($kinship['common_ancestors'], 'xref'));
         $this->assertSame(['I3', 'I1'], array_column($kinship['other_line'], 'xref'));
         $this->assertSame(['generations' => 4], array_intersect_key($this->provider()->kinshipOf('I12', 'I4'), ['generations' => 0]));
+    }
+
+    // The namesakes told by id and name, with what each is to the person
+    public function testTheHomonymsOfAPerson(): void
+    {
+        $this->entityManager->persist(new Person('I777')->setName('Zoe Julie', 'Martin'));
+        $this->entityManager->flush();
+        $homonyms = $this->provider()->homonymsOf('I5');
+
+        $this->assertSame('I5', $homonyms['person']['xref']);
+        $this->assertSame(['I777'], array_column($homonyms['names'], 'xref'));
+        $this->assertSame(['none'], array_column($homonyms['names'], 'relation'));
+        $this->assertSame([], $homonyms['ancestors']);
     }
 
     public function testSomeoneUnknownHasNoKinship(): void

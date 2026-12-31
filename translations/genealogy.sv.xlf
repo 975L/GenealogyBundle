@@ -1878,6 +1878,22 @@
                 <source>label.genealogy_history_people_removed</source>
                 <target>{1}En person borttagen|]1,Inf[%count% personer borttagna</target>
             </trans-unit>
+            <trans-unit id="jWYhcTT">
+                <source>label.genealogy_homonyms</source>
+                <target>Namnar</target>
+            </trans-unit>
+            <trans-unit id="gq7HGLp">
+                <source>label.genealogy_homonyms_ancestors</source>
+                <target>Samma första förnamn bland förfäderna</target>
+            </trans-unit>
+            <trans-unit id="zFMcDqQ">
+                <source>label.genealogy_homonyms_names</source>
+                <target>Samma efternamn, ett gemensamt förnamn</target>
+            </trans-unit>
+            <trans-unit id="lVCtpfs">
+                <source>label.genealogy_homonyms_none</source>
+                <target>inget känt blodsband</target>
+            </trans-unit>
             <trans-unit id="HQEpWlu">
                 <source>label.genealogy_implex_pdf</source>
                 <target>Visa schemat som PDF</target>

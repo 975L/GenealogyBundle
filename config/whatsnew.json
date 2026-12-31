@@ -3,6 +3,11 @@
         "date": "2026-12-31",
         "description": [
             {
+                "en": "Genealogy: a person's page now lists their namesakes: the people of the same surname sharing a given name, and the ancestors of the same first given name. Each name leads to its page, and the kinship shown beside it to the path between the two.",
+                "fr": "Généalogie : la fiche d'une personne liste maintenant ses homonymes : ceux qui portent le même nom et un prénom en commun, et les ancêtres de même premier prénom. Chaque nom mène à sa fiche, et le lien de parenté affiché à côté mène au chemin entre les deux.",
+                "es": "Genealogía: la ficha de una persona muestra ahora sus homónimos: quienes llevan el mismo apellido y un nombre en común, y los antepasados con el mismo primer nombre. Cada nombre lleva a su ficha, y el parentesco indicado al lado lleva al camino entre ambos."
+            },
+            {
                 "en": "Genealogy: on a person's page, a site following the downloads can now tell under each PDF when it was last downloaded, and whether it is up to date or the tree changed since.",
                 "fr": "Généalogie : sur la fiche d'une personne, un site qui suit les téléchargements peut maintenant dire sous chaque PDF quand il a été téléchargé, et s'il est à jour ou si l'arbre a changé depuis.",
                 "es": "Genealogía: en la ficha de una persona, un sitio que sigue las descargas puede indicar ahora bajo cada PDF cuándo se descargó, y si está al día o si el árbol ha cambiado desde entonces."

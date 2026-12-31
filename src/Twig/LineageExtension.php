@@ -45,6 +45,14 @@ class LineageExtension
         return $this->kinship->of($xref, $otherXref);
     }
 
+    // The people named like a person with their kinship, none for someone the tree no longer holds
+    /** @return array{names: list<array{person: Person, relation: string, parameters: array<string, int>}>, ancestors: list<array{person: Person, relation: string, parameters: array<string, int>}>} */
+    #[AsTwigFunction('genealogy_homonyms')]
+    public function homonyms(Person $person): array
+    {
+        return $this->kinship->homonyms($person->getUid()) ?? ['names' => [], 'ancestors' => []];
+    }
+
     // Related-spouse unions, closest first, ids and names cached until next import so only a redrawn fragment reads the tree
     /** @return list<array{union: string, spouses: list<array{xref: string, uid: string, name: string}>}> */
     #[AsTwigFunction('genealogy_implex_unions')]

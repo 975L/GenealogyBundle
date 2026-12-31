@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.39.0
+
+Namesakes on a person's sheet
+
+- Section « Namesakes » on a sheet: the people of the same surname sharing a given name, and the ancestors of the same first given name, each linked to their sheet and to their kinship (31/12/2026)
+- MCP tool `genealogy_homonyms`: the namesakes of a person with their kinship (31/12/2026)
+
 ## v1.38.0
 
 Interface in Danish and Polish

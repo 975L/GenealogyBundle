@@ -1878,6 +1878,22 @@
                 <source>label.genealogy_history_people_removed</source>
                 <target>{1}Yksi henkilö poistettu|]1,Inf[%count% henkilöä poistettu</target>
             </trans-unit>
+            <trans-unit id="jWYhcTT">
+                <source>label.genealogy_homonyms</source>
+                <target>Kaimat</target>
+            </trans-unit>
+            <trans-unit id="gq7HGLp">
+                <source>label.genealogy_homonyms_ancestors</source>
+                <target>Sama ensimmäinen etunimi esivanhemmilla</target>
+            </trans-unit>
+            <trans-unit id="zFMcDqQ">
+                <source>label.genealogy_homonyms_names</source>
+                <target>Sama sukunimi, yhteinen etunimi</target>
+            </trans-unit>
+            <trans-unit id="lVCtpfs">
+                <source>label.genealogy_homonyms_none</source>
+                <target>ei tunnettua verisukulaisuutta</target>
+            </trans-unit>
             <trans-unit id="HQEpWlu">
                 <source>label.genealogy_implex_pdf</source>
                 <target>Näytä kaavio PDF-tiedostona</target>

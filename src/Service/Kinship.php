@@ -45,11 +45,26 @@ class Kinship implements TreeStateInterface
     /** @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, half: bool, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}|null */
     public function of(string $xref, string $otherXref): ?array
     {
-        $tree = $this->tree ??= FamilyTree::load($this->entityManager);
+        $tree = $this->tree();
         $person = $tree->get($xref);
         $other = $tree->get($otherXref);
 
         return null === $person || null === $other ? null : self::between($person, $other, $tree);
+    }
+
+    // The homonyms of the person of this id with their kinship, read in the same tree, null when it does not hold them
+    /** @return array{names: list<array{person: Person, relation: string, parameters: array<string, int>}>, ancestors: list<array{person: Person, relation: string, parameters: array<string, int>}>}|null */
+    public function homonyms(string $xref): ?array
+    {
+        $person = $this->tree()->get($xref);
+
+        return null === $person ? null : Homonyms::of($person, $this->tree());
+    }
+
+    // The tree, read once
+    private function tree(): FamilyTree
+    {
+        return $this->tree ??= FamilyTree::load($this->entityManager);
     }
 
     // Forgets the tree read, between two requests of a long-running process
@@ -58,16 +73,20 @@ class Kinship implements TreeStateInterface
         $this->tree = null;
     }
 
-    // The tie of a person to another: "person is the <relation> of other"
-    /** @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, half: bool, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>} */
-    public static function between(Person $person, Person $other, FamilyTree $tree): array
+    // The tie of a person to another: "person is the <relation> of other", the ancestors of the other given when already climbed for many people
+    /**
+     * @param array<int, array{person: Person, depth: int, via: ?int}>|null $climbed
+     *
+     * @return array{person: Person, other: Person, relation: string, parameters: array<string, int>, degree: ?int, removed: int, half: bool, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}
+     */
+    public static function between(Person $person, Person $other, FamilyTree $tree, ?array $climbed = null): array
     {
         $tie = ['person' => $person, 'other' => $other, 'relation' => 'none', 'parameters' => [], 'degree' => null, 'removed' => 0, 'half' => false, 'ancestors' => [], 'personLine' => [], 'otherLine' => []];
         if ($person === $other) {
             return ['relation' => 'self'] + $tie;
         }
 
-        $ties = self::ties($person, $other);
+        $ties = self::ties($person, $other, $climbed);
         if ([] === $ties) {
             $spouses = array_filter($tree->unions($person), static fn (array $union): bool => $union['spouse'] === $other);
 
@@ -104,10 +123,14 @@ class Kinship implements TreeStateInterface
     }
 
     // The ties by blood of two people, closest first and MAX_TIES at most: common ancestors by the shortest line of each, those whose lines meet at a closer one left out
-    /** @return list<array{up: int, down: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}> */
-    public static function ties(Person $person, Person $other): array
+    /**
+     * @param array<int, array{person: Person, depth: int, via: ?int}>|null $climbed
+     *
+     * @return list<array{up: int, down: int, ancestors: list<Person>, personLine: list<Person>, otherLine: list<Person>}>
+     */
+    public static function ties(Person $person, Person $other, ?array $climbed = null): array
     {
-        [$mine, $theirs] = [self::ascend($person), self::ascend($other)];
+        [$mine, $theirs] = [self::ascend($person), $climbed ?? self::ascend($other)];
         $common = array_keys(array_intersect_key($mine, $theirs));
         usort($common, static fn (int $a, int $b): int => $mine[$a]['depth'] + $theirs[$a]['depth'] <=> $mine[$b]['depth'] + $theirs[$b]['depth']);
 
@@ -137,7 +160,7 @@ class Kinship implements TreeStateInterface
 
     // All ancestors by object id, self included, with fewest generations and via which child, keeping first meeting so cycles end
     /** @return array<int, array{person: Person, depth: int, via: ?int}> */
-    private static function ascend(Person $person): array
+    public static function ascend(Person $person): array
     {
         $reached = [spl_object_id($person) => ['person' => $person, 'depth' => 0, 'via' => null]];
         $queue = [$person];

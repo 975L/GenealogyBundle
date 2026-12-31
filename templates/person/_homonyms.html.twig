@@ -1,0 +1,19 @@
+{# A titled list of homonyms, each with what they are to the person, leading to the path between them #}
+{% trans_default_domain 'genealogy' %}
+{% if homonyms is not empty %}
+    <div class="genealogy-people">
+        <h3 class="genealogy-people__title">{{ title }}</h3>
+        <ul class="genealogy-people__list">
+            {% for homonym in homonyms %}
+                <li>
+                    {{ component('c975LGenealogy:Person:Name', {person: homonym.person}) }} ·
+                    {% if 'none' == homonym.relation %}
+                        {{ 'label.genealogy_homonyms_none'|trans }}
+                    {% else %}
+                        <a href="{{ path('genealogy_kinship', {uid: homonym.person.uid, avec: person.uid}) }}" rel="nofollow">{{ genealogy_kinship_key(homonym.relation, homonym.person)|trans(homonym.parameters) }}</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
