@@ -15,6 +15,7 @@ use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Gedcom\GedcomDate;
 use c975L\GenealogyBundle\Twig\GenealogyExtension;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Component\Translation\Translator;
@@ -50,6 +51,25 @@ class GenealogyExtensionTest extends TestCase
     public function testDatesAreWrittenInTheReadersLanguage(string $raw, string $expected): void
     {
         $this->assertSame($expected, self::extension()->date(new Event('BIRT')->setDate(GedcomDate::parse($raw)), 'fr'));
+    }
+
+    // The dot of the Nordic languages and German, the "de" of Spanish and Portuguese, English keeping the day first
+    #[TestWith(['de', '26. Dezember 1922', 'Dezember 1922'])]
+    #[TestWith(['en', '26 December 1922', 'December 1922'])]
+    #[TestWith(['es', '26 de diciembre de 1922', 'diciembre de 1922'])]
+    #[TestWith(['fi', '26. joulukuuta 1922', 'joulukuu 1922'])]
+    #[TestWith(['pt', '26 de dezembro de 1922', 'dezembro de 1922'])]
+    public function testADateFollowsTheCustomOfItsLanguage(string $locale, string $day, string $month): void
+    {
+        $written = static fn (string $raw): string => self::extension()->date(new Event('BIRT')->setDate(GedcomDate::parse($raw)), $locale);
+
+        $this->assertSame([$day, $month], [$written('26 DEC 1922'), $written('DEC 1922')]);
+    }
+
+    // The day and month of any date, as the card of today heads itself
+    public function testTheDayOfADate(): void
+    {
+        $this->assertSame('26 décembre', self::extension()->day(new \DateTimeImmutable('2026-12-26')));
     }
 
     // What an event is named: the type of a custom event, translated when Gramps wrote one of its own, the kind of any other, and the family each falls in

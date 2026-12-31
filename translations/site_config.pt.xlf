@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="pt" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Token secreto do endereço /agenda/{token}.ics, que uma aplicação de agenda subscreve para receber os nascimentos, casamentos e óbitos da árvore. Vazio: sem agenda.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Endereço da página de contacto do site (por exemplo /pages/contact), proposta ao membro que não se encontra na árvore. Vazio: sem link.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Pasta do servidor para onde o programa de genealogia envia as suas cópias de segurança e exportações (GEDCOM, base de dados, folha de cálculo, relatórios PDF), que os membros transferem tal como lá estão, relativa ao projeto (ou caminho absoluto). Vazio: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Pasta do servidor que contém as fotografias e os documentos da árvore, relativa ao projeto (ou caminho absoluto). Os caminhos do GEDCOM são procurados nela.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Nome da pasta, nos caminhos multimédia do GEDCOM, a partir da qual um caminho é conservado (por exemplo Medias: /home/moi/Medias/Photos/a.jpg passa a Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Token da agenda</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Página de contacto</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Pasta das cópias de segurança</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Pasta multimédia</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Pasta multimédia</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

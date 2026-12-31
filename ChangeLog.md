@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.37.0
+
+Interface in seven more languages
+
+- Interface in Italian, German, Portuguese, Dutch, Swedish, Norwegian and Finnish, the spoken narrations staying in English, French and Spanish (31/12/2026)
+- Missing record form: seeded in the ten languages (31/12/2026)
+- Dates of the day: written in the order of each language, by the new `genealogy_day` filter (31/12/2026)
+
 ## v1.36.0
 
 Implexes of the ancestors told by their couples of relatives

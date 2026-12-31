@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="genealogy_book+intl-icu.en.xlf">
+        <body>
+            <trans-unit id="HbAosmY">
+                <source>book.children</source>
+                <target>{count, plural, one {Kind} other {Kinder}}</target>
+            </trans-unit>
+            <trans-unit id="sRZsfTX">
+                <source>book.civil_records</source>
+                <target>Urkunden</target>
+            </trans-unit>
+            <trans-unit id="W5vHzye">
+                <source>book.father</source>
+                <target>Vater</target>
+            </trans-unit>
+            <trans-unit id=".B7XzNV">
+                <source>book.kept_with</source>
+                <target>abgelegt bei {name}</target>
+            </trans-unit>
+            <trans-unit id="zpygf23">
+                <source>book.mother</source>
+                <target>Mutter</target>
+            </trans-unit>
+            <trans-unit id="1TKNoY9">
+                <source>book.other_documents</source>
+                <target>Weitere Dokumente</target>
+            </trans-unit>
+            <trans-unit id="t63YfBM">
+                <source>book.photos</source>
+                <target>{count, plural, one {# Foto} other {# Fotos}}</target>
+            </trans-unit>
+            <trans-unit id="UyWWoAE">
+                <source>book.record_baptism</source>
+                <target>Taufurkunde</target>
+            </trans-unit>
+            <trans-unit id="IfvYkVW">
+                <source>book.record_birth</source>
+                <target>Geburtsurkunde</target>
+            </trans-unit>
+            <trans-unit id="aE5oc03">
+                <source>book.record_burial</source>
+                <target>Bestattungsurkunde</target>
+            </trans-unit>
+            <trans-unit id="YbIApvn">
+                <source>book.record_death</source>
+                <target>Sterbeurkunde</target>
+            </trans-unit>
+            <trans-unit id="EpvSCqR">
+                <source>book.record_marriage</source>
+                <target>Heiratsurkunde</target>
+            </trans-unit>
+            <trans-unit id="j7RTd.U">
+                <source>book.union</source>
+                <target>Verbindung</target>
+            </trans-unit>
+            <trans-unit id="NDkSnTp">
+                <source>book.with</source>
+                <target>mit {name}</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -32,13 +32,16 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// Every key the code names is shipped in the three languages, and every key shipped is still named: read off the sources for the literal keys, off the providers for the keys they build
+// Every key the code names is shipped in every language, and every key shipped is still named: read off the sources for the literal keys, off the providers for the keys they build
 class TranslationKeysTest extends TestCase
 {
+    // The guided tours are spoken in these languages only, every other one falling back to French
+    private const array NARRATION_LOCALES = ['fr', 'en', 'es'];
+
     /** @return iterable<string, array{string}> */
     public static function locales(): iterable
     {
-        foreach (['fr', 'en', 'es'] as $locale) {
+        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'] as $locale) {
             yield $locale => [$locale];
         }
     }
@@ -47,11 +50,15 @@ class TranslationKeysTest extends TestCase
     public function testEveryKeyIsShipped(string $locale): void
     {
         $catalogue = self::catalogue('genealogy', $locale);
-        $narration = self::catalogue('genealogy_narration', $locale);
+        $narration = \in_array($locale, self::NARRATION_LOCALES, true) ? self::catalogue('genealogy_narration', $locale) : null;
         $book = self::catalogue('genealogy_book+intl-icu', $locale);
         $ui = self::catalogue('ui', $locale);
 
         foreach ($this->usedKeys() as $key) {
+            if (null === $narration && str_starts_with($key, 'narration.')) {
+                continue;
+            }
+
             $domain = match (true) {
                 str_starts_with($key, 'narration.') => $narration,
                 str_starts_with($key, 'book.') => $book,

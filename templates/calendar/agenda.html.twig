@@ -13,7 +13,7 @@
                 {# The way back and forth from month to month #}
                 <nav class="genealogy-agenda__move">
                     <a href="{{ path('genealogy_agenda', {date: agenda.previous|date('Y-m-d')}) }}" rel="nofollow" aria-label="{{ 'label.genealogy_agenda_previous'|trans }}">&larr;</a>
-                    <strong>{{ agenda.date|format_date(pattern: 'MMMM y') }}</strong>
+                    <strong>{{ agenda.date|format_date(pattern: 'LLLL y') }}</strong>
                     <a href="{{ path('genealogy_agenda', {date: agenda.next|date('Y-m-d')}) }}" rel="nofollow" aria-label="{{ 'label.genealogy_agenda_next'|trans }}">&rarr;</a>
                     <a class="btn btn-secondary btn-sm" href="{{ path('genealogy_agenda') }}" rel="nofollow">{{ 'label.genealogy_agenda_today'|trans }}</a>
                 </nav>

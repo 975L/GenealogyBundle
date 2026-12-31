@@ -41,6 +41,9 @@ class GenealogyExtension
         'Religion' => 'religion',
     ];
 
+    /** @var array<string, string> */
+    private static array $patterns = [];
+
     public function __construct(
         private readonly TranslatorInterface $translator,
     ) {
@@ -57,7 +60,7 @@ class GenealogyExtension
         $locale ??= $this->translator->getLocale();
         $text = (string) $event->getYear();
         if (null !== $event->getMonth()) {
-            $text = self::format($event, null !== $event->getDay() ? 'd MMMM y' : 'MMMM y', $locale);
+            $text = self::format($event, null !== $event->getDay() ? 'yMMMMd' : 'yMMMM', $locale);
         }
 
         $end = $event->getEndYear();
@@ -105,7 +108,16 @@ class GenealogyExtension
     #[AsTwigFilter('genealogy_agenda_day')]
     public function agendaDay(Event $event): ?string
     {
-        return TreeCalendar::holds($event) ? self::format($event, 'd MMMM', $this->translator->getLocale()) : null;
+        return TreeCalendar::holds($event) ? self::format($event, 'MMMMd', $this->translator->getLocale()) : null;
+    }
+
+    // The day and month of any date, "26 December", as the visitor's language writes them
+    #[AsTwigFilter('genealogy_day')]
+    public function day(\DateTimeInterface $date): string
+    {
+        $locale = $this->translator->getLocale();
+
+        return (string) \IntlDateFormatter::formatObject($date, self::pattern('MMMMd', $locale), $locale);
     }
 
     // The life of a person in the order it was lived, read inside the cached sheet only, the events of every relative being queried for it
@@ -134,12 +146,18 @@ class GenealogyExtension
         return EventActs::details($person, EventActs::translator($this->translator));
     }
 
-    // The date of an event, whose year and month are known, written as a pattern of ICU asks
-    private static function format(Event $event, string $pattern, string $locale): string
+    // The date of an event, whose year and month are known, holding the parts a skeleton of ICU names
+    private static function format(Event $event, string $skeleton, string $locale): string
     {
-        $formatter = new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'UTC', self::gregorian(), $pattern);
+        $formatter = new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'UTC', self::gregorian(), self::pattern($skeleton, $locale));
 
         return (string) $formatter->format(new \DateTimeImmutable(sprintf('%04d-%02d-%02d', $event->getYear(), $event->getMonth(), $event->getDay() ?? 1), new \DateTimeZone('UTC')));
+    }
+
+    // The order, dots and small words each language puts between the parts of a date, English keeping the day first, kept as ICU is slow to give them
+    private static function pattern(string $skeleton, string $locale): string
+    {
+        return self::$patterns[$locale . $skeleton] ??= (string) new \IntlDatePatternGenerator('en' === $locale ? 'en_GB' : $locale)->getBestPattern($skeleton);
     }
 
     // A Gregorian calendar back to the earliest date, as GEDCOM dates are: ICU's own switches to the Julian one before October 1582, ten days off

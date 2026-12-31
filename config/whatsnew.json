@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-31",
+        "description": [
+            {
+                "en": "Genealogy: the tree, its pages and its documents can now be read in Italian, German, Portuguese, Dutch, Swedish, Norwegian and Finnish too, the dates written as each language does. The spoken tutorials stay in English, French and Spanish.",
+                "fr": "Généalogie : l'arbre, ses pages et ses documents se lisent maintenant aussi en italien, allemand, portugais, néerlandais, suédois, norvégien et finnois, les dates écrites selon l'usage de chaque langue. Les tutoriels parlés restent en français, anglais et espagnol.",
+                "es": "Genealogía: el árbol, sus páginas y sus documentos pueden leerse ahora también en italiano, alemán, portugués, neerlandés, sueco, noruego y finés, con las fechas escritas según el uso de cada idioma. Los tutoriales hablados siguen en español, francés e inglés."
+            }
+        ]
+    },
+    {
         "date": "2026-12-30",
         "description": [
             {

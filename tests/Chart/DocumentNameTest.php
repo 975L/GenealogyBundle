@@ -40,7 +40,9 @@ class DocumentNameTest extends TestCase
     public function testTheNamesFollowTheLanguageOfTheReader(): void
     {
         $translator = TestTwig::translator();
-        foreach (['en', 'es'] as $locale) {
+        $locales = array_map(static fn (string $path): string => explode('.', basename($path))[1], glob(\dirname(__DIR__, 2) . '/translations/genealogy.*.xlf') ?: []);
+        $this->assertContains('en', $locales);
+        foreach ($locales as $locale) {
             $translator->addResource('xlf', \dirname(__DIR__, 2) . '/translations/genealogy.' . $locale . '.xlf', $locale, 'genealogy');
         }
         $name = new DocumentName($translator);
@@ -51,7 +53,7 @@ class DocumentNameTest extends TestCase
         $this->assertSame('Sample-CoverSheet-I1.pdf', $name->of(ChartStore::COVER_SHEET, $person));
         $translator->setLocale('es');
         $this->assertSame('Sample-Documentos-I1.zip', $name->archive($person));
-        foreach (['fr', 'en', 'es'] as $locale) {
+        foreach ($locales as $locale) {
             $translator->setLocale($locale);
             foreach (ChartStore::KINDS as $kind) {
                 $this->assertStringNotContainsString('ChartFile', $name->of($kind, $person));

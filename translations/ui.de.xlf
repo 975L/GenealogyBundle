@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="ui.en.xlf">
+        <body>
+            <trans-unit id="Hal47A_">
+                <source>label.genealogy_facts_collection_source</source>
+                <target>Besonderheiten</target>
+            </trans-unit>
+            <trans-unit id="nhLu9B8">
+                <source>label.genealogy_facts_latest_collection_source</source>
+                <target>Besonderheiten (Datum der letzten Ergänzung)</target>
+            </trans-unit>
+            <trans-unit id="Usx42zg">
+                <source>label.genealogy_history_collection_source</source>
+                <target>Verlauf der Genealogie</target>
+            </trans-unit>
+            <trans-unit id="e0ozlrc">
+                <source>label.genealogy_news_collection_source</source>
+                <target>Neuigkeiten der Genealogie</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

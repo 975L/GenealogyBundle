@@ -52,6 +52,48 @@ class MissingSourceController extends AbstractController
             'message' => [FormField::TYPE_TEXTAREA, 'Lo que sabe (fecha, lugar, dónde encontrarla)', null],
             'photo' => [FormField::TYPE_IMAGE, 'Foto del acta', null, false],
         ],
+        'pt' => [
+            'email' => [FormField::TYPE_EMAIL, 'Email', null],
+            'subject' => [FormField::TYPE_TEXT, 'Assento', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'O que sabe (data, local, onde o encontrar)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Fotografia do assento', null, false],
+        ],
+        'it' => [
+            'email' => [FormField::TYPE_EMAIL, 'Email', null],
+            'subject' => [FormField::TYPE_TEXT, 'Atto', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Quello che sai (data, luogo, dove trovarlo)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Foto dell\'atto', null, false],
+        ],
+        'no' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-post', null],
+            'subject' => [FormField::TYPE_TEXT, 'Dokument', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Det du vet (dato, sted, hvor det finnes)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Bilde av dokumentet', null, false],
+        ],
+        'sv' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-post', null],
+            'subject' => [FormField::TYPE_TEXT, 'Handling', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Det du vet (datum, plats, var den finns)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Foto av handlingen', null, false],
+        ],
+        'nl' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'subject' => [FormField::TYPE_TEXT, 'Akte', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Wat u weet (datum, plaats, waar ze te vinden is)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Foto van de akte', null, false],
+        ],
+        'de' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-Mail', null],
+            'subject' => [FormField::TYPE_TEXT, 'Urkunde', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Was Sie wissen (Datum, Ort, Fundstelle)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Foto der Urkunde', null, false],
+        ],
+        'fi' => [
+            'email' => [FormField::TYPE_EMAIL, 'Sähköposti', null],
+            'subject' => [FormField::TYPE_TEXT, 'Asiakirja', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Mitä tiedät (päivämäärä, paikka, mistä se löytyy)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Valokuva asiakirjasta', null, false],
+        ],
     ];
 
     public function __construct(

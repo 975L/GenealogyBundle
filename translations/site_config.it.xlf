@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="it" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Token segreto dell'indirizzo /agenda/{token}.ics, a cui si iscrive un'applicazione di calendario per ricevere le nascite, i matrimoni e i decessi dell'albero. Vuoto: nessun calendario.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Indirizzo della pagina di contatto del sito (per esempio /pages/contact), proposta al membro che non si trova nell'albero. Vuoto: nessun link.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Cartella del server in cui il software di genealogia invia i suoi backup e le sue esportazioni (GEDCOM, database, foglio di calcolo, rapporti PDF), che i membri scaricano così come sono, relativa al progetto (o percorso assoluto). Vuoto: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Cartella del server che contiene le foto e i documenti dell'albero, relativa al progetto (o percorso assoluto). I percorsi del GEDCOM vengono cercati qui.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Nome della cartella, nei percorsi dei file multimediali del GEDCOM, a partire dalla quale un percorso viene conservato (per esempio Medias: /home/moi/Medias/Photos/a.jpg diventa Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Token del calendario</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Pagina di contatto</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Cartella dei backup</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Cartella dei file multimediali</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Cartella dei file multimediali</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

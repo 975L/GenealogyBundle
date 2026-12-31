@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="fi" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Salainen tunniste osoitteessa /agenda/{token}.ics, jonka kalenterisovellus tilaa saadakseen sukupuun syntymät, avioliitot ja kuolemat. Tyhjä: ei kalenteria.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Sivuston yhteydenottosivun osoite (esimerkiksi /pages/contact), jota tarjotaan jäsenelle, joka ei löydä itseään sukupuusta. Tyhjä: ei linkkiä.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Palvelimen kansio, johon sukututkimusohjelma lähettää varmuuskopionsa ja vientinsä (GEDCOM, tietokanta, taulukko, PDF-raportit) ja josta jäsenet lataavat ne sellaisinaan; suhteessa projektiin (tai absoluuttinen polku). Tyhjä: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Palvelimen kansio, jossa ovat sukupuun valokuvat ja asiakirjat, suhteessa projektiin (tai absoluuttinen polku). GEDCOMin polkuja etsitään sieltä.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>GEDCOMin mediapoluissa olevan kansion nimi, josta alkaen polku säilytetään (esimerkiksi Medias: /home/moi/Medias/Photos/a.jpg on tuloksena Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Kalenterin tunniste</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Yhteydenottosivu</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Varmuuskopioiden kansio</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Mediakansio</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Mediakansio</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

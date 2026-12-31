@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Geheimes Token der Adresse /agenda/{token}.ics, die eine Kalender-App abonniert, um die Geburten, Heiraten und Todesfälle des Stammbaums zu erhalten. Leer: kein Kalender.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Adresse der Kontaktseite der Website (zum Beispiel /pages/contact), die einem Mitglied angeboten wird, das sich nicht im Stammbaum findet. Leer: kein Link.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Ordner auf dem Server, in den das Genealogieprogramm seine Sicherungen und Exporte sendet (GEDCOM, Datenbank, Tabelle, PDF-Berichte), die die Mitglieder unverändert herunterladen, relativ zum Projekt (oder absoluter Pfad). Leer: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Ordner auf dem Server, der die Fotos und Dokumente des Stammbaums enthält, relativ zum Projekt (oder absoluter Pfad). Die Pfade aus dem GEDCOM werden dort gesucht.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Name des Ordners in den Medienpfaden des GEDCOM, ab dem ein Pfad übernommen wird (zum Beispiel Medias: Aus /home/moi/Medias/Photos/a.jpg wird Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Token des Kalenders</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Kontaktseite</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Ordner der Sicherungen</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Medienordner</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Medienordner</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
