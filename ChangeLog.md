@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.39.2
+
+CI actions up to date
+
+- CI actions bumped: setup-php 2.41.0, codeql-action v4.39.7 (01/01/2027)
+
 ## v1.39.1
 
 Generations apart told for a cousin among the namesakes
