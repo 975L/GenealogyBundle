@@ -1,0 +1,2607 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hu" datatype="plaintext" original="genealogy.en.xlf">
+        <body>
+            <trans-unit id="hRbC3G6">
+                <source>chart.ancestor_map_intro</source>
+                <target>%name% őseinek születési helyei a térképen, majd generációról generációra.</target>
+            </trans-unit>
+            <trans-unit id="qRj50e.">
+                <source>chart.ancestor_map_open</source>
+                <target>Az ősök térképe</target>
+            </trans-unit>
+            <trans-unit id="I7VnkrX">
+                <source>chart.ancestor_map_places</source>
+                <target>Születési helyek</target>
+            </trans-unit>
+            <trans-unit id="UBfqi5H">
+                <source>chart.ancestor_map_point</source>
+                <target>%count% ős, generáció: %generations%</target>
+            </trans-unit>
+            <trans-unit id="erzg0gt">
+                <source>chart.ancestor_map_title</source>
+                <target>%name% őseinek helyei</target>
+            </trans-unit>
+            <trans-unit id="spkrJPc">
+                <source>chart.ancestor_map_unknown</source>
+                <target>ismeretlen hely</target>
+            </trans-unit>
+            <trans-unit id="yHGNNm6">
+                <source>chart.changes_help_1</source>
+                <target>Csak a pirossal jelölt lapok változtak, és ezt a tervet követik. Tényleges méretben nyomtassa ki őket (100%, „oldalhoz igazítás” nélkül).</target>
+            </trans-unit>
+            <trans-unit id="rcixCvu">
+                <source>chart.changes_help_2</source>
+                <target>Vágja le mindegyik lapot a folytonos vonal mentén, majd tegye a régi helyére. Már összeállított körábránál vágja le</target>
+            </trans-unit>
+            <trans-unit id="Tst.uW8">
+                <source>chart.changes_help_3</source>
+                <target>a szürke sávokat is, és ragassza a lapot a régire úgy, hogy a rajz illeszkedjen.</target>
+            </trans-unit>
+            <trans-unit id="i6jI7cY">
+                <source>chart.changes_title</source>
+                <target>Újranyomtatandó lapok: %count%</target>
+            </trans-unit>
+            <trans-unit id=".OlrQHo">
+                <source>chart.cover_sheet</source>
+                <target>Címlap</target>
+            </trans-unit>
+            <trans-unit id="mDVHQZ9">
+                <source>chart.documents_online</source>
+                <target>Megtekintés</target>
+            </trans-unit>
+            <trans-unit id="K66WR0V">
+                <source>chart.documents_pdf</source>
+                <target>Letölthető PDF-ek</target>
+            </trans-unit>
+            <trans-unit id="WfxAJ.L">
+                <source>chart.download_all</source>
+                <target>Az összes PDF letöltése</target>
+            </trans-unit>
+            <trans-unit id="N3KWdbX">
+                <source>chart.drawing_progress</source>
+                <target>A PDF-ek előkészítése</target>
+            </trans-unit>
+            <trans-unit id="y1rcWw7">
+                <source>chart.file_ancestors</source>
+                <target>Ősök</target>
+            </trans-unit>
+            <trans-unit id="r0v5sSx">
+                <source>chart.file_cover_sheet</source>
+                <target>Címlap</target>
+            </trans-unit>
+            <trans-unit id="Jv3tuAO">
+                <source>chart.file_descendants</source>
+                <target>Leszármazottak</target>
+            </trans-unit>
+            <trans-unit id="mwaDroA">
+                <source>chart.file_documents</source>
+                <target>Dokumentumok</target>
+            </trans-unit>
+            <trans-unit id="1VOPUYH">
+                <source>chart.file_hourglass</source>
+                <target>Homokóra</target>
+            </trans-unit>
+            <trans-unit id="2I03peX">
+                <source>chart.file_implex</source>
+                <target>Ősvesztés</target>
+            </trans-unit>
+            <trans-unit id=".OvUjaq">
+                <source>chart.file_implexes</source>
+                <target>Ősvesztések</target>
+            </trans-unit>
+            <trans-unit id="TsvKVeU">
+                <source>chart.file_wheel</source>
+                <target>Körábra</target>
+            </trans-unit>
+            <trans-unit id="Z2hUF5E">
+                <source>chart.footer</source>
+                <target>%name% · %page% / %pages% oldal · készült: %date%, %site%</target>
+            </trans-unit>
+            <trans-unit id="vyNVKc1">
+                <source>chart.footer_zone</source>
+                <target>%city% szerinti idő</target>
+            </trans-unit>
+            <trans-unit id="RHv9Cz4">
+                <source>chart.footer_zone_vowel</source>
+                <target>%city% szerinti idő</target>
+            </trans-unit>
+            <trans-unit id=".S.N4.m">
+                <source>chart.glue_under</source>
+                <target>ragasztó – alá kerül: %sheet%</target>
+            </trans-unit>
+            <trans-unit id="lMiJAZM">
+                <source>chart.implex_birth_f</source>
+                <target>%name% születése, szülei: %father% és %mother%</target>
+            </trans-unit>
+            <trans-unit id="X6T6_jV">
+                <source>chart.implex_birth_m</source>
+                <target>%name% születése, szülei: %father% és %mother%</target>
+            </trans-unit>
+            <trans-unit id="QR2g7FQ">
+                <source>chart.implex_birth_u</source>
+                <target>%name% születése, szülei: %father% és %mother%</target>
+            </trans-unit>
+            <trans-unit id="9.UllYd">
+                <source>chart.implex_marriage</source>
+                <target>%husband% és %wife% házasságkötése</target>
+            </trans-unit>
+            <trans-unit id="c9r03q1">
+                <source>chart.implex_no_record</source>
+                <target>az anyakönyvi bejegyzés még nincs meg</target>
+            </trans-unit>
+            <trans-unit id="d2w0bVR">
+                <source>chart.implex_proofs</source>
+                <target>A kapcsolatok, iratról iratra</target>
+            </trans-unit>
+            <trans-unit id="OsKN3wd">
+                <source>chart.implexes_births</source>
+                <target>Születések</target>
+            </trans-unit>
+            <trans-unit id="wrA.Z6w">
+                <source>chart.implexes_child</source>
+                <target>Gyermekük, generáció: %generation%</target>
+            </trans-unit>
+            <trans-unit id="cOVSjFh">
+                <source>chart.implexes_common</source>
+                <target>Közös ős|Közös ősök</target>
+            </trans-unit>
+            <trans-unit id="kW3hxx9">
+                <source>chart.implexes_completeness</source>
+                <target>Teljesség</target>
+            </trans-unit>
+            <trans-unit id="syXU7PG">
+                <source>chart.implexes_distinct</source>
+                <target>Különböző</target>
+            </trans-unit>
+            <trans-unit id="Za.4U.I">
+                <source>chart.implexes_generations</source>
+                <target>A megtalált ősök, generációról generációra</target>
+            </trans-unit>
+            <trans-unit id="yAeCb6x">
+                <source>chart.implexes_intro</source>
+                <target>Mindenkinek 2 szülője, 4 nagyszülője, 8 dédszülője van, és így tovább. Ha %name% két, egymással már rokonságban álló ősének gyermeke született, közös őseik többször is szerepelnek a családfán: ez az ősvesztés (implex), amely lassítja a tényleges ősök számának növekedését.</target>
+            </trans-unit>
+            <trans-unit id="B1opYFT">
+                <source>chart.implexes_legend_distinct</source>
+                <target>Különböző ősök</target>
+            </trans-unit>
+            <trans-unit id="ZiDINdW">
+                <source>chart.implexes_legend_known</source>
+                <target>A családfán ismert helyek</target>
+            </trans-unit>
+            <trans-unit id="gnrs0e_">
+                <source>chart.implexes_legend_possible</source>
+                <target>Egy teljes családfa ősei; a skála minden vonala tízszeres szorzót jelent</target>
+            </trans-unit>
+            <trans-unit id="csrYZ5G">
+                <source>chart.implexes_legend_rate</source>
+                <target>Az ősvesztés aránya, a jobb oldali skálán leolvasva</target>
+            </trans-unit>
+            <trans-unit id="0mSIXrA">
+                <source>chart.implexes_mine</source>
+                <target>Az ősvesztés az őseim között</target>
+            </trans-unit>
+            <trans-unit id="jQJE8K8">
+                <source>chart.implexes_none</source>
+                <target>Egyetlen őspár tagjai sem voltak már korábban rokonok.</target>
+            </trans-unit>
+            <trans-unit id="Iax3EIm">
+                <source>chart.implexes_open</source>
+                <target>Ősvesztések</target>
+            </trans-unit>
+            <trans-unit id="nsPLof9">
+                <source>chart.implexes_other_tie</source>
+                <target>Egy másik ágon is rokonok:</target>
+            </trans-unit>
+            <trans-unit id="h89BYSS">
+                <source>chart.implexes_possible</source>
+                <target>Lehetséges</target>
+            </trans-unit>
+            <trans-unit id="cdXilD3">
+                <source>chart.implexes_rate</source>
+                <target>Ősvesztés</target>
+            </trans-unit>
+            <trans-unit id="sk6ac0U">
+                <source>chart.implexes_repeats</source>
+                <target>Ez a közös ős az egyetlen, aki többször is szerepel a családfán.|Saját felmenőikkel együtt, akik utánuk szintén ismétlődnek, %count% ős szerepel többször a családfán.</target>
+            </trans-unit>
+            <trans-unit id="JLCu0wK">
+                <source>chart.implexes_summary</source>
+                <target>%distinct% különböző ős a családfán ismert %known% helyre, vagyis az ősvesztés %rate%%.</target>
+            </trans-unit>
+            <trans-unit id="e1J92Q0">
+                <source>chart.implexes_title</source>
+                <target>Ősvesztés %name% ősei között</target>
+            </trans-unit>
+            <trans-unit id="cndO3SC">
+                <source>chart.implexes_unions</source>
+                <target>A rokon pár (%count%)|A rokon párok (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JfV2PGY">
+                <source>chart.implexes_unions_help</source>
+                <target>Minden ősvesztés ezektől a pároktól ered. A közös ős felül, a pár alul látható, és minden oszlop szülőtől gyermekig halad lefelé.</target>
+            </trans-unit>
+            <trans-unit id="vv_DZk7">
+                <source>chart.kinship_ancestor_f</source>
+                <target>őse (%generations% generációval feljebb)</target>
+            </trans-unit>
+            <trans-unit id="ztEEm_J">
+                <source>chart.kinship_ancestor_m</source>
+                <target>őse (%generations% generációval feljebb)</target>
+            </trans-unit>
+            <trans-unit id="BFpHXVR">
+                <source>chart.kinship_ancestor_u</source>
+                <target>őse (%generations% generációval feljebb)</target>
+            </trans-unit>
+            <trans-unit id="PEAHOi5">
+                <source>chart.kinship_ancestors</source>
+                <target>Közös ősök</target>
+            </trans-unit>
+            <trans-unit id="fGumqH1">
+                <source>chart.kinship_back</source>
+                <target>Vissza %name% adatlapjára</target>
+            </trans-unit>
+            <trans-unit id="ZfBRfR6">
+                <source>chart.kinship_child_f</source>
+                <target>lánya</target>
+            </trans-unit>
+            <trans-unit id="HXMb6DN">
+                <source>chart.kinship_child_m</source>
+                <target>fia</target>
+            </trans-unit>
+            <trans-unit id="L_..F6s">
+                <source>chart.kinship_child_u</source>
+                <target>gyermeke</target>
+            </trans-unit>
+            <trans-unit id="PPf2zOb">
+                <source>chart.kinship_choose</source>
+                <target>Kivel keresi %name% rokoni kapcsolatát?</target>
+            </trans-unit>
+            <trans-unit id="EkQNm_W">
+                <source>chart.kinship_choose_other</source>
+                <target>%name% összehasonlítása valaki mással</target>
+            </trans-unit>
+            <trans-unit id="lQq_e89">
+                <source>chart.kinship_cousin_1_f</source>
+                <target>elsőfokú unokatestvére</target>
+            </trans-unit>
+            <trans-unit id="KHO7.ue">
+                <source>chart.kinship_cousin_1_m</source>
+                <target>elsőfokú unokatestvére</target>
+            </trans-unit>
+            <trans-unit id="ezgavmy">
+                <source>chart.kinship_cousin_1_u</source>
+                <target>elsőfokú unokatestvére</target>
+            </trans-unit>
+            <trans-unit id="rckCo57">
+                <source>chart.kinship_cousin_2_f</source>
+                <target>másodfokú unokatestvére</target>
+            </trans-unit>
+            <trans-unit id="q7lM3km">
+                <source>chart.kinship_cousin_2_m</source>
+                <target>másodfokú unokatestvére</target>
+            </trans-unit>
+            <trans-unit id="fhUijyF">
+                <source>chart.kinship_cousin_2_u</source>
+                <target>másodfokú unokatestvére</target>
+            </trans-unit>
+            <trans-unit id="1Jjnqsr">
+                <source>chart.kinship_cousin_f</source>
+                <target>%degree%. fokú unokatestvére</target>
+            </trans-unit>
+            <trans-unit id="sIjcUKD">
+                <source>chart.kinship_cousin_m</source>
+                <target>%degree%. fokú unokatestvére</target>
+            </trans-unit>
+            <trans-unit id="jKrbw12">
+                <source>chart.kinship_cousin_u</source>
+                <target>%degree%. fokú unokatestvére</target>
+            </trans-unit>
+            <trans-unit id="j7Hn3hA">
+                <source>chart.kinship_degree</source>
+                <target>Rokonsági fok a polgári jog szerint: %degree%</target>
+            </trans-unit>
+            <trans-unit id="DAWYL2f">
+                <source>chart.kinship_descendant_f</source>
+                <target>leszármazottja (%generations% generációval lejjebb)</target>
+            </trans-unit>
+            <trans-unit id="anxs8fa">
+                <source>chart.kinship_descendant_m</source>
+                <target>leszármazottja (%generations% generációval lejjebb)</target>
+            </trans-unit>
+            <trans-unit id="JQilvQS">
+                <source>chart.kinship_descendant_of_sibling_f</source>
+                <target>testvérének leszármazottja (%generations% generációval lejjebb)</target>
+            </trans-unit>
+            <trans-unit id="ANOg_.y">
+                <source>chart.kinship_descendant_of_sibling_m</source>
+                <target>testvérének leszármazottja (%generations% generációval lejjebb)</target>
+            </trans-unit>
+            <trans-unit id="JpO.eLt">
+                <source>chart.kinship_descendant_of_sibling_u</source>
+                <target>testvérének leszármazottja (%generations% generációval lejjebb)</target>
+            </trans-unit>
+            <trans-unit id="tr_Kz5m">
+                <source>chart.kinship_descendant_u</source>
+                <target>leszármazottja (%generations% generációval lejjebb)</target>
+            </trans-unit>
+            <trans-unit id="DvuJe9H">
+                <source>chart.kinship_grand_nephew_f</source>
+                <target>testvérének lányunokája</target>
+            </trans-unit>
+            <trans-unit id="GS0A8Uq">
+                <source>chart.kinship_grand_nephew_m</source>
+                <target>testvérének fiúunokája</target>
+            </trans-unit>
+            <trans-unit id="2z3bG7s">
+                <source>chart.kinship_grand_nephew_u</source>
+                <target>testvérének unokája</target>
+            </trans-unit>
+            <trans-unit id="i6b8rku">
+                <source>chart.kinship_grand_uncle_f</source>
+                <target>nagyszülőjének lánytestvére</target>
+            </trans-unit>
+            <trans-unit id="gp6xTsU">
+                <source>chart.kinship_grand_uncle_m</source>
+                <target>nagyszülőjének fiútestvére</target>
+            </trans-unit>
+            <trans-unit id="Au0ni0y">
+                <source>chart.kinship_grand_uncle_u</source>
+                <target>nagyszülőjének testvére</target>
+            </trans-unit>
+            <trans-unit id="KjCdryu">
+                <source>chart.kinship_grandchild_f</source>
+                <target>lányunokája</target>
+            </trans-unit>
+            <trans-unit id="YC_9vul">
+                <source>chart.kinship_grandchild_m</source>
+                <target>fiúunokája</target>
+            </trans-unit>
+            <trans-unit id="lhMzp_R">
+                <source>chart.kinship_grandchild_u</source>
+                <target>unokája</target>
+            </trans-unit>
+            <trans-unit id="WLxPE.K">
+                <source>chart.kinship_grandparent_f</source>
+                <target>nagyanyja</target>
+            </trans-unit>
+            <trans-unit id="vXNnsdN">
+                <source>chart.kinship_grandparent_m</source>
+                <target>nagyapja</target>
+            </trans-unit>
+            <trans-unit id="AMkm7DW">
+                <source>chart.kinship_grandparent_u</source>
+                <target>nagyszülője</target>
+            </trans-unit>
+            <trans-unit id="iN_kKmI">
+                <source>chart.kinship_great_grand_nephew_f</source>
+                <target>testvérének lány dédunokája</target>
+            </trans-unit>
+            <trans-unit id="K9jvwWV">
+                <source>chart.kinship_great_grand_nephew_m</source>
+                <target>testvérének fiú dédunokája</target>
+            </trans-unit>
+            <trans-unit id="01ugUVm">
+                <source>chart.kinship_great_grand_nephew_u</source>
+                <target>testvérének dédunokája</target>
+            </trans-unit>
+            <trans-unit id="3uUxJPE">
+                <source>chart.kinship_great_grand_uncle_f</source>
+                <target>dédszülőjének lánytestvére</target>
+            </trans-unit>
+            <trans-unit id="WRKS5wf">
+                <source>chart.kinship_great_grand_uncle_m</source>
+                <target>dédszülőjének fiútestvére</target>
+            </trans-unit>
+            <trans-unit id="7Kq1In4">
+                <source>chart.kinship_great_grand_uncle_u</source>
+                <target>dédszülőjének testvére</target>
+            </trans-unit>
+            <trans-unit id="MyUx7oo">
+                <source>chart.kinship_great_grandchild_f</source>
+                <target>lány dédunokája</target>
+            </trans-unit>
+            <trans-unit id="ZD_BbZu">
+                <source>chart.kinship_great_grandchild_m</source>
+                <target>fiú dédunokája</target>
+            </trans-unit>
+            <trans-unit id="lkOzwe7">
+                <source>chart.kinship_great_grandchild_u</source>
+                <target>dédunokája</target>
+            </trans-unit>
+            <trans-unit id="ckdabFT">
+                <source>chart.kinship_great_grandparent_f</source>
+                <target>dédanyja</target>
+            </trans-unit>
+            <trans-unit id="7JdZ6dt">
+                <source>chart.kinship_great_grandparent_m</source>
+                <target>dédapja</target>
+            </trans-unit>
+            <trans-unit id="BAfx3T5">
+                <source>chart.kinship_great_grandparent_u</source>
+                <target>dédszülője</target>
+            </trans-unit>
+            <trans-unit id="NKMf576">
+                <source>chart.kinship_half</source>
+                <target>Féltestvéri ágú rokonság: a két származási vonal egyetlen közös ősre vezethető vissza, két külön párkapcsolatán keresztül.</target>
+            </trans-unit>
+            <trans-unit id="pc19YLN">
+                <source>chart.kinship_half_sibling_f</source>
+                <target>lány féltestvére</target>
+            </trans-unit>
+            <trans-unit id="ukvcHSt">
+                <source>chart.kinship_half_sibling_m</source>
+                <target>fiú féltestvére</target>
+            </trans-unit>
+            <trans-unit id="8m0rZgK">
+                <source>chart.kinship_half_sibling_u</source>
+                <target>féltestvére</target>
+            </trans-unit>
+            <trans-unit id="ySbU3L5">
+                <source>chart.kinship_line</source>
+                <target>%name% származási vonala</target>
+            </trans-unit>
+            <trans-unit id="FGJ8h2n">
+                <source>chart.kinship_nephew_f</source>
+                <target>unokahúga</target>
+            </trans-unit>
+            <trans-unit id="chj6_Dn">
+                <source>chart.kinship_nephew_m</source>
+                <target>unokaöccse</target>
+            </trans-unit>
+            <trans-unit id="H61ts15">
+                <source>chart.kinship_nephew_u</source>
+                <target>unokaöccse vagy unokahúga</target>
+            </trans-unit>
+            <trans-unit id="5hphvCd">
+                <source>chart.kinship_none</source>
+                <target>A családfa nem mutat vér szerinti rokonságot e két személy között: %person% és %other%.</target>
+            </trans-unit>
+            <trans-unit id="thxskvY">
+                <source>chart.kinship_parent_f</source>
+                <target>anyja</target>
+            </trans-unit>
+            <trans-unit id="dFsAN8W">
+                <source>chart.kinship_parent_m</source>
+                <target>apja</target>
+            </trans-unit>
+            <trans-unit id="SNqF.Zl">
+                <source>chart.kinship_parent_u</source>
+                <target>szülője</target>
+            </trans-unit>
+            <trans-unit id="6ykJIBp">
+                <source>chart.kinship_path</source>
+                <target>A köztük lévő kapcsolat útja</target>
+            </trans-unit>
+            <trans-unit id="vlqmwb1">
+                <source>chart.kinship_removed</source>
+                <target>Az eltérés %generations% generáció.</target>
+            </trans-unit>
+            <trans-unit id="XtpJGm2">
+                <source>chart.kinship_see_path</source>
+                <target>az útvonal megtekintése</target>
+            </trans-unit>
+            <trans-unit id="UKAr8QA">
+                <source>chart.kinship_self</source>
+                <target>%person% és %other% ugyanaz a személy.</target>
+            </trans-unit>
+            <trans-unit id="rjbankm">
+                <source>chart.kinship_sentence</source>
+                <target>%other% %relation%: %person%.</target>
+            </trans-unit>
+            <trans-unit id="NJgA35I">
+                <source>chart.kinship_sibling_f</source>
+                <target>lánytestvére</target>
+            </trans-unit>
+            <trans-unit id="1e3aUw_">
+                <source>chart.kinship_sibling_m</source>
+                <target>fiútestvére</target>
+            </trans-unit>
+            <trans-unit id="ksIPK1l">
+                <source>chart.kinship_sibling_of_ancestor_f</source>
+                <target>%generations% generációval feljebb élt ősének lánytestvére</target>
+            </trans-unit>
+            <trans-unit id="eWzXra9">
+                <source>chart.kinship_sibling_of_ancestor_m</source>
+                <target>%generations% generációval feljebb élt ősének fiútestvére</target>
+            </trans-unit>
+            <trans-unit id="3nR5Fbr">
+                <source>chart.kinship_sibling_of_ancestor_u</source>
+                <target>%generations% generációval feljebb élt ősének testvére</target>
+            </trans-unit>
+            <trans-unit id="WG2ybeP">
+                <source>chart.kinship_sibling_u</source>
+                <target>testvére</target>
+            </trans-unit>
+            <trans-unit id="5hIn1Oa">
+                <source>chart.kinship_spouse_f</source>
+                <target>felesége</target>
+            </trans-unit>
+            <trans-unit id="YTZMjWL">
+                <source>chart.kinship_spouse_m</source>
+                <target>férje</target>
+            </trans-unit>
+            <trans-unit id="JNfS82Z">
+                <source>chart.kinship_spouse_u</source>
+                <target>házastársa</target>
+            </trans-unit>
+            <trans-unit id="MKfkKva">
+                <source>chart.kinship_title</source>
+                <target>%name% rokoni kapcsolata</target>
+            </trans-unit>
+            <trans-unit id="xVWTb_Y">
+                <source>chart.kinship_uncle_f</source>
+                <target>nagynénje</target>
+            </trans-unit>
+            <trans-unit id="cqgMUw6">
+                <source>chart.kinship_uncle_m</source>
+                <target>nagybátyja</target>
+            </trans-unit>
+            <trans-unit id="qtzp5H9">
+                <source>chart.kinship_uncle_u</source>
+                <target>nagybátyja vagy nagynénje</target>
+            </trans-unit>
+            <trans-unit id="bGOdokl">
+                <source>chart.kinship_yours</source>
+                <target>Az Ön %relation%</target>
+            </trans-unit>
+            <trans-unit id="7A_Du8S">
+                <source>chart.kinship_yours_with</source>
+                <target>%name%: az Ön %relation%</target>
+            </trans-unit>
+            <trans-unit id="VPjH6h4">
+                <source>chart.legend</source>
+                <target>%name% ága (%xref%)</target>
+            </trans-unit>
+            <trans-unit id="SgM2JIl">
+                <source>chart.pdf_downloaded</source>
+                <target>Letöltve: %date%, naprakész</target>
+            </trans-unit>
+            <trans-unit id="MXgmdx4">
+                <source>chart.pdf_drawn</source>
+                <target>Létrehozva: %date%</target>
+            </trans-unit>
+            <trans-unit id="q.xXMVg">
+                <source>chart.pdf_outdated</source>
+                <target>Letöltve: %date%, a családfa azóta módosult</target>
+            </trans-unit>
+            <trans-unit id="XV3Drmg">
+                <source>chart.pdf_undrawn</source>
+                <target>Kattintásra készül el</target>
+            </trans-unit>
+            <trans-unit id="VnKkyDc">
+                <source>chart.plan_help_1</source>
+                <target>Nyomtassa ki tényleges méretben (100%, „oldalhoz igazítás” nélkül). Mindegyik lapnak csak a felső és a bal szélét vágja le</target>
+            </trans-unit>
+            <trans-unit id="Px8nfmQ">
+                <source>chart.plan_help_2</source>
+                <target>a folytonos vonal mentén, majd helyezze a bal oldali és a felső szomszédos lap szürke sávjára úgy, hogy a rajz illeszkedjen.</target>
+            </trans-unit>
+            <trans-unit id="X3URImW">
+                <source>chart.plan_help_3</source>
+                <target>Sorrend: az 1. sor balról jobbra, majd a 2. sor, és így tovább.</target>
+            </trans-unit>
+            <trans-unit id="_vBpShE">
+                <source>chart.plan_title</source>
+                <target>Összeillesztési terv: %columns% × %rows% A4-es lap</target>
+            </trans-unit>
+            <trans-unit id="Mh3A_.N">
+                <source>chart.reliability_generation</source>
+                <target>Generáció</target>
+            </trans-unit>
+            <trans-unit id="f.0mpP2">
+                <source>chart.reliability_generation_count</source>
+                <target>%known% ismert, lehetséges: %possible%</target>
+            </trans-unit>
+            <trans-unit id="XdK594L">
+                <source>chart.reliability_generation_title</source>
+                <target>%generation%. generáció</target>
+            </trans-unit>
+            <trans-unit id="bcWnqk8">
+                <source>chart.reliability_intro</source>
+                <target>Minden ős jelölése a GEDCOM-ban az adatlapjánál, eseményeinél és párkapcsolatainál hivatkozott forrásokon alapul.</target>
+            </trans-unit>
+            <trans-unit id="ogMttuM">
+                <source>chart.reliability_issue_born_after_death</source>
+                <target>gyermek született a halála után (%year%)</target>
+            </trans-unit>
+            <trans-unit id="2sLqLdZ">
+                <source>chart.reliability_issue_death_before_birth</source>
+                <target>a halál megelőzi a születést</target>
+            </trans-unit>
+            <trans-unit id="5vxC4qX">
+                <source>chart.reliability_issue_married_after_death</source>
+                <target>párkapcsolat a halála után (%year%)</target>
+            </trans-unit>
+            <trans-unit id="izhKLb_">
+                <source>chart.reliability_issue_married_before_birth</source>
+                <target>párkapcsolat a születése előtt (%year%)</target>
+            </trans-unit>
+            <trans-unit id="gj8OF1M">
+                <source>chart.reliability_issue_mother_too_old</source>
+                <target>anya %age% évesen</target>
+            </trans-unit>
+            <trans-unit id="3Epjo1y">
+                <source>chart.reliability_issue_parent_too_young</source>
+                <target>szülő %age% évesen</target>
+            </trans-unit>
+            <trans-unit id="8JVHEJ2">
+                <source>chart.reliability_issue_too_old</source>
+                <target>%age% évesen halt meg</target>
+            </trans-unit>
+            <trans-unit id="RWgxGs9">
+                <source>chart.reliability_issues</source>
+                <target>Ellenőrizendő dátumok</target>
+            </trans-unit>
+            <trans-unit id="ELDFyt3">
+                <source>chart.reliability_known</source>
+                <target>Ismert</target>
+            </trans-unit>
+            <trans-unit id="LUgSDt9">
+                <source>chart.reliability_level_proven</source>
+                <target>Igazolt: van beszkennelt vagy a legmagasabb bizonyosságú forrása</target>
+            </trans-unit>
+            <trans-unit id="TSBUGNZ">
+                <source>chart.reliability_level_sourced</source>
+                <target>Forrásolt: van forrása, de beszkennelt irat nincs</target>
+            </trans-unit>
+            <trans-unit id="3pRMNwJ">
+                <source>chart.reliability_level_unsourced</source>
+                <target>Forrás nélkül</target>
+            </trans-unit>
+            <trans-unit id="N1TNhog">
+                <source>chart.reliability_no_issue</source>
+                <target>Nincs ellentmondásos dátum.</target>
+            </trans-unit>
+            <trans-unit id="H1yudGp">
+                <source>chart.reliability_proven</source>
+                <target>Igazolt</target>
+            </trans-unit>
+            <trans-unit id="6yoiNpr">
+                <source>chart.reliability_title</source>
+                <target>%name% őseinek megbízhatósága</target>
+            </trans-unit>
+            <trans-unit id="nFRpnKx">
+                <source>chart.sheet_cut_both</source>
+                <target>felül és balra vágja le a vonal mentén</target>
+            </trans-unit>
+            <trans-unit id="_Ibs9gC">
+                <source>chart.sheet_cut_left</source>
+                <target>balra vágja le a vonal mentén</target>
+            </trans-unit>
+            <trans-unit id="wxow_WW">
+                <source>chart.sheet_cut_none</source>
+                <target>nem kell levágni semmit (első lap)</target>
+            </trans-unit>
+            <trans-unit id="1zKowCf">
+                <source>chart.sheet_cut_top</source>
+                <target>felül vágja le a vonal mentén</target>
+            </trans-unit>
+            <trans-unit id="lDt39.f">
+                <source>chart.sheet_position</source>
+                <target>%row%. sor, %column%. oszlop · %number%/%total% lap</target>
+            </trans-unit>
+            <trans-unit id="xF.hS2b">
+                <source>chart.statistics_age</source>
+                <target>%age% év</target>
+            </trans-unit>
+            <trans-unit id="62aXYih">
+                <source>chart.statistics_century</source>
+                <target>Évszázad</target>
+            </trans-unit>
+            <trans-unit id="XL.5zOd">
+                <source>chart.statistics_children</source>
+                <target>Gyermekek száma párkapcsolatonként és évszázadonként, az egynél több gyermekes párkapcsolatokban</target>
+            </trans-unit>
+            <trans-unit id="EFpHIMe">
+                <source>chart.statistics_children_average</source>
+                <target>Gyermekek átlagos száma</target>
+            </trans-unit>
+            <trans-unit id="Y6b.lGK">
+                <source>chart.statistics_count</source>
+                <target>Létszám</target>
+            </trans-unit>
+            <trans-unit id="WOMt3of">
+                <source>chart.statistics_first_names_men</source>
+                <target>Leggyakoribb férfi utónevek</target>
+            </trans-unit>
+            <trans-unit id="pm_Nf1D">
+                <source>chart.statistics_first_names_women</source>
+                <target>Leggyakoribb női utónevek</target>
+            </trans-unit>
+            <trans-unit id="DLP3ETn">
+                <source>chart.statistics_longest_lives</source>
+                <target>A leghosszabb életek</target>
+            </trans-unit>
+            <trans-unit id="1jRrk1I">
+                <source>chart.statistics_longevity</source>
+                <target>Élettartam a születés évszázada szerint</target>
+            </trans-unit>
+            <trans-unit id="r_WA58X">
+                <source>chart.statistics_longevity_average</source>
+                <target>Átlagos életkor a halálozáskor</target>
+            </trans-unit>
+            <trans-unit id="qhtr9vx">
+                <source>chart.statistics_marriage</source>
+                <target>Életkor a házasságkötéskor évszázadonként</target>
+            </trans-unit>
+            <trans-unit id="PG09MLG">
+                <source>chart.statistics_marriage_men</source>
+                <target>Férfiak</target>
+            </trans-unit>
+            <trans-unit id="_Qi6TOA">
+                <source>chart.statistics_marriage_women</source>
+                <target>Nők</target>
+            </trans-unit>
+            <trans-unit id="w0fCB0f">
+                <source>chart.statistics_people</source>
+                <target>%count% személy</target>
+            </trans-unit>
+            <trans-unit id="zbnt9mW">
+                <source>chart.statistics_span</source>
+                <target>Születések: %first% – %last%</target>
+            </trans-unit>
+            <trans-unit id="YyrVyfK">
+                <source>chart.statistics_surname_ranks</source>
+                <target>Leggyakoribb családnevek</target>
+            </trans-unit>
+            <trans-unit id="4PWnCJI">
+                <source>chart.statistics_surnames</source>
+                <target>%count% családnév</target>
+            </trans-unit>
+            <trans-unit id="4k3mV7O">
+                <source>chart.statistics_unions</source>
+                <target>%count% párkapcsolat</target>
+            </trans-unit>
+            <trans-unit id="ZxwUofJ">
+                <source>chart.title</source>
+                <target>%name% ősei</target>
+            </trans-unit>
+            <trans-unit id="aoMAsqh">
+                <source>chart.tree_ascendants</source>
+                <target>Ősfa</target>
+            </trans-unit>
+            <trans-unit id="IVATwyp">
+                <source>chart.tree_ascendants_sheets</source>
+                <target>Ősfa, A4</target>
+            </trans-unit>
+            <trans-unit id="1Wwp2rD">
+                <source>chart.tree_descendants</source>
+                <target>Leszármazotti fa</target>
+            </trans-unit>
+            <trans-unit id="zBBzDPD">
+                <source>chart.tree_descendants_sheets</source>
+                <target>Leszármazotti fa, A4</target>
+            </trans-unit>
+            <trans-unit id="VJMiee2">
+                <source>chart.tree_sablier</source>
+                <target>Homokóra-családfa</target>
+            </trans-unit>
+            <trans-unit id="ZIwdWRY">
+                <source>chart.tree_sablier_sheets</source>
+                <target>Homokóra-családfa, A4</target>
+            </trans-unit>
+            <trans-unit id="0ftHc2I">
+                <source>chart.tree_same_as</source>
+                <target>már szerepel a családfán</target>
+            </trans-unit>
+            <trans-unit id="fHcPBZH">
+                <source>chart.tree_seen_elsewhere</source>
+                <target>leszármazottai a családfa más részén láthatók</target>
+            </trans-unit>
+            <trans-unit id="zB0HGnc">
+                <source>chart.tree_title_ascendants</source>
+                <target>%name% ősei</target>
+            </trans-unit>
+            <trans-unit id="bfNoLcN">
+                <source>chart.tree_title_descendants</source>
+                <target>%name% leszármazottai</target>
+            </trans-unit>
+            <trans-unit id="aWvETm2">
+                <source>chart.tree_title_sablier</source>
+                <target>%name% ősei és leszármazottai</target>
+            </trans-unit>
+            <trans-unit id="17WxCeT">
+                <source>chart.wheel</source>
+                <target>Kör alakú ősfa</target>
+            </trans-unit>
+            <trans-unit id="7NjJFWh">
+                <source>chart.wheel_sheets</source>
+                <target>Kör alakú ősfa, A4</target>
+            </trans-unit>
+            <trans-unit id="VfrYtTp">
+                <source>date.about</source>
+                <target>%date% körül</target>
+            </trans-unit>
+            <trans-unit id="o.f3IRV">
+                <source>date.after</source>
+                <target>%date% után</target>
+            </trans-unit>
+            <trans-unit id="9s6zlFc">
+                <source>date.before</source>
+                <target>%date% előtt</target>
+            </trans-unit>
+            <trans-unit id="vE4EYzE">
+                <source>date.between</source>
+                <target>%date% és %end% között</target>
+            </trans-unit>
+            <trans-unit id="F6ZCaxy">
+                <source>date.between_open</source>
+                <target>%date% után</target>
+            </trans-unit>
+            <trans-unit id="txuPZ3c">
+                <source>date.calculated</source>
+                <target>%date% (számított)</target>
+            </trans-unit>
+            <trans-unit id="tYwm7r8">
+                <source>date.estimated</source>
+                <target>%date% körül (becsült)</target>
+            </trans-unit>
+            <trans-unit id="b9FNs.O">
+                <source>date.from</source>
+                <target>%date% – %end%</target>
+            </trans-unit>
+            <trans-unit id="uskPBDw">
+                <source>date.from_day</source>
+                <target>%date% – %end%</target>
+            </trans-unit>
+            <trans-unit id="k3LnLqK">
+                <source>date.from_open</source>
+                <target>kezdete: %date%</target>
+            </trans-unit>
+            <trans-unit id="9z5UY55">
+                <source>date.from_open_day</source>
+                <target>kezdete: %date%</target>
+            </trans-unit>
+            <trans-unit id="_qsfALG">
+                <source>date.interpreted</source>
+                <target>%date% (értelmezett)</target>
+            </trans-unit>
+            <trans-unit id="z8hZmSq">
+                <source>date.to</source>
+                <target>vége: %date%</target>
+            </trans-unit>
+            <trans-unit id="1C_05kk">
+                <source>date_short.about</source>
+                <target>%date% k.</target>
+            </trans-unit>
+            <trans-unit id="wKxUzXC">
+                <source>date_short.after</source>
+                <target>%date% u.</target>
+            </trans-unit>
+            <trans-unit id="A4novY.">
+                <source>date_short.before</source>
+                <target>%date% e.</target>
+            </trans-unit>
+            <trans-unit id="uoHwHPC">
+                <source>date_short.between</source>
+                <target>%date%/%end%</target>
+            </trans-unit>
+            <trans-unit id="qrqqNS_">
+                <source>date_short.between_open</source>
+                <target>%date% u.</target>
+            </trans-unit>
+            <trans-unit id="JJ5Sx4e">
+                <source>date_short.calculated</source>
+                <target>%date% k.</target>
+            </trans-unit>
+            <trans-unit id="BM_GG0C">
+                <source>date_short.estimated</source>
+                <target>%date% k.</target>
+            </trans-unit>
+            <trans-unit id="lj4rkOy">
+                <source>date_short.from</source>
+                <target>%date%/%end%</target>
+            </trans-unit>
+            <trans-unit id="7KFmMqR">
+                <source>date_short.from_open</source>
+                <target>%date% –</target>
+            </trans-unit>
+            <trans-unit id="2Zh9Ghq">
+                <source>date_short.interpreted</source>
+                <target>%date%</target>
+            </trans-unit>
+            <trans-unit id="AH3vdNg">
+                <source>date_short.to</source>
+                <target>– %date%</target>
+            </trans-unit>
+            <trans-unit id="H4WL_Ym">
+                <source>description.guided_project_genealogy_account</source>
+                <target>Kapcsolja össze egy tag jóváhagyott fiókját a családfán szereplő személyével.</target>
+            </trans-unit>
+            <trans-unit id="XgW2Lfj">
+                <source>description.guided_project_genealogy_fact</source>
+                <target>Mesélje el a családfán szereplő személy egy érdekességét vagy történetét: megjelenik az adatlapján.</target>
+            </trans-unit>
+            <trans-unit id="TtA10qz">
+                <source>description.guided_project_genealogy_gedcom</source>
+                <target>Küldje el a családfakutató programjából exportált GEDCOM-fájlt a webhely családfájának frissítéséhez.</target>
+            </trans-unit>
+            <trans-unit id="Bv.P.Vx">
+                <source>description.guided_project_genealogy_invite</source>
+                <target>Engedjen be egy hozzátartozót egyetlen e-maillel, már az adatlapjához kapcsolt fiókkal.</target>
+            </trans-unit>
+            <trans-unit id=".Zi.2EJ">
+                <source>description.guided_project_genealogy_news</source>
+                <target>Írja le, mi került be a családfába: a sor azonnal megjelenik mindenhol, ahol az újdonságok szerepelnek.</target>
+            </trans-unit>
+            <trans-unit id=".gcJbDg">
+                <source>description.guided_project_genealogy_prepare</source>
+                <target>Ha a bundle frissítése megváltoztatja a rajzokat, törölje a már elkészült dokumentumokat: mindegyik a következő megnyitáskor készül el újra.</target>
+            </trans-unit>
+            <trans-unit id="VCCs485">
+                <source>description.guided_project_genealogy_tree_checks</source>
+                <target>Döntsön az esetleg kétszer szereplő személyekről, és írja ki a lehetetlen dátumokat, hogy a családfakutató programjában kijavíthassa őket.</target>
+            </trans-unit>
+            <trans-unit id="JFwwccI">
+                <source>description.guided_step_genealogy_account_open</source>
+                <target>Először hagyja jóvá a tag fiókját a felhasználók listájában.</target>
+            </trans-unit>
+            <trans-unit id="Ko3wvHU">
+                <source>description.guided_step_genealogy_account_person</source>
+                <target>Keresse meg a családfán a neve, a születési éve vagy az azonosítója alapján.</target>
+            </trans-unit>
+            <trans-unit id="ceDw2MJ">
+                <source>description.guided_step_genealogy_account_save</source>
+                <target>Mentse: az Adatlapom blokk ezután a saját adatlapjára viszi a tagot.</target>
+            </trans-unit>
+            <trans-unit id="o2RJ.0d">
+                <source>description.guided_step_genealogy_account_user</source>
+                <target>Válassza ki a tag fiókját.</target>
+            </trans-unit>
+            <trans-unit id="n7rrGZW">
+                <source>description.guided_step_genealogy_fact_content</source>
+                <target>Mesélje el egy-két mondatban.</target>
+            </trans-unit>
+            <trans-unit id="iKK1e5L">
+                <source>description.guided_step_genealogy_fact_hidden</source>
+                <target>Jelölje be, ha az érdekesség ne jelenjen meg az oldalakon és az adatlapon: így zárható ki az importálás által talált érdekesség, amelyet a következő importálás nem hoz létre újra.</target>
+            </trans-unit>
+            <trans-unit id="iVoBhO8">
+                <source>description.guided_step_genealogy_fact_open</source>
+                <target>Az érdekességek képernyője egy mai dátumú új tétellel nyílik meg.</target>
+            </trans-unit>
+            <trans-unit id="VS6yUoC">
+                <source>description.guided_step_genealogy_fact_person</source>
+                <target>Írja be a nevét úgy, ahogyan meg kell jelennie.</target>
+            </trans-unit>
+            <trans-unit id="w2b7EH.">
+                <source>description.guided_step_genealogy_fact_save</source>
+                <target>Az érdekesség azonnal megjelenik a tagoknak.</target>
+            </trans-unit>
+            <trans-unit id="Noo2l9_">
+                <source>description.guided_step_genealogy_fact_xref</source>
+                <target>Válassza ki a családfán: az érdekesség az ő adatlapján és a leszármazottainál jelenik meg.</target>
+            </trans-unit>
+            <trans-unit id=".4XHcSA">
+                <source>description.guided_step_genealogy_gedcom_done</source>
+                <target>A legutóbbi importálások táblázata mutatja, mit hozott a fájl, az egyes adatlapok előzményei pedig azt, mit adott hozzá, javított vagy távolított el. Ha az importálás bizonytalanul párosított személyeket, az „Ellenőrizendő” táblázat megkérdezi, hogy ugyanarról a személyről vagy két személyről van-e szó. Ha egyes médiafájlok hiányoznak, egy üzenet felsorolja őket: küldje el ezeket a fájlokat átnevezés nélkül, majd importáljon újra.</target>
+            </trans-unit>
+            <trans-unit id="EeJKBTn">
+                <source>description.guided_step_genealogy_gedcom_file</source>
+                <target>Válassza ki az exportált .ged fájlt, vagy a médiafájlokat is tartalmazó GEDZIP .zip fájlt.</target>
+            </trans-unit>
+            <trans-unit id="S9UJGT8">
+                <source>description.guided_step_genealogy_gedcom_import</source>
+                <target>Importáljon: minden adatlap megőrzi állandó azonosítóját, még ha a program át is számozza, így egyetlen rá mutató hivatkozás sem vész el.</target>
+            </trans-unit>
+            <trans-unit id="PeRwSKW">
+                <source>description.guided_step_genealogy_gedcom_open</source>
+                <target>Először exportálja a családfát GEDCOM formátumban a családfakutató programjából.</target>
+            </trans-unit>
+            <trans-unit id="WAViBli">
+                <source>description.guided_step_genealogy_invite_done</source>
+                <target>A hozzátartozó a kapott, 7 napig érvényes linken jelszót választ, és az adatlapjára érkezik.</target>
+            </trans-unit>
+            <trans-unit id="BEqRBcY">
+                <source>description.guided_step_genealogy_invite_email</source>
+                <target>Írja be a hozzátartozó címét (a neve már ki van töltve), majd küldje el.</target>
+            </trans-unit>
+            <trans-unit id="_qEBv_O">
+                <source>description.guided_step_genealogy_invite_open</source>
+                <target>Ez a képernyő az elküldött, de még el nem fogadott meghívókat sorolja fel. Hozzátartozót az adatlapjáról lehet meghívni.</target>
+            </trans-unit>
+            <trans-unit id="MtMWGEg">
+                <source>description.guided_step_genealogy_invite_sheet</source>
+                <target>A webhelyen nyissa meg a hozzátartozó adatlapját, és kattintson a Meghívás e-mailben gombra. A gomb hiányzik, ha a személy elhunyt, vagy ha az adatlapjához már tartozik fiók.</target>
+            </trans-unit>
+            <trans-unit id="B1E1E99">
+                <source>description.guided_step_genealogy_news_content</source>
+                <target>Írja le egy mondatban, mi került be.</target>
+            </trans-unit>
+            <trans-unit id="z6L3AkT">
+                <source>description.guided_step_genealogy_news_open</source>
+                <target>Az újdonságok képernyője egy mai dátumú sorral nyílik meg.</target>
+            </trans-unit>
+            <trans-unit id="J2_tAwu">
+                <source>description.guided_step_genealogy_news_save</source>
+                <target>Az újdonság azonnal megjelenik a webhelyen.</target>
+            </trans-unit>
+            <trans-unit id=".DwveMg">
+                <source>description.guided_step_genealogy_news_url</source>
+                <target>Nem kötelező: az oldal, ahol a kiegészítés látható.</target>
+            </trans-unit>
+            <trans-unit id="Nz8ftBC">
+                <source>description.guided_step_genealogy_prepare_done</source>
+                <target>A dokumentumok a következő megnyitáskor újra elkészülnek, nincs más teendő.</target>
+            </trans-unit>
+            <trans-unit id="xEuRcJX">
+                <source>description.guided_step_genealogy_prepare_open</source>
+                <target>A csempe a vezérlőpult karbantartási gyorsműveletei között található.</target>
+            </trans-unit>
+            <trans-unit id="HuwQxqh">
+                <source>description.guided_step_genealogy_prepare_run</source>
+                <target>Kattintson rá: az ütemezett feladat tíz percen belül elindítja az előkészítést, addig a csempe figyelmeztető jelzést mutat.</target>
+            </trans-unit>
+            <trans-unit id="E0Ah7CK">
+                <source>description.guided_step_genealogy_tree_checks_dates</source>
+                <target>Írja ki a lehetetlen dátumokat, és javítsa ki őket a családfakutató programjában.</target>
+            </trans-unit>
+            <trans-unit id="tLa9YrS">
+                <source>description.guided_step_genealogy_tree_checks_done</source>
+                <target>A GEDCOM következő elküldése átveszi a javításait, és eltávolítja az egyesített kettőzéseket.</target>
+            </trans-unit>
+            <trans-unit id=".zUVqtX">
+                <source>description.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Minden párnál kattintson az Ugyanaz a személy vagy a Két személy gombra. Az azonosnak jelölt személy addig marad a listán, amíg a programjában nem egyesíti.</target>
+            </trans-unit>
+            <trans-unit id="FQhEo.K">
+                <source>description.guided_step_genealogy_tree_checks_open</source>
+                <target>Nyissa meg A családfa ellenőrzése képernyőt a Családfakutatás szakaszban.</target>
+            </trans-unit>
+            <trans-unit id="oHHZjEG">
+                <source>event.ADOP</source>
+                <target>Örökbefogadás</target>
+            </trans-unit>
+            <trans-unit id="I7XchHm">
+                <source>event.ANUL</source>
+                <target>Érvénytelenítés</target>
+            </trans-unit>
+            <trans-unit id="NULQlwy">
+                <source>event.BAPM</source>
+                <target>Keresztelés</target>
+            </trans-unit>
+            <trans-unit id="Iz9RHwj">
+                <source>event.BIRT</source>
+                <target>Születés</target>
+            </trans-unit>
+            <trans-unit id="1y_qcAQ">
+                <source>event.BURI</source>
+                <target>Temetés</target>
+            </trans-unit>
+            <trans-unit id="IupM1MG">
+                <source>event.CENS</source>
+                <target>Népszámlálás</target>
+            </trans-unit>
+            <trans-unit id="0qkeQGR">
+                <source>event.CHR</source>
+                <target>Keresztelés</target>
+            </trans-unit>
+            <trans-unit id="TAsfYM.">
+                <source>event.CONF</source>
+                <target>Bérmálás</target>
+            </trans-unit>
+            <trans-unit id="R1oC5LW">
+                <source>event.CREM</source>
+                <target>Hamvasztás</target>
+            </trans-unit>
+            <trans-unit id="HEHnw5X">
+                <source>event.DEAT</source>
+                <target>Elhalálozás</target>
+            </trans-unit>
+            <trans-unit id="Ldkb_lE">
+                <source>event.DIV</source>
+                <target>Válás</target>
+            </trans-unit>
+            <trans-unit id="b188P2B">
+                <source>event.DIVF</source>
+                <target>Válási kérelem</target>
+            </trans-unit>
+            <trans-unit id="Poev3Q8">
+                <source>event.EDUC</source>
+                <target>Tanulmányok</target>
+            </trans-unit>
+            <trans-unit id="7bytXDP">
+                <source>event.EMIG</source>
+                <target>Kivándorlás</target>
+            </trans-unit>
+            <trans-unit id="IZdqvNu">
+                <source>event.ENGA</source>
+                <target>Eljegyzés</target>
+            </trans-unit>
+            <trans-unit id="0CF_Oy7">
+                <source>event.EVEN</source>
+                <target>Esemény</target>
+            </trans-unit>
+            <trans-unit id=".hA8YBi">
+                <source>event.FACT</source>
+                <target>Tény</target>
+            </trans-unit>
+            <trans-unit id="B843wCz">
+                <source>event.GRAD</source>
+                <target>Végzettség megszerzése</target>
+            </trans-unit>
+            <trans-unit id="0ArCp7s">
+                <source>event.IMMI</source>
+                <target>Bevándorlás</target>
+            </trans-unit>
+            <trans-unit id="CDoriB1">
+                <source>event.MARB</source>
+                <target>Házasságkihirdetés</target>
+            </trans-unit>
+            <trans-unit id="hA3TgXw">
+                <source>event.MARC</source>
+                <target>Házassági szerződés</target>
+            </trans-unit>
+            <trans-unit id="XK48feF">
+                <source>event.MARL</source>
+                <target>Házasságkötési engedély</target>
+            </trans-unit>
+            <trans-unit id="CiVeqEq">
+                <source>event.MARR</source>
+                <target>Házasságkötés</target>
+            </trans-unit>
+            <trans-unit id="eiWt42H">
+                <source>event.MARS</source>
+                <target>Házassági megállapodás</target>
+            </trans-unit>
+            <trans-unit id="IVWxbeE">
+                <source>event.NATI</source>
+                <target>Állampolgárság</target>
+            </trans-unit>
+            <trans-unit id="THeK_KW">
+                <source>event.NATU</source>
+                <target>Honosítás</target>
+            </trans-unit>
+            <trans-unit id="uC0Fyp2">
+                <source>event.OCCU</source>
+                <target>Foglalkozás</target>
+            </trans-unit>
+            <trans-unit id="y_pjwQt">
+                <source>event.PROB</source>
+                <target>Hagyatéki eljárás</target>
+            </trans-unit>
+            <trans-unit id="kbSNIZ2">
+                <source>event.PROP</source>
+                <target>Tulajdon</target>
+            </trans-unit>
+            <trans-unit id="FenOFS4">
+                <source>event.RESI</source>
+                <target>Lakóhely</target>
+            </trans-unit>
+            <trans-unit id="qkgBa.a">
+                <source>event.RETI</source>
+                <target>Nyugdíjba vonulás</target>
+            </trans-unit>
+            <trans-unit id="n9gZ1a2">
+                <source>event.WILL</source>
+                <target>Végrendelet</target>
+            </trans-unit>
+            <trans-unit id="uJFi_FN">
+                <source>event._MDCL</source>
+                <target>Egészség</target>
+            </trans-unit>
+            <trans-unit id="aUAHjt_">
+                <source>event._MILT</source>
+                <target>Katonai szolgálat</target>
+            </trans-unit>
+            <trans-unit id="tYDskQx">
+                <source>event_type.alternate_birth</source>
+                <target>Másik születési adat</target>
+            </trans-unit>
+            <trans-unit id="qWGFR1o">
+                <source>event_type.alternate_marriage</source>
+                <target>Másik házasságkötési adat</target>
+            </trans-unit>
+            <trans-unit id="fOzYsV6">
+                <source>event_type.award</source>
+                <target>Kitüntetés</target>
+            </trans-unit>
+            <trans-unit id="9scsrjc">
+                <source>event_type.blessing</source>
+                <target>Áldás</target>
+            </trans-unit>
+            <trans-unit id="hpFcgX6">
+                <source>event_type.cause_of_death</source>
+                <target>Halálok</target>
+            </trans-unit>
+            <trans-unit id="LO5QlU2">
+                <source>event_type.degree</source>
+                <target>Oklevél</target>
+            </trans-unit>
+            <trans-unit id="pBlXA0C">
+                <source>event_type.elected</source>
+                <target>Megválasztás</target>
+            </trans-unit>
+            <trans-unit id="lkHRHk8">
+                <source>event_type.first_communion</source>
+                <target>Elsőáldozás</target>
+            </trans-unit>
+            <trans-unit id="WEVfytj">
+                <source>event_type.medical_information</source>
+                <target>Egészségügyi adat</target>
+            </trans-unit>
+            <trans-unit id="q6BGVuu">
+                <source>event_type.military_service</source>
+                <target>Katonai szolgálat</target>
+            </trans-unit>
+            <trans-unit id="PC.ooxS">
+                <source>event_type.nobility_title</source>
+                <target>Nemesi cím</target>
+            </trans-unit>
+            <trans-unit id="AxB0u8q">
+                <source>event_type.ordination</source>
+                <target>Pappá szentelés</target>
+            </trans-unit>
+            <trans-unit id="9y0Rx58">
+                <source>event_type.religion</source>
+                <target>Vallás</target>
+            </trans-unit>
+            <trans-unit id="uGaVavl">
+                <source>flash.genealogy_check_answered</source>
+                <target>A válasz mentve: a családfa már ennek megfelelő.</target>
+            </trans-unit>
+            <trans-unit id="OhvGPbU">
+                <source>flash.genealogy_check_refused</source>
+                <target>Ez a pár már nem kaphatja ezt a választ: korábban eldöntötték, a személyt eltávolították a családfáról, vagy az azonosítóját újra felhasználták.</target>
+            </trans-unit>
+            <trans-unit id="KH31o3k">
+                <source>flash.genealogy_duplicate_answered</source>
+                <target>A válasz mentve.</target>
+            </trans-unit>
+            <trans-unit id="DPLG4_2">
+                <source>flash.genealogy_duplicate_refused</source>
+                <target>Ez a pár már nem kaphat választ: korábban eldöntötték, vagy a két személy egyike már nincs a családfán.</target>
+            </trans-unit>
+            <trans-unit id="WKEbx79">
+                <source>flash.genealogy_gedcom_ansel</source>
+                <target>Ez a fájl ANSEL kódolású: exportálja újra UTF-8 kódolással a családfakutató programjából. A családfa nem változott.</target>
+            </trans-unit>
+            <trans-unit id="35Nuxu7">
+                <source>flash.genealogy_gedcom_busy</source>
+                <target>A családfa egy másik importálása folyamatban van, próbálja újra kis idő múlva.</target>
+            </trans-unit>
+            <trans-unit id="B4xUGCF">
+                <source>flash.genealogy_gedcom_failed</source>
+                <target>Az importálás nem sikerült, a családfa változatlan maradt.</target>
+            </trans-unit>
+            <trans-unit id="oiATrYY">
+                <source>flash.genealogy_gedcom_imported</source>
+                <target>A családfa importálva: %people% személy és %families% család, eltávolított adatlapok száma: %removed%.</target>
+            </trans-unit>
+            <trans-unit id="SLT8wF_">
+                <source>flash.genealogy_gedcom_missing</source>
+                <target>A családfa %number% médiafájlja hiányzik a médiamappából: %names%</target>
+            </trans-unit>
+            <trans-unit id="y6cekjl">
+                <source>flash.genealogy_gedcom_unchanged</source>
+                <target>Ez a fájl megegyezik a legutóbb importálttal: semmi sem változott.</target>
+            </trans-unit>
+            <trans-unit id="OzwemIN">
+                <source>flash.genealogy_gedcom_unreadable</source>
+                <target>Ez a fájl nem olvasható GEDCOM, vagy senkit sem tartalmaz: a családfa nem változott.</target>
+            </trans-unit>
+            <trans-unit id="AsYxNsv">
+                <source>flash.genealogy_prepare_asked</source>
+                <target>A teljes előkészítés kérése rögzítve: az ütemezett feladat tíz percen belül elindítja, majd minden dokumentum a következő megnyitáskor készül el újra.</target>
+            </trans-unit>
+            <trans-unit id="bXRT6SQ">
+                <source>label.genealogy</source>
+                <target>Családfakutatás</target>
+            </trans-unit>
+            <trans-unit id=".N0py1y">
+                <source>label.genealogy_account</source>
+                <target>Összekapcsolt fiók</target>
+            </trans-unit>
+            <trans-unit id="7R8pYqG">
+                <source>label.genealogy_account_person</source>
+                <target>Személy a családfán</target>
+            </trans-unit>
+            <trans-unit id="ME0YaDb">
+                <source>label.genealogy_account_person_help</source>
+                <target>Írjon be egy nevet, egy évszámot vagy egy azonosítót (I0001).</target>
+            </trans-unit>
+            <trans-unit id="C2P0KkN">
+                <source>label.genealogy_account_user</source>
+                <target>Fiók</target>
+            </trans-unit>
+            <trans-unit id="WBHBrU_">
+                <source>label.genealogy_accounts</source>
+                <target>Fiókok és adatlapok</target>
+            </trans-unit>
+            <trans-unit id="PsXXphk">
+                <source>label.genealogy_act</source>
+                <target>A dátumot igazoló irat megtekintése</target>
+            </trans-unit>
+            <trans-unit id="BJJidqP">
+                <source>label.genealogy_agenda</source>
+                <target>Családi naptár</target>
+            </trans-unit>
+            <trans-unit id="NjrZk9t">
+                <source>label.genealogy_agenda_apple</source>
+                <target>Másolja ki a fenti címet. | Nyissa meg a Naptár appot, és koppintson a „Naptárak” gombra a képernyő alján. | Koppintson a „Naptár hozzáadása”, majd az „Előfizetéses naptár hozzáadása” lehetőségre. | Illessze be a címet, majd hagyja jóvá.</target>
+            </trans-unit>
+            <trans-unit id="rxslcKz">
+                <source>label.genealogy_agenda_day</source>
+                <target>A nap megtekintése a naptárban</target>
+            </trans-unit>
+            <trans-unit id="oGsVebD">
+                <source>label.genealogy_agenda_google</source>
+                <target>Számítógépen másolja ki a fenti címet, és nyissa meg a calendar.google.com oldalt: a telefonos alkalmazásban nem lehet feliratkozni. | Bal oldalt, a „Más naptárak” mellett kattintson a + jelre, majd az „URL-címről” lehetőségre. | Illessze be a címet, majd kattintson a „Naptár hozzáadása” gombra. | Ezután megjelenik az ugyanabba a fiókba bejelentkezett telefon Google Naptár alkalmazásában.</target>
+            </trans-unit>
+            <trans-unit id="EuN_TkB">
+                <source>label.genealogy_agenda_mac</source>
+                <target>Másolja ki a fenti címet, és nyissa meg a Naptár appot. | A Fájl menüben válassza az „Új naptár-előfizetés” lehetőséget. | Illessze be a címet, majd kattintson az „Előfizetés” gombra.</target>
+            </trans-unit>
+            <trans-unit id="MpFCn64">
+                <source>label.genealogy_agenda_next</source>
+                <target>Tovább</target>
+            </trans-unit>
+            <trans-unit id="DahiJWx">
+                <source>label.genealogy_agenda_outlook</source>
+                <target>Másolja ki a fenti címet, nyissa meg az Outlook.com webhelyet, majd a „Naptár” részt. | Kattintson a „Naptár hozzáadása”, majd a „Feliratkozás az internetről” lehetőségre. | Illessze be a címet, majd kattintson az „Importálás” gombra.</target>
+            </trans-unit>
+            <trans-unit id="hZcG4Zs">
+                <source>label.genealogy_agenda_previous</source>
+                <target>Vissza</target>
+            </trans-unit>
+            <trans-unit id="vot8GCJ">
+                <source>label.genealogy_agenda_subscribe</source>
+                <target>Feliratkozás a naptárra</target>
+            </trans-unit>
+            <trans-unit id="I6CoV6Y">
+                <source>label.genealogy_agenda_subscribe_help</source>
+                <target>A születések, házasságkötések és elhalálozások minden évben megjelennek a telefonja vagy számítógépe naptárában, csak olvasható formában. Másolja ki ezt a címet, majd kövesse az eszközéhez tartozó lépéseket. A cím jelszóként működik: ne adja tovább senkinek.</target>
+            </trans-unit>
+            <trans-unit id="KZY9ug_">
+                <source>label.genealogy_agenda_thunderbird</source>
+                <target>Másolja ki a fenti címet, és nyissa meg a Thunderbird naptárát. | Hozzon létre új naptárat, majd válassza „A hálózaton” lehetőséget. | Illessze be a címet, majd hagyja jóvá.</target>
+            </trans-unit>
+            <trans-unit id="ScY3eVH">
+                <source>label.genealogy_agenda_today</source>
+                <target>Ma</target>
+            </trans-unit>
+            <trans-unit id="IpDoLTz">
+                <source>label.genealogy_block_content</source>
+                <target>Bevezető szöveg</target>
+            </trans-unit>
+            <trans-unit id="6a139vq">
+                <source>label.genealogy_block_documents</source>
+                <target>Dokumentumok</target>
+            </trans-unit>
+            <trans-unit id="rz9q_bZ">
+                <source>label.genealogy_block_documents_description</source>
+                <target>Dokumentumok keresése név szerint, majd a mappáik; csak a tagok látják.</target>
+            </trans-unit>
+            <trans-unit id="Eia6N1E">
+                <source>label.genealogy_block_exports</source>
+                <target>Biztonsági mentések és exportok</target>
+            </trans-unit>
+            <trans-unit id="tIwjbVK">
+                <source>label.genealogy_block_exports_description</source>
+                <target>A biztonsági mentések mappájának letölthető fájljai (GEDCOM, a program adatbázisa, táblázat, jelentések); csak a tagok látják.</target>
+            </trans-unit>
+            <trans-unit id="bbLkva9">
+                <source>label.genealogy_block_featured</source>
+                <target>Kiemelt dokumentumok</target>
+            </trans-unit>
+            <trans-unit id="P5kp8IC">
+                <source>label.genealogy_block_featured_description</source>
+                <target>A médiamappa kiemelt dokumentumai bélyegképpel és képaláírással; csak a tagok látják.</target>
+            </trans-unit>
+            <trans-unit id="XXKyPcZ">
+                <source>label.genealogy_block_featured_items</source>
+                <target>Dokumentumok</target>
+            </trans-unit>
+            <trans-unit id="gkN3P0j">
+                <source>label.genealogy_block_featured_label</source>
+                <target>Képaláírás</target>
+            </trans-unit>
+            <trans-unit id="7.ct0bi">
+                <source>label.genealogy_block_featured_path</source>
+                <target>A fájl elérési útja</target>
+            </trans-unit>
+            <trans-unit id="Sa4sFg9">
+                <source>label.genealogy_block_featured_path_help</source>
+                <target>A médiamappán belül, ahogyan a dokumentum oldala mutatja: Mappa/fájl.pdf</target>
+            </trans-unit>
+            <trans-unit id="m9zwlAo">
+                <source>label.genealogy_block_me</source>
+                <target>Adatlapom</target>
+            </trans-unit>
+            <trans-unit id="zxE2LeY">
+                <source>label.genealogy_block_me_description</source>
+                <target>Link a tag adatlapjára, ha a fiókja már össze van kapcsolva, egyébként keresés, amellyel megtalálja magát a családfán; csak a tagok látják.</target>
+            </trans-unit>
+            <trans-unit id="1Yu3.Y2">
+                <source>label.genealogy_block_missing_sources</source>
+                <target>Hiányzó források</target>
+            </trans-unit>
+            <trans-unit id="UP0Yc0R">
+                <source>label.genealogy_block_missing_sources_description</source>
+                <target>A tag őseinek még hiányzó anyakönyvi bejegyzései, generációról generációra, mindegyiknél a rokoni kapcsolattal.</target>
+            </trans-unit>
+            <trans-unit id="blQlFbZ">
+                <source>label.genealogy_block_search</source>
+                <target>Keresés a családfán</target>
+            </trans-unit>
+            <trans-unit id="lC9QQvG">
+                <source>label.genealogy_block_search_description</source>
+                <target>Mező, amellyel egy személy kereshető a családfán; csak a tagok látják.</target>
+            </trans-unit>
+            <trans-unit id="NOvqG2m">
+                <source>label.genealogy_block_search_placeholder</source>
+                <target>Példaszöveg a mezőben</target>
+            </trans-unit>
+            <trans-unit id="_UQ1Qo7">
+                <source>label.genealogy_block_search_title</source>
+                <target>Cím</target>
+            </trans-unit>
+            <trans-unit id="fIVoeN9">
+                <source>label.genealogy_block_title</source>
+                <target>Cím</target>
+            </trans-unit>
+            <trans-unit id="82Io940">
+                <source>label.genealogy_block_today</source>
+                <target>Ma a családban</target>
+            </trans-unit>
+            <trans-unit id="LCQWoL9">
+                <source>label.genealogy_block_today_description</source>
+                <target>A mai napon történt születések, házasságkötések és elhalálozások; csak a tagok látják.</target>
+            </trans-unit>
+            <trans-unit id="DVQF3RK">
+                <source>label.genealogy_breadcrumb</source>
+                <target>Navigációs útvonal</target>
+            </trans-unit>
+            <trans-unit id="25CQ4D0">
+                <source>label.genealogy_calendar</source>
+                <target>Családfakutatás</target>
+            </trans-unit>
+            <trans-unit id="xBUw.rq">
+                <source>label.genealogy_change_tie</source>
+                <target>Ez nem Ön? Módosítás</target>
+            </trans-unit>
+            <trans-unit id=".rO0xLs">
+                <source>label.genealogy_check_answer</source>
+                <target>Válasz</target>
+            </trans-unit>
+            <trans-unit id="K7PX72X">
+                <source>label.genealogy_check_different</source>
+                <target>Két személy</target>
+            </trans-unit>
+            <trans-unit id="JGFfScu">
+                <source>label.genealogy_check_former</source>
+                <target>Korábban</target>
+            </trans-unit>
+            <trans-unit id="UzO2__z">
+                <source>label.genealogy_check_kept</source>
+                <target>Az azonosítója megmaradt, az adatlapja módosult</target>
+            </trans-unit>
+            <trans-unit id="r12JoGx">
+                <source>label.genealogy_check_kind</source>
+                <target>Kétség</target>
+            </trans-unit>
+            <trans-unit id="dWgTbyA">
+                <source>label.genealogy_check_now</source>
+                <target>Jelenleg</target>
+            </trans-unit>
+            <trans-unit id="4pwvMcO">
+                <source>label.genealogy_check_replaced</source>
+                <target>Törölve, helyette hasonló adatlap jött létre</target>
+            </trans-unit>
+            <trans-unit id="DpeB1Qr">
+                <source>label.genealogy_check_same</source>
+                <target>Ugyanaz a személy</target>
+            </trans-unit>
+            <trans-unit id="Td4.tWk">
+                <source>label.genealogy_checks</source>
+                <target>Ellenőrizendő</target>
+            </trans-unit>
+            <trans-unit id="7HhXKYA">
+                <source>label.genealogy_children</source>
+                <target>Gyermekek</target>
+            </trans-unit>
+            <trans-unit id="9YNqfr.">
+                <source>label.genealogy_cursor</source>
+                <target>Visszalépés az időben</target>
+            </trans-unit>
+            <trans-unit id="8iXd0k.">
+                <source>label.genealogy_cursor_pause</source>
+                <target>Szünet</target>
+            </trans-unit>
+            <trans-unit id="EWkvZuL">
+                <source>label.genealogy_cursor_people</source>
+                <target>megjelenített személyek:</target>
+            </trans-unit>
+            <trans-unit id="eLqMJQk">
+                <source>label.genealogy_cursor_play</source>
+                <target>A családfa benépesülésének megtekintése</target>
+            </trans-unit>
+            <trans-unit id="IcHxtFJ">
+                <source>label.genealogy_date_issue</source>
+                <target>Ellenőrizendő dátum</target>
+            </trans-unit>
+            <trans-unit id="oS1TjHS">
+                <source>label.genealogy_date_issue_other</source>
+                <target>Ehhez képest</target>
+            </trans-unit>
+            <trans-unit id="_TEMZn1">
+                <source>label.genealogy_date_issues</source>
+                <target>Lehetetlen dátumok</target>
+            </trans-unit>
+            <trans-unit id="D8lSe_e">
+                <source>label.genealogy_date_issues_none</source>
+                <target>A családfán nincs lehetetlen dátum.</target>
+            </trans-unit>
+            <trans-unit id="qcFz0KG">
+                <source>label.genealogy_document_open</source>
+                <target>Fájl megtekintése</target>
+            </trans-unit>
+            <trans-unit id="5SOJigx">
+                <source>label.genealogy_document_people</source>
+                <target>A családfán szereplő személyek</target>
+            </trans-unit>
+            <trans-unit id="l4IYvCa">
+                <source>label.genealogy_documents</source>
+                <target>Dokumentumok és fényképek</target>
+            </trans-unit>
+            <trans-unit id="OtyxfMQ">
+                <source>label.genealogy_documents_cut</source>
+                <target>%total% dokumentumból az első %count% látható: a többi megtekintéséhez szűkítse a keresést.</target>
+            </trans-unit>
+            <trans-unit id="nqxtk8L">
+                <source>label.genealogy_documents_more</source>
+                <target>Továbbiak betöltése</target>
+            </trans-unit>
+            <trans-unit id="ar1qFMp">
+                <source>label.genealogy_documents_none</source>
+                <target>A keresésnek egyetlen dokumentum sem felel meg.</target>
+            </trans-unit>
+            <trans-unit id="YUzVljk">
+                <source>label.genealogy_documents_root</source>
+                <target>Mappán kívül</target>
+            </trans-unit>
+            <trans-unit id="jUatqcX">
+                <source>label.genealogy_documents_search_help</source>
+                <target>A dokumentum nevének vagy átiratának egy része</target>
+            </trans-unit>
+            <trans-unit id="IS2IMMM">
+                <source>label.genealogy_duplicate_other</source>
+                <target>Talán ugyanaz, mint</target>
+            </trans-unit>
+            <trans-unit id="FWhC5Zn">
+                <source>label.genealogy_duplicate_person</source>
+                <target>Személy</target>
+            </trans-unit>
+            <trans-unit id="Dde.wCJ">
+                <source>label.genealogy_duplicate_to_merge</source>
+                <target>Összevonandó a családfakutató programban</target>
+            </trans-unit>
+            <trans-unit id="2w0rX_i">
+                <source>label.genealogy_duplicates</source>
+                <target>Talán kétszer szereplő személyek</target>
+            </trans-unit>
+            <trans-unit id="7uK.Ejg">
+                <source>label.genealogy_duplicates_none</source>
+                <target>A legutóbbi importálás egyetlen kétszer szereplő személyt sem talált.</target>
+            </trans-unit>
+            <trans-unit id="uXyY.Ex">
+                <source>label.genealogy_explore</source>
+                <target>Felfedezés</target>
+            </trans-unit>
+            <trans-unit id="R0.QpAp">
+                <source>label.genealogy_export_csv</source>
+                <target>Táblázat táblázatkezelőhöz vagy importáláshoz</target>
+            </trans-unit>
+            <trans-unit id="kaP_.7F">
+                <source>label.genealogy_export_ged</source>
+                <target>GEDCOM formátum, amelyet minden családfakutató webhely és program olvas</target>
+            </trans-unit>
+            <trans-unit id="hVYLVXS">
+                <source>label.genealogy_export_gpkg</source>
+                <target>A Gramps adatbázisa a fényképeivel és a dokumentumaival</target>
+            </trans-unit>
+            <trans-unit id="ny7Iozo">
+                <source>label.genealogy_export_gramps</source>
+                <target>A Gramps nevű szabad szoftver adatbázisa</target>
+            </trans-unit>
+            <trans-unit id="y0U7SfM">
+                <source>label.genealogy_export_vcs</source>
+                <target>A család dátumai, naptárba</target>
+            </trans-unit>
+            <trans-unit id="3gCOFX3">
+                <source>label.genealogy_fact</source>
+                <target>Tény</target>
+            </trans-unit>
+            <trans-unit id="JsudU8.">
+                <source>label.genealogy_fact_abandoned_keywords</source>
+                <target>elhagyott|lelenc|talált gyermek|talált gyermekek|kitett gyermek</target>
+            </trans-unit>
+            <trans-unit id="PEBQDvI">
+                <source>label.genealogy_fact_content</source>
+                <target>Tény</target>
+            </trans-unit>
+            <trans-unit id="XZHnHVv">
+                <source>label.genealogy_fact_date</source>
+                <target>Dátum</target>
+            </trans-unit>
+            <trans-unit id="7aIF89G">
+                <source>label.genealogy_fact_hidden</source>
+                <target>Rejtett</target>
+            </trans-unit>
+            <trans-unit id="wqcI8Mz">
+                <source>label.genealogy_fact_hidden_help</source>
+                <target>A rejtett érdekesség nem jelenik meg se az oldalakon, se az adatlapon, és az importálás nem hozza létre újra.</target>
+            </trans-unit>
+            <trans-unit id="HqTzXlk">
+                <source>label.genealogy_fact_latest</source>
+                <target>Legutóbb hozzáadott érdekesség: %date%</target>
+            </trans-unit>
+            <trans-unit id="7Uy_Ch5">
+                <source>label.genealogy_fact_person</source>
+                <target>Személy</target>
+            </trans-unit>
+            <trans-unit id="5nycWrI">
+                <source>label.genealogy_fact_person_help</source>
+                <target>A név úgy, ahogyan megjelenik, akkor is, ha a személy nem szerepel a családfán.</target>
+            </trans-unit>
+            <trans-unit id="qateMlN">
+                <source>label.genealogy_fact_relationship</source>
+                <target>Rokoni kapcsolat: %relationship%</target>
+            </trans-unit>
+            <trans-unit id="g_OSBPC">
+                <source>label.genealogy_fact_relationship_label</source>
+                <target>Rokoni kapcsolat</target>
+            </trans-unit>
+            <trans-unit id="BOdcy9z">
+                <source>label.genealogy_fact_republican_date</source>
+                <target>%year%. év, %month% %day%.</target>
+            </trans-unit>
+            <trans-unit id="4raJIUf">
+                <source>label.genealogy_fact_rule</source>
+                <target>Az importálás találta</target>
+            </trans-unit>
+            <trans-unit id="yJS7K1N">
+                <source>label.genealogy_fact_rule_centenarian</source>
+                <target>Százéves: %count% év</target>
+            </trans-unit>
+            <trans-unit id="esXPb1P">
+                <source>label.genealogy_fact_rule_half</source>
+                <target>(féltestvéri ágon)</target>
+            </trans-unit>
+            <trans-unit id="9mPtXOg">
+                <source>label.genealogy_fact_rule_help</source>
+                <target>Az a szabály, amely ezt az érdekességet találta: a következő importálás nem írja újra, és eltávolítja, ha a családfa már nem igazolja.</target>
+            </trans-unit>
+            <trans-unit id="jRFNZhW">
+                <source>label.genealogy_fact_rule_implex</source>
+                <target>Párkapcsolat vér szerinti rokonok között: %name% %relation%</target>
+            </trans-unit>
+            <trans-unit id="zBtV398">
+                <source>label.genealogy_fact_rule_name_abandoned</source>
+                <target>Elhagyás</target>
+            </trans-unit>
+            <trans-unit id="bwcw2bX">
+                <source>label.genealogy_fact_rule_name_centenarian</source>
+                <target>Százéves</target>
+            </trans-unit>
+            <trans-unit id="XaLUBkC">
+                <source>label.genealogy_fact_rule_name_implex</source>
+                <target>Párkapcsolat rokonok között</target>
+            </trans-unit>
+            <trans-unit id="TihhBkp">
+                <source>label.genealogy_fact_rule_name_old_father</source>
+                <target>Idős apa</target>
+            </trans-unit>
+            <trans-unit id="nLLxxng">
+                <source>label.genealogy_fact_rule_name_republican</source>
+                <target>Francia forradalmi naptár</target>
+            </trans-unit>
+            <trans-unit id="j7gnv78">
+                <source>label.genealogy_fact_rule_name_short_life</source>
+                <target>Nagyon rövid élet</target>
+            </trans-unit>
+            <trans-unit id="FkbhbY5">
+                <source>label.genealogy_fact_rule_name_twins</source>
+                <target>Ikrek</target>
+            </trans-unit>
+            <trans-unit id="HzR.V3a">
+                <source>label.genealogy_fact_rule_name_unions</source>
+                <target>Több párkapcsolat</target>
+            </trans-unit>
+            <trans-unit id="beyOj3l">
+                <source>label.genealogy_fact_rule_name_unknown_father</source>
+                <target>Ismeretlen apa</target>
+            </trans-unit>
+            <trans-unit id="rA4Gz5I">
+                <source>label.genealogy_fact_rule_old_father</source>
+                <target>Az apa %count% éves volt a születéskor</target>
+            </trans-unit>
+            <trans-unit id="kvaenOu">
+                <source>label.genealogy_fact_rule_republican</source>
+                <target>Születés a francia forradalmi naptár idején: %date%</target>
+            </trans-unit>
+            <trans-unit id="4W.A4ge">
+                <source>label.genealogy_fact_rule_short_life</source>
+                <target>{0}A születése napján elhunyt|{1}Egyetlen napot élt|]1,Inf[%count% napot élt</target>
+            </trans-unit>
+            <trans-unit id="ORddWaz">
+                <source>label.genealogy_fact_rule_twins</source>
+                <target>Ikertestvére: %names%</target>
+            </trans-unit>
+            <trans-unit id="vQKnV44">
+                <source>label.genealogy_fact_rule_twins_female</source>
+                <target>Iker lánytestvér, ikertestvére: %names%</target>
+            </trans-unit>
+            <trans-unit id="MRgVxdG">
+                <source>label.genealogy_fact_rule_twins_male</source>
+                <target>Iker fiútestvér, ikertestvére: %names%</target>
+            </trans-unit>
+            <trans-unit id="H2m5gd8">
+                <source>label.genealogy_fact_rule_unions</source>
+                <target>%count% párkapcsolat</target>
+            </trans-unit>
+            <trans-unit id=".GjpDKT">
+                <source>label.genealogy_fact_rule_unknown_father</source>
+                <target>Ismeretlen apa</target>
+            </trans-unit>
+            <trans-unit id="k2Oz1YS">
+                <source>label.genealogy_fact_xref</source>
+                <target>Adatlap</target>
+            </trans-unit>
+            <trans-unit id="VcQV7dE">
+                <source>label.genealogy_fact_xref_help</source>
+                <target>A családfának az a személye, akiről az érdekesség szól: az ő adatlapján jelenik meg.</target>
+            </trans-unit>
+            <trans-unit id="gugqLt3">
+                <source>label.genealogy_facts</source>
+                <target>Érdekességek</target>
+            </trans-unit>
+            <trans-unit id="C.7mAn3">
+                <source>label.genealogy_families</source>
+                <target>Családok</target>
+            </trans-unit>
+            <trans-unit id="Io399gT">
+                <source>label.genealogy_family</source>
+                <target>Család</target>
+            </trans-unit>
+            <trans-unit id="YwnFOXY">
+                <source>label.genealogy_file_size_units</source>
+                <target>B|kB|MB|GB|TB</target>
+            </trans-unit>
+            <trans-unit id="ovzkv9I">
+                <source>label.genealogy_gedcom</source>
+                <target>Családfa (GEDCOM)</target>
+            </trans-unit>
+            <trans-unit id="qD4KnMI">
+                <source>label.genealogy_gedcom_file</source>
+                <target>GEDCOM-fájl</target>
+            </trans-unit>
+            <trans-unit id="hhEuIuy">
+                <source>label.genealogy_gedcom_file_help</source>
+                <target>Egy .ged fájl, vagy egy GEDZIP formátumú .zip, amely a GEDCOM-fájlt és a médiafájljait tartalmazza (ezek a médiamappába kerülnek), legfeljebb 512 MB, ebből legfeljebb 128 MB GEDCOM. Minden médiafájlt a fájlneve azonosít, bármilyen mappában legyen is: ne nevezze át a fájlokat. A fájl fejlécét (lakcím, telefonszám) a rendszer soha nem olvassa be.</target>
+            </trans-unit>
+            <trans-unit id="QeMWzDL">
+                <source>label.genealogy_gedcom_force</source>
+                <target>Importálás azonos fájl esetén is</target>
+            </trans-unit>
+            <trans-unit id="5QgRPJB">
+                <source>label.genealogy_gedcom_force_help</source>
+                <target>Ha nincs bejelölve, a legutóbb importálttal azonos fájl semmit sem változtat.</target>
+            </trans-unit>
+            <trans-unit id=".YcNXEh">
+                <source>label.genealogy_gedcom_import</source>
+                <target>Importálás</target>
+            </trans-unit>
+            <trans-unit id="OGhhJSF">
+                <source>label.genealogy_grandchildren</source>
+                <target>Unokák</target>
+            </trans-unit>
+            <trans-unit id="wvoOq64">
+                <source>label.genealogy_grandparents</source>
+                <target>Nagyszülők</target>
+            </trans-unit>
+            <trans-unit id="WHpPXEY">
+                <source>label.genealogy_history</source>
+                <target>Előzmények</target>
+            </trans-unit>
+            <trans-unit id="p_3MZz2">
+                <source>label.genealogy_history_action_added</source>
+                <target>Hozzáadás</target>
+            </trans-unit>
+            <trans-unit id="d5EPJ1M">
+                <source>label.genealogy_history_action_changed</source>
+                <target>Javítás</target>
+            </trans-unit>
+            <trans-unit id="ZNVgoYn">
+                <source>label.genealogy_history_action_removed</source>
+                <target>Eltávolítás</target>
+            </trans-unit>
+            <trans-unit id="WFGjK1L">
+                <source>label.genealogy_history_kind_event_note</source>
+                <target>%event% (jegyzet)</target>
+            </trans-unit>
+            <trans-unit id="p_dPUFQ">
+                <source>label.genealogy_history_kind_media</source>
+                <target>Dokumentum</target>
+            </trans-unit>
+            <trans-unit id="lzCCteR">
+                <source>label.genealogy_history_kind_name</source>
+                <target>Név</target>
+            </trans-unit>
+            <trans-unit id="Is4sEt6">
+                <source>label.genealogy_history_kind_note</source>
+                <target>Jegyzetek</target>
+            </trans-unit>
+            <trans-unit id="kTEo5_a">
+                <source>label.genealogy_history_kind_other_name</source>
+                <target>Más név</target>
+            </trans-unit>
+            <trans-unit id="SuMBUCG">
+                <source>label.genealogy_history_kind_parents</source>
+                <target>Szülők</target>
+            </trans-unit>
+            <trans-unit id="5n5lXmv">
+                <source>label.genealogy_history_kind_record</source>
+                <target>Adatlap</target>
+            </trans-unit>
+            <trans-unit id="73y7WC1">
+                <source>label.genealogy_history_kind_source</source>
+                <target>Forrás</target>
+            </trans-unit>
+            <trans-unit id="kYnGT3c">
+                <source>label.genealogy_history_kind_spouses</source>
+                <target>Pár</target>
+            </trans-unit>
+            <trans-unit id="0Y.Aass">
+                <source>label.genealogy_history_kind_transcription</source>
+                <target>Dokumentum átirata</target>
+            </trans-unit>
+            <trans-unit id="fuXMW9V">
+                <source>label.genealogy_history_kind_union</source>
+                <target>Párkapcsolat</target>
+            </trans-unit>
+            <trans-unit id="5mBjm_3">
+                <source>label.genealogy_history_media_added</source>
+                <target>{1}Egy fénykép vagy dokumentum hozzáadva|]1,Inf[%count% fénykép és dokumentum hozzáadva</target>
+            </trans-unit>
+            <trans-unit id="oDLGptC">
+                <source>label.genealogy_history_people_added</source>
+                <target>{1}Egy személy hozzáadva|]1,Inf[%count% személy hozzáadva</target>
+            </trans-unit>
+            <trans-unit id="6xoG7tW">
+                <source>label.genealogy_history_people_changed</source>
+                <target>{1}Egy adatlap kiegészítve vagy javítva|]1,Inf[%count% adatlap kiegészítve vagy javítva</target>
+            </trans-unit>
+            <trans-unit id="4E4YxKv">
+                <source>label.genealogy_history_people_removed</source>
+                <target>{1}Egy személy eltávolítva|]1,Inf[%count% személy eltávolítva</target>
+            </trans-unit>
+            <trans-unit id="jWYhcTT">
+                <source>label.genealogy_homonyms</source>
+                <target>Azonos nevű személyek</target>
+            </trans-unit>
+            <trans-unit id="gq7HGLp">
+                <source>label.genealogy_homonyms_ancestors</source>
+                <target>Azonos első utónév az ősei között</target>
+            </trans-unit>
+            <trans-unit id="zFMcDqQ">
+                <source>label.genealogy_homonyms_names</source>
+                <target>Azonos családnév, egy közös utónév</target>
+            </trans-unit>
+            <trans-unit id="lVCtpfs">
+                <source>label.genealogy_homonyms_none</source>
+                <target>nincs ismert vér szerinti kapcsolat</target>
+            </trans-unit>
+            <trans-unit id="HQEpWlu">
+                <source>label.genealogy_implex_pdf</source>
+                <target>Az ábra megtekintése PDF-ben</target>
+            </trans-unit>
+            <trans-unit id="CAVR9Lr">
+                <source>label.genealogy_implexes</source>
+                <target>Rokonok közötti párkapcsolatok</target>
+            </trans-unit>
+            <trans-unit id="q4NL1yt">
+                <source>label.genealogy_implexes_none</source>
+                <target>A családfán nincs olyan párkapcsolat, amely két, már eleve rokon személyt kötne össze.</target>
+            </trans-unit>
+            <trans-unit id="xnBIqKN">
+                <source>label.genealogy_imported_at</source>
+                <target>Importálva</target>
+            </trans-unit>
+            <trans-unit id="bCMLMtS">
+                <source>label.genealogy_imports</source>
+                <target>Legutóbbi importálások</target>
+            </trans-unit>
+            <trans-unit id="Jg8fMVW">
+                <source>label.genealogy_imports_none</source>
+                <target>Még nincs importált családfa.</target>
+            </trans-unit>
+            <trans-unit id="6Wx_aGx">
+                <source>label.genealogy_invite</source>
+                <target>Meghívás e-mailben</target>
+            </trans-unit>
+            <trans-unit id="6A12eUu">
+                <source>label.genealogy_keep_tie</source>
+                <target>Hozzárendelés megtartása</target>
+            </trans-unit>
+            <trans-unit id="OWgBTM7">
+                <source>label.genealogy_library</source>
+                <target>Dokumentumok</target>
+            </trans-unit>
+            <trans-unit id="zMDnq_z">
+                <source>label.genealogy_life</source>
+                <target>Élete</target>
+            </trans-unit>
+            <trans-unit id=".wC808M">
+                <source>label.genealogy_media</source>
+                <target>Média</target>
+            </trans-unit>
+            <trans-unit id="NILgPFZ">
+                <source>label.genealogy_missing_all</source>
+                <target>Összes generáció</target>
+            </trans-unit>
+            <trans-unit id="paK8T7u">
+                <source>label.genealogy_missing_generation</source>
+                <target>%generation%. generáció</target>
+            </trans-unit>
+            <trans-unit id="uEQqP8b">
+                <source>label.genealogy_missing_none</source>
+                <target>Az őseinél egyetlen irat sem hiányzik.</target>
+            </trans-unit>
+            <trans-unit id="YeIAyUF">
+                <source>label.genealogy_missing_sources</source>
+                <target>Hiányzó források</target>
+            </trans-unit>
+            <trans-unit id="PDWTYph">
+                <source>label.genealogy_missing_tell</source>
+                <target>Van információm</target>
+            </trans-unit>
+            <trans-unit id="8t1LFOe">
+                <source>label.genealogy_missing_unlinked</source>
+                <target>A fiókja még nincs az adatlapjához kapcsolva: az ősei hiányzó iratai akkor jelennek meg, ha ez a kapcsolat létrejött.</target>
+            </trans-unit>
+            <trans-unit id="Wxaijzy">
+                <source>label.genealogy_my_sheet</source>
+                <target>Adatlapom</target>
+            </trans-unit>
+            <trans-unit id="nJS0EvM">
+                <source>label.genealogy_news</source>
+                <target>Újdonságok</target>
+            </trans-unit>
+            <trans-unit id="C11Za62">
+                <source>label.genealogy_news_content</source>
+                <target>Újdonság</target>
+            </trans-unit>
+            <trans-unit id="KhLSEx0">
+                <source>label.genealogy_news_date</source>
+                <target>Dátum</target>
+            </trans-unit>
+            <trans-unit id="HUp61YQ">
+                <source>label.genealogy_news_item</source>
+                <target>Újdonság</target>
+            </trans-unit>
+            <trans-unit id="jzAX1QY">
+                <source>label.genealogy_news_url</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="yjIOTiI">
+                <source>label.genealogy_news_url_help</source>
+                <target>Ahol az újdonság megtekinthető: a webhely egyik oldala (/noms) vagy egy http(s) cím, egyébként hagyja üresen.</target>
+            </trans-unit>
+            <trans-unit id="GqETOW1">
+                <source>label.genealogy_notes</source>
+                <target>Jegyzetek</target>
+            </trans-unit>
+            <trans-unit id="66z1fgk">
+                <source>label.genealogy_other_name</source>
+                <target>%kind%: %name%</target>
+            </trans-unit>
+            <trans-unit id="_wQryDW">
+                <source>label.genealogy_other_sources</source>
+                <target>További források</target>
+            </trans-unit>
+            <trans-unit id="weRqyKJ">
+                <source>label.genealogy_parents</source>
+                <target>Szülők</target>
+            </trans-unit>
+            <trans-unit id="yOYMgBo">
+                <source>label.genealogy_people</source>
+                <target>Személyek</target>
+            </trans-unit>
+            <trans-unit id="GtsjKSE">
+                <source>label.genealogy_place_events</source>
+                <target>%count% esemény</target>
+            </trans-unit>
+            <trans-unit id="mMEK4ts">
+                <source>label.genealogy_places</source>
+                <target>Helyek</target>
+            </trans-unit>
+            <trans-unit id="M0v4KV3">
+                <source>label.genealogy_places_all</source>
+                <target>Összes helyszín</target>
+            </trans-unit>
+            <trans-unit id="mFpKXv2">
+                <source>label.genealogy_prepare_all</source>
+                <target>Teljes előkészítés újra</target>
+            </trans-unit>
+            <trans-unit id="nfqT4gJ">
+                <source>label.genealogy_prepare_asked</source>
+                <target>Előkészítés kérve</target>
+            </trans-unit>
+            <trans-unit id="y8djPr7">
+                <source>label.genealogy_report_person</source>
+                <target>A családfán szereplő személy adatlapja</target>
+            </trans-unit>
+            <trans-unit id="OAQU8kd">
+                <source>label.genealogy_same_day</source>
+                <target>Ugyanazon a napon: %day%</target>
+            </trans-unit>
+            <trans-unit id="t6STRX0">
+                <source>label.genealogy_search</source>
+                <target>Keresés</target>
+            </trans-unit>
+            <trans-unit id="tFFQ.Aj">
+                <source>label.genealogy_search_all</source>
+                <target>Összes találat megtekintése</target>
+            </trans-unit>
+            <trans-unit id="6_3yPN2">
+                <source>label.genealogy_search_found</source>
+                <target>Talált személyek (%count%)</target>
+            </trans-unit>
+            <trans-unit id="4SZw8o.">
+                <source>label.genealogy_search_help</source>
+                <target>Családnév, utónév vagy azonosító</target>
+            </trans-unit>
+            <trans-unit id="DJ7MKLp">
+                <source>label.genealogy_search_more</source>
+                <target>Csak az első %count% személy látható: szűkítse a keresést.</target>
+            </trans-unit>
+            <trans-unit id="yfxsjJf">
+                <source>label.genealogy_search_none</source>
+                <target>A keresésnek senki sem felel meg.</target>
+            </trans-unit>
+            <trans-unit id="rzLZyQp">
+                <source>label.genealogy_see_act</source>
+                <target>Irat megtekintése</target>
+            </trans-unit>
+            <trans-unit id="4X90AV4">
+                <source>label.genealogy_siblings</source>
+                <target>Testvérek</target>
+            </trans-unit>
+            <trans-unit id="1_vy0rb">
+                <source>label.genealogy_sources</source>
+                <target>Források</target>
+            </trans-unit>
+            <trans-unit id="0FfLRtr">
+                <source>label.genealogy_statistics</source>
+                <target>Statisztikák</target>
+            </trans-unit>
+            <trans-unit id="T153KbE">
+                <source>label.genealogy_stories</source>
+                <target>Történetek</target>
+            </trans-unit>
+            <trans-unit id="uPg5Bsk">
+                <source>label.genealogy_surnames</source>
+                <target>Családnevek</target>
+            </trans-unit>
+            <trans-unit id="4t7pFkv">
+                <source>label.genealogy_surnames_all</source>
+                <target>Összes családnév</target>
+            </trans-unit>
+            <trans-unit id="8H_3NQ1">
+                <source>label.genealogy_this_is_me</source>
+                <target>Hozzárendelés ehhez a személyhez</target>
+            </trans-unit>
+            <trans-unit id="eVf14WB">
+                <source>label.genealogy_tied_to</source>
+                <target>A fiókja a következő adatlaphoz van rendelve: %name%.</target>
+            </trans-unit>
+            <trans-unit id="kmwVssA">
+                <source>label.genealogy_ties</source>
+                <target>További kapcsolatok</target>
+            </trans-unit>
+            <trans-unit id="gJoxh.l">
+                <source>label.genealogy_today</source>
+                <target>Ma a családban</target>
+            </trans-unit>
+            <trans-unit id="z0un4OA">
+                <source>label.genealogy_transcribed</source>
+                <target>átírva</target>
+            </trans-unit>
+            <trans-unit id="zfZ9gWs">
+                <source>label.genealogy_transcription</source>
+                <target>Átirat</target>
+            </trans-unit>
+            <trans-unit id="pz2D4tK">
+                <source>label.genealogy_tree3d</source>
+                <target>3D családfa</target>
+            </trans-unit>
+            <trans-unit id="hdOI.xz">
+                <source>label.genealogy_tree3d_branch</source>
+                <target>%name% ága</target>
+            </trans-unit>
+            <trans-unit id="WAIzTFw">
+                <source>label.genealogy_tree3d_branches</source>
+                <target>Ágak</target>
+            </trans-unit>
+            <trans-unit id="KqncXmU">
+                <source>label.genealogy_tree3d_center</source>
+                <target>A családfa középpontjába helyezés</target>
+            </trans-unit>
+            <trans-unit id="chK6ZdF">
+                <source>label.genealogy_tree3d_children</source>
+                <target>Gyermekek</target>
+            </trans-unit>
+            <trans-unit id="DgCRsoJ">
+                <source>label.genealogy_tree3d_close_family</source>
+                <target>Közeli család (szülők, nagyszülők, nagybácsik, unokatestvérek)</target>
+            </trans-unit>
+            <trans-unit id="43S.gnb">
+                <source>label.genealogy_tree3d_colour</source>
+                <target>Színek</target>
+            </trans-unit>
+            <trans-unit id="8ixDyHR">
+                <source>label.genealogy_tree3d_colour_branch</source>
+                <target>Színezés ágak szerint</target>
+            </trans-unit>
+            <trans-unit id="qOtISVd">
+                <source>label.genealogy_tree3d_colour_sex</source>
+                <target>Színezés nemek szerint</target>
+            </trans-unit>
+            <trans-unit id="xu.ikJH">
+                <source>label.genealogy_tree3d_down</source>
+                <target>Le</target>
+            </trans-unit>
+            <trans-unit id="Tr99.9e">
+                <source>label.genealogy_tree3d_failed</source>
+                <target>A családfát nem sikerült betölteni.</target>
+            </trans-unit>
+            <trans-unit id="06jmUZi">
+                <source>label.genealogy_tree3d_fullscreen</source>
+                <target>Teljes képernyő</target>
+            </trans-unit>
+            <trans-unit id="_c8C3Ia">
+                <source>label.genealogy_tree3d_help</source>
+                <target>Az ősök felül, kúp alakban, a leszármazottak alul, szintenként egy generáció; a férfiak kockák, a nők gömbök. Húzással forgathat, az egér görgőjével nagyíthat, a nyilakkal vagy a jobb gombbal húzva mozoghat; egy személyre kattintva az adatlapja nyílik meg, egy ágra kattintva az ág kiemelhető.</target>
+            </trans-unit>
+            <trans-unit id="xkl5SfG">
+                <source>label.genealogy_tree3d_home</source>
+                <target>Vissza a kiindulóponthoz</target>
+            </trans-unit>
+            <trans-unit id="o6nOGGf">
+                <source>label.genealogy_tree3d_left</source>
+                <target>Balra</target>
+            </trans-unit>
+            <trans-unit id="BEYjLYw">
+                <source>label.genealogy_tree3d_loading</source>
+                <target>Családfa betöltése…</target>
+            </trans-unit>
+            <trans-unit id="btc3jie">
+                <source>label.genealogy_tree3d_move</source>
+                <target>Nézet mozgatása</target>
+            </trans-unit>
+            <trans-unit id="SZ.34q.">
+                <source>label.genealogy_tree3d_of</source>
+                <target>%name% 3D családfája</target>
+            </trans-unit>
+            <trans-unit id="Z6hRz7T">
+                <source>label.genealogy_tree3d_open</source>
+                <target>3D családfa</target>
+            </trans-unit>
+            <trans-unit id="u26r2CT">
+                <source>label.genealogy_tree3d_overview</source>
+                <target>Áttekintés</target>
+            </trans-unit>
+            <trans-unit id="NMwntNA">
+                <source>label.genealogy_tree3d_parents</source>
+                <target>Szülők</target>
+            </trans-unit>
+            <trans-unit id="COAAb_g">
+                <source>label.genealogy_tree3d_right</source>
+                <target>Jobbra</target>
+            </trans-unit>
+            <trans-unit id="YVlHNb8">
+                <source>label.genealogy_tree3d_search</source>
+                <target>Személy keresése</target>
+            </trans-unit>
+            <trans-unit id="sNTu9AW">
+                <source>label.genealogy_tree3d_shut</source>
+                <target>Bezárás</target>
+            </trans-unit>
+            <trans-unit id="lZXD.lu">
+                <source>label.genealogy_tree3d_spouses</source>
+                <target>Partnerek</target>
+            </trans-unit>
+            <trans-unit id="euVsLc_">
+                <source>label.genealogy_tree3d_unrelated</source>
+                <target>Nincs rokoni kapcsolat</target>
+            </trans-unit>
+            <trans-unit id="2NQMOhs">
+                <source>label.genealogy_tree3d_up</source>
+                <target>Fel</target>
+            </trans-unit>
+            <trans-unit id="T6KaMaF">
+                <source>label.genealogy_tree3d_view</source>
+                <target>Nézet</target>
+            </trans-unit>
+            <trans-unit id="x1VJpRC">
+                <source>label.genealogy_tree3d_view_all</source>
+                <target>Az egész család</target>
+            </trans-unit>
+            <trans-unit id="glRACaW">
+                <source>label.genealogy_tree3d_view_lineage</source>
+                <target>Ősök és leszármazottak</target>
+            </trans-unit>
+            <trans-unit id="tch9D_b">
+                <source>label.genealogy_tree3d_windowed</source>
+                <target>Kilépés a teljes képernyőből</target>
+            </trans-unit>
+            <trans-unit id="1HLynuT">
+                <source>label.genealogy_tree_chart</source>
+                <target>Az Ön körüli családfa</target>
+            </trans-unit>
+            <trans-unit id="Olv6xQ2">
+                <source>label.genealogy_tree_chart_help</source>
+                <target>Nagyítson az egér görgőjével, két ujjal vagy a gombokkal, majd húzza el a családfát. Egy személyre kattintva ő kerül a családfa középpontjába.</target>
+            </trans-unit>
+            <trans-unit id="U6pRAWb">
+                <source>label.genealogy_tree_checks</source>
+                <target>A családfa ellenőrzése</target>
+            </trans-unit>
+            <trans-unit id="SgOAfYd">
+                <source>label.genealogy_tree_open</source>
+                <target>Interaktív családfa</target>
+            </trans-unit>
+            <trans-unit id="wgtnzxi">
+                <source>label.genealogy_tree_open_sheet</source>
+                <target>Adatlap megtekintése</target>
+            </trans-unit>
+            <trans-unit id="f2m9vyC">
+                <source>label.genealogy_tree_whole</source>
+                <target>Teljes családfa</target>
+            </trans-unit>
+            <trans-unit id="e61hKcD">
+                <source>label.genealogy_unfound_record</source>
+                <target>Nem található irat</target>
+            </trans-unit>
+            <trans-unit id="TiCTQeZ">
+                <source>label.genealogy_unfound_record_date</source>
+                <target>Megjelölve</target>
+            </trans-unit>
+            <trans-unit id="BYWqHZ3">
+                <source>label.genealogy_unfound_record_note</source>
+                <target>Megjegyzés</target>
+            </trans-unit>
+            <trans-unit id="xhMbcxl">
+                <source>label.genealogy_unfound_record_note_help</source>
+                <target>Ahol már keresték, hogy ne kelljen kétszer keresni.</target>
+            </trans-unit>
+            <trans-unit id="t7yPvm4">
+                <source>label.genealogy_unfound_records</source>
+                <target>Nem található iratok</target>
+            </trans-unit>
+            <trans-unit id="zW_j3nY">
+                <source>label.genealogy_union</source>
+                <target>Párkapcsolat, partnere:</target>
+            </trans-unit>
+            <trans-unit id="ukLEguL">
+                <source>label.genealogy_unlinked</source>
+                <target>Nem találja magát? Írjon a webhely adminisztrátorának, aki felveszi Önt a családfára.</target>
+            </trans-unit>
+            <trans-unit id="EztJFQV">
+                <source>label.genealogy_unlinked_contact</source>
+                <target>Írás az adminisztrátornak</target>
+            </trans-unit>
+            <trans-unit id="wMdmzAG">
+                <source>label.genealogy_wheel</source>
+                <target>Kör alakú ősfa</target>
+            </trans-unit>
+            <trans-unit id="65.CTtl">
+                <source>label.genealogy_wheel_help</source>
+                <target>Nagyítson az egér görgőjével, két ujjal vagy a gombokkal, majd húzza el a körábrát. Egy ősre kattintva a saját körábrája nyílik meg, egy zöld pipára kattintva az irat.</target>
+            </trans-unit>
+            <trans-unit id="ITPDM05">
+                <source>label.genealogy_wheel_in</source>
+                <target>Nagyítás</target>
+            </trans-unit>
+            <trans-unit id="wxd6X9T">
+                <source>label.genealogy_wheel_open</source>
+                <target>Interaktív körábra</target>
+            </trans-unit>
+            <trans-unit id="UYExaBz">
+                <source>label.genealogy_wheel_out</source>
+                <target>Kicsinyítés</target>
+            </trans-unit>
+            <trans-unit id="p3IX6TD">
+                <source>label.genealogy_wheel_whole</source>
+                <target>Teljes körábra</target>
+            </trans-unit>
+            <trans-unit id="3zhBWif">
+                <source>label.genealogy_who_am_i_help</source>
+                <target>Keresse meg magát a családfán: ezután itt jelenik meg a családja, a dokumentumai és a családfája.</target>
+            </trans-unit>
+            <trans-unit id=".EDlFTX">
+                <source>label.genealogy_years_ago</source>
+                <target>{1}egy éve|]1,Inf[%count% éve</target>
+            </trans-unit>
+            <trans-unit id="Ci91vKe">
+                <source>label.guided_project_genealogy_account</source>
+                <target>Fiók hozzákapcsolása az adatlaphoz</target>
+            </trans-unit>
+            <trans-unit id="iZAJfIF">
+                <source>label.guided_project_genealogy_fact</source>
+                <target>Érdekesség írása</target>
+            </trans-unit>
+            <trans-unit id="fPHbu0i">
+                <source>label.guided_project_genealogy_gedcom</source>
+                <target>Családfa importálása</target>
+            </trans-unit>
+            <trans-unit id="ukHQsEt">
+                <source>label.guided_project_genealogy_invite</source>
+                <target>Hozzátartozó meghívása</target>
+            </trans-unit>
+            <trans-unit id="XgZ.Py3">
+                <source>label.guided_project_genealogy_news</source>
+                <target>Újdonság bejelentése</target>
+            </trans-unit>
+            <trans-unit id="TMNHAmy">
+                <source>label.guided_project_genealogy_prepare</source>
+                <target>Teljes előkészítés újra egy frissítés után</target>
+            </trans-unit>
+            <trans-unit id="46cDJx2">
+                <source>label.guided_project_genealogy_tree_checks</source>
+                <target>Családfa ellenőrzése</target>
+            </trans-unit>
+            <trans-unit id="NGA_E5X">
+                <source>label.guided_step_genealogy_account_open</source>
+                <target>Új kapcsolat</target>
+            </trans-unit>
+            <trans-unit id="jwsXN92">
+                <source>label.guided_step_genealogy_account_person</source>
+                <target>Személy</target>
+            </trans-unit>
+            <trans-unit id="3EdQK28">
+                <source>label.guided_step_genealogy_account_save</source>
+                <target>Mentés</target>
+            </trans-unit>
+            <trans-unit id="BEHzSdB">
+                <source>label.guided_step_genealogy_account_user</source>
+                <target>Fiók</target>
+            </trans-unit>
+            <trans-unit id="reSacdz">
+                <source>label.guided_step_genealogy_fact_content</source>
+                <target>Az érdekesség</target>
+            </trans-unit>
+            <trans-unit id="cbgUlmG">
+                <source>label.guided_step_genealogy_fact_hidden</source>
+                <target>Elrejtés</target>
+            </trans-unit>
+            <trans-unit id="U4Qf1ps">
+                <source>label.guided_step_genealogy_fact_open</source>
+                <target>Új érdekesség</target>
+            </trans-unit>
+            <trans-unit id="SiKO4oc">
+                <source>label.guided_step_genealogy_fact_person</source>
+                <target>Személy</target>
+            </trans-unit>
+            <trans-unit id="R.BPS9H">
+                <source>label.guided_step_genealogy_fact_save</source>
+                <target>Mentés</target>
+            </trans-unit>
+            <trans-unit id="CQI3C1q">
+                <source>label.guided_step_genealogy_fact_xref</source>
+                <target>A személy adatlapja</target>
+            </trans-unit>
+            <trans-unit id="Mibi92L">
+                <source>label.guided_step_genealogy_gedcom_done</source>
+                <target>Kész</target>
+            </trans-unit>
+            <trans-unit id="LrCQY91">
+                <source>label.guided_step_genealogy_gedcom_file</source>
+                <target>Fájl</target>
+            </trans-unit>
+            <trans-unit id="Ec4bznH">
+                <source>label.guided_step_genealogy_gedcom_import</source>
+                <target>Importálás</target>
+            </trans-unit>
+            <trans-unit id="qtMcT4y">
+                <source>label.guided_step_genealogy_gedcom_open</source>
+                <target>A családfa képernyője</target>
+            </trans-unit>
+            <trans-unit id="iGFIAsw">
+                <source>label.guided_step_genealogy_invite_done</source>
+                <target>Elküldve</target>
+            </trans-unit>
+            <trans-unit id="8mYpbqN">
+                <source>label.guided_step_genealogy_invite_email</source>
+                <target>E-mail-cím</target>
+            </trans-unit>
+            <trans-unit id="GRjkTRq">
+                <source>label.guided_step_genealogy_invite_open</source>
+                <target>Meghívók</target>
+            </trans-unit>
+            <trans-unit id="S.LygT0">
+                <source>label.guided_step_genealogy_invite_sheet</source>
+                <target>A hozzátartozó adatlapja</target>
+            </trans-unit>
+            <trans-unit id="QGArRlL">
+                <source>label.guided_step_genealogy_news_content</source>
+                <target>Az újdonság</target>
+            </trans-unit>
+            <trans-unit id="n92yOpZ">
+                <source>label.guided_step_genealogy_news_open</source>
+                <target>Új újdonság</target>
+            </trans-unit>
+            <trans-unit id="Pl4Ob3.">
+                <source>label.guided_step_genealogy_news_save</source>
+                <target>Mentés</target>
+            </trans-unit>
+            <trans-unit id="qb2Oeil">
+                <source>label.guided_step_genealogy_news_url</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="DwXEgaf">
+                <source>label.guided_step_genealogy_prepare_done</source>
+                <target>Kész</target>
+            </trans-unit>
+            <trans-unit id="pWUR_a3">
+                <source>label.guided_step_genealogy_prepare_open</source>
+                <target>Vezérlőpult</target>
+            </trans-unit>
+            <trans-unit id="_mKgOsJ">
+                <source>label.guided_step_genealogy_prepare_run</source>
+                <target>Teljes előkészítés újra</target>
+            </trans-unit>
+            <trans-unit id="0Y.AD7n">
+                <source>label.guided_step_genealogy_tree_checks_dates</source>
+                <target>Dátumok feljegyzése</target>
+            </trans-unit>
+            <trans-unit id="BNzrGDf">
+                <source>label.guided_step_genealogy_tree_checks_done</source>
+                <target>Kész</target>
+            </trans-unit>
+            <trans-unit id="DfPD5br">
+                <source>label.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Döntés a kétszer szereplő személyekről</target>
+            </trans-unit>
+            <trans-unit id="jh9dt9Z">
+                <source>label.guided_step_genealogy_tree_checks_open</source>
+                <target>Ellenőrzések megnyitása</target>
+            </trans-unit>
+            <trans-unit id="Du_M_yq">
+                <source>label.info_genealogy_accounts</source>
+                <target>Kapcsolja egy jóváhagyott tag fiókját a családfán szereplő adatlapjához: az „Adatlapom” blokk ezután a saját adatlapjára vezeti. A kapcsolat az importálások között megmarad, és a fiókkal együtt szűnik meg.</target>
+            </trans-unit>
+            <trans-unit id="y9usSsW">
+                <source>label.info_genealogy_checks</source>
+                <target>Ezeket a személyeket egy importálás során bizonytalanul párosította a rendszer. Jelezze, hogy ugyanarról a személyről vagy két személyről van-e szó: az állandó azonosító, a hozzákapcsolt fiók és az előzmények a válaszát követik.</target>
+            </trans-unit>
+            <trans-unit id="Ru8_n5o">
+                <source>label.info_genealogy_date_issues</source>
+                <target>Ezek a dátumok nem lehetnek helyesek. Javítsa őket a családfakutató programjában, majd töltse fel újra a GEDCOM-fájlt.</target>
+            </trans-unit>
+            <trans-unit id="vMPPZiF">
+                <source>label.info_genealogy_duplicates</source>
+                <target>Azonos név, összeegyeztethető nem, közeli évszámok. Jelezze, hogy ugyanarról a személyről van-e szó, akit a családfakutató programjában kell összevonni, vagy két személyről, akiket a rendszer többé nem ajánl fel.</target>
+            </trans-unit>
+            <trans-unit id="fKerM00">
+                <source>label.info_genealogy_facts</source>
+                <target>A családfán szereplő személyek érdekességei és történetei, akár itt írták őket, akár egy-egy importálás találta (nagyon rövid élet, ismeretlen apa, ikrek, százéves...): az adatlapjukon jelennek meg. Rejtse el azt a talált érdekességet, amelyet nem érdemes elmesélni.</target>
+            </trans-unit>
+            <trans-unit id="vV9ypzW">
+                <source>label.info_genealogy_gedcom</source>
+                <target>Töltse fel a családfakutató programjából exportált GEDCOM-fájlt: ez lesz a webhely családfája, és a fájlban már nem szereplő személyek törlődnek. A családfa a programban módosítható, itt soha. A GEDZIP formátumú .zip a médiafájljait is magával hozza; az FTP-n a private/medias/genealogy/inbox mappába feltöltött fájl negyedórán belül magától importálódik. Az importálások között minden személy megtartja az állandó azonosítóját; a bizonytalan párosítások az ellenőrizendők listájára kerülnek.</target>
+            </trans-unit>
+            <trans-unit id="VkWnSUZ">
+                <source>label.info_genealogy_news</source>
+                <target>A családfakutatással kapcsolatos bejelentései, mindegyik egy dátummal ellátott sor: az előzmények oldala ezeket az importálások által hozzáadott, módosított vagy eltávolított elemek közé sorolja be.</target>
+            </trans-unit>
+            <trans-unit id="VM1wQTW">
+                <source>label.info_genealogy_tree_checks</source>
+                <target>A talán kétszer szereplő személyek, akiket az egyes importálások találnak, és a családfa lehetetlen dátumai, amelyeket a családfakutató programban kell kijavítani.</target>
+            </trans-unit>
+            <trans-unit id="0z7LYEW">
+                <source>label.info_genealogy_unfound_records</source>
+                <target>A hiába keresett iratok, amelyeket a hiányzó források már nem kérnek; egy jelölés törlése után a rendszer újra kéri az iratot.</target>
+            </trans-unit>
+            <trans-unit id="9pAPWd_">
+                <source>life.child_f</source>
+                <target>– lánya:</target>
+            </trans-unit>
+            <trans-unit id="5a.XFFe">
+                <source>life.child_m</source>
+                <target>– fia:</target>
+            </trans-unit>
+            <trans-unit id="pRnLawz">
+                <source>life.child_u</source>
+                <target>– gyermeke:</target>
+            </trans-unit>
+            <trans-unit id=".XlJTxL">
+                <source>life.father</source>
+                <target>– apja:</target>
+            </trans-unit>
+            <trans-unit id="ABdLIDM">
+                <source>life.mother</source>
+                <target>– anyja:</target>
+            </trans-unit>
+            <trans-unit id="4UxZ4gP">
+                <source>life.spouse_f</source>
+                <target>– partnere:</target>
+            </trans-unit>
+            <trans-unit id="GdrjyzT">
+                <source>life.spouse_m</source>
+                <target>– partnere:</target>
+            </trans-unit>
+            <trans-unit id="YROXmzh">
+                <source>life.spouse_u</source>
+                <target>– partnere:</target>
+            </trans-unit>
+            <trans-unit id="3vAuulC">
+                <source>life.with</source>
+                <target>– partnere:</target>
+            </trans-unit>
+            <trans-unit id="4gIw4o3">
+                <source>missing_source.birth</source>
+                <target>%name% születése</target>
+            </trans-unit>
+            <trans-unit id="67AvX74">
+                <source>missing_source.death</source>
+                <target>%name% halála</target>
+            </trans-unit>
+            <trans-unit id="ojfP2UX">
+                <source>missing_source.kind_birth</source>
+                <target>Születés</target>
+            </trans-unit>
+            <trans-unit id="0S.kOmd">
+                <source>missing_source.kind_death</source>
+                <target>Elhalálozás</target>
+            </trans-unit>
+            <trans-unit id="v9ssie9">
+                <source>missing_source.kind_marriage</source>
+                <target>Házasságkötés</target>
+            </trans-unit>
+            <trans-unit id="EsCLRYX">
+                <source>missing_source.marriage</source>
+                <target>%name% házasságkötése</target>
+            </trans-unit>
+            <trans-unit id="KNZ8URM">
+                <source>name_type.aka</source>
+                <target>Más néven</target>
+            </trans-unit>
+            <trans-unit id="Nv9aYnz">
+                <source>name_type.birth</source>
+                <target>Születési név</target>
+            </trans-unit>
+            <trans-unit id="LIKmVxI">
+                <source>name_type.immigrant</source>
+                <target>Bevándorláskor felvett név</target>
+            </trans-unit>
+            <trans-unit id="_Wzy10C">
+                <source>name_type.maiden</source>
+                <target>Leánykori név</target>
+            </trans-unit>
+            <trans-unit id="WGd4TlM">
+                <source>name_type.married</source>
+                <target>Házassági név</target>
+            </trans-unit>
+            <trans-unit id="wHhS.b0">
+                <source>name_type.nickname</source>
+                <target>Becenév</target>
+            </trans-unit>
+            <trans-unit id="MiIyYgq">
+                <source>name_type.other</source>
+                <target>Más név</target>
+            </trans-unit>
+            <trans-unit id="13Wes9C">
+                <source>name_type.professional</source>
+                <target>Szakmai név</target>
+            </trans-unit>
+            <trans-unit id="fDzDWAm">
+                <source>name_type.usual</source>
+                <target>Használt utónév</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

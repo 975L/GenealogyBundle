@@ -1,0 +1,2607 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hr" datatype="plaintext" original="genealogy.en.xlf">
+        <body>
+            <trans-unit id="hRbC3G6">
+                <source>chart.ancestor_map_intro</source>
+                <target>Mjesta rođenja predaka osobe %name%, na karti pa naraštaj po naraštaj.</target>
+            </trans-unit>
+            <trans-unit id="qRj50e.">
+                <source>chart.ancestor_map_open</source>
+                <target>Karta predaka</target>
+            </trans-unit>
+            <trans-unit id="I7VnkrX">
+                <source>chart.ancestor_map_places</source>
+                <target>Mjesta rođenja</target>
+            </trans-unit>
+            <trans-unit id="UBfqi5H">
+                <source>chart.ancestor_map_point</source>
+                <target>Broj predaka: %count%, naraštaji: %generations%</target>
+            </trans-unit>
+            <trans-unit id="erzg0gt">
+                <source>chart.ancestor_map_title</source>
+                <target>Mjesta predaka osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="spkrJPc">
+                <source>chart.ancestor_map_unknown</source>
+                <target>mjesto nepoznato</target>
+            </trans-unit>
+            <trans-unit id="yHGNNm6">
+                <source>chart.changes_help_1</source>
+                <target>Promijenili su se samo listovi označeni crvenom bojom i oni slijede ovaj plan. Ispišite ih u stvarnoj veličini (100 %, bez opcije „prilagodi stranici”).</target>
+            </trans-unit>
+            <trans-unit id="rcixCvu">
+                <source>chart.changes_help_2</source>
+                <target>Svaki list odrežite duž pune crte, a zatim ga stavite na mjesto starog. Na već sastavljenom krugu odrežite i</target>
+            </trans-unit>
+            <trans-unit id="Tst.uW8">
+                <source>chart.changes_help_3</source>
+                <target>sive trake te novi list zalijepite preko starog tako da se crtež poklopi.</target>
+            </trans-unit>
+            <trans-unit id="i6jI7cY">
+                <source>chart.changes_title</source>
+                <target>Listovi za ponovni ispis: %count%</target>
+            </trans-unit>
+            <trans-unit id=".OlrQHo">
+                <source>chart.cover_sheet</source>
+                <target>Naslovni list</target>
+            </trans-unit>
+            <trans-unit id="mDVHQZ9">
+                <source>chart.documents_online</source>
+                <target>Za pregled</target>
+            </trans-unit>
+            <trans-unit id="K66WR0V">
+                <source>chart.documents_pdf</source>
+                <target>PDF za preuzimanje</target>
+            </trans-unit>
+            <trans-unit id="WfxAJ.L">
+                <source>chart.download_all</source>
+                <target>Preuzmi sve PDF datoteke</target>
+            </trans-unit>
+            <trans-unit id="N3KWdbX">
+                <source>chart.drawing_progress</source>
+                <target>Priprema PDF datoteka</target>
+            </trans-unit>
+            <trans-unit id="y1rcWw7">
+                <source>chart.file_ancestors</source>
+                <target>Preci</target>
+            </trans-unit>
+            <trans-unit id="r0v5sSx">
+                <source>chart.file_cover_sheet</source>
+                <target>Naslovni list</target>
+            </trans-unit>
+            <trans-unit id="Jv3tuAO">
+                <source>chart.file_descendants</source>
+                <target>Potomci</target>
+            </trans-unit>
+            <trans-unit id="mwaDroA">
+                <source>chart.file_documents</source>
+                <target>Dokumenti</target>
+            </trans-unit>
+            <trans-unit id="1VOPUYH">
+                <source>chart.file_hourglass</source>
+                <target>Pješčani sat</target>
+            </trans-unit>
+            <trans-unit id="2I03peX">
+                <source>chart.file_implex</source>
+                <target>Impleks</target>
+            </trans-unit>
+            <trans-unit id=".OvUjaq">
+                <source>chart.file_implexes</source>
+                <target>Impleksi</target>
+            </trans-unit>
+            <trans-unit id="TsvKVeU">
+                <source>chart.file_wheel</source>
+                <target>Krug</target>
+            </trans-unit>
+            <trans-unit id="Z2hUF5E">
+                <source>chart.footer</source>
+                <target>%name% · stranica %page% / %pages% · izrađeno %date% · %site%</target>
+            </trans-unit>
+            <trans-unit id="vyNVKc1">
+                <source>chart.footer_zone</source>
+                <target>vrijeme: %city%</target>
+            </trans-unit>
+            <trans-unit id="RHv9Cz4">
+                <source>chart.footer_zone_vowel</source>
+                <target>vrijeme: %city%</target>
+            </trans-unit>
+            <trans-unit id=".S.N4.m">
+                <source>chart.glue_under</source>
+                <target>ljepilo – ispod lista %sheet%</target>
+            </trans-unit>
+            <trans-unit id="lMiJAZM">
+                <source>chart.implex_birth_f</source>
+                <target>Rođenje: %name%, kći roditelja %father% i %mother%</target>
+            </trans-unit>
+            <trans-unit id="X6T6_jV">
+                <source>chart.implex_birth_m</source>
+                <target>Rođenje: %name%, sin roditelja %father% i %mother%</target>
+            </trans-unit>
+            <trans-unit id="QR2g7FQ">
+                <source>chart.implex_birth_u</source>
+                <target>Rođenje: %name%, dijete roditelja %father% i %mother%</target>
+            </trans-unit>
+            <trans-unit id="9.UllYd">
+                <source>chart.implex_marriage</source>
+                <target>Vjenčanje: %husband% i %wife%</target>
+            </trans-unit>
+            <trans-unit id="c9r03q1">
+                <source>chart.implex_no_record</source>
+                <target>zapis tek treba pronaći</target>
+            </trans-unit>
+            <trans-unit id="d2w0bVR">
+                <source>chart.implex_proofs</source>
+                <target>Veze, zapis po zapis</target>
+            </trans-unit>
+            <trans-unit id="OsKN3wd">
+                <source>chart.implexes_births</source>
+                <target>Rođenja</target>
+            </trans-unit>
+            <trans-unit id="wrA.Z6w">
+                <source>chart.implexes_child</source>
+                <target>Njihovo dijete u naraštaju %generation%:</target>
+            </trans-unit>
+            <trans-unit id="cOVSjFh">
+                <source>chart.implexes_common</source>
+                <target>Zajednički predak|Zajednički preci|Zajednički preci</target>
+            </trans-unit>
+            <trans-unit id="kW3hxx9">
+                <source>chart.implexes_completeness</source>
+                <target>Potpunost</target>
+            </trans-unit>
+            <trans-unit id="syXU7PG">
+                <source>chart.implexes_distinct</source>
+                <target>Različiti</target>
+            </trans-unit>
+            <trans-unit id="Za.4U.I">
+                <source>chart.implexes_generations</source>
+                <target>Što je pronađeno, naraštaj po naraštaj</target>
+            </trans-unit>
+            <trans-unit id="yAeCb6x">
+                <source>chart.implexes_intro</source>
+                <target>Svatko ima 2 roditelja, 4 djeda i bake, 8 pradjedova i prabaka i tako dalje. Kada su dva pretka osobe %name% koji su već bili u srodstvu dobila dijete, njihovi se zajednički preci u stablu broje više puta: to je gubitak predaka (impleks), koji usporava rast stvarnog broja predaka.</target>
+            </trans-unit>
+            <trans-unit id="B1opYFT">
+                <source>chart.implexes_legend_distinct</source>
+                <target>Različiti preci</target>
+            </trans-unit>
+            <trans-unit id="ZiDINdW">
+                <source>chart.implexes_legend_known</source>
+                <target>Poznata mjesta u stablu</target>
+            </trans-unit>
+            <trans-unit id="gnrs0e_">
+                <source>chart.implexes_legend_possible</source>
+                <target>Preci u potpunom stablu; svaka crta ljestvice deset je puta veća od prethodne</target>
+            </trans-unit>
+            <trans-unit id="csrYZ5G">
+                <source>chart.implexes_legend_rate</source>
+                <target>Stopa gubitka predaka, očitava se na desnoj ljestvici</target>
+            </trans-unit>
+            <trans-unit id="0mSIXrA">
+                <source>chart.implexes_mine</source>
+                <target>Gubitak predaka u mojem stablu</target>
+            </trans-unit>
+            <trans-unit id="jQJE8K8">
+                <source>chart.implexes_none</source>
+                <target>Nijedan par predaka nije prethodno bio u srodstvu.</target>
+            </trans-unit>
+            <trans-unit id="Iax3EIm">
+                <source>chart.implexes_open</source>
+                <target>Impleksi</target>
+            </trans-unit>
+            <trans-unit id="nsPLof9">
+                <source>chart.implexes_other_tie</source>
+                <target>U srodstvu su i preko druge grane:</target>
+            </trans-unit>
+            <trans-unit id="h89BYSS">
+                <source>chart.implexes_possible</source>
+                <target>Mogući</target>
+            </trans-unit>
+            <trans-unit id="cdXilD3">
+                <source>chart.implexes_rate</source>
+                <target>Impleks</target>
+            </trans-unit>
+            <trans-unit id="sk6ac0U">
+                <source>chart.implexes_repeats</source>
+                <target>U stablu se više puta pojavljuje %count% predak.|Zajedno s vlastitim precima, koji se ponavljaju za njima, u stablu se više puta pojavljuju %count% pretka.|Zajedno s vlastitim precima, koji se ponavljaju za njima, u stablu se više puta pojavljuje %count% predaka.</target>
+            </trans-unit>
+            <trans-unit id="JLCu0wK">
+                <source>chart.implexes_summary</source>
+                <target>Različiti preci: %distinct%; poznata mjesta u stablu: %known%; gubitak predaka: %rate% %.</target>
+            </trans-unit>
+            <trans-unit id="e1J92Q0">
+                <source>chart.implexes_title</source>
+                <target>Gubitak predaka u stablu osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="cndO3SC">
+                <source>chart.implexes_unions</source>
+                <target>Parovi u srodstvu (%count%)|Parovi u srodstvu (%count%)|Parovi u srodstvu (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JfV2PGY">
+                <source>chart.implexes_unions_help</source>
+                <target>Svaki gubitak predaka potječe od ovih parova. Zajednički predak nalazi se na vrhu, par na dnu, a svaki se stupac spušta od roditelja prema djetetu.</target>
+            </trans-unit>
+            <trans-unit id="vv_DZk7">
+                <source>chart.kinship_ancestor_f</source>
+                <target>pretkinja u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="ztEEm_J">
+                <source>chart.kinship_ancestor_m</source>
+                <target>predak u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="BFpHXVR">
+                <source>chart.kinship_ancestor_u</source>
+                <target>predak u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="PEAHOi5">
+                <source>chart.kinship_ancestors</source>
+                <target>Zajednički preci</target>
+            </trans-unit>
+            <trans-unit id="fGumqH1">
+                <source>chart.kinship_back</source>
+                <target>Natrag na osobni list: %name%</target>
+            </trans-unit>
+            <trans-unit id="ZfBRfR6">
+                <source>chart.kinship_child_f</source>
+                <target>kći</target>
+            </trans-unit>
+            <trans-unit id="HXMb6DN">
+                <source>chart.kinship_child_m</source>
+                <target>sin</target>
+            </trans-unit>
+            <trans-unit id="L_..F6s">
+                <source>chart.kinship_child_u</source>
+                <target>dijete</target>
+            </trans-unit>
+            <trans-unit id="PPf2zOb">
+                <source>chart.kinship_choose</source>
+                <target>S kim želite provjeriti srodstvo osobe %name%?</target>
+            </trans-unit>
+            <trans-unit id="EkQNm_W">
+                <source>chart.kinship_choose_other</source>
+                <target>Usporedi osobu %name% s nekim drugim</target>
+            </trans-unit>
+            <trans-unit id="lQq_e89">
+                <source>chart.kinship_cousin_1_f</source>
+                <target>sestrična</target>
+            </trans-unit>
+            <trans-unit id="KHO7.ue">
+                <source>chart.kinship_cousin_1_m</source>
+                <target>bratić</target>
+            </trans-unit>
+            <trans-unit id="ezgavmy">
+                <source>chart.kinship_cousin_1_u</source>
+                <target>bratić ili sestrična</target>
+            </trans-unit>
+            <trans-unit id="rckCo57">
+                <source>chart.kinship_cousin_2_f</source>
+                <target>sestrična u drugom koljenu</target>
+            </trans-unit>
+            <trans-unit id="q7lM3km">
+                <source>chart.kinship_cousin_2_m</source>
+                <target>bratić u drugom koljenu</target>
+            </trans-unit>
+            <trans-unit id="fhUijyF">
+                <source>chart.kinship_cousin_2_u</source>
+                <target>bratić ili sestrična u drugom koljenu</target>
+            </trans-unit>
+            <trans-unit id="1Jjnqsr">
+                <source>chart.kinship_cousin_f</source>
+                <target>sestrična u %degree%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="sIjcUKD">
+                <source>chart.kinship_cousin_m</source>
+                <target>bratić u %degree%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="jKrbw12">
+                <source>chart.kinship_cousin_u</source>
+                <target>bratić ili sestrična u %degree%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="j7Hn3hA">
+                <source>chart.kinship_degree</source>
+                <target>Stupanj srodstva prema građanskom pravu: %degree%</target>
+            </trans-unit>
+            <trans-unit id="DAWYL2f">
+                <source>chart.kinship_descendant_f</source>
+                <target>potomkinja u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="anxs8fa">
+                <source>chart.kinship_descendant_m</source>
+                <target>potomak u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="JQilvQS">
+                <source>chart.kinship_descendant_of_sibling_f</source>
+                <target>potomkinja brata ili sestre u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="ANOg_.y">
+                <source>chart.kinship_descendant_of_sibling_m</source>
+                <target>potomak brata ili sestre u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="JpO.eLt">
+                <source>chart.kinship_descendant_of_sibling_u</source>
+                <target>potomak brata ili sestre u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="tr_Kz5m">
+                <source>chart.kinship_descendant_u</source>
+                <target>potomak u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="DvuJe9H">
+                <source>chart.kinship_grand_nephew_f</source>
+                <target>pranećakinja</target>
+            </trans-unit>
+            <trans-unit id="GS0A8Uq">
+                <source>chart.kinship_grand_nephew_m</source>
+                <target>pranećak</target>
+            </trans-unit>
+            <trans-unit id="2z3bG7s">
+                <source>chart.kinship_grand_nephew_u</source>
+                <target>pranećak ili pranećakinja</target>
+            </trans-unit>
+            <trans-unit id="i6b8rku">
+                <source>chart.kinship_grand_uncle_f</source>
+                <target>prateta</target>
+            </trans-unit>
+            <trans-unit id="gp6xTsU">
+                <source>chart.kinship_grand_uncle_m</source>
+                <target>prastric ili praujak</target>
+            </trans-unit>
+            <trans-unit id="Au0ni0y">
+                <source>chart.kinship_grand_uncle_u</source>
+                <target>prastric, praujak ili prateta</target>
+            </trans-unit>
+            <trans-unit id="KjCdryu">
+                <source>chart.kinship_grandchild_f</source>
+                <target>unuka</target>
+            </trans-unit>
+            <trans-unit id="YC_9vul">
+                <source>chart.kinship_grandchild_m</source>
+                <target>unuk</target>
+            </trans-unit>
+            <trans-unit id="lhMzp_R">
+                <source>chart.kinship_grandchild_u</source>
+                <target>unuk ili unuka</target>
+            </trans-unit>
+            <trans-unit id="WLxPE.K">
+                <source>chart.kinship_grandparent_f</source>
+                <target>baka</target>
+            </trans-unit>
+            <trans-unit id="vXNnsdN">
+                <source>chart.kinship_grandparent_m</source>
+                <target>djed</target>
+            </trans-unit>
+            <trans-unit id="AMkm7DW">
+                <source>chart.kinship_grandparent_u</source>
+                <target>djed ili baka</target>
+            </trans-unit>
+            <trans-unit id="iN_kKmI">
+                <source>chart.kinship_great_grand_nephew_f</source>
+                <target>prapranećakinja</target>
+            </trans-unit>
+            <trans-unit id="K9jvwWV">
+                <source>chart.kinship_great_grand_nephew_m</source>
+                <target>prapranećak</target>
+            </trans-unit>
+            <trans-unit id="01ugUVm">
+                <source>chart.kinship_great_grand_nephew_u</source>
+                <target>prapranećak ili prapranećakinja</target>
+            </trans-unit>
+            <trans-unit id="3uUxJPE">
+                <source>chart.kinship_great_grand_uncle_f</source>
+                <target>praprateta</target>
+            </trans-unit>
+            <trans-unit id="WRKS5wf">
+                <source>chart.kinship_great_grand_uncle_m</source>
+                <target>praprastric ili prapraujak</target>
+            </trans-unit>
+            <trans-unit id="7Kq1In4">
+                <source>chart.kinship_great_grand_uncle_u</source>
+                <target>praprastric, prapraujak ili praprateta</target>
+            </trans-unit>
+            <trans-unit id="MyUx7oo">
+                <source>chart.kinship_great_grandchild_f</source>
+                <target>praunuka</target>
+            </trans-unit>
+            <trans-unit id="ZD_BbZu">
+                <source>chart.kinship_great_grandchild_m</source>
+                <target>praunuk</target>
+            </trans-unit>
+            <trans-unit id="lkOzwe7">
+                <source>chart.kinship_great_grandchild_u</source>
+                <target>praunuk ili praunuka</target>
+            </trans-unit>
+            <trans-unit id="ckdabFT">
+                <source>chart.kinship_great_grandparent_f</source>
+                <target>prabaka</target>
+            </trans-unit>
+            <trans-unit id="7JdZ6dt">
+                <source>chart.kinship_great_grandparent_m</source>
+                <target>pradjed</target>
+            </trans-unit>
+            <trans-unit id="BAfx3T5">
+                <source>chart.kinship_great_grandparent_u</source>
+                <target>pradjed ili prabaka</target>
+            </trans-unit>
+            <trans-unit id="NKMf576">
+                <source>chart.kinship_half</source>
+                <target>Polusrodstvo: obje loze vode do samo jednog zajedničkog pretka, preko dviju njegovih zajednica.</target>
+            </trans-unit>
+            <trans-unit id="pc19YLN">
+                <source>chart.kinship_half_sibling_f</source>
+                <target>polusestra</target>
+            </trans-unit>
+            <trans-unit id="ukvcHSt">
+                <source>chart.kinship_half_sibling_m</source>
+                <target>polubrat</target>
+            </trans-unit>
+            <trans-unit id="8m0rZgK">
+                <source>chart.kinship_half_sibling_u</source>
+                <target>polubrat ili polusestra</target>
+            </trans-unit>
+            <trans-unit id="ySbU3L5">
+                <source>chart.kinship_line</source>
+                <target>Loza osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="FGJ8h2n">
+                <source>chart.kinship_nephew_f</source>
+                <target>nećakinja</target>
+            </trans-unit>
+            <trans-unit id="chj6_Dn">
+                <source>chart.kinship_nephew_m</source>
+                <target>nećak</target>
+            </trans-unit>
+            <trans-unit id="H61ts15">
+                <source>chart.kinship_nephew_u</source>
+                <target>nećak ili nećakinja</target>
+            </trans-unit>
+            <trans-unit id="5hphvCd">
+                <source>chart.kinship_none</source>
+                <target>Stablo ne pokazuje krvno srodstvo između osoba %person% i %other%.</target>
+            </trans-unit>
+            <trans-unit id="thxskvY">
+                <source>chart.kinship_parent_f</source>
+                <target>majka</target>
+            </trans-unit>
+            <trans-unit id="dFsAN8W">
+                <source>chart.kinship_parent_m</source>
+                <target>otac</target>
+            </trans-unit>
+            <trans-unit id="SNqF.Zl">
+                <source>chart.kinship_parent_u</source>
+                <target>roditelj</target>
+            </trans-unit>
+            <trans-unit id="6ykJIBp">
+                <source>chart.kinship_path</source>
+                <target>Put koji ih povezuje</target>
+            </trans-unit>
+            <trans-unit id="vlqmwb1">
+                <source>chart.kinship_removed</source>
+                <target>Razlika u naraštajima: %generations%.</target>
+            </trans-unit>
+            <trans-unit id="XtpJGm2">
+                <source>chart.kinship_see_path</source>
+                <target>prikaži put</target>
+            </trans-unit>
+            <trans-unit id="UKAr8QA">
+                <source>chart.kinship_self</source>
+                <target>%person% i %other% ista su osoba.</target>
+            </trans-unit>
+            <trans-unit id="rjbankm">
+                <source>chart.kinship_sentence</source>
+                <target>%person% je %relation% osobe %other%.</target>
+            </trans-unit>
+            <trans-unit id="NJgA35I">
+                <source>chart.kinship_sibling_f</source>
+                <target>sestra</target>
+            </trans-unit>
+            <trans-unit id="1e3aUw_">
+                <source>chart.kinship_sibling_m</source>
+                <target>brat</target>
+            </trans-unit>
+            <trans-unit id="ksIPK1l">
+                <source>chart.kinship_sibling_of_ancestor_f</source>
+                <target>sestra pretka u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="eWzXra9">
+                <source>chart.kinship_sibling_of_ancestor_m</source>
+                <target>brat pretka u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="3nR5Fbr">
+                <source>chart.kinship_sibling_of_ancestor_u</source>
+                <target>brat ili sestra pretka u %generations%. koljenu</target>
+            </trans-unit>
+            <trans-unit id="WG2ybeP">
+                <source>chart.kinship_sibling_u</source>
+                <target>brat ili sestra</target>
+            </trans-unit>
+            <trans-unit id="5hIn1Oa">
+                <source>chart.kinship_spouse_f</source>
+                <target>supruga</target>
+            </trans-unit>
+            <trans-unit id="YTZMjWL">
+                <source>chart.kinship_spouse_m</source>
+                <target>suprug</target>
+            </trans-unit>
+            <trans-unit id="JNfS82Z">
+                <source>chart.kinship_spouse_u</source>
+                <target>partner</target>
+            </trans-unit>
+            <trans-unit id="MKfkKva">
+                <source>chart.kinship_title</source>
+                <target>Srodstvo osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="xVWTb_Y">
+                <source>chart.kinship_uncle_f</source>
+                <target>teta</target>
+            </trans-unit>
+            <trans-unit id="cqgMUw6">
+                <source>chart.kinship_uncle_m</source>
+                <target>stric ili ujak</target>
+            </trans-unit>
+            <trans-unit id="qtzp5H9">
+                <source>chart.kinship_uncle_u</source>
+                <target>stric, ujak ili teta</target>
+            </trans-unit>
+            <trans-unit id="bGOdokl">
+                <source>chart.kinship_yours</source>
+                <target>Vaša rodbinska veza: %relation%</target>
+            </trans-unit>
+            <trans-unit id="7A_Du8S">
+                <source>chart.kinship_yours_with</source>
+                <target>%name% – vaša rodbinska veza: %relation%</target>
+            </trans-unit>
+            <trans-unit id="VPjH6h4">
+                <source>chart.legend</source>
+                <target>Grana: %name% (%xref%)</target>
+            </trans-unit>
+            <trans-unit id="SgM2JIl">
+                <source>chart.pdf_downloaded</source>
+                <target>Preuzeto %date%, ažurno</target>
+            </trans-unit>
+            <trans-unit id="MXgmdx4">
+                <source>chart.pdf_drawn</source>
+                <target>Izrađeno: %date%</target>
+            </trans-unit>
+            <trans-unit id="q.xXMVg">
+                <source>chart.pdf_outdated</source>
+                <target>Preuzeto %date%, stablo je otad izmijenjeno</target>
+            </trans-unit>
+            <trans-unit id="XV3Drmg">
+                <source>chart.pdf_undrawn</source>
+                <target>Izrađuje se na klik</target>
+            </trans-unit>
+            <trans-unit id="VnKkyDc">
+                <source>chart.plan_help_1</source>
+                <target>Ispišite u stvarnoj veličini (100 %, bez opcije „prilagodi stranici”). Svakom listu odrežite samo gornji i lijevi rub</target>
+            </trans-unit>
+            <trans-unit id="Px8nfmQ">
+                <source>chart.plan_help_2</source>
+                <target>duž pune crte, a zatim ga položite na sive trake susjednih listova s lijeve i gornje strane tako da se crtež poklopi.</target>
+            </trans-unit>
+            <trans-unit id="X3URImW">
+                <source>chart.plan_help_3</source>
+                <target>Redoslijed: 1. red slijeva nadesno, zatim 2. red i tako dalje.</target>
+            </trans-unit>
+            <trans-unit id="_vBpShE">
+                <source>chart.plan_title</source>
+                <target>Plan sastavljanja: %columns% × %rows% listova A4</target>
+            </trans-unit>
+            <trans-unit id="Mh3A_.N">
+                <source>chart.reliability_generation</source>
+                <target>Naraštaj</target>
+            </trans-unit>
+            <trans-unit id="f.0mpP2">
+                <source>chart.reliability_generation_count</source>
+                <target>poznato: %known% od %possible%</target>
+            </trans-unit>
+            <trans-unit id="XdK594L">
+                <source>chart.reliability_generation_title</source>
+                <target>Naraštaj %generation%</target>
+            </trans-unit>
+            <trans-unit id="bcWnqk8">
+                <source>chart.reliability_intro</source>
+                <target>Svaki je predak označen prema izvorima koje GEDCOM navodi na njegovu osobnom listu, uz njegove događaje i zajednice.</target>
+            </trans-unit>
+            <trans-unit id="ogMttuM">
+                <source>chart.reliability_issue_born_after_death</source>
+                <target>dijete rođeno nakon smrti roditelja (%year%)</target>
+            </trans-unit>
+            <trans-unit id="2sLqLdZ">
+                <source>chart.reliability_issue_death_before_birth</source>
+                <target>smrt prije rođenja</target>
+            </trans-unit>
+            <trans-unit id="5vxC4qX">
+                <source>chart.reliability_issue_married_after_death</source>
+                <target>zajednica (%year%) nakon smrti</target>
+            </trans-unit>
+            <trans-unit id="izhKLb_">
+                <source>chart.reliability_issue_married_before_birth</source>
+                <target>zajednica (%year%) prije rođenja</target>
+            </trans-unit>
+            <trans-unit id="gj8OF1M">
+                <source>chart.reliability_issue_mother_too_old</source>
+                <target>dob majke: %age% god.</target>
+            </trans-unit>
+            <trans-unit id="3Epjo1y">
+                <source>chart.reliability_issue_parent_too_young</source>
+                <target>dob roditelja: %age% god.</target>
+            </trans-unit>
+            <trans-unit id="8JVHEJ2">
+                <source>chart.reliability_issue_too_old</source>
+                <target>dob u trenutku smrti: %age% god.</target>
+            </trans-unit>
+            <trans-unit id="RWgxGs9">
+                <source>chart.reliability_issues</source>
+                <target>Datumi za provjeru</target>
+            </trans-unit>
+            <trans-unit id="ELDFyt3">
+                <source>chart.reliability_known</source>
+                <target>Poznati</target>
+            </trans-unit>
+            <trans-unit id="LUgSDt9">
+                <source>chart.reliability_level_proven</source>
+                <target>Dokazano: izvor sa skenom ili najviše pouzdanosti</target>
+            </trans-unit>
+            <trans-unit id="TSBUGNZ">
+                <source>chart.reliability_level_sourced</source>
+                <target>S izvorom: izvori postoje, ali bez skena</target>
+            </trans-unit>
+            <trans-unit id="3pRMNwJ">
+                <source>chart.reliability_level_unsourced</source>
+                <target>Bez izvora</target>
+            </trans-unit>
+            <trans-unit id="N1TNhog">
+                <source>chart.reliability_no_issue</source>
+                <target>Nema proturječnih datuma.</target>
+            </trans-unit>
+            <trans-unit id="H1yudGp">
+                <source>chart.reliability_proven</source>
+                <target>Dokazani</target>
+            </trans-unit>
+            <trans-unit id="6yoiNpr">
+                <source>chart.reliability_title</source>
+                <target>Pouzdanost predaka osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="nFRpnKx">
+                <source>chart.sheet_cut_both</source>
+                <target>odrezati gornji i lijevi rub po crti</target>
+            </trans-unit>
+            <trans-unit id="_Ibs9gC">
+                <source>chart.sheet_cut_left</source>
+                <target>odrezati lijevi rub po crti</target>
+            </trans-unit>
+            <trans-unit id="wxow_WW">
+                <source>chart.sheet_cut_none</source>
+                <target>ništa ne rezati (prvi list)</target>
+            </trans-unit>
+            <trans-unit id="1zKowCf">
+                <source>chart.sheet_cut_top</source>
+                <target>odrezati gornji rub po crti</target>
+            </trans-unit>
+            <trans-unit id="lDt39.f">
+                <source>chart.sheet_position</source>
+                <target>red %row%, stupac %column% · list %number%/%total%</target>
+            </trans-unit>
+            <trans-unit id="xF.hS2b">
+                <source>chart.statistics_age</source>
+                <target>%age% god.</target>
+            </trans-unit>
+            <trans-unit id="62aXYih">
+                <source>chart.statistics_century</source>
+                <target>Stoljeće</target>
+            </trans-unit>
+            <trans-unit id="XL.5zOd">
+                <source>chart.statistics_children</source>
+                <target>Djeca po zajednici i stoljeću, zajednice s više od jednog djeteta</target>
+            </trans-unit>
+            <trans-unit id="EFpHIMe">
+                <source>chart.statistics_children_average</source>
+                <target>Prosječan broj djece</target>
+            </trans-unit>
+            <trans-unit id="Y6b.lGK">
+                <source>chart.statistics_count</source>
+                <target>Broj osoba</target>
+            </trans-unit>
+            <trans-unit id="WOMt3of">
+                <source>chart.statistics_first_names_men</source>
+                <target>Najčešća muška imena</target>
+            </trans-unit>
+            <trans-unit id="pm_Nf1D">
+                <source>chart.statistics_first_names_women</source>
+                <target>Najčešća ženska imena</target>
+            </trans-unit>
+            <trans-unit id="DLP3ETn">
+                <source>chart.statistics_longest_lives</source>
+                <target>Najdulji životi</target>
+            </trans-unit>
+            <trans-unit id="1jRrk1I">
+                <source>chart.statistics_longevity</source>
+                <target>Dugovječnost po stoljeću rođenja</target>
+            </trans-unit>
+            <trans-unit id="r_WA58X">
+                <source>chart.statistics_longevity_average</source>
+                <target>Prosječna dob u trenutku smrti</target>
+            </trans-unit>
+            <trans-unit id="qhtr9vx">
+                <source>chart.statistics_marriage</source>
+                <target>Dob pri vjenčanju po stoljećima</target>
+            </trans-unit>
+            <trans-unit id="PG09MLG">
+                <source>chart.statistics_marriage_men</source>
+                <target>Muškarci</target>
+            </trans-unit>
+            <trans-unit id="_Qi6TOA">
+                <source>chart.statistics_marriage_women</source>
+                <target>Žene</target>
+            </trans-unit>
+            <trans-unit id="w0fCB0f">
+                <source>chart.statistics_people</source>
+                <target>Broj osoba: %count%</target>
+            </trans-unit>
+            <trans-unit id="zbnt9mW">
+                <source>chart.statistics_span</source>
+                <target>Rođenja od %first% do %last%</target>
+            </trans-unit>
+            <trans-unit id="YyrVyfK">
+                <source>chart.statistics_surname_ranks</source>
+                <target>Najčešća prezimena</target>
+            </trans-unit>
+            <trans-unit id="4PWnCJI">
+                <source>chart.statistics_surnames</source>
+                <target>Broj prezimena: %count%</target>
+            </trans-unit>
+            <trans-unit id="4k3mV7O">
+                <source>chart.statistics_unions</source>
+                <target>Broj zajednica: %count%</target>
+            </trans-unit>
+            <trans-unit id="ZxwUofJ">
+                <source>chart.title</source>
+                <target>Preci osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="aoMAsqh">
+                <source>chart.tree_ascendants</source>
+                <target>Stablo predaka</target>
+            </trans-unit>
+            <trans-unit id="IVATwyp">
+                <source>chart.tree_ascendants_sheets</source>
+                <target>Stablo predaka A4</target>
+            </trans-unit>
+            <trans-unit id="1Wwp2rD">
+                <source>chart.tree_descendants</source>
+                <target>Stablo potomaka</target>
+            </trans-unit>
+            <trans-unit id="zBBzDPD">
+                <source>chart.tree_descendants_sheets</source>
+                <target>Stablo potomaka A4</target>
+            </trans-unit>
+            <trans-unit id="VJMiee2">
+                <source>chart.tree_sablier</source>
+                <target>Stablo u obliku pješčanog sata</target>
+            </trans-unit>
+            <trans-unit id="ZIwdWRY">
+                <source>chart.tree_sablier_sheets</source>
+                <target>Stablo u obliku pješčanog sata A4</target>
+            </trans-unit>
+            <trans-unit id="0ftHc2I">
+                <source>chart.tree_same_as</source>
+                <target>već u stablu</target>
+            </trans-unit>
+            <trans-unit id="fHcPBZH">
+                <source>chart.tree_seen_elsewhere</source>
+                <target>potomci prikazani drugdje u stablu</target>
+            </trans-unit>
+            <trans-unit id="zB0HGnc">
+                <source>chart.tree_title_ascendants</source>
+                <target>Preci osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="bfNoLcN">
+                <source>chart.tree_title_descendants</source>
+                <target>Potomci osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="aWvETm2">
+                <source>chart.tree_title_sablier</source>
+                <target>Preci i potomci osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="17WxCeT">
+                <source>chart.wheel</source>
+                <target>Krug predaka</target>
+            </trans-unit>
+            <trans-unit id="7NjJFWh">
+                <source>chart.wheel_sheets</source>
+                <target>Krug predaka A4</target>
+            </trans-unit>
+            <trans-unit id="VfrYtTp">
+                <source>date.about</source>
+                <target>oko %date%</target>
+            </trans-unit>
+            <trans-unit id="o.f3IRV">
+                <source>date.after</source>
+                <target>nakon %date%</target>
+            </trans-unit>
+            <trans-unit id="9s6zlFc">
+                <source>date.before</source>
+                <target>prije %date%</target>
+            </trans-unit>
+            <trans-unit id="vE4EYzE">
+                <source>date.between</source>
+                <target>između %date% i %end%</target>
+            </trans-unit>
+            <trans-unit id="F6ZCaxy">
+                <source>date.between_open</source>
+                <target>nakon %date%</target>
+            </trans-unit>
+            <trans-unit id="txuPZ3c">
+                <source>date.calculated</source>
+                <target>%date% (izračunato)</target>
+            </trans-unit>
+            <trans-unit id="tYwm7r8">
+                <source>date.estimated</source>
+                <target>oko %date% (procijenjeno)</target>
+            </trans-unit>
+            <trans-unit id="b9FNs.O">
+                <source>date.from</source>
+                <target>od %date% do %end%</target>
+            </trans-unit>
+            <trans-unit id="uskPBDw">
+                <source>date.from_day</source>
+                <target>od %date% do %end%</target>
+            </trans-unit>
+            <trans-unit id="k3LnLqK">
+                <source>date.from_open</source>
+                <target>od %date%</target>
+            </trans-unit>
+            <trans-unit id="9z5UY55">
+                <source>date.from_open_day</source>
+                <target>od %date%</target>
+            </trans-unit>
+            <trans-unit id="_qsfALG">
+                <source>date.interpreted</source>
+                <target>%date% (protumačeno)</target>
+            </trans-unit>
+            <trans-unit id="z8hZmSq">
+                <source>date.to</source>
+                <target>do %date%</target>
+            </trans-unit>
+            <trans-unit id="1C_05kk">
+                <source>date_short.about</source>
+                <target>oko %date%</target>
+            </trans-unit>
+            <trans-unit id="wKxUzXC">
+                <source>date_short.after</source>
+                <target>nakon %date%</target>
+            </trans-unit>
+            <trans-unit id="A4novY.">
+                <source>date_short.before</source>
+                <target>prije %date%</target>
+            </trans-unit>
+            <trans-unit id="uoHwHPC">
+                <source>date_short.between</source>
+                <target>%date%/%end%</target>
+            </trans-unit>
+            <trans-unit id="qrqqNS_">
+                <source>date_short.between_open</source>
+                <target>nakon %date%</target>
+            </trans-unit>
+            <trans-unit id="JJ5Sx4e">
+                <source>date_short.calculated</source>
+                <target>oko %date%</target>
+            </trans-unit>
+            <trans-unit id="BM_GG0C">
+                <source>date_short.estimated</source>
+                <target>oko %date%</target>
+            </trans-unit>
+            <trans-unit id="lj4rkOy">
+                <source>date_short.from</source>
+                <target>%date%/%end%</target>
+            </trans-unit>
+            <trans-unit id="7KFmMqR">
+                <source>date_short.from_open</source>
+                <target>od %date%</target>
+            </trans-unit>
+            <trans-unit id="2Zh9Ghq">
+                <source>date_short.interpreted</source>
+                <target>%date%</target>
+            </trans-unit>
+            <trans-unit id="AH3vdNg">
+                <source>date_short.to</source>
+                <target>do %date%</target>
+            </trans-unit>
+            <trans-unit id="H4WL_Ym">
+                <source>description.guided_project_genealogy_account</source>
+                <target>Povežite odobreni račun člana s njegovom osobom u stablu.</target>
+            </trans-unit>
+            <trans-unit id="XgW2Lfj">
+                <source>description.guided_project_genealogy_fact</source>
+                <target>Ispričajte zanimljivost ili priču o osobi iz stabla: prikazuje se na njezinu osobnom listu.</target>
+            </trans-unit>
+            <trans-unit id="TtA10qz">
+                <source>description.guided_project_genealogy_gedcom</source>
+                <target>Prenesite GEDCOM izvezen iz svojeg genealoškog programa kako biste ažurirali stablo na web-mjestu.</target>
+            </trans-unit>
+            <trans-unit id="Bv.P.Vx">
+                <source>description.guided_project_genealogy_invite</source>
+                <target>Uključite člana obitelji jednom porukom e-pošte, s računom koji je već povezan s njegovim osobnim listom.</target>
+            </trans-unit>
+            <trans-unit id=".Zi.2EJ">
+                <source>description.guided_project_genealogy_news</source>
+                <target>Navedite što je dodano u genealogiju: redak se odmah prikazuje svugdje gdje se nalazi popis novosti.</target>
+            </trans-unit>
+            <trans-unit id=".gcJbDg">
+                <source>description.guided_project_genealogy_prepare</source>
+                <target>Nakon ažuriranja bundlea koje mijenja crteže zatražite da se već nacrtani dokumenti zaborave: svaki se ponovno crta pri sljedećem otvaranju.</target>
+            </trans-unit>
+            <trans-unit id="VCCs485">
+                <source>description.guided_project_genealogy_tree_checks</source>
+                <target>Odgovorite na pitanja o osobama koje su možda upisane dvaput i zabilježite nemoguće datume, koje treba ispraviti u vašem genealoškom programu.</target>
+            </trans-unit>
+            <trans-unit id="JFwwccI">
+                <source>description.guided_step_genealogy_account_open</source>
+                <target>Najprije odobrite račun člana na popisu korisnika.</target>
+            </trans-unit>
+            <trans-unit id="Ko3wvHU">
+                <source>description.guided_step_genealogy_account_person</source>
+                <target>Potražite ga u stablu po imenu, godini rođenja ili identifikatoru.</target>
+            </trans-unit>
+            <trans-unit id="ceDw2MJ">
+                <source>description.guided_step_genealogy_account_save</source>
+                <target>Spremite: blok Moj osobni list sada ga vodi na njegov osobni list.</target>
+            </trans-unit>
+            <trans-unit id="o2RJ.0d">
+                <source>description.guided_step_genealogy_account_user</source>
+                <target>Odaberite račun člana.</target>
+            </trans-unit>
+            <trans-unit id="n7rrGZW">
+                <source>description.guided_step_genealogy_fact_content</source>
+                <target>Ispričajte je u jednoj ili dvije rečenice.</target>
+            </trans-unit>
+            <trans-unit id="iKK1e5L">
+                <source>description.guided_step_genealogy_fact_hidden</source>
+                <target>Označite kako se zanimljivost ne bi prikazivala na stranicama ni na osobnom listu: tako se uklanja zanimljivost koju je pronašao uvoz, a sljedeći je uvoz neće ponovno stvoriti.</target>
+            </trans-unit>
+            <trans-unit id="iVoBhO8">
+                <source>description.guided_step_genealogy_fact_open</source>
+                <target>Zaslon sa zanimljivostima otvara se na zanimljivosti s današnjim datumom.</target>
+            </trans-unit>
+            <trans-unit id="VS6yUoC">
+                <source>description.guided_step_genealogy_fact_person</source>
+                <target>Upišite ime osobe onako kako se treba prikazati.</target>
+            </trans-unit>
+            <trans-unit id="w2b7EH.">
+                <source>description.guided_step_genealogy_fact_save</source>
+                <target>Zanimljivost se odmah prikazuje članovima.</target>
+            </trans-unit>
+            <trans-unit id="Noo2l9_">
+                <source>description.guided_step_genealogy_fact_xref</source>
+                <target>Odaberite osobu u stablu: zanimljivost će se prikazati na njezinu osobnom listu i kod njezinih potomaka.</target>
+            </trans-unit>
+            <trans-unit id=".4XHcSA">
+                <source>description.guided_step_genealogy_gedcom_done</source>
+                <target>Tablica posljednjih uvoza pokazuje što je datoteka donijela, a povijest svakog osobnog lista što je dodala, ispravila ili uklonila. Ako je uvoz povezao osobe uz određenu dvojbu, tablica „Za provjeru” pita vas radi li se o istoj osobi ili o dvjema. Ako nekim medijima nedostaje datoteka, poruka ih navodi: prenesite te datoteke bez preimenovanja, a zatim ponovno pokrenite uvoz.</target>
+            </trans-unit>
+            <trans-unit id="EeJKBTn">
+                <source>description.guided_step_genealogy_gedcom_file</source>
+                <target>Odaberite izvezenu .ged datoteku ili GEDZIP datoteku .zip, koja sadrži i medije.</target>
+            </trans-unit>
+            <trans-unit id="S9UJGT8">
+                <source>description.guided_step_genealogy_gedcom_import</source>
+                <target>Pokrenite uvoz: svaki osobni list zadržava svoj stalni identifikator čak i ako mu program promijeni broj, pa se ništa što na njega upućuje ne gubi.</target>
+            </trans-unit>
+            <trans-unit id="PeRwSKW">
+                <source>description.guided_step_genealogy_gedcom_open</source>
+                <target>Najprije izvezite stablo u formatu GEDCOM iz svojeg genealoškog programa.</target>
+            </trans-unit>
+            <trans-unit id="WAViBli">
+                <source>description.guided_step_genealogy_invite_done</source>
+                <target>Član obitelji odabire lozinku putem primljene poveznice, koja vrijedi 7 dana, i dolazi na svoj osobni list.</target>
+            </trans-unit>
+            <trans-unit id="BEqRBcY">
+                <source>description.guided_step_genealogy_invite_email</source>
+                <target>Unesite adresu člana obitelji, čije je ime već upisano, a zatim pošaljite pozivnicu.</target>
+            </trans-unit>
+            <trans-unit id="_qEBv_O">
+                <source>description.guided_step_genealogy_invite_open</source>
+                <target>Ovaj zaslon prikazuje poslane pozivnice koje još nisu prihvaćene. Pozivnica za člana obitelji šalje se s njegova osobnog lista.</target>
+            </trans-unit>
+            <trans-unit id="MtMWGEg">
+                <source>description.guided_step_genealogy_invite_sheet</source>
+                <target>Na web-mjestu otvorite osobni list člana obitelji i kliknite Pozovi e-poštom. Gumba nema ako je osoba preminula ili ako je s njezinim osobnim listom već povezan račun.</target>
+            </trans-unit>
+            <trans-unit id="B1E1E99">
+                <source>description.guided_step_genealogy_news_content</source>
+                <target>U jednoj rečenici navedite što je dodano.</target>
+            </trans-unit>
+            <trans-unit id="z6L3AkT">
+                <source>description.guided_step_genealogy_news_open</source>
+                <target>Zaslon s novostima otvara se na retku s današnjim datumom.</target>
+            </trans-unit>
+            <trans-unit id="J2_tAwu">
+                <source>description.guided_step_genealogy_news_save</source>
+                <target>Novost se odmah prikazuje na web-mjestu.</target>
+            </trans-unit>
+            <trans-unit id=".DwveMg">
+                <source>description.guided_step_genealogy_news_url</source>
+                <target>Neobavezno: stranica na kojoj se vidi dodani sadržaj.</target>
+            </trans-unit>
+            <trans-unit id="Nz8ftBC">
+                <source>description.guided_step_genealogy_prepare_done</source>
+                <target>Dokumenti se ponovno crtaju pri sljedećem otvaranju i ništa više ne treba činiti.</target>
+            </trans-unit>
+            <trans-unit id="xEuRcJX">
+                <source>description.guided_step_genealogy_prepare_open</source>
+                <target>Pločica se nalazi među prečacima za održavanje na nadzornoj ploči.</target>
+            </trans-unit>
+            <trans-unit id="HuwQxqh">
+                <source>description.guided_step_genealogy_prepare_run</source>
+                <target>Kliknite: zakazani zadatak pokreće pripremu u roku od deset minuta, a pločica dotad ostaje označena upozorenjem.</target>
+            </trans-unit>
+            <trans-unit id="E0Ah7CK">
+                <source>description.guided_step_genealogy_tree_checks_dates</source>
+                <target>Zabilježite nemoguće datume i ispravite ih u svojem genealoškom programu.</target>
+            </trans-unit>
+            <trans-unit id="tLa9YrS">
+                <source>description.guided_step_genealogy_tree_checks_done</source>
+                <target>Sljedeći prijenos GEDCOM datoteke donosi vaše ispravke i uklanja spojene dvostruke unose.</target>
+            </trans-unit>
+            <trans-unit id=".zUVqtX">
+                <source>description.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Za svaki par kliknite Ista osoba ili Dvije osobe. Ista osoba ostaje na popisu dok je ne spojite u svojem programu.</target>
+            </trans-unit>
+            <trans-unit id="FQhEo.K">
+                <source>description.guided_step_genealogy_tree_checks_open</source>
+                <target>Otvorite Provjere stabla u odjeljku Genealogija.</target>
+            </trans-unit>
+            <trans-unit id="oHHZjEG">
+                <source>event.ADOP</source>
+                <target>Posvojenje</target>
+            </trans-unit>
+            <trans-unit id="I7XchHm">
+                <source>event.ANUL</source>
+                <target>Poništenje braka</target>
+            </trans-unit>
+            <trans-unit id="NULQlwy">
+                <source>event.BAPM</source>
+                <target>Krštenje</target>
+            </trans-unit>
+            <trans-unit id="Iz9RHwj">
+                <source>event.BIRT</source>
+                <target>Rođenje</target>
+            </trans-unit>
+            <trans-unit id="1y_qcAQ">
+                <source>event.BURI</source>
+                <target>Pokop</target>
+            </trans-unit>
+            <trans-unit id="IupM1MG">
+                <source>event.CENS</source>
+                <target>Popis stanovništva</target>
+            </trans-unit>
+            <trans-unit id="0qkeQGR">
+                <source>event.CHR</source>
+                <target>Krštenje</target>
+            </trans-unit>
+            <trans-unit id="TAsfYM.">
+                <source>event.CONF</source>
+                <target>Potvrda (krizma)</target>
+            </trans-unit>
+            <trans-unit id="R1oC5LW">
+                <source>event.CREM</source>
+                <target>Kremiranje</target>
+            </trans-unit>
+            <trans-unit id="HEHnw5X">
+                <source>event.DEAT</source>
+                <target>Smrt</target>
+            </trans-unit>
+            <trans-unit id="Ldkb_lE">
+                <source>event.DIV</source>
+                <target>Razvod</target>
+            </trans-unit>
+            <trans-unit id="b188P2B">
+                <source>event.DIVF</source>
+                <target>Zahtjev za razvod</target>
+            </trans-unit>
+            <trans-unit id="Poev3Q8">
+                <source>event.EDUC</source>
+                <target>Školovanje</target>
+            </trans-unit>
+            <trans-unit id="7bytXDP">
+                <source>event.EMIG</source>
+                <target>Iseljenje</target>
+            </trans-unit>
+            <trans-unit id="IZdqvNu">
+                <source>event.ENGA</source>
+                <target>Zaruke</target>
+            </trans-unit>
+            <trans-unit id="0CF_Oy7">
+                <source>event.EVEN</source>
+                <target>Događaj</target>
+            </trans-unit>
+            <trans-unit id=".hA8YBi">
+                <source>event.FACT</source>
+                <target>Činjenica</target>
+            </trans-unit>
+            <trans-unit id="B843wCz">
+                <source>event.GRAD</source>
+                <target>Diploma</target>
+            </trans-unit>
+            <trans-unit id="0ArCp7s">
+                <source>event.IMMI</source>
+                <target>Useljenje</target>
+            </trans-unit>
+            <trans-unit id="CDoriB1">
+                <source>event.MARB</source>
+                <target>Ženidbeni navještaj</target>
+            </trans-unit>
+            <trans-unit id="hA3TgXw">
+                <source>event.MARC</source>
+                <target>Bračni ugovor</target>
+            </trans-unit>
+            <trans-unit id="XK48feF">
+                <source>event.MARL</source>
+                <target>Dozvola za vjenčanje</target>
+            </trans-unit>
+            <trans-unit id="CiVeqEq">
+                <source>event.MARR</source>
+                <target>Vjenčanje</target>
+            </trans-unit>
+            <trans-unit id="eiWt42H">
+                <source>event.MARS</source>
+                <target>Bračni sporazum</target>
+            </trans-unit>
+            <trans-unit id="IVWxbeE">
+                <source>event.NATI</source>
+                <target>Državljanstvo</target>
+            </trans-unit>
+            <trans-unit id="THeK_KW">
+                <source>event.NATU</source>
+                <target>Stjecanje državljanstva</target>
+            </trans-unit>
+            <trans-unit id="uC0Fyp2">
+                <source>event.OCCU</source>
+                <target>Zanimanje</target>
+            </trans-unit>
+            <trans-unit id="y_pjwQt">
+                <source>event.PROB</source>
+                <target>Ostavina</target>
+            </trans-unit>
+            <trans-unit id="kbSNIZ2">
+                <source>event.PROP</source>
+                <target>Imovina</target>
+            </trans-unit>
+            <trans-unit id="FenOFS4">
+                <source>event.RESI</source>
+                <target>Prebivalište</target>
+            </trans-unit>
+            <trans-unit id="qkgBa.a">
+                <source>event.RETI</source>
+                <target>Umirovljenje</target>
+            </trans-unit>
+            <trans-unit id="n9gZ1a2">
+                <source>event.WILL</source>
+                <target>Oporuka</target>
+            </trans-unit>
+            <trans-unit id="uJFi_FN">
+                <source>event._MDCL</source>
+                <target>Zdravlje</target>
+            </trans-unit>
+            <trans-unit id="aUAHjt_">
+                <source>event._MILT</source>
+                <target>Vojna služba</target>
+            </trans-unit>
+            <trans-unit id="tYDskQx">
+                <source>event_type.alternate_birth</source>
+                <target>Drugo rođenje</target>
+            </trans-unit>
+            <trans-unit id="qWGFR1o">
+                <source>event_type.alternate_marriage</source>
+                <target>Drugo vjenčanje</target>
+            </trans-unit>
+            <trans-unit id="fOzYsV6">
+                <source>event_type.award</source>
+                <target>Odlikovanje</target>
+            </trans-unit>
+            <trans-unit id="9scsrjc">
+                <source>event_type.blessing</source>
+                <target>Blagoslov</target>
+            </trans-unit>
+            <trans-unit id="hpFcgX6">
+                <source>event_type.cause_of_death</source>
+                <target>Uzrok smrti</target>
+            </trans-unit>
+            <trans-unit id="LO5QlU2">
+                <source>event_type.degree</source>
+                <target>Diploma</target>
+            </trans-unit>
+            <trans-unit id="pBlXA0C">
+                <source>event_type.elected</source>
+                <target>Izbor na dužnost</target>
+            </trans-unit>
+            <trans-unit id="lkHRHk8">
+                <source>event_type.first_communion</source>
+                <target>Prva pričest</target>
+            </trans-unit>
+            <trans-unit id="WEVfytj">
+                <source>event_type.medical_information</source>
+                <target>Medicinski podatak</target>
+            </trans-unit>
+            <trans-unit id="q6BGVuu">
+                <source>event_type.military_service</source>
+                <target>Vojna služba</target>
+            </trans-unit>
+            <trans-unit id="PC.ooxS">
+                <source>event_type.nobility_title</source>
+                <target>Plemićki naslov</target>
+            </trans-unit>
+            <trans-unit id="AxB0u8q">
+                <source>event_type.ordination</source>
+                <target>Ređenje</target>
+            </trans-unit>
+            <trans-unit id="9y0Rx58">
+                <source>event_type.religion</source>
+                <target>Vjeroispovijest</target>
+            </trans-unit>
+            <trans-unit id="uGaVavl">
+                <source>flash.genealogy_check_answered</source>
+                <target>Odgovor je spremljen: stablo ga uzima u obzir.</target>
+            </trans-unit>
+            <trans-unit id="OhvGPbU">
+                <source>flash.genealogy_check_refused</source>
+                <target>Za ovaj par taj odgovor više nije moguć: par je već obrađen, osoba je uklonjena iz stabla ili je identifikator ponovno dodijeljen.</target>
+            </trans-unit>
+            <trans-unit id="KH31o3k">
+                <source>flash.genealogy_duplicate_answered</source>
+                <target>Odgovor je spremljen.</target>
+            </trans-unit>
+            <trans-unit id="DPLG4_2">
+                <source>flash.genealogy_duplicate_refused</source>
+                <target>Za ovaj par odgovor više nije moguć: par je već obrađen ili jedne od dviju osoba više nema u stablu.</target>
+            </trans-unit>
+            <trans-unit id="WKEbx79">
+                <source>flash.genealogy_gedcom_ansel</source>
+                <target>Ova je datoteka kodirana u ANSEL-u: ponovno je izvezite u UTF-8 iz svojeg genealoškog programa. Stablo nije mijenjano.</target>
+            </trans-unit>
+            <trans-unit id="35Nuxu7">
+                <source>flash.genealogy_gedcom_busy</source>
+                <target>U tijeku je drugi uvoz stabla, pokušajte ponovno za koji trenutak.</target>
+            </trans-unit>
+            <trans-unit id="B4xUGCF">
+                <source>flash.genealogy_gedcom_failed</source>
+                <target>Uvoz nije uspio, stablo je ostalo kakvo je bilo.</target>
+            </trans-unit>
+            <trans-unit id="oiATrYY">
+                <source>flash.genealogy_gedcom_imported</source>
+                <target>Stablo je uvezeno. Osobe: %people%, obitelji: %families%, uklonjeni osobni listovi: %removed%.</target>
+            </trans-unit>
+            <trans-unit id="SLT8wF_">
+                <source>flash.genealogy_gedcom_missing</source>
+                <target>Broj medija iz stabla bez datoteke u mapi medija: %number%. Nedostaju: %names%</target>
+            </trans-unit>
+            <trans-unit id="y6cekjl">
+                <source>flash.genealogy_gedcom_unchanged</source>
+                <target>Ova je datoteka jednaka zadnjoj uvezenoj: ništa se nije promijenilo.</target>
+            </trans-unit>
+            <trans-unit id="OzwemIN">
+                <source>flash.genealogy_gedcom_unreadable</source>
+                <target>Ova datoteka nije čitljiv GEDCOM ili ne sadrži nijednu osobu: stablo nije mijenjano.</target>
+            </trans-unit>
+            <trans-unit id="AsYxNsv">
+                <source>flash.genealogy_prepare_asked</source>
+                <target>Zatražena je potpuna priprema: zakazani zadatak pokreće je u roku od deset minuta, a svaki se dokument zatim ponovno crta pri sljedećem otvaranju.</target>
+            </trans-unit>
+            <trans-unit id="bXRT6SQ">
+                <source>label.genealogy</source>
+                <target>Genealogija</target>
+            </trans-unit>
+            <trans-unit id=".N0py1y">
+                <source>label.genealogy_account</source>
+                <target>Povezani račun</target>
+            </trans-unit>
+            <trans-unit id="7R8pYqG">
+                <source>label.genealogy_account_person</source>
+                <target>Osoba iz stabla</target>
+            </trans-unit>
+            <trans-unit id="ME0YaDb">
+                <source>label.genealogy_account_person_help</source>
+                <target>Upišite ime, godinu ili identifikator (I0001).</target>
+            </trans-unit>
+            <trans-unit id="C2P0KkN">
+                <source>label.genealogy_account_user</source>
+                <target>Račun</target>
+            </trans-unit>
+            <trans-unit id="WBHBrU_">
+                <source>label.genealogy_accounts</source>
+                <target>Računi i osobni listovi</target>
+            </trans-unit>
+            <trans-unit id="PsXXphk">
+                <source>label.genealogy_act</source>
+                <target>Pogledaj zapis koji potvrđuje ovaj datum</target>
+            </trans-unit>
+            <trans-unit id="BJJidqP">
+                <source>label.genealogy_agenda</source>
+                <target>Obiteljski kalendar</target>
+            </trans-unit>
+            <trans-unit id="NjrZk9t">
+                <source>label.genealogy_agenda_apple</source>
+                <target>Kopirajte gornju adresu. | Otvorite aplikaciju Kalendar i dodirnite „Kalendari” na dnu zaslona. | Dodirnite „Dodaj kalendar”, a zatim „Dodaj pretplatnički kalendar”. | Zalijepite adresu i potvrdite.</target>
+            </trans-unit>
+            <trans-unit id="rxslcKz">
+                <source>label.genealogy_agenda_day</source>
+                <target>Pogledaj ovaj dan u kalendaru</target>
+            </trans-unit>
+            <trans-unit id="oGsVebD">
+                <source>label.genealogy_agenda_google</source>
+                <target>Na računalu kopirajte gornju adresu i otvorite calendar.google.com: aplikacija na telefonu ne omogućuje pretplatu. | Slijeva, pokraj „Ostali kalendari”, kliknite +, a zatim „Putem URL-a”. | Zalijepite adresu i kliknite „Dodaj kalendar”. | Kalendar se zatim pojavljuje u aplikaciji Google kalendar na telefonu prijavljenom na isti račun.</target>
+            </trans-unit>
+            <trans-unit id="EuN_TkB">
+                <source>label.genealogy_agenda_mac</source>
+                <target>Kopirajte gornju adresu i otvorite aplikaciju Kalendar. | U izborniku Datoteka odaberite „Nova pretplata na kalendar”. | Zalijepite adresu i kliknite „Pretplati se”.</target>
+            </trans-unit>
+            <trans-unit id="MpFCn64">
+                <source>label.genealogy_agenda_next</source>
+                <target>Dalje</target>
+            </trans-unit>
+            <trans-unit id="DahiJWx">
+                <source>label.genealogy_agenda_outlook</source>
+                <target>Kopirajte gornju adresu i otvorite Outlook.com, a zatim „Kalendar”. | Kliknite „Dodaj kalendar”, a zatim „Pretplati se s weba”. | Zalijepite adresu i kliknite „Uvezi”.</target>
+            </trans-unit>
+            <trans-unit id="hZcG4Zs">
+                <source>label.genealogy_agenda_previous</source>
+                <target>Natrag</target>
+            </trans-unit>
+            <trans-unit id="vot8GCJ">
+                <source>label.genealogy_agenda_subscribe</source>
+                <target>Pretplata na kalendar</target>
+            </trans-unit>
+            <trans-unit id="I6CoV6Y">
+                <source>label.genealogy_agenda_subscribe_help</source>
+                <target>Rođenja, vjenčanja i smrti vaše obitelji pojavljuju se svake godine u kalendaru vašeg telefona ili računala, samo za čitanje. Kopirajte ovu adresu, a zatim slijedite korake za svoj uređaj. Ona služi kao lozinka: ne prosljeđujte je.</target>
+            </trans-unit>
+            <trans-unit id="KZY9ug_">
+                <source>label.genealogy_agenda_thunderbird</source>
+                <target>Kopirajte gornju adresu i otvorite kalendar u Thunderbirdu. | Izradite novi kalendar i odaberite „Na mreži”. | Zalijepite adresu i potvrdite.</target>
+            </trans-unit>
+            <trans-unit id="ScY3eVH">
+                <source>label.genealogy_agenda_today</source>
+                <target>Danas</target>
+            </trans-unit>
+            <trans-unit id="IpDoLTz">
+                <source>label.genealogy_block_content</source>
+                <target>Uvodni tekst</target>
+            </trans-unit>
+            <trans-unit id="6a139vq">
+                <source>label.genealogy_block_documents</source>
+                <target>Dokumenti</target>
+            </trans-unit>
+            <trans-unit id="rz9q_bZ">
+                <source>label.genealogy_block_documents_description</source>
+                <target>Pretraživanje dokumenata po imenu, a zatim njihove mape, prikazano samo članovima.</target>
+            </trans-unit>
+            <trans-unit id="Eia6N1E">
+                <source>label.genealogy_block_exports</source>
+                <target>Sigurnosne kopije i izvozi</target>
+            </trans-unit>
+            <trans-unit id="tIwjbVK">
+                <source>label.genealogy_block_exports_description</source>
+                <target>Datoteke iz mape sa sigurnosnim kopijama (GEDCOM, baza programa, proračunska tablica, izvještaji) za preuzimanje, prikazane samo članovima.</target>
+            </trans-unit>
+            <trans-unit id="bbLkva9">
+                <source>label.genealogy_block_featured</source>
+                <target>Istaknuti dokumenti</target>
+            </trans-unit>
+            <trans-unit id="P5kp8IC">
+                <source>label.genealogy_block_featured_description</source>
+                <target>Dokumenti iz mape medija istaknuti minijaturom i opisom, prikazani samo članovima.</target>
+            </trans-unit>
+            <trans-unit id="XXKyPcZ">
+                <source>label.genealogy_block_featured_items</source>
+                <target>Dokumenti</target>
+            </trans-unit>
+            <trans-unit id="gkN3P0j">
+                <source>label.genealogy_block_featured_label</source>
+                <target>Opis slike</target>
+            </trans-unit>
+            <trans-unit id="7.ct0bi">
+                <source>label.genealogy_block_featured_path</source>
+                <target>Putanja datoteke</target>
+            </trans-unit>
+            <trans-unit id="Sa4sFg9">
+                <source>label.genealogy_block_featured_path_help</source>
+                <target>U mapi medija, kako je prikazuje stranica dokumenta: Mapa/datoteka.pdf</target>
+            </trans-unit>
+            <trans-unit id="m9zwlAo">
+                <source>label.genealogy_block_me</source>
+                <target>Moj osobni list</target>
+            </trans-unit>
+            <trans-unit id="zxE2LeY">
+                <source>label.genealogy_block_me_description</source>
+                <target>Poveznica na osobni list člana nakon što se njegov račun poveže, a dotad pretraživanje u kojem se pronalazi u stablu; prikazano samo članovima.</target>
+            </trans-unit>
+            <trans-unit id="1Yu3.Y2">
+                <source>label.genealogy_block_missing_sources</source>
+                <target>Izvori koji nedostaju</target>
+            </trans-unit>
+            <trans-unit id="UP0Yc0R">
+                <source>label.genealogy_block_missing_sources_description</source>
+                <target>Zapisi koji još nedostaju za pretke člana, naraštaj po naraštaj, svaki s rodbinskom vezom.</target>
+            </trans-unit>
+            <trans-unit id="blQlFbZ">
+                <source>label.genealogy_block_search</source>
+                <target>Pretraživanje stabla</target>
+            </trans-unit>
+            <trans-unit id="lC9QQvG">
+                <source>label.genealogy_block_search_description</source>
+                <target>Polje za traženje osobe iz stabla, prikazano samo članovima.</target>
+            </trans-unit>
+            <trans-unit id="NOvqG2m">
+                <source>label.genealogy_block_search_placeholder</source>
+                <target>Primjer teksta u polju</target>
+            </trans-unit>
+            <trans-unit id="_UQ1Qo7">
+                <source>label.genealogy_block_search_title</source>
+                <target>Naslov</target>
+            </trans-unit>
+            <trans-unit id="fIVoeN9">
+                <source>label.genealogy_block_title</source>
+                <target>Naslov</target>
+            </trans-unit>
+            <trans-unit id="82Io940">
+                <source>label.genealogy_block_today</source>
+                <target>Danas u obitelji</target>
+            </trans-unit>
+            <trans-unit id="LCQWoL9">
+                <source>label.genealogy_block_today_description</source>
+                <target>Rođenja, vjenčanja i smrti koji su se dogodili na današnji datum, prikazani samo članovima.</target>
+            </trans-unit>
+            <trans-unit id="DVQF3RK">
+                <source>label.genealogy_breadcrumb</source>
+                <target>Navigacijski put</target>
+            </trans-unit>
+            <trans-unit id="25CQ4D0">
+                <source>label.genealogy_calendar</source>
+                <target>Genealogija</target>
+            </trans-unit>
+            <trans-unit id="xBUw.rq">
+                <source>label.genealogy_change_tie</source>
+                <target>To niste vi? Promijeni</target>
+            </trans-unit>
+            <trans-unit id=".rO0xLs">
+                <source>label.genealogy_check_answer</source>
+                <target>Odgovor</target>
+            </trans-unit>
+            <trans-unit id="K7PX72X">
+                <source>label.genealogy_check_different</source>
+                <target>Dvije osobe</target>
+            </trans-unit>
+            <trans-unit id="JGFfScu">
+                <source>label.genealogy_check_former</source>
+                <target>Prije</target>
+            </trans-unit>
+            <trans-unit id="UzO2__z">
+                <source>label.genealogy_check_kept</source>
+                <target>Zadržan isti broj, osobni list izmijenjen</target>
+            </trans-unit>
+            <trans-unit id="r12JoGx">
+                <source>label.genealogy_check_kind</source>
+                <target>Dvojba</target>
+            </trans-unit>
+            <trans-unit id="dWgTbyA">
+                <source>label.genealogy_check_now</source>
+                <target>Sada</target>
+            </trans-unit>
+            <trans-unit id="4pwvMcO">
+                <source>label.genealogy_check_replaced</source>
+                <target>Uklonjena, stvoren sličan osobni list</target>
+            </trans-unit>
+            <trans-unit id="DpeB1Qr">
+                <source>label.genealogy_check_same</source>
+                <target>Ista osoba</target>
+            </trans-unit>
+            <trans-unit id="Td4.tWk">
+                <source>label.genealogy_checks</source>
+                <target>Za provjeru</target>
+            </trans-unit>
+            <trans-unit id="7HhXKYA">
+                <source>label.genealogy_children</source>
+                <target>Djeca</target>
+            </trans-unit>
+            <trans-unit id="9YNqfr.">
+                <source>label.genealogy_cursor</source>
+                <target>Povratak u prošlost</target>
+            </trans-unit>
+            <trans-unit id="8iXd0k.">
+                <source>label.genealogy_cursor_pause</source>
+                <target>Pauza</target>
+            </trans-unit>
+            <trans-unit id="EWkvZuL">
+                <source>label.genealogy_cursor_people</source>
+                <target>prikazane osobe:</target>
+            </trans-unit>
+            <trans-unit id="eLqMJQk">
+                <source>label.genealogy_cursor_play</source>
+                <target>Pogledaj kako se stablo puni</target>
+            </trans-unit>
+            <trans-unit id="IcHxtFJ">
+                <source>label.genealogy_date_issue</source>
+                <target>Datum za provjeru</target>
+            </trans-unit>
+            <trans-unit id="oS1TjHS">
+                <source>label.genealogy_date_issue_other</source>
+                <target>U odnosu na</target>
+            </trans-unit>
+            <trans-unit id="_TEMZn1">
+                <source>label.genealogy_date_issues</source>
+                <target>Nemogući datumi</target>
+            </trans-unit>
+            <trans-unit id="D8lSe_e">
+                <source>label.genealogy_date_issues_none</source>
+                <target>U stablu nema nemogućih datuma.</target>
+            </trans-unit>
+            <trans-unit id="qcFz0KG">
+                <source>label.genealogy_document_open</source>
+                <target>Pogledaj datoteku</target>
+            </trans-unit>
+            <trans-unit id="5SOJigx">
+                <source>label.genealogy_document_people</source>
+                <target>Osobe iz stabla</target>
+            </trans-unit>
+            <trans-unit id="l4IYvCa">
+                <source>label.genealogy_documents</source>
+                <target>Dokumenti i fotografije</target>
+            </trans-unit>
+            <trans-unit id="OtyxfMQ">
+                <source>label.genealogy_documents_cut</source>
+                <target>Prikazani dokumenti: prvih %count% od ukupno %total%. Suzite pretraživanje da biste vidjeli ostale.</target>
+            </trans-unit>
+            <trans-unit id="nqxtk8L">
+                <source>label.genealogy_documents_more</source>
+                <target>Učitaj još</target>
+            </trans-unit>
+            <trans-unit id="ar1qFMp">
+                <source>label.genealogy_documents_none</source>
+                <target>Nijedan dokument ne odgovara ovom pretraživanju.</target>
+            </trans-unit>
+            <trans-unit id="YUzVljk">
+                <source>label.genealogy_documents_root</source>
+                <target>Izvan mapa</target>
+            </trans-unit>
+            <trans-unit id="jUatqcX">
+                <source>label.genealogy_documents_search_help</source>
+                <target>Dio naziva ili prijepisa dokumenta</target>
+            </trans-unit>
+            <trans-unit id="IS2IMMM">
+                <source>label.genealogy_duplicate_other</source>
+                <target>Možda ista osoba kao</target>
+            </trans-unit>
+            <trans-unit id="FWhC5Zn">
+                <source>label.genealogy_duplicate_person</source>
+                <target>Osoba</target>
+            </trans-unit>
+            <trans-unit id="Dde.wCJ">
+                <source>label.genealogy_duplicate_to_merge</source>
+                <target>Treba spojiti u genealoškom programu</target>
+            </trans-unit>
+            <trans-unit id="2w0rX_i">
+                <source>label.genealogy_duplicates</source>
+                <target>Osobe koje su možda upisane dvaput</target>
+            </trans-unit>
+            <trans-unit id="7uK.Ejg">
+                <source>label.genealogy_duplicates_none</source>
+                <target>Pri zadnjem uvozu nije pronađena nijedna osoba upisana dvaput.</target>
+            </trans-unit>
+            <trans-unit id="uXyY.Ex">
+                <source>label.genealogy_explore</source>
+                <target>Istraži</target>
+            </trans-unit>
+            <trans-unit id="R0.QpAp">
+                <source>label.genealogy_export_csv</source>
+                <target>Tablica za proračunski program ili uvoz</target>
+            </trans-unit>
+            <trans-unit id="kaP_.7F">
+                <source>label.genealogy_export_ged</source>
+                <target>Format GEDCOM, koji čitaju sva genealoška web-mjesta i programi</target>
+            </trans-unit>
+            <trans-unit id="hVYLVXS">
+                <source>label.genealogy_export_gpkg</source>
+                <target>Baza programa Gramps s fotografijama i dokumentima</target>
+            </trans-unit>
+            <trans-unit id="ny7Iozo">
+                <source>label.genealogy_export_gramps</source>
+                <target>Baza slobodnog programa Gramps</target>
+            </trans-unit>
+            <trans-unit id="y0U7SfM">
+                <source>label.genealogy_export_vcs</source>
+                <target>Obiteljski datumi, za kalendar</target>
+            </trans-unit>
+            <trans-unit id="3gCOFX3">
+                <source>label.genealogy_fact</source>
+                <target>Činjenica</target>
+            </trans-unit>
+            <trans-unit id="JsudU8.">
+                <source>label.genealogy_fact_abandoned_keywords</source>
+                <target>napušten|nahod|nahoče</target>
+            </trans-unit>
+            <trans-unit id="PEBQDvI">
+                <source>label.genealogy_fact_content</source>
+                <target>Činjenica</target>
+            </trans-unit>
+            <trans-unit id="XZHnHVv">
+                <source>label.genealogy_fact_date</source>
+                <target>Datum</target>
+            </trans-unit>
+            <trans-unit id="7aIF89G">
+                <source>label.genealogy_fact_hidden</source>
+                <target>Skriveno</target>
+            </trans-unit>
+            <trans-unit id="wqcI8Mz">
+                <source>label.genealogy_fact_hidden_help</source>
+                <target>Skrivena zanimljivost ne prikazuje se ni na stranicama ni na osobnom listu, a uvoz je ne stvara ponovno.</target>
+            </trans-unit>
+            <trans-unit id="HqTzXlk">
+                <source>label.genealogy_fact_latest</source>
+                <target>Zadnja zanimljivost dodana %date%</target>
+            </trans-unit>
+            <trans-unit id="7Uy_Ch5">
+                <source>label.genealogy_fact_person</source>
+                <target>Osoba</target>
+            </trans-unit>
+            <trans-unit id="5nycWrI">
+                <source>label.genealogy_fact_person_help</source>
+                <target>Ime kako se prikazuje, čak i za osobu koje nema u stablu.</target>
+            </trans-unit>
+            <trans-unit id="qateMlN">
+                <source>label.genealogy_fact_relationship</source>
+                <target>Rodbinska veza: %relationship%</target>
+            </trans-unit>
+            <trans-unit id="g_OSBPC">
+                <source>label.genealogy_fact_relationship_label</source>
+                <target>Rodbinska veza</target>
+            </trans-unit>
+            <trans-unit id="BOdcy9z">
+                <source>label.genealogy_fact_republican_date</source>
+                <target>%day% %month%, godina %year%</target>
+            </trans-unit>
+            <trans-unit id="4raJIUf">
+                <source>label.genealogy_fact_rule</source>
+                <target>Pronađeno uvozom</target>
+            </trans-unit>
+            <trans-unit id="yJS7K1N">
+                <source>label.genealogy_fact_rule_centenarian</source>
+                <target>Stogodišnji život: %count% god.</target>
+            </trans-unit>
+            <trans-unit id="esXPb1P">
+                <source>label.genealogy_fact_rule_half</source>
+                <target>(polusrodstvo)</target>
+            </trans-unit>
+            <trans-unit id="9mPtXOg">
+                <source>label.genealogy_fact_rule_help</source>
+                <target>Pravilo koje je pronašlo ovu zanimljivost: sljedeći je uvoz ne zapisuje ponovno, a uklanja je ako je stablo više ne potvrđuje.</target>
+            </trans-unit>
+            <trans-unit id="jRFNZhW">
+                <source>label.genealogy_fact_rule_implex</source>
+                <target>Zajednica krvnih srodnika: %relation% osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="zBtV398">
+                <source>label.genealogy_fact_rule_name_abandoned</source>
+                <target>Napušteno dijete</target>
+            </trans-unit>
+            <trans-unit id="bwcw2bX">
+                <source>label.genealogy_fact_rule_name_centenarian</source>
+                <target>Stogodišnji život</target>
+            </trans-unit>
+            <trans-unit id="XaLUBkC">
+                <source>label.genealogy_fact_rule_name_implex</source>
+                <target>Zajednica srodnika</target>
+            </trans-unit>
+            <trans-unit id="TihhBkp">
+                <source>label.genealogy_fact_rule_name_old_father</source>
+                <target>Stariji otac</target>
+            </trans-unit>
+            <trans-unit id="nLLxxng">
+                <source>label.genealogy_fact_rule_name_republican</source>
+                <target>Francuski republikanski kalendar</target>
+            </trans-unit>
+            <trans-unit id="j7gnv78">
+                <source>label.genealogy_fact_rule_name_short_life</source>
+                <target>Vrlo kratak život</target>
+            </trans-unit>
+            <trans-unit id="FkbhbY5">
+                <source>label.genealogy_fact_rule_name_twins</source>
+                <target>Blizanci</target>
+            </trans-unit>
+            <trans-unit id="HzR.V3a">
+                <source>label.genealogy_fact_rule_name_unions</source>
+                <target>Više zajednica</target>
+            </trans-unit>
+            <trans-unit id="beyOj3l">
+                <source>label.genealogy_fact_rule_name_unknown_father</source>
+                <target>Nepoznat otac</target>
+            </trans-unit>
+            <trans-unit id="rA4Gz5I">
+                <source>label.genealogy_fact_rule_old_father</source>
+                <target>Dob oca pri rođenju djeteta: %count% god.</target>
+            </trans-unit>
+            <trans-unit id="kvaenOu">
+                <source>label.genealogy_fact_rule_republican</source>
+                <target>Rođenje prema francuskom republikanskom kalendaru: %date%</target>
+            </trans-unit>
+            <trans-unit id="4W.A4ge">
+                <source>label.genealogy_fact_rule_short_life</source>
+                <target>{0}Smrt na dan rođenja|%count% dan života|%count% dana života|%count% dana života</target>
+            </trans-unit>
+            <trans-unit id="ORddWaz">
+                <source>label.genealogy_fact_rule_twins</source>
+                <target>Blizanac ili blizanka osobe: %names%</target>
+            </trans-unit>
+            <trans-unit id="vQKnV44">
+                <source>label.genealogy_fact_rule_twins_female</source>
+                <target>Blizanka osobe: %names%</target>
+            </trans-unit>
+            <trans-unit id="MRgVxdG">
+                <source>label.genealogy_fact_rule_twins_male</source>
+                <target>Blizanac osobe: %names%</target>
+            </trans-unit>
+            <trans-unit id="H2m5gd8">
+                <source>label.genealogy_fact_rule_unions</source>
+                <target>Broj zajednica: %count%</target>
+            </trans-unit>
+            <trans-unit id=".GjpDKT">
+                <source>label.genealogy_fact_rule_unknown_father</source>
+                <target>Nepoznat otac</target>
+            </trans-unit>
+            <trans-unit id="k2Oz1YS">
+                <source>label.genealogy_fact_xref</source>
+                <target>Osobni list</target>
+            </trans-unit>
+            <trans-unit id="VcQV7dE">
+                <source>label.genealogy_fact_xref_help</source>
+                <target>Osoba iz stabla o kojoj govori ova zanimljivost: prikazuje se na njezinu osobnom listu.</target>
+            </trans-unit>
+            <trans-unit id="gugqLt3">
+                <source>label.genealogy_facts</source>
+                <target>Zanimljivosti</target>
+            </trans-unit>
+            <trans-unit id="C.7mAn3">
+                <source>label.genealogy_families</source>
+                <target>Obitelji</target>
+            </trans-unit>
+            <trans-unit id="Io399gT">
+                <source>label.genealogy_family</source>
+                <target>Obitelj</target>
+            </trans-unit>
+            <trans-unit id="YwnFOXY">
+                <source>label.genealogy_file_size_units</source>
+                <target>B|KB|MB|GB|TB</target>
+            </trans-unit>
+            <trans-unit id="ovzkv9I">
+                <source>label.genealogy_gedcom</source>
+                <target>Stablo (GEDCOM)</target>
+            </trans-unit>
+            <trans-unit id="qD4KnMI">
+                <source>label.genealogy_gedcom_file</source>
+                <target>GEDCOM datoteka</target>
+            </trans-unit>
+            <trans-unit id="hhEuIuy">
+                <source>label.genealogy_gedcom_file_help</source>
+                <target>Datoteka .ged ili GEDZIP datoteka .zip koja sadrži GEDCOM i njegove medije (zapisuju se u mapu medija), najviše 512 MB, od toga 128 MB za GEDCOM. Svaki se medij pronalazi po nazivu datoteke, bez obzira na mape: ne preimenujte datoteke. Zaglavlje datoteke (vaša adresa, vaš telefon) nikad se ne čita.</target>
+            </trans-unit>
+            <trans-unit id="QeMWzDL">
+                <source>label.genealogy_gedcom_force</source>
+                <target>Uvezi čak i jednaku datoteku</target>
+            </trans-unit>
+            <trans-unit id="5QgRPJB">
+                <source>label.genealogy_gedcom_force_help</source>
+                <target>Ako ovo nije označeno, datoteka jednaka zadnjoj uvezenoj ništa ne mijenja.</target>
+            </trans-unit>
+            <trans-unit id=".YcNXEh">
+                <source>label.genealogy_gedcom_import</source>
+                <target>Uvezi</target>
+            </trans-unit>
+            <trans-unit id="OGhhJSF">
+                <source>label.genealogy_grandchildren</source>
+                <target>Unuci</target>
+            </trans-unit>
+            <trans-unit id="wvoOq64">
+                <source>label.genealogy_grandparents</source>
+                <target>Djedovi i bake</target>
+            </trans-unit>
+            <trans-unit id="WHpPXEY">
+                <source>label.genealogy_history</source>
+                <target>Povijest</target>
+            </trans-unit>
+            <trans-unit id="p_3MZz2">
+                <source>label.genealogy_history_action_added</source>
+                <target>Dodano</target>
+            </trans-unit>
+            <trans-unit id="d5EPJ1M">
+                <source>label.genealogy_history_action_changed</source>
+                <target>Ispravljeno</target>
+            </trans-unit>
+            <trans-unit id="ZNVgoYn">
+                <source>label.genealogy_history_action_removed</source>
+                <target>Uklonjeno</target>
+            </trans-unit>
+            <trans-unit id="WFGjK1L">
+                <source>label.genealogy_history_kind_event_note</source>
+                <target>%event% (bilješka)</target>
+            </trans-unit>
+            <trans-unit id="p_dPUFQ">
+                <source>label.genealogy_history_kind_media</source>
+                <target>Dokument</target>
+            </trans-unit>
+            <trans-unit id="lzCCteR">
+                <source>label.genealogy_history_kind_name</source>
+                <target>Naziv</target>
+            </trans-unit>
+            <trans-unit id="Is4sEt6">
+                <source>label.genealogy_history_kind_note</source>
+                <target>Bilješke</target>
+            </trans-unit>
+            <trans-unit id="kTEo5_a">
+                <source>label.genealogy_history_kind_other_name</source>
+                <target>Drugo ime</target>
+            </trans-unit>
+            <trans-unit id="SuMBUCG">
+                <source>label.genealogy_history_kind_parents</source>
+                <target>Roditelji</target>
+            </trans-unit>
+            <trans-unit id="5n5lXmv">
+                <source>label.genealogy_history_kind_record</source>
+                <target>Osobni list</target>
+            </trans-unit>
+            <trans-unit id="73y7WC1">
+                <source>label.genealogy_history_kind_source</source>
+                <target>Izvor</target>
+            </trans-unit>
+            <trans-unit id="kYnGT3c">
+                <source>label.genealogy_history_kind_spouses</source>
+                <target>Par</target>
+            </trans-unit>
+            <trans-unit id="0Y.Aass">
+                <source>label.genealogy_history_kind_transcription</source>
+                <target>Prijepis dokumenta</target>
+            </trans-unit>
+            <trans-unit id="fuXMW9V">
+                <source>label.genealogy_history_kind_union</source>
+                <target>Zajednica</target>
+            </trans-unit>
+            <trans-unit id="5mBjm_3">
+                <source>label.genealogy_history_media_added</source>
+                <target>Dodana %count% fotografija ili dokument|Dodane %count% fotografije i dokumenta|Dodano %count% fotografija i dokumenata</target>
+            </trans-unit>
+            <trans-unit id="oDLGptC">
+                <source>label.genealogy_history_people_added</source>
+                <target>Dodana %count% osoba|Dodane %count% osobe|Dodano %count% osoba</target>
+            </trans-unit>
+            <trans-unit id="6xoG7tW">
+                <source>label.genealogy_history_people_changed</source>
+                <target>Dopunjen ili ispravljen %count% osobni list|Dopunjena ili ispravljena %count% osobna lista|Dopunjeno ili ispravljeno %count% osobnih listova</target>
+            </trans-unit>
+            <trans-unit id="4E4YxKv">
+                <source>label.genealogy_history_people_removed</source>
+                <target>Uklonjena %count% osoba|Uklonjene %count% osobe|Uklonjeno %count% osoba</target>
+            </trans-unit>
+            <trans-unit id="jWYhcTT">
+                <source>label.genealogy_homonyms</source>
+                <target>Osobe istog imena</target>
+            </trans-unit>
+            <trans-unit id="gq7HGLp">
+                <source>label.genealogy_homonyms_ancestors</source>
+                <target>Isto prvo ime među precima</target>
+            </trans-unit>
+            <trans-unit id="zFMcDqQ">
+                <source>label.genealogy_homonyms_names</source>
+                <target>Isto prezime, jedno zajedničko ime</target>
+            </trans-unit>
+            <trans-unit id="lVCtpfs">
+                <source>label.genealogy_homonyms_none</source>
+                <target>nije poznato krvno srodstvo</target>
+            </trans-unit>
+            <trans-unit id="HQEpWlu">
+                <source>label.genealogy_implex_pdf</source>
+                <target>Pogledaj shemu u PDF-u</target>
+            </trans-unit>
+            <trans-unit id="CAVR9Lr">
+                <source>label.genealogy_implexes</source>
+                <target>Zajednice srodnika</target>
+            </trans-unit>
+            <trans-unit id="q4NL1yt">
+                <source>label.genealogy_implexes_none</source>
+                <target>Nijedna zajednica u stablu ne povezuje dvije osobe koje su već bile u srodstvu.</target>
+            </trans-unit>
+            <trans-unit id="xnBIqKN">
+                <source>label.genealogy_imported_at</source>
+                <target>Uvezeno</target>
+            </trans-unit>
+            <trans-unit id="bCMLMtS">
+                <source>label.genealogy_imports</source>
+                <target>Posljednji uvozi</target>
+            </trans-unit>
+            <trans-unit id="Jg8fMVW">
+                <source>label.genealogy_imports_none</source>
+                <target>Još nije uvezeno nijedno stablo.</target>
+            </trans-unit>
+            <trans-unit id="6Wx_aGx">
+                <source>label.genealogy_invite</source>
+                <target>Pozovi e-poštom</target>
+            </trans-unit>
+            <trans-unit id="6A12eUu">
+                <source>label.genealogy_keep_tie</source>
+                <target>Zadrži ovu vezu</target>
+            </trans-unit>
+            <trans-unit id="OWgBTM7">
+                <source>label.genealogy_library</source>
+                <target>Dokumenti</target>
+            </trans-unit>
+            <trans-unit id="zMDnq_z">
+                <source>label.genealogy_life</source>
+                <target>Život</target>
+            </trans-unit>
+            <trans-unit id=".wC808M">
+                <source>label.genealogy_media</source>
+                <target>Mediji</target>
+            </trans-unit>
+            <trans-unit id="NILgPFZ">
+                <source>label.genealogy_missing_all</source>
+                <target>Svi naraštaji</target>
+            </trans-unit>
+            <trans-unit id="paK8T7u">
+                <source>label.genealogy_missing_generation</source>
+                <target>Naraštaj %generation%</target>
+            </trans-unit>
+            <trans-unit id="uEQqP8b">
+                <source>label.genealogy_missing_none</source>
+                <target>Među vašim precima ne nedostaje nijedan zapis.</target>
+            </trans-unit>
+            <trans-unit id="YeIAyUF">
+                <source>label.genealogy_missing_sources</source>
+                <target>Izvori koji nedostaju</target>
+            </trans-unit>
+            <trans-unit id="PDWTYph">
+                <source>label.genealogy_missing_tell</source>
+                <target>Imam podatak</target>
+            </trans-unit>
+            <trans-unit id="8t1LFOe">
+                <source>label.genealogy_missing_unlinked</source>
+                <target>Vaš račun još nije povezan s vašim osobnim listom: zapisi koji nedostaju za vaše pretke prikazat će se nakon povezivanja.</target>
+            </trans-unit>
+            <trans-unit id="Wxaijzy">
+                <source>label.genealogy_my_sheet</source>
+                <target>Moj osobni list</target>
+            </trans-unit>
+            <trans-unit id="nJS0EvM">
+                <source>label.genealogy_news</source>
+                <target>Novosti</target>
+            </trans-unit>
+            <trans-unit id="C11Za62">
+                <source>label.genealogy_news_content</source>
+                <target>Novost</target>
+            </trans-unit>
+            <trans-unit id="KhLSEx0">
+                <source>label.genealogy_news_date</source>
+                <target>Datum</target>
+            </trans-unit>
+            <trans-unit id="HUp61YQ">
+                <source>label.genealogy_news_item</source>
+                <target>Novost</target>
+            </trans-unit>
+            <trans-unit id="jzAX1QY">
+                <source>label.genealogy_news_url</source>
+                <target>Poveznica</target>
+            </trans-unit>
+            <trans-unit id="yjIOTiI">
+                <source>label.genealogy_news_url_help</source>
+                <target>Gdje se vidi dodani sadržaj: stranica web-mjesta (/noms) ili http(s) adresa; u protivnom ostavite prazno.</target>
+            </trans-unit>
+            <trans-unit id="GqETOW1">
+                <source>label.genealogy_notes</source>
+                <target>Bilješke</target>
+            </trans-unit>
+            <trans-unit id="66z1fgk">
+                <source>label.genealogy_other_name</source>
+                <target>%kind%: %name%</target>
+            </trans-unit>
+            <trans-unit id="_wQryDW">
+                <source>label.genealogy_other_sources</source>
+                <target>Drugi izvori</target>
+            </trans-unit>
+            <trans-unit id="weRqyKJ">
+                <source>label.genealogy_parents</source>
+                <target>Roditelji</target>
+            </trans-unit>
+            <trans-unit id="yOYMgBo">
+                <source>label.genealogy_people</source>
+                <target>Osobe</target>
+            </trans-unit>
+            <trans-unit id="GtsjKSE">
+                <source>label.genealogy_place_events</source>
+                <target>Broj događaja: %count%</target>
+            </trans-unit>
+            <trans-unit id="mMEK4ts">
+                <source>label.genealogy_places</source>
+                <target>Mjesta</target>
+            </trans-unit>
+            <trans-unit id="M0v4KV3">
+                <source>label.genealogy_places_all</source>
+                <target>Sva mjesta</target>
+            </trans-unit>
+            <trans-unit id="mFpKXv2">
+                <source>label.genealogy_prepare_all</source>
+                <target>Pripremi sve ponovno</target>
+            </trans-unit>
+            <trans-unit id="nfqT4gJ">
+                <source>label.genealogy_prepare_asked</source>
+                <target>Priprema je zatražena</target>
+            </trans-unit>
+            <trans-unit id="y8djPr7">
+                <source>label.genealogy_report_person</source>
+                <target>Osobni list osobe iz stabla</target>
+            </trans-unit>
+            <trans-unit id="OAQU8kd">
+                <source>label.genealogy_same_day</source>
+                <target>Na isti dan (%day%)</target>
+            </trans-unit>
+            <trans-unit id="t6STRX0">
+                <source>label.genealogy_search</source>
+                <target>Traži</target>
+            </trans-unit>
+            <trans-unit id="tFFQ.Aj">
+                <source>label.genealogy_search_all</source>
+                <target>Prikaži sve rezultate</target>
+            </trans-unit>
+            <trans-unit id="6_3yPN2">
+                <source>label.genealogy_search_found</source>
+                <target>Pronađene osobe (%count%)</target>
+            </trans-unit>
+            <trans-unit id="4SZw8o.">
+                <source>label.genealogy_search_help</source>
+                <target>Prezime, ime ili identifikator</target>
+            </trans-unit>
+            <trans-unit id="DJ7MKLp">
+                <source>label.genealogy_search_more</source>
+                <target>Broj prikazanih osoba: %count%. Suzite pretraživanje da biste vidjeli ostale.</target>
+            </trans-unit>
+            <trans-unit id="yfxsjJf">
+                <source>label.genealogy_search_none</source>
+                <target>Nijedna osoba ne odgovara ovom pretraživanju.</target>
+            </trans-unit>
+            <trans-unit id="rzLZyQp">
+                <source>label.genealogy_see_act</source>
+                <target>Pogledaj zapis</target>
+            </trans-unit>
+            <trans-unit id="4X90AV4">
+                <source>label.genealogy_siblings</source>
+                <target>Braća i sestre</target>
+            </trans-unit>
+            <trans-unit id="1_vy0rb">
+                <source>label.genealogy_sources</source>
+                <target>Izvori</target>
+            </trans-unit>
+            <trans-unit id="0FfLRtr">
+                <source>label.genealogy_statistics</source>
+                <target>Statistika</target>
+            </trans-unit>
+            <trans-unit id="T153KbE">
+                <source>label.genealogy_stories</source>
+                <target>Priče</target>
+            </trans-unit>
+            <trans-unit id="uPg5Bsk">
+                <source>label.genealogy_surnames</source>
+                <target>Prezimena</target>
+            </trans-unit>
+            <trans-unit id="4t7pFkv">
+                <source>label.genealogy_surnames_all</source>
+                <target>Sva prezimena</target>
+            </trans-unit>
+            <trans-unit id="8H_3NQ1">
+                <source>label.genealogy_this_is_me</source>
+                <target>Poveži s ovom osobom</target>
+            </trans-unit>
+            <trans-unit id="eVf14WB">
+                <source>label.genealogy_tied_to</source>
+                <target>Vaš je račun povezan s osobnim listom osobe %name%.</target>
+            </trans-unit>
+            <trans-unit id="kmwVssA">
+                <source>label.genealogy_ties</source>
+                <target>Druge veze</target>
+            </trans-unit>
+            <trans-unit id="gJoxh.l">
+                <source>label.genealogy_today</source>
+                <target>Danas u obitelji</target>
+            </trans-unit>
+            <trans-unit id="z0un4OA">
+                <source>label.genealogy_transcribed</source>
+                <target>prepisano</target>
+            </trans-unit>
+            <trans-unit id="zfZ9gWs">
+                <source>label.genealogy_transcription</source>
+                <target>Prijepis</target>
+            </trans-unit>
+            <trans-unit id="pz2D4tK">
+                <source>label.genealogy_tree3d</source>
+                <target>3D stablo</target>
+            </trans-unit>
+            <trans-unit id="hdOI.xz">
+                <source>label.genealogy_tree3d_branch</source>
+                <target>Grana: %name%</target>
+            </trans-unit>
+            <trans-unit id="WAIzTFw">
+                <source>label.genealogy_tree3d_branches</source>
+                <target>Grane</target>
+            </trans-unit>
+            <trans-unit id="KqncXmU">
+                <source>label.genealogy_tree3d_center</source>
+                <target>Usmjeri stablo na ovu osobu</target>
+            </trans-unit>
+            <trans-unit id="chK6ZdF">
+                <source>label.genealogy_tree3d_children</source>
+                <target>Djeca</target>
+            </trans-unit>
+            <trans-unit id="DgCRsoJ">
+                <source>label.genealogy_tree3d_close_family</source>
+                <target>Uža obitelj (roditelji, djedovi i bake, stričevi, ujaci i tete, bratići i sestrične)</target>
+            </trans-unit>
+            <trans-unit id="43S.gnb">
+                <source>label.genealogy_tree3d_colour</source>
+                <target>Boje</target>
+            </trans-unit>
+            <trans-unit id="8ixDyHR">
+                <source>label.genealogy_tree3d_colour_branch</source>
+                <target>Boja po grani</target>
+            </trans-unit>
+            <trans-unit id="qOtISVd">
+                <source>label.genealogy_tree3d_colour_sex</source>
+                <target>Boja po spolu</target>
+            </trans-unit>
+            <trans-unit id="xu.ikJH">
+                <source>label.genealogy_tree3d_down</source>
+                <target>Dolje</target>
+            </trans-unit>
+            <trans-unit id="Tr99.9e">
+                <source>label.genealogy_tree3d_failed</source>
+                <target>Stablo se nije moglo učitati.</target>
+            </trans-unit>
+            <trans-unit id="06jmUZi">
+                <source>label.genealogy_tree3d_fullscreen</source>
+                <target>Cijeli zaslon</target>
+            </trans-unit>
+            <trans-unit id="_c8C3Ia">
+                <source>label.genealogy_tree3d_help</source>
+                <target>Preci su u stošcu iznad, potomci ispod, po jedan naraštaj na svakoj razini; muškarci su kocke, a žene kugle. Povucite za okretanje, kotačićem zumirajte, a strelicama ili povlačenjem desnom tipkom pomičite prikaz. Kliknite osobu za njezin osobni list, a granu da biste je izdvojili.</target>
+            </trans-unit>
+            <trans-unit id="xkl5SfG">
+                <source>label.genealogy_tree3d_home</source>
+                <target>Povratak na početak</target>
+            </trans-unit>
+            <trans-unit id="o6nOGGf">
+                <source>label.genealogy_tree3d_left</source>
+                <target>Lijevo</target>
+            </trans-unit>
+            <trans-unit id="BEYjLYw">
+                <source>label.genealogy_tree3d_loading</source>
+                <target>Učitavanje stabla…</target>
+            </trans-unit>
+            <trans-unit id="btc3jie">
+                <source>label.genealogy_tree3d_move</source>
+                <target>Pomakni prikaz</target>
+            </trans-unit>
+            <trans-unit id="SZ.34q.">
+                <source>label.genealogy_tree3d_of</source>
+                <target>3D stablo osobe %name%</target>
+            </trans-unit>
+            <trans-unit id="Z6hRz7T">
+                <source>label.genealogy_tree3d_open</source>
+                <target>3D stablo</target>
+            </trans-unit>
+            <trans-unit id="u26r2CT">
+                <source>label.genealogy_tree3d_overview</source>
+                <target>Pregled cjeline</target>
+            </trans-unit>
+            <trans-unit id="NMwntNA">
+                <source>label.genealogy_tree3d_parents</source>
+                <target>Roditelji</target>
+            </trans-unit>
+            <trans-unit id="COAAb_g">
+                <source>label.genealogy_tree3d_right</source>
+                <target>Desno</target>
+            </trans-unit>
+            <trans-unit id="YVlHNb8">
+                <source>label.genealogy_tree3d_search</source>
+                <target>Traži osobu</target>
+            </trans-unit>
+            <trans-unit id="sNTu9AW">
+                <source>label.genealogy_tree3d_shut</source>
+                <target>Zatvori</target>
+            </trans-unit>
+            <trans-unit id="lZXD.lu">
+                <source>label.genealogy_tree3d_spouses</source>
+                <target>Partneri</target>
+            </trans-unit>
+            <trans-unit id="euVsLc_">
+                <source>label.genealogy_tree3d_unrelated</source>
+                <target>Bez srodstva</target>
+            </trans-unit>
+            <trans-unit id="2NQMOhs">
+                <source>label.genealogy_tree3d_up</source>
+                <target>Gore</target>
+            </trans-unit>
+            <trans-unit id="T6KaMaF">
+                <source>label.genealogy_tree3d_view</source>
+                <target>Prikaz</target>
+            </trans-unit>
+            <trans-unit id="x1VJpRC">
+                <source>label.genealogy_tree3d_view_all</source>
+                <target>Cijela obitelj</target>
+            </trans-unit>
+            <trans-unit id="glRACaW">
+                <source>label.genealogy_tree3d_view_lineage</source>
+                <target>Preci i potomci</target>
+            </trans-unit>
+            <trans-unit id="tch9D_b">
+                <source>label.genealogy_tree3d_windowed</source>
+                <target>Izađi iz cijelog zaslona</target>
+            </trans-unit>
+            <trans-unit id="1HLynuT">
+                <source>label.genealogy_tree_chart</source>
+                <target>Stablo oko vas</target>
+            </trans-unit>
+            <trans-unit id="Olv6xQ2">
+                <source>label.genealogy_tree_chart_help</source>
+                <target>Zumirajte kotačićem miša, dvama prstima ili gumbima, a zatim povucite stablo. Kliknite osobu da biste stablo usmjerili na nju.</target>
+            </trans-unit>
+            <trans-unit id="U6pRAWb">
+                <source>label.genealogy_tree_checks</source>
+                <target>Provjere stabla</target>
+            </trans-unit>
+            <trans-unit id="SgOAfYd">
+                <source>label.genealogy_tree_open</source>
+                <target>Interaktivno stablo</target>
+            </trans-unit>
+            <trans-unit id="wgtnzxi">
+                <source>label.genealogy_tree_open_sheet</source>
+                <target>Pogledaj osobni list</target>
+            </trans-unit>
+            <trans-unit id="f2m9vyC">
+                <source>label.genealogy_tree_whole</source>
+                <target>Cijelo stablo</target>
+            </trans-unit>
+            <trans-unit id="e61hKcD">
+                <source>label.genealogy_unfound_record</source>
+                <target>Zapis nije moguće pronaći</target>
+            </trans-unit>
+            <trans-unit id="TiCTQeZ">
+                <source>label.genealogy_unfound_record_date</source>
+                <target>Označeno</target>
+            </trans-unit>
+            <trans-unit id="BYWqHZ3">
+                <source>label.genealogy_unfound_record_note</source>
+                <target>Napomena</target>
+            </trans-unit>
+            <trans-unit id="xhMbcxl">
+                <source>label.genealogy_unfound_record_note_help</source>
+                <target>Gdje se tražio, da se ne traži dvaput.</target>
+            </trans-unit>
+            <trans-unit id="t7yPvm4">
+                <source>label.genealogy_unfound_records</source>
+                <target>Zapisi koje nije moguće pronaći</target>
+            </trans-unit>
+            <trans-unit id="zW_j3nY">
+                <source>label.genealogy_union</source>
+                <target>U zajednici s</target>
+            </trans-unit>
+            <trans-unit id="ukLEguL">
+                <source>label.genealogy_unlinked</source>
+                <target>Ne možete se pronaći? Pišite administratoru web-mjesta i on će vas dodati u stablo.</target>
+            </trans-unit>
+            <trans-unit id="EztJFQV">
+                <source>label.genealogy_unlinked_contact</source>
+                <target>Piši administratoru</target>
+            </trans-unit>
+            <trans-unit id="wMdmzAG">
+                <source>label.genealogy_wheel</source>
+                <target>Krug predaka</target>
+            </trans-unit>
+            <trans-unit id="65.CTtl">
+                <source>label.genealogy_wheel_help</source>
+                <target>Zumirajte kotačićem miša, dvama prstima ili gumbima, a zatim povucite krug. Kliknite pretka da biste otvorili njegov krug, a zelenu kvačicu da biste vidjeli zapis.</target>
+            </trans-unit>
+            <trans-unit id="ITPDM05">
+                <source>label.genealogy_wheel_in</source>
+                <target>Povećaj</target>
+            </trans-unit>
+            <trans-unit id="wxd6X9T">
+                <source>label.genealogy_wheel_open</source>
+                <target>Interaktivni krug</target>
+            </trans-unit>
+            <trans-unit id="UYExaBz">
+                <source>label.genealogy_wheel_out</source>
+                <target>Smanji</target>
+            </trans-unit>
+            <trans-unit id="p3IX6TD">
+                <source>label.genealogy_wheel_whole</source>
+                <target>Cijeli krug</target>
+            </trans-unit>
+            <trans-unit id="3zhBWif">
+                <source>label.genealogy_who_am_i_help</source>
+                <target>Pronađite se u stablu: ovdje će se zatim prikazivati vaša obitelj, vaši dokumenti i vaše stablo.</target>
+            </trans-unit>
+            <trans-unit id=".EDlFTX">
+                <source>label.genealogy_years_ago</source>
+                <target>prije %count% godinu|prije %count% godine|prije %count% godina</target>
+            </trans-unit>
+            <trans-unit id="Ci91vKe">
+                <source>label.guided_project_genealogy_account</source>
+                <target>Povezivanje računa s osobnim listom</target>
+            </trans-unit>
+            <trans-unit id="iZAJfIF">
+                <source>label.guided_project_genealogy_fact</source>
+                <target>Pisanje zanimljivosti</target>
+            </trans-unit>
+            <trans-unit id="fPHbu0i">
+                <source>label.guided_project_genealogy_gedcom</source>
+                <target>Uvoz stabla</target>
+            </trans-unit>
+            <trans-unit id="ukHQsEt">
+                <source>label.guided_project_genealogy_invite</source>
+                <target>Pozivanje člana obitelji</target>
+            </trans-unit>
+            <trans-unit id="XgZ.Py3">
+                <source>label.guided_project_genealogy_news</source>
+                <target>Objava novosti</target>
+            </trans-unit>
+            <trans-unit id="TMNHAmy">
+                <source>label.guided_project_genealogy_prepare</source>
+                <target>Ponovna priprema svega nakon ažuriranja</target>
+            </trans-unit>
+            <trans-unit id="46cDJx2">
+                <source>label.guided_project_genealogy_tree_checks</source>
+                <target>Provjera stabla</target>
+            </trans-unit>
+            <trans-unit id="NGA_E5X">
+                <source>label.guided_step_genealogy_account_open</source>
+                <target>Nova veza</target>
+            </trans-unit>
+            <trans-unit id="jwsXN92">
+                <source>label.guided_step_genealogy_account_person</source>
+                <target>Osoba</target>
+            </trans-unit>
+            <trans-unit id="3EdQK28">
+                <source>label.guided_step_genealogy_account_save</source>
+                <target>Spremanje</target>
+            </trans-unit>
+            <trans-unit id="BEHzSdB">
+                <source>label.guided_step_genealogy_account_user</source>
+                <target>Račun</target>
+            </trans-unit>
+            <trans-unit id="reSacdz">
+                <source>label.guided_step_genealogy_fact_content</source>
+                <target>Zanimljivost</target>
+            </trans-unit>
+            <trans-unit id="cbgUlmG">
+                <source>label.guided_step_genealogy_fact_hidden</source>
+                <target>Sakrij</target>
+            </trans-unit>
+            <trans-unit id="U4Qf1ps">
+                <source>label.guided_step_genealogy_fact_open</source>
+                <target>Nova zanimljivost</target>
+            </trans-unit>
+            <trans-unit id="SiKO4oc">
+                <source>label.guided_step_genealogy_fact_person</source>
+                <target>Osoba</target>
+            </trans-unit>
+            <trans-unit id="R.BPS9H">
+                <source>label.guided_step_genealogy_fact_save</source>
+                <target>Spremi</target>
+            </trans-unit>
+            <trans-unit id="CQI3C1q">
+                <source>label.guided_step_genealogy_fact_xref</source>
+                <target>Osobni list osobe</target>
+            </trans-unit>
+            <trans-unit id="Mibi92L">
+                <source>label.guided_step_genealogy_gedcom_done</source>
+                <target>Gotovo</target>
+            </trans-unit>
+            <trans-unit id="LrCQY91">
+                <source>label.guided_step_genealogy_gedcom_file</source>
+                <target>Datoteka</target>
+            </trans-unit>
+            <trans-unit id="Ec4bznH">
+                <source>label.guided_step_genealogy_gedcom_import</source>
+                <target>Uvoz</target>
+            </trans-unit>
+            <trans-unit id="qtMcT4y">
+                <source>label.guided_step_genealogy_gedcom_open</source>
+                <target>Zaslon stabla</target>
+            </trans-unit>
+            <trans-unit id="iGFIAsw">
+                <source>label.guided_step_genealogy_invite_done</source>
+                <target>Poslano</target>
+            </trans-unit>
+            <trans-unit id="8mYpbqN">
+                <source>label.guided_step_genealogy_invite_email</source>
+                <target>Adresa</target>
+            </trans-unit>
+            <trans-unit id="GRjkTRq">
+                <source>label.guided_step_genealogy_invite_open</source>
+                <target>Pozivnice</target>
+            </trans-unit>
+            <trans-unit id="S.LygT0">
+                <source>label.guided_step_genealogy_invite_sheet</source>
+                <target>Osobni list člana obitelji</target>
+            </trans-unit>
+            <trans-unit id="QGArRlL">
+                <source>label.guided_step_genealogy_news_content</source>
+                <target>Novost</target>
+            </trans-unit>
+            <trans-unit id="n92yOpZ">
+                <source>label.guided_step_genealogy_news_open</source>
+                <target>Dodavanje novosti</target>
+            </trans-unit>
+            <trans-unit id="Pl4Ob3.">
+                <source>label.guided_step_genealogy_news_save</source>
+                <target>Spremi</target>
+            </trans-unit>
+            <trans-unit id="qb2Oeil">
+                <source>label.guided_step_genealogy_news_url</source>
+                <target>Poveznica</target>
+            </trans-unit>
+            <trans-unit id="DwXEgaf">
+                <source>label.guided_step_genealogy_prepare_done</source>
+                <target>Gotovo</target>
+            </trans-unit>
+            <trans-unit id="pWUR_a3">
+                <source>label.guided_step_genealogy_prepare_open</source>
+                <target>Nadzorna ploča</target>
+            </trans-unit>
+            <trans-unit id="_mKgOsJ">
+                <source>label.guided_step_genealogy_prepare_run</source>
+                <target>Pripremi sve ponovno</target>
+            </trans-unit>
+            <trans-unit id="0Y.AD7n">
+                <source>label.guided_step_genealogy_tree_checks_dates</source>
+                <target>Zabilježi datume</target>
+            </trans-unit>
+            <trans-unit id="BNzrGDf">
+                <source>label.guided_step_genealogy_tree_checks_done</source>
+                <target>Gotovo</target>
+            </trans-unit>
+            <trans-unit id="DfPD5br">
+                <source>label.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Odgovori na dvostruke unose</target>
+            </trans-unit>
+            <trans-unit id="jh9dt9Z">
+                <source>label.guided_step_genealogy_tree_checks_open</source>
+                <target>Otvori provjere</target>
+            </trans-unit>
+            <trans-unit id="Du_M_yq">
+                <source>label.info_genealogy_accounts</source>
+                <target>Povežite račun odobrenog člana s njegovim osobnim listom u stablu: blok Moj osobni list tada ga vodi na njegov osobni list. Veza ostaje od uvoza do uvoza, a nestaje zajedno s računom.</target>
+            </trans-unit>
+            <trans-unit id="y9usSsW">
+                <source>label.info_genealogy_checks</source>
+                <target>Ove su osobe pri uvozu povezane uz određenu dvojbu. Navedite radi li se o istoj osobi ili o dvjema osobama: stalni identifikator, povezani račun i povijest slijede vaš odgovor.</target>
+            </trans-unit>
+            <trans-unit id="Ru8_n5o">
+                <source>label.info_genealogy_date_issues</source>
+                <target>Ovi datumi ne mogu biti točni. Ispravite ih u svojem genealoškom programu, a zatim ponovno prenesite GEDCOM.</target>
+            </trans-unit>
+            <trans-unit id="vMPPZiF">
+                <source>label.info_genealogy_duplicates</source>
+                <target>Isto ime, spolovi koji se ne isključuju, bliske godine. Navedite radi li se o istoj osobi, koju treba spojiti u vašem genealoškom programu, ili o dvjema osobama, koje se više neće predlagati.</target>
+            </trans-unit>
+            <trans-unit id="fKerM00">
+                <source>label.info_genealogy_facts</source>
+                <target>Zanimljivosti i priče o osobama iz stabla, napisane ovdje ili pronađene pri svakom uvozu (vrlo kratak život, nepoznat otac, blizanci, stogodišnji život...): prikazuju se na njihovu osobnom listu. Sakrijte pronađenu zanimljivost koju nije vrijedno ispričati.</target>
+            </trans-unit>
+            <trans-unit id="vV9ypzW">
+                <source>label.info_genealogy_gedcom</source>
+                <target>Prenesite GEDCOM datoteku izvezenu iz svojeg genealoškog programa: ona postaje stablo web-mjesta, a osobe kojih u datoteci više nema uklanjaju se. Stablo se uređuje u programu, nikad ovdje. GEDZIP datoteka .zip donosi i medije; datoteka prenesena FTP-om u private/medias/genealogy/inbox uvozi se sama u roku od četvrt sata. Svaka osoba zadržava svoj stalni identifikator od uvoza do uvoza; dvojbena povezivanja navedena su za provjeru.</target>
+            </trans-unit>
+            <trans-unit id="VkWnSUZ">
+                <source>label.info_genealogy_news</source>
+                <target>Vaše objave o genealogiji, po jedan datirani redak za svaku: stranica s poviješću umeće ih među ono što su uvozi dodali, izmijenili ili uklonili.</target>
+            </trans-unit>
+            <trans-unit id="VM1wQTW">
+                <source>label.info_genealogy_tree_checks</source>
+                <target>Osobe koje su možda upisane dvaput, pronađene pri svakom uvozu, i nemogući datumi u stablu, koje treba ispraviti u genealoškom programu.</target>
+            </trans-unit>
+            <trans-unit id="0z7LYEW">
+                <source>label.info_genealogy_unfound_records</source>
+                <target>Zapisi koji su uzalud traženi i koje izvori koji nedostaju više ne traže; brisanjem oznake zapis se ponovno traži.</target>
+            </trans-unit>
+            <trans-unit id="9pAPWd_">
+                <source>life.child_f</source>
+                <target>kćeri</target>
+            </trans-unit>
+            <trans-unit id="5a.XFFe">
+                <source>life.child_m</source>
+                <target>sina</target>
+            </trans-unit>
+            <trans-unit id="pRnLawz">
+                <source>life.child_u</source>
+                <target>djeteta</target>
+            </trans-unit>
+            <trans-unit id=".XlJTxL">
+                <source>life.father</source>
+                <target>oca</target>
+            </trans-unit>
+            <trans-unit id="ABdLIDM">
+                <source>life.mother</source>
+                <target>majke</target>
+            </trans-unit>
+            <trans-unit id="4UxZ4gP">
+                <source>life.spouse_f</source>
+                <target>partnerice</target>
+            </trans-unit>
+            <trans-unit id="GdrjyzT">
+                <source>life.spouse_m</source>
+                <target>partnera</target>
+            </trans-unit>
+            <trans-unit id="YROXmzh">
+                <source>life.spouse_u</source>
+                <target>partnera</target>
+            </trans-unit>
+            <trans-unit id="3vAuulC">
+                <source>life.with</source>
+                <target>s osobom</target>
+            </trans-unit>
+            <trans-unit id="4gIw4o3">
+                <source>missing_source.birth</source>
+                <target>Rođenje: %name%</target>
+            </trans-unit>
+            <trans-unit id="67AvX74">
+                <source>missing_source.death</source>
+                <target>Smrt: %name%</target>
+            </trans-unit>
+            <trans-unit id="ojfP2UX">
+                <source>missing_source.kind_birth</source>
+                <target>Rođenje</target>
+            </trans-unit>
+            <trans-unit id="0S.kOmd">
+                <source>missing_source.kind_death</source>
+                <target>Smrt</target>
+            </trans-unit>
+            <trans-unit id="v9ssie9">
+                <source>missing_source.kind_marriage</source>
+                <target>Vjenčanje</target>
+            </trans-unit>
+            <trans-unit id="EsCLRYX">
+                <source>missing_source.marriage</source>
+                <target>Vjenčanje: %name%</target>
+            </trans-unit>
+            <trans-unit id="KNZ8URM">
+                <source>name_type.aka</source>
+                <target>Poznato i kao</target>
+            </trans-unit>
+            <trans-unit id="Nv9aYnz">
+                <source>name_type.birth</source>
+                <target>Ime pri rođenju</target>
+            </trans-unit>
+            <trans-unit id="LIKmVxI">
+                <source>name_type.immigrant</source>
+                <target>Ime nakon useljenja</target>
+            </trans-unit>
+            <trans-unit id="_Wzy10C">
+                <source>name_type.maiden</source>
+                <target>Djevojačko prezime</target>
+            </trans-unit>
+            <trans-unit id="WGd4TlM">
+                <source>name_type.married</source>
+                <target>Bračno prezime</target>
+            </trans-unit>
+            <trans-unit id="wHhS.b0">
+                <source>name_type.nickname</source>
+                <target>Nadimak</target>
+            </trans-unit>
+            <trans-unit id="MiIyYgq">
+                <source>name_type.other</source>
+                <target>Drugo ime</target>
+            </trans-unit>
+            <trans-unit id="13Wes9C">
+                <source>name_type.professional</source>
+                <target>Profesionalno ime</target>
+            </trans-unit>
+            <trans-unit id="fDzDWAm">
+                <source>name_type.usual</source>
+                <target>Uobičajeno ime</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

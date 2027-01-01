@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.40.0
+
+Interface in twelve more languages
+
+- Interface in Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic, the spoken narrations staying in English, French and Spanish (01/01/2027)
+- Dates "before", "after" or "about": written in figures in the languages declining the month after these words (01/01/2027)
+- Missing source form: seeded in the same languages (01/01/2027)
+- Family of a person: a union whose other parent is unknown no longer titled with a "with" announcing nobody (01/01/2027)
+
 ## v1.39.2
 
 CI actions up to date

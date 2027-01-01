@@ -1,0 +1,2607 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lv" datatype="plaintext" original="genealogy.en.xlf">
+        <body>
+            <trans-unit id="hRbC3G6">
+                <source>chart.ancestor_map_intro</source>
+                <target>Senču dzimšanas vietas kartē un pēc tam paaudzi pēc paaudzes. Persona: %name%.</target>
+            </trans-unit>
+            <trans-unit id="qRj50e.">
+                <source>chart.ancestor_map_open</source>
+                <target>Senču karte</target>
+            </trans-unit>
+            <trans-unit id="I7VnkrX">
+                <source>chart.ancestor_map_places</source>
+                <target>Dzimšanas vietas</target>
+            </trans-unit>
+            <trans-unit id="UBfqi5H">
+                <source>chart.ancestor_map_point</source>
+                <target>Senču skaits: %count%, paaudzes: %generations%</target>
+            </trans-unit>
+            <trans-unit id="erzg0gt">
+                <source>chart.ancestor_map_title</source>
+                <target>Senču dzimšanas vietas: %name%</target>
+            </trans-unit>
+            <trans-unit id="spkrJPc">
+                <source>chart.ancestor_map_unknown</source>
+                <target>vieta nav zināma</target>
+            </trans-unit>
+            <trans-unit id="yHGNNm6">
+                <source>chart.changes_help_1</source>
+                <target>Mainījušās ir tikai sarkanās lapas, un tās atbilst šim plānam. Drukājiet tās faktiskajā izmērā (100 %, bez “pielāgot lapai”).</target>
+            </trans-unit>
+            <trans-unit id="rcixCvu">
+                <source>chart.changes_help_2</source>
+                <target>Apgrieziet katru lapu pa nepārtraukto līniju un ielieciet to vecās lapas vietā. Ja aplis jau ir salīmēts, nogrieziet arī</target>
+            </trans-unit>
+            <trans-unit id="Tst.uW8">
+                <source>chart.changes_help_3</source>
+                <target>pelēkās joslas un uzlīmējiet lapu virs vecās tā, lai zīmējums sakristu.</target>
+            </trans-unit>
+            <trans-unit id="i6jI7cY">
+                <source>chart.changes_title</source>
+                <target>No jauna drukājamo lapu skaits: %count%</target>
+            </trans-unit>
+            <trans-unit id=".OlrQHo">
+                <source>chart.cover_sheet</source>
+                <target>Vāka lapa</target>
+            </trans-unit>
+            <trans-unit id="mDVHQZ9">
+                <source>chart.documents_online</source>
+                <target>Skatīšanai</target>
+            </trans-unit>
+            <trans-unit id="K66WR0V">
+                <source>chart.documents_pdf</source>
+                <target>PDF lejupielādei</target>
+            </trans-unit>
+            <trans-unit id="WfxAJ.L">
+                <source>chart.download_all</source>
+                <target>Lejupielādēt visus PDF</target>
+            </trans-unit>
+            <trans-unit id="N3KWdbX">
+                <source>chart.drawing_progress</source>
+                <target>PDF sagatavošana</target>
+            </trans-unit>
+            <trans-unit id="y1rcWw7">
+                <source>chart.file_ancestors</source>
+                <target>Senči</target>
+            </trans-unit>
+            <trans-unit id="r0v5sSx">
+                <source>chart.file_cover_sheet</source>
+                <target>Vāka lapa</target>
+            </trans-unit>
+            <trans-unit id="Jv3tuAO">
+                <source>chart.file_descendants</source>
+                <target>Pēcnācēji</target>
+            </trans-unit>
+            <trans-unit id="mwaDroA">
+                <source>chart.file_documents</source>
+                <target>Dokumenti</target>
+            </trans-unit>
+            <trans-unit id="1VOPUYH">
+                <source>chart.file_hourglass</source>
+                <target>Smilšu pulkstenis</target>
+            </trans-unit>
+            <trans-unit id="2I03peX">
+                <source>chart.file_implex</source>
+                <target>Senču atkārtojums</target>
+            </trans-unit>
+            <trans-unit id=".OvUjaq">
+                <source>chart.file_implexes</source>
+                <target>Senču atkārtojumi</target>
+            </trans-unit>
+            <trans-unit id="TsvKVeU">
+                <source>chart.file_wheel</source>
+                <target>Aplis</target>
+            </trans-unit>
+            <trans-unit id="Z2hUF5E">
+                <source>chart.footer</source>
+                <target>%name% · lpp. %page% / %pages% · izveidots: %date%, %site%</target>
+            </trans-unit>
+            <trans-unit id="vyNVKc1">
+                <source>chart.footer_zone</source>
+                <target>pulksteņa laiks: %city%</target>
+            </trans-unit>
+            <trans-unit id="RHv9Cz4">
+                <source>chart.footer_zone_vowel</source>
+                <target>pulksteņa laiks: %city%</target>
+            </trans-unit>
+            <trans-unit id=".S.N4.m">
+                <source>chart.glue_under</source>
+                <target>līme – zem %sheet%</target>
+            </trans-unit>
+            <trans-unit id="lMiJAZM">
+                <source>chart.implex_birth_f</source>
+                <target>Dzimšana: %name%, meita. Vecāki: %father% un %mother%</target>
+            </trans-unit>
+            <trans-unit id="X6T6_jV">
+                <source>chart.implex_birth_m</source>
+                <target>Dzimšana: %name%, dēls. Vecāki: %father% un %mother%</target>
+            </trans-unit>
+            <trans-unit id="QR2g7FQ">
+                <source>chart.implex_birth_u</source>
+                <target>Dzimšana: %name%. Vecāki: %father% un %mother%</target>
+            </trans-unit>
+            <trans-unit id="9.UllYd">
+                <source>chart.implex_marriage</source>
+                <target>Laulības: %husband% un %wife%</target>
+            </trans-unit>
+            <trans-unit id="c9r03q1">
+                <source>chart.implex_no_record</source>
+                <target>akts vēl jāatrod</target>
+            </trans-unit>
+            <trans-unit id="d2w0bVR">
+                <source>chart.implex_proofs</source>
+                <target>Radniecības saites, akts pēc akta</target>
+            </trans-unit>
+            <trans-unit id="OsKN3wd">
+                <source>chart.implexes_births</source>
+                <target>Dzimšanas</target>
+            </trans-unit>
+            <trans-unit id="wrA.Z6w">
+                <source>chart.implexes_child</source>
+                <target>Viņu bērns %generation%. paaudzē:</target>
+            </trans-unit>
+            <trans-unit id="cOVSjFh">
+                <source>chart.implexes_common</source>
+                <target>Kopīgie senči|Kopīgais sencis|Kopīgie senči</target>
+            </trans-unit>
+            <trans-unit id="kW3hxx9">
+                <source>chart.implexes_completeness</source>
+                <target>Pilnīgums</target>
+            </trans-unit>
+            <trans-unit id="syXU7PG">
+                <source>chart.implexes_distinct</source>
+                <target>Dažādi</target>
+            </trans-unit>
+            <trans-unit id="Za.4U.I">
+                <source>chart.implexes_generations</source>
+                <target>Atrastais paaudzi pēc paaudzes</target>
+            </trans-unit>
+            <trans-unit id="yAeCb6x">
+                <source>chart.implexes_intro</source>
+                <target>Katram cilvēkam ir 2 vecāki, 4 vecvecāki, 8 vecvecvecāki un tā tālāk. Ja diviem radniecīgiem senčiem ir bijis kopīgs bērns, viņu kopīgie senči ciltskokā tiek skaitīti vairākas reizes. To sauc par senču atkārtošanos (impleksu), un tā palēnina patiesā senču skaita pieaugumu. Persona: %name%.</target>
+            </trans-unit>
+            <trans-unit id="B1opYFT">
+                <source>chart.implexes_legend_distinct</source>
+                <target>Dažādi senči</target>
+            </trans-unit>
+            <trans-unit id="ZiDINdW">
+                <source>chart.implexes_legend_known</source>
+                <target>Ciltskokā zināmās pozīcijas</target>
+            </trans-unit>
+            <trans-unit id="gnrs0e_">
+                <source>chart.implexes_legend_possible</source>
+                <target>Pilna ciltskoka senči; katra skalas līnija nozīmē desmitkārtīgu pieaugumu</target>
+            </trans-unit>
+            <trans-unit id="csrYZ5G">
+                <source>chart.implexes_legend_rate</source>
+                <target>Senču atkārtošanās īpatsvars, nolasāms labās puses skalā</target>
+            </trans-unit>
+            <trans-unit id="0mSIXrA">
+                <source>chart.implexes_mine</source>
+                <target>Manu senču atkārtojumi</target>
+            </trans-unit>
+            <trans-unit id="jQJE8K8">
+                <source>chart.implexes_none</source>
+                <target>Nevienā senču pārī laulātie nebija radinieki.</target>
+            </trans-unit>
+            <trans-unit id="Iax3EIm">
+                <source>chart.implexes_open</source>
+                <target>Senču atkārtojumi</target>
+            </trans-unit>
+            <trans-unit id="nsPLof9">
+                <source>chart.implexes_other_tie</source>
+                <target>Viņi ir radinieki arī pa citu zaru:</target>
+            </trans-unit>
+            <trans-unit id="h89BYSS">
+                <source>chart.implexes_possible</source>
+                <target>Iespējami</target>
+            </trans-unit>
+            <trans-unit id="cdXilD3">
+                <source>chart.implexes_rate</source>
+                <target>Senču atkārtojums</target>
+            </trans-unit>
+            <trans-unit id="sk6ac0U">
+                <source>chart.implexes_repeats</source>
+                <target>Neviens sencis ciltskokā neatkārtojas (%count%).|Ciltskokā vairākas reizes ir sastopams %count% sencis.|Kopā ar pašu senčiem, kas atkārtojas līdz ar viņiem, ciltskokā vairākas reizes ir sastopami %count% senči.</target>
+            </trans-unit>
+            <trans-unit id="JLCu0wK">
+                <source>chart.implexes_summary</source>
+                <target>Dažādu senču skaits: %distinct%. Ciltskokā zināmās pozīcijas: %known%. Senču atkārtošanās: %rate% %.</target>
+            </trans-unit>
+            <trans-unit id="e1J92Q0">
+                <source>chart.implexes_title</source>
+                <target>Senču atkārtojumi: %name%</target>
+            </trans-unit>
+            <trans-unit id="cndO3SC">
+                <source>chart.implexes_unions</source>
+                <target>Radniecīgie pāri (%count%)|Radniecīgais pāris (%count%)|Radniecīgie pāri (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JfV2PGY">
+                <source>chart.implexes_unions_help</source>
+                <target>Visi senču atkārtojumi rodas no šiem pāriem. Kopīgais sencis ir augšā, pāris – apakšā, un katra kolonna ved lejup no vecākiem pie bērniem.</target>
+            </trans-unit>
+            <trans-unit id="vv_DZk7">
+                <source>chart.kinship_ancestor_f</source>
+                <target>priekštece %generations%. paaudzē</target>
+            </trans-unit>
+            <trans-unit id="ztEEm_J">
+                <source>chart.kinship_ancestor_m</source>
+                <target>priekštecis %generations%. paaudzē</target>
+            </trans-unit>
+            <trans-unit id="BFpHXVR">
+                <source>chart.kinship_ancestor_u</source>
+                <target>priekštecis %generations%. paaudzē</target>
+            </trans-unit>
+            <trans-unit id="PEAHOi5">
+                <source>chart.kinship_ancestors</source>
+                <target>Kopīgie senči</target>
+            </trans-unit>
+            <trans-unit id="fGumqH1">
+                <source>chart.kinship_back</source>
+                <target>Atpakaļ uz personas lapu: %name%</target>
+            </trans-unit>
+            <trans-unit id="ZfBRfR6">
+                <source>chart.kinship_child_f</source>
+                <target>meita</target>
+            </trans-unit>
+            <trans-unit id="HXMb6DN">
+                <source>chart.kinship_child_m</source>
+                <target>dēls</target>
+            </trans-unit>
+            <trans-unit id="L_..F6s">
+                <source>chart.kinship_child_u</source>
+                <target>bērns</target>
+            </trans-unit>
+            <trans-unit id="PPf2zOb">
+                <source>chart.kinship_choose</source>
+                <target>Ar ko meklēt radniecību? Persona: %name%</target>
+            </trans-unit>
+            <trans-unit id="EkQNm_W">
+                <source>chart.kinship_choose_other</source>
+                <target>Salīdzināt ar kādu citu. Persona: %name%</target>
+            </trans-unit>
+            <trans-unit id="lQq_e89">
+                <source>chart.kinship_cousin_1_f</source>
+                <target>māsīca</target>
+            </trans-unit>
+            <trans-unit id="KHO7.ue">
+                <source>chart.kinship_cousin_1_m</source>
+                <target>brālēns</target>
+            </trans-unit>
+            <trans-unit id="ezgavmy">
+                <source>chart.kinship_cousin_1_u</source>
+                <target>brālēns vai māsīca</target>
+            </trans-unit>
+            <trans-unit id="rckCo57">
+                <source>chart.kinship_cousin_2_f</source>
+                <target>otrās pakāpes māsīca</target>
+            </trans-unit>
+            <trans-unit id="q7lM3km">
+                <source>chart.kinship_cousin_2_m</source>
+                <target>otrās pakāpes brālēns</target>
+            </trans-unit>
+            <trans-unit id="fhUijyF">
+                <source>chart.kinship_cousin_2_u</source>
+                <target>otrās pakāpes brālēns vai māsīca</target>
+            </trans-unit>
+            <trans-unit id="1Jjnqsr">
+                <source>chart.kinship_cousin_f</source>
+                <target>%degree%. pakāpes māsīca</target>
+            </trans-unit>
+            <trans-unit id="sIjcUKD">
+                <source>chart.kinship_cousin_m</source>
+                <target>%degree%. pakāpes brālēns</target>
+            </trans-unit>
+            <trans-unit id="jKrbw12">
+                <source>chart.kinship_cousin_u</source>
+                <target>%degree%. pakāpes brālēns vai māsīca</target>
+            </trans-unit>
+            <trans-unit id="j7Hn3hA">
+                <source>chart.kinship_degree</source>
+                <target>Radniecības pakāpe civiltiesībās: %degree%</target>
+            </trans-unit>
+            <trans-unit id="DAWYL2f">
+                <source>chart.kinship_descendant_f</source>
+                <target>pēcnācēja %generations%. paaudzē</target>
+            </trans-unit>
+            <trans-unit id="anxs8fa">
+                <source>chart.kinship_descendant_m</source>
+                <target>pēcnācējs %generations%. paaudzē</target>
+            </trans-unit>
+            <trans-unit id="JQilvQS">
+                <source>chart.kinship_descendant_of_sibling_f</source>
+                <target>brāļa vai māsas pēcnācēja %generations%. paaudzē</target>
+            </trans-unit>
+            <trans-unit id="ANOg_.y">
+                <source>chart.kinship_descendant_of_sibling_m</source>
+                <target>brāļa vai māsas pēcnācējs %generations%. paaudzē</target>
+            </trans-unit>
+            <trans-unit id="JpO.eLt">
+                <source>chart.kinship_descendant_of_sibling_u</source>
+                <target>brāļa vai māsas pēcnācējs %generations%. paaudzē</target>
+            </trans-unit>
+            <trans-unit id="tr_Kz5m">
+                <source>chart.kinship_descendant_u</source>
+                <target>pēcnācējs %generations%. paaudzē</target>
+            </trans-unit>
+            <trans-unit id="DvuJe9H">
+                <source>chart.kinship_grand_nephew_f</source>
+                <target>brāļa vai māsas mazmeita</target>
+            </trans-unit>
+            <trans-unit id="GS0A8Uq">
+                <source>chart.kinship_grand_nephew_m</source>
+                <target>brāļa vai māsas mazdēls</target>
+            </trans-unit>
+            <trans-unit id="2z3bG7s">
+                <source>chart.kinship_grand_nephew_u</source>
+                <target>brāļa vai māsas mazbērns</target>
+            </trans-unit>
+            <trans-unit id="i6b8rku">
+                <source>chart.kinship_grand_uncle_f</source>
+                <target>vecvecāku māsa</target>
+            </trans-unit>
+            <trans-unit id="gp6xTsU">
+                <source>chart.kinship_grand_uncle_m</source>
+                <target>vecvecāku brālis</target>
+            </trans-unit>
+            <trans-unit id="Au0ni0y">
+                <source>chart.kinship_grand_uncle_u</source>
+                <target>vecvecāku brālis vai māsa</target>
+            </trans-unit>
+            <trans-unit id="KjCdryu">
+                <source>chart.kinship_grandchild_f</source>
+                <target>mazmeita</target>
+            </trans-unit>
+            <trans-unit id="YC_9vul">
+                <source>chart.kinship_grandchild_m</source>
+                <target>mazdēls</target>
+            </trans-unit>
+            <trans-unit id="lhMzp_R">
+                <source>chart.kinship_grandchild_u</source>
+                <target>mazbērns</target>
+            </trans-unit>
+            <trans-unit id="WLxPE.K">
+                <source>chart.kinship_grandparent_f</source>
+                <target>vecāmāte</target>
+            </trans-unit>
+            <trans-unit id="vXNnsdN">
+                <source>chart.kinship_grandparent_m</source>
+                <target>vectēvs</target>
+            </trans-unit>
+            <trans-unit id="AMkm7DW">
+                <source>chart.kinship_grandparent_u</source>
+                <target>vectēvs vai vecāmāte</target>
+            </trans-unit>
+            <trans-unit id="iN_kKmI">
+                <source>chart.kinship_great_grand_nephew_f</source>
+                <target>brāļa vai māsas mazmazmeita</target>
+            </trans-unit>
+            <trans-unit id="K9jvwWV">
+                <source>chart.kinship_great_grand_nephew_m</source>
+                <target>brāļa vai māsas mazmazdēls</target>
+            </trans-unit>
+            <trans-unit id="01ugUVm">
+                <source>chart.kinship_great_grand_nephew_u</source>
+                <target>brāļa vai māsas mazmazbērns</target>
+            </trans-unit>
+            <trans-unit id="3uUxJPE">
+                <source>chart.kinship_great_grand_uncle_f</source>
+                <target>vecvecvecāku māsa</target>
+            </trans-unit>
+            <trans-unit id="WRKS5wf">
+                <source>chart.kinship_great_grand_uncle_m</source>
+                <target>vecvecvecāku brālis</target>
+            </trans-unit>
+            <trans-unit id="7Kq1In4">
+                <source>chart.kinship_great_grand_uncle_u</source>
+                <target>vecvecvecāku brālis vai māsa</target>
+            </trans-unit>
+            <trans-unit id="MyUx7oo">
+                <source>chart.kinship_great_grandchild_f</source>
+                <target>mazmazmeita</target>
+            </trans-unit>
+            <trans-unit id="ZD_BbZu">
+                <source>chart.kinship_great_grandchild_m</source>
+                <target>mazmazdēls</target>
+            </trans-unit>
+            <trans-unit id="lkOzwe7">
+                <source>chart.kinship_great_grandchild_u</source>
+                <target>mazmazbērns</target>
+            </trans-unit>
+            <trans-unit id="ckdabFT">
+                <source>chart.kinship_great_grandparent_f</source>
+                <target>vecvecāmāte</target>
+            </trans-unit>
+            <trans-unit id="7JdZ6dt">
+                <source>chart.kinship_great_grandparent_m</source>
+                <target>vecvectēvs</target>
+            </trans-unit>
+            <trans-unit id="BAfx3T5">
+                <source>chart.kinship_great_grandparent_u</source>
+                <target>vecvectēvs vai vecvecāmāte</target>
+            </trans-unit>
+            <trans-unit id="NKMf576">
+                <source>chart.kinship_half</source>
+                <target>Pusradniecība: abas līnijas ved tikai pie viena kopīga senča, kuram bijuši bērni divās kopdzīvēs.</target>
+            </trans-unit>
+            <trans-unit id="pc19YLN">
+                <source>chart.kinship_half_sibling_f</source>
+                <target>pusmāsa</target>
+            </trans-unit>
+            <trans-unit id="ukvcHSt">
+                <source>chart.kinship_half_sibling_m</source>
+                <target>pusbrālis</target>
+            </trans-unit>
+            <trans-unit id="8m0rZgK">
+                <source>chart.kinship_half_sibling_u</source>
+                <target>pusbrālis vai pusmāsa</target>
+            </trans-unit>
+            <trans-unit id="ySbU3L5">
+                <source>chart.kinship_line</source>
+                <target>Dzimtas līnija: %name%</target>
+            </trans-unit>
+            <trans-unit id="FGJ8h2n">
+                <source>chart.kinship_nephew_f</source>
+                <target>brāļa vai māsas meita</target>
+            </trans-unit>
+            <trans-unit id="chj6_Dn">
+                <source>chart.kinship_nephew_m</source>
+                <target>brāļa vai māsas dēls</target>
+            </trans-unit>
+            <trans-unit id="H61ts15">
+                <source>chart.kinship_nephew_u</source>
+                <target>brāļa vai māsas bērns</target>
+            </trans-unit>
+            <trans-unit id="5hphvCd">
+                <source>chart.kinship_none</source>
+                <target>Ciltskoks nerāda asinsradniecību starp šīm personām: %person% un %other%.</target>
+            </trans-unit>
+            <trans-unit id="thxskvY">
+                <source>chart.kinship_parent_f</source>
+                <target>māte</target>
+            </trans-unit>
+            <trans-unit id="dFsAN8W">
+                <source>chart.kinship_parent_m</source>
+                <target>tēvs</target>
+            </trans-unit>
+            <trans-unit id="SNqF.Zl">
+                <source>chart.kinship_parent_u</source>
+                <target>tēvs vai māte</target>
+            </trans-unit>
+            <trans-unit id="6ykJIBp">
+                <source>chart.kinship_path</source>
+                <target>Radniecības ceļš</target>
+            </trans-unit>
+            <trans-unit id="vlqmwb1">
+                <source>chart.kinship_removed</source>
+                <target>Paaudžu starpība: %generations%.</target>
+            </trans-unit>
+            <trans-unit id="XtpJGm2">
+                <source>chart.kinship_see_path</source>
+                <target>skatīt radniecības ceļu</target>
+            </trans-unit>
+            <trans-unit id="UKAr8QA">
+                <source>chart.kinship_self</source>
+                <target>%person% un %other% ir viena un tā pati persona.</target>
+            </trans-unit>
+            <trans-unit id="rjbankm">
+                <source>chart.kinship_sentence</source>
+                <target>%person% ir %relation% personai %other%.</target>
+            </trans-unit>
+            <trans-unit id="NJgA35I">
+                <source>chart.kinship_sibling_f</source>
+                <target>māsa</target>
+            </trans-unit>
+            <trans-unit id="1e3aUw_">
+                <source>chart.kinship_sibling_m</source>
+                <target>brālis</target>
+            </trans-unit>
+            <trans-unit id="ksIPK1l">
+                <source>chart.kinship_sibling_of_ancestor_f</source>
+                <target>senča māsa (sencis %generations%. paaudzē)</target>
+            </trans-unit>
+            <trans-unit id="eWzXra9">
+                <source>chart.kinship_sibling_of_ancestor_m</source>
+                <target>senča brālis (sencis %generations%. paaudzē)</target>
+            </trans-unit>
+            <trans-unit id="3nR5Fbr">
+                <source>chart.kinship_sibling_of_ancestor_u</source>
+                <target>senča brālis vai māsa (sencis %generations%. paaudzē)</target>
+            </trans-unit>
+            <trans-unit id="WG2ybeP">
+                <source>chart.kinship_sibling_u</source>
+                <target>brālis vai māsa</target>
+            </trans-unit>
+            <trans-unit id="5hIn1Oa">
+                <source>chart.kinship_spouse_f</source>
+                <target>sieva</target>
+            </trans-unit>
+            <trans-unit id="YTZMjWL">
+                <source>chart.kinship_spouse_m</source>
+                <target>vīrs</target>
+            </trans-unit>
+            <trans-unit id="JNfS82Z">
+                <source>chart.kinship_spouse_u</source>
+                <target>laulātais</target>
+            </trans-unit>
+            <trans-unit id="MKfkKva">
+                <source>chart.kinship_title</source>
+                <target>Radniecība: %name%</target>
+            </trans-unit>
+            <trans-unit id="xVWTb_Y">
+                <source>chart.kinship_uncle_f</source>
+                <target>tante</target>
+            </trans-unit>
+            <trans-unit id="cqgMUw6">
+                <source>chart.kinship_uncle_m</source>
+                <target>tēvocis</target>
+            </trans-unit>
+            <trans-unit id="qtzp5H9">
+                <source>chart.kinship_uncle_u</source>
+                <target>tēvocis vai tante</target>
+            </trans-unit>
+            <trans-unit id="bGOdokl">
+                <source>chart.kinship_yours</source>
+                <target>Jūsu radniecība: %relation%</target>
+            </trans-unit>
+            <trans-unit id="7A_Du8S">
+                <source>chart.kinship_yours_with</source>
+                <target>%name% jums ir %relation%</target>
+            </trans-unit>
+            <trans-unit id="VPjH6h4">
+                <source>chart.legend</source>
+                <target>Zars: %name% (%xref%)</target>
+            </trans-unit>
+            <trans-unit id="SgM2JIl">
+                <source>chart.pdf_downloaded</source>
+                <target>Lejupielādēts: %date%, aktuāls</target>
+            </trans-unit>
+            <trans-unit id="MXgmdx4">
+                <source>chart.pdf_drawn</source>
+                <target>Izveidots: %date%</target>
+            </trans-unit>
+            <trans-unit id="q.xXMVg">
+                <source>chart.pdf_outdated</source>
+                <target>Lejupielādēts: %date%, ciltskoks kopš tā laika mainīts</target>
+            </trans-unit>
+            <trans-unit id="XV3Drmg">
+                <source>chart.pdf_undrawn</source>
+                <target>Tiks izveidots pēc klikšķa</target>
+            </trans-unit>
+            <trans-unit id="VnKkyDc">
+                <source>chart.plan_help_1</source>
+                <target>Drukājiet faktiskajā izmērā (100 %, bez “pielāgot lapai”). Katrai lapai apgrieziet tikai augšmalu un kreiso malu</target>
+            </trans-unit>
+            <trans-unit id="Px8nfmQ">
+                <source>chart.plan_help_2</source>
+                <target>pa nepārtraukto līniju, tad uzlieciet to uz kreisās un augšējās blakus lapas pelēkajām joslām tā, lai zīmējums sakristu.</target>
+            </trans-unit>
+            <trans-unit id="X3URImW">
+                <source>chart.plan_help_3</source>
+                <target>Secība: 1. rinda no kreisās uz labo, tad 2. rinda un tā tālāk.</target>
+            </trans-unit>
+            <trans-unit id="_vBpShE">
+                <source>chart.plan_title</source>
+                <target>Salikšanas plāns: %columns% × %rows% (A4 lapas)</target>
+            </trans-unit>
+            <trans-unit id="Mh3A_.N">
+                <source>chart.reliability_generation</source>
+                <target>Paaudze</target>
+            </trans-unit>
+            <trans-unit id="f.0mpP2">
+                <source>chart.reliability_generation_count</source>
+                <target>zināmi %known% no %possible%</target>
+            </trans-unit>
+            <trans-unit id="XdK594L">
+                <source>chart.reliability_generation_title</source>
+                <target>%generation%. paaudze</target>
+            </trans-unit>
+            <trans-unit id="bcWnqk8">
+                <source>chart.reliability_intro</source>
+                <target>Katrs sencis ir atzīmēts pēc avotiem, kas GEDCOM failā norādīti viņa lapā, notikumos un kopdzīvēs.</target>
+            </trans-unit>
+            <trans-unit id="ogMttuM">
+                <source>chart.reliability_issue_born_after_death</source>
+                <target>bērns dzimis pēc vecāka nāves (%year%)</target>
+            </trans-unit>
+            <trans-unit id="2sLqLdZ">
+                <source>chart.reliability_issue_death_before_birth</source>
+                <target>nāve pirms dzimšanas</target>
+            </trans-unit>
+            <trans-unit id="5vxC4qX">
+                <source>chart.reliability_issue_married_after_death</source>
+                <target>kopdzīve pēc nāves (%year%)</target>
+            </trans-unit>
+            <trans-unit id="izhKLb_">
+                <source>chart.reliability_issue_married_before_birth</source>
+                <target>kopdzīve pirms dzimšanas (%year%)</target>
+            </trans-unit>
+            <trans-unit id="gj8OF1M">
+                <source>chart.reliability_issue_mother_too_old</source>
+                <target>mātes vecums dzemdībās: %age%</target>
+            </trans-unit>
+            <trans-unit id="3Epjo1y">
+                <source>chart.reliability_issue_parent_too_young</source>
+                <target>vecāka vecums, bērnam piedzimstot: %age%</target>
+            </trans-unit>
+            <trans-unit id="8JVHEJ2">
+                <source>chart.reliability_issue_too_old</source>
+                <target>vecums nāves brīdī: %age%</target>
+            </trans-unit>
+            <trans-unit id="RWgxGs9">
+                <source>chart.reliability_issues</source>
+                <target>Pārbaudāmie datumi</target>
+            </trans-unit>
+            <trans-unit id="ELDFyt3">
+                <source>chart.reliability_known</source>
+                <target>Zināmi</target>
+            </trans-unit>
+            <trans-unit id="LUgSDt9">
+                <source>chart.reliability_level_proven</source>
+                <target>Pierādīts: avots ar skenētu attēlu vai ar visaugstāko ticamību</target>
+            </trans-unit>
+            <trans-unit id="TSBUGNZ">
+                <source>chart.reliability_level_sourced</source>
+                <target>Ar avotiem: avoti ir, skenēta attēla nav</target>
+            </trans-unit>
+            <trans-unit id="3pRMNwJ">
+                <source>chart.reliability_level_unsourced</source>
+                <target>Bez avota</target>
+            </trans-unit>
+            <trans-unit id="N1TNhog">
+                <source>chart.reliability_no_issue</source>
+                <target>Nav neviena pretrunīga datuma.</target>
+            </trans-unit>
+            <trans-unit id="H1yudGp">
+                <source>chart.reliability_proven</source>
+                <target>Pierādīti</target>
+            </trans-unit>
+            <trans-unit id="6yoiNpr">
+                <source>chart.reliability_title</source>
+                <target>Senču datu ticamība: %name%</target>
+            </trans-unit>
+            <trans-unit id="nFRpnKx">
+                <source>chart.sheet_cut_both</source>
+                <target>apgriezt augšmalu un kreiso malu pa līniju</target>
+            </trans-unit>
+            <trans-unit id="_Ibs9gC">
+                <source>chart.sheet_cut_left</source>
+                <target>apgriezt kreiso malu pa līniju</target>
+            </trans-unit>
+            <trans-unit id="wxow_WW">
+                <source>chart.sheet_cut_none</source>
+                <target>neko neapgriezt (pirmā lapa)</target>
+            </trans-unit>
+            <trans-unit id="1zKowCf">
+                <source>chart.sheet_cut_top</source>
+                <target>apgriezt augšmalu pa līniju</target>
+            </trans-unit>
+            <trans-unit id="lDt39.f">
+                <source>chart.sheet_position</source>
+                <target>%row%. rinda, %column%. kolonna · lapa %number%/%total%</target>
+            </trans-unit>
+            <trans-unit id="xF.hS2b">
+                <source>chart.statistics_age</source>
+                <target>%age% g.</target>
+            </trans-unit>
+            <trans-unit id="62aXYih">
+                <source>chart.statistics_century</source>
+                <target>Gadsimts</target>
+            </trans-unit>
+            <trans-unit id="XL.5zOd">
+                <source>chart.statistics_children</source>
+                <target>Bērnu skaits kopdzīvē pa gadsimtiem (kopdzīves ar vairāk nekā vienu bērnu)</target>
+            </trans-unit>
+            <trans-unit id="EFpHIMe">
+                <source>chart.statistics_children_average</source>
+                <target>Vidējais bērnu skaits</target>
+            </trans-unit>
+            <trans-unit id="Y6b.lGK">
+                <source>chart.statistics_count</source>
+                <target>Skaits</target>
+            </trans-unit>
+            <trans-unit id="WOMt3of">
+                <source>chart.statistics_first_names_men</source>
+                <target>Biežākie vīriešu vārdi</target>
+            </trans-unit>
+            <trans-unit id="pm_Nf1D">
+                <source>chart.statistics_first_names_women</source>
+                <target>Biežākie sieviešu vārdi</target>
+            </trans-unit>
+            <trans-unit id="DLP3ETn">
+                <source>chart.statistics_longest_lives</source>
+                <target>Garākie mūži</target>
+            </trans-unit>
+            <trans-unit id="1jRrk1I">
+                <source>chart.statistics_longevity</source>
+                <target>Mūža ilgums pēc dzimšanas gadsimta</target>
+            </trans-unit>
+            <trans-unit id="r_WA58X">
+                <source>chart.statistics_longevity_average</source>
+                <target>Vidējais vecums nāves brīdī</target>
+            </trans-unit>
+            <trans-unit id="qhtr9vx">
+                <source>chart.statistics_marriage</source>
+                <target>Vecums, stājoties laulībā, pa gadsimtiem</target>
+            </trans-unit>
+            <trans-unit id="PG09MLG">
+                <source>chart.statistics_marriage_men</source>
+                <target>Vīrieši</target>
+            </trans-unit>
+            <trans-unit id="_Qi6TOA">
+                <source>chart.statistics_marriage_women</source>
+                <target>Sievietes</target>
+            </trans-unit>
+            <trans-unit id="w0fCB0f">
+                <source>chart.statistics_people</source>
+                <target>Personu skaits: %count%</target>
+            </trans-unit>
+            <trans-unit id="zbnt9mW">
+                <source>chart.statistics_span</source>
+                <target>Dzimšanas laikposmā %first%–%last%</target>
+            </trans-unit>
+            <trans-unit id="YyrVyfK">
+                <source>chart.statistics_surname_ranks</source>
+                <target>Biežākie uzvārdi</target>
+            </trans-unit>
+            <trans-unit id="4PWnCJI">
+                <source>chart.statistics_surnames</source>
+                <target>Uzvārdu skaits: %count%</target>
+            </trans-unit>
+            <trans-unit id="4k3mV7O">
+                <source>chart.statistics_unions</source>
+                <target>Kopdzīvju skaits: %count%</target>
+            </trans-unit>
+            <trans-unit id="ZxwUofJ">
+                <source>chart.title</source>
+                <target>Senči: %name%</target>
+            </trans-unit>
+            <trans-unit id="aoMAsqh">
+                <source>chart.tree_ascendants</source>
+                <target>Senču koks</target>
+            </trans-unit>
+            <trans-unit id="IVATwyp">
+                <source>chart.tree_ascendants_sheets</source>
+                <target>Senču koks, A4</target>
+            </trans-unit>
+            <trans-unit id="1Wwp2rD">
+                <source>chart.tree_descendants</source>
+                <target>Pēcnācēju koks</target>
+            </trans-unit>
+            <trans-unit id="zBBzDPD">
+                <source>chart.tree_descendants_sheets</source>
+                <target>Pēcnācēju koks, A4</target>
+            </trans-unit>
+            <trans-unit id="VJMiee2">
+                <source>chart.tree_sablier</source>
+                <target>Smilšu pulksteņa formas koks</target>
+            </trans-unit>
+            <trans-unit id="ZIwdWRY">
+                <source>chart.tree_sablier_sheets</source>
+                <target>Smilšu pulksteņa formas koks, A4</target>
+            </trans-unit>
+            <trans-unit id="0ftHc2I">
+                <source>chart.tree_same_as</source>
+                <target>jau ir ciltskokā</target>
+            </trans-unit>
+            <trans-unit id="fHcPBZH">
+                <source>chart.tree_seen_elsewhere</source>
+                <target>pēcnācēji parādīti citviet ciltskokā</target>
+            </trans-unit>
+            <trans-unit id="zB0HGnc">
+                <source>chart.tree_title_ascendants</source>
+                <target>Senči: %name%</target>
+            </trans-unit>
+            <trans-unit id="bfNoLcN">
+                <source>chart.tree_title_descendants</source>
+                <target>Pēcnācēji: %name%</target>
+            </trans-unit>
+            <trans-unit id="aWvETm2">
+                <source>chart.tree_title_sablier</source>
+                <target>Senči un pēcnācēji: %name%</target>
+            </trans-unit>
+            <trans-unit id="17WxCeT">
+                <source>chart.wheel</source>
+                <target>Senču aplis</target>
+            </trans-unit>
+            <trans-unit id="7NjJFWh">
+                <source>chart.wheel_sheets</source>
+                <target>Senču aplis, A4</target>
+            </trans-unit>
+            <trans-unit id="VfrYtTp">
+                <source>date.about</source>
+                <target>ap %date%</target>
+            </trans-unit>
+            <trans-unit id="o.f3IRV">
+                <source>date.after</source>
+                <target>pēc %date%</target>
+            </trans-unit>
+            <trans-unit id="9s6zlFc">
+                <source>date.before</source>
+                <target>pirms %date%</target>
+            </trans-unit>
+            <trans-unit id="vE4EYzE">
+                <source>date.between</source>
+                <target>starp %date% un %end%</target>
+            </trans-unit>
+            <trans-unit id="F6ZCaxy">
+                <source>date.between_open</source>
+                <target>pēc %date%</target>
+            </trans-unit>
+            <trans-unit id="txuPZ3c">
+                <source>date.calculated</source>
+                <target>%date% (aprēķināts)</target>
+            </trans-unit>
+            <trans-unit id="tYwm7r8">
+                <source>date.estimated</source>
+                <target>ap %date% (aptuveni)</target>
+            </trans-unit>
+            <trans-unit id="b9FNs.O">
+                <source>date.from</source>
+                <target>no %date% līdz %end%</target>
+            </trans-unit>
+            <trans-unit id="uskPBDw">
+                <source>date.from_day</source>
+                <target>no %date% līdz %end%</target>
+            </trans-unit>
+            <trans-unit id="k3LnLqK">
+                <source>date.from_open</source>
+                <target>kopš %date%</target>
+            </trans-unit>
+            <trans-unit id="9z5UY55">
+                <source>date.from_open_day</source>
+                <target>kopš %date%</target>
+            </trans-unit>
+            <trans-unit id="_qsfALG">
+                <source>date.interpreted</source>
+                <target>%date% (interpretēts)</target>
+            </trans-unit>
+            <trans-unit id="z8hZmSq">
+                <source>date.to</source>
+                <target>līdz %date%</target>
+            </trans-unit>
+            <trans-unit id="1C_05kk">
+                <source>date_short.about</source>
+                <target>ap %date%</target>
+            </trans-unit>
+            <trans-unit id="wKxUzXC">
+                <source>date_short.after</source>
+                <target>pēc %date%</target>
+            </trans-unit>
+            <trans-unit id="A4novY.">
+                <source>date_short.before</source>
+                <target>pirms %date%</target>
+            </trans-unit>
+            <trans-unit id="uoHwHPC">
+                <source>date_short.between</source>
+                <target>%date%/%end%</target>
+            </trans-unit>
+            <trans-unit id="qrqqNS_">
+                <source>date_short.between_open</source>
+                <target>pēc %date%</target>
+            </trans-unit>
+            <trans-unit id="JJ5Sx4e">
+                <source>date_short.calculated</source>
+                <target>ap %date%</target>
+            </trans-unit>
+            <trans-unit id="BM_GG0C">
+                <source>date_short.estimated</source>
+                <target>ap %date%</target>
+            </trans-unit>
+            <trans-unit id="lj4rkOy">
+                <source>date_short.from</source>
+                <target>%date%/%end%</target>
+            </trans-unit>
+            <trans-unit id="7KFmMqR">
+                <source>date_short.from_open</source>
+                <target>kopš %date%</target>
+            </trans-unit>
+            <trans-unit id="2Zh9Ghq">
+                <source>date_short.interpreted</source>
+                <target>%date%</target>
+            </trans-unit>
+            <trans-unit id="AH3vdNg">
+                <source>date_short.to</source>
+                <target>līdz %date%</target>
+            </trans-unit>
+            <trans-unit id="H4WL_Ym">
+                <source>description.guided_project_genealogy_account</source>
+                <target>Sasaistiet dalībnieka apstiprināto kontu ar viņa personu ciltskokā.</target>
+            </trans-unit>
+            <trans-unit id="XgW2Lfj">
+                <source>description.guided_project_genealogy_fact</source>
+                <target>Pastāstiet par kādu ciltskoka personas dzīves faktu vai notikumu: tas parādīsies viņas lapā.</target>
+            </trans-unit>
+            <trans-unit id="TtA10qz">
+                <source>description.guided_project_genealogy_gedcom</source>
+                <target>Nosūtiet no savas ģenealoģijas programmas eksportēto GEDCOM failu, lai atjauninātu vietnes ciltskoku.</target>
+            </trans-unit>
+            <trans-unit id="Bv.P.Vx">
+                <source>description.guided_project_genealogy_invite</source>
+                <target>Uzaiciniet radinieku ar vienu e-pasta vēstuli: viņa konts jau būs sasaistīts ar viņa lapu.</target>
+            </trans-unit>
+            <trans-unit id=".Zi.2EJ">
+                <source>description.guided_project_genealogy_news</source>
+                <target>Uzrakstiet, kas ģenealoģijai pievienots: rinda uzreiz parādās visur, kur uzskaitīti jaunumi.</target>
+            </trans-unit>
+            <trans-unit id=".gcJbDg">
+                <source>description.guided_project_genealogy_prepare</source>
+                <target>Ja pakotnes atjauninājums maina zīmējumus, lieciet aizmirst jau uzzīmētos dokumentus: katrs tiks uzzīmēts no jauna, kad to nākamreiz atvērs.</target>
+            </trans-unit>
+            <trans-unit id="VCCs485">
+                <source>description.guided_project_genealogy_tree_checks</source>
+                <target>Izlemiet, vai iespējamie dublikāti ir viena persona, un atzīmējiet neiespējamos datumus, kas jālabo jūsu ģenealoģijas programmā.</target>
+            </trans-unit>
+            <trans-unit id="JFwwccI">
+                <source>description.guided_step_genealogy_account_open</source>
+                <target>Vispirms apstipriniet dalībnieka kontu lietotāju sarakstā.</target>
+            </trans-unit>
+            <trans-unit id="Ko3wvHU">
+                <source>description.guided_step_genealogy_account_person</source>
+                <target>Atrodiet viņu ciltskokā pēc vārda, dzimšanas gada vai identifikatora.</target>
+            </trans-unit>
+            <trans-unit id="ceDw2MJ">
+                <source>description.guided_step_genealogy_account_save</source>
+                <target>Saglabājiet: bloks “Mana lapa” turpmāk viņu aizvedīs uz viņa paša lapu.</target>
+            </trans-unit>
+            <trans-unit id="o2RJ.0d">
+                <source>description.guided_step_genealogy_account_user</source>
+                <target>Izvēlieties dalībnieka kontu.</target>
+            </trans-unit>
+            <trans-unit id="n7rrGZW">
+                <source>description.guided_step_genealogy_fact_content</source>
+                <target>Izstāstiet to vienā vai divos teikumos.</target>
+            </trans-unit>
+            <trans-unit id="iKK1e5L">
+                <source>description.guided_step_genealogy_fact_hidden</source>
+                <target>Atzīmējiet, lai fakts netiktu rādīts lapās un personas lapā. Tā var atlikt malā importā atrastu faktu, un nākamais imports to vairs neizveidos.</target>
+            </trans-unit>
+            <trans-unit id="iVoBhO8">
+                <source>description.guided_step_genealogy_fact_open</source>
+                <target>Faktu ekrānā atveras fakts ar šodienas datumu.</target>
+            </trans-unit>
+            <trans-unit id="VS6yUoC">
+                <source>description.guided_step_genealogy_fact_person</source>
+                <target>Ierakstiet vārdu tā, kā tam jāparādās.</target>
+            </trans-unit>
+            <trans-unit id="w2b7EH.">
+                <source>description.guided_step_genealogy_fact_save</source>
+                <target>Fakts dalībniekiem ir redzams uzreiz.</target>
+            </trans-unit>
+            <trans-unit id="Noo2l9_">
+                <source>description.guided_step_genealogy_fact_xref</source>
+                <target>Izvēlieties personu ciltskokā: fakts parādīsies viņas lapā un pie viņas pēcnācējiem.</target>
+            </trans-unit>
+            <trans-unit id=".4XHcSA">
+                <source>description.guided_step_genealogy_gedcom_done</source>
+                <target>Pēdējo importu tabula rāda, ko fails ir devis, bet katras personas lapas vēsture – ko tas pievienojis, labojis vai noņēmis. Ja imports šaubīgi savienojis personas, tabulā “Jāpārbauda” jums tiks jautāts, vai tā ir viena persona vai divas. Ja multivides failu trūkst, ziņojumā būs to saraksts: nosūtiet šos failus, tos nepārdēvējot, un importējiet vēlreiz.</target>
+            </trans-unit>
+            <trans-unit id="EeJKBTn">
+                <source>description.guided_step_genealogy_gedcom_file</source>
+                <target>Izvēlieties eksportēto .ged failu vai GEDZIP .zip arhīvu, kurā ir arī tā multivides faili.</target>
+            </trans-unit>
+            <trans-unit id="S9UJGT8">
+                <source>description.guided_step_genealogy_gedcom_import</source>
+                <target>Importējiet: katra personas lapa saglabā savu pastāvīgo identifikatoru, pat ja programma to pārnumurē, tāpēc nekas, kas uz to norāda, nepazūd.</target>
+            </trans-unit>
+            <trans-unit id="PeRwSKW">
+                <source>description.guided_step_genealogy_gedcom_open</source>
+                <target>Vispirms eksportējiet ciltskoku GEDCOM formātā no savas ģenealoģijas programmas.</target>
+            </trans-unit>
+            <trans-unit id="WAViBli">
+                <source>description.guided_step_genealogy_invite_done</source>
+                <target>Radinieks izvēlas paroli, atverot saņemto saiti (tā derīga 7 dienas), un nonāk savā lapā.</target>
+            </trans-unit>
+            <trans-unit id="BEqRBcY">
+                <source>description.guided_step_genealogy_invite_email</source>
+                <target>Ievadiet radinieka adresi (vārds jau ir aizpildīts) un nosūtiet.</target>
+            </trans-unit>
+            <trans-unit id="_qEBv_O">
+                <source>description.guided_step_genealogy_invite_open</source>
+                <target>Šajā ekrānā ir nosūtītie, bet vēl nepieņemtie uzaicinājumi. Radinieku uzaicina no viņa lapas.</target>
+            </trans-unit>
+            <trans-unit id="MtMWGEg">
+                <source>description.guided_step_genealogy_invite_sheet</source>
+                <target>Vietnē atveriet radinieka lapu un noklikšķiniet uz “Uzaicināt pa e-pastu”. Pogas nav, ja persona ir mirusi vai ja viņas lapai jau ir piesaistīts konts.</target>
+            </trans-unit>
+            <trans-unit id="B1E1E99">
+                <source>description.guided_step_genealogy_news_content</source>
+                <target>Vienā teikumā uzrakstiet, kas ir pievienots.</target>
+            </trans-unit>
+            <trans-unit id="z6L3AkT">
+                <source>description.guided_step_genealogy_news_open</source>
+                <target>Jaunumu ekrānā atveras rinda ar šodienas datumu.</target>
+            </trans-unit>
+            <trans-unit id="J2_tAwu">
+                <source>description.guided_step_genealogy_news_save</source>
+                <target>Jaunums uzreiz parādās vietnē.</target>
+            </trans-unit>
+            <trans-unit id=".DwveMg">
+                <source>description.guided_step_genealogy_news_url</source>
+                <target>Neobligāti: lapa, kurā redzams papildinājums.</target>
+            </trans-unit>
+            <trans-unit id="Nz8ftBC">
+                <source>description.guided_step_genealogy_prepare_done</source>
+                <target>Dokumenti tiks uzzīmēti no jauna, kad tos nākamreiz atvērs; nekas vairāk nav jādara.</target>
+            </trans-unit>
+            <trans-unit id="xEuRcJX">
+                <source>description.guided_step_genealogy_prepare_open</source>
+                <target>Flīze atrodas infopaneļa apkopes saīsnēs.</target>
+            </trans-unit>
+            <trans-unit id="HuwQxqh">
+                <source>description.guided_step_genealogy_prepare_run</source>
+                <target>Noklikšķiniet: ieplānotais uzdevums sāks sagatavošanu desmit minūšu laikā, un līdz tam flīze rādīs brīdinājumu.</target>
+            </trans-unit>
+            <trans-unit id="E0Ah7CK">
+                <source>description.guided_step_genealogy_tree_checks_dates</source>
+                <target>Atzīmējiet neiespējamos datumus un izlabojiet tos savā ģenealoģijas programmā.</target>
+            </trans-unit>
+            <trans-unit id="tLa9YrS">
+                <source>description.guided_step_genealogy_tree_checks_done</source>
+                <target>Nākamais nosūtītais GEDCOM fails ienesīs jūsu labojumus un noņems apvienotos dublikātus.</target>
+            </trans-unit>
+            <trans-unit id=".zUVqtX">
+                <source>description.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Katram pārim noklikšķiniet uz “Viena persona” vai “Divas personas”. Viena persona paliek sarakstā, līdz ieraksti ir apvienoti jūsu programmā.</target>
+            </trans-unit>
+            <trans-unit id="FQhEo.K">
+                <source>description.guided_step_genealogy_tree_checks_open</source>
+                <target>Sadaļā “Ģenealoģija” atveriet “Ciltskoka pārbaudes”.</target>
+            </trans-unit>
+            <trans-unit id="oHHZjEG">
+                <source>event.ADOP</source>
+                <target>Adopcija</target>
+            </trans-unit>
+            <trans-unit id="I7XchHm">
+                <source>event.ANUL</source>
+                <target>Laulības atzīšana par spēkā neesošu</target>
+            </trans-unit>
+            <trans-unit id="NULQlwy">
+                <source>event.BAPM</source>
+                <target>Kristības</target>
+            </trans-unit>
+            <trans-unit id="Iz9RHwj">
+                <source>event.BIRT</source>
+                <target>Dzimšana</target>
+            </trans-unit>
+            <trans-unit id="1y_qcAQ">
+                <source>event.BURI</source>
+                <target>Apbedīšana</target>
+            </trans-unit>
+            <trans-unit id="IupM1MG">
+                <source>event.CENS</source>
+                <target>Tautas skaitīšana</target>
+            </trans-unit>
+            <trans-unit id="0qkeQGR">
+                <source>event.CHR</source>
+                <target>Kristības</target>
+            </trans-unit>
+            <trans-unit id="TAsfYM.">
+                <source>event.CONF</source>
+                <target>Iesvētība</target>
+            </trans-unit>
+            <trans-unit id="R1oC5LW">
+                <source>event.CREM</source>
+                <target>Kremācija</target>
+            </trans-unit>
+            <trans-unit id="HEHnw5X">
+                <source>event.DEAT</source>
+                <target>Nāve</target>
+            </trans-unit>
+            <trans-unit id="Ldkb_lE">
+                <source>event.DIV</source>
+                <target>Laulības šķiršana</target>
+            </trans-unit>
+            <trans-unit id="b188P2B">
+                <source>event.DIVF</source>
+                <target>Laulības šķiršanas pieteikums</target>
+            </trans-unit>
+            <trans-unit id="Poev3Q8">
+                <source>event.EDUC</source>
+                <target>Izglītība</target>
+            </trans-unit>
+            <trans-unit id="7bytXDP">
+                <source>event.EMIG</source>
+                <target>Emigrācija</target>
+            </trans-unit>
+            <trans-unit id="IZdqvNu">
+                <source>event.ENGA</source>
+                <target>Saderināšanās</target>
+            </trans-unit>
+            <trans-unit id="0CF_Oy7">
+                <source>event.EVEN</source>
+                <target>Notikums</target>
+            </trans-unit>
+            <trans-unit id=".hA8YBi">
+                <source>event.FACT</source>
+                <target>Fakts</target>
+            </trans-unit>
+            <trans-unit id="B843wCz">
+                <source>event.GRAD</source>
+                <target>Mācību iestādes absolvēšana</target>
+            </trans-unit>
+            <trans-unit id="0ArCp7s">
+                <source>event.IMMI</source>
+                <target>Imigrācija</target>
+            </trans-unit>
+            <trans-unit id="CDoriB1">
+                <source>event.MARB</source>
+                <target>Uzsaukums</target>
+            </trans-unit>
+            <trans-unit id="hA3TgXw">
+                <source>event.MARC</source>
+                <target>Laulības līgums</target>
+            </trans-unit>
+            <trans-unit id="XK48feF">
+                <source>event.MARL</source>
+                <target>Laulības atļauja</target>
+            </trans-unit>
+            <trans-unit id="CiVeqEq">
+                <source>event.MARR</source>
+                <target>Laulības</target>
+            </trans-unit>
+            <trans-unit id="eiWt42H">
+                <source>event.MARS</source>
+                <target>Laulāto vienošanās</target>
+            </trans-unit>
+            <trans-unit id="IVWxbeE">
+                <source>event.NATI</source>
+                <target>Pilsonība</target>
+            </trans-unit>
+            <trans-unit id="THeK_KW">
+                <source>event.NATU</source>
+                <target>Naturalizācija</target>
+            </trans-unit>
+            <trans-unit id="uC0Fyp2">
+                <source>event.OCCU</source>
+                <target>Nodarbošanās</target>
+            </trans-unit>
+            <trans-unit id="y_pjwQt">
+                <source>event.PROB</source>
+                <target>Mantojuma lieta</target>
+            </trans-unit>
+            <trans-unit id="kbSNIZ2">
+                <source>event.PROP</source>
+                <target>Īpašums</target>
+            </trans-unit>
+            <trans-unit id="FenOFS4">
+                <source>event.RESI</source>
+                <target>Dzīvesvieta</target>
+            </trans-unit>
+            <trans-unit id="qkgBa.a">
+                <source>event.RETI</source>
+                <target>Pensionēšanās</target>
+            </trans-unit>
+            <trans-unit id="n9gZ1a2">
+                <source>event.WILL</source>
+                <target>Testaments</target>
+            </trans-unit>
+            <trans-unit id="uJFi_FN">
+                <source>event._MDCL</source>
+                <target>Veselība</target>
+            </trans-unit>
+            <trans-unit id="aUAHjt_">
+                <source>event._MILT</source>
+                <target>Militārais dienests</target>
+            </trans-unit>
+            <trans-unit id="tYDskQx">
+                <source>event_type.alternate_birth</source>
+                <target>Citi dzimšanas dati</target>
+            </trans-unit>
+            <trans-unit id="qWGFR1o">
+                <source>event_type.alternate_marriage</source>
+                <target>Citi laulību dati</target>
+            </trans-unit>
+            <trans-unit id="fOzYsV6">
+                <source>event_type.award</source>
+                <target>Apbalvojums</target>
+            </trans-unit>
+            <trans-unit id="9scsrjc">
+                <source>event_type.blessing</source>
+                <target>Svētība</target>
+            </trans-unit>
+            <trans-unit id="hpFcgX6">
+                <source>event_type.cause_of_death</source>
+                <target>Nāves cēlonis</target>
+            </trans-unit>
+            <trans-unit id="LO5QlU2">
+                <source>event_type.degree</source>
+                <target>Diploms</target>
+            </trans-unit>
+            <trans-unit id="pBlXA0C">
+                <source>event_type.elected</source>
+                <target>Ievēlēšana</target>
+            </trans-unit>
+            <trans-unit id="lkHRHk8">
+                <source>event_type.first_communion</source>
+                <target>Pirmā komūnija</target>
+            </trans-unit>
+            <trans-unit id="WEVfytj">
+                <source>event_type.medical_information</source>
+                <target>Medicīniska informācija</target>
+            </trans-unit>
+            <trans-unit id="q6BGVuu">
+                <source>event_type.military_service</source>
+                <target>Militārais dienests</target>
+            </trans-unit>
+            <trans-unit id="PC.ooxS">
+                <source>event_type.nobility_title</source>
+                <target>Dižciltības tituls</target>
+            </trans-unit>
+            <trans-unit id="AxB0u8q">
+                <source>event_type.ordination</source>
+                <target>Ordinācija</target>
+            </trans-unit>
+            <trans-unit id="9y0Rx58">
+                <source>event_type.religion</source>
+                <target>Reliģija</target>
+            </trans-unit>
+            <trans-unit id="uGaVavl">
+                <source>flash.genealogy_check_answered</source>
+                <target>Atbilde saglabāta: ciltskokā tā ir ņemta vērā.</target>
+            </trans-unit>
+            <trans-unit id="OhvGPbU">
+                <source>flash.genealogy_check_refused</source>
+                <target>Šim pārim vairs nevar dot šo atbildi: tas jau ir izskatīts, persona ir noņemta no ciltskoka vai identifikators ir izmantots no jauna.</target>
+            </trans-unit>
+            <trans-unit id="KH31o3k">
+                <source>flash.genealogy_duplicate_answered</source>
+                <target>Atbilde saglabāta.</target>
+            </trans-unit>
+            <trans-unit id="DPLG4_2">
+                <source>flash.genealogy_duplicate_refused</source>
+                <target>Šim pārim vairs nevar atbildēt: tas jau ir izskatīts vai vienas no abām personām ciltskokā vairs nav.</target>
+            </trans-unit>
+            <trans-unit id="WKEbx79">
+                <source>flash.genealogy_gedcom_ansel</source>
+                <target>Šis fails ir kodēts ANSEL: eksportējiet to vēlreiz UTF-8 kodējumā no savas ģenealoģijas programmas. Ciltskoks nav mainīts.</target>
+            </trans-unit>
+            <trans-unit id="35Nuxu7">
+                <source>flash.genealogy_gedcom_busy</source>
+                <target>Pašlaik notiek cits ciltskoka imports, pēc brīža mēģiniet vēlreiz.</target>
+            </trans-unit>
+            <trans-unit id="B4xUGCF">
+                <source>flash.genealogy_gedcom_failed</source>
+                <target>Imports neizdevās, ciltskoks palika tāds, kāds bija.</target>
+            </trans-unit>
+            <trans-unit id="oiATrYY">
+                <source>flash.genealogy_gedcom_imported</source>
+                <target>Ciltskoks importēts. Personas: %people%, ģimenes: %families%, noņemtās lapas: %removed%.</target>
+            </trans-unit>
+            <trans-unit id="SLT8wF_">
+                <source>flash.genealogy_gedcom_missing</source>
+                <target>Ciltskoka multivides vienumi, kuru failu nav multivides mapē (skaits: %number%): %names%</target>
+            </trans-unit>
+            <trans-unit id="y6cekjl">
+                <source>flash.genealogy_gedcom_unchanged</source>
+                <target>Šis fails ir identisks pēdējam importētajam: nekas nav mainījies.</target>
+            </trans-unit>
+            <trans-unit id="OzwemIN">
+                <source>flash.genealogy_gedcom_unreadable</source>
+                <target>Šis fails nav nolasāms GEDCOM fails vai tajā nav nevienas personas: ciltskoks nav mainīts.</target>
+            </trans-unit>
+            <trans-unit id="AsYxNsv">
+                <source>flash.genealogy_prepare_asked</source>
+                <target>Pilnā sagatavošana ir pieprasīta: ieplānotais uzdevums to sāks desmit minūšu laikā; pēc tam katrs dokuments tiks uzzīmēts no jauna, kad to nākamreiz atvērs.</target>
+            </trans-unit>
+            <trans-unit id="bXRT6SQ">
+                <source>label.genealogy</source>
+                <target>Ģenealoģija</target>
+            </trans-unit>
+            <trans-unit id=".N0py1y">
+                <source>label.genealogy_account</source>
+                <target>Piesaistītais konts</target>
+            </trans-unit>
+            <trans-unit id="7R8pYqG">
+                <source>label.genealogy_account_person</source>
+                <target>Persona ciltskokā</target>
+            </trans-unit>
+            <trans-unit id="ME0YaDb">
+                <source>label.genealogy_account_person_help</source>
+                <target>Ierakstiet vārdu, gadu vai identifikatoru (I0001).</target>
+            </trans-unit>
+            <trans-unit id="C2P0KkN">
+                <source>label.genealogy_account_user</source>
+                <target>Konts</target>
+            </trans-unit>
+            <trans-unit id="WBHBrU_">
+                <source>label.genealogy_accounts</source>
+                <target>Konti un personu lapas</target>
+            </trans-unit>
+            <trans-unit id="PsXXphk">
+                <source>label.genealogy_act</source>
+                <target>Skatīt aktu, kas apliecina šo datumu</target>
+            </trans-unit>
+            <trans-unit id="BJJidqP">
+                <source>label.genealogy_agenda</source>
+                <target>Ģimenes kalendārs</target>
+            </trans-unit>
+            <trans-unit id="NjrZk9t">
+                <source>label.genealogy_agenda_apple</source>
+                <target>Nokopējiet iepriekš redzamo adresi. | Atveriet lietotni Kalendārs un ekrāna apakšā pieskarieties “Calendars” (Kalendāri). | Pieskarieties “Add Calendar” (Pievienot kalendāru) un pēc tam “Add Subscription Calendar” (Pievienot abonētu kalendāru). | Ielīmējiet adresi un apstipriniet.</target>
+            </trans-unit>
+            <trans-unit id="rxslcKz">
+                <source>label.genealogy_agenda_day</source>
+                <target>Skatīt šo dienu kalendārā</target>
+            </trans-unit>
+            <trans-unit id="oGsVebD">
+                <source>label.genealogy_agenda_google</source>
+                <target>Datorā nokopējiet iepriekš redzamo adresi un atveriet calendar.google.com: tālruņa lietotnē abonēt nevar. | Kreisajā pusē blakus “Citi kalendāri” noklikšķiniet uz + un pēc tam uz “No URL”. | Ielīmējiet adresi un noklikšķiniet uz “Pievienot kalendāru”. | Pēc tam tas parādīsies tālruņa lietotnē Google kalendārs, ja tajā izmantots tas pats konts.</target>
+            </trans-unit>
+            <trans-unit id="EuN_TkB">
+                <source>label.genealogy_agenda_mac</source>
+                <target>Nokopējiet iepriekš redzamo adresi un atveriet lietotni Kalendārs. | Izvēlnē File (Fails) izvēlieties “New Calendar Subscription” (Jauns kalendāra abonements). | Ielīmējiet adresi un noklikšķiniet uz “Subscribe” (Abonēt).</target>
+            </trans-unit>
+            <trans-unit id="MpFCn64">
+                <source>label.genealogy_agenda_next</source>
+                <target>Tālāk</target>
+            </trans-unit>
+            <trans-unit id="DahiJWx">
+                <source>label.genealogy_agenda_outlook</source>
+                <target>Nokopējiet iepriekš redzamo adresi un atveriet Outlook.com, pēc tam “Kalendārs”. | Noklikšķiniet uz “Pievienot kalendāru” un pēc tam uz “Abonēt no tīmekļa”. | Ielīmējiet adresi un noklikšķiniet uz “Importēt”.</target>
+            </trans-unit>
+            <trans-unit id="hZcG4Zs">
+                <source>label.genealogy_agenda_previous</source>
+                <target>Atpakaļ</target>
+            </trans-unit>
+            <trans-unit id="vot8GCJ">
+                <source>label.genealogy_agenda_subscribe</source>
+                <target>Abonēt kalendāru</target>
+            </trans-unit>
+            <trans-unit id="I6CoV6Y">
+                <source>label.genealogy_agenda_subscribe_help</source>
+                <target>Jūsu ģimenes dzimšanas, laulības un nāves dienas katru gadu parādās jūsu tālruņa vai datora kalendārā (tikai lasīšanai). Nokopējiet šo adresi un izpildiet savai ierīcei paredzētās darbības. Adrese darbojas kā parole: nevienam to nenododiet.</target>
+            </trans-unit>
+            <trans-unit id="KZY9ug_">
+                <source>label.genealogy_agenda_thunderbird</source>
+                <target>Nokopējiet iepriekš redzamo adresi un atveriet Thunderbird kalendāru. | Izveidojiet jaunu kalendāru un izvēlieties “Tīklā”. | Ielīmējiet adresi un apstipriniet.</target>
+            </trans-unit>
+            <trans-unit id="ScY3eVH">
+                <source>label.genealogy_agenda_today</source>
+                <target>Šodien</target>
+            </trans-unit>
+            <trans-unit id="IpDoLTz">
+                <source>label.genealogy_block_content</source>
+                <target>Ievadteksts</target>
+            </trans-unit>
+            <trans-unit id="6a139vq">
+                <source>label.genealogy_block_documents</source>
+                <target>Dokumenti</target>
+            </trans-unit>
+            <trans-unit id="rz9q_bZ">
+                <source>label.genealogy_block_documents_description</source>
+                <target>Dokumentu meklēšana pēc nosaukuma un pēc tam to mapes; redz tikai dalībnieki.</target>
+            </trans-unit>
+            <trans-unit id="Eia6N1E">
+                <source>label.genealogy_block_exports</source>
+                <target>Dublējumi un eksporti</target>
+            </trans-unit>
+            <trans-unit id="tIwjbVK">
+                <source>label.genealogy_block_exports_description</source>
+                <target>Dublējumu mapes faili (GEDCOM, programmas datubāze, izklājlapa, pārskati) lejupielādei; redz tikai dalībnieki.</target>
+            </trans-unit>
+            <trans-unit id="bbLkva9">
+                <source>label.genealogy_block_featured</source>
+                <target>Izceltie dokumenti</target>
+            </trans-unit>
+            <trans-unit id="P5kp8IC">
+                <source>label.genealogy_block_featured_description</source>
+                <target>Multivides mapes dokumenti, kas izcelti ar sīktēlu un parakstu; redz tikai dalībnieki.</target>
+            </trans-unit>
+            <trans-unit id="XXKyPcZ">
+                <source>label.genealogy_block_featured_items</source>
+                <target>Dokumenti</target>
+            </trans-unit>
+            <trans-unit id="gkN3P0j">
+                <source>label.genealogy_block_featured_label</source>
+                <target>Attēla paraksts</target>
+            </trans-unit>
+            <trans-unit id="7.ct0bi">
+                <source>label.genealogy_block_featured_path</source>
+                <target>Faila ceļš</target>
+            </trans-unit>
+            <trans-unit id="Sa4sFg9">
+                <source>label.genealogy_block_featured_path_help</source>
+                <target>Multivides mapē, tā, kā to rāda dokumenta lapa: Mape/fails.pdf</target>
+            </trans-unit>
+            <trans-unit id="m9zwlAo">
+                <source>label.genealogy_block_me</source>
+                <target>Mana lapa</target>
+            </trans-unit>
+            <trans-unit id="zxE2LeY">
+                <source>label.genealogy_block_me_description</source>
+                <target>Saite uz dalībnieka lapu, kad viņa konts ir piesaistīts, citādi – meklēšana, kurā viņš atrod sevi ciltskokā; redz tikai dalībnieki.</target>
+            </trans-unit>
+            <trans-unit id="1Yu3.Y2">
+                <source>label.genealogy_block_missing_sources</source>
+                <target>Trūkstošie avoti</target>
+            </trans-unit>
+            <trans-unit id="UP0Yc0R">
+                <source>label.genealogy_block_missing_sources_description</source>
+                <target>Akti, kuru dalībnieka senčiem vēl trūkst, paaudzi pēc paaudzes, katrs ar norādītu radniecību.</target>
+            </trans-unit>
+            <trans-unit id="blQlFbZ">
+                <source>label.genealogy_block_search</source>
+                <target>Meklēšana ciltskokā</target>
+            </trans-unit>
+            <trans-unit id="lC9QQvG">
+                <source>label.genealogy_block_search_description</source>
+                <target>Lauks personas meklēšanai ciltskokā; redz tikai dalībnieki.</target>
+            </trans-unit>
+            <trans-unit id="NOvqG2m">
+                <source>label.genealogy_block_search_placeholder</source>
+                <target>Parauga teksts laukā</target>
+            </trans-unit>
+            <trans-unit id="_UQ1Qo7">
+                <source>label.genealogy_block_search_title</source>
+                <target>Virsraksts</target>
+            </trans-unit>
+            <trans-unit id="fIVoeN9">
+                <source>label.genealogy_block_title</source>
+                <target>Virsraksts</target>
+            </trans-unit>
+            <trans-unit id="82Io940">
+                <source>label.genealogy_block_today</source>
+                <target>Šodien ģimenē</target>
+            </trans-unit>
+            <trans-unit id="LCQWoL9">
+                <source>label.genealogy_block_today_description</source>
+                <target>Šajā datumā notikušās dzimšanas, laulības un nāves; redz tikai dalībnieki.</target>
+            </trans-unit>
+            <trans-unit id="DVQF3RK">
+                <source>label.genealogy_breadcrumb</source>
+                <target>Atrašanās ceļš</target>
+            </trans-unit>
+            <trans-unit id="25CQ4D0">
+                <source>label.genealogy_calendar</source>
+                <target>Ģenealoģija</target>
+            </trans-unit>
+            <trans-unit id="xBUw.rq">
+                <source>label.genealogy_change_tie</source>
+                <target>Tas neesat jūs? Mainīt</target>
+            </trans-unit>
+            <trans-unit id=".rO0xLs">
+                <source>label.genealogy_check_answer</source>
+                <target>Atbilde</target>
+            </trans-unit>
+            <trans-unit id="K7PX72X">
+                <source>label.genealogy_check_different</source>
+                <target>Divas personas</target>
+            </trans-unit>
+            <trans-unit id="JGFfScu">
+                <source>label.genealogy_check_former</source>
+                <target>Iepriekš</target>
+            </trans-unit>
+            <trans-unit id="UzO2__z">
+                <source>label.genealogy_check_kept</source>
+                <target>Saglabāts numurs, lapa mainīta</target>
+            </trans-unit>
+            <trans-unit id="r12JoGx">
+                <source>label.genealogy_check_kind</source>
+                <target>Šaubas</target>
+            </trans-unit>
+            <trans-unit id="dWgTbyA">
+                <source>label.genealogy_check_now</source>
+                <target>Tagad</target>
+            </trans-unit>
+            <trans-unit id="4pwvMcO">
+                <source>label.genealogy_check_replaced</source>
+                <target>Dzēsta, izveidota līdzīga lapa</target>
+            </trans-unit>
+            <trans-unit id="DpeB1Qr">
+                <source>label.genealogy_check_same</source>
+                <target>Viena persona</target>
+            </trans-unit>
+            <trans-unit id="Td4.tWk">
+                <source>label.genealogy_checks</source>
+                <target>Jāpārbauda</target>
+            </trans-unit>
+            <trans-unit id="7HhXKYA">
+                <source>label.genealogy_children</source>
+                <target>Bērni</target>
+            </trans-unit>
+            <trans-unit id="9YNqfr.">
+                <source>label.genealogy_cursor</source>
+                <target>Atgriezties pagātnē</target>
+            </trans-unit>
+            <trans-unit id="8iXd0k.">
+                <source>label.genealogy_cursor_pause</source>
+                <target>Pauze</target>
+            </trans-unit>
+            <trans-unit id="EWkvZuL">
+                <source>label.genealogy_cursor_people</source>
+                <target>redzamo personu skaits:</target>
+            </trans-unit>
+            <trans-unit id="eLqMJQk">
+                <source>label.genealogy_cursor_play</source>
+                <target>Skatīties, kā ciltskoks piepildās</target>
+            </trans-unit>
+            <trans-unit id="IcHxtFJ">
+                <source>label.genealogy_date_issue</source>
+                <target>Pārbaudāmais datums</target>
+            </trans-unit>
+            <trans-unit id="oS1TjHS">
+                <source>label.genealogy_date_issue_other</source>
+                <target>Salīdzinot ar</target>
+            </trans-unit>
+            <trans-unit id="_TEMZn1">
+                <source>label.genealogy_date_issues</source>
+                <target>Neiespējami datumi</target>
+            </trans-unit>
+            <trans-unit id="D8lSe_e">
+                <source>label.genealogy_date_issues_none</source>
+                <target>Ciltskokā nav neviena neiespējama datuma.</target>
+            </trans-unit>
+            <trans-unit id="qcFz0KG">
+                <source>label.genealogy_document_open</source>
+                <target>Skatīt failu</target>
+            </trans-unit>
+            <trans-unit id="5SOJigx">
+                <source>label.genealogy_document_people</source>
+                <target>Personas ciltskokā</target>
+            </trans-unit>
+            <trans-unit id="l4IYvCa">
+                <source>label.genealogy_documents</source>
+                <target>Dokumenti un fotoattēli</target>
+            </trans-unit>
+            <trans-unit id="OtyxfMQ">
+                <source>label.genealogy_documents_cut</source>
+                <target>Parādīto dokumentu skaits: %count% no %total%. Precizējiet meklēšanu, lai redzētu pārējos.</target>
+            </trans-unit>
+            <trans-unit id="nqxtk8L">
+                <source>label.genealogy_documents_more</source>
+                <target>Ielādēt vairāk</target>
+            </trans-unit>
+            <trans-unit id="ar1qFMp">
+                <source>label.genealogy_documents_none</source>
+                <target>Šai meklēšanai neatbilst neviens dokuments.</target>
+            </trans-unit>
+            <trans-unit id="YUzVljk">
+                <source>label.genealogy_documents_root</source>
+                <target>Ārpus mapēm</target>
+            </trans-unit>
+            <trans-unit id="jUatqcX">
+                <source>label.genealogy_documents_search_help</source>
+                <target>Daļa no dokumenta nosaukuma vai transkripcijas</target>
+            </trans-unit>
+            <trans-unit id="IS2IMMM">
+                <source>label.genealogy_duplicate_other</source>
+                <target>Varbūt tā pati persona, kas</target>
+            </trans-unit>
+            <trans-unit id="FWhC5Zn">
+                <source>label.genealogy_duplicate_person</source>
+                <target>Persona</target>
+            </trans-unit>
+            <trans-unit id="Dde.wCJ">
+                <source>label.genealogy_duplicate_to_merge</source>
+                <target>Jāapvieno ģenealoģijas programmā</target>
+            </trans-unit>
+            <trans-unit id="2w0rX_i">
+                <source>label.genealogy_duplicates</source>
+                <target>Iespējami personu dublikāti</target>
+            </trans-unit>
+            <trans-unit id="7uK.Ejg">
+                <source>label.genealogy_duplicates_none</source>
+                <target>Pēdējā importā nav atrasts neviens personas dublikāts.</target>
+            </trans-unit>
+            <trans-unit id="uXyY.Ex">
+                <source>label.genealogy_explore</source>
+                <target>Izpētīt</target>
+            </trans-unit>
+            <trans-unit id="R0.QpAp">
+                <source>label.genealogy_export_csv</source>
+                <target>Tabula izklājlapai vai importam</target>
+            </trans-unit>
+            <trans-unit id="kaP_.7F">
+                <source>label.genealogy_export_ged</source>
+                <target>GEDCOM formāts, ko lasa visas ģenealoģijas vietnes un programmas</target>
+            </trans-unit>
+            <trans-unit id="hVYLVXS">
+                <source>label.genealogy_export_gpkg</source>
+                <target>Gramps datubāze ar tās fotoattēliem un dokumentiem</target>
+            </trans-unit>
+            <trans-unit id="ny7Iozo">
+                <source>label.genealogy_export_gramps</source>
+                <target>Brīvās programmatūras Gramps datubāze</target>
+            </trans-unit>
+            <trans-unit id="y0U7SfM">
+                <source>label.genealogy_export_vcs</source>
+                <target>Ģimenes datumi kalendāram</target>
+            </trans-unit>
+            <trans-unit id="3gCOFX3">
+                <source>label.genealogy_fact</source>
+                <target>Fakts</target>
+            </trans-unit>
+            <trans-unit id="JsudU8.">
+                <source>label.genealogy_fact_abandoned_keywords</source>
+                <target>pamests bērns|pamests zēns|pamesta meitene|atradenis|atradene</target>
+            </trans-unit>
+            <trans-unit id="PEBQDvI">
+                <source>label.genealogy_fact_content</source>
+                <target>Fakts</target>
+            </trans-unit>
+            <trans-unit id="XZHnHVv">
+                <source>label.genealogy_fact_date</source>
+                <target>Datums</target>
+            </trans-unit>
+            <trans-unit id="7aIF89G">
+                <source>label.genealogy_fact_hidden</source>
+                <target>Paslēpts</target>
+            </trans-unit>
+            <trans-unit id="wqcI8Mz">
+                <source>label.genealogy_fact_hidden_help</source>
+                <target>Paslēpts fakts nav redzams ne lapās, ne personas lapā, un imports to neizveido no jauna.</target>
+            </trans-unit>
+            <trans-unit id="HqTzXlk">
+                <source>label.genealogy_fact_latest</source>
+                <target>Pēdējais fakts pievienots: %date%</target>
+            </trans-unit>
+            <trans-unit id="7Uy_Ch5">
+                <source>label.genealogy_fact_person</source>
+                <target>Persona</target>
+            </trans-unit>
+            <trans-unit id="5nycWrI">
+                <source>label.genealogy_fact_person_help</source>
+                <target>Vārds, kāds tas tiek rādīts, arī tad, ja personas ciltskokā nav.</target>
+            </trans-unit>
+            <trans-unit id="qateMlN">
+                <source>label.genealogy_fact_relationship</source>
+                <target>Radniecība: %relationship%</target>
+            </trans-unit>
+            <trans-unit id="g_OSBPC">
+                <source>label.genealogy_fact_relationship_label</source>
+                <target>Radniecība</target>
+            </trans-unit>
+            <trans-unit id="BOdcy9z">
+                <source>label.genealogy_fact_republican_date</source>
+                <target>%day%. %month%, %year%. gads</target>
+            </trans-unit>
+            <trans-unit id="4raJIUf">
+                <source>label.genealogy_fact_rule</source>
+                <target>Atrasts importā</target>
+            </trans-unit>
+            <trans-unit id="yJS7K1N">
+                <source>label.genealogy_fact_rule_centenarian</source>
+                <target>Nodzīvots gadsimts, vecums: %count%</target>
+            </trans-unit>
+            <trans-unit id="esXPb1P">
+                <source>label.genealogy_fact_rule_half</source>
+                <target>(pusradniecība)</target>
+            </trans-unit>
+            <trans-unit id="9mPtXOg">
+                <source>label.genealogy_fact_rule_help</source>
+                <target>Kārtula, kas atrada šo faktu: nākamais imports to nepārraksta un noņem, ja ciltskoks to vairs neapstiprina.</target>
+            </trans-unit>
+            <trans-unit id="jRFNZhW">
+                <source>label.genealogy_fact_rule_implex</source>
+                <target>Asinsradinieku kopdzīve: %relation% personai %name%</target>
+            </trans-unit>
+            <trans-unit id="zBtV398">
+                <source>label.genealogy_fact_rule_name_abandoned</source>
+                <target>Pamests bērns</target>
+            </trans-unit>
+            <trans-unit id="bwcw2bX">
+                <source>label.genealogy_fact_rule_name_centenarian</source>
+                <target>Nodzīvots gadsimts</target>
+            </trans-unit>
+            <trans-unit id="XaLUBkC">
+                <source>label.genealogy_fact_rule_name_implex</source>
+                <target>Radinieku kopdzīve</target>
+            </trans-unit>
+            <trans-unit id="TihhBkp">
+                <source>label.genealogy_fact_rule_name_old_father</source>
+                <target>Tēvs gados</target>
+            </trans-unit>
+            <trans-unit id="nLLxxng">
+                <source>label.genealogy_fact_rule_name_republican</source>
+                <target>Franču republikāņu kalendārs</target>
+            </trans-unit>
+            <trans-unit id="j7gnv78">
+                <source>label.genealogy_fact_rule_name_short_life</source>
+                <target>Ļoti īss mūžs</target>
+            </trans-unit>
+            <trans-unit id="FkbhbY5">
+                <source>label.genealogy_fact_rule_name_twins</source>
+                <target>Dvīņi</target>
+            </trans-unit>
+            <trans-unit id="HzR.V3a">
+                <source>label.genealogy_fact_rule_name_unions</source>
+                <target>Vairākas kopdzīves</target>
+            </trans-unit>
+            <trans-unit id="beyOj3l">
+                <source>label.genealogy_fact_rule_name_unknown_father</source>
+                <target>Tēvs nav zināms</target>
+            </trans-unit>
+            <trans-unit id="rA4Gz5I">
+                <source>label.genealogy_fact_rule_old_father</source>
+                <target>Tēva vecums, bērnam piedzimstot: %count%</target>
+            </trans-unit>
+            <trans-unit id="kvaenOu">
+                <source>label.genealogy_fact_rule_republican</source>
+                <target>Dzimšana pēc Franču republikāņu kalendāra: %date%</target>
+            </trans-unit>
+            <trans-unit id="4W.A4ge">
+                <source>label.genealogy_fact_rule_short_life</source>
+                <target>{0}Nāve dzimšanas dienā|%count% dzīves dienu|%count% dzīves diena|%count% dzīves dienas</target>
+            </trans-unit>
+            <trans-unit id="ORddWaz">
+                <source>label.genealogy_fact_rule_twins</source>
+                <target>Dvīņi: %names%</target>
+            </trans-unit>
+            <trans-unit id="vQKnV44">
+                <source>label.genealogy_fact_rule_twins_female</source>
+                <target>Dvīņumāsa, kopā ar: %names%</target>
+            </trans-unit>
+            <trans-unit id="MRgVxdG">
+                <source>label.genealogy_fact_rule_twins_male</source>
+                <target>Dvīņubrālis, kopā ar: %names%</target>
+            </trans-unit>
+            <trans-unit id="H2m5gd8">
+                <source>label.genealogy_fact_rule_unions</source>
+                <target>Kopdzīvju skaits: %count%</target>
+            </trans-unit>
+            <trans-unit id=".GjpDKT">
+                <source>label.genealogy_fact_rule_unknown_father</source>
+                <target>Tēvs nav zināms</target>
+            </trans-unit>
+            <trans-unit id="k2Oz1YS">
+                <source>label.genealogy_fact_xref</source>
+                <target>Lapa</target>
+            </trans-unit>
+            <trans-unit id="VcQV7dE">
+                <source>label.genealogy_fact_xref_help</source>
+                <target>Ciltskoka persona, par kuru ir šis fakts: tas parādās viņas lapā.</target>
+            </trans-unit>
+            <trans-unit id="gugqLt3">
+                <source>label.genealogy_facts</source>
+                <target>Ievērojami fakti</target>
+            </trans-unit>
+            <trans-unit id="C.7mAn3">
+                <source>label.genealogy_families</source>
+                <target>Ģimenes</target>
+            </trans-unit>
+            <trans-unit id="Io399gT">
+                <source>label.genealogy_family</source>
+                <target>Ģimene</target>
+            </trans-unit>
+            <trans-unit id="YwnFOXY">
+                <source>label.genealogy_file_size_units</source>
+                <target>B|KB|MB|GB|TB</target>
+            </trans-unit>
+            <trans-unit id="ovzkv9I">
+                <source>label.genealogy_gedcom</source>
+                <target>Ciltskoks (GEDCOM)</target>
+            </trans-unit>
+            <trans-unit id="qD4KnMI">
+                <source>label.genealogy_gedcom_file</source>
+                <target>GEDCOM fails</target>
+            </trans-unit>
+            <trans-unit id="hhEuIuy">
+                <source>label.genealogy_gedcom_file_help</source>
+                <target>Fails .ged vai GEDZIP .zip arhīvs, kurā ir GEDCOM un tā multivides faili (tos ieraksta multivides mapē), ne vairāk kā 512 MB, no tiem GEDCOM – ne vairāk kā 128 MB. Katru multivides failu atrod pēc faila nosaukuma neatkarīgi no mapēm: nepārdēvējiet failus. Faila galvene (jūsu adrese, jūsu tālrunis) nekad netiek lasīta.</target>
+            </trans-unit>
+            <trans-unit id="QeMWzDL">
+                <source>label.genealogy_gedcom_force</source>
+                <target>Importēt arī identisku failu</target>
+            </trans-unit>
+            <trans-unit id="5QgRPJB">
+                <source>label.genealogy_gedcom_force_help</source>
+                <target>Ja šī rūtiņa nav atzīmēta, fails, kas ir identisks pēdējam importētajam, neko nemaina.</target>
+            </trans-unit>
+            <trans-unit id=".YcNXEh">
+                <source>label.genealogy_gedcom_import</source>
+                <target>Importēt</target>
+            </trans-unit>
+            <trans-unit id="OGhhJSF">
+                <source>label.genealogy_grandchildren</source>
+                <target>Mazbērni</target>
+            </trans-unit>
+            <trans-unit id="wvoOq64">
+                <source>label.genealogy_grandparents</source>
+                <target>Vecvecāki</target>
+            </trans-unit>
+            <trans-unit id="WHpPXEY">
+                <source>label.genealogy_history</source>
+                <target>Vēsture</target>
+            </trans-unit>
+            <trans-unit id="p_3MZz2">
+                <source>label.genealogy_history_action_added</source>
+                <target>Pievienots</target>
+            </trans-unit>
+            <trans-unit id="d5EPJ1M">
+                <source>label.genealogy_history_action_changed</source>
+                <target>Labots</target>
+            </trans-unit>
+            <trans-unit id="ZNVgoYn">
+                <source>label.genealogy_history_action_removed</source>
+                <target>Noņemts</target>
+            </trans-unit>
+            <trans-unit id="WFGjK1L">
+                <source>label.genealogy_history_kind_event_note</source>
+                <target>%event% (piezīme)</target>
+            </trans-unit>
+            <trans-unit id="p_dPUFQ">
+                <source>label.genealogy_history_kind_media</source>
+                <target>Dokuments</target>
+            </trans-unit>
+            <trans-unit id="lzCCteR">
+                <source>label.genealogy_history_kind_name</source>
+                <target>Nosaukums</target>
+            </trans-unit>
+            <trans-unit id="Is4sEt6">
+                <source>label.genealogy_history_kind_note</source>
+                <target>Piezīmes</target>
+            </trans-unit>
+            <trans-unit id="kTEo5_a">
+                <source>label.genealogy_history_kind_other_name</source>
+                <target>Cits vārds</target>
+            </trans-unit>
+            <trans-unit id="SuMBUCG">
+                <source>label.genealogy_history_kind_parents</source>
+                <target>Vecāki</target>
+            </trans-unit>
+            <trans-unit id="5n5lXmv">
+                <source>label.genealogy_history_kind_record</source>
+                <target>Lapa</target>
+            </trans-unit>
+            <trans-unit id="73y7WC1">
+                <source>label.genealogy_history_kind_source</source>
+                <target>Avots</target>
+            </trans-unit>
+            <trans-unit id="kYnGT3c">
+                <source>label.genealogy_history_kind_spouses</source>
+                <target>Pāris</target>
+            </trans-unit>
+            <trans-unit id="0Y.Aass">
+                <source>label.genealogy_history_kind_transcription</source>
+                <target>Dokumenta transkripcija</target>
+            </trans-unit>
+            <trans-unit id="fuXMW9V">
+                <source>label.genealogy_history_kind_union</source>
+                <target>Kopdzīve</target>
+            </trans-unit>
+            <trans-unit id="5mBjm_3">
+                <source>label.genealogy_history_media_added</source>
+                <target>%count% pievienotu fotoattēlu un dokumentu|%count% pievienots fotoattēls vai dokuments|%count% pievienoti fotoattēli un dokumenti</target>
+            </trans-unit>
+            <trans-unit id="oDLGptC">
+                <source>label.genealogy_history_people_added</source>
+                <target>%count% pievienotu personu|%count% pievienota persona|%count% pievienotas personas</target>
+            </trans-unit>
+            <trans-unit id="6xoG7tW">
+                <source>label.genealogy_history_people_changed</source>
+                <target>%count% papildinātu vai labotu lapu|%count% papildināta vai labota lapa|%count% papildinātas vai labotas lapas</target>
+            </trans-unit>
+            <trans-unit id="4E4YxKv">
+                <source>label.genealogy_history_people_removed</source>
+                <target>%count% noņemtu personu|%count% noņemta persona|%count% noņemtas personas</target>
+            </trans-unit>
+            <trans-unit id="jWYhcTT">
+                <source>label.genealogy_homonyms</source>
+                <target>Personas ar vienādu vārdu un uzvārdu</target>
+            </trans-unit>
+            <trans-unit id="gq7HGLp">
+                <source>label.genealogy_homonyms_ancestors</source>
+                <target>Senči ar tādu pašu pirmo vārdu</target>
+            </trans-unit>
+            <trans-unit id="zFMcDqQ">
+                <source>label.genealogy_homonyms_names</source>
+                <target>Tāds pats uzvārds, viens kopīgs vārds</target>
+            </trans-unit>
+            <trans-unit id="lVCtpfs">
+                <source>label.genealogy_homonyms_none</source>
+                <target>asinsradniecība nav zināma</target>
+            </trans-unit>
+            <trans-unit id="HQEpWlu">
+                <source>label.genealogy_implex_pdf</source>
+                <target>Skatīt shēmu PDF formātā</target>
+            </trans-unit>
+            <trans-unit id="CAVR9Lr">
+                <source>label.genealogy_implexes</source>
+                <target>Radinieku kopdzīves</target>
+            </trans-unit>
+            <trans-unit id="q4NL1yt">
+                <source>label.genealogy_implexes_none</source>
+                <target>Ciltskokā nav nevienas kopdzīves starp diviem radiniekiem.</target>
+            </trans-unit>
+            <trans-unit id="xnBIqKN">
+                <source>label.genealogy_imported_at</source>
+                <target>Importēts</target>
+            </trans-unit>
+            <trans-unit id="bCMLMtS">
+                <source>label.genealogy_imports</source>
+                <target>Pēdējie importi</target>
+            </trans-unit>
+            <trans-unit id="Jg8fMVW">
+                <source>label.genealogy_imports_none</source>
+                <target>Pagaidām nav importēts neviens ciltskoks.</target>
+            </trans-unit>
+            <trans-unit id="6Wx_aGx">
+                <source>label.genealogy_invite</source>
+                <target>Uzaicināt pa e-pastu</target>
+            </trans-unit>
+            <trans-unit id="6A12eUu">
+                <source>label.genealogy_keep_tie</source>
+                <target>Paturēt šo piesaisti</target>
+            </trans-unit>
+            <trans-unit id="OWgBTM7">
+                <source>label.genealogy_library</source>
+                <target>Dokumenti</target>
+            </trans-unit>
+            <trans-unit id="zMDnq_z">
+                <source>label.genealogy_life</source>
+                <target>Dzīve</target>
+            </trans-unit>
+            <trans-unit id=".wC808M">
+                <source>label.genealogy_media</source>
+                <target>Multivide</target>
+            </trans-unit>
+            <trans-unit id="NILgPFZ">
+                <source>label.genealogy_missing_all</source>
+                <target>Visas paaudzes</target>
+            </trans-unit>
+            <trans-unit id="paK8T7u">
+                <source>label.genealogy_missing_generation</source>
+                <target>%generation%. paaudze</target>
+            </trans-unit>
+            <trans-unit id="uEQqP8b">
+                <source>label.genealogy_missing_none</source>
+                <target>Jūsu senčiem netrūkst neviena akta.</target>
+            </trans-unit>
+            <trans-unit id="YeIAyUF">
+                <source>label.genealogy_missing_sources</source>
+                <target>Trūkstošie avoti</target>
+            </trans-unit>
+            <trans-unit id="PDWTYph">
+                <source>label.genealogy_missing_tell</source>
+                <target>Man ir informācija</target>
+            </trans-unit>
+            <trans-unit id="8t1LFOe">
+                <source>label.genealogy_missing_unlinked</source>
+                <target>Jūsu konts vēl nav piesaistīts jūsu lapai: jūsu senču trūkstošie akti parādīsies, kad tas būs izdarīts.</target>
+            </trans-unit>
+            <trans-unit id="Wxaijzy">
+                <source>label.genealogy_my_sheet</source>
+                <target>Mana lapa</target>
+            </trans-unit>
+            <trans-unit id="nJS0EvM">
+                <source>label.genealogy_news</source>
+                <target>Jaunumi</target>
+            </trans-unit>
+            <trans-unit id="C11Za62">
+                <source>label.genealogy_news_content</source>
+                <target>Jaunums</target>
+            </trans-unit>
+            <trans-unit id="KhLSEx0">
+                <source>label.genealogy_news_date</source>
+                <target>Datums</target>
+            </trans-unit>
+            <trans-unit id="HUp61YQ">
+                <source>label.genealogy_news_item</source>
+                <target>Jaunums</target>
+            </trans-unit>
+            <trans-unit id="jzAX1QY">
+                <source>label.genealogy_news_url</source>
+                <target>Saite</target>
+            </trans-unit>
+            <trans-unit id="yjIOTiI">
+                <source>label.genealogy_news_url_help</source>
+                <target>Kur redzams papildinājums: vietnes lapa (/noms) vai http(s) adrese; ja tādas nav, atstājiet tukšu.</target>
+            </trans-unit>
+            <trans-unit id="GqETOW1">
+                <source>label.genealogy_notes</source>
+                <target>Piezīmes</target>
+            </trans-unit>
+            <trans-unit id="66z1fgk">
+                <source>label.genealogy_other_name</source>
+                <target>%kind%: %name%</target>
+            </trans-unit>
+            <trans-unit id="_wQryDW">
+                <source>label.genealogy_other_sources</source>
+                <target>Citi avoti</target>
+            </trans-unit>
+            <trans-unit id="weRqyKJ">
+                <source>label.genealogy_parents</source>
+                <target>Vecāki</target>
+            </trans-unit>
+            <trans-unit id="yOYMgBo">
+                <source>label.genealogy_people</source>
+                <target>Personas</target>
+            </trans-unit>
+            <trans-unit id="GtsjKSE">
+                <source>label.genealogy_place_events</source>
+                <target>Notikumu skaits: %count%</target>
+            </trans-unit>
+            <trans-unit id="mMEK4ts">
+                <source>label.genealogy_places</source>
+                <target>Vietas</target>
+            </trans-unit>
+            <trans-unit id="M0v4KV3">
+                <source>label.genealogy_places_all</source>
+                <target>Visas vietas</target>
+            </trans-unit>
+            <trans-unit id="mFpKXv2">
+                <source>label.genealogy_prepare_all</source>
+                <target>Sagatavot visu no jauna</target>
+            </trans-unit>
+            <trans-unit id="nfqT4gJ">
+                <source>label.genealogy_prepare_asked</source>
+                <target>Sagatavošana pieprasīta</target>
+            </trans-unit>
+            <trans-unit id="y8djPr7">
+                <source>label.genealogy_report_person</source>
+                <target>Ciltskoka personas lapa</target>
+            </trans-unit>
+            <trans-unit id="OAQU8kd">
+                <source>label.genealogy_same_day</source>
+                <target>Tajā pašā dienā: %day%</target>
+            </trans-unit>
+            <trans-unit id="t6STRX0">
+                <source>label.genealogy_search</source>
+                <target>Meklēt</target>
+            </trans-unit>
+            <trans-unit id="tFFQ.Aj">
+                <source>label.genealogy_search_all</source>
+                <target>Skatīt visus rezultātus</target>
+            </trans-unit>
+            <trans-unit id="6_3yPN2">
+                <source>label.genealogy_search_found</source>
+                <target>Atrastās personas (%count%)</target>
+            </trans-unit>
+            <trans-unit id="4SZw8o.">
+                <source>label.genealogy_search_help</source>
+                <target>Uzvārds, vārds vai identifikators</target>
+            </trans-unit>
+            <trans-unit id="DJ7MKLp">
+                <source>label.genealogy_search_more</source>
+                <target>Parādīto pirmo personu skaits: %count%. Precizējiet meklēšanu.</target>
+            </trans-unit>
+            <trans-unit id="yfxsjJf">
+                <source>label.genealogy_search_none</source>
+                <target>Šai meklēšanai neatbilst neviena persona.</target>
+            </trans-unit>
+            <trans-unit id="rzLZyQp">
+                <source>label.genealogy_see_act</source>
+                <target>Skatīt aktu</target>
+            </trans-unit>
+            <trans-unit id="4X90AV4">
+                <source>label.genealogy_siblings</source>
+                <target>Brāļi un māsas</target>
+            </trans-unit>
+            <trans-unit id="1_vy0rb">
+                <source>label.genealogy_sources</source>
+                <target>Avoti</target>
+            </trans-unit>
+            <trans-unit id="0FfLRtr">
+                <source>label.genealogy_statistics</source>
+                <target>Statistika</target>
+            </trans-unit>
+            <trans-unit id="T153KbE">
+                <source>label.genealogy_stories</source>
+                <target>Stāsti</target>
+            </trans-unit>
+            <trans-unit id="uPg5Bsk">
+                <source>label.genealogy_surnames</source>
+                <target>Uzvārdi</target>
+            </trans-unit>
+            <trans-unit id="4t7pFkv">
+                <source>label.genealogy_surnames_all</source>
+                <target>Visi uzvārdi</target>
+            </trans-unit>
+            <trans-unit id="8H_3NQ1">
+                <source>label.genealogy_this_is_me</source>
+                <target>Piesaistīt šai personai</target>
+            </trans-unit>
+            <trans-unit id="eVf14WB">
+                <source>label.genealogy_tied_to</source>
+                <target>Jūsu konts ir piesaistīts lapai: %name%.</target>
+            </trans-unit>
+            <trans-unit id="kmwVssA">
+                <source>label.genealogy_ties</source>
+                <target>Citas saiknes</target>
+            </trans-unit>
+            <trans-unit id="gJoxh.l">
+                <source>label.genealogy_today</source>
+                <target>Šodien ģimenē</target>
+            </trans-unit>
+            <trans-unit id="z0un4OA">
+                <source>label.genealogy_transcribed</source>
+                <target>transkribēts</target>
+            </trans-unit>
+            <trans-unit id="zfZ9gWs">
+                <source>label.genealogy_transcription</source>
+                <target>Transkripcija</target>
+            </trans-unit>
+            <trans-unit id="pz2D4tK">
+                <source>label.genealogy_tree3d</source>
+                <target>3D ciltskoks</target>
+            </trans-unit>
+            <trans-unit id="hdOI.xz">
+                <source>label.genealogy_tree3d_branch</source>
+                <target>Zars: %name%</target>
+            </trans-unit>
+            <trans-unit id="WAIzTFw">
+                <source>label.genealogy_tree3d_branches</source>
+                <target>Zari</target>
+            </trans-unit>
+            <trans-unit id="KqncXmU">
+                <source>label.genealogy_tree3d_center</source>
+                <target>Centrēt ciltskoku uz šo personu</target>
+            </trans-unit>
+            <trans-unit id="chK6ZdF">
+                <source>label.genealogy_tree3d_children</source>
+                <target>Bērni</target>
+            </trans-unit>
+            <trans-unit id="DgCRsoJ">
+                <source>label.genealogy_tree3d_close_family</source>
+                <target>Tuvākā ģimene (vecāki, vecvecāki, tēvoči, tantes, brālēni, māsīcas)</target>
+            </trans-unit>
+            <trans-unit id="43S.gnb">
+                <source>label.genealogy_tree3d_colour</source>
+                <target>Krāsas</target>
+            </trans-unit>
+            <trans-unit id="8ixDyHR">
+                <source>label.genealogy_tree3d_colour_branch</source>
+                <target>Krāsa pēc zara</target>
+            </trans-unit>
+            <trans-unit id="qOtISVd">
+                <source>label.genealogy_tree3d_colour_sex</source>
+                <target>Krāsa pēc dzimuma</target>
+            </trans-unit>
+            <trans-unit id="xu.ikJH">
+                <source>label.genealogy_tree3d_down</source>
+                <target>Uz leju</target>
+            </trans-unit>
+            <trans-unit id="Tr99.9e">
+                <source>label.genealogy_tree3d_failed</source>
+                <target>Ciltskoku neizdevās ielādēt.</target>
+            </trans-unit>
+            <trans-unit id="06jmUZi">
+                <source>label.genealogy_tree3d_fullscreen</source>
+                <target>Pilnekrāna režīms</target>
+            </trans-unit>
+            <trans-unit id="_c8C3Ia">
+                <source>label.genealogy_tree3d_help</source>
+                <target>Senči konusā augšā, pēcnācēji apakšā, katrā stāvā viena paaudze; vīrieši ir kubi, sievietes – lodes. Velciet, lai pagrieztu, izmantojiet ritenīti, lai tuvinātu, bulttaustiņus vai vilkšanu ar labo pogu, lai pārvietotos; klikšķis uz personas atver tās lapu, klikšķis uz zara to izceļ atsevišķi.</target>
+            </trans-unit>
+            <trans-unit id="xkl5SfG">
+                <source>label.genealogy_tree3d_home</source>
+                <target>Atgriezties sākumā</target>
+            </trans-unit>
+            <trans-unit id="o6nOGGf">
+                <source>label.genealogy_tree3d_left</source>
+                <target>Pa kreisi</target>
+            </trans-unit>
+            <trans-unit id="BEYjLYw">
+                <source>label.genealogy_tree3d_loading</source>
+                <target>Ielādē ciltskoku…</target>
+            </trans-unit>
+            <trans-unit id="btc3jie">
+                <source>label.genealogy_tree3d_move</source>
+                <target>Pārvietot skatu</target>
+            </trans-unit>
+            <trans-unit id="SZ.34q.">
+                <source>label.genealogy_tree3d_of</source>
+                <target>3D ciltskoks: %name%</target>
+            </trans-unit>
+            <trans-unit id="Z6hRz7T">
+                <source>label.genealogy_tree3d_open</source>
+                <target>3D ciltskoks</target>
+            </trans-unit>
+            <trans-unit id="u26r2CT">
+                <source>label.genealogy_tree3d_overview</source>
+                <target>Kopskats</target>
+            </trans-unit>
+            <trans-unit id="NMwntNA">
+                <source>label.genealogy_tree3d_parents</source>
+                <target>Vecāki</target>
+            </trans-unit>
+            <trans-unit id="COAAb_g">
+                <source>label.genealogy_tree3d_right</source>
+                <target>Pa labi</target>
+            </trans-unit>
+            <trans-unit id="YVlHNb8">
+                <source>label.genealogy_tree3d_search</source>
+                <target>Meklēt personu</target>
+            </trans-unit>
+            <trans-unit id="sNTu9AW">
+                <source>label.genealogy_tree3d_shut</source>
+                <target>Aizvērt</target>
+            </trans-unit>
+            <trans-unit id="lZXD.lu">
+                <source>label.genealogy_tree3d_spouses</source>
+                <target>Laulātie</target>
+            </trans-unit>
+            <trans-unit id="euVsLc_">
+                <source>label.genealogy_tree3d_unrelated</source>
+                <target>Bez radniecības</target>
+            </trans-unit>
+            <trans-unit id="2NQMOhs">
+                <source>label.genealogy_tree3d_up</source>
+                <target>Uz augšu</target>
+            </trans-unit>
+            <trans-unit id="T6KaMaF">
+                <source>label.genealogy_tree3d_view</source>
+                <target>Skats</target>
+            </trans-unit>
+            <trans-unit id="x1VJpRC">
+                <source>label.genealogy_tree3d_view_all</source>
+                <target>Visa dzimta</target>
+            </trans-unit>
+            <trans-unit id="glRACaW">
+                <source>label.genealogy_tree3d_view_lineage</source>
+                <target>Senči un pēcnācēji</target>
+            </trans-unit>
+            <trans-unit id="tch9D_b">
+                <source>label.genealogy_tree3d_windowed</source>
+                <target>Iziet no pilnekrāna režīma</target>
+            </trans-unit>
+            <trans-unit id="1HLynuT">
+                <source>label.genealogy_tree_chart</source>
+                <target>Ciltskoks ap jums</target>
+            </trans-unit>
+            <trans-unit id="Olv6xQ2">
+                <source>label.genealogy_tree_chart_help</source>
+                <target>Tuviniet ar ritenīti, diviem pirkstiem vai pogām, pēc tam velciet ciltskoku. Noklikšķiniet uz personas, lai ciltskoku centrētu uz to.</target>
+            </trans-unit>
+            <trans-unit id="U6pRAWb">
+                <source>label.genealogy_tree_checks</source>
+                <target>Ciltskoka pārbaudes</target>
+            </trans-unit>
+            <trans-unit id="SgOAfYd">
+                <source>label.genealogy_tree_open</source>
+                <target>Interaktīvs ciltskoks</target>
+            </trans-unit>
+            <trans-unit id="wgtnzxi">
+                <source>label.genealogy_tree_open_sheet</source>
+                <target>Skatīt personas lapu</target>
+            </trans-unit>
+            <trans-unit id="f2m9vyC">
+                <source>label.genealogy_tree_whole</source>
+                <target>Viss ciltskoks</target>
+            </trans-unit>
+            <trans-unit id="e61hKcD">
+                <source>label.genealogy_unfound_record</source>
+                <target>Akts nav atrasts</target>
+            </trans-unit>
+            <trans-unit id="TiCTQeZ">
+                <source>label.genealogy_unfound_record_date</source>
+                <target>Atzīmēts</target>
+            </trans-unit>
+            <trans-unit id="BYWqHZ3">
+                <source>label.genealogy_unfound_record_note</source>
+                <target>Piezīme</target>
+            </trans-unit>
+            <trans-unit id="xhMbcxl">
+                <source>label.genealogy_unfound_record_note_help</source>
+                <target>Kur akts ir meklēts, lai nemeklētu divreiz.</target>
+            </trans-unit>
+            <trans-unit id="t7yPvm4">
+                <source>label.genealogy_unfound_records</source>
+                <target>Neatrastie akti</target>
+            </trans-unit>
+            <trans-unit id="zW_j3nY">
+                <source>label.genealogy_union</source>
+                <target>Kopdzīve ar</target>
+            </trans-unit>
+            <trans-unit id="ukLEguL">
+                <source>label.genealogy_unlinked</source>
+                <target>Nevarat sevi atrast? Rakstiet vietnes administratoram, kas jūs pievienos ciltskokam.</target>
+            </trans-unit>
+            <trans-unit id="EztJFQV">
+                <source>label.genealogy_unlinked_contact</source>
+                <target>Rakstīt administratoram</target>
+            </trans-unit>
+            <trans-unit id="wMdmzAG">
+                <source>label.genealogy_wheel</source>
+                <target>Senču aplis</target>
+            </trans-unit>
+            <trans-unit id="65.CTtl">
+                <source>label.genealogy_wheel_help</source>
+                <target>Tuviniet ar ritenīti, diviem pirkstiem vai pogām, pēc tam velciet apli. Noklikšķiniet uz senča, lai atvērtu viņa paša apli, vai uz zaļā ķeksīša, lai redzētu aktu.</target>
+            </trans-unit>
+            <trans-unit id="ITPDM05">
+                <source>label.genealogy_wheel_in</source>
+                <target>Tuvināt</target>
+            </trans-unit>
+            <trans-unit id="wxd6X9T">
+                <source>label.genealogy_wheel_open</source>
+                <target>Interaktīvs aplis</target>
+            </trans-unit>
+            <trans-unit id="UYExaBz">
+                <source>label.genealogy_wheel_out</source>
+                <target>Tālināt</target>
+            </trans-unit>
+            <trans-unit id="p3IX6TD">
+                <source>label.genealogy_wheel_whole</source>
+                <target>Viss aplis</target>
+            </trans-unit>
+            <trans-unit id="3zhBWif">
+                <source>label.genealogy_who_am_i_help</source>
+                <target>Atrodiet sevi ciltskokā: pēc tam šeit parādīsies jūsu ģimene, jūsu dokumenti un jūsu ciltskoks.</target>
+            </trans-unit>
+            <trans-unit id=".EDlFTX">
+                <source>label.genealogy_years_ago</source>
+                <target>pirms %count% gadiem|pirms %count% gada|pirms %count% gadiem</target>
+            </trans-unit>
+            <trans-unit id="Ci91vKe">
+                <source>label.guided_project_genealogy_account</source>
+                <target>Piesaistīt kontu personas lapai</target>
+            </trans-unit>
+            <trans-unit id="iZAJfIF">
+                <source>label.guided_project_genealogy_fact</source>
+                <target>Uzrakstīt faktu</target>
+            </trans-unit>
+            <trans-unit id="fPHbu0i">
+                <source>label.guided_project_genealogy_gedcom</source>
+                <target>Importēt ciltskoku</target>
+            </trans-unit>
+            <trans-unit id="ukHQsEt">
+                <source>label.guided_project_genealogy_invite</source>
+                <target>Uzaicināt radinieku</target>
+            </trans-unit>
+            <trans-unit id="XgZ.Py3">
+                <source>label.guided_project_genealogy_news</source>
+                <target>Paziņot jaunumu</target>
+            </trans-unit>
+            <trans-unit id="TMNHAmy">
+                <source>label.guided_project_genealogy_prepare</source>
+                <target>Sagatavot visu no jauna pēc atjaunināšanas</target>
+            </trans-unit>
+            <trans-unit id="46cDJx2">
+                <source>label.guided_project_genealogy_tree_checks</source>
+                <target>Pārbaudīt ciltskoku</target>
+            </trans-unit>
+            <trans-unit id="NGA_E5X">
+                <source>label.guided_step_genealogy_account_open</source>
+                <target>Jauna piesaiste</target>
+            </trans-unit>
+            <trans-unit id="jwsXN92">
+                <source>label.guided_step_genealogy_account_person</source>
+                <target>Persona</target>
+            </trans-unit>
+            <trans-unit id="3EdQK28">
+                <source>label.guided_step_genealogy_account_save</source>
+                <target>Saglabāšana</target>
+            </trans-unit>
+            <trans-unit id="BEHzSdB">
+                <source>label.guided_step_genealogy_account_user</source>
+                <target>Konts</target>
+            </trans-unit>
+            <trans-unit id="reSacdz">
+                <source>label.guided_step_genealogy_fact_content</source>
+                <target>Fakts</target>
+            </trans-unit>
+            <trans-unit id="cbgUlmG">
+                <source>label.guided_step_genealogy_fact_hidden</source>
+                <target>Paslēpt</target>
+            </trans-unit>
+            <trans-unit id="U4Qf1ps">
+                <source>label.guided_step_genealogy_fact_open</source>
+                <target>Jauns fakts</target>
+            </trans-unit>
+            <trans-unit id="SiKO4oc">
+                <source>label.guided_step_genealogy_fact_person</source>
+                <target>Persona</target>
+            </trans-unit>
+            <trans-unit id="R.BPS9H">
+                <source>label.guided_step_genealogy_fact_save</source>
+                <target>Saglabāt</target>
+            </trans-unit>
+            <trans-unit id="CQI3C1q">
+                <source>label.guided_step_genealogy_fact_xref</source>
+                <target>Personas lapa</target>
+            </trans-unit>
+            <trans-unit id="Mibi92L">
+                <source>label.guided_step_genealogy_gedcom_done</source>
+                <target>Gatavs</target>
+            </trans-unit>
+            <trans-unit id="LrCQY91">
+                <source>label.guided_step_genealogy_gedcom_file</source>
+                <target>Fails</target>
+            </trans-unit>
+            <trans-unit id="Ec4bznH">
+                <source>label.guided_step_genealogy_gedcom_import</source>
+                <target>Imports</target>
+            </trans-unit>
+            <trans-unit id="qtMcT4y">
+                <source>label.guided_step_genealogy_gedcom_open</source>
+                <target>Ciltskoka ekrāns</target>
+            </trans-unit>
+            <trans-unit id="iGFIAsw">
+                <source>label.guided_step_genealogy_invite_done</source>
+                <target>Nosūtīts</target>
+            </trans-unit>
+            <trans-unit id="8mYpbqN">
+                <source>label.guided_step_genealogy_invite_email</source>
+                <target>Adrese</target>
+            </trans-unit>
+            <trans-unit id="GRjkTRq">
+                <source>label.guided_step_genealogy_invite_open</source>
+                <target>Uzaicinājumi</target>
+            </trans-unit>
+            <trans-unit id="S.LygT0">
+                <source>label.guided_step_genealogy_invite_sheet</source>
+                <target>Radinieka lapa</target>
+            </trans-unit>
+            <trans-unit id="QGArRlL">
+                <source>label.guided_step_genealogy_news_content</source>
+                <target>Jaunums</target>
+            </trans-unit>
+            <trans-unit id="n92yOpZ">
+                <source>label.guided_step_genealogy_news_open</source>
+                <target>Jauns paziņojums</target>
+            </trans-unit>
+            <trans-unit id="Pl4Ob3.">
+                <source>label.guided_step_genealogy_news_save</source>
+                <target>Saglabāt</target>
+            </trans-unit>
+            <trans-unit id="qb2Oeil">
+                <source>label.guided_step_genealogy_news_url</source>
+                <target>Saite</target>
+            </trans-unit>
+            <trans-unit id="DwXEgaf">
+                <source>label.guided_step_genealogy_prepare_done</source>
+                <target>Gatavs</target>
+            </trans-unit>
+            <trans-unit id="pWUR_a3">
+                <source>label.guided_step_genealogy_prepare_open</source>
+                <target>Infopanelis</target>
+            </trans-unit>
+            <trans-unit id="_mKgOsJ">
+                <source>label.guided_step_genealogy_prepare_run</source>
+                <target>Sagatavot visu no jauna</target>
+            </trans-unit>
+            <trans-unit id="0Y.AD7n">
+                <source>label.guided_step_genealogy_tree_checks_dates</source>
+                <target>Atzīmēt datumus</target>
+            </trans-unit>
+            <trans-unit id="BNzrGDf">
+                <source>label.guided_step_genealogy_tree_checks_done</source>
+                <target>Gatavs</target>
+            </trans-unit>
+            <trans-unit id="DfPD5br">
+                <source>label.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Izskatīt dublikātus</target>
+            </trans-unit>
+            <trans-unit id="jh9dt9Z">
+                <source>label.guided_step_genealogy_tree_checks_open</source>
+                <target>Atvērt pārbaudes</target>
+            </trans-unit>
+            <trans-unit id="Du_M_yq">
+                <source>label.info_genealogy_accounts</source>
+                <target>Piesaistiet apstiprināta dalībnieka kontu viņa lapai ciltskokā: bloks “Mana lapa” tad viņu aizvedīs uz viņa paša lapu. Piesaiste saglabājas no importa uz importu un izzūd kopā ar kontu.</target>
+            </trans-unit>
+            <trans-unit id="y9usSsW">
+                <source>label.info_genealogy_checks</source>
+                <target>Šīs personas importā ir savienotas šaubīgi. Norādiet, vai tā ir viena persona vai divas: pastāvīgais identifikators, piesaistītais konts un vēsture tiks pielāgoti jūsu atbildei.</target>
+            </trans-unit>
+            <trans-unit id="Ru8_n5o">
+                <source>label.info_genealogy_date_issues</source>
+                <target>Šie datumi nevar būt pareizi. Izlabojiet tos savā ģenealoģijas programmā un pēc tam nosūtiet GEDCOM vēlreiz.</target>
+            </trans-unit>
+            <trans-unit id="vMPPZiF">
+                <source>label.info_genealogy_duplicates</source>
+                <target>Vienāds vārds un uzvārds, saderīgs dzimums, tuvi gadi. Norādiet, vai tā ir viena persona, kas jāapvieno jūsu ģenealoģijas programmā, vai divas personas, kuras vairs netiks piedāvātas.</target>
+            </trans-unit>
+            <trans-unit id="fKerM00">
+                <source>label.info_genealogy_facts</source>
+                <target>Ciltskoka personu fakti un stāsti, kas uzrakstīti šeit vai atrasti katrā importā (ļoti īss mūžs, nezināms tēvs, dvīņi, nodzīvots gadsimts...): tie parādās personu lapās. Paslēpiet atrastu faktu, ko nav vērts stāstīt.</target>
+            </trans-unit>
+            <trans-unit id="vV9ypzW">
+                <source>label.info_genealogy_gedcom</source>
+                <target>Nosūtiet no savas ģenealoģijas programmas eksportēto GEDCOM failu: tas kļūst par vietnes ciltskoku, un personas, kuru failā vairs nav, tiek noņemtas. Ciltskoku maina programmā, nekad šeit. GEDZIP .zip arhīvs atnes arī savus multivides failus; fails, kas pa FTP ielikts mapē private/medias/genealogy/inbox, tiek automātiski importēts ceturtdaļstundas laikā. Katra persona saglabā savu pastāvīgo identifikatoru no importa uz importu; šaubīgie savienojumi ir uzskaitīti pārbaudei.</target>
+            </trans-unit>
+            <trans-unit id="VkWnSUZ">
+                <source>label.info_genealogy_news</source>
+                <target>Jūsu paziņojumi par ģenealoģiju, katrs savā datētā rindā: vēstures lapa tos izkārto starp importos pievienoto, mainīto un noņemto.</target>
+            </trans-unit>
+            <trans-unit id="VM1wQTW">
+                <source>label.info_genealogy_tree_checks</source>
+                <target>Iespējamie personu dublikāti, kas atrasti katrā importā, un neiespējamie ciltskoka datumi, kas jālabo ģenealoģijas programmā.</target>
+            </trans-unit>
+            <trans-unit id="0z7LYEW">
+                <source>label.info_genealogy_unfound_records</source>
+                <target>Velti meklētie akti, kurus trūkstošo avotu saraksts vairs neprasa; dzēšot atzīmi, akts tiek prasīts atkal.</target>
+            </trans-unit>
+            <trans-unit id="9pAPWd_">
+                <source>life.child_f</source>
+                <target>– meita:</target>
+            </trans-unit>
+            <trans-unit id="5a.XFFe">
+                <source>life.child_m</source>
+                <target>– dēls:</target>
+            </trans-unit>
+            <trans-unit id="pRnLawz">
+                <source>life.child_u</source>
+                <target>– bērns:</target>
+            </trans-unit>
+            <trans-unit id=".XlJTxL">
+                <source>life.father</source>
+                <target>– tēvs:</target>
+            </trans-unit>
+            <trans-unit id="ABdLIDM">
+                <source>life.mother</source>
+                <target>– māte:</target>
+            </trans-unit>
+            <trans-unit id="4UxZ4gP">
+                <source>life.spouse_f</source>
+                <target>– dzīvesbiedre:</target>
+            </trans-unit>
+            <trans-unit id="GdrjyzT">
+                <source>life.spouse_m</source>
+                <target>– dzīvesbiedrs:</target>
+            </trans-unit>
+            <trans-unit id="YROXmzh">
+                <source>life.spouse_u</source>
+                <target>– dzīvesbiedrs:</target>
+            </trans-unit>
+            <trans-unit id="3vAuulC">
+                <source>life.with</source>
+                <target>– kopā ar:</target>
+            </trans-unit>
+            <trans-unit id="4gIw4o3">
+                <source>missing_source.birth</source>
+                <target>Dzimšana: %name%</target>
+            </trans-unit>
+            <trans-unit id="67AvX74">
+                <source>missing_source.death</source>
+                <target>Nāve: %name%</target>
+            </trans-unit>
+            <trans-unit id="ojfP2UX">
+                <source>missing_source.kind_birth</source>
+                <target>Dzimšana</target>
+            </trans-unit>
+            <trans-unit id="0S.kOmd">
+                <source>missing_source.kind_death</source>
+                <target>Nāve</target>
+            </trans-unit>
+            <trans-unit id="v9ssie9">
+                <source>missing_source.kind_marriage</source>
+                <target>Laulības</target>
+            </trans-unit>
+            <trans-unit id="EsCLRYX">
+                <source>missing_source.marriage</source>
+                <target>Laulības: %name%</target>
+            </trans-unit>
+            <trans-unit id="KNZ8URM">
+                <source>name_type.aka</source>
+                <target>Saukts arī par</target>
+            </trans-unit>
+            <trans-unit id="Nv9aYnz">
+                <source>name_type.birth</source>
+                <target>Dzimtais uzvārds</target>
+            </trans-unit>
+            <trans-unit id="LIKmVxI">
+                <source>name_type.immigrant</source>
+                <target>Uzvārds pēc imigrācijas</target>
+            </trans-unit>
+            <trans-unit id="_Wzy10C">
+                <source>name_type.maiden</source>
+                <target>Pirmslaulību uzvārds</target>
+            </trans-unit>
+            <trans-unit id="WGd4TlM">
+                <source>name_type.married</source>
+                <target>Uzvārds laulībā</target>
+            </trans-unit>
+            <trans-unit id="wHhS.b0">
+                <source>name_type.nickname</source>
+                <target>Iesauka</target>
+            </trans-unit>
+            <trans-unit id="MiIyYgq">
+                <source>name_type.other</source>
+                <target>Cits vārds</target>
+            </trans-unit>
+            <trans-unit id="13Wes9C">
+                <source>name_type.professional</source>
+                <target>Profesionālais vārds</target>
+            </trans-unit>
+            <trans-unit id="fDzDWAm">
+                <source>name_type.usual</source>
+                <target>Ikdienā lietotais vārds</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

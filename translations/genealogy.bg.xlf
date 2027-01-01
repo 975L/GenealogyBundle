@@ -1,0 +1,2607 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="bg" datatype="plaintext" original="genealogy.en.xlf">
+        <body>
+            <trans-unit id="hRbC3G6">
+                <source>chart.ancestor_map_intro</source>
+                <target>Родните места на предците на %name%: първо на картата, после поколение след поколение.</target>
+            </trans-unit>
+            <trans-unit id="qRj50e.">
+                <source>chart.ancestor_map_open</source>
+                <target>Карта на предците</target>
+            </trans-unit>
+            <trans-unit id="I7VnkrX">
+                <source>chart.ancestor_map_places</source>
+                <target>Родни места</target>
+            </trans-unit>
+            <trans-unit id="UBfqi5H">
+                <source>chart.ancestor_map_point</source>
+                <target>Предци: %count%, поколения: %generations%</target>
+            </trans-unit>
+            <trans-unit id="erzg0gt">
+                <source>chart.ancestor_map_title</source>
+                <target>Местата на предците на %name%</target>
+            </trans-unit>
+            <trans-unit id="spkrJPc">
+                <source>chart.ancestor_map_unknown</source>
+                <target>неизвестно място</target>
+            </trans-unit>
+            <trans-unit id="yHGNNm6">
+                <source>chart.changes_help_1</source>
+                <target>Само листовете в червено са променени и следват тази схема. Отпечатайте ги в реален размер (100%, без „побиране в страницата“).</target>
+            </trans-unit>
+            <trans-unit id="rcixCvu">
+                <source>chart.changes_help_2</source>
+                <target>Изрежете всеки лист по плътната линия и го поставете на мястото на стария. При вече сглобен кръг изрежете също</target>
+            </trans-unit>
+            <trans-unit id="Tst.uW8">
+                <source>chart.changes_help_3</source>
+                <target>сивите ивици и залепете листа върху стария така, че рисунъкът да съвпадне.</target>
+            </trans-unit>
+            <trans-unit id="i6jI7cY">
+                <source>chart.changes_title</source>
+                <target>Листове за повторно отпечатване: %count%</target>
+            </trans-unit>
+            <trans-unit id=".OlrQHo">
+                <source>chart.cover_sheet</source>
+                <target>Заглавна страница</target>
+            </trans-unit>
+            <trans-unit id="mDVHQZ9">
+                <source>chart.documents_online</source>
+                <target>За разглеждане</target>
+            </trans-unit>
+            <trans-unit id="K66WR0V">
+                <source>chart.documents_pdf</source>
+                <target>PDF файлове за изтегляне</target>
+            </trans-unit>
+            <trans-unit id="WfxAJ.L">
+                <source>chart.download_all</source>
+                <target>Изтегляне на всички PDF файлове</target>
+            </trans-unit>
+            <trans-unit id="N3KWdbX">
+                <source>chart.drawing_progress</source>
+                <target>Подготовка на PDF файловете</target>
+            </trans-unit>
+            <trans-unit id="y1rcWw7">
+                <source>chart.file_ancestors</source>
+                <target>Предци</target>
+            </trans-unit>
+            <trans-unit id="r0v5sSx">
+                <source>chart.file_cover_sheet</source>
+                <target>Заглавна</target>
+            </trans-unit>
+            <trans-unit id="Jv3tuAO">
+                <source>chart.file_descendants</source>
+                <target>Потомци</target>
+            </trans-unit>
+            <trans-unit id="mwaDroA">
+                <source>chart.file_documents</source>
+                <target>Документи</target>
+            </trans-unit>
+            <trans-unit id="1VOPUYH">
+                <source>chart.file_hourglass</source>
+                <target>Пясъчен часовник</target>
+            </trans-unit>
+            <trans-unit id="2I03peX">
+                <source>chart.file_implex</source>
+                <target>Имплекс</target>
+            </trans-unit>
+            <trans-unit id=".OvUjaq">
+                <source>chart.file_implexes</source>
+                <target>Имплекси</target>
+            </trans-unit>
+            <trans-unit id="TsvKVeU">
+                <source>chart.file_wheel</source>
+                <target>Кръг</target>
+            </trans-unit>
+            <trans-unit id="Z2hUF5E">
+                <source>chart.footer</source>
+                <target>%name% · страница %page% / %pages% · създадено на %date% от %site%</target>
+            </trans-unit>
+            <trans-unit id="vyNVKc1">
+                <source>chart.footer_zone</source>
+                <target>часово време: %city%</target>
+            </trans-unit>
+            <trans-unit id="RHv9Cz4">
+                <source>chart.footer_zone_vowel</source>
+                <target>часово време: %city%</target>
+            </trans-unit>
+            <trans-unit id=".S.N4.m">
+                <source>chart.glue_under</source>
+                <target>лепило – под %sheet%</target>
+            </trans-unit>
+            <trans-unit id="lMiJAZM">
+                <source>chart.implex_birth_f</source>
+                <target>Раждане на %name%, дъщеря на %father% и %mother%</target>
+            </trans-unit>
+            <trans-unit id="X6T6_jV">
+                <source>chart.implex_birth_m</source>
+                <target>Раждане на %name%, син на %father% и %mother%</target>
+            </trans-unit>
+            <trans-unit id="QR2g7FQ">
+                <source>chart.implex_birth_u</source>
+                <target>Раждане на %name%, дете на %father% и %mother%</target>
+            </trans-unit>
+            <trans-unit id="9.UllYd">
+                <source>chart.implex_marriage</source>
+                <target>Брак на %husband% и %wife%</target>
+            </trans-unit>
+            <trans-unit id="c9r03q1">
+                <source>chart.implex_no_record</source>
+                <target>актът още не е намерен</target>
+            </trans-unit>
+            <trans-unit id="d2w0bVR">
+                <source>chart.implex_proofs</source>
+                <target>Връзките, акт по акт</target>
+            </trans-unit>
+            <trans-unit id="OsKN3wd">
+                <source>chart.implexes_births</source>
+                <target>Раждания</target>
+            </trans-unit>
+            <trans-unit id="wrA.Z6w">
+                <source>chart.implexes_child</source>
+                <target>В поколение %generation%, тяхното дете:</target>
+            </trans-unit>
+            <trans-unit id="cOVSjFh">
+                <source>chart.implexes_common</source>
+                <target>Общ предшественик|Общи предци</target>
+            </trans-unit>
+            <trans-unit id="kW3hxx9">
+                <source>chart.implexes_completeness</source>
+                <target>Пълнота</target>
+            </trans-unit>
+            <trans-unit id="syXU7PG">
+                <source>chart.implexes_distinct</source>
+                <target>Различни</target>
+            </trans-unit>
+            <trans-unit id="Za.4U.I">
+                <source>chart.implexes_generations</source>
+                <target>Какво е намерено, поколение по поколение</target>
+            </trans-unit>
+            <trans-unit id="yAeCb6x">
+                <source>chart.implexes_intro</source>
+                <target>Всеки има 2 родители, 4 баби и дядовци, 8 прабаби и прадядовци и така нататък. Когато двама предци на %name%, които вече са в родство, са имали дете, общите им предци се броят по няколко пъти в дървото: това е имплексът (повтарящи се предци), който забавя нарастването на действителния брой предци.</target>
+            </trans-unit>
+            <trans-unit id="B1opYFT">
+                <source>chart.implexes_legend_distinct</source>
+                <target>Различни предци</target>
+            </trans-unit>
+            <trans-unit id="ZiDINdW">
+                <source>chart.implexes_legend_known</source>
+                <target>Известни места в дървото</target>
+            </trans-unit>
+            <trans-unit id="gnrs0e_">
+                <source>chart.implexes_legend_possible</source>
+                <target>Предци в пълно дърво; всяка линия от скалата умножава по десет</target>
+            </trans-unit>
+            <trans-unit id="csrYZ5G">
+                <source>chart.implexes_legend_rate</source>
+                <target>Процент на имплекса, отчетен по дясната скала</target>
+            </trans-unit>
+            <trans-unit id="0mSIXrA">
+                <source>chart.implexes_mine</source>
+                <target>Имплексите на моите предци</target>
+            </trans-unit>
+            <trans-unit id="jQJE8K8">
+                <source>chart.implexes_none</source>
+                <target>Няма двойка предци, които вече да са били в родство.</target>
+            </trans-unit>
+            <trans-unit id="Iax3EIm">
+                <source>chart.implexes_open</source>
+                <target>Имплекси</target>
+            </trans-unit>
+            <trans-unit id="nsPLof9">
+                <source>chart.implexes_other_tie</source>
+                <target>Те са в родство и по друг клон:</target>
+            </trans-unit>
+            <trans-unit id="h89BYSS">
+                <source>chart.implexes_possible</source>
+                <target>Възможни</target>
+            </trans-unit>
+            <trans-unit id="cdXilD3">
+                <source>chart.implexes_rate</source>
+                <target>Имплекс</target>
+            </trans-unit>
+            <trans-unit id="sk6ac0U">
+                <source>chart.implexes_repeats</source>
+                <target>Този общ предшественик е единственият, който се среща няколко пъти в дървото.|Заедно с техните собствени предци, които се повтарят след тях, %count% предци се срещат по няколко пъти в дървото.</target>
+            </trans-unit>
+            <trans-unit id="JLCu0wK">
+                <source>chart.implexes_summary</source>
+                <target>%distinct% различни предци за %known% известни места в дървото, тоест %rate%% имплекс.</target>
+            </trans-unit>
+            <trans-unit id="e1J92Q0">
+                <source>chart.implexes_title</source>
+                <target>Имплексите на предците на %name%</target>
+            </trans-unit>
+            <trans-unit id="cndO3SC">
+                <source>chart.implexes_unions</source>
+                <target>Двойката в родство (%count%)|Двойките в родство (%count%)</target>
+            </trans-unit>
+            <trans-unit id="JfV2PGY">
+                <source>chart.implexes_unions_help</source>
+                <target>Всички имплекси идват от тези двойки. Общият предшественик е най-горе, двойката – най-долу, а всяка колона слиза от родител към дете.</target>
+            </trans-unit>
+            <trans-unit id="vv_DZk7">
+                <source>chart.kinship_ancestor_f</source>
+                <target>предшественичка (%generations% поколения нагоре)</target>
+            </trans-unit>
+            <trans-unit id="ztEEm_J">
+                <source>chart.kinship_ancestor_m</source>
+                <target>предшественик (%generations% поколения нагоре)</target>
+            </trans-unit>
+            <trans-unit id="BFpHXVR">
+                <source>chart.kinship_ancestor_u</source>
+                <target>предшественик (%generations% поколения нагоре)</target>
+            </trans-unit>
+            <trans-unit id="PEAHOi5">
+                <source>chart.kinship_ancestors</source>
+                <target>Общи предци</target>
+            </trans-unit>
+            <trans-unit id="fGumqH1">
+                <source>chart.kinship_back</source>
+                <target>Обратно към картона на %name%</target>
+            </trans-unit>
+            <trans-unit id="ZfBRfR6">
+                <source>chart.kinship_child_f</source>
+                <target>дъщеря</target>
+            </trans-unit>
+            <trans-unit id="HXMb6DN">
+                <source>chart.kinship_child_m</source>
+                <target>син</target>
+            </trans-unit>
+            <trans-unit id="L_..F6s">
+                <source>chart.kinship_child_u</source>
+                <target>дете</target>
+            </trans-unit>
+            <trans-unit id="PPf2zOb">
+                <source>chart.kinship_choose</source>
+                <target>С кого да се потърси роднинската връзка на %name%?</target>
+            </trans-unit>
+            <trans-unit id="EkQNm_W">
+                <source>chart.kinship_choose_other</source>
+                <target>Сравняване на %name% с друг човек</target>
+            </trans-unit>
+            <trans-unit id="lQq_e89">
+                <source>chart.kinship_cousin_1_f</source>
+                <target>първа братовчедка</target>
+            </trans-unit>
+            <trans-unit id="KHO7.ue">
+                <source>chart.kinship_cousin_1_m</source>
+                <target>първи братовчед</target>
+            </trans-unit>
+            <trans-unit id="ezgavmy">
+                <source>chart.kinship_cousin_1_u</source>
+                <target>първи братовчед или първа братовчедка</target>
+            </trans-unit>
+            <trans-unit id="rckCo57">
+                <source>chart.kinship_cousin_2_f</source>
+                <target>втора братовчедка</target>
+            </trans-unit>
+            <trans-unit id="q7lM3km">
+                <source>chart.kinship_cousin_2_m</source>
+                <target>втори братовчед</target>
+            </trans-unit>
+            <trans-unit id="fhUijyF">
+                <source>chart.kinship_cousin_2_u</source>
+                <target>втори братовчед или втора братовчедка</target>
+            </trans-unit>
+            <trans-unit id="1Jjnqsr">
+                <source>chart.kinship_cousin_f</source>
+                <target>братовчедка от степен %degree%</target>
+            </trans-unit>
+            <trans-unit id="sIjcUKD">
+                <source>chart.kinship_cousin_m</source>
+                <target>братовчед от степен %degree%</target>
+            </trans-unit>
+            <trans-unit id="jKrbw12">
+                <source>chart.kinship_cousin_u</source>
+                <target>братовчед или братовчедка от степен %degree%</target>
+            </trans-unit>
+            <trans-unit id="j7Hn3hA">
+                <source>chart.kinship_degree</source>
+                <target>Степен на родство по гражданското право: %degree%</target>
+            </trans-unit>
+            <trans-unit id="DAWYL2f">
+                <source>chart.kinship_descendant_f</source>
+                <target>потомка (%generations% поколения надолу)</target>
+            </trans-unit>
+            <trans-unit id="anxs8fa">
+                <source>chart.kinship_descendant_m</source>
+                <target>потомък (%generations% поколения надолу)</target>
+            </trans-unit>
+            <trans-unit id="JQilvQS">
+                <source>chart.kinship_descendant_of_sibling_f</source>
+                <target>потомка на брат или сестра (%generations% поколения надолу)</target>
+            </trans-unit>
+            <trans-unit id="ANOg_.y">
+                <source>chart.kinship_descendant_of_sibling_m</source>
+                <target>потомък на брат или сестра (%generations% поколения надолу)</target>
+            </trans-unit>
+            <trans-unit id="JpO.eLt">
+                <source>chart.kinship_descendant_of_sibling_u</source>
+                <target>потомък на брат или сестра (%generations% поколения надолу)</target>
+            </trans-unit>
+            <trans-unit id="tr_Kz5m">
+                <source>chart.kinship_descendant_u</source>
+                <target>потомък (%generations% поколения надолу)</target>
+            </trans-unit>
+            <trans-unit id="DvuJe9H">
+                <source>chart.kinship_grand_nephew_f</source>
+                <target>внучка на брат или сестра</target>
+            </trans-unit>
+            <trans-unit id="GS0A8Uq">
+                <source>chart.kinship_grand_nephew_m</source>
+                <target>внук на брат или сестра</target>
+            </trans-unit>
+            <trans-unit id="2z3bG7s">
+                <source>chart.kinship_grand_nephew_u</source>
+                <target>внук или внучка на брат или сестра</target>
+            </trans-unit>
+            <trans-unit id="i6b8rku">
+                <source>chart.kinship_grand_uncle_f</source>
+                <target>сестра на баба или дядо</target>
+            </trans-unit>
+            <trans-unit id="gp6xTsU">
+                <source>chart.kinship_grand_uncle_m</source>
+                <target>брат на баба или дядо</target>
+            </trans-unit>
+            <trans-unit id="Au0ni0y">
+                <source>chart.kinship_grand_uncle_u</source>
+                <target>брат или сестра на баба или дядо</target>
+            </trans-unit>
+            <trans-unit id="KjCdryu">
+                <source>chart.kinship_grandchild_f</source>
+                <target>внучка</target>
+            </trans-unit>
+            <trans-unit id="YC_9vul">
+                <source>chart.kinship_grandchild_m</source>
+                <target>внук</target>
+            </trans-unit>
+            <trans-unit id="lhMzp_R">
+                <source>chart.kinship_grandchild_u</source>
+                <target>внук или внучка</target>
+            </trans-unit>
+            <trans-unit id="WLxPE.K">
+                <source>chart.kinship_grandparent_f</source>
+                <target>баба</target>
+            </trans-unit>
+            <trans-unit id="vXNnsdN">
+                <source>chart.kinship_grandparent_m</source>
+                <target>дядо</target>
+            </trans-unit>
+            <trans-unit id="AMkm7DW">
+                <source>chart.kinship_grandparent_u</source>
+                <target>дядо или баба</target>
+            </trans-unit>
+            <trans-unit id="iN_kKmI">
+                <source>chart.kinship_great_grand_nephew_f</source>
+                <target>правнучка на брат или сестра</target>
+            </trans-unit>
+            <trans-unit id="K9jvwWV">
+                <source>chart.kinship_great_grand_nephew_m</source>
+                <target>правнук на брат или сестра</target>
+            </trans-unit>
+            <trans-unit id="01ugUVm">
+                <source>chart.kinship_great_grand_nephew_u</source>
+                <target>правнук или правнучка на брат или сестра</target>
+            </trans-unit>
+            <trans-unit id="3uUxJPE">
+                <source>chart.kinship_great_grand_uncle_f</source>
+                <target>сестра на прабаба или прадядо</target>
+            </trans-unit>
+            <trans-unit id="WRKS5wf">
+                <source>chart.kinship_great_grand_uncle_m</source>
+                <target>брат на прабаба или прадядо</target>
+            </trans-unit>
+            <trans-unit id="7Kq1In4">
+                <source>chart.kinship_great_grand_uncle_u</source>
+                <target>брат или сестра на прабаба или прадядо</target>
+            </trans-unit>
+            <trans-unit id="MyUx7oo">
+                <source>chart.kinship_great_grandchild_f</source>
+                <target>правнучка</target>
+            </trans-unit>
+            <trans-unit id="ZD_BbZu">
+                <source>chart.kinship_great_grandchild_m</source>
+                <target>правнук</target>
+            </trans-unit>
+            <trans-unit id="lkOzwe7">
+                <source>chart.kinship_great_grandchild_u</source>
+                <target>правнук или правнучка</target>
+            </trans-unit>
+            <trans-unit id="ckdabFT">
+                <source>chart.kinship_great_grandparent_f</source>
+                <target>прабаба</target>
+            </trans-unit>
+            <trans-unit id="7JdZ6dt">
+                <source>chart.kinship_great_grandparent_m</source>
+                <target>прадядо</target>
+            </trans-unit>
+            <trans-unit id="BAfx3T5">
+                <source>chart.kinship_great_grandparent_u</source>
+                <target>прадядо или прабаба</target>
+            </trans-unit>
+            <trans-unit id="NKMf576">
+                <source>chart.kinship_half</source>
+                <target>Полуродство: двете линии стигат само до един общ предшественик, чрез два от неговите съюзи.</target>
+            </trans-unit>
+            <trans-unit id="pc19YLN">
+                <source>chart.kinship_half_sibling_f</source>
+                <target>полусестра</target>
+            </trans-unit>
+            <trans-unit id="ukvcHSt">
+                <source>chart.kinship_half_sibling_m</source>
+                <target>полубрат</target>
+            </trans-unit>
+            <trans-unit id="8m0rZgK">
+                <source>chart.kinship_half_sibling_u</source>
+                <target>полубрат или полусестра</target>
+            </trans-unit>
+            <trans-unit id="ySbU3L5">
+                <source>chart.kinship_line</source>
+                <target>Родовата линия на %name%</target>
+            </trans-unit>
+            <trans-unit id="FGJ8h2n">
+                <source>chart.kinship_nephew_f</source>
+                <target>племенница</target>
+            </trans-unit>
+            <trans-unit id="chj6_Dn">
+                <source>chart.kinship_nephew_m</source>
+                <target>племенник</target>
+            </trans-unit>
+            <trans-unit id="H61ts15">
+                <source>chart.kinship_nephew_u</source>
+                <target>племенник или племенница</target>
+            </trans-unit>
+            <trans-unit id="5hphvCd">
+                <source>chart.kinship_none</source>
+                <target>Дървото не показва кръвна връзка между %person% и %other%.</target>
+            </trans-unit>
+            <trans-unit id="thxskvY">
+                <source>chart.kinship_parent_f</source>
+                <target>майка</target>
+            </trans-unit>
+            <trans-unit id="dFsAN8W">
+                <source>chart.kinship_parent_m</source>
+                <target>баща</target>
+            </trans-unit>
+            <trans-unit id="SNqF.Zl">
+                <source>chart.kinship_parent_u</source>
+                <target>родител</target>
+            </trans-unit>
+            <trans-unit id="6ykJIBp">
+                <source>chart.kinship_path</source>
+                <target>Пътят между тях</target>
+            </trans-unit>
+            <trans-unit id="vlqmwb1">
+                <source>chart.kinship_removed</source>
+                <target>Разлика в поколенията: %generations%.</target>
+            </trans-unit>
+            <trans-unit id="XtpJGm2">
+                <source>chart.kinship_see_path</source>
+                <target>преглед на пътя</target>
+            </trans-unit>
+            <trans-unit id="UKAr8QA">
+                <source>chart.kinship_self</source>
+                <target>%person% и %other% са един и същ човек.</target>
+            </trans-unit>
+            <trans-unit id="rjbankm">
+                <source>chart.kinship_sentence</source>
+                <target>%person% е %relation% на %other%.</target>
+            </trans-unit>
+            <trans-unit id="NJgA35I">
+                <source>chart.kinship_sibling_f</source>
+                <target>сестра</target>
+            </trans-unit>
+            <trans-unit id="1e3aUw_">
+                <source>chart.kinship_sibling_m</source>
+                <target>брат</target>
+            </trans-unit>
+            <trans-unit id="ksIPK1l">
+                <source>chart.kinship_sibling_of_ancestor_f</source>
+                <target>сестра на предшественик (%generations% поколения нагоре)</target>
+            </trans-unit>
+            <trans-unit id="eWzXra9">
+                <source>chart.kinship_sibling_of_ancestor_m</source>
+                <target>брат на предшественик (%generations% поколения нагоре)</target>
+            </trans-unit>
+            <trans-unit id="3nR5Fbr">
+                <source>chart.kinship_sibling_of_ancestor_u</source>
+                <target>брат или сестра на предшественик (%generations% поколения нагоре)</target>
+            </trans-unit>
+            <trans-unit id="WG2ybeP">
+                <source>chart.kinship_sibling_u</source>
+                <target>брат или сестра</target>
+            </trans-unit>
+            <trans-unit id="5hIn1Oa">
+                <source>chart.kinship_spouse_f</source>
+                <target>съпруга</target>
+            </trans-unit>
+            <trans-unit id="YTZMjWL">
+                <source>chart.kinship_spouse_m</source>
+                <target>съпруг</target>
+            </trans-unit>
+            <trans-unit id="JNfS82Z">
+                <source>chart.kinship_spouse_u</source>
+                <target>партньор</target>
+            </trans-unit>
+            <trans-unit id="MKfkKva">
+                <source>chart.kinship_title</source>
+                <target>Роднинска връзка на %name%</target>
+            </trans-unit>
+            <trans-unit id="xVWTb_Y">
+                <source>chart.kinship_uncle_f</source>
+                <target>леля</target>
+            </trans-unit>
+            <trans-unit id="cqgMUw6">
+                <source>chart.kinship_uncle_m</source>
+                <target>чичо или вуйчо</target>
+            </trans-unit>
+            <trans-unit id="qtzp5H9">
+                <source>chart.kinship_uncle_u</source>
+                <target>чичо, вуйчо или леля</target>
+            </trans-unit>
+            <trans-unit id="bGOdokl">
+                <source>chart.kinship_yours</source>
+                <target>Вашата връзка: %relation%</target>
+            </trans-unit>
+            <trans-unit id="7A_Du8S">
+                <source>chart.kinship_yours_with</source>
+                <target>Вашата връзка с този човек (%name%): %relation%</target>
+            </trans-unit>
+            <trans-unit id="VPjH6h4">
+                <source>chart.legend</source>
+                <target>Клон %name% (%xref%)</target>
+            </trans-unit>
+            <trans-unit id="SgM2JIl">
+                <source>chart.pdf_downloaded</source>
+                <target>Изтеглен на %date%, актуален</target>
+            </trans-unit>
+            <trans-unit id="MXgmdx4">
+                <source>chart.pdf_drawn</source>
+                <target>Създаден: %date%</target>
+            </trans-unit>
+            <trans-unit id="q.xXMVg">
+                <source>chart.pdf_outdated</source>
+                <target>Изтеглен на %date%, дървото е променено оттогава</target>
+            </trans-unit>
+            <trans-unit id="XV3Drmg">
+                <source>chart.pdf_undrawn</source>
+                <target>Ще се създаде при натискане</target>
+            </trans-unit>
+            <trans-unit id="VnKkyDc">
+                <source>chart.plan_help_1</source>
+                <target>Отпечатайте в реален размер (100%, без „побиране в страницата“). Изрежете само горния и левия край на всеки лист</target>
+            </trans-unit>
+            <trans-unit id="Px8nfmQ">
+                <source>chart.plan_help_2</source>
+                <target>по плътната линия, после го поставете върху сивите ивици на съседните листове отляво и отгоре така, че рисунъкът да съвпадне.</target>
+            </trans-unit>
+            <trans-unit id="X3URImW">
+                <source>chart.plan_help_3</source>
+                <target>Ред на сглобяване: ред 1 отляво надясно, после ред 2 и така нататък.</target>
+            </trans-unit>
+            <trans-unit id="_vBpShE">
+                <source>chart.plan_title</source>
+                <target>Схема за сглобяване: %columns% × %rows% листа A4</target>
+            </trans-unit>
+            <trans-unit id="Mh3A_.N">
+                <source>chart.reliability_generation</source>
+                <target>Поколение</target>
+            </trans-unit>
+            <trans-unit id="f.0mpP2">
+                <source>chart.reliability_generation_count</source>
+                <target>%known% известни от %possible%</target>
+            </trans-unit>
+            <trans-unit id="XdK594L">
+                <source>chart.reliability_generation_title</source>
+                <target>Поколение %generation%</target>
+            </trans-unit>
+            <trans-unit id="bcWnqk8">
+                <source>chart.reliability_intro</source>
+                <target>Всеки предшественик е отбелязан според източниците, цитирани в GEDCOM файла за неговия картон, събития и съюзи.</target>
+            </trans-unit>
+            <trans-unit id="ogMttuM">
+                <source>chart.reliability_issue_born_after_death</source>
+                <target>дете, родено след смъртта на родителя през %year%</target>
+            </trans-unit>
+            <trans-unit id="2sLqLdZ">
+                <source>chart.reliability_issue_death_before_birth</source>
+                <target>смърт преди раждането</target>
+            </trans-unit>
+            <trans-unit id="5vxC4qX">
+                <source>chart.reliability_issue_married_after_death</source>
+                <target>съюз през %year%, след смъртта</target>
+            </trans-unit>
+            <trans-unit id="izhKLb_">
+                <source>chart.reliability_issue_married_before_birth</source>
+                <target>съюз през %year%, преди раждането</target>
+            </trans-unit>
+            <trans-unit id="gj8OF1M">
+                <source>chart.reliability_issue_mother_too_old</source>
+                <target>майка на %age% години</target>
+            </trans-unit>
+            <trans-unit id="3Epjo1y">
+                <source>chart.reliability_issue_parent_too_young</source>
+                <target>родител на %age% години</target>
+            </trans-unit>
+            <trans-unit id="8JVHEJ2">
+                <source>chart.reliability_issue_too_old</source>
+                <target>смърт на %age% години</target>
+            </trans-unit>
+            <trans-unit id="RWgxGs9">
+                <source>chart.reliability_issues</source>
+                <target>Дати за проверка</target>
+            </trans-unit>
+            <trans-unit id="ELDFyt3">
+                <source>chart.reliability_known</source>
+                <target>Известни</target>
+            </trans-unit>
+            <trans-unit id="LUgSDt9">
+                <source>chart.reliability_level_proven</source>
+                <target>Доказан: източник със сканирано копие или с най-висока достоверност</target>
+            </trans-unit>
+            <trans-unit id="TSBUGNZ">
+                <source>chart.reliability_level_sourced</source>
+                <target>С източници: има източници, но без сканирано копие</target>
+            </trans-unit>
+            <trans-unit id="3pRMNwJ">
+                <source>chart.reliability_level_unsourced</source>
+                <target>Без източник</target>
+            </trans-unit>
+            <trans-unit id="N1TNhog">
+                <source>chart.reliability_no_issue</source>
+                <target>Няма несъответстващи дати.</target>
+            </trans-unit>
+            <trans-unit id="H1yudGp">
+                <source>chart.reliability_proven</source>
+                <target>Доказани</target>
+            </trans-unit>
+            <trans-unit id="6yoiNpr">
+                <source>chart.reliability_title</source>
+                <target>Надеждност на данните за предците на %name%</target>
+            </trans-unit>
+            <trans-unit id="nFRpnKx">
+                <source>chart.sheet_cut_both</source>
+                <target>изрежете горе и вляво по линията</target>
+            </trans-unit>
+            <trans-unit id="_Ibs9gC">
+                <source>chart.sheet_cut_left</source>
+                <target>изрежете вляво по линията</target>
+            </trans-unit>
+            <trans-unit id="wxow_WW">
+                <source>chart.sheet_cut_none</source>
+                <target>не изрязвайте нищо (първи лист)</target>
+            </trans-unit>
+            <trans-unit id="1zKowCf">
+                <source>chart.sheet_cut_top</source>
+                <target>изрежете горе по линията</target>
+            </trans-unit>
+            <trans-unit id="lDt39.f">
+                <source>chart.sheet_position</source>
+                <target>ред %row%, колона %column% · лист %number%/%total%</target>
+            </trans-unit>
+            <trans-unit id="xF.hS2b">
+                <source>chart.statistics_age</source>
+                <target>%age% години</target>
+            </trans-unit>
+            <trans-unit id="62aXYih">
+                <source>chart.statistics_century</source>
+                <target>Век</target>
+            </trans-unit>
+            <trans-unit id="XL.5zOd">
+                <source>chart.statistics_children</source>
+                <target>Деца на съюз по векове, съюзи с повече от едно дете</target>
+            </trans-unit>
+            <trans-unit id="EFpHIMe">
+                <source>chart.statistics_children_average</source>
+                <target>Среден брой деца</target>
+            </trans-unit>
+            <trans-unit id="Y6b.lGK">
+                <source>chart.statistics_count</source>
+                <target>Брой</target>
+            </trans-unit>
+            <trans-unit id="WOMt3of">
+                <source>chart.statistics_first_names_men</source>
+                <target>Най-често срещани мъжки имена</target>
+            </trans-unit>
+            <trans-unit id="pm_Nf1D">
+                <source>chart.statistics_first_names_women</source>
+                <target>Най-често срещани женски имена</target>
+            </trans-unit>
+            <trans-unit id="DLP3ETn">
+                <source>chart.statistics_longest_lives</source>
+                <target>Най-дълголетните</target>
+            </trans-unit>
+            <trans-unit id="1jRrk1I">
+                <source>chart.statistics_longevity</source>
+                <target>Продължителност на живота по век на раждане</target>
+            </trans-unit>
+            <trans-unit id="r_WA58X">
+                <source>chart.statistics_longevity_average</source>
+                <target>Средна възраст при смъртта</target>
+            </trans-unit>
+            <trans-unit id="qhtr9vx">
+                <source>chart.statistics_marriage</source>
+                <target>Възраст при сключване на брак по векове</target>
+            </trans-unit>
+            <trans-unit id="PG09MLG">
+                <source>chart.statistics_marriage_men</source>
+                <target>Мъже</target>
+            </trans-unit>
+            <trans-unit id="_Qi6TOA">
+                <source>chart.statistics_marriage_women</source>
+                <target>Жени</target>
+            </trans-unit>
+            <trans-unit id="w0fCB0f">
+                <source>chart.statistics_people</source>
+                <target>Брой хора: %count%</target>
+            </trans-unit>
+            <trans-unit id="zbnt9mW">
+                <source>chart.statistics_span</source>
+                <target>Раждания от %first% до %last%</target>
+            </trans-unit>
+            <trans-unit id="YyrVyfK">
+                <source>chart.statistics_surname_ranks</source>
+                <target>Най-често срещани фамилни имена</target>
+            </trans-unit>
+            <trans-unit id="4PWnCJI">
+                <source>chart.statistics_surnames</source>
+                <target>Брой фамилни имена: %count%</target>
+            </trans-unit>
+            <trans-unit id="4k3mV7O">
+                <source>chart.statistics_unions</source>
+                <target>Брой съюзи: %count%</target>
+            </trans-unit>
+            <trans-unit id="ZxwUofJ">
+                <source>chart.title</source>
+                <target>Предци на %name%</target>
+            </trans-unit>
+            <trans-unit id="aoMAsqh">
+                <source>chart.tree_ascendants</source>
+                <target>Дърво на предците</target>
+            </trans-unit>
+            <trans-unit id="IVATwyp">
+                <source>chart.tree_ascendants_sheets</source>
+                <target>Дърво на предците A4</target>
+            </trans-unit>
+            <trans-unit id="1Wwp2rD">
+                <source>chart.tree_descendants</source>
+                <target>Дърво на потомците</target>
+            </trans-unit>
+            <trans-unit id="zBBzDPD">
+                <source>chart.tree_descendants_sheets</source>
+                <target>Дърво на потомците A4</target>
+            </trans-unit>
+            <trans-unit id="VJMiee2">
+                <source>chart.tree_sablier</source>
+                <target>Дърво „Пясъчен часовник“</target>
+            </trans-unit>
+            <trans-unit id="ZIwdWRY">
+                <source>chart.tree_sablier_sheets</source>
+                <target>Дърво „Пясъчен часовник“ A4</target>
+            </trans-unit>
+            <trans-unit id="0ftHc2I">
+                <source>chart.tree_same_as</source>
+                <target>вече е в дървото</target>
+            </trans-unit>
+            <trans-unit id="fHcPBZH">
+                <source>chart.tree_seen_elsewhere</source>
+                <target>потомците са показани на друго място в дървото</target>
+            </trans-unit>
+            <trans-unit id="zB0HGnc">
+                <source>chart.tree_title_ascendants</source>
+                <target>Предци на %name%</target>
+            </trans-unit>
+            <trans-unit id="bfNoLcN">
+                <source>chart.tree_title_descendants</source>
+                <target>Потомци на %name%</target>
+            </trans-unit>
+            <trans-unit id="aWvETm2">
+                <source>chart.tree_title_sablier</source>
+                <target>Предци и потомци на %name%</target>
+            </trans-unit>
+            <trans-unit id="17WxCeT">
+                <source>chart.wheel</source>
+                <target>Кръг на предците</target>
+            </trans-unit>
+            <trans-unit id="7NjJFWh">
+                <source>chart.wheel_sheets</source>
+                <target>Кръг на предците A4</target>
+            </trans-unit>
+            <trans-unit id="VfrYtTp">
+                <source>date.about</source>
+                <target>около %date%</target>
+            </trans-unit>
+            <trans-unit id="o.f3IRV">
+                <source>date.after</source>
+                <target>след %date%</target>
+            </trans-unit>
+            <trans-unit id="9s6zlFc">
+                <source>date.before</source>
+                <target>преди %date%</target>
+            </trans-unit>
+            <trans-unit id="vE4EYzE">
+                <source>date.between</source>
+                <target>между %date% и %end%</target>
+            </trans-unit>
+            <trans-unit id="F6ZCaxy">
+                <source>date.between_open</source>
+                <target>след %date%</target>
+            </trans-unit>
+            <trans-unit id="txuPZ3c">
+                <source>date.calculated</source>
+                <target>%date% (изчислена)</target>
+            </trans-unit>
+            <trans-unit id="tYwm7r8">
+                <source>date.estimated</source>
+                <target>около %date% (приблизителна)</target>
+            </trans-unit>
+            <trans-unit id="b9FNs.O">
+                <source>date.from</source>
+                <target>от %date% до %end%</target>
+            </trans-unit>
+            <trans-unit id="uskPBDw">
+                <source>date.from_day</source>
+                <target>от %date% до %end%</target>
+            </trans-unit>
+            <trans-unit id="k3LnLqK">
+                <source>date.from_open</source>
+                <target>от %date% нататък</target>
+            </trans-unit>
+            <trans-unit id="9z5UY55">
+                <source>date.from_open_day</source>
+                <target>от %date% нататък</target>
+            </trans-unit>
+            <trans-unit id="_qsfALG">
+                <source>date.interpreted</source>
+                <target>%date% (тълкувана)</target>
+            </trans-unit>
+            <trans-unit id="z8hZmSq">
+                <source>date.to</source>
+                <target>до %date%</target>
+            </trans-unit>
+            <trans-unit id="1C_05kk">
+                <source>date_short.about</source>
+                <target>ок. %date%</target>
+            </trans-unit>
+            <trans-unit id="wKxUzXC">
+                <source>date_short.after</source>
+                <target>сл. %date%</target>
+            </trans-unit>
+            <trans-unit id="A4novY.">
+                <source>date_short.before</source>
+                <target>пр. %date%</target>
+            </trans-unit>
+            <trans-unit id="uoHwHPC">
+                <source>date_short.between</source>
+                <target>%date%/%end%</target>
+            </trans-unit>
+            <trans-unit id="qrqqNS_">
+                <source>date_short.between_open</source>
+                <target>сл. %date%</target>
+            </trans-unit>
+            <trans-unit id="JJ5Sx4e">
+                <source>date_short.calculated</source>
+                <target>ок. %date%</target>
+            </trans-unit>
+            <trans-unit id="BM_GG0C">
+                <source>date_short.estimated</source>
+                <target>ок. %date%</target>
+            </trans-unit>
+            <trans-unit id="lj4rkOy">
+                <source>date_short.from</source>
+                <target>%date%/%end%</target>
+            </trans-unit>
+            <trans-unit id="7KFmMqR">
+                <source>date_short.from_open</source>
+                <target>от %date%</target>
+            </trans-unit>
+            <trans-unit id="2Zh9Ghq">
+                <source>date_short.interpreted</source>
+                <target>%date%</target>
+            </trans-unit>
+            <trans-unit id="AH3vdNg">
+                <source>date_short.to</source>
+                <target>до %date%</target>
+            </trans-unit>
+            <trans-unit id="H4WL_Ym">
+                <source>description.guided_project_genealogy_account</source>
+                <target>Свържете одобрения акаунт на член с човека, който е той в дървото.</target>
+            </trans-unit>
+            <trans-unit id="XgW2Lfj">
+                <source>description.guided_project_genealogy_fact</source>
+                <target>Разкажете факт или история за човек от дървото: показва се в неговия картон.</target>
+            </trans-unit>
+            <trans-unit id="TtA10qz">
+                <source>description.guided_project_genealogy_gedcom</source>
+                <target>Качете GEDCOM файла, експортиран от вашата програма за генеалогия, за да обновите дървото на сайта.</target>
+            </trans-unit>
+            <trans-unit id="Bv.P.Vx">
+                <source>description.guided_project_genealogy_invite</source>
+                <target>Поканете близък човек само с един имейл – акаунтът му вече ще е свързан с неговия картон.</target>
+            </trans-unit>
+            <trans-unit id=".Zi.2EJ">
+                <source>description.guided_project_genealogy_news</source>
+                <target>Посочете какво е добавено към генеалогията: редът се показва веднага навсякъде, където се изброяват новостите.</target>
+            </trans-unit>
+            <trans-unit id=".gcJbDg">
+                <source>description.guided_project_genealogy_prepare</source>
+                <target>След обновяване на бъндъла, което променя чертежите, изчистете вече начертаните документи: всеки се чертае наново при следващото си отваряне.</target>
+            </trans-unit>
+            <trans-unit id="VCCs485">
+                <source>description.guided_project_genealogy_tree_checks</source>
+                <target>Отговорете за хората, които може би се повтарят, и отбележете невъзможните дати, за да ги поправите в програмата си за генеалогия.</target>
+            </trans-unit>
+            <trans-unit id="JFwwccI">
+                <source>description.guided_step_genealogy_account_open</source>
+                <target>Първо одобрете акаунта на члена в списъка с потребители.</target>
+            </trans-unit>
+            <trans-unit id="Ko3wvHU">
+                <source>description.guided_step_genealogy_account_person</source>
+                <target>Потърсете го в дървото по име, година на раждане или идентификатор.</target>
+            </trans-unit>
+            <trans-unit id="ceDw2MJ">
+                <source>description.guided_step_genealogy_account_save</source>
+                <target>Запазете: блокът „Моят картон“ вече ще води члена към собствения му картон.</target>
+            </trans-unit>
+            <trans-unit id="o2RJ.0d">
+                <source>description.guided_step_genealogy_account_user</source>
+                <target>Изберете акаунта на члена.</target>
+            </trans-unit>
+            <trans-unit id="n7rrGZW">
+                <source>description.guided_step_genealogy_fact_content</source>
+                <target>Разкажете го в едно-две изречения.</target>
+            </trans-unit>
+            <trans-unit id="iKK1e5L">
+                <source>description.guided_step_genealogy_fact_hidden</source>
+                <target>Поставете отметка, за да не се показва фактът на страниците и в картона: така се изключва факт, намерен при импортирането, който следващото импортиране няма да създаде отново.</target>
+            </trans-unit>
+            <trans-unit id="iVoBhO8">
+                <source>description.guided_step_genealogy_fact_open</source>
+                <target>Екранът с фактите се отваря на факт с днешна дата.</target>
+            </trans-unit>
+            <trans-unit id="VS6yUoC">
+                <source>description.guided_step_genealogy_fact_person</source>
+                <target>Въведете името така, както трябва да се показва.</target>
+            </trans-unit>
+            <trans-unit id="w2b7EH.">
+                <source>description.guided_step_genealogy_fact_save</source>
+                <target>Фактът се показва веднага на членовете.</target>
+            </trans-unit>
+            <trans-unit id="Noo2l9_">
+                <source>description.guided_step_genealogy_fact_xref</source>
+                <target>Изберете човека в дървото: фактът ще се показва в неговия картон и при потомците му.</target>
+            </trans-unit>
+            <trans-unit id=".4XHcSA">
+                <source>description.guided_step_genealogy_gedcom_done</source>
+                <target>Таблицата с последните импортирания показва какво е донесъл файлът, а историята на всеки картон – какво е добавено, поправено или премахнато. Ако при импортирането има хора, съпоставени със съмнение, таблицата „За проверка“ ви пита дали става дума за един и същ човек, или за двама. Ако на някои медийни файлове им липсва файлът, съобщение ги изброява: качете тези файлове, без да ги преименувате, и импортирайте отново.</target>
+            </trans-unit>
+            <trans-unit id="EeJKBTn">
+                <source>description.guided_step_genealogy_gedcom_file</source>
+                <target>Изберете експортирания .ged файл или .zip архива GEDZIP, който съдържа и медийните файлове.</target>
+            </trans-unit>
+            <trans-unit id="S9UJGT8">
+                <source>description.guided_step_genealogy_gedcom_import</source>
+                <target>Импортирайте: всеки картон запазва постоянния си идентификатор дори ако програмата го преномерира и нищо, което сочи към него, не се губи.</target>
+            </trans-unit>
+            <trans-unit id="PeRwSKW">
+                <source>description.guided_step_genealogy_gedcom_open</source>
+                <target>Първо експортирайте дървото във формат GEDCOM от вашата програма за генеалогия.</target>
+            </trans-unit>
+            <trans-unit id="WAViBli">
+                <source>description.guided_step_genealogy_invite_done</source>
+                <target>Близкият човек избира парола чрез получения линк, валиден 7 дни, и попада на своя картон.</target>
+            </trans-unit>
+            <trans-unit id="BEqRBcY">
+                <source>description.guided_step_genealogy_invite_email</source>
+                <target>Въведете адреса на близкия човек, чието име вече е попълнено, и изпратете.</target>
+            </trans-unit>
+            <trans-unit id="_qEBv_O">
+                <source>description.guided_step_genealogy_invite_open</source>
+                <target>Този екран показва изпратените, но още неприети покани. Поканата за близък човек се изпраща от неговия картон.</target>
+            </trans-unit>
+            <trans-unit id="MtMWGEg">
+                <source>description.guided_step_genealogy_invite_sheet</source>
+                <target>На сайта отворете картона на близкия човек и натиснете „Покана по имейл“. Бутонът липсва, ако човекът е починал или ако към картона му вече е свързан акаунт.</target>
+            </trans-unit>
+            <trans-unit id="B1E1E99">
+                <source>description.guided_step_genealogy_news_content</source>
+                <target>Опишете с едно изречение какво е добавено.</target>
+            </trans-unit>
+            <trans-unit id="z6L3AkT">
+                <source>description.guided_step_genealogy_news_open</source>
+                <target>Екранът с новостите се отваря на ред с днешна дата.</target>
+            </trans-unit>
+            <trans-unit id="J2_tAwu">
+                <source>description.guided_step_genealogy_news_save</source>
+                <target>Новостта се показва веднага на сайта.</target>
+            </trans-unit>
+            <trans-unit id=".DwveMg">
+                <source>description.guided_step_genealogy_news_url</source>
+                <target>По желание: страницата, на която се вижда добавеното.</target>
+            </trans-unit>
+            <trans-unit id="Nz8ftBC">
+                <source>description.guided_step_genealogy_prepare_done</source>
+                <target>Документите се чертаят наново при следващото им отваряне, без да е нужно нищо повече.</target>
+            </trans-unit>
+            <trans-unit id="xEuRcJX">
+                <source>description.guided_step_genealogy_prepare_open</source>
+                <target>Плочката е сред бързите действия за поддръжка в таблото.</target>
+            </trans-unit>
+            <trans-unit id="HuwQxqh">
+                <source>description.guided_step_genealogy_prepare_run</source>
+                <target>Натиснете: планираната задача стартира подготовката до десет минути, а дотогава плочката остава с предупреждение.</target>
+            </trans-unit>
+            <trans-unit id="E0Ah7CK">
+                <source>description.guided_step_genealogy_tree_checks_dates</source>
+                <target>Отбележете невъзможните дати и ги поправете в програмата си за генеалогия.</target>
+            </trans-unit>
+            <trans-unit id="tLa9YrS">
+                <source>description.guided_step_genealogy_tree_checks_done</source>
+                <target>Следващото качване на GEDCOM файла внася вашите поправки и премахва обединените повторения.</target>
+            </trans-unit>
+            <trans-unit id=".zUVqtX">
+                <source>description.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>За всяка двойка натиснете „Един и същ човек“ или „Двама различни души“. Един и същ човек остава в списъка, докато не го обедините в програмата си.</target>
+            </trans-unit>
+            <trans-unit id="FQhEo.K">
+                <source>description.guided_step_genealogy_tree_checks_open</source>
+                <target>Отворете „Проверки на дървото“ в раздел „Генеалогия“.</target>
+            </trans-unit>
+            <trans-unit id="oHHZjEG">
+                <source>event.ADOP</source>
+                <target>Осиновяване</target>
+            </trans-unit>
+            <trans-unit id="I7XchHm">
+                <source>event.ANUL</source>
+                <target>Анулиране</target>
+            </trans-unit>
+            <trans-unit id="NULQlwy">
+                <source>event.BAPM</source>
+                <target>Кръщение</target>
+            </trans-unit>
+            <trans-unit id="Iz9RHwj">
+                <source>event.BIRT</source>
+                <target>Раждане</target>
+            </trans-unit>
+            <trans-unit id="1y_qcAQ">
+                <source>event.BURI</source>
+                <target>Погребение</target>
+            </trans-unit>
+            <trans-unit id="IupM1MG">
+                <source>event.CENS</source>
+                <target>Преброяване</target>
+            </trans-unit>
+            <trans-unit id="0qkeQGR">
+                <source>event.CHR</source>
+                <target>Кръщение</target>
+            </trans-unit>
+            <trans-unit id="TAsfYM.">
+                <source>event.CONF</source>
+                <target>Конфирмация</target>
+            </trans-unit>
+            <trans-unit id="R1oC5LW">
+                <source>event.CREM</source>
+                <target>Кремация</target>
+            </trans-unit>
+            <trans-unit id="HEHnw5X">
+                <source>event.DEAT</source>
+                <target>Смърт</target>
+            </trans-unit>
+            <trans-unit id="Ldkb_lE">
+                <source>event.DIV</source>
+                <target>Развод</target>
+            </trans-unit>
+            <trans-unit id="b188P2B">
+                <source>event.DIVF</source>
+                <target>Искане за развод</target>
+            </trans-unit>
+            <trans-unit id="Poev3Q8">
+                <source>event.EDUC</source>
+                <target>Образование</target>
+            </trans-unit>
+            <trans-unit id="7bytXDP">
+                <source>event.EMIG</source>
+                <target>Емиграция</target>
+            </trans-unit>
+            <trans-unit id="IZdqvNu">
+                <source>event.ENGA</source>
+                <target>Годеж</target>
+            </trans-unit>
+            <trans-unit id="0CF_Oy7">
+                <source>event.EVEN</source>
+                <target>Събитие</target>
+            </trans-unit>
+            <trans-unit id=".hA8YBi">
+                <source>event.FACT</source>
+                <target>Факт</target>
+            </trans-unit>
+            <trans-unit id="B843wCz">
+                <source>event.GRAD</source>
+                <target>Диплома</target>
+            </trans-unit>
+            <trans-unit id="0ArCp7s">
+                <source>event.IMMI</source>
+                <target>Имиграция</target>
+            </trans-unit>
+            <trans-unit id="CDoriB1">
+                <source>event.MARB</source>
+                <target>Предбрачно оповестяване</target>
+            </trans-unit>
+            <trans-unit id="hA3TgXw">
+                <source>event.MARC</source>
+                <target>Брачен договор</target>
+            </trans-unit>
+            <trans-unit id="XK48feF">
+                <source>event.MARL</source>
+                <target>Разрешение за брак</target>
+            </trans-unit>
+            <trans-unit id="CiVeqEq">
+                <source>event.MARR</source>
+                <target>Брак</target>
+            </trans-unit>
+            <trans-unit id="eiWt42H">
+                <source>event.MARS</source>
+                <target>Брачно споразумение</target>
+            </trans-unit>
+            <trans-unit id="IVWxbeE">
+                <source>event.NATI</source>
+                <target>Гражданство</target>
+            </trans-unit>
+            <trans-unit id="THeK_KW">
+                <source>event.NATU</source>
+                <target>Натурализация</target>
+            </trans-unit>
+            <trans-unit id="uC0Fyp2">
+                <source>event.OCCU</source>
+                <target>Занятие</target>
+            </trans-unit>
+            <trans-unit id="y_pjwQt">
+                <source>event.PROB</source>
+                <target>Наследство</target>
+            </trans-unit>
+            <trans-unit id="kbSNIZ2">
+                <source>event.PROP</source>
+                <target>Собственост</target>
+            </trans-unit>
+            <trans-unit id="FenOFS4">
+                <source>event.RESI</source>
+                <target>Местоживеене</target>
+            </trans-unit>
+            <trans-unit id="qkgBa.a">
+                <source>event.RETI</source>
+                <target>Пенсиониране</target>
+            </trans-unit>
+            <trans-unit id="n9gZ1a2">
+                <source>event.WILL</source>
+                <target>Завещание</target>
+            </trans-unit>
+            <trans-unit id="uJFi_FN">
+                <source>event._MDCL</source>
+                <target>Здраве</target>
+            </trans-unit>
+            <trans-unit id="aUAHjt_">
+                <source>event._MILT</source>
+                <target>Военна служба</target>
+            </trans-unit>
+            <trans-unit id="tYDskQx">
+                <source>event_type.alternate_birth</source>
+                <target>Друго раждане</target>
+            </trans-unit>
+            <trans-unit id="qWGFR1o">
+                <source>event_type.alternate_marriage</source>
+                <target>Друг брак</target>
+            </trans-unit>
+            <trans-unit id="fOzYsV6">
+                <source>event_type.award</source>
+                <target>Отличие</target>
+            </trans-unit>
+            <trans-unit id="9scsrjc">
+                <source>event_type.blessing</source>
+                <target>Благословия</target>
+            </trans-unit>
+            <trans-unit id="hpFcgX6">
+                <source>event_type.cause_of_death</source>
+                <target>Причина за смъртта</target>
+            </trans-unit>
+            <trans-unit id="LO5QlU2">
+                <source>event_type.degree</source>
+                <target>Диплома</target>
+            </trans-unit>
+            <trans-unit id="pBlXA0C">
+                <source>event_type.elected</source>
+                <target>Избиране на длъжност</target>
+            </trans-unit>
+            <trans-unit id="lkHRHk8">
+                <source>event_type.first_communion</source>
+                <target>Първо причастие</target>
+            </trans-unit>
+            <trans-unit id="WEVfytj">
+                <source>event_type.medical_information</source>
+                <target>Медицинска информация</target>
+            </trans-unit>
+            <trans-unit id="q6BGVuu">
+                <source>event_type.military_service</source>
+                <target>Военна служба</target>
+            </trans-unit>
+            <trans-unit id="PC.ooxS">
+                <source>event_type.nobility_title</source>
+                <target>Благородническа титла</target>
+            </trans-unit>
+            <trans-unit id="AxB0u8q">
+                <source>event_type.ordination</source>
+                <target>Ръкополагане</target>
+            </trans-unit>
+            <trans-unit id="9y0Rx58">
+                <source>event_type.religion</source>
+                <target>Религия</target>
+            </trans-unit>
+            <trans-unit id="uGaVavl">
+                <source>flash.genealogy_check_answered</source>
+                <target>Отговорът е запазен: дървото вече го отчита.</target>
+            </trans-unit>
+            <trans-unit id="OhvGPbU">
+                <source>flash.genealogy_check_refused</source>
+                <target>Тази двойка вече не може да получи този отговор: тя е обработена, човекът е премахнат от дървото или идентификаторът е използван повторно.</target>
+            </trans-unit>
+            <trans-unit id="KH31o3k">
+                <source>flash.genealogy_duplicate_answered</source>
+                <target>Отговорът е запазен.</target>
+            </trans-unit>
+            <trans-unit id="DPLG4_2">
+                <source>flash.genealogy_duplicate_refused</source>
+                <target>Тази двойка вече не може да получи отговор: тя е обработена или един от двамата души вече не е в дървото.</target>
+            </trans-unit>
+            <trans-unit id="WKEbx79">
+                <source>flash.genealogy_gedcom_ansel</source>
+                <target>Този файл е с кодировка ANSEL: експортирайте го отново в UTF-8 от програмата си за генеалогия. Дървото не е променено.</target>
+            </trans-unit>
+            <trans-unit id="35Nuxu7">
+                <source>flash.genealogy_gedcom_busy</source>
+                <target>В момента се изпълнява друго импортиране на дървото. Опитайте отново след малко.</target>
+            </trans-unit>
+            <trans-unit id="B4xUGCF">
+                <source>flash.genealogy_gedcom_failed</source>
+                <target>Импортирането не бе успешно, дървото остана непроменено.</target>
+            </trans-unit>
+            <trans-unit id="oiATrYY">
+                <source>flash.genealogy_gedcom_imported</source>
+                <target>Дървото е импортирано. Хора: %people%, семейства: %families%, премахнати картони: %removed%.</target>
+            </trans-unit>
+            <trans-unit id="SLT8wF_">
+                <source>flash.genealogy_gedcom_missing</source>
+                <target>Медийни файлове от дървото, които липсват в папката с медийни файлове (%number%): %names%</target>
+            </trans-unit>
+            <trans-unit id="y6cekjl">
+                <source>flash.genealogy_gedcom_unchanged</source>
+                <target>Този файл е същият като последния импортиран: нищо не е променено.</target>
+            </trans-unit>
+            <trans-unit id="OzwemIN">
+                <source>flash.genealogy_gedcom_unreadable</source>
+                <target>Този файл не е четим GEDCOM или в него няма нито един човек: дървото не е променено.</target>
+            </trans-unit>
+            <trans-unit id="AsYxNsv">
+                <source>flash.genealogy_prepare_asked</source>
+                <target>Заявена е пълна подготовка: планираната задача я стартира до десет минути; след това всеки документ се чертае наново при следващото си отваряне.</target>
+            </trans-unit>
+            <trans-unit id="bXRT6SQ">
+                <source>label.genealogy</source>
+                <target>Генеалогия</target>
+            </trans-unit>
+            <trans-unit id=".N0py1y">
+                <source>label.genealogy_account</source>
+                <target>Свързан акаунт</target>
+            </trans-unit>
+            <trans-unit id="7R8pYqG">
+                <source>label.genealogy_account_person</source>
+                <target>Човек от дървото</target>
+            </trans-unit>
+            <trans-unit id="ME0YaDb">
+                <source>label.genealogy_account_person_help</source>
+                <target>Въведете име, година или идентификатор (I0001).</target>
+            </trans-unit>
+            <trans-unit id="C2P0KkN">
+                <source>label.genealogy_account_user</source>
+                <target>Акаунт</target>
+            </trans-unit>
+            <trans-unit id="WBHBrU_">
+                <source>label.genealogy_accounts</source>
+                <target>Акаунти и картони</target>
+            </trans-unit>
+            <trans-unit id="PsXXphk">
+                <source>label.genealogy_act</source>
+                <target>Преглед на акта, който удостоверява тази дата</target>
+            </trans-unit>
+            <trans-unit id="BJJidqP">
+                <source>label.genealogy_agenda</source>
+                <target>Семеен календар</target>
+            </trans-unit>
+            <trans-unit id="NjrZk9t">
+                <source>label.genealogy_agenda_apple</source>
+                <target>Копирайте адреса по-горе. | Отворете приложението Календар и докоснете „Календари“ в долната част на екрана. | Докоснете „Добави календар“, после „Добави абонамент за календар“. | Поставете адреса и потвърдете.</target>
+            </trans-unit>
+            <trans-unit id="rxslcKz">
+                <source>label.genealogy_agenda_day</source>
+                <target>Преглед на този ден в календара</target>
+            </trans-unit>
+            <trans-unit id="oGsVebD">
+                <source>label.genealogy_agenda_google</source>
+                <target>На компютър копирайте адреса по-горе и отворете calendar.google.com: приложението за телефон не позволява абониране. | Вляво, до „Други календари“, кликнете върху +, после върху „От URL адрес“. | Поставете адреса и кликнете върху „Добавяне на календар“. | След това той се появява в приложението Google Календар на телефона, в който е влязъл същият акаунт.</target>
+            </trans-unit>
+            <trans-unit id="EuN_TkB">
+                <source>label.genealogy_agenda_mac</source>
+                <target>Копирайте адреса по-горе и отворете приложението Календар. | В меню Файл изберете „Нов абонамент за календар“. | Поставете адреса и кликнете върху „Абониране“.</target>
+            </trans-unit>
+            <trans-unit id="MpFCn64">
+                <source>label.genealogy_agenda_next</source>
+                <target>Напред</target>
+            </trans-unit>
+            <trans-unit id="DahiJWx">
+                <source>label.genealogy_agenda_outlook</source>
+                <target>Копирайте адреса по-горе и отворете Outlook.com, после „Календар“. | Кликнете върху „Добавяне на календар“, после върху „Абониране от уеб“. | Поставете адреса и кликнете върху „Импортиране“.</target>
+            </trans-unit>
+            <trans-unit id="hZcG4Zs">
+                <source>label.genealogy_agenda_previous</source>
+                <target>Назад</target>
+            </trans-unit>
+            <trans-unit id="vot8GCJ">
+                <source>label.genealogy_agenda_subscribe</source>
+                <target>Абониране за календара</target>
+            </trans-unit>
+            <trans-unit id="I6CoV6Y">
+                <source>label.genealogy_agenda_subscribe_help</source>
+                <target>Семейните рождени дни, бракове и кончини се появяват всяка година в календара на телефона или компютъра ви, само за четене. Копирайте този адрес и следвайте стъпките за вашето устройство. Адресът служи като парола: не го предавайте на други.</target>
+            </trans-unit>
+            <trans-unit id="KZY9ug_">
+                <source>label.genealogy_agenda_thunderbird</source>
+                <target>Копирайте адреса по-горе и отворете календара на Thunderbird. | Създайте нов календар и изберете „В мрежата“. | Поставете адреса и потвърдете.</target>
+            </trans-unit>
+            <trans-unit id="ScY3eVH">
+                <source>label.genealogy_agenda_today</source>
+                <target>Днес</target>
+            </trans-unit>
+            <trans-unit id="IpDoLTz">
+                <source>label.genealogy_block_content</source>
+                <target>Уводен текст</target>
+            </trans-unit>
+            <trans-unit id="6a139vq">
+                <source>label.genealogy_block_documents</source>
+                <target>Документи</target>
+            </trans-unit>
+            <trans-unit id="rz9q_bZ">
+                <source>label.genealogy_block_documents_description</source>
+                <target>Търсене на документите по име, а след това и техните папки; показва се само на членовете.</target>
+            </trans-unit>
+            <trans-unit id="Eia6N1E">
+                <source>label.genealogy_block_exports</source>
+                <target>Резервни копия и експорти</target>
+            </trans-unit>
+            <trans-unit id="tIwjbVK">
+                <source>label.genealogy_block_exports_description</source>
+                <target>Файловете от папката с резервни копия (GEDCOM, база данни на програмата, електронна таблица, отчети) за изтегляне; показват се само на членовете.</target>
+            </trans-unit>
+            <trans-unit id="bbLkva9">
+                <source>label.genealogy_block_featured</source>
+                <target>Откроени документи</target>
+            </trans-unit>
+            <trans-unit id="P5kp8IC">
+                <source>label.genealogy_block_featured_description</source>
+                <target>Документи от папката с медийни файлове, откроени с миниатюра и надпис; показват се само на членовете.</target>
+            </trans-unit>
+            <trans-unit id="XXKyPcZ">
+                <source>label.genealogy_block_featured_items</source>
+                <target>Документи</target>
+            </trans-unit>
+            <trans-unit id="gkN3P0j">
+                <source>label.genealogy_block_featured_label</source>
+                <target>Надпис</target>
+            </trans-unit>
+            <trans-unit id="7.ct0bi">
+                <source>label.genealogy_block_featured_path</source>
+                <target>Път до файла</target>
+            </trans-unit>
+            <trans-unit id="Sa4sFg9">
+                <source>label.genealogy_block_featured_path_help</source>
+                <target>В папката с медийни файлове, както го показва страницата на документа: Папка/файл.pdf</target>
+            </trans-unit>
+            <trans-unit id="m9zwlAo">
+                <source>label.genealogy_block_me</source>
+                <target>Моят картон</target>
+            </trans-unit>
+            <trans-unit id="zxE2LeY">
+                <source>label.genealogy_block_me_description</source>
+                <target>Линк към картона на члена, след като акаунтът му е свързан, а дотогава – търсене, чрез което да се намери в дървото; показва се само на членовете.</target>
+            </trans-unit>
+            <trans-unit id="1Yu3.Y2">
+                <source>label.genealogy_block_missing_sources</source>
+                <target>Липсващи източници</target>
+            </trans-unit>
+            <trans-unit id="UP0Yc0R">
+                <source>label.genealogy_block_missing_sources_description</source>
+                <target>Актовете, които все още липсват за предците на члена, поколение след поколение, всеки с роднинската връзка.</target>
+            </trans-unit>
+            <trans-unit id="blQlFbZ">
+                <source>label.genealogy_block_search</source>
+                <target>Търсене в дървото</target>
+            </trans-unit>
+            <trans-unit id="lC9QQvG">
+                <source>label.genealogy_block_search_description</source>
+                <target>Поле за търсене на човек от дървото; показва се само на членовете.</target>
+            </trans-unit>
+            <trans-unit id="NOvqG2m">
+                <source>label.genealogy_block_search_placeholder</source>
+                <target>Примерен текст в полето</target>
+            </trans-unit>
+            <trans-unit id="_UQ1Qo7">
+                <source>label.genealogy_block_search_title</source>
+                <target>Заглавие</target>
+            </trans-unit>
+            <trans-unit id="fIVoeN9">
+                <source>label.genealogy_block_title</source>
+                <target>Заглавие</target>
+            </trans-unit>
+            <trans-unit id="82Io940">
+                <source>label.genealogy_block_today</source>
+                <target>Днес в семейството</target>
+            </trans-unit>
+            <trans-unit id="LCQWoL9">
+                <source>label.genealogy_block_today_description</source>
+                <target>Ражданията, браковете и смъртните случаи на днешната дата; показват се само на членовете.</target>
+            </trans-unit>
+            <trans-unit id="DVQF3RK">
+                <source>label.genealogy_breadcrumb</source>
+                <target>Навигационна пътека</target>
+            </trans-unit>
+            <trans-unit id="25CQ4D0">
+                <source>label.genealogy_calendar</source>
+                <target>Генеалогия</target>
+            </trans-unit>
+            <trans-unit id="xBUw.rq">
+                <source>label.genealogy_change_tie</source>
+                <target>Това не сте вие? Промяна</target>
+            </trans-unit>
+            <trans-unit id=".rO0xLs">
+                <source>label.genealogy_check_answer</source>
+                <target>Отговор</target>
+            </trans-unit>
+            <trans-unit id="K7PX72X">
+                <source>label.genealogy_check_different</source>
+                <target>Двама различни души</target>
+            </trans-unit>
+            <trans-unit id="JGFfScu">
+                <source>label.genealogy_check_former</source>
+                <target>Преди</target>
+            </trans-unit>
+            <trans-unit id="UzO2__z">
+                <source>label.genealogy_check_kept</source>
+                <target>Запазен с номера си, картонът е променен</target>
+            </trans-unit>
+            <trans-unit id="r12JoGx">
+                <source>label.genealogy_check_kind</source>
+                <target>Съмнение</target>
+            </trans-unit>
+            <trans-unit id="dWgTbyA">
+                <source>label.genealogy_check_now</source>
+                <target>Сега</target>
+            </trans-unit>
+            <trans-unit id="4pwvMcO">
+                <source>label.genealogy_check_replaced</source>
+                <target>Премахнат, създаден е подобен картон</target>
+            </trans-unit>
+            <trans-unit id="DpeB1Qr">
+                <source>label.genealogy_check_same</source>
+                <target>Един и същ човек</target>
+            </trans-unit>
+            <trans-unit id="Td4.tWk">
+                <source>label.genealogy_checks</source>
+                <target>За проверка</target>
+            </trans-unit>
+            <trans-unit id="7HhXKYA">
+                <source>label.genealogy_children</source>
+                <target>Деца</target>
+            </trans-unit>
+            <trans-unit id="9YNqfr.">
+                <source>label.genealogy_cursor</source>
+                <target>Връщане назад във времето</target>
+            </trans-unit>
+            <trans-unit id="8iXd0k.">
+                <source>label.genealogy_cursor_pause</source>
+                <target>Пауза</target>
+            </trans-unit>
+            <trans-unit id="EWkvZuL">
+                <source>label.genealogy_cursor_people</source>
+                <target>показани хора:</target>
+            </trans-unit>
+            <trans-unit id="eLqMJQk">
+                <source>label.genealogy_cursor_play</source>
+                <target>Вижте как дървото се запълва</target>
+            </trans-unit>
+            <trans-unit id="IcHxtFJ">
+                <source>label.genealogy_date_issue</source>
+                <target>Дата за проверка</target>
+            </trans-unit>
+            <trans-unit id="oS1TjHS">
+                <source>label.genealogy_date_issue_other</source>
+                <target>Спрямо</target>
+            </trans-unit>
+            <trans-unit id="_TEMZn1">
+                <source>label.genealogy_date_issues</source>
+                <target>Невъзможни дати</target>
+            </trans-unit>
+            <trans-unit id="D8lSe_e">
+                <source>label.genealogy_date_issues_none</source>
+                <target>В дървото няма невъзможни дати.</target>
+            </trans-unit>
+            <trans-unit id="qcFz0KG">
+                <source>label.genealogy_document_open</source>
+                <target>Преглед на файла</target>
+            </trans-unit>
+            <trans-unit id="5SOJigx">
+                <source>label.genealogy_document_people</source>
+                <target>Хора от дървото</target>
+            </trans-unit>
+            <trans-unit id="l4IYvCa">
+                <source>label.genealogy_documents</source>
+                <target>Документи и снимки</target>
+            </trans-unit>
+            <trans-unit id="OtyxfMQ">
+                <source>label.genealogy_documents_cut</source>
+                <target>Първите %count% документа от общо %total%: уточнете търсенето, за да видите останалите.</target>
+            </trans-unit>
+            <trans-unit id="nqxtk8L">
+                <source>label.genealogy_documents_more</source>
+                <target>Зареждане на още</target>
+            </trans-unit>
+            <trans-unit id="ar1qFMp">
+                <source>label.genealogy_documents_none</source>
+                <target>Няма документи, които отговарят на това търсене.</target>
+            </trans-unit>
+            <trans-unit id="YUzVljk">
+                <source>label.genealogy_documents_root</source>
+                <target>Извън папките</target>
+            </trans-unit>
+            <trans-unit id="jUatqcX">
+                <source>label.genealogy_documents_search_help</source>
+                <target>Част от името или от преписа на документа</target>
+            </trans-unit>
+            <trans-unit id="IS2IMMM">
+                <source>label.genealogy_duplicate_other</source>
+                <target>Може би е същият човек като</target>
+            </trans-unit>
+            <trans-unit id="FWhC5Zn">
+                <source>label.genealogy_duplicate_person</source>
+                <target>Човек</target>
+            </trans-unit>
+            <trans-unit id="Dde.wCJ">
+                <source>label.genealogy_duplicate_to_merge</source>
+                <target>За обединяване в програмата за генеалогия</target>
+            </trans-unit>
+            <trans-unit id="2w0rX_i">
+                <source>label.genealogy_duplicates</source>
+                <target>Хора, които може би се повтарят</target>
+            </trans-unit>
+            <trans-unit id="7uK.Ejg">
+                <source>label.genealogy_duplicates_none</source>
+                <target>При последното импортиране не са намерени повтарящи се хора.</target>
+            </trans-unit>
+            <trans-unit id="uXyY.Ex">
+                <source>label.genealogy_explore</source>
+                <target>Разглеждане</target>
+            </trans-unit>
+            <trans-unit id="R0.QpAp">
+                <source>label.genealogy_export_csv</source>
+                <target>Таблица – за електронна таблица или импортиране</target>
+            </trans-unit>
+            <trans-unit id="kaP_.7F">
+                <source>label.genealogy_export_ged</source>
+                <target>Форматът GEDCOM, който се чете от всички сайтове и програми за генеалогия</target>
+            </trans-unit>
+            <trans-unit id="hVYLVXS">
+                <source>label.genealogy_export_gpkg</source>
+                <target>Базата данни на Gramps със снимките и документите в нея</target>
+            </trans-unit>
+            <trans-unit id="ny7Iozo">
+                <source>label.genealogy_export_gramps</source>
+                <target>Базата данни на свободната програма Gramps</target>
+            </trans-unit>
+            <trans-unit id="y0U7SfM">
+                <source>label.genealogy_export_vcs</source>
+                <target>Семейните дати – за календар</target>
+            </trans-unit>
+            <trans-unit id="3gCOFX3">
+                <source>label.genealogy_fact</source>
+                <target>Факт</target>
+            </trans-unit>
+            <trans-unit id="JsudU8.">
+                <source>label.genealogy_fact_abandoned_keywords</source>
+                <target>изоставен|подхвърлен|намерено дете|намерени деца|найденче</target>
+            </trans-unit>
+            <trans-unit id="PEBQDvI">
+                <source>label.genealogy_fact_content</source>
+                <target>Факт</target>
+            </trans-unit>
+            <trans-unit id="XZHnHVv">
+                <source>label.genealogy_fact_date</source>
+                <target>Дата</target>
+            </trans-unit>
+            <trans-unit id="7aIF89G">
+                <source>label.genealogy_fact_hidden</source>
+                <target>Скрит</target>
+            </trans-unit>
+            <trans-unit id="wqcI8Mz">
+                <source>label.genealogy_fact_hidden_help</source>
+                <target>Скритият факт не се показва нито на страниците, нито в картона и импортирането не го създава отново.</target>
+            </trans-unit>
+            <trans-unit id="HqTzXlk">
+                <source>label.genealogy_fact_latest</source>
+                <target>Последният факт е добавен на %date%</target>
+            </trans-unit>
+            <trans-unit id="7Uy_Ch5">
+                <source>label.genealogy_fact_person</source>
+                <target>Човек</target>
+            </trans-unit>
+            <trans-unit id="5nycWrI">
+                <source>label.genealogy_fact_person_help</source>
+                <target>Името така, както се показва, дори за човек, който не е в дървото.</target>
+            </trans-unit>
+            <trans-unit id="qateMlN">
+                <source>label.genealogy_fact_relationship</source>
+                <target>Роднинска връзка: %relationship%</target>
+            </trans-unit>
+            <trans-unit id="g_OSBPC">
+                <source>label.genealogy_fact_relationship_label</source>
+                <target>Роднинска връзка</target>
+            </trans-unit>
+            <trans-unit id="BOdcy9z">
+                <source>label.genealogy_fact_republican_date</source>
+                <target>%day% %month%, година %year%</target>
+            </trans-unit>
+            <trans-unit id="4raJIUf">
+                <source>label.genealogy_fact_rule</source>
+                <target>Намерен при импортирането</target>
+            </trans-unit>
+            <trans-unit id="yJS7K1N">
+                <source>label.genealogy_fact_rule_centenarian</source>
+                <target>Столетник: %count% години</target>
+            </trans-unit>
+            <trans-unit id="esXPb1P">
+                <source>label.genealogy_fact_rule_half</source>
+                <target>(полуродство)</target>
+            </trans-unit>
+            <trans-unit id="9mPtXOg">
+                <source>label.genealogy_fact_rule_help</source>
+                <target>Правилото, което е намерило този факт: следващото импортиране не го записва наново и го премахва, ако дървото вече не го потвърждава.</target>
+            </trans-unit>
+            <trans-unit id="jRFNZhW">
+                <source>label.genealogy_fact_rule_implex</source>
+                <target>Съюз между кръвни роднини: %relation% на %name%</target>
+            </trans-unit>
+            <trans-unit id="zBtV398">
+                <source>label.genealogy_fact_rule_name_abandoned</source>
+                <target>Изоставяне</target>
+            </trans-unit>
+            <trans-unit id="bwcw2bX">
+                <source>label.genealogy_fact_rule_name_centenarian</source>
+                <target>Столетник</target>
+            </trans-unit>
+            <trans-unit id="XaLUBkC">
+                <source>label.genealogy_fact_rule_name_implex</source>
+                <target>Съюз между роднини</target>
+            </trans-unit>
+            <trans-unit id="TihhBkp">
+                <source>label.genealogy_fact_rule_name_old_father</source>
+                <target>Баща в напреднала възраст</target>
+            </trans-unit>
+            <trans-unit id="nLLxxng">
+                <source>label.genealogy_fact_rule_name_republican</source>
+                <target>Републикански календар</target>
+            </trans-unit>
+            <trans-unit id="j7gnv78">
+                <source>label.genealogy_fact_rule_name_short_life</source>
+                <target>Много кратък живот</target>
+            </trans-unit>
+            <trans-unit id="FkbhbY5">
+                <source>label.genealogy_fact_rule_name_twins</source>
+                <target>Близнаци</target>
+            </trans-unit>
+            <trans-unit id="HzR.V3a">
+                <source>label.genealogy_fact_rule_name_unions</source>
+                <target>Няколко съюза</target>
+            </trans-unit>
+            <trans-unit id="beyOj3l">
+                <source>label.genealogy_fact_rule_name_unknown_father</source>
+                <target>Неизвестен баща</target>
+            </trans-unit>
+            <trans-unit id="rA4Gz5I">
+                <source>label.genealogy_fact_rule_old_father</source>
+                <target>Баща на %count% години при раждането</target>
+            </trans-unit>
+            <trans-unit id="kvaenOu">
+                <source>label.genealogy_fact_rule_republican</source>
+                <target>Раждане по френския републикански календар: %date%</target>
+            </trans-unit>
+            <trans-unit id="4W.A4ge">
+                <source>label.genealogy_fact_rule_short_life</source>
+                <target>{0}Смърт в деня на раждането|{1}Само един ден живот|]1,Inf[%count% дни живот</target>
+            </trans-unit>
+            <trans-unit id="ORddWaz">
+                <source>label.genealogy_fact_rule_twins</source>
+                <target>Близнак или близначка на %names%</target>
+            </trans-unit>
+            <trans-unit id="vQKnV44">
+                <source>label.genealogy_fact_rule_twins_female</source>
+                <target>Близначка на %names%</target>
+            </trans-unit>
+            <trans-unit id="MRgVxdG">
+                <source>label.genealogy_fact_rule_twins_male</source>
+                <target>Близнак на %names%</target>
+            </trans-unit>
+            <trans-unit id="H2m5gd8">
+                <source>label.genealogy_fact_rule_unions</source>
+                <target>%count% съюза</target>
+            </trans-unit>
+            <trans-unit id=".GjpDKT">
+                <source>label.genealogy_fact_rule_unknown_father</source>
+                <target>Неизвестен баща</target>
+            </trans-unit>
+            <trans-unit id="k2Oz1YS">
+                <source>label.genealogy_fact_xref</source>
+                <target>Картон</target>
+            </trans-unit>
+            <trans-unit id="VcQV7dE">
+                <source>label.genealogy_fact_xref_help</source>
+                <target>Човекът от дървото, за когото се отнася този факт: показва се в неговия картон.</target>
+            </trans-unit>
+            <trans-unit id="gugqLt3">
+                <source>label.genealogy_facts</source>
+                <target>Любопитни факти</target>
+            </trans-unit>
+            <trans-unit id="C.7mAn3">
+                <source>label.genealogy_families</source>
+                <target>Семейства</target>
+            </trans-unit>
+            <trans-unit id="Io399gT">
+                <source>label.genealogy_family</source>
+                <target>Семейство</target>
+            </trans-unit>
+            <trans-unit id="YwnFOXY">
+                <source>label.genealogy_file_size_units</source>
+                <target>B|KB|MB|GB|TB</target>
+            </trans-unit>
+            <trans-unit id="ovzkv9I">
+                <source>label.genealogy_gedcom</source>
+                <target>Дърво (GEDCOM)</target>
+            </trans-unit>
+            <trans-unit id="qD4KnMI">
+                <source>label.genealogy_gedcom_file</source>
+                <target>GEDCOM файл</target>
+            </trans-unit>
+            <trans-unit id="hhEuIuy">
+                <source>label.genealogy_gedcom_file_help</source>
+                <target>Файл .ged или .zip архив GEDZIP, който съдържа GEDCOM файла и медийните му файлове (записват се в папката с медийни файлове), най-много 512 MB, от които 128 MB за GEDCOM. Всеки медиен файл се открива по името си, независимо в кои папки се намира: не преименувайте файловете. Заглавната част на файла (вашият адрес и телефон) никога не се чете.</target>
+            </trans-unit>
+            <trans-unit id="QeMWzDL">
+                <source>label.genealogy_gedcom_force</source>
+                <target>Импортиране дори на същия файл</target>
+            </trans-unit>
+            <trans-unit id="5QgRPJB">
+                <source>label.genealogy_gedcom_force_help</source>
+                <target>Без тази отметка файл, който е същият като последния импортиран, не променя нищо.</target>
+            </trans-unit>
+            <trans-unit id=".YcNXEh">
+                <source>label.genealogy_gedcom_import</source>
+                <target>Импортиране</target>
+            </trans-unit>
+            <trans-unit id="OGhhJSF">
+                <source>label.genealogy_grandchildren</source>
+                <target>Внуци</target>
+            </trans-unit>
+            <trans-unit id="wvoOq64">
+                <source>label.genealogy_grandparents</source>
+                <target>Баби и дядовци</target>
+            </trans-unit>
+            <trans-unit id="WHpPXEY">
+                <source>label.genealogy_history</source>
+                <target>История</target>
+            </trans-unit>
+            <trans-unit id="p_3MZz2">
+                <source>label.genealogy_history_action_added</source>
+                <target>Добавяне</target>
+            </trans-unit>
+            <trans-unit id="d5EPJ1M">
+                <source>label.genealogy_history_action_changed</source>
+                <target>Поправка</target>
+            </trans-unit>
+            <trans-unit id="ZNVgoYn">
+                <source>label.genealogy_history_action_removed</source>
+                <target>Премахване</target>
+            </trans-unit>
+            <trans-unit id="WFGjK1L">
+                <source>label.genealogy_history_kind_event_note</source>
+                <target>%event% (бележка)</target>
+            </trans-unit>
+            <trans-unit id="p_dPUFQ">
+                <source>label.genealogy_history_kind_media</source>
+                <target>Документ</target>
+            </trans-unit>
+            <trans-unit id="lzCCteR">
+                <source>label.genealogy_history_kind_name</source>
+                <target>Име</target>
+            </trans-unit>
+            <trans-unit id="Is4sEt6">
+                <source>label.genealogy_history_kind_note</source>
+                <target>Бележки</target>
+            </trans-unit>
+            <trans-unit id="kTEo5_a">
+                <source>label.genealogy_history_kind_other_name</source>
+                <target>Друго име</target>
+            </trans-unit>
+            <trans-unit id="SuMBUCG">
+                <source>label.genealogy_history_kind_parents</source>
+                <target>Родители</target>
+            </trans-unit>
+            <trans-unit id="5n5lXmv">
+                <source>label.genealogy_history_kind_record</source>
+                <target>Картон</target>
+            </trans-unit>
+            <trans-unit id="73y7WC1">
+                <source>label.genealogy_history_kind_source</source>
+                <target>Източник</target>
+            </trans-unit>
+            <trans-unit id="kYnGT3c">
+                <source>label.genealogy_history_kind_spouses</source>
+                <target>Двойка</target>
+            </trans-unit>
+            <trans-unit id="0Y.Aass">
+                <source>label.genealogy_history_kind_transcription</source>
+                <target>Препис на документ</target>
+            </trans-unit>
+            <trans-unit id="fuXMW9V">
+                <source>label.genealogy_history_kind_union</source>
+                <target>Съюз</target>
+            </trans-unit>
+            <trans-unit id="5mBjm_3">
+                <source>label.genealogy_history_media_added</source>
+                <target>{1}Добавена е една снимка или един документ|]1,Inf[Добавени са %count% снимки и документи</target>
+            </trans-unit>
+            <trans-unit id="oDLGptC">
+                <source>label.genealogy_history_people_added</source>
+                <target>{1}Добавен е един човек|]1,Inf[Добавени са %count% души</target>
+            </trans-unit>
+            <trans-unit id="6xoG7tW">
+                <source>label.genealogy_history_people_changed</source>
+                <target>{1}Допълнен или поправен е един картон|]1,Inf[Допълнени или поправени са %count% картона</target>
+            </trans-unit>
+            <trans-unit id="4E4YxKv">
+                <source>label.genealogy_history_people_removed</source>
+                <target>{1}Премахнат е един човек|]1,Inf[Премахнати са %count% души</target>
+            </trans-unit>
+            <trans-unit id="jWYhcTT">
+                <source>label.genealogy_homonyms</source>
+                <target>Хора с еднакви имена</target>
+            </trans-unit>
+            <trans-unit id="gq7HGLp">
+                <source>label.genealogy_homonyms_ancestors</source>
+                <target>Същото първо лично име сред предците</target>
+            </trans-unit>
+            <trans-unit id="zFMcDqQ">
+                <source>label.genealogy_homonyms_names</source>
+                <target>Същото фамилно име и едно общо лично име</target>
+            </trans-unit>
+            <trans-unit id="lVCtpfs">
+                <source>label.genealogy_homonyms_none</source>
+                <target>няма известна кръвна връзка</target>
+            </trans-unit>
+            <trans-unit id="HQEpWlu">
+                <source>label.genealogy_implex_pdf</source>
+                <target>Преглед на схемата в PDF</target>
+            </trans-unit>
+            <trans-unit id="CAVR9Lr">
+                <source>label.genealogy_implexes</source>
+                <target>Съюзи между роднини</target>
+            </trans-unit>
+            <trans-unit id="q4NL1yt">
+                <source>label.genealogy_implexes_none</source>
+                <target>Никой съюз в дървото не свързва двама души, които вече са били в родство.</target>
+            </trans-unit>
+            <trans-unit id="xnBIqKN">
+                <source>label.genealogy_imported_at</source>
+                <target>Импортирано на</target>
+            </trans-unit>
+            <trans-unit id="bCMLMtS">
+                <source>label.genealogy_imports</source>
+                <target>Последни импортирания</target>
+            </trans-unit>
+            <trans-unit id="Jg8fMVW">
+                <source>label.genealogy_imports_none</source>
+                <target>Все още няма импортирано дърво.</target>
+            </trans-unit>
+            <trans-unit id="6Wx_aGx">
+                <source>label.genealogy_invite</source>
+                <target>Покана по имейл</target>
+            </trans-unit>
+            <trans-unit id="6A12eUu">
+                <source>label.genealogy_keep_tie</source>
+                <target>Запазване на тази връзка</target>
+            </trans-unit>
+            <trans-unit id="OWgBTM7">
+                <source>label.genealogy_library</source>
+                <target>Документи</target>
+            </trans-unit>
+            <trans-unit id="zMDnq_z">
+                <source>label.genealogy_life</source>
+                <target>Житейски път</target>
+            </trans-unit>
+            <trans-unit id=".wC808M">
+                <source>label.genealogy_media</source>
+                <target>Медия</target>
+            </trans-unit>
+            <trans-unit id="NILgPFZ">
+                <source>label.genealogy_missing_all</source>
+                <target>Всички поколения</target>
+            </trans-unit>
+            <trans-unit id="paK8T7u">
+                <source>label.genealogy_missing_generation</source>
+                <target>Поколение %generation%</target>
+            </trans-unit>
+            <trans-unit id="uEQqP8b">
+                <source>label.genealogy_missing_none</source>
+                <target>Не липсва нито един акт за вашите предци.</target>
+            </trans-unit>
+            <trans-unit id="YeIAyUF">
+                <source>label.genealogy_missing_sources</source>
+                <target>Липсващи източници</target>
+            </trans-unit>
+            <trans-unit id="PDWTYph">
+                <source>label.genealogy_missing_tell</source>
+                <target>Имам информация</target>
+            </trans-unit>
+            <trans-unit id="8t1LFOe">
+                <source>label.genealogy_missing_unlinked</source>
+                <target>Акаунтът ви още не е свързан с вашия картон: липсващите актове за предците ви ще се покажат, след като това стане.</target>
+            </trans-unit>
+            <trans-unit id="Wxaijzy">
+                <source>label.genealogy_my_sheet</source>
+                <target>Моят картон</target>
+            </trans-unit>
+            <trans-unit id="nJS0EvM">
+                <source>label.genealogy_news</source>
+                <target>Новости</target>
+            </trans-unit>
+            <trans-unit id="C11Za62">
+                <source>label.genealogy_news_content</source>
+                <target>Новост</target>
+            </trans-unit>
+            <trans-unit id="KhLSEx0">
+                <source>label.genealogy_news_date</source>
+                <target>Дата</target>
+            </trans-unit>
+            <trans-unit id="HUp61YQ">
+                <source>label.genealogy_news_item</source>
+                <target>Новост</target>
+            </trans-unit>
+            <trans-unit id="jzAX1QY">
+                <source>label.genealogy_news_url</source>
+                <target>Линк</target>
+            </trans-unit>
+            <trans-unit id="yjIOTiI">
+                <source>label.genealogy_news_url_help</source>
+                <target>Къде се вижда добавеното: страница от сайта (/noms) или http(s) адрес; в противен случай оставете празно.</target>
+            </trans-unit>
+            <trans-unit id="GqETOW1">
+                <source>label.genealogy_notes</source>
+                <target>Бележки</target>
+            </trans-unit>
+            <trans-unit id="66z1fgk">
+                <source>label.genealogy_other_name</source>
+                <target>%kind%: %name%</target>
+            </trans-unit>
+            <trans-unit id="_wQryDW">
+                <source>label.genealogy_other_sources</source>
+                <target>Други източници</target>
+            </trans-unit>
+            <trans-unit id="weRqyKJ">
+                <source>label.genealogy_parents</source>
+                <target>Родители</target>
+            </trans-unit>
+            <trans-unit id="yOYMgBo">
+                <source>label.genealogy_people</source>
+                <target>Лица</target>
+            </trans-unit>
+            <trans-unit id="GtsjKSE">
+                <source>label.genealogy_place_events</source>
+                <target>Брой събития: %count%</target>
+            </trans-unit>
+            <trans-unit id="mMEK4ts">
+                <source>label.genealogy_places</source>
+                <target>Места</target>
+            </trans-unit>
+            <trans-unit id="M0v4KV3">
+                <source>label.genealogy_places_all</source>
+                <target>Всички места</target>
+            </trans-unit>
+            <trans-unit id="mFpKXv2">
+                <source>label.genealogy_prepare_all</source>
+                <target>Подготовка на всичко отначало</target>
+            </trans-unit>
+            <trans-unit id="nfqT4gJ">
+                <source>label.genealogy_prepare_asked</source>
+                <target>Подготовката е заявена</target>
+            </trans-unit>
+            <trans-unit id="y8djPr7">
+                <source>label.genealogy_report_person</source>
+                <target>Картон на човек от дървото</target>
+            </trans-unit>
+            <trans-unit id="OAQU8kd">
+                <source>label.genealogy_same_day</source>
+                <target>На същата дата: %day%</target>
+            </trans-unit>
+            <trans-unit id="t6STRX0">
+                <source>label.genealogy_search</source>
+                <target>Търсене</target>
+            </trans-unit>
+            <trans-unit id="tFFQ.Aj">
+                <source>label.genealogy_search_all</source>
+                <target>Преглед на всички резултати</target>
+            </trans-unit>
+            <trans-unit id="6_3yPN2">
+                <source>label.genealogy_search_found</source>
+                <target>Намерени хора (%count%)</target>
+            </trans-unit>
+            <trans-unit id="4SZw8o.">
+                <source>label.genealogy_search_help</source>
+                <target>Фамилия, име или идентификатор</target>
+            </trans-unit>
+            <trans-unit id="DJ7MKLp">
+                <source>label.genealogy_search_more</source>
+                <target>Показани са само първите %count%: уточнете търсенето.</target>
+            </trans-unit>
+            <trans-unit id="yfxsjJf">
+                <source>label.genealogy_search_none</source>
+                <target>Няма човек, който да отговаря на това търсене.</target>
+            </trans-unit>
+            <trans-unit id="rzLZyQp">
+                <source>label.genealogy_see_act</source>
+                <target>Преглед на акта</target>
+            </trans-unit>
+            <trans-unit id="4X90AV4">
+                <source>label.genealogy_siblings</source>
+                <target>Братя и сестри</target>
+            </trans-unit>
+            <trans-unit id="1_vy0rb">
+                <source>label.genealogy_sources</source>
+                <target>Източници</target>
+            </trans-unit>
+            <trans-unit id="0FfLRtr">
+                <source>label.genealogy_statistics</source>
+                <target>Статистика</target>
+            </trans-unit>
+            <trans-unit id="T153KbE">
+                <source>label.genealogy_stories</source>
+                <target>Истории</target>
+            </trans-unit>
+            <trans-unit id="uPg5Bsk">
+                <source>label.genealogy_surnames</source>
+                <target>Фамилни имена</target>
+            </trans-unit>
+            <trans-unit id="4t7pFkv">
+                <source>label.genealogy_surnames_all</source>
+                <target>Всички фамилни имена</target>
+            </trans-unit>
+            <trans-unit id="8H_3NQ1">
+                <source>label.genealogy_this_is_me</source>
+                <target>Свързване с този човек</target>
+            </trans-unit>
+            <trans-unit id="eVf14WB">
+                <source>label.genealogy_tied_to</source>
+                <target>Акаунтът ви е свързан с картона на %name%.</target>
+            </trans-unit>
+            <trans-unit id="kmwVssA">
+                <source>label.genealogy_ties</source>
+                <target>Други връзки</target>
+            </trans-unit>
+            <trans-unit id="gJoxh.l">
+                <source>label.genealogy_today</source>
+                <target>Днес в семейството</target>
+            </trans-unit>
+            <trans-unit id="z0un4OA">
+                <source>label.genealogy_transcribed</source>
+                <target>с препис</target>
+            </trans-unit>
+            <trans-unit id="zfZ9gWs">
+                <source>label.genealogy_transcription</source>
+                <target>Препис</target>
+            </trans-unit>
+            <trans-unit id="pz2D4tK">
+                <source>label.genealogy_tree3d</source>
+                <target>Дърво в 3D</target>
+            </trans-unit>
+            <trans-unit id="hdOI.xz">
+                <source>label.genealogy_tree3d_branch</source>
+                <target>Клон %name%</target>
+            </trans-unit>
+            <trans-unit id="WAIzTFw">
+                <source>label.genealogy_tree3d_branches</source>
+                <target>Клони</target>
+            </trans-unit>
+            <trans-unit id="KqncXmU">
+                <source>label.genealogy_tree3d_center</source>
+                <target>Центриране на дървото върху този човек</target>
+            </trans-unit>
+            <trans-unit id="chK6ZdF">
+                <source>label.genealogy_tree3d_children</source>
+                <target>Деца</target>
+            </trans-unit>
+            <trans-unit id="DgCRsoJ">
+                <source>label.genealogy_tree3d_close_family</source>
+                <target>Близко семейство (родители, баби и дядовци, чичовци и вуйчовци, братовчеди)</target>
+            </trans-unit>
+            <trans-unit id="43S.gnb">
+                <source>label.genealogy_tree3d_colour</source>
+                <target>Цветове</target>
+            </trans-unit>
+            <trans-unit id="8ixDyHR">
+                <source>label.genealogy_tree3d_colour_branch</source>
+                <target>Цвят според клона</target>
+            </trans-unit>
+            <trans-unit id="qOtISVd">
+                <source>label.genealogy_tree3d_colour_sex</source>
+                <target>Цвят според пола</target>
+            </trans-unit>
+            <trans-unit id="xu.ikJH">
+                <source>label.genealogy_tree3d_down</source>
+                <target>Надолу</target>
+            </trans-unit>
+            <trans-unit id="Tr99.9e">
+                <source>label.genealogy_tree3d_failed</source>
+                <target>Дървото не можа да се зареди.</target>
+            </trans-unit>
+            <trans-unit id="06jmUZi">
+                <source>label.genealogy_tree3d_fullscreen</source>
+                <target>Цял екран</target>
+            </trans-unit>
+            <trans-unit id="_c8C3Ia">
+                <source>label.genealogy_tree3d_help</source>
+                <target>Предците са в конус отгоре, потомците – отдолу, по едно поколение на етаж; мъжете са кубове, жените – сфери. Плъзнете за завъртане, използвайте колелцето за мащабиране, стрелките или плъзгане с десния бутон за придвижване; щракнете върху човек, за да видите картона му, или върху клон, за да го отделите.</target>
+            </trans-unit>
+            <trans-unit id="xkl5SfG">
+                <source>label.genealogy_tree3d_home</source>
+                <target>Връщане в началото</target>
+            </trans-unit>
+            <trans-unit id="o6nOGGf">
+                <source>label.genealogy_tree3d_left</source>
+                <target>Вляво</target>
+            </trans-unit>
+            <trans-unit id="BEYjLYw">
+                <source>label.genealogy_tree3d_loading</source>
+                <target>Дървото се зарежда…</target>
+            </trans-unit>
+            <trans-unit id="btc3jie">
+                <source>label.genealogy_tree3d_move</source>
+                <target>Преместване на изгледа</target>
+            </trans-unit>
+            <trans-unit id="SZ.34q.">
+                <source>label.genealogy_tree3d_of</source>
+                <target>3D дърво на %name%</target>
+            </trans-unit>
+            <trans-unit id="Z6hRz7T">
+                <source>label.genealogy_tree3d_open</source>
+                <target>Дърво в 3D</target>
+            </trans-unit>
+            <trans-unit id="u26r2CT">
+                <source>label.genealogy_tree3d_overview</source>
+                <target>Общ изглед</target>
+            </trans-unit>
+            <trans-unit id="NMwntNA">
+                <source>label.genealogy_tree3d_parents</source>
+                <target>Родители</target>
+            </trans-unit>
+            <trans-unit id="COAAb_g">
+                <source>label.genealogy_tree3d_right</source>
+                <target>Вдясно</target>
+            </trans-unit>
+            <trans-unit id="YVlHNb8">
+                <source>label.genealogy_tree3d_search</source>
+                <target>Търсене на човек</target>
+            </trans-unit>
+            <trans-unit id="sNTu9AW">
+                <source>label.genealogy_tree3d_shut</source>
+                <target>Затваряне</target>
+            </trans-unit>
+            <trans-unit id="lZXD.lu">
+                <source>label.genealogy_tree3d_spouses</source>
+                <target>Партньори</target>
+            </trans-unit>
+            <trans-unit id="euVsLc_">
+                <source>label.genealogy_tree3d_unrelated</source>
+                <target>Без роднинска връзка</target>
+            </trans-unit>
+            <trans-unit id="2NQMOhs">
+                <source>label.genealogy_tree3d_up</source>
+                <target>Нагоре</target>
+            </trans-unit>
+            <trans-unit id="T6KaMaF">
+                <source>label.genealogy_tree3d_view</source>
+                <target>Изглед</target>
+            </trans-unit>
+            <trans-unit id="x1VJpRC">
+                <source>label.genealogy_tree3d_view_all</source>
+                <target>Цялото семейство</target>
+            </trans-unit>
+            <trans-unit id="glRACaW">
+                <source>label.genealogy_tree3d_view_lineage</source>
+                <target>Предци и потомци</target>
+            </trans-unit>
+            <trans-unit id="tch9D_b">
+                <source>label.genealogy_tree3d_windowed</source>
+                <target>Изход от цял екран</target>
+            </trans-unit>
+            <trans-unit id="1HLynuT">
+                <source>label.genealogy_tree_chart</source>
+                <target>Дървото около вас</target>
+            </trans-unit>
+            <trans-unit id="Olv6xQ2">
+                <source>label.genealogy_tree_chart_help</source>
+                <target>Мащабирайте с колелцето на мишката, с два пръста или с бутоните, след което плъзнете дървото. Щракнете върху човек, за да поставите него в центъра на дървото.</target>
+            </trans-unit>
+            <trans-unit id="U6pRAWb">
+                <source>label.genealogy_tree_checks</source>
+                <target>Проверки на дървото</target>
+            </trans-unit>
+            <trans-unit id="SgOAfYd">
+                <source>label.genealogy_tree_open</source>
+                <target>Интерактивно дърво</target>
+            </trans-unit>
+            <trans-unit id="wgtnzxi">
+                <source>label.genealogy_tree_open_sheet</source>
+                <target>Отваряне на картона</target>
+            </trans-unit>
+            <trans-unit id="f2m9vyC">
+                <source>label.genealogy_tree_whole</source>
+                <target>Цялото дърво</target>
+            </trans-unit>
+            <trans-unit id="e61hKcD">
+                <source>label.genealogy_unfound_record</source>
+                <target>Ненамерен акт</target>
+            </trans-unit>
+            <trans-unit id="TiCTQeZ">
+                <source>label.genealogy_unfound_record_date</source>
+                <target>Отбелязан на</target>
+            </trans-unit>
+            <trans-unit id="BYWqHZ3">
+                <source>label.genealogy_unfound_record_note</source>
+                <target>Бележка</target>
+            </trans-unit>
+            <trans-unit id="xhMbcxl">
+                <source>label.genealogy_unfound_record_note_help</source>
+                <target>Къде е търсен, за да не се търси повторно.</target>
+            </trans-unit>
+            <trans-unit id="t7yPvm4">
+                <source>label.genealogy_unfound_records</source>
+                <target>Ненамерени актове</target>
+            </trans-unit>
+            <trans-unit id="zW_j3nY">
+                <source>label.genealogy_union</source>
+                <target>Съюз, партньор:</target>
+            </trans-unit>
+            <trans-unit id="ukLEguL">
+                <source>label.genealogy_unlinked</source>
+                <target>Не се намирате в дървото? Пишете на администратора на сайта и той ще ви добави.</target>
+            </trans-unit>
+            <trans-unit id="EztJFQV">
+                <source>label.genealogy_unlinked_contact</source>
+                <target>Писмо до администратора</target>
+            </trans-unit>
+            <trans-unit id="wMdmzAG">
+                <source>label.genealogy_wheel</source>
+                <target>Кръг на предците</target>
+            </trans-unit>
+            <trans-unit id="65.CTtl">
+                <source>label.genealogy_wheel_help</source>
+                <target>Мащабирайте с колелцето на мишката, с два пръста или с бутоните, след което плъзнете кръга. Щракнете върху предшественик, за да отворите неговия кръг, или върху зелена отметка, за да видите акта.</target>
+            </trans-unit>
+            <trans-unit id="ITPDM05">
+                <source>label.genealogy_wheel_in</source>
+                <target>Увеличаване</target>
+            </trans-unit>
+            <trans-unit id="wxd6X9T">
+                <source>label.genealogy_wheel_open</source>
+                <target>Интерактивен кръг</target>
+            </trans-unit>
+            <trans-unit id="UYExaBz">
+                <source>label.genealogy_wheel_out</source>
+                <target>Намаляване</target>
+            </trans-unit>
+            <trans-unit id="p3IX6TD">
+                <source>label.genealogy_wheel_whole</source>
+                <target>Целият кръг</target>
+            </trans-unit>
+            <trans-unit id="3zhBWif">
+                <source>label.genealogy_who_am_i_help</source>
+                <target>Намерете себе си в дървото: след това тук ще се показват семейството, документите и дървото ви.</target>
+            </trans-unit>
+            <trans-unit id=".EDlFTX">
+                <source>label.genealogy_years_ago</source>
+                <target>{1}преди една година|]1,Inf[преди %count% години</target>
+            </trans-unit>
+            <trans-unit id="Ci91vKe">
+                <source>label.guided_project_genealogy_account</source>
+                <target>Свързване на акаунт с картон</target>
+            </trans-unit>
+            <trans-unit id="iZAJfIF">
+                <source>label.guided_project_genealogy_fact</source>
+                <target>Записване на факт</target>
+            </trans-unit>
+            <trans-unit id="fPHbu0i">
+                <source>label.guided_project_genealogy_gedcom</source>
+                <target>Импортиране на дървото</target>
+            </trans-unit>
+            <trans-unit id="ukHQsEt">
+                <source>label.guided_project_genealogy_invite</source>
+                <target>Покана на близък човек</target>
+            </trans-unit>
+            <trans-unit id="XgZ.Py3">
+                <source>label.guided_project_genealogy_news</source>
+                <target>Обявяване на новост</target>
+            </trans-unit>
+            <trans-unit id="TMNHAmy">
+                <source>label.guided_project_genealogy_prepare</source>
+                <target>Подготовка на всичко отначало след актуализация</target>
+            </trans-unit>
+            <trans-unit id="46cDJx2">
+                <source>label.guided_project_genealogy_tree_checks</source>
+                <target>Проверка на дървото</target>
+            </trans-unit>
+            <trans-unit id="NGA_E5X">
+                <source>label.guided_step_genealogy_account_open</source>
+                <target>Нова връзка</target>
+            </trans-unit>
+            <trans-unit id="jwsXN92">
+                <source>label.guided_step_genealogy_account_person</source>
+                <target>Човекът</target>
+            </trans-unit>
+            <trans-unit id="3EdQK28">
+                <source>label.guided_step_genealogy_account_save</source>
+                <target>Запазване</target>
+            </trans-unit>
+            <trans-unit id="BEHzSdB">
+                <source>label.guided_step_genealogy_account_user</source>
+                <target>Акаунтът</target>
+            </trans-unit>
+            <trans-unit id="reSacdz">
+                <source>label.guided_step_genealogy_fact_content</source>
+                <target>Фактът</target>
+            </trans-unit>
+            <trans-unit id="cbgUlmG">
+                <source>label.guided_step_genealogy_fact_hidden</source>
+                <target>Скриване</target>
+            </trans-unit>
+            <trans-unit id="U4Qf1ps">
+                <source>label.guided_step_genealogy_fact_open</source>
+                <target>Нов факт</target>
+            </trans-unit>
+            <trans-unit id="SiKO4oc">
+                <source>label.guided_step_genealogy_fact_person</source>
+                <target>Човекът</target>
+            </trans-unit>
+            <trans-unit id="R.BPS9H">
+                <source>label.guided_step_genealogy_fact_save</source>
+                <target>Запазване</target>
+            </trans-unit>
+            <trans-unit id="CQI3C1q">
+                <source>label.guided_step_genealogy_fact_xref</source>
+                <target>Картонът</target>
+            </trans-unit>
+            <trans-unit id="Mibi92L">
+                <source>label.guided_step_genealogy_gedcom_done</source>
+                <target>Готово</target>
+            </trans-unit>
+            <trans-unit id="LrCQY91">
+                <source>label.guided_step_genealogy_gedcom_file</source>
+                <target>Файлът</target>
+            </trans-unit>
+            <trans-unit id="Ec4bznH">
+                <source>label.guided_step_genealogy_gedcom_import</source>
+                <target>Импортирането</target>
+            </trans-unit>
+            <trans-unit id="qtMcT4y">
+                <source>label.guided_step_genealogy_gedcom_open</source>
+                <target>Екранът на дървото</target>
+            </trans-unit>
+            <trans-unit id="iGFIAsw">
+                <source>label.guided_step_genealogy_invite_done</source>
+                <target>Поканата е изпратена</target>
+            </trans-unit>
+            <trans-unit id="8mYpbqN">
+                <source>label.guided_step_genealogy_invite_email</source>
+                <target>Адресът</target>
+            </trans-unit>
+            <trans-unit id="GRjkTRq">
+                <source>label.guided_step_genealogy_invite_open</source>
+                <target>Поканите</target>
+            </trans-unit>
+            <trans-unit id="S.LygT0">
+                <source>label.guided_step_genealogy_invite_sheet</source>
+                <target>Картонът на близкия човек</target>
+            </trans-unit>
+            <trans-unit id="QGArRlL">
+                <source>label.guided_step_genealogy_news_content</source>
+                <target>Новостта</target>
+            </trans-unit>
+            <trans-unit id="n92yOpZ">
+                <source>label.guided_step_genealogy_news_open</source>
+                <target>Добавяне на новост</target>
+            </trans-unit>
+            <trans-unit id="Pl4Ob3.">
+                <source>label.guided_step_genealogy_news_save</source>
+                <target>Запазване</target>
+            </trans-unit>
+            <trans-unit id="qb2Oeil">
+                <source>label.guided_step_genealogy_news_url</source>
+                <target>Линкът</target>
+            </trans-unit>
+            <trans-unit id="DwXEgaf">
+                <source>label.guided_step_genealogy_prepare_done</source>
+                <target>Готово</target>
+            </trans-unit>
+            <trans-unit id="pWUR_a3">
+                <source>label.guided_step_genealogy_prepare_open</source>
+                <target>Таблото</target>
+            </trans-unit>
+            <trans-unit id="_mKgOsJ">
+                <source>label.guided_step_genealogy_prepare_run</source>
+                <target>Подготовка на всичко отначало</target>
+            </trans-unit>
+            <trans-unit id="0Y.AD7n">
+                <source>label.guided_step_genealogy_tree_checks_dates</source>
+                <target>Отбелязване на датите</target>
+            </trans-unit>
+            <trans-unit id="BNzrGDf">
+                <source>label.guided_step_genealogy_tree_checks_done</source>
+                <target>Готово</target>
+            </trans-unit>
+            <trans-unit id="DfPD5br">
+                <source>label.guided_step_genealogy_tree_checks_duplicates</source>
+                <target>Отговор за повторенията</target>
+            </trans-unit>
+            <trans-unit id="jh9dt9Z">
+                <source>label.guided_step_genealogy_tree_checks_open</source>
+                <target>Отваряне на проверките</target>
+            </trans-unit>
+            <trans-unit id="Du_M_yq">
+                <source>label.info_genealogy_accounts</source>
+                <target>Свържете акаунта на одобрен член с картона му в дървото: тогава блокът „Моят картон“ го отвежда до собствения му картон. Връзката се запазва между импортиранията и изчезва заедно с акаунта.</target>
+            </trans-unit>
+            <trans-unit id="y9usSsW">
+                <source>label.info_genealogy_checks</source>
+                <target>Тези хора са съпоставени с известно съмнение при импортиране. Посочете дали става дума за един и същ човек, или за двама различни души: постоянният идентификатор, свързаният акаунт и историята следват вашия отговор.</target>
+            </trans-unit>
+            <trans-unit id="Ru8_n5o">
+                <source>label.info_genealogy_date_issues</source>
+                <target>Тези дати не може да са верни. Поправете ги в програмата си за родословие, след което качете GEDCOM файла отново.</target>
+            </trans-unit>
+            <trans-unit id="vMPPZiF">
+                <source>label.info_genealogy_duplicates</source>
+                <target>Еднакво име, съвместим пол, близки години. Посочете дали става дума за един и същ човек, който да обедините в програмата си за родословие, или за двама различни души, които няма да бъдат предлагани повече.</target>
+            </trans-unit>
+            <trans-unit id="fKerM00">
+                <source>label.info_genealogy_facts</source>
+                <target>Фактите и историите за хората от дървото, написани тук или открити при всяко импортиране (много кратък живот, неизвестен баща, близнаци, столетник...): те се показват в картоните им. Скрийте открит факт, който не си струва да се разказва.</target>
+            </trans-unit>
+            <trans-unit id="vV9ypzW">
+                <source>label.info_genealogy_gedcom</source>
+                <target>Качете GEDCOM файла, експортиран от програмата ви за родословие: той става дървото на сайта, а хората, които вече не са във файла, се премахват. Дървото се редактира в програмата, никога тук. Един GEDZIP файл (.zip) носи и медийните си файлове; файл, оставен по FTP в private/medias/genealogy/inbox, се импортира автоматично до четвърт час. Всеки човек запазва постоянния си идентификатор при следващите импортирания; съмнителните съпоставки се показват в списък за проверка.</target>
+            </trans-unit>
+            <trans-unit id="VkWnSUZ">
+                <source>label.info_genealogy_news</source>
+                <target>Вашите съобщения за родословието, всяко на един ред с дата: страницата с историята ги подрежда сред това, което импортиранията са добавили, променили или премахнали.</target>
+            </trans-unit>
+            <trans-unit id="VM1wQTW">
+                <source>label.info_genealogy_tree_checks</source>
+                <target>Хората, които може би се повтарят, открити при всяко импортиране, и невъзможните дати в дървото, които да поправите в програмата за родословие.</target>
+            </trans-unit>
+            <trans-unit id="0z7LYEW">
+                <source>label.info_genealogy_unfound_records</source>
+                <target>Актовете, търсени напразно, които липсващите източници вече не изискват; ако изтриете отметка, актът ще бъде поискан отново.</target>
+            </trans-unit>
+            <trans-unit id="9pAPWd_">
+                <source>life.child_f</source>
+                <target>на дъщерята</target>
+            </trans-unit>
+            <trans-unit id="5a.XFFe">
+                <source>life.child_m</source>
+                <target>на сина</target>
+            </trans-unit>
+            <trans-unit id="pRnLawz">
+                <source>life.child_u</source>
+                <target>на детето</target>
+            </trans-unit>
+            <trans-unit id=".XlJTxL">
+                <source>life.father</source>
+                <target>на бащата</target>
+            </trans-unit>
+            <trans-unit id="ABdLIDM">
+                <source>life.mother</source>
+                <target>на майката</target>
+            </trans-unit>
+            <trans-unit id="4UxZ4gP">
+                <source>life.spouse_f</source>
+                <target>на партньорката</target>
+            </trans-unit>
+            <trans-unit id="GdrjyzT">
+                <source>life.spouse_m</source>
+                <target>на партньора</target>
+            </trans-unit>
+            <trans-unit id="YROXmzh">
+                <source>life.spouse_u</source>
+                <target>на партньора</target>
+            </trans-unit>
+            <trans-unit id="3vAuulC">
+                <source>life.with</source>
+                <target>с партньор</target>
+            </trans-unit>
+            <trans-unit id="4gIw4o3">
+                <source>missing_source.birth</source>
+                <target>Раждане на %name%</target>
+            </trans-unit>
+            <trans-unit id="67AvX74">
+                <source>missing_source.death</source>
+                <target>Смърт на %name%</target>
+            </trans-unit>
+            <trans-unit id="ojfP2UX">
+                <source>missing_source.kind_birth</source>
+                <target>Раждане</target>
+            </trans-unit>
+            <trans-unit id="0S.kOmd">
+                <source>missing_source.kind_death</source>
+                <target>Смърт</target>
+            </trans-unit>
+            <trans-unit id="v9ssie9">
+                <source>missing_source.kind_marriage</source>
+                <target>Брак</target>
+            </trans-unit>
+            <trans-unit id="EsCLRYX">
+                <source>missing_source.marriage</source>
+                <target>Брак на %name%</target>
+            </trans-unit>
+            <trans-unit id="KNZ8URM">
+                <source>name_type.aka</source>
+                <target>Известен/а и като</target>
+            </trans-unit>
+            <trans-unit id="Nv9aYnz">
+                <source>name_type.birth</source>
+                <target>Име по рождение</target>
+            </trans-unit>
+            <trans-unit id="LIKmVxI">
+                <source>name_type.immigrant</source>
+                <target>Име след имиграция</target>
+            </trans-unit>
+            <trans-unit id="_Wzy10C">
+                <source>name_type.maiden</source>
+                <target>Моминско име</target>
+            </trans-unit>
+            <trans-unit id="WGd4TlM">
+                <source>name_type.married</source>
+                <target>Име по брак</target>
+            </trans-unit>
+            <trans-unit id="wHhS.b0">
+                <source>name_type.nickname</source>
+                <target>Прякор</target>
+            </trans-unit>
+            <trans-unit id="MiIyYgq">
+                <source>name_type.other</source>
+                <target>Друго име</target>
+            </trans-unit>
+            <trans-unit id="13Wes9C">
+                <source>name_type.professional</source>
+                <target>Професионално име</target>
+            </trans-unit>
+            <trans-unit id="fDzDWAm">
+                <source>name_type.usual</source>
+                <target>Обичайно лично име</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

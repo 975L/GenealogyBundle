@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="bg" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Таен токен от адреса /agenda/{token}.ics, за който се абонира календарно приложение, за да получава ражданията, браковете и смъртните случаи от дървото. Празно: няма календар.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Адрес на страницата за контакт на сайта (например /pages/contact), предлаган на член, който не се намира в дървото. Празно: няма линк.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Папка на сървъра, в която програмата за родословие изпраща резервните си копия и експортираните файлове (GEDCOM, база данни, таблица, PDF отчети); членовете ги изтеглят такива, каквито са там. Пътят е спрямо проекта (или абсолютен). Празно: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Папка на сървъра със снимките и документите от дървото, с път спрямо проекта (или абсолютен). В нея се търсят пътищата от GEDCOM файла.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Име на папката в пътищата на медийните файлове от GEDCOM, от която нататък се запазва пътят (например Medias: /home/me/Medias/Photos/a.jpg става Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Токен за календара</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Страница за контакт</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Папка за резервните копия</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Папка за медийните файлове</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Папка за медийните файлове</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

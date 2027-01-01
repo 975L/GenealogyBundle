@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lt" datatype="plaintext" original="genealogy_book+intl-icu.en.xlf">
+        <body>
+            <trans-unit id="HbAosmY">
+                <source>book.children</source>
+                <target>{count, plural, =1 {Vaikas} one {Vaikai} few {Vaikai} other {Vaikai}}</target>
+            </trans-unit>
+            <trans-unit id="sRZsfTX">
+                <source>book.civil_records</source>
+                <target>Aktai</target>
+            </trans-unit>
+            <trans-unit id="W5vHzye">
+                <source>book.father</source>
+                <target>Tėvas</target>
+            </trans-unit>
+            <trans-unit id=".B7XzNV">
+                <source>book.kept_with</source>
+                <target>saugoma kartu su: {name}</target>
+            </trans-unit>
+            <trans-unit id="zpygf23">
+                <source>book.mother</source>
+                <target>Motina</target>
+            </trans-unit>
+            <trans-unit id="1TKNoY9">
+                <source>book.other_documents</source>
+                <target>Kiti dokumentai</target>
+            </trans-unit>
+            <trans-unit id="t63YfBM">
+                <source>book.photos</source>
+                <target>{count, plural, one {# nuotrauka} few {# nuotraukos} other {# nuotraukų}}</target>
+            </trans-unit>
+            <trans-unit id="UyWWoAE">
+                <source>book.record_baptism</source>
+                <target>Krikšto aktas</target>
+            </trans-unit>
+            <trans-unit id="IfvYkVW">
+                <source>book.record_birth</source>
+                <target>Gimimo aktas</target>
+            </trans-unit>
+            <trans-unit id="aE5oc03">
+                <source>book.record_burial</source>
+                <target>Palaidojimo aktas</target>
+            </trans-unit>
+            <trans-unit id="YbIApvn">
+                <source>book.record_death</source>
+                <target>Mirties aktas</target>
+            </trans-unit>
+            <trans-unit id="EpvSCqR">
+                <source>book.record_marriage</source>
+                <target>Santuokos aktas</target>
+            </trans-unit>
+            <trans-unit id="j7RTd.U">
+                <source>book.union</source>
+                <target>Sąjunga</target>
+            </trans-unit>
+            <trans-unit id="NDkSnTp">
+                <source>book.with</source>
+                <target>kartu: {name}</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

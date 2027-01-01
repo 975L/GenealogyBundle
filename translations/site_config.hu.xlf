@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hu" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Az /agenda/{token}.ics cím titkos tokenje; erre a címre iratkozik fel egy naptáralkalmazás, hogy megkapja a családfán szereplő születéseket, házasságkötéseket és elhalálozásokat. Üresen hagyva: nincs naptár.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>A webhely kapcsolati oldalának címe (például /pages/contact), amelyet annak a tagnak ajánlunk fel, aki nem találja magát a családfán. Üresen hagyva: nincs link.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>A szervernek az a mappája, ahová a családfakutató program a biztonsági mentéseit és az exportált fájljait küldi (GEDCOM, adatbázis, táblázat, PDF-jelentések), és amelyeket a tagok változatlan formában töltenek le; a projekthez képest megadva (vagy abszolút elérési út). Üresen hagyva: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>A szervernek az a mappája, amely a családfa fényképeit és dokumentumait tartalmazza, a projekthez képest megadva (vagy abszolút elérési út). A rendszer itt keresi a GEDCOM-fájlban szereplő elérési utakat.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>A mappa neve a GEDCOM-fájl médiaútvonalaiban, amelytől kezdve az útvonal megmarad (például Medias: a /home/me/Medias/Photos/a.jpg útvonalból Photos/a.jpg lesz)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>A naptár tokenje</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Kapcsolati oldal</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Biztonsági mentések mappája</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Médiamappa</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Médiamappa</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

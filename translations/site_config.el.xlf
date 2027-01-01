@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="el" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Μυστικό διακριτικό της διεύθυνσης /agenda/{token}.ics, στην οποία εγγράφεται μια εφαρμογή ημερολογίου για να λαμβάνει τις γεννήσεις, τους γάμους και τους θανάτους του δέντρου. Κενό: χωρίς ημερολόγιο.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Διεύθυνση της σελίδας επικοινωνίας του ιστοτόπου (για παράδειγμα /pages/contact), που προτείνεται στο μέλος που δεν βρίσκει τον εαυτό του στο δέντρο. Κενό: χωρίς σύνδεσμο.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Φάκελος του διακομιστή όπου το πρόγραμμα γενεαλογίας στέλνει τα αντίγραφα ασφαλείας και τις εξαγωγές του (GEDCOM, βάση δεδομένων, υπολογιστικό φύλλο, αναφορές PDF), τα οποία τα μέλη κατεβάζουν όπως είναι, σχετικός με το έργο (ή απόλυτη διαδρομή). Κενό: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Φάκελος του διακομιστή που περιέχει τις φωτογραφίες και τα έγγραφα του δέντρου, σχετικός με το έργο (ή απόλυτη διαδρομή). Εκεί αναζητούνται οι διαδρομές του GEDCOM.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Όνομα του φακέλου, στις διαδρομές πολυμέσων του GEDCOM, από τον οποίο και μετά διατηρείται μια διαδρομή (για παράδειγμα Medias: το /home/me/Medias/Photos/a.jpg γίνεται Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Διακριτικό του ημερολογίου</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Σελίδα επικοινωνίας</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Φάκελος αντιγράφων ασφαλείας</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Φάκελος πολυμέσων</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Φάκελος πολυμέσων</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lt" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Slaptas adreso /agenda/{token}.ics atpažinimo ženklas; šį adresą prenumeruoja kalendoriaus programa, kad gautų medžio gimimus, santuokas ir mirtis. Tuščia: kalendoriaus nėra.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Svetainės kontaktų puslapio adresas (pvz., /pages/contact), siūlomas nariui, kuris neranda savęs medyje. Tuščia: nuorodos nėra.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Serverio aplankas, į kurį genealogijos programa siunčia atsargines kopijas ir eksportuotus failus (GEDCOM, duomenų bazė, skaičiuoklė, PDF ataskaitos); nariai juos atsisiunčia tokius, kokie jie ten yra. Kelias nurodomas projekto atžvilgiu (arba absoliutusis). Tuščia: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Serverio aplankas, kuriame yra medžio nuotraukos ir dokumentai; kelias nurodomas projekto atžvilgiu (arba absoliutusis). Jame ieškoma GEDCOM nurodytų kelių.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Aplanko, nuo kurio paliekamas kelias, pavadinimas GEDCOM medijos keliuose (pvz., Medias: /home/me/Medias/Photos/a.jpg tampa Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Kalendoriaus atpažinimo ženklas</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Kontaktų puslapis</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Atsarginių kopijų aplankas</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Medijos aplankas</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Medijos aplankas</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

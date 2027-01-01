@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lv" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Slepenais marķieris adresē /agenda/{token}.ics, kuru abonē kalendāra lietotne, lai saņemtu ciltskoka dzimšanas, laulības un nāves. Tukšs: kalendāra nav.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Vietnes saziņas lapas adrese (piemēram, /pages/contact), ko piedāvā dalībniekam, kurš sevi ciltskokā neatrod. Tukša: saites nav.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Servera mape, uz kuru ģenealoģijas programma sūta savus dublējumus un eksportus (GEDCOM, datubāzi, izklājlapu, PDF pārskatus) un no kuras dalībnieki tos lejupielādē nemainītus; ceļš attiecībā pret projektu (vai absolūtais ceļš). Tukša: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Servera mape, kurā glabājas ciltskoka fotoattēli un dokumenti; ceļš attiecībā pret projektu (vai absolūtais ceļš). Tajā tiek meklēti GEDCOM norādītie ceļi.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Mapes nosaukums GEDCOM multivides ceļos, no kuras ceļš tiek saglabāts (piemēram, Medias: /home/me/Medias/Photos/a.jpg kļūst par Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Kalendāra marķieris</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Saziņas lapa</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Dublējumu mape</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Multivides mape</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Multivides mape</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

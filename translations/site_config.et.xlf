@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="et" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Aadressi /agenda/{token}.ics salajane pääsutõend; kalendrirakendus tellib sellelt aadressilt sugupuu sünnid, abiellumised ja surmad. Tühi: kalendrit ei ole.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Saidi kontaktilehe aadress (näiteks /pages/contact), mida pakutakse liikmele, kes end sugupuust ei leia. Tühi: linki ei ole.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Serveri kaust, kuhu genealoogiatarkvara saadab oma varukoopiad ja ekspordid (GEDCOM, andmebaas, arvutustabel, PDF-aruanded); liikmed laadivad need alla sellisena, nagu need seal on. Asukoht projekti suhtes (või absoluutne tee). Tühi: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Serveri kaust, kus on sugupuu fotod ja dokumendid. Asukoht projekti suhtes (või absoluutne tee). Siit otsitakse GEDCOM-failis olevaid failiteid.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Kausta nimi GEDCOM-faili meediateedes, millest alates tee säilitatakse (näiteks Medias: /home/me/Medias/Photos/a.jpg muutub kujule Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Kalendri pääsutõend</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Kontaktileht</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Varukoopiate kaust</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Meediakaust</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Meediakaust</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

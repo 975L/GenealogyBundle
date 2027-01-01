@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="el" datatype="plaintext" original="genealogy_book+intl-icu.en.xlf">
+        <body>
+            <trans-unit id="HbAosmY">
+                <source>book.children</source>
+                <target>{count, plural, one {Παιδί} other {Παιδιά}}</target>
+            </trans-unit>
+            <trans-unit id="sRZsfTX">
+                <source>book.civil_records</source>
+                <target>Πράξεις</target>
+            </trans-unit>
+            <trans-unit id="W5vHzye">
+                <source>book.father</source>
+                <target>Πατέρας</target>
+            </trans-unit>
+            <trans-unit id=".B7XzNV">
+                <source>book.kept_with</source>
+                <target>βρίσκεται μαζί με: {name}</target>
+            </trans-unit>
+            <trans-unit id="zpygf23">
+                <source>book.mother</source>
+                <target>Μητέρα</target>
+            </trans-unit>
+            <trans-unit id="1TKNoY9">
+                <source>book.other_documents</source>
+                <target>Άλλα έγγραφα</target>
+            </trans-unit>
+            <trans-unit id="t63YfBM">
+                <source>book.photos</source>
+                <target>{count, plural, one {# φωτογραφία} other {# φωτογραφίες}}</target>
+            </trans-unit>
+            <trans-unit id="UyWWoAE">
+                <source>book.record_baptism</source>
+                <target>Πράξη βάπτισης</target>
+            </trans-unit>
+            <trans-unit id="IfvYkVW">
+                <source>book.record_birth</source>
+                <target>Ληξιαρχική πράξη γέννησης</target>
+            </trans-unit>
+            <trans-unit id="aE5oc03">
+                <source>book.record_burial</source>
+                <target>Πράξη ταφής</target>
+            </trans-unit>
+            <trans-unit id="YbIApvn">
+                <source>book.record_death</source>
+                <target>Ληξιαρχική πράξη θανάτου</target>
+            </trans-unit>
+            <trans-unit id="EpvSCqR">
+                <source>book.record_marriage</source>
+                <target>Ληξιαρχική πράξη γάμου</target>
+            </trans-unit>
+            <trans-unit id="j7RTd.U">
+                <source>book.union</source>
+                <target>Ένωση</target>
+            </trans-unit>
+            <trans-unit id="NDkSnTp">
+                <source>book.with</source>
+                <target>με: {name}</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

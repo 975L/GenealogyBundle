@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="ro" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Tokenul secret al adresei /agenda/{token}.ics, la care o aplicație de calendar se abonează pentru a primi nașterile, căsătoriile și decesele din arbore. Gol: fără calendar.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Adresa paginii de contact a site-ului (de exemplu /pages/contact), propusă membrului care nu se găsește în arbore. Gol: fără link.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Dosarul de pe server unde programul de genealogie își trimite copiile de rezervă și exporturile (GEDCOM, bază de date, foaie de calcul, rapoarte PDF), pe care membrii le descarcă așa cum sunt, relativ la proiect (sau cale absolută). Gol: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Dosarul de pe server care conține fotografiile și documentele arborelui, relativ la proiect (sau cale absolută). Căile din GEDCOM sunt căutate în el.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Numele dosarului, în căile media din GEDCOM, de la care se păstrează o cale (de exemplu Medias: /home/me/Medias/Photos/a.jpg devine Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Tokenul calendarului</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Pagină de contact</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Dosarul copiilor de rezervă</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Dosarul fișierelor media</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Dosarul fișierelor media</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

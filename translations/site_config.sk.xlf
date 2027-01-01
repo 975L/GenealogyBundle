@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sk" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Tajný token adresy /agenda/{token}.ics, na ktorej kalendárová aplikácia odoberá narodenia, sobáše a úmrtia zo stromu. Prázdne: žiadny kalendár.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Adresa kontaktnej stránky webu (napríklad /pages/contact), ktorá sa ponúkne členovi, ak sa v strome nenájde. Prázdne: žiadny odkaz.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Priečinok na serveri, do ktorého genealogický program posiela svoje zálohy a exporty (GEDCOM, databáza, tabuľka, zostavy PDF) a z ktorého si ich členovia sťahujú v nezmenenej podobe, relatívne k projektu (alebo absolútna cesta). Prázdne: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Priečinok na serveri s fotografiami a dokumentmi stromu, relatívne k projektu (alebo absolútna cesta). Hľadajú sa v ňom cesty uvedené v súbore GEDCOM.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Názov priečinka v cestách médií súboru GEDCOM, od ktorého sa cesta zachová (napríklad Medias: z /home/me/Medias/Photos/a.jpg sa stane Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Token kalendára</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Kontaktná stránka</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Priečinok záloh</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Priečinok médií</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Priečinok médií</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

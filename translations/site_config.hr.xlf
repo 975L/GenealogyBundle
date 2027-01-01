@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hr" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Tajni token adrese /agenda/{token}.ics, na koju se aplikacija kalendara pretplaćuje kako bi primala rođenja, vjenčanja i smrti iz stabla. Prazno: nema kalendara.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Adresa stranice za kontakt na web-mjestu (na primjer /pages/contact), koja se nudi članu koji se ne pronalazi u stablu. Prazno: nema poveznice.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Mapa na poslužitelju u koju genealoški program šalje svoje sigurnosne kopije i izvoze (GEDCOM, baza, proračunska tablica, PDF izvještaji), koje članovi preuzimaju takve kakve jesu, u odnosu na projekt (ili apsolutna putanja). Prazno: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Mapa na poslužitelju s fotografijama i dokumentima iz stabla, u odnosu na projekt (ili apsolutna putanja). U njoj se traže putanje iz GEDCOM-a.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Naziv mape, u putanjama medija iz GEDCOM-a, od koje se putanja zadržava (na primjer Medias: /home/me/Medias/Photos/a.jpg postaje Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Token kalendara</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Stranica za kontakt</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Mapa sigurnosnih kopija</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Mapa medija</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Mapa medija</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

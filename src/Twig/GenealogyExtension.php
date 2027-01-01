@@ -41,6 +41,9 @@ class GenealogyExtension
         'Religion' => 'religion',
     ];
 
+    // The languages declining a month after "about", "after" or "before", their dates written in figures behind such a word
+    private const array NUMERIC_LOCALES = ['cs', 'el', 'et', 'hr', 'lt', 'lv', 'sk', 'sl'];
+
     // The Polish months after "po" and after "przed" or "między", two cases ICU does not give
     private const array POLISH_LOCATIVE = ['styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrześniu', 'październiku', 'listopadzie', 'grudniu'];
 
@@ -67,6 +70,7 @@ class GenealogyExtension
         $qualifier = EventActs::qualifier($event->getQualifier(), $end);
         $text = match (true) {
             null === $event->getMonth() => (string) $event->getYear(),
+            null !== $qualifier && \in_array($locale, self::NUMERIC_LOCALES, true) => self::format($event, null !== $event->getDay() ? 'yMd' : 'yM', $locale),
             null !== $event->getDay() => self::format($event, 'yMMMMd', $locale),
             'pl' === $locale => self::polishMonth($event, $qualifier) . ' ' . $event->getYear(),
             default => self::format($event, 'yMMMM', $locale),

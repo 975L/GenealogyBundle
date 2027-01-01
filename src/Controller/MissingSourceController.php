@@ -106,6 +106,78 @@ class MissingSourceController extends AbstractController
             'message' => [FormField::TYPE_TEXTAREA, 'Co wiesz (data, miejsce, gdzie go znaleźć)', null],
             'photo' => [FormField::TYPE_IMAGE, 'Zdjęcie aktu', null, false],
         ],
+        'el' => [
+            'email' => [FormField::TYPE_EMAIL, 'Email', null],
+            'subject' => [FormField::TYPE_TEXT, 'Πράξη', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Όσα γνωρίζετε (ημερομηνία, τόπος, πού βρίσκεται)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Φωτογραφία της πράξης', null, false],
+        ],
+        'cs' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'subject' => [FormField::TYPE_TEXT, 'Zápis', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Co víte (datum, místo, kde ho najít)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Fotografie zápisu', null, false],
+        ],
+        'hu' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'subject' => [FormField::TYPE_TEXT, 'Irat', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Amit tud róla (dátum, hely, hol található)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Az irat fényképe', null, false],
+        ],
+        'ro' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'subject' => [FormField::TYPE_TEXT, 'Act', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Ce știți (dată, loc, unde poate fi găsit)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Fotografia actului', null, false],
+        ],
+        'sk' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-mail', null],
+            'subject' => [FormField::TYPE_TEXT, 'Matričný záznam', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Čo viete (dátum, miesto, kde ho nájsť)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Fotografia záznamu', null, false],
+        ],
+        'bg' => [
+            'email' => [FormField::TYPE_EMAIL, 'Имейл', null],
+            'subject' => [FormField::TYPE_TEXT, 'Акт', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Какво знаете (дата, място, къде може да се намери)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Снимка на акта', null, false],
+        ],
+        'hr' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-pošta', null],
+            'subject' => [FormField::TYPE_TEXT, 'Matični zapis', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Ono što znate (datum, mjesto, gdje se može pronaći)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Fotografija zapisa', null, false],
+        ],
+        'sl' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-pošta', null],
+            'subject' => [FormField::TYPE_TEXT, 'Matični vpis', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Kaj veste (datum, kraj, kje ga najti)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Fotografija matičnega vpisa', null, false],
+        ],
+        'et' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-post', null],
+            'subject' => [FormField::TYPE_TEXT, 'Akt', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Mida te teate (kuupäev, koht, kust seda leida)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Foto aktist', null, false],
+        ],
+        'lv' => [
+            'email' => [FormField::TYPE_EMAIL, 'E-pasts', null],
+            'subject' => [FormField::TYPE_TEXT, 'Akts', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Ko jūs zināt (datums, vieta, kur to atrast)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Akta fotoattēls', null, false],
+        ],
+        'lt' => [
+            'email' => [FormField::TYPE_EMAIL, 'El. paštas', null],
+            'subject' => [FormField::TYPE_TEXT, 'Aktas', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Ką žinote (data, vieta, kur jį rasti)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Akto nuotrauka', null, false],
+        ],
+        'is' => [
+            'email' => [FormField::TYPE_EMAIL, 'Netfang', null],
+            'subject' => [FormField::TYPE_TEXT, 'Frumskjal', null],
+            'message' => [FormField::TYPE_TEXTAREA, 'Það sem þú veist (dagsetning, staður, hvar það er að finna)', null],
+            'photo' => [FormField::TYPE_IMAGE, 'Mynd af frumskjalinu', null, false],
+        ],
     ];
 
     public function __construct(

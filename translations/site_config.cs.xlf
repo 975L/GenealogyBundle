@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="cs" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="4rvzgjq">
+                <source>description.genealogy_calendar_token</source>
+                <target>Tajný token adresy /agenda/{token}.ics, ze které aplikace s kalendářem odebírá narození, sňatky a úmrtí z rodokmenu. Prázdné: žádný kalendář.</target>
+            </trans-unit>
+            <trans-unit id="Au5lFxT">
+                <source>description.genealogy_contact_url</source>
+                <target>Adresa kontaktní stránky webu (například /pages/contact), která se nabídne členovi, jenž se v rodokmenu nenajde. Prázdné: žádný odkaz.</target>
+            </trans-unit>
+            <trans-unit id="nHJZNUQ">
+                <source>description.genealogy_exports_folder</source>
+                <target>Složka na serveru, kam genealogický program posílá své zálohy a exporty (GEDCOM, databáze, tabulka, přehledy v PDF). Členové je stahují tak, jak tam jsou. Cesta je relativní k projektu, nebo absolutní. Prázdné: private/medias/genealogy/exports.</target>
+            </trans-unit>
+            <trans-unit id="ev7WMM6">
+                <source>description.genealogy_media_folder</source>
+                <target>Složka na serveru s fotografiemi a dokumenty rodokmenu. Cesta je relativní k projektu, nebo absolutní. Hledají se v ní cesty uvedené v souboru GEDCOM.</target>
+            </trans-unit>
+            <trans-unit id="7FCwS8c">
+                <source>description.genealogy_media_root</source>
+                <target>Název složky v cestách k médiím v souboru GEDCOM, od které se cesta zachová (například Medias: /home/me/Medias/Photos/a.jpg se změní na Photos/a.jpg)</target>
+            </trans-unit>
+            <trans-unit id="wxxJFBY">
+                <source>label.genealogy_calendar_token</source>
+                <target>Token kalendáře</target>
+            </trans-unit>
+            <trans-unit id="9se_e9m">
+                <source>label.genealogy_contact_url</source>
+                <target>Kontaktní stránka</target>
+            </trans-unit>
+            <trans-unit id="efHIqJb">
+                <source>label.genealogy_exports_folder</source>
+                <target>Složka záloh</target>
+            </trans-unit>
+            <trans-unit id="kdlSzm6">
+                <source>label.genealogy_media_folder</source>
+                <target>Složka médií</target>
+            </trans-unit>
+            <trans-unit id="z0jTu.i">
+                <source>label.genealogy_media_root</source>
+                <target>Složka médií</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

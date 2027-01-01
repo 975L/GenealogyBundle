@@ -42,7 +42,7 @@ class TranslationKeysTest extends TestCase
     /** @return iterable<string, array{string}> */
     public static function locales(): iterable
     {
-        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'] as $locale) {
+        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl', 'el', 'cs', 'hu', 'ro', 'sk', 'bg', 'hr', 'sl', 'et', 'lv', 'lt', 'is'] as $locale) {
             yield $locale => [$locale];
         }
     }
@@ -81,12 +81,20 @@ class TranslationKeysTest extends TestCase
     }
 
     // A language whose word for a female ancestor differs never gives it to a man, nor to a person whose sex is unknown
+    #[TestWith(['bg'])]
+    #[TestWith(['cs'])]
     #[TestWith(['de'])]
     #[TestWith(['es'])]
     #[TestWith(['fi'])]
+    #[TestWith(['hr'])]
+    #[TestWith(['is'])]
     #[TestWith(['it'])]
+    #[TestWith(['lt'])]
+    #[TestWith(['lv'])]
     #[TestWith(['pl'])]
     #[TestWith(['pt'])]
+    #[TestWith(['sk'])]
+    #[TestWith(['sl'])]
     #[TestWith(['sv'])]
     public function testAFemaleAncestorIsNamedApart(string $locale): void
     {

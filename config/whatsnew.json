@@ -1,5 +1,20 @@
 [
     {
+        "date": "2027-01-01",
+        "description": [
+            {
+                "en": "Genealogy: the tree, its pages and its documents can now be read in twelve more languages: Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic.",
+                "fr": "Généalogie : l'arbre, ses pages et ses documents se lisent maintenant en douze langues de plus : grec, roumain, tchèque, slovaque, hongrois, bulgare, croate, slovène, estonien, letton, lituanien et islandais.",
+                "es": "Genealogía: el árbol, sus páginas y sus documentos pueden leerse ahora en doce idiomas más: griego, rumano, checo, eslovaco, húngaro, búlgaro, croata, esloveno, estonio, letón, lituano e islandés."
+            },
+            {
+                "en": "Genealogy: on a person's sheet, a union whose other parent is unknown is now simply titled \"Union\", no longer \"Union with\" followed by nobody.",
+                "fr": "Généalogie : sur la fiche d'une personne, une union dont l'autre parent est inconnu s'intitule simplement « Union », et non plus « Union avec » suivi de personne.",
+                "es": "Genealogía: en la ficha de una persona, una unión cuyo otro progenitor es desconocido se titula simplemente «Unión», y ya no «Unión con» seguido de nadie."
+            }
+        ]
+    },
+    {
         "date": "2026-12-31",
         "description": [
             {

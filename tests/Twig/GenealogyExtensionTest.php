@@ -17,6 +17,7 @@ use c975L\GenealogyBundle\Twig\GenealogyExtension;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Translation\Loader\ArrayLoader;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Component\Translation\Translator;
 
@@ -61,6 +62,14 @@ class GenealogyExtensionTest extends TestCase
     #[TestWith(['fi', '26. joulukuuta 1922', 'joulukuu 1922'])]
     #[TestWith(['pl', '26 grudnia 1922', 'grudzień 1922'])]
     #[TestWith(['pt', '26 de dezembro de 1922', 'dezembro de 1922'])]
+    #[TestWith(['bg', "26 декември 1922\u{202f}г.", "декември 1922\u{202f}г."])]
+    #[TestWith(['cs', '26. prosince 1922', 'prosinec 1922'])]
+    #[TestWith(['el', '26 Δεκεμβρίου 1922', 'Δεκέμβριος 1922'])]
+    #[TestWith(['hr', '26. prosinca 1922.', 'prosinac 1922.'])]
+    #[TestWith(['hu', '1922. december 26.', '1922. december'])]
+    #[TestWith(['lt', '1922 m. gruodžio 26 d.', '1922 m. gruodis'])]
+    #[TestWith(['ro', '26 decembrie 1922', 'decembrie 1922'])]
+    #[TestWith(['sl', '26. december 1922', 'december 1922'])]
     public function testADateFollowsTheCustomOfItsLanguage(string $locale, string $day, string $month): void
     {
         $written = static fn (string $raw): string => self::extension()->date(new Event('BIRT')->setDate(GedcomDate::parse($raw)), $locale);
@@ -83,6 +92,21 @@ class GenealogyExtensionTest extends TestCase
         $translator = new Translator('pl');
         $translator->addLoader('xlf', new XliffFileLoader());
         $translator->addResource('xlf', \dirname(__DIR__, 2) . '/translations/genealogy.pl.xlf', 'pl', 'genealogy');
+
+        $this->assertSame($expected, new GenealogyExtension($translator)->date(new Event('BIRT')->setDate(GedcomDate::parse($raw))));
+    }
+
+    // Languages declining the month behind such a word are given figures instead, a date told alone keeping its month in letters
+    #[TestWith(['cs', 'AFT DEC 1922', '12/1922'])]
+    #[TestWith(['cs', 'AFT 26 DEC 1922', '26. 12. 1922'])]
+    #[TestWith(['el', 'BEF DEC 1922', '12/1922'])]
+    #[TestWith(['lt', 'ABT DEC 1922', '1922-12'])]
+    #[TestWith(['sl', 'AFT 1922', '1922'])]
+    public function testADateIsInFiguresWhereItsMonthWouldBeDeclined(string $locale, string $raw, string $expected): void
+    {
+        $translator = new Translator($locale);
+        $translator->addLoader('array', new ArrayLoader());
+        $translator->addResource('array', ['date.after' => '%date%', 'date.before' => '%date%', 'date.about' => '%date%'], $locale, 'genealogy');
 
         $this->assertSame($expected, new GenealogyExtension($translator)->date(new Event('BIRT')->setDate(GedcomDate::parse($raw))));
     }

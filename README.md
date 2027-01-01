@@ -111,7 +111,7 @@ Add GenealogyBundle on top of the shared [CoreBundle](https://github.com/975L/Co
 - Six back-office screens contributed to the EasyAdmin dashboard (`MenuProviderInterface`): the GEDCOM sent with the last imports beside it, the facts, the news, the records searched for in vain, the checks of the tree, and the accounts tied to their sheets
 - The checks of the tree, see [checks of the tree](#checks-of-the-tree): the people who may be one, found after each import and answered one person or two, and the dates that cannot be
 - Guided projects (`GuidedProjectProviderInterface`): importing the tree, tying an account to its sheet, writing a fact, announcing a news, checking the tree, preparing everything again after an update
-- Its own `genealogy` translation catalogue, in English, French, Spanish, Italian, German, Portuguese, Dutch, Swedish, Norwegian, Finnish, Danish and Polish
+- Its own `genealogy` translation catalogue, in English, French, Spanish, Italian, German, Portuguese, Dutch, Swedish, Norwegian, Finnish, Danish, Polish, Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic
 - **A skill for coding agents**, shipped in the package and read straight from `vendor/` — see [AI agent skills](#ai-agent-skills)
 
 ---
@@ -464,7 +464,7 @@ The cover sheet and the implexes of the ancestors are Twig templates (`book/_cov
 
 ## Translations
 
-The bundle speaks English, French, Spanish, Italian, German, Portuguese, Dutch, Swedish, Norwegian, Finnish, Danish and Polish in its `genealogy` domain, the narrations of its guided projects in `genealogy_narration` (English, French and Spanish alone), the words of the cover sheet and records in `genealogy_book` (ICU).
+The bundle speaks English, French, Spanish, Italian, German, Portuguese, Dutch, Swedish, Norwegian, Finnish, Danish, Polish, Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic in its `genealogy` domain, the narrations of its guided projects in `genealogy_narration` (English, French and Spanish alone), the words of the cover sheet and records in `genealogy_book` (ICU).
 
 ## Guided projects
 
