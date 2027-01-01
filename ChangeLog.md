@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.40.1
+
+Dates to check read without loading the whole tree
+
+- Checks of the tree: impossible dates found from the years alone, only the people they name being loaded (01/01/2027)
+
 ## v1.40.0
 
 Interface in twelve more languages

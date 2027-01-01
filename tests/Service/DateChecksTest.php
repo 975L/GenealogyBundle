@@ -10,6 +10,8 @@
 
 namespace c975L\GenealogyBundle\Tests\Service;
 
+use c975L\GenealogyBundle\Entity\Event;
+use c975L\GenealogyBundle\Entity\Person;
 use c975L\GenealogyBundle\Service\DateChecks;
 use c975L\GenealogyBundle\Tests\Fixtures\SuccessiveImportsTrait;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -87,5 +89,56 @@ class DateChecksTest extends TestCase
 
         $this->assertNotContains('I1:born_after_death', $issues);
         $this->assertContains('I2:born_after_death', $issues);
+    }
+
+    // A tree of thousands of people is read by its years alone, only those an issue names being built
+    public function testOnlyThePeopleNamedByAnIssueAreLoaded(): void
+    {
+        $this->startImports();
+        $this->importAfter(str_replace('2 DATE 1820', '2 DATE 1760', self::TREE));
+        $this->entityManager->clear();
+
+        $people = array_map(static fn (array $issue): string => $issue['person']->getXref(), new DateChecks($this->entityManager)->all());
+
+        $this->assertNotContains('I4', $people);
+        $loaded = array_map(static fn (Person $person): string => $person->getXref(), array_values($this->entityManager->getUnitOfWork()->getIdentityMap()[Person::class]));
+        $this->assertEqualsCanonicalizing(['I1', 'I2', 'I3'], $loaded);
+        $this->assertArrayNotHasKey(Event::class, $this->entityManager->getUnitOfWork()->getIdentityMap());
+    }
+
+    // The first marriage written is the one read: without a year, a later one does not stand in for it
+    public function testAFirstMarriageWithoutAYearIsNotReplacedByTheNext(): void
+    {
+        $this->startImports();
+        $this->importAfter(str_replace("1 MARR\n2 DATE 1885", "1 MARR\n2 PLAC Item\n1 MARR\n2 DATE 1885", self::TREE));
+
+        $issues = array_column(new DateChecks($this->entityManager)->all(), 'issue');
+
+        $this->assertContains('parent_too_young', $issues);
+        $this->assertNotContains('married_before_birth', $issues);
+        $this->assertNotContains('married_after_death', $issues);
+    }
+
+    // A union whose other spouse is unknown is read against nobody, and a tree without issue gives an empty list
+    public function testAUnionWithoutTheOtherSpouseNamesNobody(): void
+    {
+        $this->startImports();
+        $this->assertSame([], new DateChecks($this->entityManager)->all());
+
+        $this->importAfter(str_replace("1 WIFE @I2@\n", '', self::TREE));
+
+        $unions = array_filter(new DateChecks($this->entityManager)->all(), static fn (array $issue): bool => str_starts_with($issue['issue'], 'married_'));
+        $this->assertSame([['I1', null]], array_map(static fn (array $issue): array => [$issue['person']->getXref(), $issue['other']], array_values($unions)));
+    }
+
+    // The rules read on entities, for a caller holding the people already
+    public function testTheYearsOfASpouseAreReadBesideTheirUnion(): void
+    {
+        $this->startImports();
+        $spouse = new Person('I1')->setLifeSpan(1850, 1900, true);
+
+        $this->assertSame(['married_before_birth' => ['%year%' => 1840]], DateChecks::ofSpouse($spouse, 1840));
+        $this->assertSame(['married_after_death' => ['%year%' => 1901]], DateChecks::ofSpouse($spouse, 1901));
+        $this->assertSame([], DateChecks::ofSpouse($spouse, 1875));
     }
 }
